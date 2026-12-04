@@ -71,15 +71,11 @@ A complete video editor with artificial intelligence that runs 100% on your comp
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Version 1.4.0
-• Rebuilt interface: lighter, with the same look, and now the same on Windows and Linux.
-• New text and shape engine, with the same result in existing projects.
-• The editor and every window adapt to small and high-scaling screens, without cutting off buttons.
-• Screen recording shortcuts (F10 to stop and Esc to cancel) shown in Help, Settings and the manual.
-• Menus, the Record screen button and sliders respond better to clicks.
-• The update check only notifies you when a newer version is available.
-• AI model installation no longer gets stuck on "Downloading…".
-• Translations reviewed in all six languages, plus several fixes.
+Version 1.4.1
+• AI model downloads retry on their own after a network failure and explain what to do when the file is no longer available.
+• The speech language list defaults to the interface language and now includes French and German.
+• Fixed the error when closing the editor.
+• Texts and translations reviewed in all six languages.
 ```
 
 ## Recursos do produto (até 20 itens, 200 caracteres cada)

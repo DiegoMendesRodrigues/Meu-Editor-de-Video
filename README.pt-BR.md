@@ -170,7 +170,7 @@ estão em [Observações por sistema](#observações-por-sistema).
 ```
 src/        Desktop (Avalonia), Presentation (view models), Application, Domain, Core, Infrastructure, ModelDownloads e os motores
             (Project, Media, Timeline, Image, Audio, AI, Rendering)
-tests/      UnitTests, IntegrationTests, MediaTests
+tests/      UnitTests, IntegrationTests, MediaTests, DesktopTests (+ Shared)
 resources/  modelos de exportação, transições, efeitos, LUTs, fontes, catálogo de modelos de IA e traduções
 scripts/    dependências, avisos de terceiros, instaladores, extração de textos e bateria offline
 installer/  Msi/ (MSI), Bundle/ (Setup.exe) e Store/ (MSIX)

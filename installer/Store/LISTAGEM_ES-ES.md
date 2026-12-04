@@ -72,15 +72,11 @@ Editor de vídeo completo con inteligencia artificial que funciona 100 % en tu o
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Versión 1.4.0
-• Interfaz reconstruida: más ligera, con el mismo aspecto y ahora igual en Windows y Linux.
-• Nuevo motor de textos y formas, con el mismo resultado en los proyectos existentes.
-• El editor y todas las ventanas se ajustan a pantallas pequeñas y con escala alta, sin cortar botones.
-• Atajos de la grabación de pantalla (F10 para detener y Esc para cancelar) indicados en Ayuda, Configuración y el manual.
-• Los menús, el botón Grabar pantalla y los controles deslizantes responden mejor al clic.
-• La comprobación de actualizaciones solo avisa cuando hay una versión más nueva.
-• La instalación de los modelos de IA ya no se queda detenida en "Descargando…".
-• Traducciones revisadas en los seis idiomas y varias correcciones.
+Versión 1.4.1
+• La descarga de los modelos de IA vuelve a intentarlo sola tras un fallo de red y explica qué hacer cuando el archivo ya no está disponible.
+• La lista de idioma de la voz parte del idioma de la interfaz e incluye francés y alemán.
+• Corregido el error al cerrar el editor.
+• Textos y traducciones revisados en los seis idiomas.
 ```
 
 ## Recursos do produto (até 20 itens, 200 caracteres cada)

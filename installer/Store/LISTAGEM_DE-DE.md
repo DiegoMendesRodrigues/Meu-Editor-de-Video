@@ -71,15 +71,11 @@ Ein vollständiger Videoeditor mit künstlicher Intelligenz, der zu 100 % auf Ih
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Version 1.4.0
-• Neu aufgebaute Oberfläche: schlanker, mit gleichem Aussehen und jetzt identisch unter Windows und Linux.
-• Neue Text- und Formen-Engine, mit gleichem Ergebnis in bestehenden Projekten.
-• Editor und alle Fenster passen sich kleinen Bildschirmen und hoher Skalierung an, ohne Schaltflächen abzuschneiden.
-• Tastenkürzel der Bildschirmaufnahme (F10 zum Beenden, Esc zum Abbrechen) in Hilfe, Einstellungen und Handbuch angegeben.
-• Menüs, die Schaltfläche „Bildschirm aufnehmen“ und Schieberegler reagieren besser auf Klicks.
-• Die Update-Prüfung meldet sich nur, wenn eine neuere Version verfügbar ist.
-• Die Installation der KI-Modelle bleibt nicht mehr bei „Wird heruntergeladen…“ stehen.
-• Überarbeitete Übersetzungen in allen sechs Sprachen und zahlreiche Fehlerbehebungen.
+Version 1.4.1
+• Der Download der KI-Modelle versucht es nach einem Netzwerkfehler selbst erneut und erklärt, was zu tun ist, wenn die Datei nicht mehr verfügbar ist.
+• Die Sprachliste für Sprache und Untertitel übernimmt die Oberflächensprache und enthält jetzt Französisch und Deutsch.
+• Fehler beim Schließen des Editors behoben.
+• Texte und Übersetzungen in allen sechs Sprachen überarbeitet.
 ```
 
 ## Recursos do produto (até 20 itens, 200 caracteres cada)
