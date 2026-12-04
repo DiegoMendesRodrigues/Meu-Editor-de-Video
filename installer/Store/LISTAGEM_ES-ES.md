@@ -57,8 +57,8 @@ Interfaz y manual en español, inglés, portugués de Brasil, portugués de Port
 SEGURO Y PRIVADO
 Sin cuenta, sin anuncios y sin telemetría. Guardado automático y recuperación del proyecto tras un cierre inesperado.
 
-TAMBIÉN PARA LINUX Y MACOS
-Meu Editor de Vídeo también está disponible gratis para Linux (Debian y Ubuntu) y macOS, en el sitio web oficial.
+TAMBIÉN PARA LINUX
+Meu Editor de Vídeo también está disponible gratis para Linux (Debian y Ubuntu), en el sitio web oficial.
 
 Software libre, con licencia GNU GPL versión 3 o posterior.
 ```
@@ -73,7 +73,7 @@ Editor de vídeo completo con inteligencia artificial que funciona 100 % en tu o
 
 ```text
 Versión 1.4.0
-• Interfaz reconstruida: más ligera, con el mismo aspecto y ahora igual en Windows, Linux y macOS.
+• Interfaz reconstruida: más ligera, con el mismo aspecto y ahora igual en Windows y Linux.
 • Nuevo motor de textos y formas, con el mismo resultado en los proyectos existentes.
 • El editor y todas las ventanas se ajustan a pantallas pequeñas y con escala alta, sin cortar botones.
 • Atajos de la grabación de pantalla (F10 para detener y Esc para cancelar) indicados en Ayuda, Configuración y el manual.

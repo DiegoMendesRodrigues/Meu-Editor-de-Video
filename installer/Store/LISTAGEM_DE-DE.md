@@ -56,8 +56,8 @@ Oberfläche und Handbuch auf Deutsch, Englisch, Spanisch, Französisch, brasilia
 SICHER UND PRIVAT
 Kein Konto, keine Werbung und keine Telemetrie. Automatisches Speichern und Projektwiederherstellung nach einem unerwarteten Absturz.
 
-AUCH FÜR LINUX UND MACOS
-Meu Editor de Vídeo ist auch kostenlos für Linux (Debian und Ubuntu) und macOS erhältlich, auf der offiziellen Website.
+AUCH FÜR LINUX
+Meu Editor de Vídeo ist auch kostenlos für Linux (Debian und Ubuntu) erhältlich, auf der offiziellen Website.
 
 Freie Software, lizenziert unter der GNU GPL Version 3 oder höher.
 ```
@@ -72,7 +72,7 @@ Ein vollständiger Videoeditor mit künstlicher Intelligenz, der zu 100 % auf Ih
 
 ```text
 Version 1.4.0
-• Neu aufgebaute Oberfläche: schlanker, mit gleichem Aussehen und jetzt identisch unter Windows, Linux und macOS.
+• Neu aufgebaute Oberfläche: schlanker, mit gleichem Aussehen und jetzt identisch unter Windows und Linux.
 • Neue Text- und Formen-Engine, mit gleichem Ergebnis in bestehenden Projekten.
 • Editor und alle Fenster passen sich kleinen Bildschirmen und hoher Skalierung an, ohne Schaltflächen abzuschneiden.
 • Tastenkürzel der Bildschirmaufnahme (F10 zum Beenden, Esc zum Abbrechen) in Hilfe, Einstellungen und Handbuch angegeben.

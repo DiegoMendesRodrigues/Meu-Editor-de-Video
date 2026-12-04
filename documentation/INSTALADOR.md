@@ -26,8 +26,8 @@ verificados por SHA-256). O WiX vem do NuGet; nada precisa ser instalado. A vers
 ## Conteúdo do MSI
 
 - Aplicativo publicado (≈ 540 MB instalados), sem símbolos de depuração (`*.pdb`) e sem bibliotecas de outras arquiteturas
-  ou de outros sistemas (`runtimes\win-x86`, `win-arm64`, `linux-arm`, `linux-arm64`, `linux-x64`, `macos-arm64` e
-  `macos-x64`). O `Exclude` do WiX não aceita curinga em nome de pasta: cada uma está por extenso em `Package.wxs`, e o
+  ou de outros sistemas (`runtimes\win-x86`, `win-arm64`, `linux-arm`, `linux-arm64` e
+  `linux-x64`). O `Exclude` do WiX não aceita curinga em nome de pasta: cada uma está por extenso em `Package.wxs`, e o
   script interrompe a geração se a publicação tiver uma pasta em `runtimes` que não seja `win-x64` nem esteja nessa lista.
 - FFmpeg (`ffmpeg\`), modelo MODNet (`ai-models\modnet-retrato\`), catálogo de modelos opcionais (`catalogo-ia\`),
   modelos de exportação (`templates\`), manual do usuário (`ajuda\`), `LICENSE.txt` e `THIRD-PARTY-NOTICES.txt`.
@@ -125,7 +125,6 @@ senha; em CI, guardar o certificado em um segredo do repositório ou usar um ser
 A cada push para `main`, o GitHub Actions gera e testa os pacotes em máquinas descartáveis, mesmo que os testes de código falhem:
 
 - Windows (`scripts/ci/testar-instalador.ps1`): `Setup.exe` e MSI;
-- macOS arm64 e x64 (o mesmo script): `.dmg`;
 - Linux (`scripts/ci/testar-deb.sh`): `.deb` em contêineres do Debian 12 e do Ubuntu 22.04 e 24.04, um passo por
   imagem (`scripts/ci/testar-deb-conteiner.sh`, com a imagem em `IMAGEM`) com limite de 20 minutos cada. Dentro do
   contêiner, o `apt` tenta de novo quando um espelho falha ou demora a responder.
@@ -133,7 +132,7 @@ A cada push para `main`, o GitHub Actions gera e testa os pacotes em máquinas d
 Cada teste instala, confere as bibliotecas nativas e o FFmpeg, abre o programa como usuário novo, abre
 `tests/instaladores/projeto.med` pela associação de arquivos, confere o log e a rede e desinstala. Logs e capturas ficam no
 artefato `teste-instalador-<rid>`. Os scripts apagam os dados do programa e se recusam a rodar fora do CI ou de um contêiner.
-Não substituem o teste manual: áudio, GPU, gravação de tela e permissões do macOS não são exercitados.
+Não substituem o teste manual: áudio, GPU, gravação de tela e permissões do sistema não são exercitados.
 
 ## Testes do instalador (F12)
 

@@ -57,8 +57,8 @@ Interface et manuel en français, anglais, espagnol, allemand, portugais du Bré
 SÛR ET PRIVÉ
 Sans compte, sans publicité et sans télémétrie. Enregistrement automatique et récupération du projet après une fermeture inattendue.
 
-AUSSI POUR LINUX ET MACOS
-Meu Editor de Vídeo est aussi disponible gratuitement pour Linux (Debian et Ubuntu) et macOS, sur le site officiel.
+AUSSI POUR LINUX
+Meu Editor de Vídeo est aussi disponible gratuitement pour Linux (Debian et Ubuntu), sur le site officiel.
 
 Logiciel libre, sous licence GNU GPL version 3 ou ultérieure.
 ```
@@ -73,7 +73,7 @@ Un éditeur vidéo complet avec intelligence artificielle qui fonctionne à 100 
 
 ```text
 Version 1.4.0
-• Interface reconstruite : plus légère, avec le même aspect, et désormais identique sous Windows, Linux et macOS.
+• Interface reconstruite : plus légère, avec le même aspect, et désormais identique sous Windows et Linux.
 • Nouveau moteur de textes et de formes, avec le même rendu dans les projets existants.
 • L'éditeur et toutes les fenêtres s'adaptent aux petits écrans et aux mises à l'échelle élevées, sans couper les boutons.
 • Raccourcis de l'enregistrement d'écran (F10 pour arrêter et Échap pour annuler) indiqués dans l'Aide, les Paramètres et le manuel.

@@ -25,8 +25,8 @@ processamento — inclusive os recursos de inteligência artificial — acontece
 O aplicativo só acessa a internet em duas situações.
 
 **Verificar atualizações:** quando você usa **Ajuda › Verificar atualizações** ou, se a opção estiver ligada, a cada 30
-dias ao abrir o programa. A consulta envia apenas o idioma da interface e o sistema operacional (Windows, Linux ou
-macOS), para mostrar o link de download certo. Desligue a verificação automática nas configurações.
+dias ao abrir o programa. A consulta envia apenas o idioma da interface e o sistema operacional (Windows ou
+Linux), para mostrar o link de download certo. Desligue a verificação automática nas configurações.
 
 **Modelos de IA:** quando você abre a ferramenta **Baixar modelos de IA** e clica em **Instalar**. Nesse momento, ele baixa os arquivos dos modelos escolhidos diretamente dos endereços oficiais dos seus
 autores (huggingface.co e github.com), por conexão segura (HTTPS), e confere a integridade de cada arquivo.

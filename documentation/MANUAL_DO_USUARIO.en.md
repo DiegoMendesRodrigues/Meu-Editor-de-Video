@@ -6,7 +6,7 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 
 ## Getting started
 
-Meu Editor de Vídeo runs on 64-bit Windows 11, on 64-bit Linux (Debian 12 or later, Ubuntu 22.04 or later) and on macOS. On Windows, use one of the two setup files:
+Meu Editor de Vídeo runs on 64-bit Windows 11 and on 64-bit Linux (Debian 12 or later, Ubuntu 22.04 or later). On Windows, use one of the two setup files:
 
 - **MeuEditorDeVideo-…-Setup.exe**: full installer. Recommended for most people.
 - **MeuEditorDeVideo-…-x64.msi**: Windows Installer package, for those who prefer the standard Windows installation.
@@ -17,8 +17,6 @@ Run the file, follow the screens and, at the end, open the program from the Star
 
 On **Linux**, install the **meu-editor-de-video_…_amd64.deb** package with the command `sudo apt install ./meu-editor-de-video_…_amd64.deb`; apt also installs the required libraries. Then open the program from the applications menu or with the `meu-editor-de-video` command. For text narration, also install the `espeak-ng` package.
 
-On **macOS**, open the **MeuEditorDeVideo-….dmg** file and drag **Meu Editor de Vídeo** to the **Applications** folder. The first time you record the screen, use the camera or microphone, or use F10 with the program in the background, macOS asks for the matching permission in **System Settings › Privacy & Security**.
-
 ### Computer requirements
 
 These are the requirements set in the product specification:
@@ -28,7 +26,7 @@ These are the requirements set in the product specification:
 
 A dedicated graphics card is not required for the program to work, but it makes preview, export and the artificial intelligence features much faster.
 
-Linux and macOS need the same memory and storage. On Linux, the artificial intelligence features run on the processor. On macOS, the program runs on Macs with Apple Silicon (M1 or later) and with Intel; on Intel Macs, the AI features that depend on ONNX Runtime (such as Remove background and the virtual assistant) are unavailable.
+Linux needs the same memory and storage, and the artificial intelligence features run on the processor.
 
 ### When the program opens
 
@@ -94,9 +92,9 @@ After you create or open a project, the editing screen appears. It is divided in
   - **Save as template…** stores a copy of the saved project in your templates. **File › New from template…** picks a template (yours or from a pack), asks where to save the new project and opens the copy; the template stays intact.
   - **Auto reframe…** changes the project format (9:16 for Reels, TikTok and Shorts; 1:1; 4:5; 16:9) and repositions every video and image clip to cover the new frame. In **Follow**, choose **Face**, **Full body** or **Frame center**. To follow the person, the program uses the background removal model and creates position keyframes, which you can adjust later in the Video tab. Texts stay as they are. Progress appears in the **AI** tab, and everything is undone with a single Ctrl+Z.
 - **Tools**: audio mixer, subtitle editor, import and export subtitles, **text to speech**, **analyze media**, **record screen, webcam and microphone**, **content packs**, AI models and settings.
-  - **Record screen, webcam and microphone…** records the desktop, a webcam in a corner of the screen and the sound of a microphone, all at the same time, into an MP4 file. With more than one monitor, choose in **Screen to record** which screen to record (or all of them). Then, in **What to record**, choose **Entire screen** or **A single window**; in the latter case, choose in **Window to record** one of the windows open on the chosen screen (minimized windows are not listed; keep it open and visible while recording). The webcam takes one tenth of the width of the recorded screen. When you click **Record**, the program is minimized and a 5, 4, 3, 2, 1 countdown appears in the center of the screen before recording starts. To stop, press **F10** (it works with any program in the foreground); the program comes back. The recording goes to the **Recordings** folder (next to the project or in Videos › Meu Editor de Vídeo), enters the library (Recordings category) and, if the option is checked, the timeline at the playhead. Without the screen, it records only the webcam. On macOS, F10 outside the program requires the Accessibility permission (System Settings › Privacy & Security › Accessibility). On Linux with Wayland, the screen cannot be recorded and F10 only works with the program in the foreground.
+  - **Record screen, webcam and microphone…** records the desktop, a webcam in a corner of the screen and the sound of a microphone, all at the same time, into an MP4 file. With more than one monitor, choose in **Screen to record** which screen to record (or all of them). Then, in **What to record**, choose **Entire screen** or **A single window**; in the latter case, choose in **Window to record** one of the windows open on the chosen screen (minimized windows are not listed; keep it open and visible while recording). The webcam takes one tenth of the width of the recorded screen. When you click **Record**, the program is minimized and a 5, 4, 3, 2, 1 countdown appears in the center of the screen before recording starts. To stop, press **F10** (it works with any program in the foreground); the program comes back. The recording goes to the **Recordings** folder (next to the project or in Videos › Meu Editor de Vídeo), enters the library (Recordings category) and, if the option is checked, the timeline at the playhead. Without the screen, it records only the webcam. On Linux with Wayland, the screen cannot be recorded and F10 only works with the program in the foreground.
   - **Content packs…** installs, exports and removes packs of stickers, titles and project templates (.medpack files). A pack is a ZIP with the folders `figurinhas` (PNG, GIF, WebP, JPEG or SVG), `titulos` (.medtitle) and `modelos` (.med) and, optionally, a `pacote.json` with the name (for example `{"nome": "Summer Party"}`). Items you save yourself go into the **My items** pack; use **Export…** to share it.
-  - **Text to speech…** turns text into narration with the voices installed on the computer, without internet. Type the text, choose the **Voice** and the **Speed** and click **Generate and insert**: the audio goes to the library (Narration category) and is placed at the playhead, on the first free audio track or on a new track called Narration. For more voices, install them in **Windows Settings › Time & language › Speech**. On macOS, install voices in **System Settings › Accessibility › Spoken Content**; on Linux, narration uses espeak-ng (install the `espeak-ng` package).
+  - **Text to speech…** turns text into narration with the voices installed on the computer, without internet. Type the text, choose the **Voice** and the **Speed** and click **Generate and insert**: the audio goes to the library (Narration category) and is placed at the playhead, on the first free audio track or on a new track called Narration. For more voices, install them in **Windows Settings › Time & language › Speech**. On Linux, narration uses espeak-ng (install the `espeak-ng` package).
   - **Analyze media** tags all the media in the library: type, orientation (horizontal, vertical, square), resolution (HD, Full HD, 4K), duration (short, long) and sound. With the models installed, also **speech** or **no speech**, the number of **scenes** and **person** or **no people**. Tags appear when you hover over the media, and the library's **Search…** box also searches them.
 - **Help**: **User manual** (F1), **Virtual assistant** (Shift+F1), **Keyboard shortcuts…**, **System information…**, **Open logs folder**, **Third-party licenses**, **About Meu Editor de Vídeo**, **Technical support** (opens the support page in the browser, in the program's language), **Check for updates** (asks over the internet whether the published version is the same as the installed one and, depending on whether it is the same or different, shows "You have the latest version!" or the **New version available** window, with the version, languages, supported systems, author and the download links on the Microsoft Store and the AplicativosIA.Online website; clicking **Close this window** stores the check date). In **About Meu Editor de Vídeo**, the LinkedIn icon opens the author's profile in the browser. It also has the links **Visit our website** (the program's site, in the interface language) and **Visit Meu Editor de Vídeo on GitHub** (the source code).
 
@@ -704,8 +702,6 @@ If the combination is already used by another action, the program warns you and 
 
 These are the default shortcuts. You can change them in **Tools › Settings… › Shortcuts**, except the screen recording ones, which are fixed.
 
-On macOS, use the **Cmd (⌘)** key instead of **Ctrl** in every shortcut (for example, Cmd+S to save) and the **Option (⌥)** key instead of **Alt**. On Mac keyboards, F1, F10 and F11 may need the **fn** key.
-
 | Action | Shortcut |
 |---|---|
 | New project | Ctrl+N |
@@ -801,11 +797,11 @@ When opening the program, answer **Yes** to the question "Recover project". If i
 
 ### The program does not open or shows errors
 
-The operation logs are in the `%LOCALAPPDATA%\MeuEditorDeVideo\logs` folder. To open it, use **Help › Open logs folder** (or press Windows + R, paste that path and press Enter). When asking for help, send the most recent log file together with the text of **Help › System information…**. The logs do not contain the content of your videos. On Linux, the folder is `~/.local/share/MeuEditorDeVideo/logs`; on macOS, `~/Library/Application Support/MeuEditorDeVideo/logs`.
+The operation logs are in the `%LOCALAPPDATA%\MeuEditorDeVideo\logs` folder. To open it, use **Help › Open logs folder** (or press Windows + R, paste that path and press Enter). When asking for help, send the most recent log file together with the text of **Help › System information…**. The logs do not contain the content of your videos. On Linux, the folder is `~/.local/share/MeuEditorDeVideo/logs`.
 
 ### On Linux, screen recording does not work
 
-On Linux with Wayland (the default on Ubuntu and on Debian with GNOME), the system does not let other programs capture the screen: screen recording is unavailable (with a notice) and F10 only works with the program in the foreground. The camera and microphone keep working. To record the screen, log out and, on the login screen, choose the **Xorg** session (for example, "Ubuntu on Xorg"). On macOS, if the recording is black or F10 does not respond, check the **Screen Recording** and **Accessibility** permissions in **System Settings › Privacy & Security**.
+On Linux with Wayland (the default on Ubuntu and on Debian with GNOME), the system does not let other programs capture the screen: screen recording is unavailable (with a notice) and F10 only works with the program in the foreground. The camera and microphone keep working. To record the screen, log out and, on the login screen, choose the **Xorg** session (for example, "Ubuntu on Xorg").
 
 ### Questions about the installed version
 

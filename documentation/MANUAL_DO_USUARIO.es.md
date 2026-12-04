@@ -6,7 +6,7 @@ Los textos en **negrita** son nombres de menús, botones y opciones. El símbolo
 
 ## Primeros pasos
 
-Meu Editor de Vídeo funciona en Windows 11 de 64 bits, en Linux de 64 bits (Debian 12 o posterior, Ubuntu 22.04 o posterior) y en macOS. En Windows, use uno de los dos archivos de instalación:
+Meu Editor de Vídeo funciona en Windows 11 de 64 bits y en Linux de 64 bits (Debian 12 o posterior, Ubuntu 22.04 o posterior). En Windows, use uno de los dos archivos de instalación:
 
 - **MeuEditorDeVideo-…-Setup.exe**: instalador completo. Recomendado para la mayoría de las personas.
 - **MeuEditorDeVideo-…-x64.msi**: paquete de Windows Installer, para quien prefiere la instalación estándar de Windows.
@@ -17,8 +17,6 @@ Ejecute el archivo, siga las pantallas y, al final, abra el programa desde el me
 
 En **Linux**, instale el paquete **meu-editor-de-video_…_amd64.deb** con el comando `sudo apt install ./meu-editor-de-video_…_amd64.deb`; apt instala también las bibliotecas necesarias. Después, abra el programa desde el menú de aplicaciones o con el comando `meu-editor-de-video`. Para la narración de textos, instale también el paquete `espeak-ng`.
 
-En **macOS**, abra el archivo **MeuEditorDeVideo-….dmg** y arrastre **Meu Editor de Vídeo** a la carpeta **Aplicaciones**. La primera vez que grabe la pantalla, use la cámara o el micrófono, o use F10 con el programa en segundo plano, macOS pide el permiso correspondiente en **Ajustes del Sistema › Privacidad y seguridad**.
-
 ### Requisitos del equipo
 
 Estos son los requisitos previstos en la especificación del producto:
@@ -28,7 +26,7 @@ Estos son los requisitos previstos en la especificación del producto:
 
 No es obligatorio tener una tarjeta gráfica dedicada, pero hace que la vista previa, la exportación y las funciones de inteligencia artificial sean mucho más rápidas.
 
-Linux y macOS necesitan la misma memoria y el mismo almacenamiento. En Linux, las funciones de inteligencia artificial se ejecutan en el procesador. En macOS, el programa funciona en Mac con Apple Silicon (M1 o posterior) y con Intel; en los Mac con Intel, las funciones de IA que dependen de ONNX Runtime (como Quitar fondo y el asistente virtual) no están disponibles.
+Linux necesita la misma memoria y el mismo almacenamiento, y las funciones de inteligencia artificial se ejecutan en el procesador.
 
 ### Al abrir el programa
 
@@ -94,9 +92,9 @@ Después de crear o abrir un proyecto, aparece la pantalla de edición. Está di
   - **Guardar como plantilla…** guarda una copia del proyecto guardado en sus plantillas. **Archivo › Nuevo a partir de plantilla…** elige una plantilla (suya o de un paquete), pregunta dónde guardar el proyecto nuevo y abre la copia; la plantilla queda intacta.
   - **Reencuadrar automáticamente…** cambia el formato del proyecto (9:16 para Reels, TikTok y Shorts; 1:1; 4:5; 16:9) y recoloca cada clip de vídeo e imagen para cubrir el nuevo encuadre. En **Seguir**, elija **Cara**, **Cuerpo entero** o **Centro del encuadre**. Para seguir a la persona, el programa usa el modelo de eliminación de fondo y crea fotogramas clave de posición, que puede ajustar después en la pestaña Vídeo. Los textos quedan como están. El progreso aparece en la pestaña **IA**, y todo se deshace con un solo Ctrl+Z.
 - **Herramientas**: mezclador de audio, editor de subtítulos, importar y exportar subtítulos, **texto a voz**, **analizar medios**, **grabar pantalla, webcam y micrófono**, **paquetes de contenido**, modelos de IA y configuración.
-  - **Grabar pantalla, webcam y micrófono…** graba el escritorio, una webcam en una esquina de la pantalla y el sonido de un micrófono, todo a la vez, en un archivo MP4. Con más de un monitor, elija en **Pantalla a grabar** qué pantalla grabar (o todas). Después, en **Qué grabar**, elija **Pantalla completa** o **Solo una ventana**; en ese caso, elija en **Ventana a grabar** una de las ventanas abiertas en la pantalla elegida (las ventanas minimizadas no aparecen; manténgala abierta y visible durante la grabación). La webcam ocupa una décima parte del ancho de la pantalla grabada. Al hacer clic en **Grabar**, el programa se minimiza y aparece una cuenta atrás 5, 4, 3, 2, 1 en el centro de la pantalla antes de empezar a grabar. Para detener, pulse **F10** (funciona con cualquier programa en primer plano); el programa vuelve a aparecer. La grabación va a la carpeta **Grabaciones** (junto al proyecto o en Vídeos › Meu Editor de Vídeo), entra en la biblioteca (categoría Grabaciones) y, si la opción está marcada, en la línea de tiempo en el cursor. Sin la pantalla, graba solo la webcam. En macOS, F10 fuera del programa requiere el permiso de Accesibilidad (Ajustes del Sistema › Privacidad y seguridad › Accesibilidad). En Linux con Wayland, la pantalla no se puede grabar y F10 solo funciona con el programa en primer plano.
+  - **Grabar pantalla, webcam y micrófono…** graba el escritorio, una webcam en una esquina de la pantalla y el sonido de un micrófono, todo a la vez, en un archivo MP4. Con más de un monitor, elija en **Pantalla a grabar** qué pantalla grabar (o todas). Después, en **Qué grabar**, elija **Pantalla completa** o **Solo una ventana**; en ese caso, elija en **Ventana a grabar** una de las ventanas abiertas en la pantalla elegida (las ventanas minimizadas no aparecen; manténgala abierta y visible durante la grabación). La webcam ocupa una décima parte del ancho de la pantalla grabada. Al hacer clic en **Grabar**, el programa se minimiza y aparece una cuenta atrás 5, 4, 3, 2, 1 en el centro de la pantalla antes de empezar a grabar. Para detener, pulse **F10** (funciona con cualquier programa en primer plano); el programa vuelve a aparecer. La grabación va a la carpeta **Grabaciones** (junto al proyecto o en Vídeos › Meu Editor de Vídeo), entra en la biblioteca (categoría Grabaciones) y, si la opción está marcada, en la línea de tiempo en el cursor. Sin la pantalla, graba solo la webcam. En Linux con Wayland, la pantalla no se puede grabar y F10 solo funciona con el programa en primer plano.
   - **Paquetes de contenido…** instala, exporta y elimina paquetes de pegatinas, títulos y plantillas de proyecto (archivos .medpack). Un paquete es un ZIP con las carpetas `figurinhas` (PNG, GIF, WebP, JPEG o SVG), `titulos` (.medtitle) y `modelos` (.med) y, opcionalmente, un `pacote.json` con el nombre (por ejemplo `{"nome": "Fiesta de verano"}`). Los elementos que usted guarda quedan en el paquete **Mis elementos**; use **Exportar…** para compartirlo.
-  - **Texto a voz…** convierte un texto en narración con las voces instaladas en el equipo, sin internet. Escriba el texto, elija la **Voz** y la **Velocidad** y haga clic en **Generar e insertar**: el audio va a la biblioteca (categoría Narración) y se coloca en el cursor, en la primera pista de audio libre o en una pista nueva llamada Narración. Para tener más voces, instálelas en **Configuración de Windows › Hora e idioma › Voz**. En macOS, instale voces en **Ajustes del Sistema › Accesibilidad › Contenido leído**; en Linux, la narración usa espeak-ng (instale el paquete `espeak-ng`).
+  - **Texto a voz…** convierte un texto en narración con las voces instaladas en el equipo, sin internet. Escriba el texto, elija la **Voz** y la **Velocidad** y haga clic en **Generar e insertar**: el audio va a la biblioteca (categoría Narración) y se coloca en el cursor, en la primera pista de audio libre o en una pista nueva llamada Narración. Para tener más voces, instálelas en **Configuración de Windows › Hora e idioma › Voz**. En Linux, la narración usa espeak-ng (instale el paquete `espeak-ng`).
   - **Analizar medios** pone etiquetas a todos los medios de la biblioteca: tipo, orientación (horizontal, vertical, cuadrado), resolución (HD, Full HD, 4K), duración (corto, largo) y sonido. Con los modelos instalados, también **voz** o **sin voz**, el número de **escenas** y **persona** o **sin personas**. Las etiquetas aparecen al pasar el ratón sobre el medio, y el cuadro **Buscar…** de la biblioteca también busca en ellas.
 - **Ayuda**: **Manual del usuario** (F1), **Asistente virtual** (Mayús+F1), **Atajos de teclado…**, **Información del sistema…**, **Abrir carpeta de registros**, **Licencias de terceros**, **Acerca de Meu Editor de Vídeo**, **Soporte técnico** (abre la página de atención en el navegador, en el idioma del programa), **Buscar actualizaciones** (consulta por internet si la versión publicada es igual a la instalada y, según sea igual o diferente, muestra "¡Tienes la versión más reciente!" o la ventana **Nueva versión disponible**, con la versión, los idiomas, los sistemas compatibles, el autor y los enlaces de descarga en Microsoft Store y en el sitio AplicativosIA.Online; al hacer clic en **Cerrar esta ventana**, se guarda la fecha de la comprobación). En **Acerca de Meu Editor de Vídeo**, el icono de LinkedIn abre el perfil del autor en el navegador. También tiene los enlaces **Visite nuestro sitio web** (el sitio del programa, en el idioma de la interfaz) y **Visite el GitHub de Meu Editor de Vídeo** (el código fuente).
 
@@ -704,8 +702,6 @@ Si la combinación ya la usa otra acción, el programa avisa y no deja guardar. 
 
 Estos son los atajos predeterminados. Puede cambiarlos en **Herramientas › Configuración… › Atajos**, excepto los de la grabación de pantalla, que son fijos.
 
-En macOS, use la tecla **Cmd (⌘)** en lugar de **Ctrl** en todos los atajos (por ejemplo, Cmd+S para guardar) y la tecla **Option (⌥)** en lugar de **Alt**. En los teclados de Mac, F1, F10 y F11 pueden requerir la tecla **fn**.
-
 | Acción | Atajo |
 |---|---|
 | Nuevo proyecto | Ctrl+N |
@@ -801,11 +797,11 @@ Al abrir el programa, responda **Sí** a la pregunta "Recuperar proyecto". Si no
 
 ### El programa no se abre o muestra errores
 
-Los registros de funcionamiento (logs) están en la carpeta `%LOCALAPPDATA%\MeuEditorDeVideo\logs`. Para abrirla, use **Ayuda › Abrir carpeta de registros** (o pulse Windows + R, pegue esa ruta y pulse Intro). Al pedir ayuda, envíe el archivo de registro más reciente junto con el texto de **Ayuda › Información del sistema…**. Los registros no contienen el contenido de sus vídeos. En Linux, la carpeta es `~/.local/share/MeuEditorDeVideo/logs`; en macOS, `~/Library/Application Support/MeuEditorDeVideo/logs`.
+Los registros de funcionamiento (logs) están en la carpeta `%LOCALAPPDATA%\MeuEditorDeVideo\logs`. Para abrirla, use **Ayuda › Abrir carpeta de registros** (o pulse Windows + R, pegue esa ruta y pulse Intro). Al pedir ayuda, envíe el archivo de registro más reciente junto con el texto de **Ayuda › Información del sistema…**. Los registros no contienen el contenido de sus vídeos. En Linux, la carpeta es `~/.local/share/MeuEditorDeVideo/logs`.
 
 ### En Linux, la grabación de pantalla no funciona
 
-En Linux con Wayland (el predeterminado en Ubuntu y en Debian con GNOME), el sistema no permite que otros programas capturen la pantalla: la grabación de pantalla no está disponible (con un aviso) y F10 solo funciona con el programa en primer plano. La cámara y el micrófono siguen funcionando. Para grabar la pantalla, cierre la sesión y, en la pantalla de inicio, elija la sesión **Xorg** (por ejemplo, "Ubuntu en Xorg"). En macOS, si la grabación sale negra o F10 no responde, revise los permisos de **Grabación de pantalla** y **Accesibilidad** en **Ajustes del Sistema › Privacidad y seguridad**.
+En Linux con Wayland (el predeterminado en Ubuntu y en Debian con GNOME), el sistema no permite que otros programas capturen la pantalla: la grabación de pantalla no está disponible (con un aviso) y F10 solo funciona con el programa en primer plano. La cámara y el micrófono siguen funcionando. Para grabar la pantalla, cierre la sesión y, en la pantalla de inicio, elija la sesión **Xorg** (por ejemplo, "Ubuntu en Xorg").
 
 ### Dudas sobre la versión instalada
 
