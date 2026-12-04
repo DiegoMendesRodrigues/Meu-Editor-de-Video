@@ -4,6 +4,7 @@ using System.IO;
 using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
+using MeuEditorDeVideo.ImageEngine.Effects;
 using MeuEditorDeVideo.Presentation.Media;
 using MeuEditorDeVideo.Presentation.ViewModels.Inspector;
 using SkiaSharp;
@@ -60,7 +61,7 @@ public sealed class GeradorDeMiniaturas
         {
             var arquivo = Path.Combine(saida, Path.GetFileName(EffectPreviews.ResourceName(key)));
             var baseImg = Base(quadro);
-            var img = EffectPreviews.Render(key, baseImg, baseImg, DemoSobreVideo(key, baseImg));
+            var img = Especial(key, baseImg, Base(Rosto)) ?? EffectPreviews.Render(key, baseImg, baseImg, DemoSobreVideo(key, baseImg));
             // Sem diferença do quadro-base (ex.: efeito que depende de modelo de IA ou de análise): mantém o fallback sintético.
             if (img is null || img.Pixels.AsSpan().SequenceEqual(baseImg.Pixels))
             {
@@ -98,6 +99,38 @@ public sealed class GeradorDeMiniaturas
         return key == EffectCatalog.ChromaKey
             ? [chroma]
             : [chroma, EffectCatalog.WithValue(EffectCatalog.WithValue(EffectCatalog.Create(EffectCatalog.EdgeRefine), "choke", 2), "feather", 4)];
+    }
+
+    /// <summary>
+    /// Itens que o pipeline não desenha sozinho num quadro parado: o visualizador de áudio (as barras vêm de níveis do som),
+    /// o "Combinar cor" (precisa de um clipe de referência) e a cintilação em preto e branco (depende do instante).
+    /// </summary>
+    private static BgraImage? Especial(string key, BgraImage quadro, BgraImage referencia)
+    {
+        switch (key)
+        {
+            case EffectCatalog.AudioVisualizer:
+            {
+                var barras = 48;
+                var niveis = Enumerable.Range(0, barras).Select(i => (float)Math.Clamp(0.55 + 0.3 * Math.Sin(i * 0.45) + 0.2 * Math.Sin(i * 1.7 + 1) - Math.Abs(i - barras / 2.0) / barras * 0.5, 0.08, 1)).ToArray();
+                return EffectProcessor.DrawVisualizer(quadro, niveis, EffectCatalog.Create(EffectCatalog.AudioVisualizer));
+            }
+            case EffectCatalog.ColorMatch:
+            {
+                var gm = EffectProcessor.MatchColor(EffectProcessor.ColorStats(quadro), EffectProcessor.ColorStats(referencia));
+                var e = EffectCatalog.Create(EffectCatalog.ColorMatch);
+                string[] canais = ["r", "g", "b"];
+                for (var i = 0; i < 3; i++) e = EffectCatalog.WithValue(EffectCatalog.WithValue(e, canais[i] + ".gain", gm[i].Gain), canais[i] + ".offset", gm[i].Offset);
+                return EffectPreviews.Render(key, quadro, quadro, [e]);
+            }
+            case "vfx:cintilacao.3":
+                // O instante padrão cai num trecho sem alteração: procura o primeiro em que o efeito aparece.
+                for (var t = 0.1; t < 3; t += 0.1)
+                    if (EffectPreviews.Render(key, quadro, quadro, null, t) is { } img && !img.Pixels.AsSpan().SequenceEqual(quadro.Pixels)) return img;
+                return null;
+            default:
+                return null;
+        }
     }
 
     private static BgraImage Extrair(string ffmpeg, string video, double segundos)

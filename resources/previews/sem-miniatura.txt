@@ -2,9 +2,6 @@ ai.background
 ai.beauty
 ai.makeup
 ai.cameratrack
-color.match
-fx.audioviz
 ai.faceblur
 vfx.flicker
 vfx.ending
-vfx:cintilacao.3

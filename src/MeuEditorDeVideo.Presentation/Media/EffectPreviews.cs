@@ -57,14 +57,14 @@ public static class EffectPreviews
     /// Sem quadros, usa as cenas sintéticas. Null se a chave é desconhecida.
     /// </summary>
     public static BgraImage? Render(string key, BgraImage? sample = null, BgraImage? filterSample = null,
-        IReadOnlyList<EffectInstance>? demoEffects = null)
+        IReadOnlyList<EffectInstance>? demoEffects = null, double? time = null)
     {
         var effectBase = sample ?? Sample.Value;
         var filterBase = filterSample ?? sample ?? FilterSample.Value;
-        return Create(key, effectBase, filterBase, demoEffects);
+        return Create(key, effectBase, filterBase, demoEffects, time);
     }
 
-    private static BgraImage? Create(string key, BgraImage sampleImage, BgraImage filterImage, IReadOnlyList<EffectInstance>? demoEffects)
+    private static BgraImage? Create(string key, BgraImage sampleImage, BgraImage filterImage, IReadOnlyList<EffectInstance>? demoEffects, double? timeOverride)
     {
         if (FilterPresets.Find(key) is { } filter)
         {
@@ -87,6 +87,7 @@ public static class EffectPreviews
         }
         else effects = demoEffects ?? Demo(key);
         if (effects is null) return null;
+        if (timeOverride is { } forced) time = forced;
         try
         {
             var ctx = new EffectContext(0.3, (long)(time * 30), time, VideoEffectPresets.PreviewDuration);
