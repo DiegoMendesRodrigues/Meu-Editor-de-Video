@@ -55,3 +55,6 @@ coverage*/
 
 # Cópias de trabalho para simular outro sistema (ex.: Linux) e arquivos temporários
 /scratch/
+
+# Vídeos de demonstração dos recursos (gerados fora do repositório)
+/videos/
