@@ -430,8 +430,8 @@ Decisões: cada leitor é próprio (decodificadores não são compartilhados ent
 Arquivos: `src/MeuEditorDeVideo.ImageEngine/`. Processamento de quadros na CPU. Não usa GPU.
 
 - `Effects/EffectProcessor.cs`: aplica a pilha de efeitos de um clipe por tipo (`switch` sobre `e.Type`). Cobre ajustes de cor, balanço de branco, curvas, roda de cor, LUT, desfoque, nitidez, vinheta, tons de cinza, sépia, inversão, pixelização, ruído, posterização, brilho (glow), chroma key e refino de bordas (`edgeRefine`). Efeitos de IA (`ai.*`) não passam por aqui: são executados por `IAiFrameProcessor`.
-- `Effects/VideoFx.cs`: efeitos de vídeo animados da biblioteca (`vfx.*`, definidos em `Domain/Effects/VideoEffects.cs`): tremido, falha digital, cintilação, borda, luz, partículas, retrô, grunge, lupa e zoom, distorção, tela dividida, visor, destaque, temporizador, abertura e encerramento. Cada tipo tem o parâmetro `style` (índice das opções). Tudo é desenhado em código, sem texturas; a animação usa `EffectContext.ClipTime` e `ClipDuration` (instante e duração do clipe, preenchidos pelo `FrameRenderer`), então prévia e exportação dão o mesmo quadro. As predefinições por categoria da seção Efeitos da biblioteca ficam em `Presentation/ViewModels/Inspector/VideoEffectPresets.cs` (chave `vfx:<id>`); as miniaturas (`App/Services/EffectPreviews.cs`) usam uma cena de praia com uma pessoa, no instante `PreviewTime` da predefinição.
-- Filtros (seção Filtros da biblioteca): `Presentation/ViewModels/Inspector/FilterPresets.cs`, chave `flt:<categoria>.<id>`, 10 categorias. Cada filtro é só uma pilha de efeitos do catálogo (ajustes de cor, curvas, rodas, P&B, sépia, brilho suave, granulado, vinheta), montada pelo construtor `Look`; nada novo no `.med`. As miniaturas usam uma cena própria (`EffectPreviews.CreateFilterSample`: farol, veleiro, palmeira e guarda-sol, com 3×3 amostras por pixel).
+- `Effects/VideoFx.cs`: efeitos de vídeo animados da biblioteca (`vfx.*`, definidos em `Domain/Effects/VideoEffects.cs`): tremido, falha digital, cintilação, borda, luz, partículas, retrô, grunge, lupa e zoom, distorção, tela dividida, visor, destaque, temporizador, abertura e encerramento. Cada tipo tem o parâmetro `style` (índice das opções). Tudo é desenhado em código, sem texturas; a animação usa `EffectContext.ClipTime` e `ClipDuration` (instante e duração do clipe, preenchidos pelo `FrameRenderer`), então prévia e exportação dão o mesmo quadro. As predefinições por categoria da seção Efeitos da biblioteca ficam em `Presentation/ViewModels/Inspector/VideoEffectPresets.cs` (chave `vfx:<id>`); as miniaturas (`Presentation/Media/EffectPreviews.cs`) são imagens reais embutidas (ver "Miniaturas das galerias"), no instante `PreviewTime` da predefinição; sem a imagem, valem uma cena sintética de praia com uma pessoa.
+- Filtros (seção Filtros da biblioteca): `Presentation/ViewModels/Inspector/FilterPresets.cs`, chave `flt:<categoria>.<id>`, 10 categorias. Cada filtro é só uma pilha de efeitos do catálogo (ajustes de cor, curvas, rodas, P&B, sépia, brilho suave, granulado, vinheta), montada pelo construtor `Look`; nada novo no `.med`. As miniaturas são as embutidas de vídeo real; o fallback é uma cena sintética própria (`EffectPreviews.CreateFilterSample`: farol, veleiro, palmeira e guarda-sol).
 - `Effects/CubeLut.cs` (LUT), `Effects/ToneCurve.cs` (curvas de tons), `Effects/EdgeRefiner.cs` (refino de bordas: contração, suavização e descontaminação de cor).
 - `Composition/MotionAnalyzer.cs`: rastreamento de uma região com OpenCvSharp (CSRT ou correspondência de modelo) e estabilização (fluxo óptico).
 - `Composition/MaskRenderer.cs`, `Composition/ShapeRasterizer.cs`: máscaras e formas vetoriais.
@@ -1048,6 +1048,17 @@ O programa roda no Windows e no Linux com uma única base de código. Um recurso
 7. O CI (`.github/workflows/build.yml`) roda a suíte em win-x64 e linux-x64. Testes que só fazem sentido num sistema usam um atributo com `Skip` condicional (como os que definem `Skip = "Só no Windows."`) ou ramificam por `OperatingSystem.Is…()`.
 
 ---
+
+### Miniaturas das galerias (Filtros, Efeitos, Cor)
+
+As miniaturas de `EffectPreviews.Get(chave)` (efeito do catálogo, `preset:<id>`, `flt:<id>`, `vfx:<id>`) vêm de `resources/previews/*.jpg`, embutidas na `Presentation` (`LogicalName` `previews/<chave>.jpg`, nome por `EffectPreviews.ResourceName`). Cada JPEG (160×100) é um quadro de vídeo real passado pelo `EffectProcessor` com os mesmos parâmetros de demonstração das miniaturas sintéticas; se faltar o arquivo, a miniatura sintética é gerada em código. Para regenerar depois de criar ou alterar um efeito, filtro ou predefinição (precisa de `depsfmpeg` e de uma pasta com `Praia.mp4`, `Leitura.mp4`, `Casa.mp4` e `Floresta Amazônica.mp4`):
+
+```powershell
+$env:MED_GERAR_MINIATURAS = '1'; $env:MED_VIDEOS_DEMO = 'C:\Videos\Demo'
+dotnet test tests/MeuEditorDeVideo.IntegrationTests --filter "FullyQualifiedName~GeradorDeMiniaturas"
+```
+
+`resources/previews/sem-miniatura.txt` lista as chaves que ficaram com a miniatura sintética (dependem de modelo de IA, de outra mídia ou de animação no tempo). Nada disso toca no `.med`.
 
 ## Diferenças em relação ao plano
 

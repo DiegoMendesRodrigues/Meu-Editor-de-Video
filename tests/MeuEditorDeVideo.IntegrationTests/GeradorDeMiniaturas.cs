@@ -1,0 +1,144 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Diagnostics;
+using System.IO;
+using MeuEditorDeVideo.Core.Media;
+using MeuEditorDeVideo.Domain.Effects;
+using MeuEditorDeVideo.Domain.Model;
+using MeuEditorDeVideo.Presentation.Media;
+using MeuEditorDeVideo.Presentation.ViewModels.Inspector;
+using SkiaSharp;
+
+namespace MeuEditorDeVideo.IntegrationTests;
+
+/// <summary>
+/// Gera as miniaturas reais das galerias Filtros, Efeitos e Cor (<c>resources/previews/*.jpg</c>): extrai um quadro de um
+/// vídeo de demonstração com o ffmpeg de <c>deps\</c> e o passa pelo pipeline do app (<see cref="EffectPreviews.Render"/>,
+/// o mesmo <c>EffectProcessor</c> e os mesmos parâmetros de demonstração das miniaturas sintéticas). Não roda sozinho:
+/// <c>MED_GERAR_MINIATURAS=1</c> e <c>MED_VIDEOS_DEMO=&lt;pasta com Praia.mp4, Leitura.mp4, Casa.mp4, Floresta Amazônica.mp4&gt;</c>.
+/// Os arquivos gerados são embutidos no app (ver <c>MeuEditorDeVideo.Presentation.csproj</c>); sem eles vale a miniatura sintética.
+/// </summary>
+public sealed class GeradorDeMiniaturas
+{
+    private sealed record Quadro(string Video, double Segundos);
+
+    // Quadros-base escolhidos a dedo: cor viva e boa luz (Praia) para filtros e cor; rosto e estantes (Leitura) para os efeitos.
+    private static readonly Quadro Cor = new("Praia.mp4", 40);
+    private static readonly Quadro Rosto = new("Leitura.mp4", 3);
+    private static readonly Quadro Casa = new("Casa.mp4", 4);
+    private static readonly Quadro Mata = new("Floresta Amazônica.mp4", 5);
+
+    [Fact]
+    public void Gera_as_miniaturas_das_galerias()
+    {
+        if (Environment.GetEnvironmentVariable("MED_GERAR_MINIATURAS") is not ("1" or "true")) return;
+        var ffmpeg = FFmpegLocator.Find() ?? throw new InvalidOperationException(FFmpegLocator.Message);
+        var videos = Environment.GetEnvironmentVariable("MED_VIDEOS_DEMO") ?? throw new InvalidOperationException("Defina MED_VIDEOS_DEMO.");
+        var saida = Path.Combine(RaizDoRepositorio(), "resources", "previews");
+        Directory.CreateDirectory(saida);
+
+        var bases = new Dictionary<Quadro, BgraImage>();
+        BgraImage Base(Quadro q) => bases.TryGetValue(q, out var b) ? b : bases[q] = Extrair(ffmpeg, Path.Combine(videos, q.Video), q.Segundos);
+
+        var chaves = new List<(string Key, Quadro Quadro)>();
+        foreach (var d in EffectCatalog.All.Where(d => d.Category != EffectCategory.Audio))
+        {
+            var quadro = d.Type switch
+            {
+                EffectCatalog.ChromaKey or EffectCatalog.EdgeRefine => Mata,
+                EffectCatalog.Lens => Casa,
+                _ => d.Category == EffectCategory.Color ? Cor : Rosto,
+            };
+            chaves.Add((d.Type, quadro));
+        }
+        chaves.AddRange(ColorPresets.All.Select(p => (p.PreviewKey, Cor)));
+        chaves.AddRange(FilterPresets.All.Select(p => (p.Key, Cor)));
+        chaves.AddRange(VideoEffectPresets.All.Select(p => (p.Key, Rosto)));
+
+        var geradas = 0;
+        var semEfeito = new List<string>();
+        foreach (var (key, quadro) in chaves)
+        {
+            var arquivo = Path.Combine(saida, Path.GetFileName(EffectPreviews.ResourceName(key)));
+            var baseImg = Base(quadro);
+            var img = EffectPreviews.Render(key, baseImg, baseImg, DemoSobreVideo(key, baseImg));
+            // Sem diferença do quadro-base (ex.: efeito que depende de modelo de IA ou de análise): mantém o fallback sintético.
+            if (img is null || img.Pixels.AsSpan().SequenceEqual(baseImg.Pixels))
+            {
+                semEfeito.Add(key);
+                if (File.Exists(arquivo)) File.Delete(arquivo);
+                continue;
+            }
+            Salvar(img, arquivo);
+            geradas++;
+        }
+        File.WriteAllLines(Path.Combine(saida, "sem-miniatura.txt"), semEfeito);
+        Assert.True(geradas > 0);
+    }
+
+    /// <summary>
+    /// Num quadro real não há fundo verde puro: o chroma key remove o verde da própria mata (cor média, com tolerância), e o
+    /// refinar bordas age sobre essa transparência. Demais chaves usam a demonstração padrão do app.
+    /// </summary>
+    private static IReadOnlyList<EffectInstance>? DemoSobreVideo(string key, BgraImage quadro)
+    {
+        if (key is not (EffectCatalog.ChromaKey or EffectCatalog.EdgeRefine)) return null;
+        // Cor média dos pixels em que o verde predomina, realçada (a média de uma mata escura quase não tem croma).
+        double b = 0, g = 0, r = 0, count = 0;
+        for (var i = 0; i < quadro.Pixels.Length; i += 4)
+        {
+            if (quadro.Pixels[i + 1] <= quadro.Pixels[i + 2] || quadro.Pixels[i + 1] <= quadro.Pixels[i]) continue;
+            b += quadro.Pixels[i]; g += quadro.Pixels[i + 1]; r += quadro.Pixels[i + 2]; count++;
+        }
+        var n = Math.Max(1, count) * 255.0;
+        (r, g, b) = (Math.Min(1, r / n * 0.8), Math.Min(1, g / n * 1.6), Math.Min(1, b / n * 0.8));
+        var chroma = EffectCatalog.Create(EffectCatalog.ChromaKey);
+        chroma = EffectCatalog.WithValue(chroma, "preset", 2);
+        chroma = EffectCatalog.WithColor(chroma, "keyColor", r, g, b);
+        chroma = EffectCatalog.WithValue(chroma, "tolerance", 82);
+        return key == EffectCatalog.ChromaKey
+            ? [chroma]
+            : [chroma, EffectCatalog.WithValue(EffectCatalog.WithValue(EffectCatalog.Create(EffectCatalog.EdgeRefine), "choke", 2), "feather", 4)];
+    }
+
+    private static BgraImage Extrair(string ffmpeg, string video, double segundos)
+    {
+        var png = Path.Combine(Path.GetTempPath(), "med-miniatura-" + Guid.NewGuid().ToString("N") + ".png");
+        try
+        {
+            var info = new ProcessStartInfo(ffmpeg) { RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+            foreach (var a in new[]
+            {
+                "-v", "error", "-y", "-ss", segundos.ToString(System.Globalization.CultureInfo.InvariantCulture), "-i", video, "-frames:v", "1",
+                "-vf", $"scale={EffectPreviews.Width}:{EffectPreviews.Height}:force_original_aspect_ratio=increase:flags=lanczos,crop={EffectPreviews.Width}:{EffectPreviews.Height}", png,
+            }) info.ArgumentList.Add(a);
+            using var p = Process.Start(info)!;
+            var erro = p.StandardError.ReadToEnd();
+            p.WaitForExit();
+            Assert.True(p.ExitCode == 0 && File.Exists(png), erro);
+            using var bitmap = SKBitmap.Decode(png);
+            using var bgra = bitmap.Copy(SKColorType.Bgra8888);
+            return new BgraImage(bgra.Width, bgra.Height, bgra.Bytes);
+        }
+        finally
+        {
+            if (File.Exists(png)) File.Delete(png);
+        }
+    }
+
+    private static void Salvar(BgraImage img, string arquivo)
+    {
+        var info = new SKImageInfo(img.Width, img.Height, SKColorType.Bgra8888, SKAlphaType.Opaque);
+        using var bitmap = new SKBitmap(info);
+        System.Runtime.InteropServices.Marshal.Copy(img.Pixels, 0, bitmap.GetPixels(), img.Pixels.Length);
+        using var data = SKImage.FromBitmap(bitmap).Encode(SKEncodedImageFormat.Jpeg, 88);
+        using var fs = File.Create(arquivo);
+        data.SaveTo(fs);
+    }
+
+    private static string RaizDoRepositorio()
+    {
+        for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+            if (File.Exists(Path.Combine(dir.FullName, "MeuEditorDeVideo.sln"))) return dir.FullName;
+        throw new DirectoryNotFoundException("Raiz do repositório não encontrada.");
+    }
+}

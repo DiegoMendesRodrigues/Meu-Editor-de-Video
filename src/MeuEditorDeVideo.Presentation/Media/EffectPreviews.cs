@@ -1,4 +1,4 @@
-﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Collections.Concurrent;
 using System.Globalization;
 using MeuEditorDeVideo.Presentation.ViewModels.Inspector;
@@ -6,6 +6,7 @@ using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.ImageEngine.Effects;
+using SkiaSharp;
 
 namespace MeuEditorDeVideo.Presentation.Media;
 
@@ -13,6 +14,10 @@ namespace MeuEditorDeVideo.Presentation.Media;
 /// Miniaturas dos efeitos e predefinições de cor: uma cena de praia com uma pessoa, gerada em código, passa pelo próprio
 /// <see cref="EffectProcessor"/>, então a miniatura mostra o que o efeito realmente faz (os efeitos animados são
 /// mostrados num instante em que aparecem bem). Geradas uma vez e mantidas em cache.
+/// <para>
+/// Se houver uma imagem pronta embutida (<c>resources/previews</c>, gerada pelo próprio pipeline sobre quadros de vídeo
+/// reais pelo teste <c>GeradorDeMiniaturas</c>), ela é usada; faltando, vale a miniatura sintética deste arquivo.
+/// </para>
 /// </summary>
 public static class EffectPreviews
 {
@@ -24,19 +29,52 @@ public static class EffectPreviews
     private static readonly Lazy<BgraImage> FilterSample = new(CreateFilterSample);
 
     /// <summary>Miniatura de um tipo de efeito do catálogo, de uma predefinição de cor ("preset:id") ou de um efeito pronto ("vfx:id"); null se desconhecido.</summary>
-    public static BgraImage? Get(string? key) => key is null ? null : Cache.GetOrAdd(key, Create);
+    public static BgraImage? Get(string? key) => key is null ? null : Cache.GetOrAdd(key, k => FromResource(k) ?? Render(k));
 
-    private static BgraImage? Create(string key)
+    /// <summary>Nome do recurso embutido de uma chave de miniatura (dois-pontos e demais caracteres inválidos viram "_").</summary>
+    public static string ResourceName(string key) =>
+        "previews/" + string.Concat(key.Select(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '-' ? c : '_')) + ".jpg";
+
+    private static BgraImage? FromResource(string key)
+    {
+        try
+        {
+            using var stream = typeof(EffectPreviews).Assembly.GetManifestResourceStream(ResourceName(key));
+            if (stream is null) return null;
+            using var bitmap = SKBitmap.Decode(stream);
+            if (bitmap is null || bitmap.Width <= 0 || bitmap.Height <= 0) return null;
+            using var bgra = bitmap.Copy(SKColorType.Bgra8888);
+            return bgra is null ? null : new BgraImage(bgra.Width, bgra.Height, bgra.Bytes);
+        }
+        catch (Exception ex) when (ex is IOException or InvalidOperationException or ArgumentException)
+        {
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// Aplica o efeito/predefinição da chave a um quadro-base (parâmetros e instante de demonstração do app) pelo pipeline real.
+    /// Sem quadros, usa as cenas sintéticas. Null se a chave é desconhecida.
+    /// </summary>
+    public static BgraImage? Render(string key, BgraImage? sample = null, BgraImage? filterSample = null,
+        IReadOnlyList<EffectInstance>? demoEffects = null)
+    {
+        var effectBase = sample ?? Sample.Value;
+        var filterBase = filterSample ?? sample ?? FilterSample.Value;
+        return Create(key, effectBase, filterBase, demoEffects);
+    }
+
+    private static BgraImage? Create(string key, BgraImage sampleImage, BgraImage filterImage, IReadOnlyList<EffectInstance>? demoEffects)
     {
         if (FilterPresets.Find(key) is { } filter)
         {
             try
             {
-                return ToBitmap(EffectProcessor.Apply(FilterSample.Value, filter.Build(), new EffectContext(0.3, 0)).Image);
+                return ToBitmap(EffectProcessor.Apply(filterImage, filter.Build(), new EffectContext(0.3, 0)).Image);
             }
             catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IndexOutOfRangeException)
             {
-                return ToBitmap(FilterSample.Value);
+                return ToBitmap(filterImage);
             }
         }
         var time = 1.2;
@@ -47,26 +85,26 @@ public static class EffectPreviews
             effects = preset.Build();
             time = preset.PreviewTime;
         }
-        else effects = Demo(key);
+        else effects = demoEffects ?? Demo(key);
         if (effects is null) return null;
         try
         {
             var ctx = new EffectContext(0.3, (long)(time * 30), time, VideoEffectPresets.PreviewDuration);
-            var (image, alpha) = EffectProcessor.Apply(Sample.Value, effects, ctx);
+            var (image, alpha) = EffectProcessor.Apply(sampleImage, effects, ctx);
             // Movimento (tremidos, pulsos): sobrepõe instantes vizinhos, como um rastro, para a miniatura parada mostrá-lo.
             if (VideoEffectPresets.Find(key) is { Motion: true })
             {
                 for (var k = 1; k <= 2; k++)
                 {
                     var later = ctx with { ClipTime = time + k * 0.07, Frame = ctx.Frame + k * 2 };
-                    image = EffectProcessor.Mix(image, EffectProcessor.Apply(Sample.Value, effects, later).Image, 1.0 / (k + 1));
+                    image = EffectProcessor.Mix(image, EffectProcessor.Apply(sampleImage, effects, later).Image, 1.0 / (k + 1));
                 }
             }
             return ToBitmap(alpha ? OverChecker(image) : image);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or IndexOutOfRangeException)
         {
-            return ToBitmap(Sample.Value);
+            return ToBitmap(sampleImage);
         }
     }
 
@@ -90,6 +128,7 @@ public static class EffectPreviews
             EffectCatalog.Pixelate => With(e, ("size", 26)),
             EffectCatalog.Noise => With(e, ("amount", 60)),
             EffectCatalog.Posterize => With(e, ("levels", 4)),
+            EffectCatalog.Lens => With(e, ("distortion", 70), ("zoom", 12)),
             _ => e,
         };
         // Refinar bordas só faz sentido sobre uma transparência: demonstra depois do chroma key.

@@ -20,4 +20,8 @@
     <ProjectReference Include="..\MeuEditorDeVideo.RenderingEngine\MeuEditorDeVideo.RenderingEngine.csproj" />
     <ProjectReference Include="..\MeuEditorDeVideo.ModelDownloads\MeuEditorDeVideo.ModelDownloads.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Miniaturas reais de filtros/efeitos/cor, geradas pelo pipeline do app (teste GeradorDeMiniaturas); ver EffectPreviews. -->
+    <EmbeddedResource Include="..\..\resources\previews\*.jpg" LogicalName="previews/%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>
