@@ -20,9 +20,9 @@ jobs:
           - os: ubuntu-22.04
             rid: linux-x64
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -35,7 +35,7 @@ jobs:
           sudo apt-get install -y libfontconfig1 libfreetype6 libx11-6 libice6 libsm6 libgl1 libasound2 libpulse0 libva2 libva-drm2 libva-x11-2 libgtk-3-0 libxkbcommon0 libxtst6 libxt6 libinput10 libwayland-client0 libdrm2 libgomp1 libatomic1 espeak-ng
 
       - name: Cache das dependências nativas
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: deps
           key: deps-${{ runner.os }}-${{ matrix.rid }}-${{ hashFiles('scripts/deps.lock.json') }}
@@ -59,7 +59,7 @@ jobs:
           MED_REQUIRE_FFMPEG: '1'
         run: dotnet test MeuEditorDeVideo.sln -c Release --no-build --logger trx --results-directory TestResults --blame-hang-timeout 10m --blame-hang-dump-type none
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-results-${{ matrix.rid }}
@@ -81,7 +81,7 @@ jobs:
         shell: pwsh
         run: ./scripts/ci/testar-instalador.ps1
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'push' && runner.os == 'Windows'
         with:
           name: instalador-${{ matrix.rid }}
@@ -123,7 +123,7 @@ jobs:
           IMAGEM: ubuntu:24.04
         run: ./scripts/ci/testar-deb-conteiner.sh
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: github.event_name == 'push' && runner.os == 'Linux' && vars.MED_DEB_MAINTAINER != ''
         with:
           name: pacote-deb-${{ matrix.rid }}
@@ -131,7 +131,7 @@ jobs:
             artifacts/linux/*.deb
             artifacts/linux/SHA256SUMS.txt
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() && github.event_name == 'push' }}
         with:
           name: teste-instalador-${{ matrix.rid }}
