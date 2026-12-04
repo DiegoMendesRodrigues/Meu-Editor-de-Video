@@ -478,8 +478,15 @@ public sealed partial class MediaLibraryViewModel : ObservableObject, IDisposabl
 
     public MediaItemViewModel? Find(Guid assetId) => _byId.GetValueOrDefault(assetId);
 
+    private int _disposed;
+
+    /// <summary>
+    /// Pode ser chamado mais de uma vez: o editor a descarta ao sair da página e o contêiner de serviços (que a criou como
+    /// transitória descartável) a descarta de novo ao encerrar o programa.
+    /// </summary>
     public void Dispose()
     {
+        if (Interlocked.Exchange(ref _disposed, 1) == 1) return;
         _projects.SessionChanged -= OnSessionChanged;
         _proxies.StatusChanged -= OnProxyStatusChanged;
         if (_session is not null) _session.History.Changed -= OnHistoryChanged;
