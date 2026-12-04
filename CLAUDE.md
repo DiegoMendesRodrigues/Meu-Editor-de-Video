@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 **Meu Editor de Vídeo** — non-linear video editor for Windows 11 x64, Linux x64 (Debian 12+, Ubuntu 22.04+), from one code base. Linux is validated by CI only (no local VM). C#/.NET 10, Avalonia 12 with the Fluent theme, MVVM via CommunityToolkit.Mvvm, DI via Microsoft.Extensions.Hosting. FFmpeg (via FFmpeg.AutoGen), ONNX Runtime (DirectML/CPU), Whisper.net, NAudio (WASAPI) / SDL3 audio, SkiaSharp + HarfBuzz text, OpenCvSharp. License GPL-3.0-or-later (`LICENSE.md`; the build copies it as `LICENSE.txt` next to the exe, and `build-installer.ps1` / `generate-notices.ps1` read it).
 
 - UI text, docs (`documentation/`), code comments, and commit messages are in **Portuguese (pt-BR)**.
+- `website/` (PHP site, 6 languages) is git-ignored and not part of the build; its notes are in `website/LEIA-ME.md`. Its Manual do usuário page shows the same `documentation/MANUAL_DO_USUARIO*.md` (copy them with `website/sincronizar-manual.ps1` after changing a manual).
 - Spec: `ESPECIFICACAO_TECNICA_E_FUNCIONAL.zip` (RF/RNF/CA ids referenced in code and comments).
 - Architecture reference: `documentation/DOCUMENTACAO_TECNICA.md`. It includes "Como estender" recipes for new effects, transitions, export templates, AI models, shortcuts, and `.med` migrations. Follow them.
 
@@ -20,6 +21,7 @@ dotnet test tests/MeuEditorDeVideo.UnitTests --filter "FullyQualifiedName~Recent
 dotnet test MeuEditorDeVideo.sln --filter "FullyQualifiedName~Architecture"
 dotnet test tests/MeuEditorDeVideo.MediaTests --filter "Categoria=Desempenho"
 dotnet run --project src/MeuEditorDeVideo.Desktop # exe: src/MeuEditorDeVideo.Desktop/bin/Debug/net10.0/MeuEditorDeVideo.exe
+$env:MED_GERAR_MINIATURAS=1; $env:MED_VIDEOS_DEMO="<folder with Praia.mp4, Leitura.mp4, Casa.mp4, Floresta Amazônica.mp4>"; dotnet test tests/MeuEditorDeVideo.IntegrationTests --filter "FullyQualifiedName~GeradorDeMiniaturas"   # regenerate resources/previews/*.jpg
 pwsh scripts/build-installer.ps1                  # publish + WiX MSI (installer/Msi) + Burn Setup.exe (installer/Bundle) into artifacts/installer
 pwsh scripts/build-msix.ps1                      # MSIX for the Microsoft Store into artifacts/store (-TestSign for a local install test); see documentation/MICROSOFT_STORE.md
 pwsh scripts/generate-notices.ps1                 # regenerate THIRD-PARTY-NOTICES.txt after any dependency change (GPL text comes from LICENSE.md)
@@ -89,6 +91,7 @@ Layered solution, 14 projects in `src/`. The layering is **enforced by NetArchTe
   - `KeyMapping` (`ToMed`/`ToAvalonia`) maps Avalonia keys and modifiers to `MedKey`/`MedModifiers` (Control to Control, Meta to Windows). Desktop tests simulate the main modifier with `Ui.Principal` (always Ctrl).
 - **Strings:** `Resources/Strings/{Common,Editor}.axaml` (`sys:String` keys like `Editor.NaoSalvo`). Theme brushes are `DynamicResource` keys `Med.*` (`Med.Text`, `Med.Background`, `Med.Panel`, `Med.Accent`, `Med.Danger`…), defined per `ThemeVariant` in `Themes/Palette.axaml`; `ThemeService` sets `RequestedThemeVariant`. Shared style classes (`med-panel`, `med-section-title`, `med-muted`, `med-accent`, `med-toolbar`, `med-icon`) are in `Themes/Styles.axaml`.
 - **Bindings are compiled** (`AvaloniaUseCompiledBindingsByDefault`): every view and `DataTemplate` needs `x:DataType`; a wrong path fails the build.
+- **Gallery thumbnails** (Filtros, Efeitos, Cor, and the Remover fundo picture in the IA tab): `Presentation/Media/EffectPreviews.cs` serves JPEGs from `resources/previews/` (embedded in `Presentation`, name from `EffectPreviews.ResourceName(key)`), made by running the real `EffectProcessor` over frames of real videos (`GeradorDeMiniaturas`, gated by `MED_GERAR_MINIATURAS=1`). A missing file falls back to the synthetic scene drawn in code. Regenerate after adding or changing an effect, filter or color preset; `resources/previews/sem-miniatura.txt` lists the keys that stay synthetic.
 - **Icons:** font `Med Icons` (`resources/fonts/MedIcons.ttf`, from Fluent UI System Icons, same codepoints as Segoe Fluent Icons). A new icon needs an entry in `resources/fonts/icones.json` and a rebuilt font (`scripts/build-icon-font.py`); `BaseTests` fails if a codepoint used in Desktop/Presentation code has no glyph.
 - **Title bar:** Avalonia draws its own title text when the client area is extended; `MainWindow.HideDrawnTitle` hides it (app styles don't reach that overlay).
 - **Styling:** don't apply broad selectors (e.g. every `Control`) just for margins; set `Margin` directly or use a class.

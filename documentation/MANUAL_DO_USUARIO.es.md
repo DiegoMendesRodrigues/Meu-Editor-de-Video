@@ -280,9 +280,9 @@ Para aplicar un efecto, seleccione el clip en la línea de tiempo y use las pest
 
 ![Biblioteca de transiciones junto al monitor y la línea de tiempo.](imagens/es/transicoes.jpg)
 
-La sección **Efectos** de la biblioteca muestra los efectos de vídeo listos como miniaturas, separados por categoría (elija la categoría en la lista encima de las miniaturas): **Tendencias**, **Aperturas**, **Cierres**, **Amor**, **Fiesta**, **Borde**, **Resaltar**, **Distorsión**, **Fallo digital**, **Parpadeo**, **Grunge**, **Lupa**, **Luz**, **Retro**, **Temblor**, **Diapositivas**, **Pantalla dividida**, **Temporizador**, **Visor** y **Utilidades** (desenfoque, nitidez, viñeta, chroma key y los demás efectos básicos). Cada miniatura muestra el efecto en una escena de playa con una persona; en los efectos de movimiento, como el **Temblor**, la miniatura superpone instantes cercanos para indicar el movimiento. Los efectos se animan con el tiempo del clip: las **Aperturas** revelan el vídeo al inicio del clip, los **Cierres** lo ocultan al final y el **Temporizador** sigue la duración del clip. Una vez aplicado, el efecto aparece en la pestaña **Efectos** de las propiedades, donde puede elegir el estilo, la intensidad, la velocidad, el color y otros ajustes.
+La sección **Efectos** de la biblioteca muestra los efectos de vídeo listos como miniaturas, separados por categoría (elija la categoría en la lista encima de las miniaturas): **Tendencias**, **Aperturas**, **Cierres**, **Amor**, **Fiesta**, **Borde**, **Resaltar**, **Distorsión**, **Fallo digital**, **Parpadeo**, **Grunge**, **Lupa**, **Luz**, **Retro**, **Temblor**, **Diapositivas**, **Pantalla dividida**, **Temporizador**, **Visor** y **Utilidades** (desenfoque, nitidez, viñeta, chroma key y los demás efectos básicos). Cada miniatura muestra el efecto aplicado a un fotograma de vídeo real; en los efectos de movimiento, como el **Temblor**, la miniatura superpone instantes cercanos para indicar el movimiento. Los efectos se animan con el tiempo del clip: las **Aperturas** revelan el vídeo al inicio del clip, los **Cierres** lo ocultan al final y el **Temporizador** sigue la duración del clip. Una vez aplicado, el efecto aparece en la pestaña **Efectos** de las propiedades, donde puede elegir el estilo, la intensidad, la velocidad, el color y otros ajustes.
 
-La sección **Filtros** de la biblioteca (junto a **Efectos**) ofrece looks listos que cambian de una vez el color, el ambiente y el estilo del vídeo o la imagen, sin ajustar cada parámetro. Elija la categoría en la lista encima de las miniaturas: **Básico**, **Destacados**, **Monocromo**, **Estilo de vida**, **Cinematográfico**, **Retro**, **Primavera**, **Interiores**, **Nocturno** y **Creativos**. Cada miniatura muestra el filtro aplicado a una escena colorida de playa con faro, velero y palmera. Seleccione el clip y haga doble clic en el filtro (o use **Aplicar al clip seleccionado**). El filtro está hecho de efectos comunes (ajustes de color, curvas, ruedas de color, viñeta, grano, brillo suave), que aparecen en la pestaña **Efectos** de las propiedades, donde puede ajustar o quitar cada uno.
+La sección **Filtros** de la biblioteca (junto a **Efectos**) ofrece looks listos que cambian de una vez el color, el ambiente y el estilo del vídeo o la imagen, sin ajustar cada parámetro. Elija la categoría en la lista encima de las miniaturas: **Básico**, **Destacados**, **Monocromo**, **Estilo de vida**, **Cinematográfico**, **Retro**, **Primavera**, **Interiores**, **Nocturno** y **Creativos**. Cada miniatura muestra el filtro aplicado a un fotograma de vídeo real de una playa. Seleccione el clip y haga doble clic en el filtro (o use **Aplicar al clip seleccionado**). El filtro está hecho de efectos comunes (ajustes de color, curvas, ruedas de color, viñeta, grano, brillo suave), que aparecen en la pestaña **Efectos** de las propiedades, donde puede ajustar o quitar cada uno.
 
 ### Pestaña Vídeo
 
@@ -324,7 +324,7 @@ Las transiciones disponibles son: Corte seco, Disolver, Fundido a negro, Zoom, D
 
 ![Efectos de vídeo por categoría en la biblioteca y la pestaña Efectos de las propiedades.](imagens/es/efeitos.jpg)
 
-La pestaña **Efectos** tiene dos partes. Arriba, una cuadrícula con una miniatura de cada efecto, que muestra el resultado en una escena de ejemplo: haga clic en una para añadir el efecto al clip. Abajo, la lista **Efectos aplicados**, en el orden en que se procesan. Cada efecto de la lista tiene controles deslizantes para los ajustes y los botones **Subir**, **Bajar** y **Quitar efecto**. La flecha a la izquierda del nombre muestra u oculta los ajustes. Haga doble clic en un control deslizante para volver al valor predeterminado. En los ajustes de color, una franja de color bajo el control muestra el efecto del valor (por ejemplo, de azul a naranja en la temperatura).
+La pestaña **Efectos** tiene dos partes. Arriba, una cuadrícula con una miniatura de cada efecto, que muestra el resultado en un fotograma de vídeo real: haga clic en una para añadir el efecto al clip. Abajo, la lista **Efectos aplicados**, en el orden en que se procesan. Cada efecto de la lista tiene controles deslizantes para los ajustes y los botones **Subir**, **Bajar** y **Quitar efecto**. La flecha a la izquierda del nombre muestra u oculta los ajustes. Haga doble clic en un control deslizante para volver al valor predeterminado. En los ajustes de color, una franja de color bajo el control muestra el efecto del valor (por ejemplo, de azul a naranja en la temperatura).
 
 Efectos visuales disponibles:
 
@@ -344,7 +344,7 @@ Las tarjetas de las opciones ya aplicadas al clip tienen el borde resaltado. Un 
 
 ![Panel Color con los ajustes del clip seleccionado.](imagens/es/cor.jpg)
 
-La pestaña **Color** empieza por los **Ajustes predefinidos**: Blanco y negro, Noir, Cine, Vívido, Cálido, Frío, Desvaído, Retro y Claro y luminoso. Haga clic en una miniatura para aplicar el estilo al clip. El ajuste entra en la lista de correcciones aplicadas como ajustes normales, que puede cambiar o quitar; **Deshacer** (Ctrl+Z) lo revierte todo de una vez.
+La pestaña **Color** empieza por los **Ajustes predefinidos**: Blanco y negro, Noir, Cine, Vívido, Cálido, Frío, Desvaído, Retro y Claro y luminoso. Haga clic en una miniatura, que muestra el estilo aplicado a un fotograma de vídeo real, para aplicar el estilo al clip. El ajuste entra en la lista de correcciones aplicadas como ajustes normales, que puede cambiar o quitar; **Deshacer** (Ctrl+Z) lo revierte todo de una vez.
 
 Debajo, en **Herramientas de color** (y en la sección **Color** de la biblioteca), están las herramientas de corrección de color:
 
@@ -499,7 +499,7 @@ El reconocimiento de voz (subtítulos) usa Silero VAD para encontrar los tramos 
 
 ![Pestaña Inteligencia artificial, con Eliminar fondo arriba.](imagens/es/remover-fundo.jpg)
 
-Separa a la persona del fondo y deja el fondo transparente, o lo sustituye por otra cosa. Úselo en la pestaña **IA**, con **Quitar fondo con IA**.
+Separa a la persona del fondo y deja el fondo transparente, o lo sustituye por otra cosa. Úselo en la pestaña **IA**, con **Quitar fondo con IA**. La imagen sobre el botón muestra el resultado: la persona recortada, sobre el damero que indica la transparencia.
 
 - **Nuevo fondo**: elija **Transparente**, **Color sólido**, **Desenfoque** o **Imagen o vídeo de la biblioteca**. En este último caso, elija el archivo en **Medio del fondo**.
 - **Mantener**: deje a la persona (primer plano) o el fondo, para quitar a la persona.

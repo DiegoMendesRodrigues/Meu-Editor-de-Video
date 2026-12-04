@@ -170,7 +170,7 @@ Step by step, silent installation, uninstalling and the development environment 
 src/        Desktop (Avalonia), Presentation (view models), Application, Domain, Core, Infrastructure, ModelDownloads and the engines
             (Project, Media, Timeline, Image, Audio, AI, Rendering)
 tests/      UnitTests, IntegrationTests, MediaTests, DesktopTests (+ Shared)
-resources/  export templates, transitions, effects, LUTs, fonts, AI model catalog and translations
+resources/  export templates, transitions, effects, LUTs, gallery thumbnails (previews), fonts, AI model catalog and translations
 scripts/    dependencies, third-party notices, installers, string extraction and offline check
 installer/  Msi/ (MSI), Bundle/ (Setup.exe) and Store/ (MSIX)
 documentation/

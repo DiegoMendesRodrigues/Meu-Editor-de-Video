@@ -280,9 +280,9 @@ To apply an effect, select the clip on the timeline and use the property tabs. Y
 
 ![Transition library next to the monitor and the timeline.](imagens/en/transicoes.jpg)
 
-The library's **Effects** section shows ready-made video effects as thumbnails, grouped by category (choose the category in the list above the thumbnails): **Trending**, **Openers**, **Endings**, **Love**, **Party**, **Border**, **Highlight**, **Distortion**, **Glitch**, **Flicker**, **Grunge**, **Magnifier**, **Light**, **Retro**, **Shake**, **Slides**, **Split screen**, **Timer**, **Viewfinder** and **Utilities** (blur, sharpen, vignette, chroma key and the other basic effects). Each thumbnail shows the effect on a beach scene with a person; for motion effects such as **Shake**, the thumbnail overlays nearby instants to suggest the movement. The effects are animated by the clip's time: **Openers** reveal the video at the start of the clip, **Endings** hide it at the end, and the **Timer** follows the clip's duration. Once applied, the effect appears in the **Effects** tab of the properties, where you choose the style, intensity, speed, color and other settings.
+The library's **Effects** section shows ready-made video effects as thumbnails, grouped by category (choose the category in the list above the thumbnails): **Trending**, **Openers**, **Endings**, **Love**, **Party**, **Border**, **Highlight**, **Distortion**, **Glitch**, **Flicker**, **Grunge**, **Magnifier**, **Light**, **Retro**, **Shake**, **Slides**, **Split screen**, **Timer**, **Viewfinder** and **Utilities** (blur, sharpen, vignette, chroma key and the other basic effects). Each thumbnail shows the effect applied to a real video frame; for motion effects such as **Shake**, the thumbnail overlays nearby instants to suggest the movement. The effects are animated by the clip's time: **Openers** reveal the video at the start of the clip, **Endings** hide it at the end, and the **Timer** follows the clip's duration. Once applied, the effect appears in the **Effects** tab of the properties, where you choose the style, intensity, speed, color and other settings.
 
-The library's **Filters** section (next to **Effects**) offers ready-made looks that change the color, mood and style of a video or image at once, without adjusting each setting. Choose the category in the list above the thumbnails: **Basic**, **Featured**, **Mono**, **Lifestyle**, **Cinematic**, **Retro**, **Spring**, **Indoor**, **Night** and **Creative**. Each thumbnail shows the filter applied to a colorful beach scene with a lighthouse, a sailboat and a palm tree. Select the clip and double-click the filter (or use **Apply to selected clip**). A filter is made of regular effects (color adjustments, curves, color wheels, vignette, grain, soft glow), which appear in the **Effects** tab of the properties, where you can adjust or remove each one.
+The library's **Filters** section (next to **Effects**) offers ready-made looks that change the color, mood and style of a video or image at once, without adjusting each setting. Choose the category in the list above the thumbnails: **Basic**, **Featured**, **Mono**, **Lifestyle**, **Cinematic**, **Retro**, **Spring**, **Indoor**, **Night** and **Creative**. Each thumbnail shows the filter applied to a real video frame of a beach. Select the clip and double-click the filter (or use **Apply to selected clip**). A filter is made of regular effects (color adjustments, curves, color wheels, vignette, grain, soft glow), which appear in the **Effects** tab of the properties, where you can adjust or remove each one.
 
 ### Video tab
 
@@ -324,7 +324,7 @@ The available transitions are: Hard cut, Dissolve, Fade to black and back, Zoom,
 
 ![Video effects by category in the library and the Effects tab of the properties.](imagens/en/efeitos.jpg)
 
-The **Effects** tab has two parts. At the top, a grid with a thumbnail of each effect, showing the result on a sample scene: click one to add the effect to the clip. At the bottom, the **Applied effects** list, in the order in which the effects are processed. Each effect in the list has sliders for its settings, and the **Move up**, **Move down** and **Remove effect** buttons. The arrow to the left of the name shows or hides the settings. Double-click a slider to return to the default value. In color settings, a colored strip under the slider shows the effect of the value (for example, blue to orange for temperature).
+The **Effects** tab has two parts. At the top, a grid with a thumbnail of each effect, showing the result on a real video frame: click one to add the effect to the clip. At the bottom, the **Applied effects** list, in the order in which the effects are processed. Each effect in the list has sliders for its settings, and the **Move up**, **Move down** and **Remove effect** buttons. The arrow to the left of the name shows or hides the settings. Double-click a slider to return to the default value. In color settings, a colored strip under the slider shows the effect of the value (for example, blue to orange for temperature).
 
 Available visual effects:
 
@@ -344,7 +344,7 @@ The cards of options already applied to the clip have a highlighted border. Doub
 
 ![Color panel with the settings of the selected clip.](imagens/en/cor.jpg)
 
-The **Color** tab starts with the **Presets**: Black and white, Noir, Cinema, Vivid, Warm, Cool, Faded, Retro and Light and airy. Click a thumbnail to apply the style to the clip. The preset enters the list of applied corrections as regular adjustments, which you can change or remove; **Undo** (Ctrl+Z) reverts everything at once.
+The **Color** tab starts with the **Presets**: Black and white, Noir, Cinema, Vivid, Warm, Cool, Faded, Retro and Light and airy. Click a thumbnail, which shows the style applied to a real video frame, to apply the style to the clip. The preset enters the list of applied corrections as regular adjustments, which you can change or remove; **Undo** (Ctrl+Z) reverts everything at once.
 
 Below, in **Color tools** (and in the **Color** section of the library), are the color correction tools:
 
@@ -499,7 +499,7 @@ Speech recognition (subtitles) uses Silero VAD to find the parts with speech. Wh
 
 ![Artificial intelligence tab, with Remove background at the top.](imagens/en/remover-fundo.jpg)
 
-Separates the person from the background and makes the background transparent, or replaces it with something else. Use it in the **AI** tab, with **Remove background with AI**.
+Separates the person from the background and makes the background transparent, or replaces it with something else. Use it in the **AI** tab, with **Remove background with AI**. The image above the button shows the result: the person cut out, over the checkerboard that stands for transparency.
 
 - **New background**: choose **Transparent**, **Solid color**, **Blur** or **Image or video from the library**. In the last case, choose the file in **Background media**.
 - **Keep**: keep the person (foreground) or the background, to remove the person.

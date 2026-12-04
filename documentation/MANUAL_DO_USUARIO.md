@@ -280,9 +280,9 @@ Para aplicar um efeito, selecione o clipe na linha do tempo e use as abas das pr
 
 ![Biblioteca de transições ao lado do monitor e da linha do tempo.](imagens/pt-BR/transicoes.jpg)
 
-A seção **Efeitos** da biblioteca mostra os efeitos de vídeo prontos em miniaturas, separados por categoria (escolha a categoria na lista acima das miniaturas): **Tendências**, **Aberturas**, **Encerramentos**, **Amor**, **Festa**, **Borda**, **Destaque**, **Distorção**, **Falha digital**, **Cintilação**, **Grunge**, **Lupa**, **Luz**, **Retrô**, **Tremido**, **Slides**, **Tela dividida**, **Temporizador**, **Visor** e **Utilitários** (desfoque, nitidez, vinheta, chroma key e os outros efeitos básicos). Cada miniatura mostra o efeito numa cena de praia com uma pessoa; nos efeitos de movimento, como o **Tremido**, a miniatura sobrepõe instantes vizinhos para indicar o movimento. Os efeitos são animados pelo tempo do clipe: as **Aberturas** revelam o vídeo no início do clipe, os **Encerramentos** o escondem no fim e o **Temporizador** acompanha a duração do clipe. Depois de aplicado, o efeito aparece na aba **Efeitos** das propriedades, onde você escolhe o estilo, a intensidade, a velocidade, a cor e outros ajustes.
+A seção **Efeitos** da biblioteca mostra os efeitos de vídeo prontos em miniaturas, separados por categoria (escolha a categoria na lista acima das miniaturas): **Tendências**, **Aberturas**, **Encerramentos**, **Amor**, **Festa**, **Borda**, **Destaque**, **Distorção**, **Falha digital**, **Cintilação**, **Grunge**, **Lupa**, **Luz**, **Retrô**, **Tremido**, **Slides**, **Tela dividida**, **Temporizador**, **Visor** e **Utilitários** (desfoque, nitidez, vinheta, chroma key e os outros efeitos básicos). Cada miniatura mostra o efeito aplicado a um quadro de vídeo real; nos efeitos de movimento, como o **Tremido**, a miniatura sobrepõe instantes vizinhos para indicar o movimento. Os efeitos são animados pelo tempo do clipe: as **Aberturas** revelam o vídeo no início do clipe, os **Encerramentos** o escondem no fim e o **Temporizador** acompanha a duração do clipe. Depois de aplicado, o efeito aparece na aba **Efeitos** das propriedades, onde você escolhe o estilo, a intensidade, a velocidade, a cor e outros ajustes.
 
-A seção **Filtros** da biblioteca (ao lado de **Efeitos**) traz looks prontos que mudam de uma vez a cor, o clima e o estilo do vídeo ou da imagem, sem ajustar cada parâmetro. Escolha a categoria na lista acima das miniaturas: **Básico**, **Destaques**, **Monocromático**, **Estilo de vida**, **Cinematográfico**, **Retrô**, **Primavera**, **Ambientes internos**, **Noturno** e **Criativos**. Cada miniatura mostra o filtro aplicado numa cena colorida de praia com farol, veleiro e palmeira. Selecione o clipe e clique duas vezes no filtro (ou use **Aplicar ao clipe selecionado**). O filtro é feito de efeitos comuns (ajustes de cor, curvas, rodas de cor, vinheta, granulado, brilho suave), que aparecem na aba **Efeitos** das propriedades: lá você ajusta ou remove cada um.
+A seção **Filtros** da biblioteca (ao lado de **Efeitos**) traz looks prontos que mudam de uma vez a cor, o clima e o estilo do vídeo ou da imagem, sem ajustar cada parâmetro. Escolha a categoria na lista acima das miniaturas: **Básico**, **Destaques**, **Monocromático**, **Estilo de vida**, **Cinematográfico**, **Retrô**, **Primavera**, **Ambientes internos**, **Noturno** e **Criativos**. Cada miniatura mostra o filtro aplicado a um quadro de vídeo real de uma praia. Selecione o clipe e clique duas vezes no filtro (ou use **Aplicar ao clipe selecionado**). O filtro é feito de efeitos comuns (ajustes de cor, curvas, rodas de cor, vinheta, granulado, brilho suave), que aparecem na aba **Efeitos** das propriedades: lá você ajusta ou remove cada um.
 
 ### Aba Vídeo
 
@@ -324,7 +324,7 @@ As transições disponíveis são: Corte seco, Dissolver, Escurecer e clarear (f
 
 ![Efeitos de vídeo por categoria na biblioteca e a aba Efeitos das propriedades.](imagens/pt-BR/efeitos.jpg)
 
-A aba **Efeitos** tem duas partes. Em cima, uma grade com uma miniatura de cada efeito, que mostra o resultado numa cena de exemplo: clique numa delas para adicionar o efeito ao clipe. Embaixo, a lista **Efeitos aplicados**, na ordem em que os efeitos são processados. Cada efeito da lista tem controles deslizantes para os ajustes, e os botões **Mover para cima**, **Mover para baixo** e **Remover efeito**. A seta à esquerda do nome mostra ou oculta os ajustes. Dê um duplo clique num controle deslizante para voltar ao valor padrão. Nos ajustes de cor, uma faixa colorida sob o controle mostra o efeito do valor (por exemplo, azul a laranja na temperatura).
+A aba **Efeitos** tem duas partes. Em cima, uma grade com uma miniatura de cada efeito, que mostra o resultado num quadro de vídeo real: clique numa delas para adicionar o efeito ao clipe. Embaixo, a lista **Efeitos aplicados**, na ordem em que os efeitos são processados. Cada efeito da lista tem controles deslizantes para os ajustes, e os botões **Mover para cima**, **Mover para baixo** e **Remover efeito**. A seta à esquerda do nome mostra ou oculta os ajustes. Dê um duplo clique num controle deslizante para voltar ao valor padrão. Nos ajustes de cor, uma faixa colorida sob o controle mostra o efeito do valor (por exemplo, azul a laranja na temperatura).
 
 Efeitos visuais disponíveis:
 
@@ -344,7 +344,7 @@ Os cartões das opções já aplicadas ao clipe ficam com a borda em destaque. U
 
 ![Painel Cor com os ajustes do clipe selecionado.](imagens/pt-BR/cor.jpg)
 
-A aba **Cor** começa pelas **Predefinições**: Preto e branco, Noir, Cinema, Vívido, Quente, Frio, Desbotado, Retrô e Claro e arejado. Clique numa miniatura para aplicar o estilo ao clipe. A predefinição entra na lista de correções aplicadas como ajustes comuns, que você pode alterar ou remover; **Desfazer** (Ctrl+Z) volta tudo de uma vez.
+A aba **Cor** começa pelas **Predefinições**: Preto e branco, Noir, Cinema, Vívido, Quente, Frio, Desbotado, Retrô e Claro e arejado. Clique numa miniatura, que mostra o estilo aplicado a um quadro de vídeo real, para aplicar o estilo ao clipe. A predefinição entra na lista de correções aplicadas como ajustes comuns, que você pode alterar ou remover; **Desfazer** (Ctrl+Z) volta tudo de uma vez.
 
 Abaixo, em **Ferramentas de cor** (e na seção **Cor** da biblioteca), ficam as ferramentas de correção de cor:
 
@@ -499,7 +499,7 @@ O reconhecimento de fala (legendas) usa o Silero VAD para encontrar os trechos c
 
 ![Aba Inteligência artificial, com Remover fundo no topo.](imagens/pt-BR/remover-fundo.jpg)
 
-Separa a pessoa do fundo e deixa o fundo transparente, ou o substitui por outra coisa. Use na aba **IA**, com **Remover fundo com IA**.
+Separa a pessoa do fundo e deixa o fundo transparente, ou o substitui por outra coisa. Use na aba **IA**, com **Remover fundo com IA**. A imagem acima do botão mostra o resultado: a pessoa recortada, sobre o xadrez que indica a transparência.
 
 - **Novo fundo**: escolha **Transparente**, **Cor sólida**, **Desfoque** ou **Imagem ou vídeo da biblioteca**. Neste último caso, escolha o arquivo em **Mídia do fundo**.
 - **Manter**: deixe a pessoa (primeiro plano) ou o fundo, para remover a pessoa.
