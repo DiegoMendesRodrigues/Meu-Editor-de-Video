@@ -142,7 +142,18 @@ public sealed class PreviewEngine : IDisposable
     {
         _snapshot = snapshot;
         lock (_gate) _forceRender = true;
-        _renderSignal.Set();
+        Signal();
+    }
+
+    /// <summary>
+    /// Acorda a thread de renderização. Depois do <see cref="Dispose"/> não faz nada: tarefas que terminam tarde (como a
+    /// avaliação do hardware, que roda em segundo plano) ainda chamam o motor e antes quebravam com ObjectDisposedException.
+    /// </summary>
+    private void Signal()
+    {
+        if (_disposed) return;
+        try { _renderSignal.Set(); }
+        catch (ObjectDisposedException) { /* descartado entre a verificação e o Set */ }
     }
 
     /// <summary>Resolução da pré-visualização (RF: redução de resolução durante a edição).</summary>
@@ -155,7 +166,7 @@ public sealed class PreviewEngine : IDisposable
             _height = Math.Max(16, height);
             _forceRender = true;
         }
-        _renderSignal.Set();
+        Signal();
     }
 
     /// <summary>Comparação antes/depois dos efeitos e da correção de cor (RF101).</summary>
@@ -167,7 +178,7 @@ public sealed class PreviewEngine : IDisposable
             if (_compareMode == value) return;
             _compareMode = value;
             lock (_gate) _forceRender = true;
-            _renderSignal.Set();
+            Signal();
         }
     }
 
@@ -184,7 +195,7 @@ public sealed class PreviewEngine : IDisposable
             Volatile.Write(ref _compareSplit, value);
             if (!_compareMode) return;
             lock (_gate) _forceRender = true;
-            _renderSignal.Set();
+            Signal();
         }
     }
 
@@ -199,7 +210,7 @@ public sealed class PreviewEngine : IDisposable
             _recreateVideoSource = true;
             _forceRender = true;
         }
-        _renderSignal.Set();
+        Signal();
     }
 
     /// <summary>Pede o quadro de um instante (cursor parado, arraste na régua). Pedidos antigos são descartados.</summary>
@@ -211,7 +222,7 @@ public sealed class PreviewEngine : IDisposable
             return;
         }
         lock (_gate) _pendingTime = time;
-        _renderSignal.Set();
+        Signal();
     }
 
     public void Play(MediaTime from)
@@ -244,7 +255,7 @@ public sealed class PreviewEngine : IDisposable
             _clockBase = _output.PlayedSeconds;
             _clockRunning = true;
         }
-        _renderSignal.Set();
+        Signal();
     }
 
     /// <summary>Pausa e devolve o instante em que parou.</summary>
@@ -258,7 +269,7 @@ public sealed class PreviewEngine : IDisposable
             _pendingTime = _snapshot?.FrameRate.SnapToFrame(at) ?? at;
             _playFrom = _pendingTime.Value;
         }
-        _renderSignal.Set();
+        Signal();
         return _pendingTime ?? at;
     }
 
@@ -282,7 +293,7 @@ public sealed class PreviewEngine : IDisposable
     {
         var tcs = new TaskCompletionSource<BgraImage?>(TaskCreationOptions.RunContinuationsAsynchronously);
         lock (_gate) _captures.Enqueue((time, width, height, tcs));
-        _renderSignal.Set();
+        Signal();
         return tcs.Task;
     }
 

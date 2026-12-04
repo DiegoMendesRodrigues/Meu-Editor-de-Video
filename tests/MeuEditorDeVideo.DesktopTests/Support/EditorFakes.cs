@@ -38,13 +38,6 @@ internal sealed class EditorFixture : IDisposable
     public void Dispose()
     {
         Editor.OnNavigatedFrom();
-        try
-        {
-            _base.Dispose();
-        }
-        catch (ObjectDisposedException)
-        {
-            // A biblioteca de mídias já foi liberada por OnNavigatedFrom e o host a libera de novo.
-        }
+        _base.Dispose();
     }
 }

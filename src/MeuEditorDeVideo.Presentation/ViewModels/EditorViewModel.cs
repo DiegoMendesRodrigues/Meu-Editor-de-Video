@@ -213,7 +213,9 @@ public sealed partial class EditorViewModel(
 
     public override void OnNavigatedTo()
     {
-        Library = Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService<MediaLibraryViewModel>(services);
+        // Criada fora do contêiner: se ele a criasse (transitória descartável), guardaria uma referência a cada volta ao editor
+        // até o fim do programa. Quem a descarta é o OnNavigatedFrom.
+        Library = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<MediaLibraryViewModel>(services);
         Library.Filter = FilterFor(SelectedSection);
         Timeline = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<TimelineViewModel>(services, Library);
         Preview = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<PreviewViewModel>(services, Timeline);

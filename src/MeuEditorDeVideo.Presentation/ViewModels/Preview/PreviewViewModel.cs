@@ -169,6 +169,7 @@ public sealed partial class PreviewViewModel : ObservableObject, IDisposable
             // A primeira detecção testa os codificadores: fora da thread da interface.
             var hardware = _hardware;
             var info = await Task.Run(() => hardware.Get());
+            if (Volatile.Read(ref _disposed) != 0) return; // a página foi fechada enquanto o hardware era detectado
             _profile = PerformanceAdvisor.Evaluate(info, settings.Width, settings.Height);
         }
         catch (Exception ex)
@@ -471,8 +472,11 @@ public sealed partial class PreviewViewModel : ObservableObject, IDisposable
         }
     }
 
+    private int _disposed;
+
     public void Dispose()
     {
+        if (Interlocked.Exchange(ref _disposed, 1) == 1) return;
         _dispatcher.Rendering -= OnRendering;
         _engine.FrameReady -= OnFrameReady;
         _engine.PlaybackEnded -= OnPlaybackEnded;
