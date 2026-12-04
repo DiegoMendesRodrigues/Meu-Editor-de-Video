@@ -278,7 +278,7 @@ dependency list is at the top of `scripts/build-deb.ps1` (see `documentation/DEP
 ### Things to watch when testing the real program
 
 - While the program is open on Windows, the DLLs in `bin\` are locked and `dotnet build`/`dotnet test` fail with
-  MSB3027. Close the program first, or build into a separate folder with `-o` just to check that it compiles.
+  MSB3027 (the build now stops earlier with a clear message). Close the program first, run it from a copy with `pwsh scripts/run-copy.ps1`, or build one project into a separate folder with `-o` just to check that it compiles.
 - The program uses your real data: `%APPDATA%\MeuEditorDeVideo\settings.json` (recent projects),
   `%LOCALAPPDATA%\MeuEditorDeVideo\` (autosave, cache, AI models and render queue) and the preferences in
   `HKCU\Software\Meu Editor de Vídeo`. Back them up before testing. To test a first run (welcome window), empty that

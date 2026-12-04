@@ -39,18 +39,7 @@ public sealed class IntegrationMedia : IDisposable
     /// <summary>Vídeo truncado (sem o índice do MP4).</summary>
     public string Truncated => Path.Combine(Root, "cortado.mp4");
 
-    public static string FFmpegExe
-    {
-        get
-        {
-            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
-            {
-                var candidate = Path.Combine(dir.FullName, "deps", "ffmpeg", "bin", OperatingSystem.IsWindows() ? "ffmpeg.exe" : "ffmpeg");
-                if (File.Exists(candidate)) return candidate;
-            }
-            throw new InvalidOperationException("ffmpeg não encontrado em deps/ffmpeg/bin. Execute scripts\\fetch-deps.ps1.");
-        }
-    }
+    public static string FFmpegExe => FFmpegLocator.Find() ?? throw new InvalidOperationException(FFmpegLocator.Message);
 
     private static void Run(string args)
     {

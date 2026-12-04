@@ -125,10 +125,11 @@ O catálogo fica em `resources\ai-models\modelos.json` e é copiado para `catalo
 licenças. Cada entrada traz:
 - `url`, fixada num commit, nunca em `main`;
 - `sha256` e `sizeBytes`;
+- `mirrors` (opcional): endereços alternativos (HTTPS, mesmos hosts permitidos) tentados quando a origem falha; o conteúdo precisa ter o mesmo SHA-256;
 - `features` (recursos do editor);
 - `dependsOn` (ids que devem ser instalados antes).
 
-O teste `Catalogo_do_repositorio_e_valido_e_tem_licencas` valida o catálogo.
+O teste `Catalogo_do_repositorio_e_valido_e_tem_licencas` valida o catálogo. O download repete até 3 vezes em falhas passageiras (rede, erro 5xx ou 429), usa os `mirrors` quando a origem some ou o arquivo muda, e a mensagem de erro diz se a origem removeu o arquivo (404/410) ou se o SHA-256 não confere, indicando atualizar o aplicativo ou instalar por pacote `.medmodel`. O workflow `verificar-modelos` (`.github/workflows/verificar-modelos.yml`, `scripts/ci/verificar-modelos.ps1`) confere toda segunda-feira se os endereços ainda respondem com o tamanho certo e, no dia 1 de cada mês, também o SHA-256; hospedar um espelho próprio exige antes conferir a licença de redistribuição de cada modelo.
 
 | Modelo | Download | Depende de |
 |---|---|---|

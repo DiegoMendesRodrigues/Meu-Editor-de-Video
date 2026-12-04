@@ -58,7 +58,7 @@ public sealed class RecuperacaoTests : IDisposable
 
     // ------------------------------------------------------------------ 1. desligamento inesperado
 
-    [Fact]
+    [FFmpegFact]
     public async Task Desligamento_inesperado_deixa_salvamento_automatico_oferecido_e_restauravel()
     {
         var app = await ProjetoComVideoAsync(Iniciar(), "Obra");
@@ -88,7 +88,7 @@ public sealed class RecuperacaoTests : IDisposable
 
     // ------------------------------------------------------------------ 2. falha durante o salvamento
 
-    [Fact]
+    [FFmpegFact]
     public async Task Falha_durante_o_salvamento_mantem_o_med_original_intacto()
     {
         // Atomicidade e pedido sem mídia (MED-1009) já cobertos por MedProjectStoreTests.Falha_ao_salvar_preserva_o_arquivo_anterior_byte_a_byte.
@@ -120,7 +120,7 @@ public sealed class RecuperacaoTests : IDisposable
 
     // ------------------------------------------------------------------ 3. falta de espaço em disco
 
-    [Fact]
+    [FFmpegFact]
     public async Task Espaco_insuficiente_em_disco_interrompe_a_exportacao_com_erro_em_portugues()
     {
         // O RenderEngine estima o espaço necessário (trechos + arquivo final) e compara com o espaço livre do disco
@@ -175,7 +175,7 @@ public sealed class RecuperacaoTests : IDisposable
 
     // ------------------------------------------------------------------ 4. mídia ausente
 
-    [Fact]
+    [FFmpegFact]
     public async Task Midia_apagada_nao_impede_abrir_o_projeto_e_a_sinaliza_como_ausente()
     {
         var app = Iniciar();
@@ -209,7 +209,7 @@ public sealed class RecuperacaoTests : IDisposable
 
     // Regressão (F12): a falha de decodificação era engolida e a exportação gravava quadros pretos sem aviso. Agora
     // IVideoFrameSource.Failure é verificado pelo RenderEngine, que lança MED-3003 (MedErrors.RenderDecodeFailed).
-    [Fact]
+    [FFmpegFact]
     public async Task Midia_corrompida_na_exportacao_gera_erro_claro_e_nao_deixa_saida_parcial()
     {
         var app = Iniciar();
@@ -244,7 +244,7 @@ public sealed class RecuperacaoTests : IDisposable
         Assert.False(File.Exists(saida + ".parcial"));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Cancelar_a_exportacao_no_meio_nao_deixa_arquivo_de_saida()
     {
         var app = Iniciar();

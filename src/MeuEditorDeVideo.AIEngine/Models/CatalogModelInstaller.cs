@@ -73,11 +73,14 @@ public sealed class CatalogModelInstaller(ModelCatalog catalog, IModelRegistry r
                 Report(ModelInstallStage.Downloading, 0);
                 logger?.LogInformation("Baixando {Id} de {Url}", entry.Id, entry.Url);
                 long done = 0;
-                foreach (var (url, name, size, sha) in Files(entry))
+                foreach (var (urls, name, size, sha) in Files(entry))
                 {
                     var before = done;
-                    await downloader.DownloadAsync(url, Path.Combine(folder, name), size, sha,
-                        new InlineProgress(b => Report(ModelInstallStage.Downloading, before + b)), cancellationToken);
+                    var target = Path.Combine(folder, name);
+                    var inline = new InlineProgress(b => Report(ModelInstallStage.Downloading, before + b));
+                    // Sem endereço alternativo, o caminho é o mesmo de sempre (sem camada assíncrona a mais).
+                    if (urls.Count == 1) await downloader.DownloadAsync(urls[0], target, size, sha, inline, cancellationToken);
+                    else await DownloadWithMirrorsAsync(urls, target, size, sha, inline, cancellationToken);
                     done += size;
                 }
                 Report(ModelInstallStage.Packaging, entry.TotalBytes);
@@ -101,10 +104,28 @@ public sealed class CatalogModelInstaller(ModelCatalog catalog, IModelRegistry r
         public void Report(long value) => report(value);
     }
 
-    private static IEnumerable<(Uri Url, string File, long Size, string Sha256)> Files(ModelCatalogEntry entry)
+    private static IEnumerable<(IReadOnlyList<Uri> Urls, string File, long Size, string Sha256)> Files(ModelCatalogEntry entry)
     {
-        yield return (entry.Url, entry.File, entry.SizeBytes, entry.Sha256);
-        foreach (var f in entry.ExtraFiles) yield return (f.Url, f.File, f.SizeBytes, f.Sha256);
+        yield return ([entry.Url, .. entry.Mirrors], entry.File, entry.SizeBytes, entry.Sha256);
+        foreach (var f in entry.ExtraFiles) yield return ([f.Url, .. f.Mirrors], f.File, f.SizeBytes, f.Sha256);
+    }
+
+    /// <summary>Tenta a origem e, se ela falhar (rede, arquivo removido, hash diferente), cada endereço alternativo.</summary>
+    private async Task DownloadWithMirrorsAsync(IReadOnlyList<Uri> urls, string destination, long size, string sha256, IProgress<long> progress,
+        CancellationToken cancellationToken)
+    {
+        for (var i = 0; i < urls.Count; i++)
+        {
+            try
+            {
+                await downloader.DownloadAsync(urls[i], destination, size, sha256, progress, cancellationToken);
+                return;
+            }
+            catch (Exception ex) when (i < urls.Count - 1 && ex is IOException or InvalidDataException)
+            {
+                logger?.LogWarning(ex, "Falha ao baixar {File} de {Url}; tentando o endereço alternativo.", Path.GetFileName(destination), urls[i]);
+            }
+        }
     }
 
     private static void TryDeleteEmpty(string folder)

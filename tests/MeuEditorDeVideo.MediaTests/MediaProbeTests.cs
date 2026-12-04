@@ -12,7 +12,7 @@ public sealed class MediaProbeTests(SampleMedia media)
 {
     private readonly MediaProbe _probe = new(NullLogger<MediaProbe>.Instance);
 
-    [Fact]
+    [FFmpegFact]
     public async Task Video_with_audio_reports_all_metadata()
     {
         var r = await _probe.ProbeAsync(media.Video);
@@ -33,7 +33,7 @@ public sealed class MediaProbeTests(SampleMedia media)
         Assert.False(r.Info.HasAlpha);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Rotated_video_swaps_dimensions()
     {
         var r = await _probe.ProbeAsync(media.Rotated);
@@ -43,7 +43,7 @@ public sealed class MediaProbeTests(SampleMedia media)
         Assert.Equal(640, r.Height);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Audio_file_is_audio()
     {
         var r = await _probe.ProbeAsync(media.Audio);
@@ -53,7 +53,7 @@ public sealed class MediaProbeTests(SampleMedia media)
         Assert.InRange(r.Duration.TotalSeconds, 1.9, 2.1);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Png_is_image_without_duration()
     {
         var r = await _probe.ProbeAsync(media.Image);
@@ -63,14 +63,14 @@ public sealed class MediaProbeTests(SampleMedia media)
         Assert.Equal(MediaTime.Zero, r.Duration);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Gifs_are_classified_by_frame_count()
     {
         Assert.Equal(MediaKind.AnimatedGif, (await _probe.ProbeAsync(media.AnimatedGif)).Kind);
         Assert.Equal(MediaKind.Image, (await _probe.ProbeAsync(media.StillGif)).Kind);
     }
 
-    [Theory]
+    [FFmpegTheory]
     [InlineData(nameof(SampleMedia.Truncated))]
     [InlineData(nameof(SampleMedia.Garbage))]
     public async Task Damaged_files_are_reported_as_corrupted(string which)
@@ -81,14 +81,14 @@ public sealed class MediaProbeTests(SampleMedia media)
         Assert.False(string.IsNullOrWhiteSpace(r.Error));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Unknown_format_is_unsupported()
     {
         var r = await _probe.ProbeAsync(media.TextFile);
         Assert.Equal(MediaProbeStatus.Unsupported, r.Status);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Image_sequence_is_detected_and_probed()
     {
         var seq = ImageSequenceDetector.Detect(media.SequenceFirstFrame);
@@ -105,7 +105,7 @@ public sealed class MediaProbeTests(SampleMedia media)
         Assert.Equal(FrameRate.Fps24.FrameToTime(12), r.Duration);
     }
 
-    [Fact]
+    [FFmpegFact]
     public void Single_numbered_image_is_not_a_sequence() =>
         Assert.Null(ImageSequenceDetector.Detect(media.Image));
 }

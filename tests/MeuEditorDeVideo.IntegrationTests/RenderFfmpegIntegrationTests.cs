@@ -62,7 +62,7 @@ public sealed class RenderFfmpegIntegrationTests : IDisposable
         RangeEnd = fim,
     };
 
-    [Fact]
+    [FFmpegFact]
     public async Task Exporta_projeto_para_mp4_e_o_arquivo_tem_duracao_resolucao_e_audio()
     {
         var (projeto, caminhos) = await ProjetoAsync();
@@ -84,7 +84,7 @@ public sealed class RenderFfmpegIntegrationTests : IDisposable
 
     // Regressão (F12): RenderEngine.SplitParts somava long.MaxValue ao quadro inicial (sem MaxSecondsPerFile e com início > 0)
     // e estourava o inteiro, sem gerar nenhum trecho ("Nenhum trecho para multiplexar").
-    [Fact]
+    [FFmpegFact]
     public async Task Exportar_um_intervalo_gera_um_arquivo_com_a_duracao_do_trecho()
     {
         var (projeto, caminhos) = await ProjetoAsync();

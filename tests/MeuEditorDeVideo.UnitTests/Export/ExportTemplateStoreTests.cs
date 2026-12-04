@@ -31,6 +31,10 @@ public sealed class ExportTemplateStoreTests : IDisposable
 
     private static string FindRepositoryBuiltInDirectory()
     {
+        // Os modelos embutidos são copiados para a saída do build (AppContent.props): assim o teste não depende de onde a
+        // saída está (por exemplo, "dotnet build -o"). Só sem eles sobe até a pasta resources do repositório.
+        var copied = Path.Combine(AppContext.BaseDirectory, "templates", "export");
+        if (Directory.Exists(copied) && Directory.EnumerateFiles(copied, "*.json").Any()) return copied;
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
             var candidate = Path.Combine(dir.FullName, "resources", "templates", "export");

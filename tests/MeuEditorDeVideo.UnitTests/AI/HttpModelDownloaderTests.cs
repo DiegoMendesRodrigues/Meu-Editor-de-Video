@@ -112,6 +112,61 @@ public sealed class HttpModelDownloaderTests : IDisposable
     }
 
     [Fact]
+    public async Task Falha_passageira_do_servidor_e_repetida_ate_dar_certo()
+    {
+        var calls = 0;
+        var server = new FakeServer(r => ++calls < 3 ? new HttpResponseMessage(HttpStatusCode.ServiceUnavailable) : Content(r));
+        using var d = new HttpModelDownloader(Hosts, handler: server, retryDelay: TimeSpan.Zero);
+        var dest = Path.Combine(_dir, "m.onnx");
+
+        await d.DownloadAsync(new Uri("https://huggingface.co/m.onnx"), dest, _content.Length, Sha);
+
+        Assert.Equal(3, server.Requests.Count);
+        Assert.Equal(_content, await File.ReadAllBytesAsync(dest));
+    }
+
+    [Fact]
+    public async Task Erro_passageiro_persistente_desiste_depois_de_tres_tentativas()
+    {
+        var server = new FakeServer(_ => new HttpResponseMessage(HttpStatusCode.BadGateway));
+        using var d = new HttpModelDownloader(Hosts, handler: server, retryDelay: TimeSpan.Zero);
+
+        var ex = await Assert.ThrowsAsync<IOException>(() =>
+            d.DownloadAsync(new Uri("https://huggingface.co/m.onnx"), Path.Combine(_dir, "m"), _content.Length, Sha));
+
+        Assert.Equal(3, server.Requests.Count);
+        Assert.Contains("502", ex.Message);
+        Assert.Contains("conexão", ex.Message);
+    }
+
+    [Fact]
+    public async Task Arquivo_removido_da_origem_nao_e_repetido_e_orienta_o_usuario()
+    {
+        var server = new FakeServer(_ => new HttpResponseMessage(HttpStatusCode.NotFound));
+        using var d = new HttpModelDownloader(Hosts, handler: server, retryDelay: TimeSpan.Zero);
+
+        var ex = await Assert.ThrowsAsync<IOException>(() =>
+            d.DownloadAsync(new Uri("https://huggingface.co/m.onnx"), Path.Combine(_dir, "m"), _content.Length, Sha));
+
+        Assert.Single(server.Requests);
+        Assert.Contains("removeu ou moveu", ex.Message);
+        Assert.Contains(".medmodel", ex.Message);
+    }
+
+    [Fact]
+    public async Task Hash_diferente_descarta_o_arquivo_e_orienta_o_usuario()
+    {
+        using var d = new HttpModelDownloader(Hosts, handler: new FakeServer(Content), retryDelay: TimeSpan.Zero);
+        var dest = Path.Combine(_dir, "m.onnx");
+
+        var ex = await Assert.ThrowsAsync<InvalidDataException>(() =>
+            d.DownloadAsync(new Uri("https://huggingface.co/m.onnx"), dest, _content.Length, new string('0', 64)));
+
+        Assert.Contains("trocado o arquivo", ex.Message);
+        Assert.False(File.Exists(dest + ".part"));
+    }
+
+    [Fact]
     public async Task Erro_do_servidor_vira_mensagem_em_portugues()
     {
         using var d = new HttpModelDownloader(Hosts, handler: new FakeServer(_ => new HttpResponseMessage(HttpStatusCode.NotFound)));

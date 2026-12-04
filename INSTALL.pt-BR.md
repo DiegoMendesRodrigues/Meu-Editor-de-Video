@@ -281,7 +281,8 @@ de dependências fica no começo de `scripts/build-deb.ps1` (veja `documentation
 ### Cuidados ao testar o programa real
 
 - Enquanto o programa está aberto no Windows, as DLLs em `bin\` ficam bloqueadas e `dotnet build`/`dotnet test` falham
-  com MSB3027. Feche o programa antes, ou compile numa pasta separada com `-o` só para conferir a compilação.
+  com MSB3027 (agora o build para antes, com uma mensagem clara). Feche o programa, rode-o de uma cópia com
+  `pwsh scripts/run-copy.ps1`, ou compile um projeto numa pasta separada com `-o` só para conferir a compilação.
 - O programa usa os seus dados reais: `%APPDATA%\MeuEditorDeVideo\settings.json` (projetos recentes),
   `%LOCALAPPDATA%\MeuEditorDeVideo\` (salvamento automático, cache, modelos de IA e fila de renderização) e as
   preferências em `HKCU\Software\Meu Editor de Vídeo`. Faça cópia de segurança antes de testar. Para testar a primeira

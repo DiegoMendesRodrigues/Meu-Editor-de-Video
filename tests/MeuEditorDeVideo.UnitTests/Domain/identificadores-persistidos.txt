@@ -1,0 +1,387 @@
+atalho app.ajuda
+atalho app.assistente
+atalho app.configuracoes
+atalho editar.desfazer
+atalho editar.refazer
+atalho linha.afastar
+atalho linha.agrupar
+atalho linha.ajustar
+atalho linha.aproximar
+atalho linha.colar
+atalho linha.copiar
+atalho linha.desagrupar
+atalho linha.dividir
+atalho linha.duplicar
+atalho linha.excluir
+atalho linha.excluirFechando
+atalho linha.ima
+atalho linha.marcador
+atalho linha.recortar
+atalho linha.selecionarTudo
+atalho midia.importar
+atalho multicam.1
+atalho multicam.2
+atalho multicam.3
+atalho multicam.4
+atalho projeto.abrir
+atalho projeto.exportar
+atalho projeto.novo
+atalho projeto.salvar
+atalho projeto.salvarComo
+atalho reproducao.avancarSegundo
+atalho reproducao.cortaAnterior
+atalho reproducao.fim
+atalho reproducao.inicio
+atalho reproducao.proximoCorte
+atalho reproducao.proximoQuadro
+atalho reproducao.quadroAnterior
+atalho reproducao.reproduzir
+atalho reproducao.telaCheia
+atalho reproducao.voltarSegundo
+efeito ai.background
+efeito ai.beauty
+efeito ai.cameratrack
+efeito ai.faceblur
+efeito ai.makeup
+efeito audio.compressor
+efeito audio.denoise
+efeito audio.distortion
+efeito audio.echo
+efeito audio.eq
+efeito audio.reverb
+efeito audio.telephone
+efeito audio.voice
+efeito color.adjust
+efeito color.curves
+efeito color.hdr
+efeito color.hsl
+efeito color.lut
+efeito color.match
+efeito color.wheels
+efeito color.whitebalance
+efeito edgeRefine
+efeito fx.audioviz
+efeito fx.blur
+efeito fx.denoise
+efeito fx.glow
+efeito fx.grayscale
+efeito fx.invert
+efeito fx.lens
+efeito fx.noise
+efeito fx.pixelate
+efeito fx.posterize
+efeito fx.reframe360
+efeito fx.sepia
+efeito fx.sharpen
+efeito fx.vignette
+efeito key.chroma
+efeito vfx.border
+efeito vfx.distort
+efeito vfx.ending
+efeito vfx.flicker
+efeito vfx.glitch
+efeito vfx.grunge
+efeito vfx.light
+efeito vfx.magnify
+efeito vfx.opener
+efeito vfx.particles
+efeito vfx.retro
+efeito vfx.shake
+efeito vfx.split
+efeito vfx.spotlight
+efeito vfx.timer
+efeito vfx.viewfinder
+enum BlendMode Add
+enum BlendMode Darken
+enum BlendMode Difference
+enum BlendMode Lighten
+enum BlendMode Multiply
+enum BlendMode Normal
+enum BlendMode Overlay
+enum BlendMode Screen
+enum BlendMode SoftLight
+enum ColorProfile Rec2020
+enum ColorProfile Rec709
+enum ColorProfile SRgb
+enum Easing EaseIn
+enum Easing EaseInOut
+enum Easing EaseOut
+enum Easing Hold
+enum Easing Linear
+enum MaskKind Ellipse
+enum MaskKind Path
+enum MaskKind Rectangle
+enum MaskMode Add
+enum MaskMode Intersect
+enum MaskMode Subtract
+enum MediaKind AnimatedGif
+enum MediaKind Audio
+enum MediaKind Image
+enum MediaKind ImageSequence
+enum MediaKind Video
+enum ShapeKind Arrow
+enum ShapeKind Ellipse
+enum ShapeKind Heart
+enum ShapeKind Line
+enum ShapeKind Polygon
+enum ShapeKind Rectangle
+enum ShapeKind SpeechBubble
+enum ShapeKind Star
+enum StorageMode Linked
+enum StorageMode Packaged
+enum TextAlign Center
+enum TextAlign Left
+enum TextAlign Right
+enum TextAnchor Bottom
+enum TextAnchor Center
+enum TextAnchor Top
+enum TextAnimationKind Fade
+enum TextAnimationKind None
+enum TextAnimationKind Pop
+enum TextAnimationKind SlideDown
+enum TextAnimationKind SlideLeft
+enum TextAnimationKind SlideRight
+enum TextAnimationKind SlideUp
+enum TextAnimationKind Typewriter
+enum TextAnimationKind Zoom
+enum TextKind Credits
+enum TextKind LowerThird
+enum TextKind Subtitle
+enum TextKind Text
+enum TextKind Title
+enum TrackKind Audio
+enum TrackKind Effect
+enum TrackKind Image
+enum TrackKind Subtitle
+enum TrackKind Text
+enum TrackKind Video
+enum TransitionKind Blinds
+enum TransitionKind Circle
+enum TransitionKind Clock
+enum TransitionKind Diamond
+enum TransitionKind Dissolve
+enum TransitionKind FadeBlack
+enum TransitionKind PushLeft
+enum TransitionKind PushRight
+enum TransitionKind SlideDown
+enum TransitionKind SlideLeft
+enum TransitionKind SlideRight
+enum TransitionKind SlideUp
+enum TransitionKind WipeDown
+enum TransitionKind WipeLeft
+enum TransitionKind WipeRight
+enum TransitionKind WipeUp
+enum TransitionKind Zoom
+parametro ai.background blur
+parametro ai.background choke
+parametro ai.background color
+parametro ai.background feather
+parametro ai.background keep
+parametro ai.background mode
+parametro ai.background temporal
+parametro ai.background threshold
+parametro ai.beauty bags
+parametro ai.beauty brows
+parametro ai.beauty eyes
+parametro ai.beauty face
+parametro ai.beauty lines
+parametro ai.beauty mouth
+parametro ai.beauty nose
+parametro ai.beauty smooth
+parametro ai.beauty white
+parametro ai.cameratrack autocrop
+parametro ai.cameratrack bgblur
+parametro ai.cameratrack follow
+parametro ai.cameratrack shake
+parametro ai.cameratrack target
+parametro ai.cameratrack temporal
+parametro ai.faceblur amount
+parametro ai.faceblur mode
+parametro ai.faceblur size
+parametro ai.makeup blush
+parametro ai.makeup blushColor
+parametro ai.makeup browColor
+parametro ai.makeup browfill
+parametro ai.makeup contour
+parametro ai.makeup eyecolor
+parametro ai.makeup freckles
+parametro ai.makeup highlight
+parametro ai.makeup irisColor
+parametro ai.makeup lashes
+parametro ai.makeup liner
+parametro ai.makeup lipColor
+parametro ai.makeup lipstick
+parametro ai.makeup look
+parametro ai.makeup shadow
+parametro ai.makeup shadowColor
+parametro audio.compressor attack
+parametro audio.compressor makeup
+parametro audio.compressor ratio
+parametro audio.compressor release
+parametro audio.compressor threshold
+parametro audio.denoise amount
+parametro audio.denoise sensitivity
+parametro audio.distortion drive
+parametro audio.distortion mix
+parametro audio.echo delay
+parametro audio.echo feedback
+parametro audio.echo mix
+parametro audio.eq highFreq
+parametro audio.eq highGain
+parametro audio.eq lowFreq
+parametro audio.eq lowGain
+parametro audio.eq lowcut
+parametro audio.eq midFreq
+parametro audio.eq midGain
+parametro audio.eq midQ
+parametro audio.reverb damping
+parametro audio.reverb mix
+parametro audio.reverb room
+parametro audio.telephone intensity
+parametro audio.voice mix
+parametro audio.voice pitch
+parametro audio.voice preset
+parametro audio.voice robot
+parametro color.adjust brightness
+parametro color.adjust contrast
+parametro color.adjust exposure
+parametro color.adjust highlights
+parametro color.adjust hue
+parametro color.adjust saturation
+parametro color.adjust shadows
+parametro color.adjust temperature
+parametro color.adjust tint
+parametro color.curves b
+parametro color.curves g
+parametro color.curves master
+parametro color.curves r
+parametro color.hdr detail
+parametro color.hdr highlights
+parametro color.hdr shadows
+parametro color.hdr strength
+parametro color.hdr vibrance
+parametro color.hsl blue.h
+parametro color.hsl blue.l
+parametro color.hsl blue.s
+parametro color.hsl cyan.h
+parametro color.hsl cyan.l
+parametro color.hsl cyan.s
+parametro color.hsl green.h
+parametro color.hsl green.l
+parametro color.hsl green.s
+parametro color.hsl magenta.h
+parametro color.hsl magenta.l
+parametro color.hsl magenta.s
+parametro color.hsl orange.h
+parametro color.hsl orange.l
+parametro color.hsl orange.s
+parametro color.hsl purple.h
+parametro color.hsl purple.l
+parametro color.hsl purple.s
+parametro color.hsl red.h
+parametro color.hsl red.l
+parametro color.hsl red.s
+parametro color.hsl yellow.h
+parametro color.hsl yellow.l
+parametro color.hsl yellow.s
+parametro color.lut intensity
+parametro color.match amount
+parametro color.match b.gain
+parametro color.match b.offset
+parametro color.match g.gain
+parametro color.match g.offset
+parametro color.match r.gain
+parametro color.match r.offset
+parametro color.wheels gain
+parametro color.wheels gamma
+parametro color.wheels lift
+parametro color.whitebalance amount
+parametro color.whitebalance neutral
+parametro edgeRefine choke
+parametro edgeRefine decontaminate
+parametro edgeRefine feather
+parametro fx.audioviz bars
+parametro fx.audioviz color
+parametro fx.audioviz height
+parametro fx.audioviz opacity
+parametro fx.audioviz style
+parametro fx.blur radius
+parametro fx.denoise detail
+parametro fx.denoise strength
+parametro fx.glow amount
+parametro fx.glow radius
+parametro fx.glow threshold
+parametro fx.grayscale intensity
+parametro fx.invert intensity
+parametro fx.lens distortion
+parametro fx.lens zoom
+parametro fx.noise amount
+parametro fx.pixelate size
+parametro fx.posterize levels
+parametro fx.reframe360 aspect
+parametro fx.reframe360 fov
+parametro fx.reframe360 pitch
+parametro fx.reframe360 roll
+parametro fx.reframe360 yaw
+parametro fx.sepia intensity
+parametro fx.sharpen amount
+parametro fx.vignette amount
+parametro fx.vignette size
+parametro key.chroma background
+parametro key.chroma backgroundColor
+parametro key.chroma edge
+parametro key.chroma keyColor
+parametro key.chroma preset
+parametro key.chroma softness
+parametro key.chroma spill
+parametro key.chroma tolerance
+parametro key.chroma transparency
+parametro vfx.border color
+parametro vfx.border size
+parametro vfx.border style
+parametro vfx.distort amount
+parametro vfx.distort speed
+parametro vfx.distort style
+parametro vfx.ending duration
+parametro vfx.ending style
+parametro vfx.flicker amount
+parametro vfx.flicker speed
+parametro vfx.flicker style
+parametro vfx.glitch amount
+parametro vfx.glitch speed
+parametro vfx.glitch style
+parametro vfx.grunge amount
+parametro vfx.grunge style
+parametro vfx.light amount
+parametro vfx.light speed
+parametro vfx.light style
+parametro vfx.magnify amount
+parametro vfx.magnify style
+parametro vfx.magnify x
+parametro vfx.magnify y
+parametro vfx.opener duration
+parametro vfx.opener style
+parametro vfx.particles amount
+parametro vfx.particles size
+parametro vfx.particles speed
+parametro vfx.particles style
+parametro vfx.retro amount
+parametro vfx.retro style
+parametro vfx.shake amount
+parametro vfx.shake speed
+parametro vfx.shake style
+parametro vfx.split color
+parametro vfx.split gap
+parametro vfx.split style
+parametro vfx.spotlight amount
+parametro vfx.spotlight color
+parametro vfx.spotlight size
+parametro vfx.spotlight style
+parametro vfx.spotlight x
+parametro vfx.spotlight y
+parametro vfx.timer color
+parametro vfx.timer position
+parametro vfx.timer size
+parametro vfx.timer style
+parametro vfx.viewfinder amount
+parametro vfx.viewfinder style

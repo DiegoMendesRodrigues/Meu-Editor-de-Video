@@ -26,7 +26,7 @@ public sealed class PerformanceProfileTests(SampleMedia media, ITestOutputHelper
     private const int Frames = 12;
     private readonly MediaProbe _probe = new(NullLogger<MediaProbe>.Instance);
 
-    [Fact]
+    [FFmpegFact]
     [Trait("Categoria", "Desempenho")]
     public async Task Projeto_4k_multitrilha_fica_mais_rapido_em_resolucao_reduzida()
     {

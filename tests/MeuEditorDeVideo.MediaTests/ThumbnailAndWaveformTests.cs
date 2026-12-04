@@ -37,7 +37,7 @@ public sealed class ThumbnailAndWaveformTests : IDisposable
         };
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Video_thumbnail_has_requested_width_and_is_cached()
     {
         var provider = new ThumbnailProvider(_cache, NullLogger<ThumbnailProvider>.Instance);
@@ -56,7 +56,7 @@ public sealed class ThumbnailAndWaveformTests : IDisposable
         Assert.Equal(img.Pixels, again!.Pixels);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Rotated_video_thumbnail_is_portrait()
     {
         var provider = new ThumbnailProvider(_cache, NullLogger<ThumbnailProvider>.Instance);
@@ -66,7 +66,7 @@ public sealed class ThumbnailAndWaveformTests : IDisposable
         Assert.True(img.Height > img.Width);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Thumbnail_past_end_uses_last_frame()
     {
         var provider = new ThumbnailProvider(_cache, NullLogger<ThumbnailProvider>.Instance);
@@ -75,7 +75,7 @@ public sealed class ThumbnailAndWaveformTests : IDisposable
         Assert.NotNull(img);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Audio_has_no_thumbnail_but_has_waveform()
     {
         var thumbs = new ThumbnailProvider(_cache, NullLogger<ThumbnailProvider>.Instance);
@@ -96,7 +96,7 @@ public sealed class ThumbnailAndWaveformTests : IDisposable
         Assert.Equal(w.Max, cached!.Max);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Video_without_audio_has_no_waveform()
     {
         var waves = new WaveformProvider(_cache, NullLogger<WaveformProvider>.Instance);
@@ -104,7 +104,7 @@ public sealed class ThumbnailAndWaveformTests : IDisposable
         Assert.Null(await waves.GetWaveformAsync(asset, _media.VideoNoAudio));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Sequence_thumbnail_reads_the_matching_frame()
     {
         var provider = new ThumbnailProvider(_cache, NullLogger<ThumbnailProvider>.Instance);

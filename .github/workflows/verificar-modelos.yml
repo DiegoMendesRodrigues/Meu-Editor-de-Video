@@ -1,0 +1,33 @@
+name: verificar-modelos
+
+# Confere se os endereços e hashes fixados em resources/ai-models/modelos.json ainda existem na origem (Hugging Face e
+# GitHub). Se algum sumir ou mudar, o job falha e o GitHub avisa por e-mail: dá tempo de atualizar o catálogo antes de
+# um usuário tentar instalar o modelo.
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # toda segunda-feira: existência e tamanho
+    - cron: '0 6 1 * *'   # todo dia 1: também o SHA-256 (baixa os arquivos por inteiro)
+  workflow_dispatch:
+    inputs:
+      hash:
+        description: 'Conferir também o SHA-256 (baixa tudo)'
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'resources/ai-models/modelos.json'
+      - 'scripts/ci/verificar-modelos.ps1'
+
+jobs:
+  verificar:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir os endereços do catálogo
+        shell: pwsh
+        env:
+          CONFERIR_HASH: ${{ (github.event.schedule == '0 6 1 * *' || inputs.hash == true) && '1' || '0' }}
+        run: |
+          if ($env:CONFERIR_HASH -eq '1') { ./scripts/ci/verificar-modelos.ps1 -Hash } else { ./scripts/ci/verificar-modelos.ps1 }

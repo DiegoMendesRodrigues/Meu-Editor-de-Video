@@ -34,4 +34,16 @@
   <ItemGroup>
     <ProjectReference Include="..\MeuEditorDeVideo.Presentation\MeuEditorDeVideo.Presentation.csproj" />
   </ItemGroup>
+  <!--
+    Com o aplicativo aberto a partir do bin do projeto, o Windows trava as DLLs e o build falha com MSB3027 (cópia). Este
+    alvo avisa antes, com o motivo e a saída: feche o programa ou rode-o por scripts\run-copy.ps1, que o executa de uma cópia.
+    Só vale para o executável desta pasta de saída (uma instalação em Arquivos de Programas não atrapalha o build).
+    -p:MedIgnorarAppAberto=true desliga a conferência.
+  -->
+  <Target Name="MedConferirAppAberto" BeforeTargets="CoreCompile" Condition="'$(OS)' == 'Windows_NT' And '$(MedIgnorarAppAberto)' != 'true' And '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="powershell -NoProfile -NonInteractive -Command &quot;if (Get-Process MeuEditorDeVideo -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith('$(MSBuildProjectDirectory)\bin\') }) { exit 3 }&quot;" IgnoreExitCode="true" StandardOutputImportance="low" StandardErrorImportance="low">
+      <Output TaskParameter="ExitCode" PropertyName="MedAppAbertoCodigo" />
+    </Exec>
+    <Error Condition="'$(MedAppAbertoCodigo)' == '3'" Text="O Meu Editor de Vídeo está aberto a partir de $(MSBuildProjectDirectory)\bin e trava as DLLs do build (MSB3027). Feche o programa, ou rode-o por scripts\run-copy.ps1 para não travar o bin." />
+  </Target>
 </Project>

@@ -47,7 +47,7 @@ public sealed class TimelineMediaIntegrationTests : IDisposable
         preview.SetSnapshot(new PreviewSnapshot(project, project.MainSequence, Projects.Current.Media.AvailablePaths));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Quadro_da_previa_do_clipe_colocado_na_timeline_tem_a_resolucao_pedida()
     {
         await ImportarEColocarNaTimelineAsync(_media.Video, MediaTime.Zero);
@@ -64,7 +64,7 @@ public sealed class TimelineMediaIntegrationTests : IDisposable
         Assert.True(frame.Pixels.Distinct().Count() > 16);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Quadros_de_instantes_diferentes_do_mesmo_clipe_sao_diferentes()
     {
         await ImportarEColocarNaTimelineAsync(_media.Video, MediaTime.Zero);
@@ -79,7 +79,7 @@ public sealed class TimelineMediaIntegrationTests : IDisposable
         Assert.False(inicio.Pixels.AsSpan().SequenceEqual(fim.Pixels));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Imagem_colocada_na_timeline_aparece_na_previa_com_a_resolucao_pedida()
     {
         await ImportarEColocarNaTimelineAsync(_media.Image, MediaTime.FromSecondsApprox(2));

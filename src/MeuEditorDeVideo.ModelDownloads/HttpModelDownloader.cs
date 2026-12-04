@@ -12,7 +12,8 @@ namespace MeuEditorDeVideo.ModelDownloads;
 /// <list type="bullet">
 /// <item>só HTTPS e só os hosts permitidos (os redirecionamentos para a CDN da origem também precisam ser HTTPS);</item>
 /// <item>nenhum dado do usuário é enviado — sem cookies, sem identificação além de um User-Agent genérico;</item>
-/// <item>retoma um <c>.part</c> interrompido (cabeçalho Range) e confere tamanho e SHA-256 antes de entregar o arquivo.</item>
+/// <item>retoma um <c>.part</c> interrompido (cabeçalho Range) e confere tamanho e SHA-256 antes de entregar o arquivo;</item>
+/// <item>repete até 3 vezes, com pausa crescente, quando a falha é passageira (rede, erro 5xx ou 429).</item>
 /// </list>
 /// </summary>
 public sealed class HttpModelDownloader : IModelDownloader, IDisposable
@@ -21,9 +22,13 @@ public sealed class HttpModelDownloader : IModelDownloader, IDisposable
     private readonly IReadOnlyList<string> _allowedHosts;
     private readonly ILogger<HttpModelDownloader>? _logger;
 
+    private readonly TimeSpan _retryDelay;
+
+    /// <param name="retryDelay">Pausa antes da segunda tentativa (dobra na terceira); padrão 3 s.</param>
     public HttpModelDownloader(IReadOnlyList<string> allowedHosts, ILogger<HttpModelDownloader>? logger = null,
-        HttpMessageHandler? handler = null)
+        HttpMessageHandler? handler = null, TimeSpan? retryDelay = null)
     {
+        _retryDelay = retryDelay ?? TimeSpan.FromSeconds(3);
         _allowedHosts = allowedHosts;
         _logger = logger;
         handler ??= new SocketsHttpHandler
@@ -38,21 +43,40 @@ public sealed class HttpModelDownloader : IModelDownloader, IDisposable
     }
 
     private const int MaxRedirects = 8;
+    private const int MaxAttempts = 3;
 
     public async Task DownloadAsync(Uri url, string destination, long expectedBytes, string sha256, IProgress<long>? progress = null,
         CancellationToken cancellationToken = default)
     {
-        try
+        for (var attempt = 1; ; attempt++)
         {
-            await DownloadCoreAsync(url, destination, expectedBytes, sha256, progress, cancellationToken);
-        }
-        catch (Exception ex) when (ex is HttpRequestException or HttpIOException)
-        {
-            // Quem chama não depende de tipos de rede: a falha vira IOException com mensagem em pt-BR.
-            throw new IOException($"Não foi possível baixar {Path.GetFileName(destination)} de {url.Host}: {ex.Message} " +
-                "Verifique a conexão com a internet e tente de novo; o que já foi baixado é aproveitado.", ex);
+            try
+            {
+                await DownloadCoreAsync(url, destination, expectedBytes, sha256, progress, cancellationToken);
+                return;
+            }
+            catch (Exception ex) when (ex is HttpRequestException or HttpIOException)
+            {
+                if (attempt < MaxAttempts && IsTransient(ex))
+                {
+                    _logger?.LogWarning(ex, "Falha passageira ao baixar {File} (tentativa {Attempt} de {Max}); tentando de novo.",
+                        Path.GetFileName(destination), attempt, MaxAttempts);
+                    await Task.Delay(_retryDelay * attempt, cancellationToken);
+                    continue;
+                }
+                // Quem chama não depende de tipos de rede: a falha vira IOException com mensagem em pt-BR.
+                var status = (ex as HttpRequestException)?.StatusCode;
+                var guidance = status is HttpStatusCode.NotFound or HttpStatusCode.Gone
+                    ? "A origem removeu ou moveu o arquivo: atualize o aplicativo para obter o endereço novo ou instale o modelo por um pacote .medmodel."
+                    : "Verifique a conexão com a internet e tente de novo; o que já foi baixado é aproveitado.";
+                throw new IOException($"Não foi possível baixar {Path.GetFileName(destination)} de {url.Host}: {ex.Message} {guidance}", ex);
+            }
         }
     }
+
+    /// <summary>Falha que costuma passar sozinha: sem resposta (rede) ou erro 5xx/429 do servidor.</summary>
+    private static bool IsTransient(Exception ex) =>
+        ex is HttpIOException || (ex is HttpRequestException { StatusCode: null or HttpStatusCode.TooManyRequests or >= HttpStatusCode.InternalServerError });
 
     private async Task DownloadCoreAsync(Uri url, string destination, long expectedBytes, string sha256, IProgress<long>? progress,
         CancellationToken cancellationToken)
@@ -94,9 +118,12 @@ public sealed class HttpModelDownloader : IModelDownloader, IDisposable
         if (length != expectedBytes || !string.Equals(actual, sha256, StringComparison.OrdinalIgnoreCase))
         {
             File.Delete(part);
+            _logger?.LogError("Verificação falhou em {File}: {Length} bytes (esperado {Expected}), SHA-256 obtido {Actual}, esperado {Hash}.",
+                Path.GetFileName(destination), length, expectedBytes, actual, sha256);
             throw new InvalidDataException(length != expectedBytes
                 ? $"Download incompleto: {length} de {expectedBytes} bytes. Tente de novo."
-                : "O arquivo baixado não confere com o SHA-256 do catálogo e foi descartado.");
+                : "O arquivo baixado não confere com o SHA-256 do catálogo e foi descartado: a origem pode ter trocado o arquivo. " +
+                  "Atualize o aplicativo ou instale o modelo por um pacote .medmodel.");
         }
         File.Move(part, destination, overwrite: true);
         _logger?.LogInformation("Download concluído e verificado: {File} ({Bytes} bytes)", Path.GetFileName(destination), length);
@@ -121,7 +148,7 @@ public sealed class HttpModelDownloader : IModelDownloader, IDisposable
             {
                 var status = (int)response.StatusCode;
                 response.Dispose();
-                throw new HttpRequestException($"A origem do modelo respondeu com erro {status}.");
+                throw new HttpRequestException($"A origem do modelo respondeu com erro {status}.", null, (HttpStatusCode)status);
             }
             return response;
         }

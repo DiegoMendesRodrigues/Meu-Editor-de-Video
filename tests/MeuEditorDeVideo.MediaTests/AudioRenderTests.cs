@@ -65,7 +65,7 @@ public sealed class AudioRenderTests(SampleMedia media) : IDisposable
     /// Regressão: pedir áudio em blocos pequenos além do fim da faixa (gravação com o microfone mais curto que o vídeo)
     /// fazia o leitor descartar além do buffer e quebrava a exportação com ArgumentOutOfRangeException.
     /// </summary>
-    [Fact]
+    [FFmpegFact]
     public async Task Leitura_em_blocos_pequenos_alem_do_fim_da_faixa_devolve_silencio()
     {
         var path = Generate("curto.m4a", "sine=frequency=440:duration=1"); // AAC: a busca cai antes do fim e decodifica até ele
@@ -80,7 +80,7 @@ public sealed class AudioRenderTests(SampleMedia media) : IDisposable
         }
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Normalizacao_leva_o_loudness_ao_alvo()
     {
         var (p, paths, clip) = await SingleAsync(media.Video);
@@ -98,7 +98,7 @@ public sealed class AudioRenderTests(SampleMedia media) : IDisposable
         Assert.True(after.PeakDbfs <= -0.9);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Silencio_detectado_e_removido_com_o_video_vinculado()
     {
         var path = Generate("fala com pausa.wav", "sine=frequency=330:sample_rate=48000:duration=3,volume='if(between(t,1,2),0,1)':eval=frame");
@@ -123,7 +123,7 @@ public sealed class AudioRenderTests(SampleMedia media) : IDisposable
         Assert.InRange(p.MainSequence.Duration.TotalSeconds, 2.25, 2.4);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Sincronizacao_encontra_o_deslocamento_entre_duas_gravacoes()
     {
         // "Câmera" e "gravador": o mesmo som; o gravador começou 1,5 s depois.
@@ -148,7 +148,7 @@ public sealed class AudioRenderTests(SampleMedia media) : IDisposable
         Assert.True(result.Confidence > 0.8, $"{result.Confidence}");
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Velocidade_dobrada_mantem_o_tom_quando_pedido()
     {
         var (p, paths, clip) = await SingleAsync(media.Video);
@@ -171,7 +171,7 @@ public sealed class AudioRenderTests(SampleMedia media) : IDisposable
         Assert.InRange(Frequency(preserve: false), 860, 900);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Exportacao_com_efeitos_de_audio_e_mixer()
     {
         var (p, paths, clip) = await SingleAsync(media.Video);

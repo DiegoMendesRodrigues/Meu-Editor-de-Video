@@ -82,6 +82,12 @@ public sealed class ModelCatalog
         return order;
     }
 
+    private static void ValidateMirror(string id, Uri mirror)
+    {
+        if (mirror.Scheme != Uri.UriSchemeHttps || !AllowedHosts.Contains(mirror.Host, StringComparer.OrdinalIgnoreCase))
+            throw new InvalidDataException($"Endereço alternativo não permitido para '{id}': {mirror}. Use HTTPS em {string.Join(" ou ", AllowedHosts)}.");
+    }
+
     private static void Validate(IReadOnlyList<ModelCatalogEntry> entries)
     {
         var ids = new HashSet<string>();
@@ -93,6 +99,7 @@ public sealed class ModelCatalog
             if (e.Sha256.Length != 64 || !e.Sha256.All(Uri.IsHexDigit))
                 throw new InvalidDataException($"SHA-256 inválido para '{e.Id}'.");
             if (e.SizeBytes <= 0) throw new InvalidDataException($"Tamanho inválido para '{e.Id}'.");
+            foreach (var m in e.Mirrors) ValidateMirror(e.Id, m);
             foreach (var p in e.Plataformas)
                 if (!ValidPlatforms.Contains(p, StringComparer.OrdinalIgnoreCase))
                     throw new InvalidDataException($"Plataforma inválida para '{e.Id}': '{p}'. Use {string.Join(", ", ValidPlatforms)}.");
@@ -106,6 +113,7 @@ public sealed class ModelCatalog
                 if (f.Sha256.Length != 64 || !f.Sha256.All(Uri.IsHexDigit))
                     throw new InvalidDataException($"SHA-256 inválido para '{e.Id}' ({f.File}).");
                 if (f.SizeBytes <= 0) throw new InvalidDataException($"Tamanho inválido para '{e.Id}' ({f.File}).");
+                foreach (var m in f.Mirrors) ValidateMirror(e.Id, m);
                 if (string.IsNullOrWhiteSpace(f.File) || !ModelRegistry.IsPlainFileName(f.File) || !files.Add(f.File)
                     || f.File.Equals("manifest.json", StringComparison.OrdinalIgnoreCase) || f.File.Equals("LICENSE.txt", StringComparison.OrdinalIgnoreCase)
                     || f.File.Equals("README.md", StringComparison.OrdinalIgnoreCase))

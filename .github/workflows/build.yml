@@ -54,6 +54,9 @@ jobs:
 
       - name: Testar
         timeout-minutes: 40
+        env:
+          # Sem o ffmpeg de deps/ os testes de mídia reprovam em vez de serem ignorados.
+          MED_REQUIRE_FFMPEG: '1'
         run: dotnet test MeuEditorDeVideo.sln -c Release --no-build --logger trx --results-directory TestResults --blame-hang-timeout 10m --blame-hang-dump-type none
 
       - uses: actions/upload-artifact@v4

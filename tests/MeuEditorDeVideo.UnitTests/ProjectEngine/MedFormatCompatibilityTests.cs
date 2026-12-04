@@ -1,0 +1,171 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Collections.Immutable;
+using System.IO;
+using System.IO.Compression;
+using MeuEditorDeVideo.Core.Projects;
+using MeuEditorDeVideo.Domain.Effects;
+using MeuEditorDeVideo.Domain.Model;
+using MeuEditorDeVideo.Domain.Time;
+using MeuEditorDeVideo.Infrastructure.Paths;
+using MeuEditorDeVideo.ProjectEngine;
+using MeuEditorDeVideo.ProjectEngine.Format;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace MeuEditorDeVideo.UnitTests.ProjectEngine;
+
+/// <summary>
+/// Compatibilidade do formato .med: um arquivo gravado pela versão 1.4 e guardado no repositório
+/// (<c>Fixtures/med/v1.4.med</c>) precisa abrir com os mesmos dados. Se um nome de campo do JSON mudar, este teste
+/// quebra. Ao criar um novo formato, mantenha o arquivo antigo, grave o novo (MED_GERAR_FIXTURES=1 regrava o da versão
+/// atual) e acrescente-o à lista. As versões 1.0 a 1.3 são simuladas: as migrações até a 1.4 não alteram o JSON, então o
+/// arquivo é o mesmo com o manifesto datado de uma versão anterior (arquivos reais dessas versões não foram guardados).
+/// </summary>
+public sealed class MedFormatCompatibilityTests : IDisposable
+{
+    private readonly string _root = Path.Combine(Path.GetTempPath(), "med-compat-" + Guid.NewGuid().ToString("N"));
+
+    private static string FixtureFolder
+    {
+        get
+        {
+            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
+                if (File.Exists(Path.Combine(dir.FullName, "MeuEditorDeVideo.sln")))
+                    return Path.Combine(dir.FullName, "tests", "MeuEditorDeVideo.UnitTests", "Fixtures", "med");
+            throw new InvalidOperationException("Raiz do repositório não encontrada.");
+        }
+    }
+
+    private MedProjectStore NewStore()
+    {
+        var paths = new AppPaths(Path.Combine(_root, "roaming"), Path.Combine(_root, "local"));
+        paths.EnsureCreated();
+        return new MedProjectStore(paths, NullLogger<MedProjectStore>.Instance);
+    }
+
+    private static Project BuildReferenceProject()
+    {
+        var asset = new MediaAsset
+        {
+            Id = Guid.Parse("11111111-1111-1111-1111-111111111111"),
+            Kind = MediaKind.Video,
+            Name = "praia.mp4",
+            OriginalPath = @"C:\videos\praia.mp4",
+            FileSize = 2048,
+            LastWriteUtc = new DateTime(2026, 1, 2, 3, 4, 5, DateTimeKind.Utc),
+            Fingerprint = "fingerprint-de-referencia",
+            Duration = MediaTime.FromSeconds(3),
+            Width = 1280,
+            Height = 720,
+            FrameRate = FrameRate.Fps25,
+        };
+        var project = Project.CreateNew("Projeto de referência", new ProjectSettings { Width = 1280, Height = 720, FrameRate = FrameRate.Fps25 },
+            StorageMode.Linked, new DateTimeOffset(2026, 3, 4, 5, 6, 7, TimeSpan.Zero)) with { Media = [asset] };
+        var parameter = EffectCatalog.Find(EffectCatalog.ColorAdjust)!.Parameters[0].Key;
+        var clip = new Clip
+        {
+            Id = Guid.Parse("22222222-2222-2222-2222-222222222222"),
+            MediaAssetId = asset.Id,
+            Start = MediaTime.Zero,
+            Duration = MediaTime.FromSeconds(2),
+            SourceIn = MediaTime.FromSeconds(1),
+            Speed = new Rational(1, 2),
+            Opacity = 0.5,
+            Transform = new Transform { X = 12.5, ScaleX = 1.5, CropLeft = 3 },
+            LabelColor = "#C0474F",
+            Effects =
+            [
+                new EffectInstance
+                {
+                    Id = Guid.Parse("33333333-3333-3333-3333-333333333333"),
+                    Type = EffectCatalog.ColorAdjust,
+                    Parameters = ImmutableDictionary<string, double>.Empty.Add(parameter, 17),
+                },
+            ],
+        };
+        var sequence = project.MainSequence;
+        var tracks = sequence.Tracks
+            .SetItem(0, sequence.Tracks[0] with { Clips = [clip] })
+            .SetItem(1, sequence.Tracks[1] with { IsLocked = true });
+        var marker = new Marker { Id = Guid.Parse("44444444-4444-4444-4444-444444444444"), Time = FrameRate.Fps25.FrameToTime(50), Name = "Corte" };
+        return project.WithSequence(sequence with { Tracks = tracks, Markers = [marker] });
+    }
+
+    [Fact]
+    public async Task Gerar_o_arquivo_da_versao_atual_quando_pedido()
+    {
+        if (Environment.GetEnvironmentVariable("MED_GERAR_FIXTURES") != "1") return;
+        Directory.CreateDirectory(FixtureFolder);
+        var target = Path.Combine(FixtureFolder, $"v{MedMigrator.Current}.med");
+        if (File.Exists(target)) File.Delete(target);
+        await NewStore().SaveAsync(new SaveRequest(BuildReferenceProject(), target, IncludeMedia: false, new Dictionary<Guid, string>()));
+    }
+
+    private static void AssertReference(Project project)
+    {
+        Assert.Equal("Projeto de referência", project.Name);
+        Assert.Equal(StorageMode.Linked, project.StorageMode);
+        Assert.Equal(1280, project.Settings.Width);
+        var media = Assert.Single(project.Media);
+        Assert.Equal("praia.mp4", media.Name);
+        Assert.Equal("fingerprint-de-referencia", media.Fingerprint);
+        Assert.Equal(MediaTime.FromSeconds(3), media.Duration);
+
+        var sequence = project.MainSequence;
+        Assert.True(sequence.Tracks[1].IsLocked);
+        var clip = Assert.Single(sequence.Tracks[0].Clips);
+        Assert.Equal(new Rational(1, 2), clip.Speed);
+        Assert.Equal(0.5, clip.Opacity);
+        Assert.Equal(12.5, clip.Transform.X);
+        Assert.Equal(1.5, clip.Transform.ScaleX);
+        Assert.Equal(MediaTime.FromSeconds(1), clip.SourceIn);
+        Assert.Equal("#C0474F", clip.LabelColor);
+        var effect = Assert.Single(clip.Effects);
+        Assert.Equal(EffectCatalog.ColorAdjust, effect.Type);
+        Assert.Equal(17, Assert.Single(effect.Parameters).Value);
+        Assert.Equal("Corte", Assert.Single(sequence.Markers).Name);
+    }
+
+    [Fact]
+    public async Task Arquivo_gravado_pela_versao_1_4_abre_com_os_mesmos_dados()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.4.med"));
+
+        Assert.Equal("1.4", loaded.FormatVersionOnDisk);
+        Assert.False(loaded.WasMigrated);
+        AssertReference(loaded.Project);
+    }
+
+    [Theory]
+    [InlineData("1.0")]
+    [InlineData("1.1")]
+    [InlineData("1.2")]
+    [InlineData("1.3")]
+    public async Task Versoes_anteriores_sao_migradas_e_abrem_com_os_mesmos_dados(string version)
+    {
+        Directory.CreateDirectory(_root);
+        var copy = Path.Combine(_root, $"v{version}.med");
+        File.Copy(Path.Combine(FixtureFolder, "v1.4.med"), copy);
+        using (var zip = ZipFile.Open(copy, ZipArchiveMode.Update))
+        {
+            var entry = zip.GetEntry(MedLayout.Manifest)!;
+            string text;
+            using (var reader = new StreamReader(entry.Open())) text = reader.ReadToEnd();
+            var updated = System.Text.RegularExpressions.Regex.Replace(text, "\"formatVersion\"\\s*:\\s*\"1\\.4\"", $"\"formatVersion\": \"{version}\"");
+            Assert.NotEqual(text, updated);
+            entry.Delete();
+            using var writer = new StreamWriter(zip.CreateEntry(MedLayout.Manifest).Open());
+            writer.Write(updated);
+        }
+
+        var loaded = await NewStore().LoadAsync(copy);
+
+        Assert.Equal(version, loaded.FormatVersionOnDisk);
+        Assert.True(loaded.WasMigrated);
+        AssertReference(loaded.Project);
+    }
+
+    public void Dispose()
+    {
+        try { Directory.Delete(_root, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+    }
+}

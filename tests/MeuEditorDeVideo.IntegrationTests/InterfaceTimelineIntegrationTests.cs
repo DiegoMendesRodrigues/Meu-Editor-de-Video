@@ -45,7 +45,7 @@ public sealed class InterfaceTimelineIntegrationTests : IDisposable
         return asset.Id;
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Adicionar_midia_a_timeline_cria_clipes_de_video_e_audio_ligados()
     {
         await ProjetoComVideoNaTimelineAsync();
@@ -60,7 +60,7 @@ public sealed class InterfaceTimelineIntegrationTests : IDisposable
         Assert.True(Projects.Current!.IsDirty);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Dividir_e_desfazer_e_refazer_refletem_o_estado_da_timeline()
     {
         await ProjetoComVideoNaTimelineAsync();
@@ -78,7 +78,7 @@ public sealed class InterfaceTimelineIntegrationTests : IDisposable
         Assert.False(Projects.Current.History.CanRedo);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Mover_clipe_e_desfazer_restaura_a_posicao_original()
     {
         await ProjetoComVideoNaTimelineAsync();
@@ -92,7 +92,7 @@ public sealed class InterfaceTimelineIntegrationTests : IDisposable
         Assert.Equal(MediaTime.Zero, Sequencia.Tracks.First(t => t.Id == videoTrack).Clips[0].Start);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Salvar_limpa_o_estado_sujo_sem_apagar_o_historico_de_desfazer()
     {
         await ProjetoComVideoNaTimelineAsync();
@@ -103,7 +103,7 @@ public sealed class InterfaceTimelineIntegrationTests : IDisposable
         Assert.True(Projects.Current.History.CanUndo);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Comando_recusado_pela_timeline_nao_altera_o_projeto()
     {
         await ProjetoComVideoNaTimelineAsync();

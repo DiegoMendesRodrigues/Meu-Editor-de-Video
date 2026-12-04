@@ -117,7 +117,7 @@ public sealed class AudiovisualMatrixTests(SampleMedia media)
         return max;
     }
 
-    [Theory]
+    [FFmpegTheory]
     [InlineData(1280, 720)]
     [InlineData(1920, 1080)]
     [InlineData(3840, 2160)]
@@ -156,7 +156,7 @@ public sealed class AudiovisualMatrixTests(SampleMedia media)
         { "jpg", "mjpeg", "jpg", "-frames:v 1 -q:v 3", true },
     };
 
-    [Theory]
+    [FFmpegTheory]
     [MemberData(nameof(Codecs))]
     public async Task Codecs_sao_reconhecidos_e_decodificam_um_quadro_nao_preto(string nome, string codificador, string extensao, string argumentos, bool imagem)
     {
@@ -190,7 +190,7 @@ public sealed class AudiovisualMatrixTests(SampleMedia media)
         { "opus", "libopus", "-b:a 96k", 2 },
     };
 
-    [Theory]
+    [FFmpegTheory]
     [MemberData(nameof(Audios))]
     public async Task Audio_mono_e_estereo_sao_reconhecidos_e_exportados_com_som(string extensao, string codec, string extras, int canais)
     {
@@ -224,7 +224,7 @@ public sealed class AudiovisualMatrixTests(SampleMedia media)
         Assert.InRange(saida.Duration.TotalSeconds, 1.9, 2.1);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Multiplas_trilhas_de_video_e_audio_exportam_com_resolucao_e_duracao_da_timeline()
     {
         var camada = Path.Combine(_dir, "camada_multipla.mp4");
@@ -280,7 +280,7 @@ public sealed class AudiovisualMatrixTests(SampleMedia media)
         Assert.InRange(saida.Duration.TotalSeconds, 1.9, 2.1);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Transparencia_mostra_a_trilha_de_baixo_fora_da_forma_e_a_forma_por_cima()
     {
         var verde = Path.Combine(_dir, "fundo_verde.mp4");
@@ -323,7 +323,7 @@ public sealed class AudiovisualMatrixTests(SampleMedia media)
         { 60, 1 },
     };
 
-    [Theory]
+    [FFmpegTheory]
     [MemberData(nameof(TaxasDeQuadros))]
     public async Task Taxas_de_quadros_diferentes_sao_detectadas_e_exportadas_com_a_duracao_da_timeline(int numerador, int denominador)
     {

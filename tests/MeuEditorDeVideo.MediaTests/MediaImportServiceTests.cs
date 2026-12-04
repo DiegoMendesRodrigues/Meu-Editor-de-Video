@@ -36,7 +36,7 @@ public sealed class MediaImportServiceTests : IDisposable
     private Task CreateProjectAsync(StorageMode mode = StorageMode.Linked) =>
         _projects.CreateAsync(new NewProjectRequest("Importação " + mode, Path.Combine(_root, "projetos"), new ProjectSettings(), mode));
 
-    [Fact]
+    [FFmpegFact]
     public async Task Imports_several_files_in_one_undoable_step_and_reports_failures()
     {
         await CreateProjectAsync();
@@ -65,7 +65,7 @@ public sealed class MediaImportServiceTests : IDisposable
         Assert.Empty(_projects.Current.Project.Media);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Reimporting_the_same_file_is_skipped()
     {
         await CreateProjectAsync();
@@ -76,7 +76,7 @@ public sealed class MediaImportServiceTests : IDisposable
         Assert.Single(_projects.Current!.Project.Media);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Folder_import_finds_media_recursively_and_ignores_other_files()
     {
         await CreateProjectAsync();
@@ -87,7 +87,7 @@ public sealed class MediaImportServiceTests : IDisposable
         Assert.True(result.Imported.Count(m => m.Kind == MediaKind.Image) >= 13);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Sequence_import_creates_a_single_asset()
     {
         await CreateProjectAsync();
@@ -99,7 +99,7 @@ public sealed class MediaImportServiceTests : IDisposable
         Assert.Equal(_projects.Current!.Project.Settings.FrameRate, asset.FrameRate);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Sequence_import_is_refused_in_packaged_projects()
     {
         await CreateProjectAsync(StorageMode.Packaged);
@@ -107,7 +107,7 @@ public sealed class MediaImportServiceTests : IDisposable
         Assert.Equal("MED-1011", ex.Error.Code);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Imported_project_round_trips_technical_info()
     {
         await CreateProjectAsync();

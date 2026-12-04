@@ -44,7 +44,7 @@ public sealed class ProjectMedIntegrationTests : IDisposable
         return Projects.Current.FilePath!;
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Salvar_fechar_e_reabrir_projeto_vinculado_preserva_o_conteudo()
     {
         var path = await ProjetoComMidiaAsync(StorageMode.Linked);
@@ -69,7 +69,7 @@ public sealed class ProjectMedIntegrationTests : IDisposable
         Assert.False(Projects.Current.HasMissingMedia);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Projeto_empacotado_grava_a_midia_dentro_do_med_e_reabre_com_a_entrada()
     {
         var path = await ProjetoComMidiaAsync(StorageMode.Packaged);
@@ -89,7 +89,7 @@ public sealed class ProjectMedIntegrationTests : IDisposable
         Assert.Equal(StorageMode.Packaged, Projects.Current.Project.StorageMode);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Med_corrompido_gera_erro_em_portugues_e_nao_derruba_o_servico()
     {
         var path = await ProjetoComMidiaAsync(StorageMode.Linked);
@@ -110,7 +110,7 @@ public sealed class ProjectMedIntegrationTests : IDisposable
         Assert.NotNull(Projects.Current);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Arquivo_com_texto_no_lugar_de_projeto_gera_erro_em_portugues()
     {
         var falso = Path.Combine(_app.ProjectsDir, "falso.med");

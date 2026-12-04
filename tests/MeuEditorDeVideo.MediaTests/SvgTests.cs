@@ -58,7 +58,7 @@ public sealed class SvgTests : IDisposable
         return (img.Pixels[i], img.Pixels[i + 1], img.Pixels[i + 2], img.Pixels[i + 3]);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Svg_is_probed_as_image_with_alpha()
     {
         var path = WriteSvg("gráfico vetorial.svg", Svg);
@@ -74,7 +74,7 @@ public sealed class SvgTests : IDisposable
         Assert.Equal("svg", r.Info.VideoCodec);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Frame_source_fits_svg_preserving_aspect_with_transparent_corners()
     {
         var path = WriteSvg("quadro.svg", Svg);
@@ -94,7 +94,7 @@ public sealed class SvgTests : IDisposable
         Assert.Equal(255, center.A);
     }
 
-    [Fact]
+    [FFmpegFact]
     public void Render_at_large_size_is_sharp_vector()
     {
         var path = WriteSvg("grande.svg", Svg);
@@ -109,7 +109,7 @@ public sealed class SvgTests : IDisposable
         Assert.Equal(0, PixelAt(img, 490, 500).A);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Thumbnail_is_rendered_from_svg()
     {
         var path = WriteSvg("miniatura.svg", Svg);
@@ -124,7 +124,7 @@ public sealed class SvgTests : IDisposable
         Assert.Contains(img.Pixels, b => b != 0);
     }
 
-    [Fact]
+    [FFmpegFact]
     public void Svg_does_not_fetch_external_images()
     {
         // Figurinha de pacote de terceiros apontando para um servidor: renderizar não pode abrir conexão.
@@ -149,7 +149,7 @@ public sealed class SvgTests : IDisposable
         }
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Invalid_svg_fails_probe_with_message()
     {
         var path = WriteSvg("invalido.svg", "not svg");

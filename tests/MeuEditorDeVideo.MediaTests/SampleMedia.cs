@@ -53,18 +53,7 @@ public sealed class SampleMedia : IDisposable
     /// <summary>Executa o ffmpeg.exe (utilitário para testes que precisam converter arquivos).</summary>
     public static void Ffmpeg(string args) => Run(args);
 
-    public static string FFmpegExe
-    {
-        get
-        {
-            for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
-            {
-                var candidate = Path.Combine(dir.FullName, "deps", "ffmpeg", "bin", OperatingSystem.IsWindows() ? "ffmpeg.exe" : "ffmpeg");
-                if (File.Exists(candidate)) return candidate;
-            }
-            throw new InvalidOperationException("ffmpeg não encontrado em deps/ffmpeg/bin. Execute scripts\\fetch-deps.ps1.");
-        }
-    }
+    public static string FFmpegExe => FFmpegLocator.Find() ?? throw new InvalidOperationException(FFmpegLocator.Message);
 
     private static void Run(string args)
     {

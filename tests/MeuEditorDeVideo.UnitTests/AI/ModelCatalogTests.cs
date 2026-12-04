@@ -284,6 +284,46 @@ public sealed class ModelCatalogTests : IDisposable
         return (new CatalogModelInstaller(catalog, registry, downloader, Path.Combine(_dir, "trabalho")), downloader, registry);
     }
 
+    /// <summary>Falha na origem (a primeira URL) e responde pelo endereço alternativo.</summary>
+    private sealed class OriginDownDownloader(byte[] content) : IModelDownloader
+    {
+        public List<Uri> Calls { get; } = [];
+
+        public async Task DownloadAsync(Uri url, string destination, long expectedBytes, string sha256, IProgress<long>? progress = null,
+            CancellationToken cancellationToken = default)
+        {
+            Calls.Add(url);
+            if (Calls.Count == 1) throw new IOException("origem fora do ar");
+            await File.WriteAllBytesAsync(destination, content, cancellationToken);
+            progress?.Report(expectedBytes);
+        }
+    }
+
+    [Fact]
+    public async Task Se_a_origem_falha_o_instalador_tenta_o_endereco_alternativo()
+    {
+        var content = Bytes(6);
+        var mirror = new Uri("https://github.com/espelho/m.onnx");
+        var entry = Entry("modelo-m", content) with { Mirrors = [mirror] };
+        var downloader = new OriginDownDownloader(content);
+        var registry = new ModelRegistry(Path.Combine(_dir, "instalados"));
+        var installer = new CatalogModelInstaller(Catalog(entry), registry, downloader, Path.Combine(_dir, "trabalho"));
+
+        await installer.InstallAsync(installer.Plan(["modelo-m"]));
+
+        Assert.Equal([entry.Url, mirror], downloader.Calls);
+        Assert.Equal("modelo-m", Assert.Single(registry.Installed).Manifest.Id);
+    }
+
+    [Fact]
+    public void Endereco_alternativo_precisa_ser_https_em_host_permitido()
+    {
+        var ok = Entry("a", Bytes(7)) with { Mirrors = [new Uri("https://github.com/x/a.onnx")] };
+        Assert.NotNull(Catalog(ok));
+        Assert.Throws<InvalidDataException>(() => Catalog(Entry("b", Bytes(8)) with { Mirrors = [new Uri("http://github.com/x/b.onnx")] }));
+        Assert.Throws<InvalidDataException>(() => Catalog(Entry("c", Bytes(9)) with { Mirrors = [new Uri("https://exemplo.com/c.onnx")] }));
+    }
+
     [Fact]
     public async Task Instalar_baixa_empacota_e_instala_as_dependencias_antes()
     {

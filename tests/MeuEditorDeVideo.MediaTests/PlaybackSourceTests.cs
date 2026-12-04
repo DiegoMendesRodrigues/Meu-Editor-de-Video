@@ -35,7 +35,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
 
     // ---------------------------------------------------------------- VideoFrameSource
 
-    [Fact]
+    [FFmpegFact]
     public async Task Frame_fits_box_and_preserves_aspect_ratio()
     {
         using var source = NewVideo();
@@ -51,7 +51,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.Contains(img.Pixels, b => b != 0);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Sequential_reads_at_frame_steps_return_frames()
     {
         using var source = NewVideo();
@@ -64,7 +64,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         }
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Backward_seek_after_forward_reading_returns_frame()
     {
         using var source = NewVideo();
@@ -75,7 +75,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.NotNull(source.GetFrame(asset, media.Video, MediaTime.Zero, 320, 180));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Image_asset_returns_same_instance_for_same_size()
     {
         using var source = NewVideo();
@@ -89,7 +89,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.Same(first, second);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Time_beyond_duration_returns_last_frame()
     {
         using var source = NewVideo();
@@ -101,7 +101,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.NotNull(beyond);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Trim_with_empty_set_then_get_frame_still_works()
     {
         using var source = NewVideo();
@@ -113,7 +113,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.NotNull(source.GetFrame(asset, media.Video, MediaTime.Zero, 320, 180));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Hardware_decoding_request_still_returns_frames()
     {
         using var source = NewVideo(hardware: true);
@@ -124,7 +124,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.NotNull(img);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Asset_without_video_returns_null()
     {
         using var source = NewVideo();
@@ -135,7 +135,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
 
     // ---------------------------------------------------------------- AudioSampleSource
 
-    [Fact]
+    [FFmpegFact]
     public async Task Read_4800_frames_at_zero_returns_non_silent_samples()
     {
         using var source = NewAudio();
@@ -148,7 +148,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.Contains(buffer, v => v != 0f);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Contiguous_reads_continue_the_same_stream()
     {
         var asset = await AssetAsync(media.Video);
@@ -167,7 +167,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.Equal(whole, first.Concat(second).ToArray());
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Seek_to_one_second_returns_samples()
     {
         using var source = NewAudio();
@@ -182,7 +182,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.Contains(jumped, v => v != 0f);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Audio_only_file_returns_samples_resampled_to_48k()
     {
         using var source = NewAudio();
@@ -195,7 +195,7 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.Contains(buffer, v => v != 0f);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Asset_without_audio_returns_zero()
     {
         using var source = NewAudio();

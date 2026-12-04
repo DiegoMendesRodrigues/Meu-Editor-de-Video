@@ -12,6 +12,10 @@
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
+    <Using Include="MeuEditorDeVideo.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\FFmpegFactAttribute.cs" Link="Support\FFmpegFactAttribute.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\MeuEditorDeVideo.Desktop\MeuEditorDeVideo.Desktop.csproj" />

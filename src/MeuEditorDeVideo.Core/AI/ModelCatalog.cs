@@ -46,6 +46,12 @@ public sealed record ModelCatalogEntry
     /// <summary>Endereço HTTPS fixado numa revisão da origem oficial.</summary>
     public required Uri Url { get; init; }
 
+    /// <summary>
+    /// Endereços alternativos (HTTPS, mesmos hosts permitidos) tentados quando a origem falha (arquivo removido, servidor
+    /// fora do ar). O SHA-256 é o mesmo: o conteúdo precisa ser idêntico.
+    /// </summary>
+    public IReadOnlyList<Uri> Mirrors { get; init; } = [];
+
     /// <summary>SHA-256 esperado do arquivo baixado (minúsculas).</summary>
     public required string Sha256 { get; init; }
 
@@ -66,6 +72,7 @@ public sealed record ModelCatalogFile
 {
     public required string File { get; init; }
     public required Uri Url { get; init; }
+    public IReadOnlyList<Uri> Mirrors { get; init; } = [];
     public required string Sha256 { get; init; }
     public required long SizeBytes { get; init; }
 }

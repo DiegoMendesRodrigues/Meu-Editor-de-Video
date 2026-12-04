@@ -34,7 +34,7 @@ public sealed class MediaFfmpegIntegrationTests : IDisposable
         };
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Sonda_de_video_informa_resolucao_duracao_codecs_e_audio()
     {
         var r = await Probe.ProbeAsync(_media.Video);
@@ -49,7 +49,7 @@ public sealed class MediaFfmpegIntegrationTests : IDisposable
         Assert.NotNull(r.FrameRate);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Sonda_reconhece_audio_imagem_e_video_sem_audio()
     {
         var audio = await Probe.ProbeAsync(_media.Audio);
@@ -65,7 +65,7 @@ public sealed class MediaFfmpegIntegrationTests : IDisposable
         Assert.Null(semAudio.Info.AudioCodec);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Arquivo_danificado_e_reportado_pelo_probe_sem_excecao()
     {
         var r = await Probe.ProbeAsync(_media.Truncated);
@@ -74,7 +74,7 @@ public sealed class MediaFfmpegIntegrationTests : IDisposable
         Assert.False(string.IsNullOrWhiteSpace(r.Error));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Miniatura_tem_a_largura_pedida_e_fica_no_cache_de_disco()
     {
         var asset = await ComoAtivoAsync(_media.Video);
@@ -93,7 +93,7 @@ public sealed class MediaFfmpegIntegrationTests : IDisposable
         Assert.Equal(img.Pixels, again!.Pixels);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Forma_de_onda_tem_cem_picos_por_segundo_da_faixa_de_audio()
     {
         var asset = await ComoAtivoAsync(_media.Video);

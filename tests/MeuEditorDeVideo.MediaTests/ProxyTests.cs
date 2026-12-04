@@ -54,7 +54,7 @@ public sealed class ProxyTests : IDisposable
         return sum / (a.Pixels.Length / 4 * 3.0);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Proxy_1080p_vira_540p_so_video_com_a_mesma_duracao_e_quadros_equivalentes()
     {
         var source = Generate("1080p.mp4", "-f lavfi -i testsrc2=size=1920x1080:rate=25 -f lavfi -i sine=frequency=440 -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac");
@@ -86,7 +86,7 @@ public sealed class ProxyTests : IDisposable
         Assert.False(File.Exists(output + ".tmp.mp4"));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Proxy_de_video_vertical_girado_fica_em_pe_sem_metadado_de_rotacao()
     {
         var raw = Generate("deitado.mp4", "-f lavfi -i testsrc2=size=1280x720:rate=30 -t 1 -c:v libx264 -pix_fmt yuv420p");
@@ -103,7 +103,7 @@ public sealed class ProxyTests : IDisposable
         Assert.Equal(0, proxy.Info?.Rotation ?? 0);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Fila_gera_avisa_e_apaga_o_proxy()
     {
         var source = Generate("1440p.mp4", "-f lavfi -i testsrc2=size=2560x1440:rate=24 -t 1 -c:v libx264 -pix_fmt yuv420p");

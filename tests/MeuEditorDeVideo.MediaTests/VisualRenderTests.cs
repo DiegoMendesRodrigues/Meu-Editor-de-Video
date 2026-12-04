@@ -72,7 +72,7 @@ public sealed class VisualRenderTests(SampleMedia media) : IDisposable
         return (p, new Dictionary<Guid, string> { [asset.Id] = media.Video });
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Exportacao_com_efeitos_transicao_keyframes_e_congelamento_tem_a_duracao_da_timeline()
     {
         var (p, paths) = await EditedProjectAsync();
@@ -92,7 +92,7 @@ public sealed class VisualRenderTests(SampleMedia media) : IDisposable
         Assert.InRange(probe.Duration.TotalSeconds, 6.95, 7.06);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Quadros_mostram_animacao_transicao_cor_e_congelamento()
     {
         var (p, paths) = await EditedProjectAsync();
@@ -131,7 +131,7 @@ public sealed class VisualRenderTests(SampleMedia media) : IDisposable
         Assert.True(Math.Max(Math.Abs(lr - lg), Math.Abs(lg - lb)) > 3 || (lr, lg, lb) != (rr, rg, rb));
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Chroma_key_mostra_a_trilha_de_baixo_no_lugar_do_verde()
     {
         var below = await AssetAsync(media.Video, "fundo");

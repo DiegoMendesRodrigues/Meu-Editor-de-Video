@@ -67,7 +67,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
         { ExportContainer.Gif, VideoCodec.Gif, AudioCodec.None, EncoderPreference.Software },
     };
 
-    [Theory]
+    [FFmpegTheory]
     [MemberData(nameof(Formats))]
     public async Task Exports_every_format_with_expected_duration(ExportContainer c, VideoCodec v, AudioCodec a, EncoderPreference e)
     {
@@ -86,7 +86,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
         Assert.False(Directory.Exists(req.WorkDirectory));
     }
 
-    [Theory]
+    [FFmpegTheory]
     [InlineData(ExportContainer.Mov, VideoCodec.ProRes)]
     [InlineData(ExportContainer.Mkv, VideoCodec.Ffv1)]
     [InlineData(ExportContainer.WebM, VideoCodec.Vp9)]
@@ -100,7 +100,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
         Assert.True(probe.IsOk, probe.Error);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Range_and_split_into_parts()
     {
         var (p, paths) = await ProjectAsync();
@@ -120,7 +120,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
         }
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Resolution_and_frame_rate_override()
     {
         var (p, paths) = await ProjectAsync();
@@ -132,7 +132,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
         Assert.Equal(30, probe.FrameRate!.Value.Value, 1);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Cancellation_keeps_completed_segments_and_resume_finishes()
     {
         var (p, paths) = await ProjectAsync();
@@ -150,7 +150,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
         Assert.Equal(1, reports[^1].Fraction, 2);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Missing_media_is_reported_in_portuguese()
     {
         var (p, _) = await ProjectAsync();
@@ -159,7 +159,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
         Assert.Equal("MED-3001", ex.Error.Code);
     }
 
-    [Fact]
+    [FFmpegFact]
     public async Task Invalid_settings_are_rejected()
     {
         var (p, paths) = await ProjectAsync();
@@ -174,7 +174,7 @@ public sealed class RenderEngineTests(SampleMedia media) : IDisposable
     }
 
     /// <summary>F8: legendas queimadas no vídeo ou só em arquivo .srt ao lado; títulos sempre desenhados.</summary>
-    [Fact]
+    [FFmpegFact]
     public async Task Exporta_legendas_queimadas_ou_em_arquivo()
     {
         var (p, paths) = await ProjectAsync();
