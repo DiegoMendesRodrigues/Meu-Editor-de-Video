@@ -78,6 +78,12 @@ public sealed partial class LanguagePacksViewModel(LanguagePackInstaller install
     [NotifyPropertyChangedFor(nameof(HasNoAvailable))]
     public partial bool IsLoaded { get; set; }
 
+    /// <summary>Instalação em andamento: a tela mostra a janela "Aguarde a instalação…" até terminar.</summary>
+    [ObservableProperty]
+    public partial bool IsInstalling { get; set; }
+
+    public string WaitMessage => Translator.T("Aguarde a instalação…");
+
     public bool IsIdle => !IsBusy;
 
     public bool HasNoInstalled => Installed.Count == 0;
@@ -128,9 +134,11 @@ public sealed partial class LanguagePacksViewModel(LanguagePackInstaller install
     {
         if (item is null) return;
         IsBusy = true;
+        IsInstalling = true;
         Percent = 0;
         Status = Translator.F("Baixando {0}…", item.Name);
         _cancel = new CancellationTokenSource();
+        string? installedNow = null;
         try
         {
             var progress = new Progress<double>(p =>
@@ -142,7 +150,7 @@ public sealed partial class LanguagePacksViewModel(LanguagePackInstaller install
             ReloadInstalled();
             Status = Translator.F("{0} instalado.", language.Name);
             InstalledCode = language.Code;
-            LanguageInstalled?.Invoke(this, language.Code);
+            installedNow = language.Code;
         }
         catch (OperationCanceledException)
         {
@@ -157,7 +165,10 @@ public sealed partial class LanguagePacksViewModel(LanguagePackInstaller install
             _cancel?.Dispose();
             _cancel = null;
             IsBusy = false;
+            IsInstalling = false;
         }
+        // Só depois de parar de trabalhar: quem abriu a janela aplica o idioma e fecha (sem perguntar sobre "instalação em andamento").
+        if (installedNow is not null) LanguageInstalled?.Invoke(this, installedNow);
     }
 
     [RelayCommand]

@@ -55,6 +55,7 @@ public partial class DialogsTests
             "Windows e Linux", "Autor de teste", "https://apps.microsoft.com/detail/exemplo", "https://aplicativosia.online/instalar"))),
         ("boas-vindas", () => new WelcomeWindow(new UserPreferences(null, null, null, null, null))),
         ("idiomas", () => new LanguagePacksWindow(IdiomasVm())),
+        ("aguarde", () => new WaitWindow("Instalar um novo idioma", "Aguarde a instalação…")),
     ];
 
     private static MissingMediaViewModel MidiasAusentesVm()

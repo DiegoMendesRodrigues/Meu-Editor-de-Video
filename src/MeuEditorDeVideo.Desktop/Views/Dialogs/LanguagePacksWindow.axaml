@@ -40,7 +40,6 @@
                 <TextBlock x:Name="StatusText" Text="{Binding Status}" TextWrapping="Wrap" Margin="0,6,0,0" />
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="8">
-                <Button Content="Cancelar download" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" Padding="12,4" />
                 <Button Content="Atualizar a lista" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsIdle}" Padding="12,4" />
                 <Button Content="Fechar" IsCancel="True" Click="Fechar_Click" Padding="12,4" />
             </StackPanel>
