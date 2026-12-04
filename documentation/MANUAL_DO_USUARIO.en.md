@@ -516,7 +516,7 @@ Use **Track person with AI** to create a tracking of the person. Then, in the **
 Creates subtitles automatically from the clip's speech.
 
 1. Select the clip and go to the **AI** tab.
-2. In **Speech language**, choose Portuguese, English, Spanish or automatic language.
+2. In **Speech language**, choose Portuguese, English, Spanish, French, German or automatic language. The list already has the interface language selected.
 3. Click **Generate subtitles with AI**.
 4. The subtitles appear on the subtitle track. Review them in the **Subtitle editor**.
 

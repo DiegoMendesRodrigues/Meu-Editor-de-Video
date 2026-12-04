@@ -253,7 +253,6 @@
 1eb3d8b3	Éditeur de sous-titres
 1ecb28b9	Arrêtez l'enregistrement avant de fermer.
 1edad40a	Suivre le corps
-1f2a3e07	Le fichier téléchargé ne correspond pas au SHA-256 du catalogue et a été supprimé.
 1fc7eefa	Renommer le marqueur
 1fd93748	Caméra _4 depuis la tête de lecture
 1fe483d6	Caméra 3
@@ -1153,7 +1152,6 @@
 921a92a5	Rétrécit ou étend, adoucit et nettoie les bords de la transparence (à utiliser après le chroma key ou les masques).
 924d7ac0	Importer des sous-titres
 92705f24	Niveau total gauche
-9274f120	Impossible de télécharger {0} depuis {1} : {2} 
 92776122	Modèles d'IA :
 92bea0f0	Retournement de carte 3D
 92c5fc4a	Pousser vers la droite
@@ -2577,7 +2575,6 @@ da2c3fb9	Mesuré : {0} LUFS · gain {1} dB{2}
 95b530ba	Mouvement mesuré sur {0} images. Agrandissement utilisé : {1}×.
 418bb50c	Narration insérée ({0} s).
 81d47037	Normaliser l'audio ({0} LUFS)
-a3b3d36a	Impossible de télécharger {0} depuis {1} : {2} Vérifiez la connexion à Internet et réessayez ; ce qui a déjà été téléchargé sera réutilisé.
 11284106	Impossible de consulter {0} : {1} Vérifiez la connexion à Internet et réessayez.
 de5a9a6b	Espace disque insuffisant pour terminer l'exportation dans :\n{0}\nLibérez de l'espace et reprenez l'exportation ; les segments déjà prêts seront réutilisés.
 5ab644ff	L'encodeur vidéo de la carte graphique (« {0} ») a échoué. Réessayez avec l'encodeur logiciel (option « Encodeur : logiciel »).
@@ -2754,3 +2751,10 @@ f6f9872c	Volume {0}
 fc450a13	Xiaobin Rong / GTCRN (export streaming andrelgomes/gtcrn-stream)
 fadf924a	mv-lab/swin2sr (export ONNX Xenova/swin2SR-lightweight-x2-64)
 38a5658f	ONNX Runtime n’est pas disponible sur ce système ; les fonctions d’IA qui en dépendent ne fonctionnent pas ici.
+08ff63d1	La source a supprimé ou déplacé le fichier : mettez l'application à jour pour obtenir la nouvelle adresse ou installez le modèle à partir d'un paquet .medmodel.
+1f2ce623	Mettez l'application à jour ou installez le modèle à partir d'un paquet .medmodel.
+224275de	Adresse de remplacement non autorisée pour « {0} » : {1}. Utilisez HTTPS sur {2}.
+c11a24cc	Impossible de télécharger {0} depuis {1} : {2} {3}
+6b02665c	FFmpeg n'a pas pu allouer les données annexes du paquet.
+91bece2a	Le fichier téléchargé ne correspond pas au SHA-256 du catalogue et a été supprimé : la source a peut-être remplacé le fichier. 
+36a3af30	Le fichier téléchargé ne correspond pas au SHA-256 du catalogue et a été supprimé : la source a peut-être remplacé le fichier. Mettez l'application à jour ou installez le modèle à partir d'un paquet .medmodel.

@@ -237,7 +237,6 @@
 1eb3d8b3	Editor de subtítulos
 1ecb28b9	Detenga la grabación antes de cerrar.
 1edad40a	Rastrear el cuerpo
-1f2a3e07	El archivo descargado no coincide con el SHA-256 del catálogo y se descartó.
 1fc7eefa	Renombrar marcador
 1fd93748	Cámara _4 desde el cursor
 1fe483d6	Cámara 3
@@ -1058,7 +1057,6 @@
 921a92a5	Contrae o expande, suaviza y limpia los bordes de la transparencia (úselo tras el chroma key o máscaras).
 924d7ac0	Importar subtítulos
 92705f24	Nivel total izquierdo
-9274f120	No se pudo descargar {0} de {1}: {2} 
 92bea0f0	Girar tarjeta 3D
 92c5fc4a	Empujar a la derecha
 92d5ff67	Exportar paquete
@@ -2368,7 +2366,6 @@ da2c3fb9	Medido: {0} LUFS · ganancia {1} dB{2}
 95b530ba	Movimiento medido en {0} fotogramas. Ampliación usada: {1}×.
 418bb50c	Narración insertada ({0} s).
 81d47037	Normalizar audio ({0} LUFS)
-a3b3d36a	No se pudo descargar {0} de {1}: {2} Compruebe la conexión a internet e inténtelo de nuevo; lo ya descargado se aprovecha.
 11284106	No se pudo consultar {0}: {1} Compruebe la conexión a internet e inténtelo de nuevo.
 de5a9a6b	No hay espacio suficiente en disco para completar la exportación en:\n{0}\nLibere espacio y reanude la exportación; los fragmentos ya listos se aprovecharán.
 5ab644ff	El codificador de vídeo de la tarjeta gráfica ("{0}") falló. Inténtelo de nuevo con el codificador por software (opción "Codificador: software").
@@ -2531,3 +2528,10 @@ f6f9872c	Volumen {0}
 fc450a13	Xiaobin Rong / GTCRN (exportación de streaming andrelgomes/gtcrn-stream)
 fadf924a	mv-lab/swin2sr (exportación ONNX Xenova/swin2SR-lightweight-x2-64)
 38a5658f	ONNX Runtime no está disponible en este sistema; las funciones de IA que dependen de él no funcionan aquí.
+08ff63d1	El origen eliminó o movió el archivo: actualice la aplicación para obtener la dirección nueva o instale el modelo desde un paquete .medmodel.
+1f2ce623	Actualice la aplicación o instale el modelo desde un paquete .medmodel.
+224275de	Dirección alternativa no permitida para '{0}': {1}. Use HTTPS en {2}.
+c11a24cc	No se pudo descargar {0} de {1}: {2} {3}
+6b02665c	FFmpeg no pudo asignar los datos laterales del paquete.
+91bece2a	El archivo descargado no coincide con el SHA-256 del catálogo y se descartó: el origen puede haber cambiado el archivo. 
+36a3af30	El archivo descargado no coincide con el SHA-256 del catálogo y se descartó: el origen puede haber cambiado el archivo. Actualice la aplicación o instale el modelo desde un paquete .medmodel.

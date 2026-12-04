@@ -516,7 +516,7 @@ Utilisez **Suivre la personne par IA** pour créer un suivi de la personne. Ensu
 Crée des sous-titres automatiquement à partir de la parole du clip.
 
 1. Sélectionnez le clip et allez dans l'onglet **IA**.
-2. Dans **Langue parlée**, choisissez Portugais, Anglais, Espagnol ou la langue automatique.
+2. Dans **Langue parlée**, choisissez Portugais, Anglais, Espagnol, Français, Allemand ou la langue automatique. La liste propose déjà la langue de l'interface.
 3. Cliquez sur **Générer des sous-titres par IA**.
 4. Les sous-titres apparaissent sur la piste de sous-titres. Relisez-les dans l'**Éditeur de sous-titres**.
 

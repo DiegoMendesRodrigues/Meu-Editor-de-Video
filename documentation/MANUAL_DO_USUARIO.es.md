@@ -516,7 +516,7 @@ Use **Seguir persona con IA** para crear un seguimiento de la persona. Después,
 Crea subtítulos automáticamente a partir de la voz del clip.
 
 1. Seleccione el clip y vaya a la pestaña **IA**.
-2. En **Idioma de la voz**, elija Portugués, Inglés, Español o el idioma automático.
+2. En **Idioma de la voz**, elija Portugués, Inglés, Español, Francés, Alemán o el idioma automático. La lista ya viene con el idioma de la interfaz seleccionado.
 3. Haga clic en **Generar subtítulos con IA**.
 4. Los subtítulos aparecen en la pista de subtítulos. Revíselos en el **Editor de subtítulos**.
 

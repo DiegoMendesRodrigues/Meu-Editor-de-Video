@@ -74,7 +74,6 @@
 1e60492a	Seguimento de câmara: {0}
 1eacd2c6	Selecione um clipe na linha temporal para usar os recursos de inteligência artificial (processados neste computador).
 1edad40a	Seguir o corpo
-1f2a3e07	O ficheiro transferido não confere com o SHA-256 do catálogo e foi descartado.
 1fc7eefa	Mudar o nome do marcador
 1fd93748	Câmara _4 a partir do cursor
 1fe483d6	Câmara 3
@@ -378,7 +377,6 @@
 90053151	O pacote é demasiado grande (limite de 1 GB, 200 MB por ficheiro).
 902992cd	A linha temporal está vazia.
 910b85d5	Mudar o nome do ficheiro
-9274f120	Não foi possível transferir {0} de {1}: {2}
 9330387d	Nome da faixa
 93496ca9	Nova faixa de legendas
 9353deae	Deslocamento horizontal da linha temporal
@@ -1061,7 +1059,6 @@ c2ab8424	Desfocada
 93904df9	Este projeto foi criado com uma versão mais recente da aplicação (formato {0}). Esta versão abre projetos até ao formato {1}. Atualize o Meu Editor de Vídeo.
 3d3ec81d	A importar {0} de {1}{2}
 95b530ba	Movimento medido em {0} fotogramas. Ampliação usada: {1}×.
-a3b3d36a	Não foi possível transferir {0} de {1}: {2} Verifique a ligação à internet e tente novamente; o que já foi transferido é aproveitado.
 11284106	Não foi possível consultar {0}: {1} Verifique a ligação à internet e tente novamente.
 de5a9a6b	Não há espaço suficiente em disco para concluir a exportação em:\n{0}\nLiberte espaço e retome a exportação; os trechos já prontos serão aproveitados.
 5ab644ff	O codificador de vídeo da placa gráfica ("{0}") falhou. Tente novamente com o codificador por software (opção "Codificador: software").
@@ -1166,3 +1163,8 @@ c7ef9804	Separa a voz dos restantes sons e reduz o ruído de fundo.
 73ca49f9	TransNetV2 (deteção de cenas)
 5b066bdd	Whisper large-v3 turbo (multilingue)
 38a5658f	O ONNX Runtime não está disponível neste sistema; as funcionalidades de IA que dependem dele não funcionam aqui.
+08ff63d1	A origem removeu ou moveu o ficheiro: atualize a aplicação para obter o endereço novo ou instale o modelo por um pacote .medmodel.
+1f2ce623	Atualize a aplicação ou instale o modelo por um pacote .medmodel.
+c11a24cc	Não foi possível transferir {0} de {1}: {2} {3}
+91bece2a	O ficheiro transferido não confere com o SHA-256 do catálogo e foi descartado: a origem pode ter trocado o ficheiro. 
+36a3af30	O ficheiro transferido não confere com o SHA-256 do catálogo e foi descartado: a origem pode ter trocado o ficheiro. Atualize a aplicação ou instale o modelo por um pacote .medmodel.

@@ -516,7 +516,7 @@ Use **Rastrear pessoa com IA** para criar um rastreamento da pessoa. Depois, na 
 Cria legendas automaticamente a partir da fala do clipe.
 
 1. Selecione o clipe e vá à aba **IA**.
-2. Em **Idioma da fala**, escolha Português, Inglês, Espanhol ou o idioma automático.
+2. Em **Idioma da fala**, escolha Português, Inglês, Espanhol, Francês, Alemão ou o idioma automático. A lista já vem com o idioma da interface selecionado.
 3. Clique em **Gerar legendas com IA**.
 4. As legendas aparecem na trilha de legenda. Revise-as no **Editor de legendas**.
 

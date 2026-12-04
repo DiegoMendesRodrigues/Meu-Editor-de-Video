@@ -516,7 +516,7 @@ Verwenden Sie **Person mit KI verfolgen**, um eine Verfolgung der Person zu erst
 Erstellt Untertitel automatisch aus der Sprache des Clips.
 
 1. Wählen Sie den Clip aus und gehen Sie zur Registerkarte **KI**.
-2. Wählen Sie unter **Sprache der Aufnahme** Portugiesisch, Englisch, Spanisch oder die automatische Sprache.
+2. Wählen Sie unter **Sprache der Aufnahme** Portugiesisch, Englisch, Spanisch, Französisch, Deutsch oder die automatische Sprache. Die Liste hat die Sprache der Oberfläche bereits ausgewählt.
 3. Klicken Sie auf **Untertitel mit KI erzeugen**.
 4. Die Untertitel erscheinen auf der Untertitelspur. Überprüfen Sie sie im **Untertitel-Editor**.
 

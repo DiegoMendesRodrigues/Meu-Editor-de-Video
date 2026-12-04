@@ -255,7 +255,6 @@
 1eb3d8b3	Untertitel-Editor
 1ecb28b9	Beenden Sie die Aufnahme vor dem Schließen.
 1edad40a	Körper verfolgen
-1f2a3e07	Die heruntergeladene Datei stimmt nicht mit dem SHA-256 des Katalogs überein und wurde verworfen.
 1fc7eefa	Marker umbenennen
 1fd93748	Kamera _4 ab Abspielposition
 1fe483d6	Kamera 3
@@ -1161,7 +1160,6 @@
 921a92a5	Verkleinert oder erweitert, glättet und säubert die Transparenzränder (nach Chroma Key oder Masken verwenden).
 924d7ac0	Untertitel importieren
 92705f24	Gesamtpegel links
-9274f120	{0} konnte nicht von {1} heruntergeladen werden: {2} 
 92776122	KI-Modelle:
 92bea0f0	3D-Kartendrehung
 92c5fc4a	Nach rechts schieben
@@ -2590,7 +2588,6 @@ da2c3fb9	Gemessen: {0} LUFS · Verstärkung {1} dB{2}
 95b530ba	Bewegung über {0} Bilder gemessen. Verwendete Vergrößerung: {1}×.
 418bb50c	Sprachausgabe eingefügt ({0} s).
 81d47037	Audio normalisieren ({0} LUFS)
-a3b3d36a	{0} konnte nicht von {1} heruntergeladen werden: {2} Prüfen Sie die Internetverbindung und versuchen Sie es erneut; bereits Heruntergeladenes wird weiterverwendet.
 11284106	{0} konnte nicht abgefragt werden: {1} Prüfen Sie die Internetverbindung und versuchen Sie es erneut.
 de5a9a6b	Nicht genügend Speicherplatz, um den Export abzuschließen in:\n{0}\nGeben Sie Speicherplatz frei und setzen Sie den Export fort; fertige Abschnitte werden weiterverwendet.
 5ab644ff	Der Video-Encoder der Grafikkarte („{0}“) ist fehlgeschlagen. Versuchen Sie es erneut mit dem Software-Encoder (Option „Encoder: Software“).
@@ -2767,3 +2764,10 @@ f6f9872c	Lautstärke {0}
 fc450a13	Xiaobin Rong / GTCRN (Streaming-Export andrelgomes/gtcrn-stream)
 fadf924a	mv-lab/swin2sr (ONNX-Export Xenova/swin2SR-lightweight-x2-64)
 38a5658f	ONNX Runtime ist auf diesem System nicht verfügbar; die KI-Funktionen, die davon abhängen, funktionieren hier nicht.
+08ff63d1	Die Quelle hat die Datei entfernt oder verschoben: Aktualisieren Sie die Anwendung, um die neue Adresse zu erhalten, oder installieren Sie das Modell aus einem .medmodel-Paket.
+1f2ce623	Aktualisieren Sie die Anwendung oder installieren Sie das Modell aus einem .medmodel-Paket.
+224275de	Alternative Adresse für „{0}“ nicht zulässig: {1}. Verwenden Sie HTTPS auf {2}.
+c11a24cc	{0} konnte nicht von {1} heruntergeladen werden: {2} {3}
+6b02665c	FFmpeg konnte die Seitendaten des Pakets nicht zuweisen.
+91bece2a	Die heruntergeladene Datei stimmt nicht mit dem SHA-256 des Katalogs überein und wurde verworfen: Die Quelle hat die Datei möglicherweise ausgetauscht. 
+36a3af30	Die heruntergeladene Datei stimmt nicht mit dem SHA-256 des Katalogs überein und wurde verworfen: Die Quelle hat die Datei möglicherweise ausgetauscht. Aktualisieren Sie die Anwendung oder installieren Sie das Modell aus einem .medmodel-Paket.

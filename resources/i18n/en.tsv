@@ -255,7 +255,6 @@
 1eb3d8b3	Subtitle editor
 1ecb28b9	Stop recording before closing.
 1edad40a	Track the body
-1f2a3e07	The downloaded file does not match the catalog SHA-256 and was discarded.
 1fc7eefa	Rename marker
 1fd93748	Camera _4 from playhead
 1fe483d6	Camera 3
@@ -1151,7 +1150,6 @@
 921a92a5	Shrinks or expands, softens and cleans the transparency edges (use after chroma key or masks).
 924d7ac0	Import subtitles
 92705f24	Left total level
-9274f120	Could not download {0} from {1}: {2} 
 92776122	AI models:
 92bea0f0	3D card flip
 92c5fc4a	Push right
@@ -2576,7 +2574,6 @@ da2c3fb9	Measured: {0} LUFS · gain {1} dB{2}
 95b530ba	Motion measured over {0} frames. Magnification used: {1}×.
 418bb50c	Narration inserted ({0} s).
 81d47037	Normalize audio ({0} LUFS)
-a3b3d36a	Could not download {0} from {1}: {2} Check your internet connection and try again; what was already downloaded will be reused.
 11284106	Could not contact {0}: {1} Check your internet connection and try again.
 de5a9a6b	There is not enough disk space to finish the export in:\n{0}\nFree up space and resume the export; finished sections will be reused.
 5ab644ff	The graphics card video encoder ("{0}") failed. Try again with the software encoder ("Encoder: software" option).
@@ -2753,3 +2750,10 @@ f6f9872c	Volume {0}
 fc450a13	Xiaobin Rong / GTCRN (streaming export andrelgomes/gtcrn-stream)
 fadf924a	mv-lab/swin2sr (ONNX export Xenova/swin2SR-lightweight-x2-64)
 38a5658f	ONNX Runtime is not available on this system; the AI features that depend on it do not work here.
+08ff63d1	The source removed or moved the file: update the app to get the new address or install the model from a .medmodel package.
+1f2ce623	Update the app or install the model from a .medmodel package.
+224275de	Alternate address not allowed for '{0}': {1}. Use HTTPS on {2}.
+c11a24cc	Could not download {0} from {1}: {2} {3}
+6b02665c	FFmpeg could not allocate the packet's side data.
+91bece2a	The downloaded file does not match the catalog SHA-256 and was discarded: the source may have replaced the file. 
+36a3af30	The downloaded file does not match the catalog SHA-256 and was discarded: the source may have replaced the file. Update the app or install the model from a .medmodel package.

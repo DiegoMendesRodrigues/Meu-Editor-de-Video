@@ -516,7 +516,7 @@ Use **Seguir pessoa com IA** para criar um seguimento da pessoa. Depois, no sepa
 Cria legendas automaticamente a partir da fala do clipe.
 
 1. Selecione o clipe e vá ao separador **IA**.
-2. Em **Idioma da fala**, escolha Português, Inglês, Espanhol ou o idioma automático.
+2. Em **Idioma da fala**, escolha Português, Inglês, Espanhol, Francês, Alemão ou o idioma automático. A lista já vem com o idioma da interface selecionado.
 3. Clique em **Gerar legendas com IA**.
 4. As legendas aparecem na faixa de legenda. Revise-as no **Editor de legendas**.
 
