@@ -4,6 +4,8 @@
 **Data:** 08/11/2026
 **Ambiente de desenvolvimento verificado:** Windows 11 Pro, .NET SDK 10.0.403, Git 2.56, NVIDIA RTX 3070 (8 GB). FFmpeg **não** instalado.
 
+> **Documento histórico.** Este é o plano de 08/11/2026, escrito quando a interface era WPF. Hoje a interface é Avalonia, para Windows e Linux. A arquitetura vigente está em [`DOCUMENTACAO_TECNICA.md`](DOCUMENTACAO_TECNICA.md); o que está abaixo não é atualizado.
+
 ---
 
 ## 1. Leitura da especificação — o que ela realmente pede
