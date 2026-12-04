@@ -3,6 +3,7 @@ using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Presentation.Localization;
 using MeuEditorDeVideo.Presentation.Services;
 using MeuEditorDeVideo.Presentation.ViewModels.Timeline;
 using MeuEditorDeVideo.Application.Media;
@@ -64,7 +65,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
         _projects = projects;
         _dialogs = dialogs;
         _logger = logger;
-        SelectedLanguage = Languages[0];
+        SelectedLanguage = DefaultSpeechLanguage(Translator.Language);
         SelectedBackgroundMode = BackgroundModes[0];
         _models.Changed += OnModelsChanged;
         Timeline.Invalidated += OnTimelineInvalidated;
@@ -73,13 +74,31 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
 
     public TimelineViewModel Timeline { get; }
 
-    public IReadOnlyList<Option<string>> Languages { get; } =
+    /// <summary>
+    /// Idiomas da fala para as legendas automáticas: códigos ISO 639-1 passados como estão ao Whisper (modelo multilíngue),
+    /// um para cada idioma da interface, mais a detecção automática.
+    /// </summary>
+    public static IReadOnlyList<Option<string>> SpeechLanguages { get; } =
     [
         new("pt", "Português"),
         new("en", "Inglês"),
         new("es", "Espanhol"),
+        new("fr", "Francês"),
+        new("de", "Alemão"),
         new("auto", "Detectar automaticamente"),
     ];
+
+    public IReadOnlyList<Option<string>> Languages => SpeechLanguages;
+
+    /// <summary>
+    /// Idioma da fala inicial: o da interface (pt-BR e pt-PT → português), para quem usa o programa em francês não
+    /// transcrever em português sem perceber. Idioma sem correspondência na lista: o primeiro (português).
+    /// </summary>
+    public static Option<string> DefaultSpeechLanguage(string? uiLanguage)
+    {
+        var code = (uiLanguage ?? "").Split('-')[0].ToLowerInvariant();
+        return SpeechLanguages.FirstOrDefault(l => l.Value == code && l.Value != "auto") ?? SpeechLanguages[0];
+    }
 
     public IReadOnlyList<Option<int>> BackgroundModes { get; } =
     [
