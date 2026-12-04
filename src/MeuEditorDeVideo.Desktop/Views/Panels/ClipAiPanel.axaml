@@ -4,6 +4,7 @@
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ins="using:MeuEditorDeVideo.Presentation.ViewModels.Inspector"
+             xmlns:conv="using:MeuEditorDeVideo.Desktop.Converters"
              x:DataType="ins:AiInspectorViewModel">
     <!-- Aba "IA" do painel C (F10): recursos de IA local. Sem modelo instalado, cada recurso aparece como indisponível. -->
     <UserControl.Styles>
@@ -54,6 +55,10 @@
                                   HorizontalAlignment="Stretch" Margin="0,0,0,4" AutomationProperties.Name="Mídia do fundo"
                                   ToolTip.Tip="Imagem ou vídeo da biblioteca usado como fundo" />
                     </Grid>
+                    <!-- Resultado real do recurso (miniatura de resources/previews, gerada com o modelo de segmentação do app). -->
+                    <Border CornerRadius="4" ClipToBounds="True" Height="96" HorizontalAlignment="Center" Margin="0,2,0,4" IsHitTestVisible="False">
+                        <Image Source="{Binding Source='ia.remover-fundo', Converter={x:Static conv:EffectPreviewConverter.Instance}}" Stretch="Uniform" />
+                    </Border>
                     <Button Command="{Binding RemoveBackgroundCommand}" Classes="ai-button" AutomationProperties.Name="Remover fundo com IA">
                         <Panel>
                             <TextBlock Text="Remover fundo" IsVisible="{Binding !HasBackgroundEffect}" />

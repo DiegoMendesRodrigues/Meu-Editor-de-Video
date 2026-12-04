@@ -77,6 +77,47 @@ public sealed class GeradorDeMiniaturas
     }
 
     /// <summary>
+    /// Miniatura do botão "Remover fundo com IA" da aba IA (<c>ia.remover-fundo.jpg</c>): o modelo de segmentação do app (MODNet)
+    /// recorta a pessoa do quadro da Leitura e o fundo transparente aparece sobre um xadrez. Roda sobre um quadro maior
+    /// (a máscara de um quadro de 160×100 sairia grosseira) e é reduzida ao final.
+    /// </summary>
+    [Fact]
+    public void Gera_a_miniatura_do_remover_fundo_com_ia()
+    {
+        if (Environment.GetEnvironmentVariable("MED_GERAR_MINIATURAS") is not ("1" or "true")) return;
+        var ffmpeg = FFmpegLocator.Find() ?? throw new InvalidOperationException(FFmpegLocator.Message);
+        var videos = Environment.GetEnvironmentVariable("MED_VIDEOS_DEMO") ?? throw new InvalidOperationException("Defina MED_VIDEOS_DEMO.");
+        using var app = new Support.AppContainer(Support.TempFiles.NewRoot("miniatura-ia"));
+        var segmentacao = app.Get<MeuEditorDeVideo.Core.AI.ISegmentationService>();
+        if (!segmentacao.IsAvailable) throw new InvalidOperationException("Modelo de segmentação indisponível (deps\ai-models ou ai-models do app).");
+
+        const int W = 640, H = 400;
+        var quadro = Extrair(ffmpeg, Path.Combine(videos, Rosto.Video), Rosto.Segundos, W, H);
+        var asset = new MediaAsset { Id = Guid.NewGuid(), Kind = MediaKind.Image, Name = "quadro", OriginalPath = "", Width = W, Height = H };
+        var efeito = EffectCatalog.Create(EffectCatalog.AiBackground);
+        var (recortado, _) = app.Get<MeuEditorDeVideo.Core.AI.IAiFrameProcessor>().Apply(efeito, quadro, asset, null, MeuEditorDeVideo.Domain.Time.MediaTime.Zero, (_, _) => null, 1);
+        Assert.False(recortado.Pixels.AsSpan().SequenceEqual(quadro.Pixels), "O modelo não alterou o quadro.");
+
+        // Xadrez sob a transparência, e redução com filtro de qualidade.
+        var px = (byte[])recortado.Pixels.Clone();
+        for (var y = 0; y < H; y++)
+            for (var x = 0; x < W; x++)
+            {
+                var i = (y * W + x) * 4;
+                double a = px[i + 3] / 255.0, bg = ((x / 20) + (y / 20)) % 2 == 0 ? 205 : 150;
+                for (var c = 0; c < 3; c++) px[i + c] = (byte)Math.Clamp(Math.Round(px[i + c] * a + bg * (1 - a)), 0, 255);
+                px[i + 3] = 255;
+            }
+        using var grande = new SKBitmap(new SKImageInfo(W, H, SKColorType.Bgra8888, SKAlphaType.Opaque));
+        System.Runtime.InteropServices.Marshal.Copy(px, 0, grande.GetPixels(), px.Length);
+        using var pequeno = grande.Resize(new SKImageInfo(EffectPreviews.Width, EffectPreviews.Height, SKColorType.Bgra8888, SKAlphaType.Opaque), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear));
+        var saida = Path.Combine(RaizDoRepositorio(), "resources", "previews", "ia.remover-fundo.jpg");
+        using var dados = SKImage.FromBitmap(pequeno).Encode(SKEncodedImageFormat.Jpeg, 88);
+        using var fs = File.Create(saida);
+        dados.SaveTo(fs);
+    }
+
+    /// <summary>
     /// Num quadro real não há fundo verde puro: o chroma key remove o verde da própria mata (cor média, com tolerância), e o
     /// refinar bordas age sobre essa transparência. Demais chaves usam a demonstração padrão do app.
     /// </summary>
@@ -133,7 +174,7 @@ public sealed class GeradorDeMiniaturas
         }
     }
 
-    private static BgraImage Extrair(string ffmpeg, string video, double segundos)
+    private static BgraImage Extrair(string ffmpeg, string video, double segundos, int largura = EffectPreviews.Width, int altura = EffectPreviews.Height)
     {
         var png = Path.Combine(Path.GetTempPath(), "med-miniatura-" + Guid.NewGuid().ToString("N") + ".png");
         try
@@ -142,7 +183,7 @@ public sealed class GeradorDeMiniaturas
             foreach (var a in new[]
             {
                 "-v", "error", "-y", "-ss", segundos.ToString(System.Globalization.CultureInfo.InvariantCulture), "-i", video, "-frames:v", "1",
-                "-vf", $"scale={EffectPreviews.Width}:{EffectPreviews.Height}:force_original_aspect_ratio=increase:flags=lanczos,crop={EffectPreviews.Width}:{EffectPreviews.Height}", png,
+                "-vf", $"scale={largura}:{altura}:force_original_aspect_ratio=increase:flags=lanczos,crop={largura}:{altura}", png,
             }) info.ArgumentList.Add(a);
             using var p = Process.Start(info)!;
             var erro = p.StandardError.ReadToEnd();
