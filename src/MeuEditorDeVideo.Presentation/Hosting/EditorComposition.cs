@@ -28,7 +28,9 @@ public static class EditorComposition
         services.AddMeuEditorApplication();
         services.AddAiEngine();
         // Instalador de modelos a partir do catálogo oficial: o download (única parte com rede) só roda quando o usuário pede.
-        ModelDownloads.ModelDownloadsServiceCollectionExtensions.AddModelDownloads(services, AIEngine.Models.ModelCatalog.AllowedHosts);
+        // O site do programa também é origem permitida: pacotes de idioma (Configurações › Instalar um novo idioma).
+        ModelDownloads.ModelDownloadsServiceCollectionExtensions.AddModelDownloads(services,
+            [.. AIEngine.Models.ModelCatalog.AllowedHosts, Core.Languages.LanguageEndpoints.Host]);
         services.AddSingleton(sp => new AIEngine.Models.CatalogModelInstaller(
             AIEngine.Models.ModelCatalog.Load(), sp.GetRequiredService<Core.AI.IModelRegistry>(), sp.GetRequiredService<Core.AI.IModelDownloader>(),
             Path.Combine(sp.GetRequiredService<IAppPaths>().LocalData, "modelos-baixados"),

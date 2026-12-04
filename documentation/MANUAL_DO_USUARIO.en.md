@@ -663,7 +663,7 @@ Open the settings in **Tools › Settings…** (shortcut Ctrl+,). The settings a
 ### General tab
 
 - **User › Full name**: your name.
-- **System language › Language**: German, Spanish, French, English, Portuguese (Brazil) or Portuguese (Portugal). On first run, the program uses the Windows language if it is one of these, otherwise English. When you save, the program restarts in the new language: it first asks about unsaved changes and reopens a saved project. The manual also opens in the chosen language.
+- **System language › Language**: German, Spanish, French, English, Portuguese (Brazil) or Portuguese (Portugal). On first run, the program uses the Windows language if it is one of these, otherwise English. When you save, the program restarts in the new language: it first asks about unsaved changes and reopens a saved project. The manual also opens in the chosen language. To add another language, click **Install a new language**: the program lists the languages published on its website, downloads and verifies the package you choose and starts using it right away, with the manual in the same language.
 - **Theme**: **Dark**, **Light** or **Same as Windows**. You can also switch with the **Theme** button on the top bar.
 - **Check for updates › Check monthly**: **Yes** (default) or **No**. The date of the last check appears alongside. With **Yes**, the program checks for a new version by itself when it opens and more than 30 days have passed since the last check. The request only sends the interface language and the operating system; without internet, nothing appears.
 - **Open the last project on startup**.
@@ -753,7 +753,7 @@ Meu Editor de Vídeo was made to work on your computer:
 - The program does not collect usage data and does not send telemetry.
 - The program does not update itself: it only checks whether there is a new version, and you decide whether to install it.
 
-There are two exceptions. In **Help › Check for updates** (and every 30 days, if the option is on), the program queries its website, sending only the interface language and the operating system. When you click **Install** in the **Download AI models** tool, the program downloads the AI model files from their authors' official sites, which are huggingface.co and github.com. Only the chosen models are downloaded, and no data from your project is sent. Once installed, the models work without internet. You can also install already-downloaded model packages, with **Install package…**, without using the internet.
+There are three exceptions. In **Help › Check for updates** (and every 30 days, if the option is on), the program queries its website, sending only the interface language and the operating system. When you click **Install** in the **Download AI models** tool, the program downloads the AI model files from their authors' official sites, which are huggingface.co and github.com. Only the chosen models are downloaded, and no data from your project is sent. Once installed, the models work without internet. You can also install already-downloaded model packages, with **Install package…**, without using the internet. When you open **Install a new language** in **Settings**, the program reads the list of languages from its website and downloads the package of the language you choose; none of your data or project data is sent.
 
 To see the licenses and third-party components used, open **Help › About Meu Editor de Vídeo**. The full text of the licenses is in **Help › Third-party licenses**.
 

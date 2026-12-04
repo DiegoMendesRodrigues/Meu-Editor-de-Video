@@ -33,8 +33,11 @@ public static partial class Translator
     public static string IdOf(string source) =>
         Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(source)))[..8];
 
-    /// <summary>Carrega as traduções de <paramref name="language"/> da pasta <paramref name="folder"/>.</summary>
-    public static void Load(string language, string folder)
+    /// <summary>
+    /// Carrega as traduções de <paramref name="language"/> da pasta <paramref name="folder"/> (origem.json e &lt;idioma&gt;.tsv), ou do
+    /// arquivo <paramref name="stringsFile"/> de um idioma instalado (o origem.json continua o da pasta).
+    /// </summary>
+    public static void Load(string language, string folder, string? stringsFile = null)
     {
         Language = language;
         Cache.Clear();
@@ -43,7 +46,7 @@ public static partial class Translator
         var translated = language != "pt-BR";
         if (!translated) return;
         var origin = Path.Combine(folder, "origem.json");
-        var file = Path.Combine(folder, language + ".tsv");
+        var file = stringsFile ?? Path.Combine(folder, language + ".tsv");
         if (!File.Exists(origin) || !File.Exists(file)) return;
 
         var sources = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(origin)) ?? [];

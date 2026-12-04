@@ -25,6 +25,7 @@ public sealed class ManualKnowledgeBase(string folder) : IHelpKnowledgeBase
     /// <summary>Arquivo do manual no idioma do aplicativo (o pt-BR é o original; idiomas sem manual usam o pt-BR).</summary>
     public string ManualPath(string language)
     {
+        if (Languages.LanguagePackStore.ManualPath(language) is { } installed) return installed;
         if (!string.IsNullOrEmpty(language) && !language.Equals("pt-BR", StringComparison.OrdinalIgnoreCase))
         {
             var localized = Path.Combine(folder, $"MANUAL_DO_USUARIO.{language}.md");

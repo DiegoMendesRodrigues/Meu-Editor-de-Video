@@ -55,6 +55,8 @@ public partial class App : Avalonia.Application
         EditorStartup.WaitForPreviousInstance(args);
         var paths = new AppPaths();
         ImageEngine.Text.FontCatalog.UserFontsFolder = paths.Fonts;
+        // Idiomas instalados por pacote: antes de ler as preferências e o idioma salvo.
+        MeuEditorDeVideo.Application.Languages.LanguagePackStore.Register(MeuEditorDeVideo.Application.Languages.LanguagePackStore.FolderFor(paths));
         // Preferências lidas antes do host: o JsonSettingsService completa os valores que faltam, e a janela de
         // boas-vindas precisa saber o que o usuário ainda não preencheu.
         var preferenceStore = Infrastructure.Settings.UserPreferencesStoreFactory.Create(paths);

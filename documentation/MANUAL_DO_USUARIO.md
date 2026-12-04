@@ -663,7 +663,7 @@ Abra as configurações em **Ferramentas › Configurações…** (atalho Ctrl+,
 ### Aba Geral
 
 - **Usuário › Nome completo**: o seu nome.
-- **Idioma do sistema › Idioma**: Alemão, Espanhol, Francês, Inglês, Português (Brasil) ou Português (Portugal). Na primeira execução, o programa usa o idioma do Windows, se for um desses, ou o inglês. Ao salvar, o programa reinicia no novo idioma: antes pergunta sobre alterações não salvas e depois reabre o projeto, se ele estiver salvo. O manual também abre no idioma escolhido.
+- **Idioma do sistema › Idioma**: Alemão, Espanhol, Francês, Inglês, Português (Brasil) ou Português (Portugal). Na primeira execução, o programa usa o idioma do Windows, se for um desses, ou o inglês. Ao salvar, o programa reinicia no novo idioma: antes pergunta sobre alterações não salvas e depois reabre o projeto, se ele estiver salvo. O manual também abre no idioma escolhido. Para adicionar outro idioma, clique em **Instalar um novo idioma**: o programa mostra os idiomas publicados no site, baixa e confere o pacote escolhido e já passa a usá-lo, com o manual no mesmo idioma.
 - **Tema**: **Escuro**, **Claro** ou **Igual ao Windows**. Você também pode alternar pelo botão **Tema** na barra superior.
 - **Verificar por atualizações › Verificar mensalmente**: **Sim** (padrão) ou **Não**. A data da última verificação aparece ao lado. Com **Sim**, ao abrir o programa ele verifica sozinho se há versão nova quando já passaram mais de 30 dias da última verificação. A consulta envia só o idioma da interface e o sistema operacional; sem internet, nada aparece.
 - **Abrir o último projeto ao iniciar**.
@@ -753,7 +753,7 @@ O Meu Editor de Vídeo foi feito para funcionar no seu computador:
 - O programa não coleta dados de uso e não envia telemetria.
 - O programa não se atualiza sozinho: ele só verifica se há versão nova, e você decide se a instala.
 
-Existem duas exceções. Em **Ajuda › Verificar atualizações** (e a cada 30 dias, se a opção estiver ligada), o programa consulta o site dele enviando apenas o idioma da interface e o sistema operacional. Quando você clica em **Instalar** na ferramenta **Baixar modelos de IA**, o programa baixa os arquivos dos modelos de IA dos sites oficiais dos seus autores, que são os endereços huggingface.co e github.com. Só os modelos escolhidos são baixados, e nenhum dado do seu projeto é enviado. Depois de instalados, os modelos funcionam sem internet. Você também pode instalar pacotes de modelo já baixados, com **Instalar pacote…**, sem usar a internet.
+Existem três exceções. Em **Ajuda › Verificar atualizações** (e a cada 30 dias, se a opção estiver ligada), o programa consulta o site dele enviando apenas o idioma da interface e o sistema operacional. Quando você clica em **Instalar** na ferramenta **Baixar modelos de IA**, o programa baixa os arquivos dos modelos de IA dos sites oficiais dos seus autores, que são os endereços huggingface.co e github.com. Só os modelos escolhidos são baixados, e nenhum dado do seu projeto é enviado. Depois de instalados, os modelos funcionam sem internet. Você também pode instalar pacotes de modelo já baixados, com **Instalar pacote…**, sem usar a internet. Quando você abre **Instalar um novo idioma** em **Configurações**, o programa lê no site dele a lista de idiomas e baixa o pacote do idioma que você escolher; nenhum dado seu ou do seu projeto é enviado.
 
 Para ver as licenças e os componentes de terceiros usados, abra **Ajuda › Sobre o Meu Editor de Vídeo**. O texto completo das licenças fica em **Ajuda › Licenças de terceiros**.
 

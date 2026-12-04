@@ -2771,3 +2771,47 @@ c11a24cc	{0} konnte nicht von {1} heruntergeladen werden: {2} {3}
 6b02665c	FFmpeg konnte die Seitendaten des Pakets nicht zuweisen.
 91bece2a	Die heruntergeladene Datei stimmt nicht mit dem SHA-256 des Katalogs überein und wurde verworfen: Die Quelle hat die Datei möglicherweise ausgetauscht. 
 36a3af30	Die heruntergeladene Datei stimmt nicht mit dem SHA-256 des Katalogs überein und wurde verworfen: Die Quelle hat die Datei möglicherweise ausgetauscht. Aktualisieren Sie die Anwendung oder installieren Sie das Modell aus einem .medmodel-Paket.
+697035c1	Die Sprachliste der Website ist kein gültiges JSON.
+24ce72bd	Die Sprachliste der Website ist kein JSON-Objekt.
+ba23cb4c	Die Sprachliste der Website verwendet ein neueres Format; aktualisieren Sie Meu Editor de Vídeos.
+a7236ffc	Die Sprachliste der Website ist zu groß.
+b8afd1ae	Liste aktualisieren
+91afbbfb	{0} wird heruntergeladen…
+b6e209c7	{0} wird heruntergeladen… {1} %
+57e7ad24	Ungültiger Pfad im Paket: {0}
+45ae09f1	Website wird abgefragt…
+d72b963b	Ungültiger Sprachcode.
+c41f677a	Auf der Website verfügbar
+47921936	Diese Sprache ist bereits Teil des Programms und kann nicht durch ein Paket ersetzt werden.
+c6e452f4	Auf der Website verfügbare Sprachen
+0cd2d9aa	Sprachen für Meu Editor de Vídeos
+7c97c143	Installierte Sprachen
+6547d1cd	Installiert
+2f1d9c98	{0} wird installiert…
+fc9464b2	Neue Sprache installieren
+b9b10d1f	Installation abgebrochen.
+e2c4812a	Installieren Sie Sprachen, die auf der Website der Anwendung veröffentlicht sind. Jedes Paket wird vor der Installation geprüft.
+dae7a601	Keine zusätzliche Sprache installiert.
+f3c6218c	Keine neue Sprache auf der Website verfügbar.
+d1de969e	{0} konnte nicht installiert werden: {1}
+949b190c	{0} konnte nicht entfernt werden: {1}
+7fb8a58b	Die Datei {0} stimmt nicht mit manifest.json überein (anderer SHA-256).
+f29ee457	Die Datei {0} ist nicht in manifest.json aufgeführt.
+8a443a3b	Der Sprachcode im Paket ist nicht der erwartete.
+deced5ef	Die manifest.json des Pakets ist ungültig.
+9735831f	manifest.json führt {0} auf, das nicht im Paket enthalten ist.
+b567b4b9	manifest.json führt strings.tsv nicht auf.
+2f7492c8	Das Sprachpaket ist leer oder enthält zu viele Dateien.
+8c160a8c	Das Sprachpaket ist zu groß.
+878fe81e	Das Paket wurde entpackt, aber die Sprache konnte nicht gelesen werden.
+6508758a	Das Paket nennt den Namen der Sprache nicht.
+d3a7bf01	Das Paket enthält keine manifest.json und strings.tsv.
+8850b688	Das Paket enthält eine nicht erlaubte Datei: {0}
+1f5d94a9	Das Paket verwendet ein neueres Format, als dieses Programm versteht. Aktualisieren Sie Meu Editor de Vídeos.
+b9d11d9a	Die Website hat noch kein Sprachpaket veröffentlicht.
+323b686e	Die Website antwortete {0} ({1}) beim Auflisten der Sprachen.
+a5d76ce6	Sprache {0} entfernen
+3cf7f953	Version {0} · {1} · {2} % übersetzt
+fefaf00d	{0} Sprache(n) auf der Website verfügbar.
+7986371f	{0} installiert.
+422de1b1	{0} entfernt.

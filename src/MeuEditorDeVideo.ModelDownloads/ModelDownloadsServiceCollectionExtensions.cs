@@ -13,5 +13,6 @@ public static class ModelDownloadsServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddModelDownloads(this IServiceCollection services, IReadOnlyList<string> allowedHosts) =>
         services.AddSingleton<IModelDownloader>(sp => new HttpModelDownloader(allowedHosts, sp.GetService<ILogger<HttpModelDownloader>>()))
-            .AddSingleton<Core.Updates.IUpdateChecker>(sp => new HttpUpdateChecker(sp.GetService<ILogger<HttpUpdateChecker>>()));
+            .AddSingleton<Core.Updates.IUpdateChecker>(sp => new HttpUpdateChecker(sp.GetService<ILogger<HttpUpdateChecker>>()))
+            .AddSingleton<Core.Languages.ILanguageCatalog>(sp => new HttpLanguageCatalog(sp.GetService<ILogger<HttpLanguageCatalog>>()));
 }

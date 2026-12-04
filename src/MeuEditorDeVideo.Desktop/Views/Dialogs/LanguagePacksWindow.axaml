@@ -1,0 +1,99 @@
+<!-- Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/ -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MeuEditorDeVideo.Presentation.ViewModels"
+        x:Class="MeuEditorDeVideo.Desktop.Views.Dialogs.LanguagePacksWindow"
+        x:DataType="vm:LanguagePacksViewModel"
+        Title="Idiomas do Meu Editor de Vídeos"
+        Width="760"
+        Height="640"
+        MinWidth="520"
+        MinHeight="420"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        AutomationProperties.Name="Idiomas do Meu Editor de Vídeos"
+        Background="{DynamicResource Med.WindowBackground}"
+        Foreground="{DynamicResource Med.Text}">
+    <!-- Instala idiomas publicados no site (languages/index.json): baixa o .zip, confere e aplica o idioma na hora. -->
+    <Window.Styles>
+        <Style Selector="TextBlock.lp-section">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,14,0,8" />
+        </Style>
+        <Style Selector="Border.lp-card">
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.PanelBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+    </Window.Styles>
+    <DockPanel Margin="16">
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Notice}" Foreground="{DynamicResource Med.TextMuted}" TextWrapping="Wrap" />
+
+        <!-- Rodapé: progresso, estado e ações -->
+        <Grid DockPanel.Dock="Bottom" Margin="0,12,0,0" ColumnDefinitions="*,Auto">
+            <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                <ProgressBar Height="8" Minimum="0" Maximum="100" Value="{Binding Percent}" IsVisible="{Binding IsBusy}"
+                             AutomationProperties.Name="Progresso da instalação" />
+                <TextBlock x:Name="StatusText" Text="{Binding Status}" TextWrapping="Wrap" Margin="0,6,0,0" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" Spacing="8">
+                <Button Content="Cancelar download" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" Padding="12,4" />
+                <Button Content="Atualizar a lista" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsIdle}" Padding="12,4" />
+                <Button Content="Fechar" IsCancel="True" Click="Fechar_Click" Padding="12,4" />
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="Instalados" Classes="lp-section" />
+                <TextBlock Text="Nenhum idioma adicional instalado." Foreground="{DynamicResource Med.TextMuted}"
+                           IsVisible="{Binding HasNoInstalled}" />
+                <ItemsControl ItemsSource="{Binding Installed}" AutomationProperties.Name="Idiomas instalados">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:InstalledLanguageItem">
+                            <Border Classes="lp-card">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" TextWrapping="Wrap">
+                                            <Run Text="{Binding Name, Mode=OneWay}" /><Run Text=" " /><Run Text="{Binding Code, Mode=OneWay}" Foreground="{DynamicResource Med.TextMuted}" FontWeight="Normal" />
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Details}" Foreground="{DynamicResource Med.TextMuted}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="{Binding RemoveText}" Command="{Binding RemoveCommand}" CommandParameter="{Binding}"
+                                            IsEnabled="{Binding CanRemove}" VerticalAlignment="Center" Padding="14,5"
+                                            AutomationProperties.Name="{Binding AccessibleName}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="Disponíveis no site" Classes="lp-section" />
+                <TextBlock Text="Nenhum idioma novo disponível no site." Foreground="{DynamicResource Med.TextMuted}"
+                           IsVisible="{Binding HasNoAvailable}" />
+                <ItemsControl ItemsSource="{Binding Available}" AutomationProperties.Name="Idiomas disponíveis no site">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AvailableLanguageItem">
+                            <Border Classes="lp-card">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold" TextWrapping="Wrap">
+                                            <Run Text="{Binding Name, Mode=OneWay}" /><Run Text=" " /><Run Text="{Binding Code, Mode=OneWay}" Foreground="{DynamicResource Med.TextMuted}" FontWeight="Normal" />
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Details}" Foreground="{DynamicResource Med.TextMuted}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Content="{Binding ActionText}" Command="{Binding InstallCommand}" CommandParameter="{Binding}"
+                                            Classes="med-accent" VerticalAlignment="Center" Padding="18,5"
+                                            AutomationProperties.Name="{Binding AccessibleName}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

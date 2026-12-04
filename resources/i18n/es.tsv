@@ -2535,3 +2535,47 @@ c11a24cc	No se pudo descargar {0} de {1}: {2} {3}
 6b02665c	FFmpeg no pudo asignar los datos laterales del paquete.
 91bece2a	El archivo descargado no coincide con el SHA-256 del catálogo y se descartó: el origen puede haber cambiado el archivo. 
 36a3af30	El archivo descargado no coincide con el SHA-256 del catálogo y se descartó: el origen puede haber cambiado el archivo. Actualice la aplicación o instale el modelo desde un paquete .medmodel.
+697035c1	La lista de idiomas del sitio no es un JSON válido.
+24ce72bd	La lista de idiomas del sitio no es un objeto JSON.
+ba23cb4c	La lista de idiomas del sitio usa un formato más nuevo; actualice Meu Editor de Vídeos.
+a7236ffc	La lista de idiomas del sitio es demasiado grande.
+b8afd1ae	Actualizar la lista
+91afbbfb	Descargando {0}…
+b6e209c7	Descargando {0}… {1}%
+57e7ad24	Ruta no válida en el paquete: {0}
+45ae09f1	Consultando el sitio…
+d72b963b	Código de idioma no válido.
+c41f677a	Disponibles en el sitio
+47921936	Este idioma ya forma parte del programa y no puede sustituirse por un paquete.
+c6e452f4	Idiomas disponibles en el sitio
+0cd2d9aa	Idiomas de Meu Editor de Vídeos
+7c97c143	Idiomas instalados
+6547d1cd	Instalados
+2f1d9c98	Instalando {0}…
+fc9464b2	Instalar un nuevo idioma
+b9b10d1f	Instalación cancelada.
+e2c4812a	Instale idiomas publicados en el sitio de la aplicación. Cada paquete se comprueba antes de instalarse.
+dae7a601	Ningún idioma adicional instalado.
+f3c6218c	No hay idiomas nuevos disponibles en el sitio.
+d1de969e	No se pudo instalar {0}: {1}
+949b190c	No se pudo quitar {0}: {1}
+7fb8a58b	El archivo {0} no coincide con manifest.json (SHA-256 distinto).
+f29ee457	El archivo {0} no figura en manifest.json.
+8a443a3b	El código de idioma del paquete no es el esperado.
+deced5ef	El manifest.json del paquete no es válido.
+9735831f	manifest.json enumera {0}, que no está en el paquete.
+b567b4b9	manifest.json no enumera strings.tsv.
+2f7492c8	El paquete de idioma está vacío o tiene demasiados archivos.
+8c160a8c	El paquete de idioma es demasiado grande.
+878fe81e	El paquete se extrajo, pero no se pudo leer el idioma.
+6508758a	El paquete no indica el nombre del idioma.
+d3a7bf01	El paquete no contiene manifest.json ni strings.tsv.
+8850b688	El paquete contiene un archivo no permitido: {0}
+1f5d94a9	El paquete usa un formato más nuevo del que este programa entiende. Actualice Meu Editor de Vídeos.
+b9d11d9a	El sitio aún no ha publicado ningún paquete de idioma.
+323b686e	El sitio respondió {0} ({1}) al listar los idiomas.
+a5d76ce6	Quitar el idioma {0}
+3cf7f953	Versión {0} · {1} · {2}% traducido
+fefaf00d	{0} idioma(s) disponible(s) en el sitio.
+7986371f	{0} instalado.
+422de1b1	{0} quitado.

@@ -1049,6 +1049,10 @@ O programa roda no Windows e no Linux com uma única base de código. Um recurso
 
 ---
 
+### Pacotes de idioma instaláveis
+
+O usuário instala outros idiomas em Configurações › Geral › Instalar um novo idioma: a janela lê o `index.json` de `https://meueditordevideos.aplicativoia.online/languages/` (`HttpLanguageCatalog`, em `ModelDownloads`, o único assembly com rede), baixa o `.zip` escolhido pelo `IModelDownloader` (tamanho e SHA-256 do índice), `LanguagePackInstaller` valida o conteúdo contra o `manifest.json` e o instala em `idiomas\<código>` dos dados do usuário, e o programa passa a usá-lo (reinicia no idioma novo). O pacote tem `manifest.json`, `strings.tsv` (formato dos `resources/i18n/<idioma>.tsv`) e o manual traduzido. O formato, as regras de segurança, o gerador (`scripts/build-language-pack.py`, a partir de `resources/languages/<código>/`) e os testes estão em `PACOTES_DE_IDIOMA.md`. Texto de interface novo precisa da tradução também nos `strings.tsv` dos pacotes (senão fica em português do Brasil).
+
 ### Miniaturas das galerias (Filtros, Efeitos, Cor)
 
 As miniaturas de `EffectPreviews.Get(chave)` (efeito do catálogo, `preset:<id>`, `flt:<id>`, `vfx:<id>`) vêm de `resources/previews/*.jpg`, embutidas na `Presentation` (`LogicalName` `previews/<chave>.jpg`, nome por `EffectPreviews.ResourceName`). Cada JPEG (160×100) é um quadro de vídeo real passado pelo `EffectProcessor` com os mesmos parâmetros de demonstração das miniaturas sintéticas; se faltar o arquivo, a miniatura sintética é gerada em código. Para regenerar depois de criar ou alterar um efeito, filtro ou predefinição (precisa de `depsfmpeg` e de uma pasta com `Praia.mp4`, `Leitura.mp4`, `Casa.mp4` e `Floresta Amazônica.mp4`):

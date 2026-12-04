@@ -28,6 +28,8 @@
   "--aguardar-processo=",
   ".NET {0} · Windows {1}",
   ".install-{0}",
+ ".instalando-{0}",
+ "previews/{0}.jpg",
   ".tmp-{0}",
   ".{0}.tmp",
   ".{0}.{1:N}.tmp",

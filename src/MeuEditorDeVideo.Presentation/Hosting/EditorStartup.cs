@@ -30,12 +30,20 @@ public static class EditorStartup
     /// <summary>Cultura (datas, números) e traduções da interface antes de criar as janelas.</summary>
     public static void ApplyLanguage(string language)
     {
-        var culture = CultureInfo.GetCultureInfo(language);
+        CultureInfo culture;
+        try
+        {
+            culture = CultureInfo.GetCultureInfo(language);
+        }
+        catch (CultureNotFoundException)
+        {
+            culture = CultureInfo.GetCultureInfo("en"); // código de um pacote que este sistema não conhece
+        }
         CultureInfo.DefaultThreadCurrentCulture = culture;
         CultureInfo.DefaultThreadCurrentUICulture = culture;
         Thread.CurrentThread.CurrentCulture = culture;
         Thread.CurrentThread.CurrentUICulture = culture;
-        Localization.Translator.Load(language, Path.Combine(AppContext.BaseDirectory, "i18n"));
+        Localization.Translator.Load(language, Path.Combine(AppContext.BaseDirectory, "i18n"), Application.Languages.LanguagePackStore.StringsPath(language));
     }
 
     /// <summary>Ao reiniciar, a instância anterior ainda pode estar fechando o projeto e o autosave: espera até 15 s.</summary>

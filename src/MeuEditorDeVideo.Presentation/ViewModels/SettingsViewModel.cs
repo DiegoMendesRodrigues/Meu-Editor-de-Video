@@ -151,8 +151,27 @@ public sealed partial class SettingsViewModel : ObservableObject
     public partial string UserName { get; set; } = "";
 
     /// <summary>Idiomas, cada um pelo nome no próprio idioma (registro: Language).</summary>
-    public IReadOnlyList<Choice<string>> Languages { get; } =
+    public System.Collections.ObjectModel.ObservableCollection<Choice<string>> Languages { get; } =
         [.. SupportedLanguages.All.Select(l => new Choice<string>(l.NativeName, l.Code) with { Label = l.NativeName })]; // nome no próprio idioma, sem tradução
+
+    /// <summary>"Instalar um novo idioma": a tela abre a janela de pacotes do site.</summary>
+    public event EventHandler? InstallLanguageRequested;
+
+    [RelayCommand]
+    private void InstallLanguage() => InstallLanguageRequested?.Invoke(this, EventArgs.Empty);
+
+    /// <summary>
+    /// Idioma recém-instalado: entra na lista, é escolhido e as configurações são salvas na hora, o que reinicia o programa no
+    /// novo idioma (ver <c>SettingsWindow.ShowFor</c>).
+    /// </summary>
+    public async Task ApplyInstalledLanguageAsync(string code)
+    {
+        Languages.Clear();
+        foreach (var l in SupportedLanguages.All) Languages.Add(new Choice<string>(l.NativeName, l.Code) with { Label = l.NativeName });
+        if (Languages.FirstOrDefault(l => l.Value == code) is not { } choice) return;
+        Language = choice;
+        await SaveCommand.ExecuteAsync(null);
+    }
 
     [ObservableProperty]
     public partial Choice<string> Language { get; set; }

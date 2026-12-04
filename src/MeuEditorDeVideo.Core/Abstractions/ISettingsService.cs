@@ -73,10 +73,13 @@ public interface ISettingsService
     Task SaveAsync(AppSettings settings, CancellationToken cancellationToken = default);
 }
 
-/// <summary>Idiomas da interface: código (gravado no registro) e nome no próprio idioma.</summary>
+/// <summary>
+/// Idiomas da interface: código (gravado no registro) e nome no próprio idioma. Os seis idiomas do programa vêm de fábrica;
+/// os pacotes instalados por "Instalar um novo idioma" entram por <see cref="SetInstalled"/> ao abrir o programa e ao instalar.
+/// </summary>
 public static class SupportedLanguages
 {
-    public static readonly IReadOnlyList<(string Code, string NativeName)> All =
+    private static readonly IReadOnlyList<(string Code, string NativeName)> BuiltIn =
     [
         ("de", "Deutsch"),
         ("es", "Español"),
@@ -86,14 +89,32 @@ public static class SupportedLanguages
         ("pt-PT", "Português (Portugal)"),
     ];
 
+    private static IReadOnlyList<(string Code, string NativeName)> _installed = [];
+
+    /// <summary>Idiomas de fábrica e, depois deles, os instalados.</summary>
+    public static IReadOnlyList<(string Code, string NativeName)> All => [.. BuiltIn, .. _installed];
+
+    /// <summary>Idiomas de fábrica (têm tradução e manual dentro do programa).</summary>
+    public static bool IsBuiltIn(string? code) => code is not null && BuiltIn.Any(l => l.Code == code);
+
+    /// <summary>Define os idiomas de pacotes instalados; um código igual a um de fábrica é ignorado.</summary>
+    public static void SetInstalled(IEnumerable<(string Code, string NativeName)> languages) =>
+        _installed = [.. languages.Where(l => !IsBuiltIn(l.Code)).DistinctBy(l => l.Code, StringComparer.OrdinalIgnoreCase)];
+
     public static bool IsSupported(string? code) => code is not null && All.Any(l => l.Code == code);
 
-    /// <summary>Idioma suportado mais próximo de uma cultura do Windows (ex.: "de-AT" → "de", "pt-AO" → "pt-PT"); sem correspondência, inglês.</summary>
+    /// <summary>
+    /// Idioma suportado mais próximo de uma cultura do Windows (ex.: "de-AT" → "de", "pt-AO" → "pt-PT"; um pacote instalado
+    /// vale para a própria cultura, como "it-IT"); sem correspondência, inglês.
+    /// </summary>
     public static string FromCulture(string? cultureName)
     {
         if (string.IsNullOrWhiteSpace(cultureName)) return "en";
         if (cultureName.Equals("pt-BR", StringComparison.OrdinalIgnoreCase)) return "pt-BR";
+        if (_installed.FirstOrDefault(l => l.Code.Equals(cultureName, StringComparison.OrdinalIgnoreCase)) is { Code: not null } exact
+            && exact.Code is { Length: > 0 } code) return code;
         var neutral = cultureName.Split('-')[0].ToLowerInvariant();
+        if (_installed.FirstOrDefault(l => l.Code.Split('-')[0].Equals(neutral, StringComparison.OrdinalIgnoreCase)) is { Code: { Length: > 0 } byNeutral }) return byNeutral;
         return neutral switch
         {
             "pt" => "pt-PT",

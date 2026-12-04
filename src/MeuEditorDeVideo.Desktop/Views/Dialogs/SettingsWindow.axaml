@@ -68,6 +68,8 @@
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="Idioma:" Classes="st-label" />
                             <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" Width="200" AutomationProperties.Name="Idioma" />
+                            <Button Content="Instalar um novo idioma" Command="{Binding InstallLanguageCommand}" Margin="16,0,0,0" Padding="16,6"
+                                    VerticalAlignment="Center" AutomationProperties.Name="Instalar um novo idioma" />
                         </StackPanel>
                         <TextBlock Classes="st-hint" Text="Ao salvar, o programa reinicia no novo idioma e reabre o projeto salvo." />
 

@@ -54,6 +54,7 @@ public partial class DialogsTests
         ("atualizacao", () => UpdateWindow.CreateNewVersion(new UpdateInfo("1.5.0", "Alemão, Espanhol, Francês, Inglês, Português",
             "Windows e Linux", "Autor de teste", "https://apps.microsoft.com/detail/exemplo", "https://aplicativosia.online/instalar"))),
         ("boas-vindas", () => new WelcomeWindow(new UserPreferences(null, null, null, null, null))),
+        ("idiomas", () => new LanguagePacksWindow(IdiomasVm())),
     ];
 
     private static MissingMediaViewModel MidiasAusentesVm()

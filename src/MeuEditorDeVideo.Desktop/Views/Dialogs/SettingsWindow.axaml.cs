@@ -28,6 +28,14 @@ public partial class SettingsWindow : Window
             DialogShow.Modal(new ModelManagerWindow(vm), this);
             viewModel.ReloadAiDevice();
         };
+        viewModel.InstallLanguageRequested += async (_, _) =>
+        {
+            var packs = ActivatorUtilities.CreateInstance<LanguagePacksViewModel>(App.Services);
+            var window = new LanguagePacksWindow(packs);
+            DialogShow.Modal(window, this);
+            // Idioma instalado: vale na hora (salva as configurações; o programa reinicia no idioma novo).
+            if (packs.InstalledCode is { } code) await viewModel.ApplyInstalledLanguageAsync(code);
+        };
         viewModel.Shortcuts.CollectionChanged += (_, _) => RebuildShortcutGroups();
         RebuildShortcutGroups();
         // O campo do atalho captura a combinação pressionada: o evento é interceptado na descida, antes do TextBox.

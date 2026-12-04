@@ -30,6 +30,8 @@ public partial class HelpWindow : Window
 
     public static string ManualPathFor(string? language)
     {
+        // Idioma instalado por pacote: o manual vem dele (as imagens são as da pasta ajuda do programa).
+        if (MeuEditorDeVideo.Application.Languages.LanguagePackStore.ManualPath(language) is { } installed) return installed;
         var folder = Path.Combine(AppContext.BaseDirectory, "ajuda");
         var localized = Path.Combine(folder, $"MANUAL_DO_USUARIO.{language}.md");
         return !string.IsNullOrEmpty(language) && File.Exists(localized) ? localized : Path.Combine(folder, "MANUAL_DO_USUARIO.md");
@@ -92,7 +94,11 @@ public partial class HelpWindow : Window
             ? MarkdownDocument.Parse(File.ReadAllText(manualPath))
             : MarkdownDocument.Parse(
                 $"# Manual do usuário\n\nO manual não foi encontrado em `{manualPath}`. Reinstale o Meu Editor de Vídeo para restaurá-lo.");
-        _content = MarkdownControls.Build(blocks, File.Exists(manualPath) ? Path.GetDirectoryName(manualPath) : null);
+        // O manual de um pacote de idioma aponta para as imagens da pasta ajuda do programa.
+        var imageFolder = File.Exists(manualPath) ? Path.GetDirectoryName(manualPath) : null;
+        if (imageFolder is not null && !Directory.Exists(Path.Combine(imageFolder, "imagens")) && MeuEditorDeVideo.Application.Languages.LanguagePackStore.Find(Translator.Language) is not null)
+            imageFolder = Path.Combine(AppContext.BaseDirectory, "ajuda");
+        _content = MarkdownControls.Build(blocks, imageFolder);
         Leitor.Content = _content.Root;
         Sumario.ItemsSource = _content.Topics.Where(t => t.Level is 2 or 3).Select(t => new HelpTopicItem(t)).ToList();
     }

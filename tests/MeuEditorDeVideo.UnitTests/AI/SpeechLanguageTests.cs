@@ -5,6 +5,7 @@ using MeuEditorDeVideo.Presentation.ViewModels.Inspector;
 namespace MeuEditorDeVideo.UnitTests.AI;
 
 /// <summary>Lista "Idioma da fala" das legendas automáticas (Whisper) e o idioma inicial pela interface.</summary>
+[Collection("Translator")] // lê SupportedLanguages.All, que os testes de pacotes de idioma alteram
 public sealed class SpeechLanguageTests
 {
     [Fact]

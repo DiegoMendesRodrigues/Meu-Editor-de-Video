@@ -1168,3 +1168,47 @@ c7ef9804	Separa a voz dos restantes sons e reduz o ruído de fundo.
 c11a24cc	Não foi possível transferir {0} de {1}: {2} {3}
 91bece2a	O ficheiro transferido não confere com o SHA-256 do catálogo e foi descartado: a origem pode ter trocado o ficheiro. 
 36a3af30	O ficheiro transferido não confere com o SHA-256 do catálogo e foi descartado: a origem pode ter trocado o ficheiro. Atualize a aplicação ou instale o modelo por um pacote .medmodel.
+697035c1	A lista de idiomas do site não é um JSON válido.
+24ce72bd	A lista de idiomas do site não é um objeto JSON.
+ba23cb4c	A lista de idiomas do site usa um formato mais recente; atualize o Meu Editor de Vídeos.
+a7236ffc	A lista de idiomas do site é demasiado grande.
+b8afd1ae	Atualizar a lista
+91afbbfb	A descarregar {0}…
+b6e209c7	A descarregar {0}… {1}%
+57e7ad24	Caminho inválido no pacote: {0}
+45ae09f1	A consultar o site…
+d72b963b	Código de idioma inválido.
+c41f677a	Disponíveis no site
+47921936	Este idioma já faz parte do programa e não pode ser substituído por um pacote.
+c6e452f4	Idiomas disponíveis no site
+0cd2d9aa	Idiomas do Meu Editor de Vídeos
+7c97c143	Idiomas instalados
+6547d1cd	Instalados
+2f1d9c98	A instalar {0}…
+fc9464b2	Instalar um novo idioma
+b9b10d1f	Instalação cancelada.
+e2c4812a	Instale idiomas publicados no site da aplicação. Cada pacote é verificado antes de ser instalado.
+dae7a601	Nenhum idioma adicional instalado.
+f3c6218c	Nenhum idioma novo disponível no site.
+d1de969e	Não foi possível instalar {0}: {1}
+949b190c	Não foi possível remover {0}: {1}
+7fb8a58b	O ficheiro {0} não corresponde ao manifest.json (SHA-256 diferente).
+f29ee457	O ficheiro {0} não consta no manifest.json.
+8a443a3b	O código do idioma no pacote não é o esperado.
+deced5ef	O manifest.json do pacote é inválido.
+9735831f	O manifest.json lista {0}, que não está no pacote.
+b567b4b9	O manifest.json não lista strings.tsv.
+2f7492c8	O pacote de idioma está vazio ou tem ficheiros a mais.
+8c160a8c	O pacote de idioma é demasiado grande.
+878fe81e	O pacote foi extraído, mas não foi possível ler o idioma.
+6508758a	O pacote não informa o nome do idioma.
+d3a7bf01	O pacote não tem manifest.json nem strings.tsv.
+8850b688	O pacote tem um ficheiro não permitido: {0}
+1f5d94a9	O pacote usa um formato mais recente do que este programa entende. Atualize o Meu Editor de Vídeos.
+b9d11d9a	O site ainda não publicou nenhum pacote de idioma.
+323b686e	O site respondeu {0} ({1}) ao listar os idiomas.
+a5d76ce6	Remover o idioma {0}
+3cf7f953	Versão {0} · {1} · {2}% traduzido
+fefaf00d	{0} idioma(s) disponível(is) no site.
+7986371f	{0} instalado.
+422de1b1	{0} removido.

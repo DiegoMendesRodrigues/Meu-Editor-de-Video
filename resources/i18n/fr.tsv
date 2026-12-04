@@ -2758,3 +2758,47 @@ c11a24cc	Impossible de télécharger {0} depuis {1} : {2} {3}
 6b02665c	FFmpeg n'a pas pu allouer les données annexes du paquet.
 91bece2a	Le fichier téléchargé ne correspond pas au SHA-256 du catalogue et a été supprimé : la source a peut-être remplacé le fichier. 
 36a3af30	Le fichier téléchargé ne correspond pas au SHA-256 du catalogue et a été supprimé : la source a peut-être remplacé le fichier. Mettez l'application à jour ou installez le modèle à partir d'un paquet .medmodel.
+697035c1	La liste des langues du site n’est pas un JSON valide.
+24ce72bd	La liste des langues du site n’est pas un objet JSON.
+ba23cb4c	La liste des langues du site utilise un format plus récent ; mettez à jour Meu Editor de Vídeos.
+a7236ffc	La liste des langues du site est trop volumineuse.
+b8afd1ae	Actualiser la liste
+91afbbfb	Téléchargement de {0}…
+b6e209c7	Téléchargement de {0}… {1} %
+57e7ad24	Chemin invalide dans le paquet : {0}
+45ae09f1	Consultation du site…
+d72b963b	Code de langue invalide.
+c41f677a	Disponibles sur le site
+47921936	Cette langue fait déjà partie du programme et ne peut pas être remplacée par un paquet.
+c6e452f4	Langues disponibles sur le site
+0cd2d9aa	Langues de Meu Editor de Vídeos
+7c97c143	Langues installées
+6547d1cd	Installées
+2f1d9c98	Installation de {0}…
+fc9464b2	Installer une nouvelle langue
+b9b10d1f	Installation annulée.
+e2c4812a	Installez des langues publiées sur le site de l’application. Chaque paquet est vérifié avant d’être installé.
+dae7a601	Aucune langue supplémentaire installée.
+f3c6218c	Aucune nouvelle langue disponible sur le site.
+d1de969e	Impossible d’installer {0} : {1}
+949b190c	Impossible de supprimer {0} : {1}
+7fb8a58b	Le fichier {0} ne correspond pas à manifest.json (SHA-256 différent).
+f29ee457	Le fichier {0} ne figure pas dans manifest.json.
+8a443a3b	Le code de langue du paquet n’est pas celui attendu.
+deced5ef	Le manifest.json du paquet est invalide.
+9735831f	manifest.json mentionne {0}, qui n’est pas dans le paquet.
+b567b4b9	manifest.json ne mentionne pas strings.tsv.
+2f7492c8	Le paquet de langue est vide ou contient trop de fichiers.
+8c160a8c	Le paquet de langue est trop volumineux.
+878fe81e	Le paquet a été extrait, mais la langue n’a pas pu être lue.
+6508758a	Le paquet n’indique pas le nom de la langue.
+d3a7bf01	Le paquet ne contient pas manifest.json et strings.tsv.
+8850b688	Le paquet contient un fichier non autorisé : {0}
+1f5d94a9	Le paquet utilise un format plus récent que celui que ce programme comprend. Mettez à jour Meu Editor de Vídeos.
+b9d11d9a	Le site n’a pas encore publié de paquet de langue.
+323b686e	Le site a répondu {0} ({1}) lors de la liste des langues.
+a5d76ce6	Supprimer la langue {0}
+3cf7f953	Version {0} · {1} · {2} % traduit
+fefaf00d	{0} langue(s) disponible(s) sur le site.
+7986371f	{0} installé.
+422de1b1	{0} supprimé.

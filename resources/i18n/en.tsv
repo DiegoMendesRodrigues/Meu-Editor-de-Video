@@ -2757,3 +2757,47 @@ c11a24cc	Could not download {0} from {1}: {2} {3}
 6b02665c	FFmpeg could not allocate the packet's side data.
 91bece2a	The downloaded file does not match the catalog SHA-256 and was discarded: the source may have replaced the file. 
 36a3af30	The downloaded file does not match the catalog SHA-256 and was discarded: the source may have replaced the file. Update the app or install the model from a .medmodel package.
+697035c1	The website’s language list is not valid JSON.
+24ce72bd	The website’s language list is not a JSON object.
+ba23cb4c	The website’s language list uses a newer format; update Meu Editor de Vídeos.
+a7236ffc	The website’s language list is too large.
+b8afd1ae	Refresh the list
+91afbbfb	Downloading {0}…
+b6e209c7	Downloading {0}… {1}%
+57e7ad24	Invalid path in the package: {0}
+45ae09f1	Checking the website…
+d72b963b	Invalid language code.
+c41f677a	Available on the website
+47921936	This language is already part of the program and cannot be replaced by a package.
+c6e452f4	Languages available on the website
+0cd2d9aa	Languages for Meu Editor de Vídeos
+7c97c143	Installed languages
+6547d1cd	Installed
+2f1d9c98	Installing {0}…
+fc9464b2	Install a new language
+b9b10d1f	Installation canceled.
+e2c4812a	Install languages published on the application website. Each package is verified before it is installed.
+dae7a601	No additional language installed.
+f3c6218c	No new language available on the website.
+d1de969e	Could not install {0}: {1}
+949b190c	Could not remove {0}: {1}
+7fb8a58b	The file {0} does not match manifest.json (different SHA-256).
+f29ee457	The file {0} is not listed in manifest.json.
+8a443a3b	The language code in the package is not the expected one.
+deced5ef	The package’s manifest.json is invalid.
+9735831f	manifest.json lists {0}, which is not in the package.
+b567b4b9	manifest.json does not list strings.tsv.
+2f7492c8	The language package is empty or has too many files.
+8c160a8c	The language package is too large.
+878fe81e	The package was extracted, but the language could not be read.
+6508758a	The package does not state the language name.
+d3a7bf01	The package does not contain manifest.json and strings.tsv.
+8850b688	The package contains a file that is not allowed: {0}
+1f5d94a9	The package uses a newer format than this program understands. Update Meu Editor de Vídeos.
+b9d11d9a	The website has not published any language package yet.
+323b686e	The website responded {0} ({1}) when listing the languages.
+a5d76ce6	Remove the language {0}
+3cf7f953	Version {0} · {1} · {2}% translated
+fefaf00d	{0} language(s) available on the website.
+7986371f	{0} installed.
+422de1b1	{0} removed.
