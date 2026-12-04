@@ -33,17 +33,13 @@ desktop.ini
 # Site do produto (contém o arquivo de configuração com a senha do e-mail)
 /website/
 
-# Arquivos do macOS e do Linux
-.DS_Store
-._*
-.AppleDouble
+# Arquivos do Linux e de editores
 .directory
 *~
 *.swp
 
 # Pacotes gerados fora de artifacts/ (os scripts de instalador e de pacote gravam em artifacts/)
 *.deb
-*.dmg
 *.msi
 *.msix
 
@@ -57,5 +53,5 @@ coverage*/
 .claude/scheduled_tasks.lock
 .claude/worktrees/
 
-# Cópias de trabalho para simular outro sistema (ex.: Mac Intel) e arquivos temporários
+# Cópias de trabalho para simular outro sistema (ex.: Linux) e arquivos temporários
 /scratch/

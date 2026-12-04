@@ -215,17 +215,15 @@ function Get-TextoPadrao([string]$spdx) {
 # 2. Binários nativos (FFmpeg)
 # ---------------------------------------------------------------------------
 $lock   = Get-Content -LiteralPath (Join-Path $repo 'scripts/deps.lock.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-# Uma entrada "ffmpeg" por sistema (platforms) e, no macOS, as fontes (kind "source") que o build compila.
+# Uma entrada "ffmpeg" por sistema (platforms).
 $ffmpegPorSistema = @{}
 foreach ($d in @($lock.dependencies) | Where-Object { $_.name -eq 'ffmpeg' }) {
     foreach ($so in @($d.platforms)) { $ffmpegPorSistema[$so] = $d }
 }
-foreach ($so in 'windows', 'linux', 'macos') {
+foreach ($so in 'windows', 'linux') {
     if (-not $ffmpegPorSistema.ContainsKey($so)) { Stop-Geracao "FFmpeg do sistema '$so' não encontrado em scripts/deps.lock.json." }
 }
 $ffmpeg = $ffmpegPorSistema['windows']
-$ffmpegFontesMac = @($lock.dependencies | Where-Object { $_.kind -eq 'source' -and @($_.platforms) -contains 'macos' })
-if ($ffmpegFontesMac.Count -eq 0) { Stop-Geracao 'Fontes do FFmpeg para macOS não encontradas em scripts/deps.lock.json.' }
 
 # Versões dos pacotes com nativos de outros sistemas (Directory.Packages.props); não entram no grafo gerado no Windows.
 $versoesPacotes = @{}
@@ -318,15 +316,8 @@ Add-Linha "    - Windows x64: build full_build compartilhada de GyanD, $($ffmpeg
 Add-Linha "      Origem do build: $($ffmpegPorSistema['windows'].url)"
 Add-Linha "    - Linux x64: build linux64-gpl-shared de BtbN/FFmpeg-Builds, $($ffmpegPorSistema['linux'].version)."
 Add-Linha "      Origem do build: $($ffmpegPorSistema['linux'].url)"
-Add-Linha "    - macOS (arm64 e x64): compilado a partir do código-fonte pelo scripts/macos/build-ffmpeg.sh (FFmpeg $($ffmpegPorSistema['macos'].version) com --enable-gpl --enable-version3),"
-Add-Linha '      na arquitetura de quem compila, com as bibliotecas externas ligadas estaticamente. Fontes fixadas (endereço e SHA-256 em scripts/deps.lock.json):'
-foreach ($f in $ffmpegFontesMac) {
-    Add-Linha "        * $($f.name -replace '-src$', '') $($f.version) ($($f.license)): $($f.url)"
-    Add-Linha "          sha256 $($f.sha256)"
-}
-Add-Linha '  Oferta de código-fonte (GPL-3.0, seção 6): o código-fonte correspondente do FFmpeg e das bibliotecas externas acima está nos endereços indicados'
-Add-Linha '  (macOS) ou nos repositórios dos builds de GyanD e BtbN (Windows e Linux), e o do Meu Editor de Vídeo, no repositório do projeto, com o script de'
-Add-Linha '  compilação do macOS; também pode ser pedido aos mantenedores do projeto.'
+Add-Linha '  Oferta de código-fonte (GPL-3.0, seção 6): o código-fonte correspondente do FFmpeg e das bibliotecas externas acima está nos repositórios dos'
+Add-Linha '  builds de GyanD e BtbN (Windows e Linux), e o do Meu Editor de Vídeo, no repositório do projeto; também pode ser pedido aos mantenedores do projeto.'
 Add-Texto $textoFfmpeg
 # libuiohook: biblioteca nativa embutida no pacote SharpHook (atalho global F10 da gravação de tela). O pacote declara
 # MIT só para o código .NET do SharpHook e não traz a licença da libuiohook. O cabeçalho do upstream (include/uiohook.h,
@@ -335,7 +326,7 @@ $sharpHook = @($entradas | Where-Object { $_.Id -eq 'SharpHook' } | Select-Objec
 if ($sharpHook.Count -eq 0) { Stop-Geracao 'Pacote SharpHook não encontrado no grafo do projeto (libuiohook).' }
 Add-Linha ''
 Add-Linha "libuiohook (embutida no pacote SharpHook $($sharpHook[0].Versao))"
-Add-Linha '  Descrição: biblioteca nativa de captura global de teclado e mouse (libuiohook-x11/xrecord/wayland no Linux, libuiohook no Windows e no macOS)'
+Add-Linha '  Descrição: biblioteca nativa de captura global de teclado e mouse (libuiohook-x11/xrecord/wayland no Linux, libuiohook no Windows)'
 Add-Linha '  Licença: LGPL-3.0-or-later'
 Add-Linha '  Copyright: (C) 2006-2023 Alexander Barker'
 Add-Linha '  Projeto: https://github.com/kwhat/libuiohook (build usado pelo SharpHook: https://github.com/TolikPylypchuk/libuiohook)'
@@ -345,11 +336,10 @@ Add-Texto (Read-Texto (Join-Path $repo 'LICENSE.md'))
 Add-Linha ''
 Add-Linha 'As bibliotecas nativas dos pacotes NuGet (OpenCvSharp, SkiaSharp, HarfBuzzSharp, Avalonia, SDL3, ONNX Runtime, DirectML, Whisper.net) constam na seção 1.'
 Add-Linha ''
-Add-Linha 'Pacotes NuGet com bibliotecas nativas só de Linux ou macOS (não entram na lista da seção 1, gerada no Windows; o texto das licenças é o MIT ou a Apache-2.0 da seção 5):'
+Add-Linha 'Pacotes NuGet com bibliotecas nativas só de Linux (não entram na lista da seção 1, gerada no Windows; o texto das licenças é o MIT ou a Apache-2.0 da seção 5):'
 Add-Linha "  - OpenCvSharp4.official.runtime.linux-x64 $(Get-VersaoPacote 'OpenCvSharp4.official.runtime.linux-x64') (Linux): OpenCvSharpExtern com OpenCV 4.13.0, Apache-2.0, https://github.com/shimat/opencvsharp"
-Add-Linha "  - OpenCvSharp4.runtime.osx.arm64 e OpenCvSharp4.runtime.osx.x64 $(Get-VersaoPacote 'OpenCvSharp4.runtime.osx.arm64') (macOS): libOpenCvSharpExtern.dylib (OpenCV 4.13.0 estático), Apache-2.0, https://github.com/shimat/opencvsharp"
 Add-Linha "  - SkiaSharp.NativeAssets.Linux $(Get-VersaoPacote 'SkiaSharp.NativeAssets.Linux') (Linux): libSkiaSharp.so e libHarfBuzzSharp.so, MIT, https://github.com/mono/SkiaSharp"
-Add-Linha "  - Microsoft.ML.OnnxRuntime $(Get-VersaoPacote 'Microsoft.ML.OnnxRuntime') e Microsoft.ML.OnnxRuntimeGenAI $(Get-VersaoPacote 'Microsoft.ML.OnnxRuntimeGenAI') (Linux e macOS, no lugar das versões DirectML): MIT, https://github.com/microsoft/onnxruntime"
+Add-Linha "  - Microsoft.ML.OnnxRuntime $(Get-VersaoPacote 'Microsoft.ML.OnnxRuntime') e Microsoft.ML.OnnxRuntimeGenAI $(Get-VersaoPacote 'Microsoft.ML.OnnxRuntimeGenAI') (Linux, no lugar das versões DirectML): MIT, https://github.com/microsoft/onnxruntime"
 
 # 3. Modelo incluído
 Add-Secao '3. MODELO DE IA INCLUÍDO'

@@ -76,6 +76,7 @@
         <Exclude Files="$(var.AppPublishDir)runtimes\linux-arm\**" />
         <Exclude Files="$(var.AppPublishDir)runtimes\linux-arm64\**" />
         <Exclude Files="$(var.AppPublishDir)runtimes\linux-x64\**" />
+        <!-- Pacotes NuGet ainda publicam bibliotecas de outros sistemas; as de macOS não vão no MSI. -->
         <Exclude Files="$(var.AppPublishDir)runtimes\macos-arm64\**" />
         <Exclude Files="$(var.AppPublishDir)runtimes\macos-x64\**" />
       </Files>

@@ -3,33 +3,30 @@
 <#
 .SYNOPSIS
   Prepara a pasta deps/ com as dependências nativas fixadas em scripts/deps.lock.json para o sistema em que roda
-  (Windows, Linux ou macOS): FFmpeg, o modelo MODNet incluído e, no Windows, o Visual C++ Redistributable.
+  (Windows ou Linux): FFmpeg, o modelo MODNet incluído e, no Windows, o Visual C++ Redistributable.
 
 .DESCRIPTION
   Uso exclusivo em tempo de desenvolvimento/build. O aplicativo em execução nunca acessa a rede (RNF003/RNF005).
   Cada arquivo é verificado por SHA-256. Se o lock ainda não tiver hash (primeira fixação), o hash calculado
   é gravado e deve ser conferido/commitado manualmente; use -Strict no CI para recusar hashes ausentes.
 
-  Cada entrada do lock pode ter "platforms" (windows, linux, macos; ausente = todos): as que não são do sistema
+  Cada entrada do lock pode ter "platforms" (windows, linux; ausente = todos): as que não são do sistema
   em uso são ignoradas. Formatos de pacote: .zip, .tar.xz, .tar.gz, .tgz, .tar.bz2 (o tar é o do sistema; o
-  Windows 11 traz o bsdtar). Entradas "kind": "source" só baixam e verificam tarballs de código-fonte; as
-  "kind": "build" (FFmpeg no macOS) chamam o script indicado, que compila a partir dessas fontes (só no macOS).
+  Windows 11 traz o bsdtar).
 
   Layout resultante (o que src/AppContent.props copia para a pasta do aplicativo):
     Windows : deps/ffmpeg/bin/*.dll + ffmpeg.exe
     Linux   : deps/ffmpeg/lib/libav*.so.N (arquivos reais, sem links) + deps/ffmpeg/bin/ffmpeg
-    macOS   : deps/ffmpeg/lib/libav*.N.dylib + deps/ffmpeg/bin/ffmpeg (compilados por scripts/macos/build-ffmpeg.sh)
 
 .PARAMETER Strict
   Recusa entradas do lock sem sha256 (use no CI).
 
 .PARAMETER Force
-  Baixa/extrai/compila de novo mesmo que o carimbo (.version) indique que já está presente.
+  Baixa/extrai de novo mesmo que o carimbo (.version) indique que já está presente.
 
 .PARAMETER Platform
-  Força o sistema-alvo (windows, linux ou macos) em vez do sistema em que o script roda. Serve para testar a
+  Força o sistema-alvo (windows ou linux) em vez do sistema em que o script roda. Serve para testar a
   lógica de download, verificação e extração de outro sistema (use junto com -DepsDir em uma pasta temporária).
-  Entradas "kind": "build" só rodam quando o alvo é o próprio sistema.
 
 .PARAMETER DepsDir
   Pasta de destino no lugar de <repositório>/deps (os "target" do lock são relativos a ela).
@@ -43,7 +40,7 @@
 param(
     [switch]$Strict,
     [switch]$Force,
-    [ValidateSet('windows', 'linux', 'macos')]
+    [ValidateSet('windows', 'linux')]
     [string]$Platform,
     [string]$DepsDir
 )
@@ -53,11 +50,10 @@ $root = Split-Path -Parent $PSScriptRoot
 $lockPath = Join-Path $PSScriptRoot 'deps.lock.json'
 $lock = Get-Content $lockPath -Raw | ConvertFrom-Json
 
-$hostOs = if ($IsWindows) { 'windows' } elseif ($IsMacOS) { 'macos' } else { 'linux' }
+$hostOs = if ($IsWindows) { 'windows' } else { 'linux' }
 if (-not $Platform) { $Platform = $hostOs }
 $depsRoot = if ($DepsDir) { [IO.Path]::GetFullPath($DepsDir) } else { Join-Path $root 'deps' }
 $cache = Join-Path $depsRoot '.downloads'
-$sourcesDir = Join-Path $cache 'sources'
 New-Item -ItemType Directory -Force $cache | Out-Null
 $lockChanged = $false
 Write-Host "Sistema-alvo: $Platform (pasta: $depsRoot)"
@@ -100,7 +96,7 @@ function Get-ArquivoVerificado($dep, [string]$file) {
     return $file
 }
 
-# Extrai .zip ou tarball (.tar.xz, .tar.gz, .tgz, .tar.bz2) em $dest. O tar preserva links simbólicos em Linux/macOS.
+# Extrai .zip ou tarball (.tar.xz, .tar.gz, .tgz, .tar.bz2) em $dest. O tar preserva links simbólicos no Linux.
 function Expand-Pacote([string]$file, [string]$dest) {
     New-Item -ItemType Directory -Force $dest | Out-Null
     if ($file -match '\.zip$') {
@@ -110,8 +106,8 @@ function Expand-Pacote([string]$file, [string]$dest) {
     if ($file -notmatch '\.(tar(\.(xz|gz|bz2|zst))?|tgz)$') { throw "Formato de pacote não suportado: $file" }
     $saida = & tar -xf $file -C $dest 2>&1
     if ($LASTEXITCODE -ne 0) {
-        # O bsdtar do Windows não cria links simbólicos de pacotes Linux/macOS (sem privilégio), mas extrai os arquivos
-        # reais; o resto do script só usa arquivos reais. Em Linux/macOS qualquer falha do tar é fatal.
+        # O bsdtar do Windows não cria links simbólicos de pacotes Linux (sem privilégio), mas extrai os arquivos
+        # reais; o resto do script só usa arquivos reais. No Linux qualquer falha do tar é fatal.
         if ($hostOs -eq 'windows' -and $Platform -ne 'windows') {
             Write-Warning "tar terminou com código $LASTEXITCODE (links simbólicos de outro sistema não criados no Windows; ignorado)."
         }
@@ -142,43 +138,9 @@ function Set-NomesSoname([string]$pasta) {
 
 foreach ($dep in $lock.dependencies) {
     if (-not (Test-Plataforma $dep)) { continue }
-    $kind = if ($dep.kind) { $dep.kind } else { 'archive' }
-
-    # ---- Fontes: só baixa e verifica (usadas pelo script de compilação da entrada "build") -------------------
-    if ($kind -eq 'source') {
-        $file = Join-Path $sourcesDir $dep.fileName
-        Get-ArquivoVerificado $dep $file | Out-Null
-        Write-Host "[ok] fonte $($dep.name) $($dep.version)"
-        continue
-    }
 
     $target = Resolve-Target $dep.target
     $stamp = Join-Path $target '.version'
-
-    # ---- Compilação a partir das fontes (macOS) --------------------------------------------------------------
-    if ($kind -eq 'build') {
-        $scriptPath = Join-Path $root $dep.script
-        $fontes = @($lock.dependencies | Where-Object { $dep.sources -contains $_.name })
-        $chave = ($fontes | ForEach-Object { $_.sha256 }) -join ','
-        $assinatura = "$($dep.version)|$((Get-Sha256 $scriptPath))|$chave"
-        $assinaturaHash = [BitConverter]::ToString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($assinatura))).Replace('-', '').ToLowerInvariant()
-        if (-not $Force -and (Test-Path $stamp) -and ((Get-Content $stamp -Raw).Trim() -eq "$($dep.version)|$assinaturaHash")) {
-            Write-Host "[ok] $($dep.name) $($dep.version) já compilado."
-            continue
-        }
-        if ($hostOs -ne $Platform) {
-            Write-Warning "$($dep.name): compilação do sistema '$Platform' só roda nesse sistema (este é '$hostOs'); ignorada."
-            continue
-        }
-        Write-Host "[build] $($dep.name) $($dep.version) -> $($dep.target) (pode levar bastante tempo) ..."
-        if (Test-Path $target) { Remove-Item $target -Recurse -Force }
-        New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
-        & bash $scriptPath $sourcesDir $target
-        if ($LASTEXITCODE -ne 0) { throw "A compilação de $($dep.name) falhou (código $LASTEXITCODE)." }
-        Set-Content $stamp "$($dep.version)|$assinaturaHash"
-        Write-Host "[ok] $($dep.name) $($dep.version)"
-        continue
-    }
 
     # ---- Arquivo avulso ou pacote a extrair ------------------------------------------------------------------
     if (-not $Force -and (Test-Path $stamp) -and ((Get-Content $stamp -Raw).Trim() -eq "$($dep.version)|$($dep.sha256)") -and $dep.sha256) {

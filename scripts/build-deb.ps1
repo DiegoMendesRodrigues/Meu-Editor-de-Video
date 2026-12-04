@@ -17,7 +17,7 @@
   3. Gera o .deb com `dpkg-deb --root-owner-group --build` quando existir; senão usa o gravador próprio deste script
      (arquivo ar com debian-binary + control.tar.gz + data.tar.gz, tar no formato GNU feito com System.Formats.Tar,
      dono root:root e modos 0755/0644 definidos pela lista de arquivos, sem depender do sistema de arquivos). O gravador
-     próprio também roda no Windows e no macOS, o que permite testar o pacote fora do Linux (-ForceManualWriter força o uso).
+     próprio também roda no Windows, o que permite testar o pacote fora do Linux (-ForceManualWriter força o uso).
   4. Grava SHA256SUMS.txt ao lado do pacote (artifacts\linux).
 
   Pré-requisitos: .NET SDK 10 e scripts\fetch-deps.ps1 já executado no Linux (FFmpeg compartilhado em deps\ffmpeg).
@@ -387,7 +387,7 @@ if ($hasDpkg) {
     Invoke-Checked dpkg-deb @('--info', $debFile)
     Invoke-Checked dpkg-deb @('--contents', $debFile)
 }
-$sums = Get-ChildItem -LiteralPath $OutDir -File | Where-Object { $_.Extension -in '.deb', '.zip', '.dmg' } | Sort-Object Name |
+$sums = Get-ChildItem -LiteralPath $OutDir -File | Where-Object { $_.Extension -in '.deb', '.zip' } | Sort-Object Name |
     ForEach-Object { '{0}  {1}' -f (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash.ToLowerInvariant(), $_.Name }
 [IO.File]::WriteAllText((Join-Path $OutDir 'SHA256SUMS.txt'), (($sums -join "`n") + "`n"), $utf8)
 Write-Host "Pacote: $debFile ($([Math]::Round((Get-Item $debFile).Length / 1MB, 1)) MB)"

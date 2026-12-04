@@ -104,7 +104,7 @@ if (Test-Path $out) { Remove-Item -Recurse -Force $out }
 New-Item -ItemType Directory -Force -Path $layout, $priRoot | Out-Null
 Copy-Item -Recurse -Force (Join-Path $publish '*') $layout
 # Arquivos de depuração não vão para a Store.
-# Bibliotecas nativas de outros sistemas e arquiteturas (o publish do Avalonia traz runtimes\linux-*, macos-*, win-x86...).
+# Bibliotecas nativas de outros sistemas e arquiteturas (o publish do Avalonia traz runtimes\linux-*, win-x86...).
 Get-ChildItem (Join-Path $layout 'runtimes') -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'win-x64' } | Remove-Item -Recurse -Force
 Get-ChildItem $layout -Recurse -Include '*.pdb' | Remove-Item -Force
 
