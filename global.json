@@ -1,0 +1,8 @@
+{
+  "$comment": "Piso do SDK: o CI instala exatamente esta versão (setup-dotnet com global-json-file) e uma máquina com SDK mais novo (ex.: 11) continua compilando (rollForward latestMajor). Suba a versão só ao adotar um recurso do SDK novo.",
+  "sdk": {
+    "version": "10.0.404",
+    "rollForward": "latestMajor",
+    "allowPrerelease": false
+  }
+}

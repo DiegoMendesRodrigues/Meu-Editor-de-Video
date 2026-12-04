@@ -146,7 +146,8 @@ public sealed class RenderQueueService : IRenderQueueService, IDisposable
         lock (_gate)
         {
             _jobs = loaded.Select(j => j.Status == RenderJobStatus.Running ? j with { Status = RenderJobStatus.Interrupted } : j).ToList();
-            _worker ??= Task.Run(WorkerAsync);
+            // O operário vive enquanto a fila viver: o token de quem chama não pode cancelá-lo.
+            _worker ??= Task.Run(WorkerAsync, CancellationToken.None);
         }
         await SaveAsync().ConfigureAwait(false);
         if (_jobs.Any(j => j.Status == RenderJobStatus.Queued)) _signal.Release();
@@ -159,7 +160,8 @@ public sealed class RenderQueueService : IRenderQueueService, IDisposable
         var problems = ExportFormats.Validate(settings, project.Settings).ToList();
         if (problems.Count > 0) throw new MedException(MedErrors.InvalidExportSettings(problems));
         lock (_gate)
-            _worker ??= Task.Run(WorkerAsync);
+            // O operário vive enquanto a fila viver: o token de quem chama não pode cancelá-lo.
+            _worker ??= Task.Run(WorkerAsync, CancellationToken.None);
 
         var job = new RenderJob
         {

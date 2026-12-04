@@ -1,0 +1,19 @@
+# Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+root = true
+
+[*]
+# Mesmo fim de linha do .gitattributes (arquivos novos já nascem como o git espera).
+end_of_line = crlf
+
+[*.sh]
+end_of_line = lf
+
+# Regras de análise ligadas como aviso (e, com TreatWarningsAsErrors, como erro): as que apontam possíveis defeitos e
+# que o código já cumpre. As demais regras de estilo e desempenho do modo "Recommended" (nomes, CA1848 de logging,
+# CA1826 etc.) ficam desligadas por ora; ligue uma por vez depois de corrigir os pontos que ela achar.
+[*.{cs,csx}]
+dotnet_diagnostic.CA2016.severity = warning
+dotnet_diagnostic.CA1806.severity = warning
+dotnet_diagnostic.CA2245.severity = warning
+dotnet_diagnostic.CA2201.severity = warning
+dotnet_diagnostic.CA1001.severity = warning

@@ -14,7 +14,7 @@ Documentos complementares, que não são repetidos aqui:
 
 ## Visão geral
 
-O **Meu Editor de Vídeo** é um editor de vídeo não linear para Windows, com porte em andamento para Linux (Debian/Ubuntu). A interface é em português do Brasil, com traduções para outros cinco idiomas. Ele faz edição em múltiplas trilhas, pré-visualização, exportação, textos, composição 2,5D, áudio e recursos de IA.
+O **Meu Editor de Vídeo** é um editor de vídeo não linear para Windows e Linux (Debian/Ubuntu). A interface é em português do Brasil, com traduções para outros cinco idiomas. Ele faz edição em múltiplas trilhas, pré-visualização, exportação, textos, composição 2,5D, áudio e recursos de IA.
 
 Características fundamentais:
 
@@ -29,7 +29,7 @@ Características fundamentais:
 | Visão computacional | OpenCvSharp4 4.13 |
 | Logs | Serilog (arquivo rotativo local) |
 | Licença | GPL-3.0-or-later (`LICENSE.md`; `Directory.Build.props`, `Copyright`) |
-| Plataforma alvo | Windows 11 x64 (`win-x64`). Porte em andamento para Linux (Debian/Ubuntu): pacotes nativos escolhidos pela propriedade `MedPlataforma` (`Directory.Build.props`; ver `DEPENDENCIAS.md`) |
+| Plataforma alvo | Windows 11 x64 (`win-x64`) e Linux x64 (`linux-x64`, Debian 12+ e Ubuntu 22.04+; validado pelo CI): pacotes nativos escolhidos pela propriedade `MedPlataforma` (`Directory.Build.props`; ver `DEPENDENCIAS.md`) |
 | Processamento | 100% local. O único código com rede é o downloader de modelos e o verificador de atualizações (ver [Privacidade e segurança](#privacidade-e-segurança)) |
 
 Versão atual: `1.1.0` (`<Version>` em `Directory.Build.props`).

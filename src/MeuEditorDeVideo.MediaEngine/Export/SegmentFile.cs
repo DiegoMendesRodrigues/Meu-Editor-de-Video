@@ -238,7 +238,7 @@ internal static unsafe class SegmentFile
                     var type = (AVPacketSideDataType)r.ReadInt32();
                     var len = r.ReadInt32();
                     var dst = ffmpeg.av_packet_new_side_data(pkt, type, (ulong)len);
-                    if (dst == null) throw new OutOfMemoryException();
+                    if (dst == null) throw new InvalidOperationException("O FFmpeg não conseguiu alocar os dados laterais do pacote.");
                     r.BaseStream.ReadExactly(new Span<byte>(dst, len));
                 }
                 onPacket((IntPtr)pkt);

@@ -10,6 +10,8 @@ namespace MeuEditorDeVideo.Infrastructure.Settings;
 /// Persiste <see cref="AppSettings"/> em JSON com gravação atômica (arquivo temporário + substituição). Nome, idioma, tema e
 /// verificação de novas versões ficam no registro (<see cref="IUserPreferencesStore"/>), que prevalece sobre o JSON.
 /// </summary>
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA1001:Types that own disposable fields should be disposable",
+    Justification = "SemaphoreSlim sem AvailableWaitHandle não usa recurso do sistema: não precisa de Dispose.")]
 public sealed class JsonSettingsService : ISettingsService
 {
     private static readonly JsonSerializerOptions JsonOptions = new()

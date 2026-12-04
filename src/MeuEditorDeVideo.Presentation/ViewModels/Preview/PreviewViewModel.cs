@@ -283,7 +283,9 @@ public sealed partial class PreviewViewModel : ObservableObject, IDisposable
                 _lastQualitySetting = _settings.Current.PreviewQuality;
                 Quality = OptionFor(_lastQualitySetting);
             }
+#pragma warning disable CA2245 // reaplica o volume atual ao motor (dispara o OnVolumeChanged), de propósito
             Volume = Volume;
+#pragma warning restore CA2245
         }
         ApplyPreviewSize();
         PushSnapshot();

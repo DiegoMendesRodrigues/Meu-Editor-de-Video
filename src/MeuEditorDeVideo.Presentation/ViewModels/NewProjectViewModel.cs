@@ -234,8 +234,8 @@ public sealed partial class NewProjectViewModel : ObservableObject
 
     private (int W, int H) CurrentSize()
     {
-        int.TryParse(CustomWidth, out var w);
-        int.TryParse(CustomHeight, out var h);
+        _ = int.TryParse(CustomWidth, out var w); // texto inválido: 0, tratado por quem chama
+        _ = int.TryParse(CustomHeight, out var h);
         return (w, h);
     }
 

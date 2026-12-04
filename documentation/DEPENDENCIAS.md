@@ -24,7 +24,7 @@ Versões de pacotes NuGet: `Directory.Packages.props`. Binários nativos: `scrip
 | Microsoft.ML.OnnxRuntimeGenAI.DirectML (+ Microsoft.ML.OnnxRuntimeGenAI.Managed, Microsoft.Extensions.AI.Abstractions) | 0.14.1 | MIT | Modelo de linguagem local do assistente virtual (`GenAiAnswerGenerator`): tokenização, geração token a token e cache de atenção, sobre o mesmo `onnxruntime.dll` (exige 1.23 ou mais nova). Inclui `onnxruntime-genai.dll` nativa |
 | Whisper.net + Whisper.net.Runtime | 1.9.1 | MIT | Reconhecimento de fala local com whisper.cpp (AIEngine, F10): legendas automáticas. Inclui as bibliotecas nativas do whisper.cpp (CPU) |
 
-### Pacotes por sistema (porte para Linux)
+### Pacotes por sistema (Windows e Linux)
 
 Os pacotes com bibliotecas nativas diferentes por sistema são escolhidos pela propriedade `MedPlataforma` de `Directory.Build.props`. Ela vale `windows` ou `linux`: vem do `RuntimeIdentifier` passado no build (`-r linux-x64`) ou, sem ele, do sistema em que o build roda. Para conferir a restauração de outro sistema, use `-p:MedPlataforma=linux`.
 

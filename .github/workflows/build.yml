@@ -24,7 +24,8 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.0.x'
+          # Mesmo SDK do global.json (piso 10.0.404): o CI é reproduzível e não muda sozinho a cada patch.
+          global-json-file: global.json
 
       # Bibliotecas que os testes e a interface sem tela (Avalonia.Headless + Skia) carregam no Linux.
       # espeak-ng: fala (texto para voz) nos testes de áudio.

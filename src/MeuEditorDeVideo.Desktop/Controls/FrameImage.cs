@@ -15,6 +15,8 @@ namespace MeuEditorDeVideo.Desktop.Controls;
 /// <c>Image Stretch=Uniform</c> do WPF). O motor reaproveita o buffer de pixels, por isso a cópia acontece no momento
 /// em que <see cref="Frame"/> muda, na thread da interface.
 /// </summary>
+[System.Diagnostics.CodeAnalysis.SuppressMessage("Usage", "CA1001:Types that own disposable fields should be disposable",
+    Justification = "O bitmap é recriado e descartado quando o tamanho do quadro muda; Control não é descartável.")]
 public sealed class FrameImage : Control
 {
     public static readonly StyledProperty<DisplayFrame?> FrameProperty = AvaloniaProperty.Register<FrameImage, DisplayFrame?>(nameof(Frame));
