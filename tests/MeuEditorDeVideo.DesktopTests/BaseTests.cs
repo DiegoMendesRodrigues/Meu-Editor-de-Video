@@ -84,14 +84,14 @@ public class BaseTests
     }
 
     [Theory]
-    [InlineData(MedModifiers.Control, false, Avalonia.Input.KeyModifiers.Control)]
-    [InlineData(MedModifiers.Control, true, Avalonia.Input.KeyModifiers.Meta)]
-    [InlineData(MedModifiers.Control | MedModifiers.Shift, true, Avalonia.Input.KeyModifiers.Meta | Avalonia.Input.KeyModifiers.Shift)]
-    [InlineData(MedModifiers.Alt, true, Avalonia.Input.KeyModifiers.Alt)]
-    public void Cmd_do_macOS_faz_o_papel_do_Ctrl(MedModifiers med, bool mac, Avalonia.Input.KeyModifiers avalonia)
+    [InlineData(MedModifiers.Control, Avalonia.Input.KeyModifiers.Control)]
+    [InlineData(MedModifiers.Control | MedModifiers.Shift, Avalonia.Input.KeyModifiers.Control | Avalonia.Input.KeyModifiers.Shift)]
+    [InlineData(MedModifiers.Alt, Avalonia.Input.KeyModifiers.Alt)]
+    [InlineData(MedModifiers.Windows, Avalonia.Input.KeyModifiers.Meta)]
+    public void Modificadores_do_Presentation_e_do_Avalonia_se_correspondem(MedModifiers med, Avalonia.Input.KeyModifiers avalonia)
     {
-        Assert.Equal(avalonia, KeyMapping.ToAvalonia(med, mac));
-        Assert.Equal(med, KeyMapping.ToMed(avalonia, mac));
+        Assert.Equal(avalonia, med.ToAvalonia());
+        Assert.Equal(med, avalonia.ToMed());
     }
 
     [Fact]
@@ -111,10 +111,10 @@ public class BaseTests
     [InlineData("Alt+D1", Avalonia.Input.Key.D1, Avalonia.Input.KeyModifiers.Alt)]
     public void Texto_gravado_vira_a_mesma_tecla_do_Avalonia(string text, Avalonia.Input.Key key, Avalonia.Input.KeyModifiers modifiers)
     {
-        // Os atalhos gravados no settings.json ("Ctrl+OemPlus") continuam válidos (fora do macOS, onde o Ctrl vira Cmd).
+        // Os atalhos gravados no settings.json ("Ctrl+OemPlus") continuam válidos.
         Assert.True(KeyChord.TryParse(text, out var chord));
         Assert.Equal(key, chord.Key.ToAvalonia());
-        Assert.Equal(modifiers, KeyMapping.ToAvalonia(chord.Modifiers, mac: false));
+        Assert.Equal(modifiers, chord.Modifiers.ToAvalonia());
         Assert.Equal(text, chord.ToString());
     }
 }

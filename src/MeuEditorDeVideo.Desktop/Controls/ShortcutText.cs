@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -9,7 +9,7 @@ namespace MeuEditorDeVideo.Desktop.Controls;
 
 /// <summary>
 /// Mostra no item de menu o atalho em vigor da ação (RF212): <c>ctl:ShortcutText.Action="projeto.salvar"</c>. Atualiza
-/// quando o usuário altera os atalhos nas configurações. No macOS mostra Cmd/Option (<see cref="KeyChord.Display"/>).
+/// quando o usuário altera os atalhos nas configurações.
 /// O atalho é tratado pela janela do editor (<see cref="ShortcutService.Find"/>); aqui é só o texto do menu.
 /// </summary>
 public sealed class ShortcutText : AvaloniaObject

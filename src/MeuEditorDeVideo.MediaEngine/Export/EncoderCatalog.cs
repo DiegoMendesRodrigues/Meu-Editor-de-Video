@@ -44,7 +44,6 @@ public static unsafe class EncoderCatalog
         (MediaOs.Windows, VideoCodec.Vp9 or VideoCodec.Mpeg2) => ["qsv"],
         (MediaOs.Linux, VideoCodec.H264 or VideoCodec.Hevc or VideoCodec.Av1) => includeVaapi ? ["nvenc", "vaapi", "qsv"] : ["nvenc", "qsv"],
         (MediaOs.Linux, VideoCodec.Vp9 or VideoCodec.Mpeg2) => includeVaapi ? ["vaapi", "qsv"] : ["qsv"],
-        (MediaOs.MacOs, VideoCodec.H264 or VideoCodec.Hevc) => ["videotoolbox"],
         _ => [],
     };
 
@@ -75,7 +74,6 @@ public static unsafe class EncoderCatalog
         var e when e.EndsWith("_qsv", StringComparison.Ordinal) => "Intel Quick Sync (GPU)",
         var e when e.EndsWith("_mf", StringComparison.Ordinal) => "Media Foundation (Windows)",
         var e when e.EndsWith("_vaapi", StringComparison.Ordinal) => "VA-API (GPU)",
-        var e when e.EndsWith("_videotoolbox", StringComparison.Ordinal) => "Apple VideoToolbox (GPU)",
         "libx264" => "x264 (software)",
         "libx265" => "x265 (software)",
         "libsvtav1" => "SVT-AV1 (software)",
@@ -109,7 +107,7 @@ public static unsafe class EncoderCatalog
 
     /// <summary>
     /// Ordem de tentativa, sem sondar (função pura, testável para qualquer SO): Automático = GPU dedicada
-    /// (NVENC/AMF/QSV/VA-API/VideoToolbox) e depois software; Hardware = inclui Media Foundation antes do software;
+    /// (NVENC/AMF/QSV/VA-API) e depois software; Hardware = inclui Media Foundation antes do software;
     /// Software = só software. Alfa exige software.
     /// </summary>
     public static IReadOnlyList<string> CandidateOrder(VideoCodec codec, EncoderPreference preference, bool alpha, MediaOs os, bool includeVaapi = VaapiEncodingSupported)

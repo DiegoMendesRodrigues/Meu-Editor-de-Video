@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Input;
@@ -12,7 +12,7 @@ public partial class MixerWindow : Window
 {
     public MixerWindow() => InitializeComponent();
 
-    /// <param name="undo">Desfazer do editor (Ctrl+Z, Cmd+Z no macOS, também funciona com o mixer em foco).</param>
+    /// <param name="undo">Desfazer do editor (Ctrl+Z, também funciona com o mixer em foco).</param>
     /// <param name="redo">Refazer do editor (Ctrl+Y / Ctrl+Shift+Z).</param>
     public MixerWindow(MixerViewModel viewModel, ICommand undo, ICommand redo) : this()
     {

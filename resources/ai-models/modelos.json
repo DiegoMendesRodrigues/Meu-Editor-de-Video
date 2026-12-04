@@ -248,8 +248,7 @@
     "license": "MIT",
     "licenseFile": "phi4-mini.txt",
     "plataformas": [
-      "linux",
-      "macos"
+      "linux"
     ],
     "memoryMb": 5500,
     "gpu": false,

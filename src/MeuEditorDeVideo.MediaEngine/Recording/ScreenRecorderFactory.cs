@@ -9,7 +9,6 @@ public static class ScreenRecorderFactory
     public static IScreenRecorder Create()
     {
         if (OperatingSystem.IsWindows()) return new WindowsScreenRecorder();
-        if (OperatingSystem.IsMacOS()) return new MacScreenRecorder();
         return new LinuxScreenRecorder();
     }
 }

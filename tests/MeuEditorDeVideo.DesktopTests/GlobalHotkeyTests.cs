@@ -40,7 +40,7 @@ public class GlobalHotkeyTests
         name => values.Where(v => v.Item1 == name).Select(v => v.Item2).FirstOrDefault();
 
     [Fact]
-    public void Windows_e_macOS_sempre_tem_suporte()
+    public void Windows_sempre_tem_suporte()
     {
         Assert.Equal(GlobalHotkeyUnavailableReason.None,
             GlobalHotkeySupport.Evaluate(isLinux: false, Env(("XDG_SESSION_TYPE", "wayland"))));

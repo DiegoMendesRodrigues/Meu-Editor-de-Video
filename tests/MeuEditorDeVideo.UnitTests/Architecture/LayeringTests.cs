@@ -63,7 +63,7 @@ public class LayeringTests
 
     /// <summary>
     /// ViewModels e serviços de interface não conhecem o toolkit (WPF ou Avalonia) nem o aplicativo:
-    /// rodam e são testados em Windows, Linux e macOS.
+    /// rodam e são testados em Windows e Linux.
     /// </summary>
     [Fact]
     public void Presentation_nao_depende_do_toolkit_de_interface()

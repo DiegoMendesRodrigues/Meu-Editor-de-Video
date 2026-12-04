@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia.Threading;
 using Microsoft.Extensions.Logging;
 using SharpHook;
@@ -17,8 +17,8 @@ public enum GlobalHotkeyUnavailableReason
 public static class GlobalHotkeySupport
 {
     /// <summary>
-    /// A libuiohook precisa do X11: em sessão Wayland o atalho vale só com a janela em primeiro plano. No Windows e no
-    /// macOS vale sempre (no macOS depende da permissão de Acessibilidade, descoberta ao iniciar o gancho).
+    /// A libuiohook precisa do X11: em sessão Wayland o atalho vale só com a janela em primeiro plano. No Windows
+    /// vale sempre.
     /// </summary>
     public static GlobalHotkeyUnavailableReason Evaluate(bool isLinux, Func<string, string?> getEnv)
     {
@@ -45,8 +45,7 @@ public static class GlobalHotkeySupport
 
 /// <summary>
 /// Atalho global com SharpHook (libuiohook). O gancho de teclado só é iniciado no primeiro <see cref="Register"/> e
-/// encerrado quando o último atalho é removido. Se não puder iniciar (por exemplo, sem a permissão de Acessibilidade
-/// no macOS), registra um aviso, passa a informar <see cref="IsGlobal"/> = false e os atalhos valem só com a janela.
+/// encerrado quando o último atalho é removido. Se não puder iniciar, registra um aviso, passa a informar <see cref="IsGlobal"/> = false e os atalhos valem só com a janela.
 /// </summary>
 public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
 {
@@ -137,7 +136,7 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
         }
         catch (Exception ex)
         {
-            _logger?.LogWarning(ex, "Não foi possível iniciar o atalho global (no macOS, conceda a permissão de Acessibilidade ao programa); o atalho vale só com a janela em primeiro plano.");
+            _logger?.LogWarning(ex, "Não foi possível iniciar o atalho global; o atalho vale só com a janela em primeiro plano.");
             try { hook?.Dispose(); } catch (Exception) { }
             return null;
         }

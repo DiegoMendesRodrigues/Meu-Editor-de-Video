@@ -483,24 +483,10 @@ public class ControlsTests
             var window = Ui.Host(new ClipAiPanel { DataContext = ia }, 340, 900);
             window.Show();
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
-            Ui.Capture(window, AiPlatform.OnnxRuntimeAvailable ? "aba-ia" : "aba-ia-mac-intel");
+            Ui.Capture(window, "aba-ia");
 
-            var textos = window.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
             var remover = window.GetVisualDescendants().OfType<Button>().Single(b => b.Command == ia.RemoveBackgroundCommand);
-            if (AiPlatform.OnnxRuntimeAvailable)
-            {
-                Assert.DoesNotContain(AiInspectorViewModel.NoOnnxRuntime, textos);
-                Assert.Equal(ia.SegmentationAvailable, remover.IsEffectivelyEnabled);
-            }
-            else
-            {
-                Assert.Equal(AiInspectorViewModel.NoOnnxRuntime, ia.SegmentationStatus);
-                Assert.Contains(AiInspectorViewModel.NoOnnxRuntime, textos);
-                Assert.False(remover.IsEffectivelyEnabled);
-                Assert.False(ia.IsolateVoiceCommand.CanExecute(null));
-                Assert.Contains("não roda em Macs com Intel", ia.SceneStatus);
-                Assert.NotEqual(AiInspectorViewModel.NoOnnxRuntime, ia.SpeechStatus); // o Whisper não usa ONNX
-            }
+            Assert.Equal(ia.SegmentationAvailable, remover.IsEffectivelyEnabled);
             window.Close();
         });
     }

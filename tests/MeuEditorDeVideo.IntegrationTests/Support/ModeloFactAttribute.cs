@@ -32,8 +32,6 @@ public sealed class ModeloFactAttribute : FactAttribute
 {
     public ModeloFactAttribute(string fileName)
     {
-        if (fileName.EndsWith(".onnx", StringComparison.OrdinalIgnoreCase) && !AiPlatform.OnnxRuntimeAvailable)
-            Skip = "Sistema sem ONNX Runtime (macOS Intel).";
-        else if (ModelosDeTeste.Find(fileName) is null) Skip = $"Modelo {fileName} não disponível (defina MED_MODELS_DIR).";
+        if (ModelosDeTeste.Find(fileName) is null) Skip = $"Modelo {fileName} não disponível (defina MED_MODELS_DIR).";
     }
 }

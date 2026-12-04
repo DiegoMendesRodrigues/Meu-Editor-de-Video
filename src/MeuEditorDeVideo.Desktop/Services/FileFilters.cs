@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia.Platform.Storage;
 
 namespace MeuEditorDeVideo.Desktop.Services;
@@ -20,8 +20,6 @@ public static class FileFilters
             result.Add(new FilePickerFileType(Translator.T(parts[i].Trim()))
             {
                 Patterns = patterns,
-                // macOS: o seletor nativo filtra por tipo; "public.item" quando o filtro aceita tudo.
-                AppleUniformTypeIdentifiers = patterns.Contains("*.*") || patterns.Contains("*") ? ["public.item"] : null,
             });
         }
         return result;

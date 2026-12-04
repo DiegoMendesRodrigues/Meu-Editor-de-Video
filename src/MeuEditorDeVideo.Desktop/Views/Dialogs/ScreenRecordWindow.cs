@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -17,7 +17,7 @@ namespace MeuEditorDeVideo.Desktop.Views.Dialogs;
 /// Ao gravar, o programa é minimizado, uma contagem de 5 segundos aparece na tela escolhida e a gravação começa; a tecla
 /// F10 (atalho global quando <see cref="GlobalHotkeys.Current"/> tem uma implementação real, registrado só durante a
 /// gravação; senão, a tecla da própria janela) para e traz o programa de volta.
-/// Tudo vem de <see cref="IScreenRecorder"/> (Windows, Linux X11 ou macOS); sem P/Invoke aqui.
+/// Tudo vem de <see cref="IScreenRecorder"/> (Windows ou Linux X11); sem P/Invoke aqui.
 /// </summary>
 public sealed class ScreenRecordWindow : Window
 {

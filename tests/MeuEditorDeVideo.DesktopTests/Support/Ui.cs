@@ -31,7 +31,7 @@ public static class Ui
 
     public static T Run<T>(Func<T> func) => Session.Value.Dispatch(func, CancellationToken.None).GetAwaiter().GetResult();
 
-    /// <summary>Modificador principal simulado: Cmd no macOS, Ctrl nos demais (os dois enums têm os mesmos valores).</summary>
+    /// <summary>Modificador principal simulado: Ctrl (os dois enums têm os mesmos valores).</summary>
     public static RawInputModifiers Principal => (RawInputModifiers)(int)MedModifiers.Control.ToAvalonia();
 
     /// <summary>Pasta das capturas: tests/.../bin/.../telas (o caminho completo vai na saída do teste).</summary>

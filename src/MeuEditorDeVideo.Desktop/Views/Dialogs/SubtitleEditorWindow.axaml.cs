@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
@@ -8,7 +8,7 @@ using ICommand = System.Windows.Input.ICommand;
 
 namespace MeuEditorDeVideo.Desktop.Views.Dialogs;
 
-/// <summary>Janela não modal do editor de legendas; Ctrl+Z/Ctrl+Y (Cmd no macOS) desfazem/refazem no editor.</summary>
+/// <summary>Janela não modal do editor de legendas; Ctrl+Z/Ctrl+Y desfazem/refazem no editor.</summary>
 public partial class SubtitleEditorWindow : Window
 {
     public SubtitleEditorWindow() { InitializeComponent(); }

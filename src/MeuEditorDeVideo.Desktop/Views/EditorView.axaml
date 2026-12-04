@@ -1,4 +1,4 @@
-<!-- Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/ -->
+﻿<!-- Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/ -->
 <UserControl x:Class="MeuEditorDeVideo.Desktop.Views.EditorView"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -165,12 +165,12 @@
     <Grid x:Name="GradeEditor" RowDefinitions="Auto,*,Auto,300" ColumnDefinitions="*,Auto,400,0,0">
         <!-- 1. Barra de título: logotipo, menu, ações rápidas, projeto e Exportar.
              Fica sob a área de legenda da janela (ExtendClientArea); os botões de minimizar/maximizar/fechar são do sistema,
-             à direita (Windows) ou à esquerda (macOS, semáforo). Arrastar uma parte vazia da faixa move a janela. -->
+             à direita (Windows). Arrastar uma parte vazia da faixa move a janela. -->
         <Border x:Name="BarraTitulo" Grid.Row="0" Grid.ColumnSpan="5" Background="{DynamicResource Med.Panel}" MinHeight="40"
                 BorderBrush="{DynamicResource Med.Border}" BorderThickness="0,0,0,1">
             <Grid x:Name="GradeBarraTitulo">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="{x:Static v:MainWindow.CaptionButtonsLeftWidth}" />
+                    <ColumnDefinition Width="0" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />

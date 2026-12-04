@@ -52,7 +52,7 @@ public partial class DialogsTests
         ("reenquadrar", () => new ReframeWindow("1920 × 1080", false)),
         ("gravar", () => new ScreenRecordWindow(new FakeScreenRecorder(), "C:\\Vídeos\\Gravação.mp4")),
         ("atualizacao", () => UpdateWindow.CreateNewVersion(new UpdateInfo("1.5.0", "Alemão, Espanhol, Francês, Inglês, Português",
-            "Windows, Linux e macOS", "Autor de teste", "https://apps.microsoft.com/detail/exemplo", "https://aplicativosia.online/instalar"))),
+            "Windows e Linux", "Autor de teste", "https://apps.microsoft.com/detail/exemplo", "https://aplicativosia.online/instalar"))),
         ("boas-vindas", () => new WelcomeWindow(new UserPreferences(null, null, null, null, null))),
     ];
 

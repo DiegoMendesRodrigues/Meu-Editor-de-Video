@@ -15,7 +15,7 @@ namespace MeuEditorDeVideo.AIEngine.Assistant;
 /// <summary>
 /// Modelo de linguagem local do assistente virtual (capacidade <see cref="ModelCapability.HelpAssistant"/>, ex.:
 /// Phi-4-mini-instruct ONNX int4) executado pelo ONNX Runtime GenAI: GPU via DirectML (só no Windows) quando escolhida
-/// nas configurações (com retorno para CPU; no Linux e no macOS o ONNX Runtime GenAI roda na CPU) e decodificação gulosa, para respostas estáveis. O modelo é carregado na primeira pergunta
+/// nas configurações (com retorno para CPU; no Linux o ONNX Runtime GenAI roda na CPU) e decodificação gulosa, para respostas estáveis. O modelo é carregado na primeira pergunta
 /// (alguns segundos) e fica na memória até <see cref="Unload"/>, até o modelo instalado mudar ou o aplicativo fechar.
 /// Uma resposta por vez. Nada sai do computador.
 /// </summary>
@@ -148,7 +148,7 @@ public sealed class GenAiAnswerGenerator : IHelpAnswerGenerator, IDisposable
         _ => "user",
     };
 
-    /// <summary>O ONNX Runtime GenAI só tem provedor de GPU (DirectML) no Windows; no Linux e no macOS roda na CPU.</summary>
+    /// <summary>O ONNX Runtime GenAI só tem provedor de GPU (DirectML) no Windows; no Linux roda na CPU.</summary>
     private static bool GpuSupported => OperatingSystem.IsWindows();
 
     private Loaded EnsureLoaded()

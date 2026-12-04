@@ -103,9 +103,9 @@ public static class AudioEngineServiceCollectionExtensions
     public static IServiceCollection AddAudioEngine(this IServiceCollection services)
     {
         services.AddSingleton<IAudioAnalysisService, AudioAnalysisService>();
-        // Texto para fala: SAPI no Windows, "say" no macOS, "espeak-ng" no Linux.
+        // Texto para fala: SAPI no Windows, "espeak-ng" no Linux.
         services.AddSingleton<ISpeechSynthesisService>(_ => OperatingSystem.IsWindows() ? new WindowsSpeechSynthesisService()
-            : OperatingSystem.IsMacOS() ? new MacSpeechSynthesisService() : new LinuxSpeechSynthesisService());
+            : new LinuxSpeechSynthesisService());
         return services;
     }
 }

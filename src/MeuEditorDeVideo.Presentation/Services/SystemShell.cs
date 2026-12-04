@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Diagnostics;
 using System.IO;
 
@@ -6,7 +6,7 @@ namespace MeuEditorDeVideo.Presentation.Services;
 
 /// <summary>
 /// Integração com o sistema: abrir endereços e arquivos no programa padrão e mostrar um arquivo na pasta
-/// (Explorador no Windows, Finder no macOS, gerenciador de arquivos no Linux).
+/// (Explorador no Windows, gerenciador de arquivos no Linux).
 /// </summary>
 public static class SystemShell
 {
@@ -16,7 +16,7 @@ public static class SystemShell
         if (OperatingSystem.IsWindows())
             Start(new ProcessStartInfo(target) { UseShellExecute = true });
         else
-            Start(new ProcessStartInfo(OperatingSystem.IsMacOS() ? "open" : "xdg-open") { ArgumentList = { target } });
+            Start(new ProcessStartInfo("xdg-open") { ArgumentList = { target } });
     }
 
     /// <summary>Abre a pasta do arquivo com ele selecionado (quando o sistema permite).</summary>
@@ -29,8 +29,6 @@ public static class SystemShell
         }
         if (OperatingSystem.IsWindows())
             Start(new ProcessStartInfo(WindowsExplorer, $"/select,\"{file}\""));
-        else if (OperatingSystem.IsMacOS())
-            Start(new ProcessStartInfo("open") { ArgumentList = { "-R", file } });
         else if (Path.GetDirectoryName(file) is { } dir)
             Open(dir); // xdg-open não seleciona o arquivo; abre a pasta
     }

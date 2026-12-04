@@ -53,8 +53,8 @@ internal unsafe class StreamDecoder : IDisposable
     public bool UsesHardware { get; private set; }
 
     /// <summary>
-    /// Associa o primeiro dispositivo de hardware do SO (D3D11VA; VAAPI/CUDA; VideoToolbox) que o decodificador suportar.
-    /// O formato de hardware (D3D11, VAAPI, CUDA, VIDEOTOOLBOX) é escolhido pelo get_format padrão do FFmpeg;
+    /// Associa o primeiro dispositivo de hardware do SO (D3D11VA; VAAPI/CUDA) que o decodificador suportar.
+    /// O formato de hardware (D3D11, VAAPI, CUDA) é escolhido pelo get_format padrão do FFmpeg;
     /// quadros na GPU são copiados para a memória em <see cref="ReadFrame"/>.
     /// </summary>
     private bool TryEnableHardware(AVCodec* decoder)

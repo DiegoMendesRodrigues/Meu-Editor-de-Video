@@ -1,14 +1,12 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Globalization;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using MeuEditorDeVideo.Core.Abstractions;
 
 namespace MeuEditorDeVideo.Infrastructure.Hardware;
 
 /// <summary>
-/// Funções puras que interpretam textos do Linux (<c>/proc</c>, <c>/sys</c>) e do macOS (<c>sysctl</c>, <c>vm_stat</c>,
-/// <c>system_profiler</c>). Nenhuma lança exceção: texto inesperado resulta em valor vazio ou zero.
+/// Funções puras que interpretam textos do Linux (<c>/proc</c>, <c>/sys</c>) . Nenhuma lança exceção: texto inesperado resulta em valor vazio ou zero.
 /// </summary>
 public static partial class HardwareParsing
 {
@@ -56,32 +54,8 @@ public static partial class HardwareParsing
         return "";
     }
 
-    /// <summary>Interpreta um número inteiro simples, como a saída de <c>sysctl -n hw.memsize</c> ou <c>mem_info_vram_total</c>.</summary>
+    /// <summary>Interpreta um número inteiro simples, como o conteúdo de <c>mem_info_vram_total</c>.</summary>
     public static long ParseNumber(string text) => Digits(text);
-
-    /// <summary>Memória disponível (livre + inativa + especulativa) a partir da saída de <c>vm_stat</c>.</summary>
-    public static long ParseVmStatAvailable(string text)
-    {
-        var pageSize = 4096L;
-        var m = PageSize().Match(text);
-        if (m.Success && long.TryParse(m.Groups[1].Value, NumberStyles.None, CultureInfo.InvariantCulture, out var size) && size > 0)
-            pageSize = size;
-
-        long pages = 0;
-        foreach (var line in text.Split('\n'))
-        {
-            var colon = line.IndexOf(':');
-            if (colon <= 0) continue;
-            var key = line[..colon].Trim();
-            if (key is "Pages free" or "Pages inactive" or "Pages speculative")
-                pages += Digits(line[(colon + 1)..]);
-        }
-
-        return pages * pageSize;
-    }
-
-    [GeneratedRegex(@"page size of (\d+) bytes")]
-    private static partial Regex PageSize();
 
     /// <summary>Nome do fabricante pelo identificador PCI (ex.: 0x10de = NVIDIA); null se desconhecido.</summary>
     public static string? PciVendorName(string vendorId) => vendorId.Trim().ToLowerInvariant() switch
@@ -103,43 +77,6 @@ public static partial class HardwareParsing
         var device = deviceId.Trim().ToLowerInvariant();
         return device.Length == 0 ? $"{vendor} GPU" : $"{vendor} GPU [{device}]";
     }
-
-    /// <summary>
-    /// Placas da saída de <c>system_profiler SPDisplaysDataType -json</c>. Em Apple Silicon (sem VRAM própria) a memória
-    /// é unificada: usa <paramref name="totalMemoryBytes"/>.
-    /// </summary>
-    public static IReadOnlyList<GpuInfo> ParseSystemProfilerDisplays(string json, long totalMemoryBytes)
-    {
-        var gpus = new List<GpuInfo>();
-        try
-        {
-            using var doc = JsonDocument.Parse(json);
-            if (!doc.RootElement.TryGetProperty("SPDisplaysDataType", out var list) || list.ValueKind != JsonValueKind.Array)
-                return gpus;
-
-            foreach (var item in list.EnumerateArray())
-            {
-                if (item.ValueKind != JsonValueKind.Object) continue;
-                var name = Text(item, "sppci_model") ?? Text(item, "_name");
-                if (string.IsNullOrWhiteSpace(name)) continue;
-                name = CollapseSpaces(name);
-
-                var vram = Math.Max(ParseSize(Text(item, "spdisplays_vram")), ParseSize(Text(item, "spdisplays_vram_shared")));
-                if (vram == 0 && name.StartsWith("Apple", StringComparison.OrdinalIgnoreCase))
-                    vram = totalMemoryBytes; // memória unificada
-                gpus.Add(new GpuInfo(name, vram, HardwareDetector.IsDedicated(name, vram)));
-            }
-        }
-        catch (JsonException)
-        {
-            gpus.Clear();
-        }
-
-        return gpus;
-    }
-
-    private static string? Text(JsonElement item, string name) =>
-        item.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
 
     /// <summary>Converte textos como "8 GB" ou "1536 MB" em bytes; 0 se não reconhecer.</summary>
     public static long ParseSize(string? text)

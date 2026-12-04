@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -55,8 +55,7 @@ public static class EditorStartup
     }
 
     /// <summary>
-    /// Abre uma nova instância que espera esta terminar e, se houver, abre <paramref name="project"/>. Dentro de um
-    /// pacote .app do macOS, relança o pacote com <c>open -n</c> (o executável sozinho não teria menu nem ícone).
+    /// Abre uma nova instância que espera esta terminar e, se houver, abre <paramref name="project"/>.
     /// </summary>
     public static void Relaunch(string? project = null)
     {
@@ -64,34 +63,9 @@ public static class EditorStartup
         var args = new List<string> { WaitArgument + Environment.ProcessId };
         if (project is not null && File.Exists(project)) args.Add(project);
 
-        ProcessStartInfo start;
-        var bundle = OperatingSystem.IsMacOS() ? AppBundle(exe) : null;
-        if (bundle is not null)
-        {
-            start = new ProcessStartInfo("open") { UseShellExecute = false };
-            start.ArgumentList.Add("-n");
-            start.ArgumentList.Add(bundle);
-            start.ArgumentList.Add("--args");
-        }
-        else
-        {
-            start = new ProcessStartInfo(exe) { UseShellExecute = false };
-        }
+        var start = new ProcessStartInfo(exe) { UseShellExecute = false };
         foreach (var a in args) start.ArgumentList.Add(a);
         Process.Start(start)?.Dispose();
-    }
-
-    /// <summary>Pasta .app que contém o executável (…/Nome.app/Contents/MacOS/exe), ou null.</summary>
-    public static string? AppBundle(string exe)
-    {
-        var macos = Path.GetDirectoryName(exe);
-        var contents = macos is null ? null : Path.GetDirectoryName(macos);
-        var app = contents is null ? null : Path.GetDirectoryName(contents);
-        return app is not null && app.EndsWith(".app", StringComparison.OrdinalIgnoreCase)
-            && string.Equals(Path.GetFileName(macos), "MacOS", StringComparison.Ordinal)
-            && string.Equals(Path.GetFileName(contents), "Contents", StringComparison.Ordinal)
-            ? app
-            : null;
     }
 
     /// <summary>

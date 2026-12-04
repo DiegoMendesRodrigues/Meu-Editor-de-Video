@@ -28,13 +28,12 @@ public static class UpdateEndpoints
     /// <summary>Intervalo da verificação automática ao abrir o programa.</summary>
     public static readonly TimeSpan Interval = TimeSpan.FromDays(30);
 
-    /// <summary>Sistema em que o programa roda, no valor do parâmetro <c>os</c> da consulta: windows, linux ou macos.</summary>
-    public static string CurrentOs =>
-        OperatingSystem.IsWindows() ? "windows" : OperatingSystem.IsMacOS() ? "macos" : "linux";
+    /// <summary>Sistema em que o programa roda, no valor do parâmetro <c>os</c> da consulta: windows ou linux.</summary>
+    public static string CurrentOs => OperatingSystem.IsWindows() ? "windows" : "linux";
 
     /// <summary>
     /// URL da verificação para o idioma da interface (códigos de <c>SupportedLanguages</c>) e o sistema operacional
-    /// (<c>os</c>: windows, linux ou macos; o servidor responde com o link de download desse sistema). Só esses dois
+    /// (<c>os</c>: windows ou linux; o servidor responde com o link de download desse sistema). Só esses dois
     /// valores fixos saem do computador.
     /// </summary>
     public static Uri UrlFor(string language, string? os = null)
@@ -50,7 +49,7 @@ public static class UpdateEndpoints
         };
         var system = os switch
         {
-            "windows" or "linux" or "macos" => os,
+            "windows" or "linux" => os,
             _ => CurrentOs,
         };
         return new Uri($"https://{Host}/version?language={code}&os={system}");

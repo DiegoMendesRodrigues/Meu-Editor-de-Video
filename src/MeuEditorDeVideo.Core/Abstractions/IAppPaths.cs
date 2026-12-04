@@ -6,13 +6,13 @@ public interface IAppPaths
 {
     /// <summary>
     /// Configurações e modelos de exportação do usuário: %APPDATA%\MeuEditorDeVideo no Windows,
-    /// ~/.config/MeuEditorDeVideo no Linux e ~/Library/Application Support/MeuEditorDeVideo no macOS.
+    /// ~/.config/MeuEditorDeVideo no Linux.
     /// </summary>
     string RoamingData { get; }
 
     /// <summary>
     /// Cache, logs, autosave e modelos de IA: %LOCALAPPDATA%\MeuEditorDeVideo no Windows,
-    /// ~/.local/share/MeuEditorDeVideo no Linux e ~/Library/Application Support/MeuEditorDeVideo no macOS.
+    /// ~/.local/share/MeuEditorDeVideo no Linux.
     /// </summary>
     string LocalData { get; }
 

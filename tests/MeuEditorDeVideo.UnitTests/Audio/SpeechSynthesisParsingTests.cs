@@ -7,15 +7,6 @@ namespace MeuEditorDeVideo.UnitTests.Audio;
 
 public sealed class SpeechSynthesisParsingTests
 {
-    private const string SayOutput =
-        "Alex                en_US    # Most people recognize me by my voice.\n" +
-        "Eddy (Português (Brasil)) pt_BR    # Olá, meu nome é Eddy.\n" +
-        "Luciana             pt_BR    # Olá, meu nome é Luciana.\n" +
-        "Eddy (English (US)) en_US    # Hello, my name is Eddy.\n" +
-        "Reed (Español (España)) es_ES    # Hola # com cerquilha\n" +
-        "Linha sem idioma\n" +
-        "\n";
-
     private const string EspeakOutput =
         "Pty Language       Age/Gender VoiceName          File                 Other Languages\n" +
         " 5  af             --/M      Afrikaans          gmw/af\n" +
@@ -24,20 +15,6 @@ public sealed class SpeechSynthesisParsingTests
         " 5  pt-br          --/M      Portuguese_(Brazil) roa/pt-BR            (pt 5)\n" +
         " 5  pt             --/M      Portuguese_(Portugal) roa/pt               (pt-pt 5)\n" +
         " 5  pt-br          --/F      mbrola_pt          mb/mb-br1\n";
-
-    [Fact]
-    public void ParseSayVoices_reads_names_with_spaces_and_parentheses()
-    {
-        var voices = SpeechParsing.ParseSayVoices(SayOutput);
-        Assert.Equal(5, voices.Count);
-        Assert.Equal("Alex", voices[0].Name);
-        Assert.Equal("en_US", voices[0].Language);
-        Assert.Equal("Alex (en_US)", voices[0].Display);
-        Assert.Equal("Eddy (Português (Brasil))", voices[1].Name);
-        Assert.Equal("pt_BR", voices[1].Language);
-        Assert.Equal("Eddy (Português (Brasil)) (pt_BR)", voices[1].Display);
-        Assert.Equal("Reed (Español (España))", voices[4].Name);
-    }
 
     [Fact]
     public void ParseEspeakVoices_reads_table_and_skips_header_and_mbrola()
@@ -51,10 +28,10 @@ public sealed class SpeechSynthesisParsingTests
     [Fact]
     public void ResolveVoice_accepts_display_text_or_plain_name_and_rejects_unknown()
     {
-        var voices = SpeechParsing.ParseSayVoices(SayOutput);
-        Assert.Equal("Eddy (Português (Brasil))", SpeechParsing.ResolveVoice(voices, "Eddy (Português (Brasil)) (pt_BR)"));
-        Assert.Equal("Luciana", SpeechParsing.ResolveVoice(voices, "Luciana"));
-        Assert.Null(SpeechParsing.ResolveVoice(voices, "Inexistente (xx_XX)"));
+        var voices = SpeechParsing.ParseEspeakVoices(EspeakOutput);
+        Assert.Equal("pt-br", SpeechParsing.ResolveVoice(voices, "Portuguese (Brazil) (pt-br)"));
+        Assert.Equal("af", SpeechParsing.ResolveVoice(voices, "af"));
+        Assert.Null(SpeechParsing.ResolveVoice(voices, "Inexistente (xx-xx)"));
         Assert.Null(SpeechParsing.ResolveVoice(voices, null));
         Assert.Null(SpeechParsing.ResolveVoice(voices, "  "));
     }
@@ -69,15 +46,6 @@ public sealed class SpeechSynthesisParsingTests
         Assert.DoesNotContain(ordered.Take(2), v => v.Name.StartsWith("en", StringComparison.Ordinal));
         Assert.Equal(voices.Count, ordered.Count);
     }
-
-    [Theory]
-    [InlineData(0, 180)]
-    [InlineData(10, 360)]
-    [InlineData(-10, 90)]
-    [InlineData(5, 270)]
-    [InlineData(99, 360)]
-    [InlineData(-99, 90)]
-    public void RateToSayWpm_maps_and_clamps(int rate, int expected) => Assert.Equal(expected, SpeechParsing.RateToSayWpm(rate));
 
     [Theory]
     [InlineData(0, 175)]
@@ -177,9 +145,8 @@ public sealed class SpeechSynthesisParsingTests
     }
 
     [Fact]
-    public void Linux_and_mac_services_report_missing_tool_with_clear_message()
+    public void Linux_service_reports_missing_tool_with_clear_message()
     {
         Assert.Equal("Instale o pacote espeak-ng para usar o texto para fala.", new LinuxSpeechSynthesisService().UnavailableReason);
-        Assert.Contains("say", new MacSpeechSynthesisService().UnavailableReason);
     }
 }

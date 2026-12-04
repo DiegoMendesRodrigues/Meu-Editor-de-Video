@@ -19,33 +19,15 @@ public enum LinuxSession
     None,
 }
 
-/// <summary>Um dispositivo do AVFoundation (macOS): índice e nome.</summary>
-public sealed record AvfDevice(int Index, string Name);
-
-/// <summary>Dispositivos do AVFoundation separados por tipo (telas aparecem como "Capture screen N").</summary>
-public sealed record AvfDevices(IReadOnlyList<AvfDevice> Video, IReadOnlyList<AvfDevice> Audio)
-{
-    /// <summary>Câmeras: os dispositivos de vídeo que não são telas.</summary>
-    public IReadOnlyList<AvfDevice> Cameras => [.. Video.Where(d => !IsScreen(d.Name))];
-
-    /// <summary>Telas ("Capture screen N"), em ordem.</summary>
-    public IReadOnlyList<AvfDevice> Screens => [.. Video.Where(d => IsScreen(d.Name))];
-
-    public static bool IsScreen(string name) => name.StartsWith("Capture screen", StringComparison.OrdinalIgnoreCase);
-}
-
 /// <summary>Janela do X11 lida das ferramentas do sistema (wmctrl ou xwininfo).</summary>
 public sealed record X11Window(long Id, string Title, int X, int Y, int Width, int Height, long Pid);
 
 /// <summary>
 /// Montagem das linhas de comando do ffmpeg e leitura da saída das ferramentas do sistema, por sistema operacional.
-/// Tudo função pura (o texto das ferramentas entra como parâmetro), para testar os três sistemas em qualquer máquina.
+/// Tudo função pura (o texto das ferramentas entra como parâmetro), para testar os dois sistemas em qualquer máquina.
 /// </summary>
 public static partial class RecordingCommandLines
 {
-    public const string MacPermissionMessage =
-        "O macOS não permitiu a gravação. Em Ajustes do Sistema › Privacidade e Segurança, permita a Gravação de Tela, a Câmera e o Microfone para este aplicativo e tente de novo.";
-
     public const string WaylandMessage =
         "A gravação da tela não funciona numa sessão Wayland. Entre numa sessão X11 (escolha \"Xorg\" na tela de login) para gravar a tela; a webcam e o microfone continuam disponíveis.";
 
@@ -150,33 +132,6 @@ public static partial class RecordingCommandLines
             ? ["-thread_queue_size", "1024", "-f", "pulse", "-i", string.IsNullOrWhiteSpace(microphone) ? "default" : microphone]
             : null;
         return Compose(o, capture?.Width ?? 1920, screen, cam, mic);
-    }
-
-    /// <summary>
-    /// macOS: AVFoundation. As fontes são entradas separadas, cada uma com seu índice (<c>"N:none"</c> para vídeo e
-    /// <c>":N"</c> para áudio). Os índices vêm de <see cref="ParseAvfoundationDevices"/>.
-    /// </summary>
-    public static IReadOnlyList<string> BuildMac(ScreenRecordingOptions o, int screenWidth, int? screenIndex, int? cameraIndex, int? microphoneIndex)
-    {
-        List<string>? screen = null;
-        if (o.Screen)
-        {
-            if (screenIndex is not { } s) throw new InvalidOperationException("Nenhuma tela foi encontrada para gravar.");
-            screen = ["-thread_queue_size", "1024", "-f", "avfoundation", "-framerate", Fps(o), "-capture_cursor", o.ShowCursor ? "1" : "0", "-i", $"{s}:none"];
-        }
-        List<string>? cam = null;
-        if (o.Webcam is not null)
-        {
-            if (cameraIndex is not { } c) throw new InvalidOperationException($"A câmera \"{o.Webcam}\" não foi encontrada.");
-            cam = ["-thread_queue_size", "1024", "-f", "avfoundation", "-i", $"{c}:none"];
-        }
-        List<string>? mic = null;
-        if (o.Microphone is not null)
-        {
-            if (microphoneIndex is not { } m) throw new InvalidOperationException($"O microfone \"{o.Microphone}\" não foi encontrado.");
-            mic = ["-thread_queue_size", "1024", "-f", "avfoundation", "-i", $":{m}"];
-        }
-        return Compose(o, screenWidth, screen, cam, mic);
     }
 
     // ------------------------------------------------------------ Windows (DirectShow)
@@ -373,38 +328,6 @@ public static partial class RecordingCommandLines
 
     private static long Hex(string value) => Convert.ToInt64(value[2..], 16);
 
-    // ------------------------------------------------------------ macOS
-
-    /// <summary>
-    /// Lê <c>ffmpeg -f avfoundation -list_devices true -i ""</c> (na saída de erro): seções "video devices" e "audio devices"
-    /// com linhas <c>[AVFoundation indev @ 0x…] [N] Nome</c>.
-    /// </summary>
-    public static AvfDevices ParseAvfoundationDevices(string output)
-    {
-        var video = new List<AvfDevice>();
-        var audio = new List<AvfDevice>();
-        List<AvfDevice>? current = null;
-        foreach (var line in output.Split('\n'))
-        {
-            if (line.Contains("video devices", StringComparison.OrdinalIgnoreCase)) { current = video; continue; }
-            if (line.Contains("audio devices", StringComparison.OrdinalIgnoreCase)) { current = audio; continue; }
-            if (current is null) continue;
-            var m = AvfLine().Match(line);
-            if (m.Success) current.Add(new AvfDevice(Int(m, 1), m.Groups[2].Value));
-        }
-        return new AvfDevices(video, audio);
-    }
-
-    [GeneratedRegex(@"\]\s*\[(\d+)\]\s+(.+?)\s*$")]
-    private static partial Regex AvfLine();
-
-    /// <summary>Resoluções de <c>system_profiler SPDisplaysDataType</c> (linhas <c>Resolution: 3024 x 1964 Retina</c>), na ordem das telas.</summary>
-    public static IReadOnlyList<(int Width, int Height)> ParseMacResolutions(string output) =>
-        [.. MacResolution().Matches(output).Select(m => (Int(m, 1), Int(m, 2)))];
-
-    [GeneratedRegex(@"Resolution:\s+(\d+)\s*x\s*(\d+)")]
-    private static partial Regex MacResolution();
-
     // ------------------------------------------------------------ mensagens de falha
 
     /// <summary>Mensagem amigável (pt-BR) para falhas conhecidas do ffmpeg no <paramref name="os"/>; nula se o log não é reconhecido.</summary>
@@ -412,14 +335,6 @@ public static partial class RecordingCommandLines
     {
         switch (os)
         {
-            case MediaOs.MacOs:
-                if (log.Contains("not authorized", StringComparison.OrdinalIgnoreCase)
-                    || log.Contains("not permitted", StringComparison.OrdinalIgnoreCase)
-                    || log.Contains("Cannot Open", StringComparison.OrdinalIgnoreCase)
-                    || log.Contains("Error opening input", StringComparison.OrdinalIgnoreCase)
-                    || log.Contains("Input/output error", StringComparison.OrdinalIgnoreCase))
-                    return MacPermissionMessage;
-                return null;
             case MediaOs.Linux:
                 if (log.Contains("Unknown input format", StringComparison.OrdinalIgnoreCase))
                     return "Esta versão do ffmpeg não inclui a captura necessária (x11grab, pulse ou v4l2).";

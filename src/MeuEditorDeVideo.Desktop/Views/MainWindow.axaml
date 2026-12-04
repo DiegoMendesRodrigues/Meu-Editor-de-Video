@@ -1,4 +1,4 @@
-<!-- Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/ -->
+﻿<!-- Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/ -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:MeuEditorDeVideo.Presentation.ViewModels"
@@ -13,8 +13,8 @@
         WindowState="Maximized"
         Background="{DynamicResource Med.Background}">
     <!--
-      Como no WPF, as páginas desenham a faixa superior (40 px) dentro da área do cliente. No Windows e no macOS a
-      área do cliente se estende até a barra de título e os botões nativos (legenda no Windows, semáforo no macOS) ficam
+      Como no WPF, as páginas desenham a faixa superior (40 px) dentro da área do cliente. No Windows a
+      área do cliente se estende até a barra de título e os botões nativos (legenda no Windows) ficam
       por cima; no Linux, a barra do gerenciador de janelas continua (ExtendClientArea não é garantido no X11/Wayland).
     -->
     <ctl:AjusteDeEscala>

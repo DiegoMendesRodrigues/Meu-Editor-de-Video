@@ -28,12 +28,12 @@ public sealed record ModelCatalogEntry
     public int MemoryMb { get; init; }
 
     /// <summary>
-    /// Sistemas em que a entrada é oferecida: <c>windows</c>, <c>linux</c>, <c>macos</c> (campo <c>plataformas</c> do JSON).
+    /// Sistemas em que a entrada é oferecida: <c>windows</c> ou <c>linux</c> (campo <c>plataformas</c> do JSON).
     /// Vazio = todos. Serve para não oferecer uma versão de modelo feita para um só sistema (ex.: ONNX para DirectML).
     /// </summary>
     public IReadOnlyList<string> Plataformas { get; init; } = [];
 
-    /// <summary>A entrada vale para o sistema de rótulo <paramref name="platformTag"/> (<c>windows</c>, <c>linux</c> ou <c>macos</c>)?</summary>
+    /// <summary>A entrada vale para o sistema de rótulo <paramref name="platformTag"/> (<c>windows</c> ou <c>linux</c>)?</summary>
     public bool AvailableOn(string platformTag) =>
         Plataformas.Count == 0 || Plataformas.Contains(platformTag, StringComparer.OrdinalIgnoreCase);
 

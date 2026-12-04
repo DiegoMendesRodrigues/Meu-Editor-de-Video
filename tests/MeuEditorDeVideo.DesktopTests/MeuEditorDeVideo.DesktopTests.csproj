@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Testes da interface Avalonia sem tela (Avalonia.Headless com desenho Skia real): rodam em Windows, Linux e macOS.
+    Testes da interface Avalonia sem tela (Avalonia.Headless com desenho Skia real): rodam em Windows e Linux.
     Também geram capturas das janelas em TestResults/telas/ para conferir a conversão do WPF.
   -->
   <PropertyGroup>

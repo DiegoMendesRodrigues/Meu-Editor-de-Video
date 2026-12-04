@@ -2473,7 +2473,7 @@ d8faa83c	Visit Meu Editor de Vídeo on GitHub
 947efc5e	{0}, falling back to the CPU
 31157b16	Yes ({0})
 b7944505	Compatible models will use the {0}, with automatic fallback to the CPU.
-2f96ed04	yes (DirectML on Windows, Core ML on macOS), with CPU fallback
+2a6cf99d	yes (DirectML on Windows), with CPU fallback
 a502658d	{0} was not found in the application folder.
 1c86d1a1	This system runs the models on the CPU only.
 2a153ba8	Yes, but this system uses the CPU only
@@ -2484,14 +2484,8 @@ c7b19f04	Screen recording does not work in a Wayland session. Sign in to an X11 
 ca55db2c	No permission to use the camera. Add your user to the "video" group and sign in again.
 f1010a79	Could not determine the screen size (install xrandr or xdpyinfo).
 113cb8d4	Could not determine the screen size.
-78655743	No screen was found to record.
-5ff659e1	The camera "{0}" was not found.
-193c6af8	The microphone "{0}" was not found.
-7d6b7152	On macOS a single window cannot be recorded. Record the whole screen.
-6438cd9a	macOS did not allow the recording. In System Settings › Privacy & Security, allow Screen Recording, Camera and Microphone for this application and try again.
 dafb61ac	Camera
 670ca421	Install the espeak-ng package to use text-to-speech.
-806a4117	The macOS 'say' command was not found; text-to-speech is not available.
 3ecfb7a9	Text-to-speech is not available on this computer.
 23b11dab	Could not list the voices: {0}
 e7bc9614	The chosen voice is not installed: {0}
@@ -2518,13 +2512,11 @@ bbebac15	Could not create the drawing surface.
 e4ce7c09	Previous
 788210bc	When you click Record, the program is minimized and recording starts after a 5-second countdown. To stop recording, open the program again (from the taskbar or the Dock) and click Stop.
 ab917f86	Apply the new background
-de3a9c77	Type the text. The narration is generated with the voices installed on macOS (no internet) and is placed at the cursor position, on a free audio track.
 c98c47b1	Type the text. The narration is generated with espeak-ng (no internet) and is placed at the cursor position, on a free audio track.
 07156da5	Information
 d149aeaf	Changes the project format (currently {0}) and repositions each video and image clip to cover the new frame. Texts stay as they are. Everything can be undone with Ctrl+Z.
 707f35de	No open window to show the file picker.
 ab173dd7	No voice found. Install the espeak-ng package (for example, sudo apt install espeak-ng).
-67353f3c	No voice found. Install voices in System Settings › Accessibility › Spoken Content.
 992ff84a	Not found
 bb372cbd	Don't save
 b84ba1f1	The application has not started yet.
@@ -2535,7 +2527,6 @@ aa5675a3	Search the manual
 2fe966af	Next
 1b310d90	Next match
 9a74cc03	Remove background
-2d023dea	Exit
 ba5d2abf	No clipboard available.
 f2b66c0c	Timeline tracks
 3d3e005b	● Recording  {0}   (press F10 or click Stop to finish)
@@ -2761,7 +2752,4 @@ f6f9872c	Volume {0}
 5b066bdd	Whisper large-v3 turbo (multilingual)
 fc450a13	Xiaobin Rong / GTCRN (streaming export andrelgomes/gtcrn-stream)
 fadf924a	mv-lab/swin2sr (ONNX export Xenova/swin2SR-lightweight-x2-64)
-9132b1db	Unavailable on Intel Macs
-ad38f1e4	Unavailable on this Mac: this feature does not run on Intel processors.
 38a5658f	ONNX Runtime is not available on this system; the AI features that depend on it do not work here.
-c189fdb7	Uses color comparison between frames (less accurate): the scene model does not run on Intel Macs.

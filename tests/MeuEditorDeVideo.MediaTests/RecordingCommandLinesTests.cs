@@ -140,67 +140,6 @@ public class RecordingCommandLinesTests
         Assert.Contains("Wayland", RecordingCommandLines.WaylandMessage);
     }
 
-    // ------------------------------------------------------------ macOS
-
-    private const string AvfOutput = """
-        [AVFoundation indev @ 0x7f8a3c704380] AVFoundation video devices:
-        [AVFoundation indev @ 0x7f8a3c704380] [0] FaceTime HD Camera
-        [AVFoundation indev @ 0x7f8a3c704380] [1] Capture screen 0
-        [AVFoundation indev @ 0x7f8a3c704380] [2] Capture screen 1
-        [AVFoundation indev @ 0x7f8a3c704380] AVFoundation audio devices:
-        [AVFoundation indev @ 0x7f8a3c704380] [0] MacBook Pro Microphone
-        [AVFoundation indev @ 0x7f8a3c704380] [1] Blue Yeti
-        : Input/output error
-        """;
-
-    [Fact]
-    public void Mac_avfoundation_device_list()
-    {
-        var devices = RecordingCommandLines.ParseAvfoundationDevices(AvfOutput);
-        Assert.Equal([new AvfDevice(0, "FaceTime HD Camera")], devices.Cameras);
-        Assert.Equal([new AvfDevice(1, "Capture screen 0"), new AvfDevice(2, "Capture screen 1")], devices.Screens);
-        Assert.Equal([new AvfDevice(0, "MacBook Pro Microphone"), new AvfDevice(1, "Blue Yeti")], devices.Audio);
-        Assert.Empty(RecordingCommandLines.ParseAvfoundationDevices("nada").Video);
-    }
-
-    [Fact]
-    public void Mac_builds_avfoundation_arguments()
-    {
-        var o = new ScreenRecordingOptions("/Users/a/g.mp4", true, "FaceTime HD Camera", "Blue Yeti", FrameRate: 24, Corner: WebcamCorner.TopLeft);
-        var args = RecordingCommandLines.BuildMac(o, 2560, screenIndex: 2, cameraIndex: 0, microphoneIndex: 1);
-        var text = Join(args);
-        Assert.Contains("-f avfoundation -framerate 24 -capture_cursor 1 -i 2:none", text);
-        Assert.Contains("-f avfoundation -i 0:none", text);
-        Assert.Contains("-f avfoundation -i :1", text);
-        Assert.Contains("[1:v]scale=256:-2[cam]", text);
-        Assert.Contains("overlay=24:24", text);
-        Assert.Contains("-map 2:a", text);
-        Assert.Equal("/Users/a/g.mp4", args[^1]);
-
-        var noCursor = Join(RecordingCommandLines.BuildMac(new ScreenRecordingOptions("o.mp4", true, null, null, ShowCursor: false), 1920, 1, null, null));
-        Assert.Contains("-capture_cursor 0 -i 1:none", noCursor);
-        Assert.Throws<InvalidOperationException>(() => RecordingCommandLines.BuildMac(o, 1920, 1, null, 1));
-        Assert.Throws<InvalidOperationException>(() => RecordingCommandLines.BuildMac(o, 1920, null, 0, 1));
-    }
-
-    [Fact]
-    public void Mac_resolutions_and_permission_message()
-    {
-        const string profiler = """
-            Graphics/Displays:
-              Apple M2:
-                Displays:
-                  Color LCD:
-                    Resolution: 2560 x 1664 Retina
-                  LG HDR:
-                    Resolution: 3840 x 2160 (2160p/4K UHD 1 - Ultra High Definition)
-            """;
-        Assert.Equal([(2560, 1664), (3840, 2160)], RecordingCommandLines.ParseMacResolutions(profiler));
-        Assert.Equal(RecordingCommandLines.MacPermissionMessage, RecordingCommandLines.FriendlyFailure(MediaOs.MacOs, "[AVFoundation indev @ 0x1] Error opening input: Input/output error"));
-        Assert.Contains("Privacidade e Segurança", RecordingCommandLines.MacPermissionMessage);
-        Assert.Null(RecordingCommandLines.FriendlyFailure(MediaOs.MacOs, "Unrelated"));
-    }
-
     // ------------------------------------------------------------ Windows (comportamento preservado)
 
     [Fact]
@@ -217,7 +156,6 @@ public class RecordingCommandLinesTests
     {
         var recorder = ScreenRecorderFactory.Create();
         if (OperatingSystem.IsWindows()) Assert.IsType<WindowsScreenRecorder>(recorder);
-        else if (OperatingSystem.IsMacOS()) Assert.IsType<MacScreenRecorder>(recorder);
         else Assert.IsType<LinuxScreenRecorder>(recorder);
     }
 }

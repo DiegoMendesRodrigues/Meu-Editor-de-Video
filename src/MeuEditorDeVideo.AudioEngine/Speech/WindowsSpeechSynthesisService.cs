@@ -8,7 +8,7 @@ namespace MeuEditorDeVideo.AudioEngine.Speech;
 /// <summary>
 /// Texto para fala com as vozes instaladas no Windows (SAPI 5, COM), 100% local. Gera um WAV 48 kHz 16 bits mono.
 /// O COM do SAPI é usado por ligação tardia (sem pacote extra) numa thread STA dedicada.
-/// No macOS e no Linux, veja <see cref="MacSpeechSynthesisService"/> e <see cref="LinuxSpeechSynthesisService"/>.
+/// No Linux, veja <see cref="LinuxSpeechSynthesisService"/>.
 /// </summary>
 public sealed class WindowsSpeechSynthesisService : ISpeechSynthesisService
 {

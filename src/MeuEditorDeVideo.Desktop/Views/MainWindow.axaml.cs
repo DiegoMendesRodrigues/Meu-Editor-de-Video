@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
@@ -21,7 +21,7 @@ public partial class MainWindow : Window
         DataContext = viewModel;
         _workflow = workflow;
         CaberNaTela();
-        // Windows e macOS: conteúdo sob a barra de título, botões nativos por cima (ver MainWindow.axaml).
+        // Windows: conteúdo sob a barra de título, botões nativos por cima (ver MainWindow.axaml).
         if (!OperatingSystem.IsLinux())
         {
             ExtendClientAreaToDecorationsHint = true;
@@ -62,12 +62,9 @@ public partial class MainWindow : Window
 
     /// <summary>
     /// Largura reservada pelas páginas à direita da faixa superior para os botões de legenda do Windows (3 × 46 px).
-    /// No macOS os botões ficam à esquerda (<see cref="CaptionButtonsLeftWidth"/>); no Linux, a barra é do sistema.
+    /// No Linux, a barra é do sistema.
     /// </summary>
     public static GridLength CaptionButtonsWidth { get; } = new(OperatingSystem.IsWindows() ? 138 : 0);
-
-    /// <summary>Espaço à esquerda para os botões "semáforo" do macOS.</summary>
-    public static GridLength CaptionButtonsLeftWidth { get; } = new(OperatingSystem.IsMacOS() ? 78 : 0);
 
     /// <summary>Executado depois de confirmar o fechamento e antes de fechar de fato (projeto, autosave, host).</summary>
     public Func<Task>? BeforeClose { get; set; }

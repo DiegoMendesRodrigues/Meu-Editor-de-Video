@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using MeuEditorDeVideo.Core.AI;
@@ -16,7 +16,7 @@ public partial class ModelManagerWindow : Window
     {
         InitializeComponent();
         DataContext = viewModel;
-        // "GPU (DirectML)" no Windows, "GPU (Core ML)" no macOS (Apple Silicon); sem provedor de GPU (Linux), a opção fica
+        // "GPU (DirectML)" no Windows; sem provedor de GPU (Linux), a opção fica
         // desabilitada e os modelos rodam na CPU.
         OpcaoGpu.Content = Translator.T(AiPlatform.GpuLabel());
         OpcaoGpu.IsEnabled = AiPlatform.GpuAvailable;

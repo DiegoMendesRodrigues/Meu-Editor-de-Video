@@ -3,7 +3,7 @@ namespace MeuEditorDeVideo.Domain.Model;
 
 /// <summary>
 /// Regra do nome de projeto, igual em todos os sistemas: o nome vira o arquivo .med, que pode ser levado ao Windows
-/// (no Linux e no macOS <c>Path.GetInvalidFileNameChars</c> só recusa a barra e o NUL).
+/// (no Linux <c>Path.GetInvalidFileNameChars</c> só recusa a barra e o NUL).
 /// </summary>
 public static class ProjectNames
 {

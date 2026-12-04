@@ -63,7 +63,7 @@ public static unsafe class FFmpegRuntime
 
         var local = Path.Combine(AppContext.BaseDirectory, "ffmpeg");
         if (Valid(local)) return local;
-        // Pacote Linux/macOS: bibliotecas em ffmpeg/lib (ou bin) ao lado do executável.
+        // Pacote Linux: bibliotecas em ffmpeg/lib (ou bin) ao lado do executável.
         foreach (var sub in FFmpegPlatform.LibrarySubfolders(FFmpegPlatform.Current))
             if (Valid(Path.Combine(local, sub))) return Path.Combine(local, sub);
 

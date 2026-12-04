@@ -25,7 +25,6 @@ public sealed class UpdateCheckTests
     [Theory]
     [InlineData("windows", "windows")]
     [InlineData("linux", "linux")]
-    [InlineData("macos", "macos")]
     [InlineData("freebsd", null)]
     [InlineData(null, null)]
     public void Url_leva_o_sistema_operacional(string? os, string? expected)
@@ -36,8 +35,8 @@ public sealed class UpdateCheckTests
     }
 
     [Fact]
-    public void Sistema_atual_e_um_dos_tres_valores_do_servico() =>
-        Assert.Contains(UpdateEndpoints.CurrentOs, new[] { "windows", "linux", "macos" });
+    public void Sistema_atual_e_um_dos_dois_valores_do_servico() =>
+        Assert.Contains(UpdateEndpoints.CurrentOs, new[] { "windows", "linux" });
 
     [Fact]
     public void Verificacao_automatica_vence_depois_de_30_dias()
@@ -49,24 +48,24 @@ public sealed class UpdateCheckTests
     }
 
     [Theory]
-    [InlineData("1.4.0", false)]
-    [InlineData(" 1.4.0 ", false)]
+    [InlineData("1.4.1", false)]
+    [InlineData(" 1.4.1 ", false)]
     [InlineData("1.3.0", true)]
-    [InlineData("1.4.1", true)]
+    [InlineData("1.4.2", true)]
     [InlineData("1.10.0", true)]
     [InlineData("1.4", true)]
-    [InlineData("1.4.0.0", true)]
-    [InlineData("v1.4.0", true)]
+    [InlineData("1.4.1.0", true)]
+    [InlineData("v1.4.1", true)]
     [InlineData("em breve", true)]
     public void Nova_versao_e_qualquer_uma_diferente_da_instalada(string publicada, bool nova)
     {
-        Assert.Equal(nova, UpdateEndpoints.IsDifferentVersion(publicada, "1.4.0"));
+        Assert.Equal(nova, UpdateEndpoints.IsDifferentVersion(publicada, "1.4.1"));
     }
 
     [Fact]
-    public void A_versao_de_referencia_e_a_do_aplicativo_1_4_0()
+    public void A_versao_de_referencia_e_a_do_aplicativo_1_4_1()
     {
-        Assert.Equal("1.4.0", MeuEditorDeVideo.Presentation.Services.AppInfo.Version);
+        Assert.Equal("1.4.1", MeuEditorDeVideo.Presentation.Services.AppInfo.Version);
     }
 
     [Fact]

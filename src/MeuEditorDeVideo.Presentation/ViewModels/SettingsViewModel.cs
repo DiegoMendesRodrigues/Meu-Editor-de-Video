@@ -313,7 +313,7 @@ public sealed partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     public partial bool UseGpu { get; set; }
 
-    /// <summary>Opções de dispositivo da IA: a GPU só aparece onde há provedor de GPU (DirectML no Windows, Core ML no macOS).</summary>
+    /// <summary>Opções de dispositivo da IA: a GPU só aparece onde há provedor de GPU (DirectML no Windows).</summary>
     public IReadOnlyList<Choice<AiDevice>> AiDevices { get; } = AiPlatform.GpuAvailable
         ?
         [

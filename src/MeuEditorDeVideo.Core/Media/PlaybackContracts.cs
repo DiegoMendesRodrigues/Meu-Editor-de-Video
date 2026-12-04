@@ -89,7 +89,7 @@ public interface IAudioAnalysisService
         CancellationToken cancellationToken = default);
 }
 
-/// <summary>Texto para fala com as vozes do sistema (SAPI no Windows, say no macOS, espeak-ng no Linux); local, sem rede.</summary>
+/// <summary>Texto para fala com as vozes do sistema (SAPI no Windows, espeak-ng no Linux); local, sem rede.</summary>
 public interface ISpeechSynthesisService
 {
     bool IsAvailable { get; }

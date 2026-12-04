@@ -75,10 +75,10 @@ public sealed class ModelCatalogTests : IDisposable
         Assert.Equal(["windows"], phi.Plataformas); // versão para DirectML
         Assert.Contains("/gpu/", phi.Url.AbsolutePath);
 
-        // Mesma capacidade, versão para CPU (Linux e macOS), no mesmo commit da origem oficial.
+        // Mesma capacidade, versão para CPU (Linux), no mesmo commit da origem oficial.
         var cpu = catalog.Find("phi4-mini-cpu")!;
         Assert.Equal(ModelCapability.HelpAssistant, cpu.Capability);
-        Assert.Equal(["linux", "macos"], cpu.Plataformas);
+        Assert.Equal(["linux"], cpu.Plataformas);
         Assert.False(cpu.Gpu);
         Assert.Contains("/cpu_and_mobile/", cpu.Url.AbsolutePath);
         Assert.Equal(commit, cpu.Url.Segments[4]);
@@ -87,35 +87,17 @@ public sealed class ModelCatalogTests : IDisposable
     }
 
     [Fact]
-    public void No_macOS_Intel_o_catalogo_oferece_so_o_Whisper_e_sem_o_VAD()
-    {
-        var catalog = ModelCatalog.Load(RepoCatalog());
-        var intel = catalog.EntriesFor(AiOs.MacOs, System.Runtime.InteropServices.Architecture.X64);
-        Assert.Equal(["whisper-large-v3-turbo"], intel.Select(e => e.Id));
-        Assert.Equal(catalog.EntriesFor(AiOs.MacOs).Select(e => e.Id),
-            catalog.EntriesFor(AiOs.MacOs, System.Runtime.InteropServices.Architecture.Arm64).Select(e => e.Id));
-
-        Assert.Equal(["whisper-large-v3-turbo"], catalog.InstallOrder(["whisper-large-v3-turbo"], onnxRuntime: false).Select(e => e.Id));
-        Assert.Equal(["silero-vad", "whisper-large-v3-turbo"], catalog.InstallOrder(["whisper-large-v3-turbo"], onnxRuntime: true).Select(e => e.Id));
-        Assert.Empty(catalog.DependenciesOf(intel[0], onnxRuntime: false));
-        Assert.All(catalog.EntriesForCurrentOs, e => Assert.True(AiPlatform.Supports(e.Capability), e.Id));
-    }
-
-    [Fact]
     public void Catalogo_filtra_as_entradas_pelo_sistema()
     {
         var catalog = ModelCatalog.Load(RepoCatalog());
         var win = catalog.EntriesFor(AiOs.Windows).Select(e => e.Id).ToList();
         var linux = catalog.EntriesFor(AiOs.Linux).Select(e => e.Id).ToList();
-        var mac = catalog.EntriesFor(AiOs.MacOs).Select(e => e.Id).ToList();
         Assert.Contains("phi4-mini", win);
         Assert.DoesNotContain("phi4-mini-cpu", win);
         Assert.Contains("phi4-mini-cpu", linux);
         Assert.DoesNotContain("phi4-mini", linux);
-        Assert.Contains("phi4-mini-cpu", mac);
-        Assert.DoesNotContain("phi4-mini", mac);
         // Cada sistema oferece exatamente um modelo do assistente virtual; os demais modelos valem para todos.
-        Assert.All(new[] { win, linux, mac }, ids => Assert.Single(ids, i => i.StartsWith("phi4-mini", StringComparison.Ordinal)));
+        Assert.All(new[] { win, linux }, ids => Assert.Single(ids, i => i.StartsWith("phi4-mini", StringComparison.Ordinal)));
         Assert.All(catalog.Entries.Where(e => !e.Id.StartsWith("phi4-mini", StringComparison.Ordinal)), e => Assert.Empty(e.Plataformas));
         Assert.Equal(catalog.Entries.Count - 1, win.Count);
     }
@@ -124,15 +106,15 @@ public sealed class ModelCatalogTests : IDisposable
     public void Plataformas_validas_vazio_vale_para_todos_e_dependencia_precisa_existir_no_sistema()
     {
         var a = Entry("a", Bytes(1));
-        Assert.True(a.AvailableOn("windows") && a.AvailableOn("linux") && a.AvailableOn("macos"));
-        var onlyMac = Entry("m", Bytes(2)) with { Plataformas = ["MacOS"] };
-        Assert.True(onlyMac.AvailableOn("macos"));
-        Assert.False(onlyMac.AvailableOn("linux"));
-        Assert.Equal(["m"], Catalog(a, onlyMac).EntriesFor(AiOs.MacOs).Where(e => e.Id == "m").Select(e => e.Id));
+        Assert.True(a.AvailableOn("windows") && a.AvailableOn("linux"));
+        var onlyLinux = Entry("l", Bytes(2)) with { Plataformas = ["Linux"] };
+        Assert.True(onlyLinux.AvailableOn("linux"));
+        Assert.False(onlyLinux.AvailableOn("windows"));
+        Assert.Equal(["l"], Catalog(a, onlyLinux).EntriesFor(AiOs.Linux).Where(e => e.Id == "l").Select(e => e.Id));
         Assert.Throws<InvalidDataException>(() => Catalog(a with { Plataformas = ["amiga"] }));
-        // 'x' vale em todos os sistemas, mas depende de 'm', que só existe no macOS.
-        Assert.Throws<InvalidDataException>(() => Catalog(onlyMac, Entry("x", Bytes(3), "m")));
-        Assert.NotNull(Catalog(onlyMac, Entry("x", Bytes(3), "m") with { Plataformas = ["macos"] }));
+        // 'x' vale em todos os sistemas, mas depende de 'l', que só existe no Linux.
+        Assert.Throws<InvalidDataException>(() => Catalog(onlyLinux, Entry("x", Bytes(3), "l")));
+        Assert.NotNull(Catalog(onlyLinux, Entry("x", Bytes(3), "l") with { Plataformas = ["linux"] }));
     }
 
     [Fact]
@@ -223,7 +205,7 @@ public sealed class ModelCatalogTests : IDisposable
     public void Ordem_de_instalacao_poe_dependencias_primeiro_sem_repetir()
     {
         var catalog = Catalog(Entry("a", Bytes(3), "b"), Entry("b", Bytes(5), "c"), Entry("c", Bytes(7)), Entry("d", Bytes(11)));
-        Assert.Equal(["c", "b", "a", "d"], catalog.InstallOrder(["a", "d", "b"], onnxRuntime: true).Select(e => e.Id));
+        Assert.Equal(["c", "b", "a", "d"], catalog.InstallOrder(["a", "d", "b"]).Select(e => e.Id));
     }
 
     [Fact]
@@ -235,7 +217,7 @@ public sealed class ModelCatalogTests : IDisposable
         Assert.Throws<InvalidDataException>(() => Catalog(Entry("a", Bytes(3)) with { File = @"..\a.onnx" }));
         Assert.Throws<InvalidDataException>(() => Catalog(Entry("a", Bytes(3)), Entry("a", Bytes(5))));
         var circular = Catalog(Entry("a", Bytes(3), "b"), Entry("b", Bytes(5), "a"));
-        Assert.Throws<InvalidDataException>(() => circular.InstallOrder(["a"], onnxRuntime: true));
+        Assert.Throws<InvalidDataException>(() => circular.InstallOrder(["a"]));
     }
 
     [Theory]
@@ -302,7 +284,7 @@ public sealed class ModelCatalogTests : IDisposable
         return (new CatalogModelInstaller(catalog, registry, downloader, Path.Combine(_dir, "trabalho")), downloader, registry);
     }
 
-    [ComOnnxRuntimeFact] // sem ONNX Runtime a dependência fica de fora (No_macOS_Intel_o_catalogo_oferece_so_o_Whisper_e_sem_o_VAD)
+    [Fact]
     public async Task Instalar_baixa_empacota_e_instala_as_dependencias_antes()
     {
         byte[] vad = Bytes(3), fala = Bytes(5);

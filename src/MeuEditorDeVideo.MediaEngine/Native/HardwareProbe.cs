@@ -10,7 +10,7 @@ public static unsafe class HardwareProbe
     private static bool _probed;
     private static AVHWDeviceType _device = AVHWDeviceType.AV_HWDEVICE_TYPE_NONE;
 
-    /// <summary>Primeiro dispositivo de hardware (D3D11VA, VAAPI, CUDA ou VideoToolbox, conforme o SO) que pode ser criado, ou nenhum.</summary>
+    /// <summary>Primeiro dispositivo de hardware (D3D11VA, VAAPI ou CUDA, conforme o SO) que pode ser criado, ou nenhum.</summary>
     public static AVHWDeviceType WorkingDevice()
     {
         lock (Gate)

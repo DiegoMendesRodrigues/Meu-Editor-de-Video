@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls;
@@ -74,9 +74,6 @@ public partial class EditorView : UserControl
         ListaMidias.AddHandler(PointerPressedEvent, Biblioteca_PointerPressed, RoutingStrategies.Tunnel);
         ListaMidias.AddHandler(PointerMovedEvent, Biblioteca_PointerMoved, RoutingStrategies.Tunnel);
         ListaMidias.AddHandler(PointerReleasedEvent, (_, _) => _arrasteItem = null, RoutingStrategies.Tunnel);
-
-        // macOS: a barra de menus é a do sistema (NativeMenu); o menu da janela fica oculto.
-        if (OperatingSystem.IsMacOS()) MenuPrincipal.IsVisible = false;
     }
 
     /// <summary>
@@ -110,7 +107,6 @@ public partial class EditorView : UserControl
         _host = top;
         top.AddHandler(KeyDownEvent, EditorView_PreviewKeyDown, RoutingStrategies.Tunnel);
         top.AddHandler(KeyDownEvent, EditorView_KeyDown, RoutingStrategies.Bubble);
-        if (OperatingSystem.IsMacOS() && top is Window window) InstalarMenuNativo(window);
     }
 
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
@@ -131,7 +127,6 @@ public partial class EditorView : UserControl
     {
         var escala = _ajuste?.Escala ?? 1;
         var colunas = GradeBarraTitulo.ColumnDefinitions;
-        colunas[0].Width = new GridLength(MainWindow.CaptionButtonsLeftWidth.Value / escala);
         colunas[^1].Width = new GridLength(MainWindow.CaptionButtonsWidth.Value / escala);
         BarraTitulo.MinHeight = 40 / escala;
         AplicarZoomVideo();
@@ -219,8 +214,7 @@ public partial class EditorView : UserControl
     // ---------------------------------------------------------------- barra superior
 
     /// <summary>
-    /// A faixa superior ocupa a área de legenda (a área do cliente se estende sob a barra de título no Windows e no
-    /// macOS): arrastar uma parte livre da faixa move a janela e o duplo clique maximiza ou restaura.
+    /// A faixa superior ocupa a área de legenda (a área do cliente se estende sob a barra de título no Windows): arrastar uma parte livre da faixa move a janela e o duplo clique maximiza ou restaura.
     /// O clique num item de menu sobe do popup (outra raiz visual) até a faixa sem estar marcado como tratado: se ele
     /// iniciasse o arraste, a janela capturaria o mouse e o item nunca receberia o "soltar" (o menu não fazia nada).
     /// </summary>
@@ -241,17 +235,6 @@ public partial class EditorView : UserControl
         for (var v = origem; v is not null; v = v.GetVisualParent())
             if (v is MenuItem or Menu or Avalonia.Controls.Primitives.ToggleButton or Button or TextBox) return false;
         return true;
-    }
-
-    /// <summary>Barra de menus nativa do macOS: os mesmos itens do menu da janela, mais o menu do aplicativo.</summary>
-    private void InstalarMenuNativo(Window window)
-    {
-        NativeMenu.SetMenu(window, NativeMenuBuilder.FromMenu(MenuPrincipal));
-        if (Avalonia.Application.Current is { } app)
-            NativeMenu.SetMenu(app, NativeMenuBuilder.ApplicationMenu(
-                about: () => AboutWindow.ShowFor(OwnerWindow),
-                settings: AbrirConfiguracoes,
-                quit: () => OwnerWindow?.Close()));
     }
 
     /// <summary>

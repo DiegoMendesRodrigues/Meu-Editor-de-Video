@@ -33,7 +33,7 @@ public sealed class CacheMaintenanceTests : IDisposable
         File.SetLastAccessTimeUtc(arquivo, quando);
     }
 
-    /// <summary>Impede apagar o arquivo: no Linux e no macOS um arquivo aberto pode ser apagado, e o que impede é a pasta sem escrita.</summary>
+    /// <summary>Impede apagar o arquivo: no Linux um arquivo aberto pode ser apagado, e o que impede é a pasta sem escrita.</summary>
     private static IDisposable Travar(string pasta, string nome) => OperatingSystem.IsWindows()
         ? new FileStream(Path.Combine(pasta, nome), FileMode.Open, FileAccess.Read, FileShare.None)
         : new PastaSemEscrita(pasta);

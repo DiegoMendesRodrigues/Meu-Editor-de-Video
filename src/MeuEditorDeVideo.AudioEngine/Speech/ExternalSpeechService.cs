@@ -7,7 +7,7 @@ using MeuEditorDeVideo.Core.Media;
 namespace MeuEditorDeVideo.AudioEngine.Speech;
 
 /// <summary>
-/// Base do texto para fala por programa externo (<c>say</c> no macOS, <c>espeak-ng</c> no Linux), 100% local. Os processos são
+/// Base do texto para fala por programa externo (<c>espeak-ng</c> no Linux), 100% local. Os processos são
 /// chamados sem shell (<see cref="ProcessStartInfo.ArgumentList"/>), o texto vai por arquivo temporário e a saída é gravada
 /// em arquivo temporário e movida no fim, como no Windows. O resultado é sempre um WAV 48 kHz 16 bits mono.
 /// </summary>
@@ -177,27 +177,6 @@ public abstract class ExternalSpeechService : ISpeechSynthesisService
         try { File.Delete(path); }
         catch (IOException) { /* arquivo temporário: ignorar */ }
         catch (UnauthorizedAccessException) { /* idem */ }
-    }
-}
-
-/// <summary>macOS: <c>/usr/bin/say</c>, que já grava WAV 48 kHz 16 bits mono (a normalização do WAV é só uma garantia).</summary>
-public sealed class MacSpeechSynthesisService : ExternalSpeechService
-{
-    protected override IReadOnlyList<string> ToolCandidates => ["/usr/bin/say"];
-
-    public override string UnavailableReason => "O comando 'say' do macOS não foi encontrado; o texto para fala não está disponível.";
-
-    protected override string[] ListArguments => ["-v", "?"];
-
-    protected override IReadOnlyList<SpeechVoice> ParseVoices(string output) => SpeechParsing.ParseSayVoices(output);
-
-    protected override IReadOnlyList<string> SynthesisArguments(string? voice, int rate, string textFile, string wavFile)
-    {
-        var args = new List<string>();
-        if (voice is not null) { args.Add("-v"); args.Add(voice); }
-        args.AddRange(["-r", SpeechParsing.RateToSayWpm(rate).ToString(CultureInfo.InvariantCulture),
-            "-o", wavFile, "--file-format=WAVE", "--data-format=LEI16@48000", "--channels=1", "-f", textFile]);
-        return args;
     }
 }
 

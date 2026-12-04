@@ -174,7 +174,7 @@ public sealed class MedProjectStore(IAppPaths paths, ILogger<MedProjectStore> lo
 
             if (File.Exists(target))
             {
-                // No Linux e no macOS a troca só depende da permissão da pasta: sem isto um .med protegido seria sobrescrito.
+                // No Linux a troca só depende da permissão da pasta: sem isto um .med protegido seria sobrescrito.
                 if (!OperatingSystem.IsWindows() && new FileInfo(target).IsReadOnly)
                     throw new UnauthorizedAccessException(target);
                 File.Replace(temp, target, destinationBackupFileName: null, ignoreMetadataErrors: true);

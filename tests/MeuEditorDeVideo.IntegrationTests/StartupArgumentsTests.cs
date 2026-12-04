@@ -48,7 +48,7 @@ public sealed class StartupArgumentsTests : IDisposable
 
         Assert.Null(resultado);
         var comBarra = "/abrir:" + Outra;
-        // No Linux e no macOS "/abrir:…" é um caminho absoluto válido.
+        // No Linux "/abrir:…" é um caminho absoluto válido.
         if (OperatingSystem.IsWindows()) Assert.Null(StartupArguments.ProjectPath([comBarra], p => true));
         else Assert.NotNull(StartupArguments.ProjectPath([comBarra], p => true));
     }

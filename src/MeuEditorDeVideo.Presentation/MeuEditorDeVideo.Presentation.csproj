@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- ViewModels e serviços de interface sem toolkit (WPF/Avalonia): rodam e são testados em Windows, Linux e macOS. -->
+  <!-- ViewModels e serviços de interface sem toolkit (WPF/Avalonia): rodam e são testados em Windows e Linux. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>

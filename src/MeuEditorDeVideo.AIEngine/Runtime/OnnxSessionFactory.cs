@@ -16,7 +16,7 @@ public sealed record OnnxModelSession(InferenceSession Session, AiDevice Device,
 
 /// <summary>
 /// Cria sessões do ONNX Runtime (§8.1) no dispositivo escolhido (RF167): GPU quando o modelo declara compatibilidade,
-/// o sistema tem provedor de GPU (DirectML no Windows, Core ML no macOS; <see cref="AiPlatform"/>) e a GPU funciona; caso
+/// o sistema tem provedor de GPU (DirectML no Windows; <see cref="AiPlatform"/>) e a GPU funciona; caso
 /// contrário, CPU (no Linux, sempre CPU). Nenhuma sessão acessa a rede.
 /// </summary>
 public sealed class OnnxSessionFactory(ISettingsService? settings = null, ILogger<OnnxSessionFactory>? logger = null)
@@ -26,7 +26,7 @@ public sealed class OnnxSessionFactory(ISettingsService? settings = null, ILogge
     /// <summary>Dispositivo pedido (configurações). Sem serviço de configurações: CPU.</summary>
     public AiDevice Requested => settings?.Current.AiDevice ?? AiDevice.Cpu;
 
-    /// <summary>Dispositivo pedido já ajustado ao sistema: GPU vira CPU onde não há provedor de GPU (Linux, macOS Intel).</summary>
+    /// <summary>Dispositivo pedido já ajustado ao sistema: GPU vira CPU onde não há provedor de GPU (Linux).</summary>
     public AiDevice Effective => AiPlatform.EffectiveDevice(Requested);
 
     public OnnxModelSession Create(InstalledModel model) =>
@@ -44,7 +44,7 @@ public sealed class OnnxSessionFactory(ISettingsService? settings = null, ILogge
 
     private OnnxModelSession Create(string path, string id, bool gpu)
     {
-        var provider = AiPlatform.Choose(AiPlatform.CurrentOs, RuntimeInformation.ProcessArchitecture, gpu ? AiDevice.Gpu : AiDevice.Cpu, gpu);
+        var provider = AiPlatform.Choose(AiPlatform.CurrentOs, gpu ? AiDevice.Gpu : AiDevice.Cpu, gpu);
         if (provider != AiProvider.Cpu)
         {
             try
@@ -82,25 +82,10 @@ public sealed class OnnxSessionFactory(ISettingsService? settings = null, ILogge
         return new OnnxModelSession(s, AiDevice.Cpu, id);
     }
 
-    /// <summary>
-    /// Registra o provedor de GPU. DirectML: dispositivo 0. Core ML: formato ML Program e todas as unidades de computação
-    /// (CPU, GPU e Neural Engine); passado por nome, já que a API tipada do Core ML não existe em todos os pacotes.
-    /// </summary>
+    /// <summary>Registra o provedor de GPU. DirectML: dispositivo 0.</summary>
     private static void AppendGpuProvider(SessionOptions options, AiProvider provider)
     {
-        switch (provider)
-        {
-            case AiProvider.DirectMl:
-                options.AppendExecutionProvider_DML(0);
-                break;
-            case AiProvider.CoreMl:
-                options.AppendExecutionProvider("CoreML", new Dictionary<string, string>
-                {
-                    ["ModelFormat"] = "MLProgram",
-                    ["MLComputeUnits"] = "ALL",
-                });
-                break;
-        }
+        if (provider == AiProvider.DirectMl) options.AppendExecutionProvider_DML(0);
     }
 
     private static SessionOptions CpuOptions() => new()

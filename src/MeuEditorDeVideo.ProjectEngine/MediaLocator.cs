@@ -74,7 +74,7 @@ public sealed class MediaLocator(IAppPaths paths, ILogger<MediaLocator> logger) 
                 if (projectDir is not null && !string.IsNullOrWhiteSpace(asset.RelativePath))
                 {
                     candidates.Add(Path.GetFullPath(Path.Combine(projectDir, asset.RelativePath)));
-                    // Relativo gravado no Windows ("videos\clipe.mp4"), aberto no Linux ou no macOS.
+                    // Relativo gravado no Windows ("videos\clipe.mp4"), aberto no Linux.
                     if (!OperatingSystem.IsWindows() && asset.RelativePath.Contains('\\'))
                         candidates.Add(Path.GetFullPath(Path.Combine(projectDir, asset.RelativePath.Replace('\\', '/'))));
                 }
@@ -126,7 +126,7 @@ public sealed class MediaLocator(IAppPaths paths, ILogger<MediaLocator> logger) 
         path.StartsWith(@"\\", StringComparison.Ordinal)
         || (path.Length >= 3 && char.IsAsciiLetter(path[0]) && path[1] == ':' && path[2] is '\\' or '/');
 
-    /// <summary>Nome do arquivo: no Linux e no macOS a barra invertida só separa pastas em caminhos do Windows.</summary>
+    /// <summary>Nome do arquivo: no Linux a barra invertida só separa pastas em caminhos do Windows.</summary>
     private static string FileNameOf(string path) =>
         IsWindowsPath(path) ? path[(path.LastIndexOfAny(['\\', '/']) + 1)..] : Path.GetFileName(path);
 

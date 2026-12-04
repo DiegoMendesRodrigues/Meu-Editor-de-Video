@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using MeuEditorDeVideo.Presentation.Input;
 using MeuEditorDeVideo.Core.Abstractions;
 
@@ -24,10 +24,9 @@ public readonly record struct KeyChord(MedKey Key, MedModifiers Modifiers)
         get
         {
             var parts = new List<string>(4);
-            // No macOS o modificador principal é o Cmd (o toolkit entrega Cmd como Control).
-            if (Modifiers.HasFlag(MedModifiers.Control)) parts.Add(OperatingSystem.IsMacOS() ? "Cmd" : "Ctrl");
+            if (Modifiers.HasFlag(MedModifiers.Control)) parts.Add("Ctrl");
             if (Modifiers.HasFlag(MedModifiers.Shift)) parts.Add("Shift");
-            if (Modifiers.HasFlag(MedModifiers.Alt)) parts.Add(OperatingSystem.IsMacOS() ? "Option" : "Alt");
+            if (Modifiers.HasFlag(MedModifiers.Alt)) parts.Add("Alt");
             parts.Add(KeyName(Key));
             return string.Join("+", parts);
         }

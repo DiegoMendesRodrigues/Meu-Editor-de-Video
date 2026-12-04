@@ -3,7 +3,7 @@ namespace MeuEditorDeVideo.Core.Abstractions;
 
 /// <summary>
 /// Preferências do usuário: nome, idioma, tema e verificação de novas versões. Ficam no registro do Windows
-/// (HKCU\Software\Meu Editor de Vídeo) e, no Linux e no macOS, em preferences.json na pasta de configurações.
+/// (HKCU\Software\Meu Editor de Vídeo) e, no Linux, em preferences.json na pasta de configurações.
 /// Valor nulo = não armazenado.
 /// </summary>
 public sealed record UserPreferences(string? Name, string? Language, string? ThemeColor, bool? CheckForNewVersions, DateTimeOffset? LastCheck)

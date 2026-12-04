@@ -7,13 +7,12 @@ using MeuEditorDeVideo.MediaEngine.Native;
 
 namespace MeuEditorDeVideo.MediaTests;
 
-/// <summary>Escolhas do FFmpeg por sistema operacional (funções puras com o SO como parâmetro: cobrem os três SOs em qualquer máquina).</summary>
+/// <summary>Escolhas do FFmpeg por sistema operacional (funções puras com o SO como parâmetro: cobrem os dois SOs em qualquer máquina).</summary>
 public sealed class PlatformFFmpegTests
 {
     [Theory]
     [InlineData(MediaOs.Windows, "avcodec-63.dll", "ffmpeg.exe")]
     [InlineData(MediaOs.Linux, "libavcodec.so.63", "ffmpeg")]
-    [InlineData(MediaOs.MacOs, "libavcodec.63.dylib", "ffmpeg")]
     public void Marcador_e_executavel_por_so(MediaOs os, string marker, string cli)
     {
         Assert.Equal(marker, FFmpegPlatform.MarkerLibrary(os));
@@ -21,11 +20,10 @@ public sealed class PlatformFFmpegTests
     }
 
     [Fact]
-    public void Pasta_lib_so_nos_sistemas_unix()
+    public void Pasta_lib_so_no_Linux()
     {
         Assert.Equal(["bin"], FFmpegPlatform.LibrarySubfolders(MediaOs.Windows));
         Assert.Equal(["bin", "lib"], FFmpegPlatform.LibrarySubfolders(MediaOs.Linux));
-        Assert.Equal(["bin", "lib"], FFmpegPlatform.LibrarySubfolders(MediaOs.MacOs));
     }
 
     [Fact]
@@ -52,14 +50,12 @@ public sealed class PlatformFFmpegTests
     {
         Assert.Equal([AVHWDeviceType.AV_HWDEVICE_TYPE_D3D11VA], FFmpegPlatform.HardwareDeviceCandidates(MediaOs.Windows));
         Assert.Equal([AVHWDeviceType.AV_HWDEVICE_TYPE_VAAPI, AVHWDeviceType.AV_HWDEVICE_TYPE_CUDA], FFmpegPlatform.HardwareDeviceCandidates(MediaOs.Linux));
-        Assert.Equal([AVHWDeviceType.AV_HWDEVICE_TYPE_VIDEOTOOLBOX], FFmpegPlatform.HardwareDeviceCandidates(MediaOs.MacOs));
     }
 
     [Theory]
     [InlineData(AVHWDeviceType.AV_HWDEVICE_TYPE_D3D11VA, AVPixelFormat.AV_PIX_FMT_D3D11)]
     [InlineData(AVHWDeviceType.AV_HWDEVICE_TYPE_VAAPI, AVPixelFormat.AV_PIX_FMT_VAAPI)]
     [InlineData(AVHWDeviceType.AV_HWDEVICE_TYPE_CUDA, AVPixelFormat.AV_PIX_FMT_CUDA)]
-    [InlineData(AVHWDeviceType.AV_HWDEVICE_TYPE_VIDEOTOOLBOX, AVPixelFormat.AV_PIX_FMT_VIDEOTOOLBOX)]
     public void Formato_de_pixel_de_hardware_por_dispositivo(AVHWDeviceType type, AVPixelFormat format)
         => Assert.Equal(format, FFmpegPlatform.HardwarePixelFormat(type));
 
@@ -74,10 +70,6 @@ public sealed class PlatformFFmpegTests
 
         Assert.Equal(["hevc_nvenc", "hevc_vaapi", "hevc_qsv"], EncoderCatalog.HardwareNames(VideoCodec.Hevc, MediaOs.Linux, includeVaapi: true));
         Assert.Equal(["hevc_nvenc", "hevc_qsv"], EncoderCatalog.HardwareNames(VideoCodec.Hevc, MediaOs.Linux, includeVaapi: false));
-
-        Assert.Equal(["h264_videotoolbox"], EncoderCatalog.HardwareNames(VideoCodec.H264, MediaOs.MacOs));
-        Assert.Equal(["hevc_videotoolbox"], EncoderCatalog.HardwareNames(VideoCodec.Hevc, MediaOs.MacOs));
-        Assert.Empty(EncoderCatalog.HardwareNames(VideoCodec.Av1, MediaOs.MacOs));
     }
 
     [Fact]
@@ -90,15 +82,13 @@ public sealed class PlatformFFmpegTests
     [Fact]
     public void Ordem_de_tentativa_por_so()
     {
-        Assert.Equal(["h264_videotoolbox", "libx264"], EncoderCatalog.CandidateOrder(VideoCodec.H264, EncoderPreference.Auto, false, MediaOs.MacOs));
         Assert.Equal(["h264_nvenc", "h264_amf", "h264_qsv", "libx264"], EncoderCatalog.CandidateOrder(VideoCodec.H264, EncoderPreference.Auto, false, MediaOs.Windows));
         Assert.Equal(["h264_nvenc", "h264_amf", "h264_qsv", "h264_mf", "libx264"], EncoderCatalog.CandidateOrder(VideoCodec.H264, EncoderPreference.Hardware, false, MediaOs.Windows));
         Assert.Equal(["libx264"], EncoderCatalog.CandidateOrder(VideoCodec.H264, EncoderPreference.Software, false, MediaOs.Linux));
-        Assert.Equal(["libx264"], EncoderCatalog.CandidateOrder(VideoCodec.H264, EncoderPreference.Auto, true, MediaOs.MacOs));
+        Assert.Equal(["libx264"], EncoderCatalog.CandidateOrder(VideoCodec.H264, EncoderPreference.Auto, true, MediaOs.Windows));
     }
 
     [Theory]
-    [InlineData("h264_videotoolbox", true)]
     [InlineData("hevc_vaapi", true)]
     [InlineData("h264_nvenc", true)]
     [InlineData("libx264", false)]
@@ -107,7 +97,6 @@ public sealed class PlatformFFmpegTests
     [Fact]
     public void Nomes_exibidos_dos_novos_codificadores()
     {
-        Assert.Equal("Apple VideoToolbox (GPU)", EncoderCatalog.DisplayName("h264_videotoolbox"));
         Assert.Equal("VA-API (GPU)", EncoderCatalog.DisplayName("hevc_vaapi"));
     }
 }

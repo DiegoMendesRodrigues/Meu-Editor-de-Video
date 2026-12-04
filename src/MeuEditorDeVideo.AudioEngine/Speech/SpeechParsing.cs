@@ -7,34 +7,11 @@ namespace MeuEditorDeVideo.AudioEngine.Speech;
 /// <summary>Uma voz de síntese de um programa externo: <see cref="Name"/> é o que vai na linha de comando e <see cref="Display"/> é o que o usuário vê.</summary>
 public sealed record SpeechVoice(string Name, string Language, string Display);
 
-/// <summary>Leitura da lista de vozes do <c>say</c> (macOS) e do <c>espeak-ng</c> (Linux) e mapeamento da velocidade. Funções puras.</summary>
+/// <summary>Leitura da lista de vozes do <c>espeak-ng</c> (Linux) e mapeamento da velocidade. Funções puras.</summary>
 public static partial class SpeechParsing
 {
     [GeneratedRegex(@"^[A-Za-z]{2,3}([_-][A-Za-z0-9]+)*$")]
     private static partial Regex LocaleRegex();
-
-    /// <summary>
-    /// Saída de <c>say -v '?'</c>: <c>Luciana             pt_BR    # Olá, meu nome é Luciana.</c>. O nome pode ter espaços e parênteses
-    /// (<c>Eddy (Português (Brasil))</c>); o idioma é o último termo antes do <c>#</c>. O texto exibido é "Nome (idioma)".
-    /// </summary>
-    public static IReadOnlyList<SpeechVoice> ParseSayVoices(string output)
-    {
-        var voices = new List<SpeechVoice>();
-        foreach (var raw in output.Split('\n'))
-        {
-            var line = raw.TrimEnd('\r');
-            var hash = line.IndexOf('#');
-            var head = (hash >= 0 ? line[..hash] : line).Trim();
-            if (head.Length == 0) continue;
-            var cut = head.LastIndexOfAny([' ', '\t']);
-            if (cut <= 0) continue;
-            var locale = head[(cut + 1)..];
-            var name = head[..cut].Trim();
-            if (name.Length == 0 || !LocaleRegex().IsMatch(locale)) continue;
-            voices.Add(new SpeechVoice(name, locale, $"{name} ({locale})"));
-        }
-        return voices;
-    }
 
     /// <summary>
     /// Saída de <c>espeak-ng --voices</c> (colunas Pty, Language, Age/Gender, VoiceName, File, Other Languages). O nome vem com "_" no lugar
@@ -87,9 +64,6 @@ public static partial class SpeechParsing
         var factor = r >= 0 ? 1 + r / 10.0 : 1 + r / 20.0;
         return Math.Clamp((int)Math.Round(baseWpm * factor), min, max);
     }
-
-    /// <summary><c>say -r</c>: o padrão do sistema fica em torno de 180 palavras por minuto.</summary>
-    public static int RateToSayWpm(int rate) => RateToWordsPerMinute(rate, 180, 90, 360);
 
     /// <summary><c>espeak-ng -s</c>: o padrão é 175 palavras por minuto.</summary>
     public static int RateToEspeakWpm(int rate) => RateToWordsPerMinute(rate, 175, 87, 350);

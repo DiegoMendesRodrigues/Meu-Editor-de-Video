@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -88,21 +88,17 @@ public sealed class TextToSpeechWindow : Window
         Opened += (_, _) => _text.Focus();
     }
 
-    /// <summary>Texto de abertura: a origem das vozes depende do sistema (SAPI no Windows, espeak-ng no Linux, "say" no macOS).</summary>
+    /// <summary>Texto de abertura: a origem das vozes depende do sistema (SAPI no Windows, espeak-ng no Linux).</summary>
     private static string IntroText() =>
         OperatingSystem.IsWindows()
             ? "Digite o texto. A narração é gerada com as vozes instaladas no Windows (sem internet) e entra na posição do cursor, numa trilha de áudio livre."
-            : OperatingSystem.IsMacOS()
-                ? "Digite o texto. A narração é gerada com as vozes instaladas no macOS (sem internet) e entra na posição do cursor, numa trilha de áudio livre."
-                : "Digite o texto. A narração é gerada com o espeak-ng (sem internet) e entra na posição do cursor, numa trilha de áudio livre.";
+            : "Digite o texto. A narração é gerada com o espeak-ng (sem internet) e entra na posição do cursor, numa trilha de áudio livre.";
 
     /// <summary>Como instalar vozes, conforme o sistema.</summary>
     private static string NoVoiceText() =>
         OperatingSystem.IsWindows()
             ? "Nenhuma voz encontrada. Instale vozes em Configurações do Windows › Hora e idioma › Fala."
-            : OperatingSystem.IsMacOS()
-                ? "Nenhuma voz encontrada. Instale vozes em Ajustes do Sistema › Acessibilidade › Conteúdo Falado."
-                : "Nenhuma voz encontrada. Instale o pacote espeak-ng (por exemplo, sudo apt install espeak-ng).";
+            : "Nenhuma voz encontrada. Instale o pacote espeak-ng (por exemplo, sudo apt install espeak-ng).";
 
     public string Text => (_text.Text ?? "").Trim();
 

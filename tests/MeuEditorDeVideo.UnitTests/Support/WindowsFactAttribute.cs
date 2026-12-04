@@ -3,7 +3,7 @@ using System.Runtime.Versioning;
 
 namespace MeuEditorDeVideo.UnitTests.Support;
 
-/// <summary>Teste de código exclusivo do Windows: ignorado no Linux e no macOS.</summary>
+/// <summary>Teste de código exclusivo do Windows: ignorado no Linux.</summary>
 [SupportedOSPlatform("windows")]
 public sealed class WindowsFactAttribute : FactAttribute
 {

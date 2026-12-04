@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Documents;
@@ -50,7 +50,7 @@ public partial class HelpWindow : Window
         CampoBusca.KeyDown += CampoBusca_KeyDown;
         KeyDown += (_, e) =>
         {
-            if (e.Key == Key.F && e.KeyModifiers.ToMed().HasFlag(MedModifiers.Control)) AbrirBusca(); // Cmd no macOS
+            if (e.Key == Key.F && e.KeyModifiers.ToMed().HasFlag(MedModifiers.Control)) AbrirBusca();
         };
     }
 

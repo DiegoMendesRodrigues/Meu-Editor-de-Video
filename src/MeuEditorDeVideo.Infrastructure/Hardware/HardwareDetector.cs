@@ -101,7 +101,6 @@ public sealed class HardwareDetector : IHardwareInfoService
         {
             if (OperatingSystem.IsWindows()) name = ReadWindowsCpuName();
             else if (OperatingSystem.IsLinux()) name = File.Exists("/proc/cpuinfo") ? HardwareParsing.ParseCpuInfoModelName(File.ReadAllText("/proc/cpuinfo")) : "";
-            else if (OperatingSystem.IsMacOS()) name = CollapseSpaces(ProcessRunner.Run("sysctl", "-n machdep.cpu.brand_string") ?? "");
         }
         catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
         {
@@ -130,11 +129,6 @@ public sealed class HardwareDetector : IHardwareInfoService
         {
             if (OperatingSystem.IsWindows()) return ReadWindowsGpus();
             if (OperatingSystem.IsLinux()) return ReadLinuxGpus();
-            if (OperatingSystem.IsMacOS())
-            {
-                var json = ProcessRunner.Run("system_profiler", "SPDisplaysDataType -json", timeoutMs: 8000);
-                return json is null ? [] : [.. HardwareParsing.ParseSystemProfilerDisplays(json, SystemMemory.Read().Total)];
-            }
         }
         catch (Exception ex) when (ex is System.Security.SecurityException or UnauthorizedAccessException or IOException)
         {

@@ -6,7 +6,7 @@ using System.Runtime.Versioning;
 namespace MeuEditorDeVideo.Infrastructure.Hardware;
 
 /// <summary>
-/// Memória física do computador em Windows, Linux e macOS. Nunca lança exceção: devolve 0 quando não consegue medir.
+/// Memória física do computador em Windows e Linux. Nunca lança exceção: devolve 0 quando não consegue medir.
 /// </summary>
 public static class SystemMemory
 {
@@ -21,7 +21,6 @@ public static class SystemMemory
         {
             if (OperatingSystem.IsWindows()) (total, available) = ReadWindows();
             else if (OperatingSystem.IsLinux()) (total, available) = ReadLinux();
-            else if (OperatingSystem.IsMacOS()) (total, available) = ReadMac();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or DllNotFoundException
             or EntryPointNotFoundException or SEHException or InvalidOperationException)
@@ -50,10 +49,6 @@ public static class SystemMemory
 
     private static (long Total, long Available) ReadLinux() =>
         File.Exists("/proc/meminfo") ? HardwareParsing.ParseMeminfo(File.ReadAllText("/proc/meminfo")) : (0, 0);
-
-    private static (long Total, long Available) ReadMac() =>
-        (HardwareParsing.ParseNumber(ProcessRunner.Run("sysctl", "-n hw.memsize") ?? ""),
-         HardwareParsing.ParseVmStatAvailable(ProcessRunner.Run("vm_stat", "") ?? ""));
 
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]

@@ -2488,7 +2488,7 @@ d8faa83c	Meu Editor de Vídeo auf GitHub besuchen
 947efc5e	{0}, mit Rückfall auf die CPU
 31157b16	Ja ({0})
 b7944505	Kompatible Modelle nutzen die {0} mit automatischem Rückfall auf die CPU.
-2f96ed04	ja (DirectML unter Windows, Core ML unter macOS), mit Rückfall auf die CPU
+2a6cf99d	ja (DirectML unter Windows), mit Rückfall auf die CPU
 a502658d	{0} wurde im Anwendungsordner nicht gefunden.
 1c86d1a1	Dieses System führt die Modelle nur auf der CPU aus.
 2a153ba8	Ja, aber dieses System nutzt nur die CPU
@@ -2499,14 +2499,8 @@ c7b19f04	Die Bildschirmaufnahme funktioniert in einer Wayland-Sitzung nicht. Mel
 ca55db2c	Keine Berechtigung für die Kamera. Fügen Sie Ihren Benutzer zur Gruppe „video“ hinzu und melden Sie sich erneut an.
 f1010a79	Die Bildschirmgröße konnte nicht ermittelt werden (installieren Sie xrandr oder xdpyinfo).
 113cb8d4	Die Bildschirmgröße konnte nicht ermittelt werden.
-78655743	Es wurde kein Bildschirm zum Aufnehmen gefunden.
-5ff659e1	Die Kamera „{0}“ wurde nicht gefunden.
-193c6af8	Das Mikrofon „{0}“ wurde nicht gefunden.
-7d6b7152	Unter macOS kann kein einzelnes Fenster aufgenommen werden. Nehmen Sie den ganzen Bildschirm auf.
-6438cd9a	macOS hat die Aufnahme nicht erlaubt. Erlauben Sie unter Systemeinstellungen › Datenschutz & Sicherheit die Bildschirmaufnahme, die Kamera und das Mikrofon für diese App und versuchen Sie es erneut.
 dafb61ac	Kamera
 670ca421	Installieren Sie das Paket espeak-ng, um die Sprachausgabe zu nutzen.
-806a4117	Der macOS-Befehl 'say' wurde nicht gefunden; die Sprachausgabe ist nicht verfügbar.
 3ecfb7a9	Die Sprachausgabe ist auf diesem Computer nicht verfügbar.
 23b11dab	Die Stimmen konnten nicht aufgelistet werden: {0}
 e7bc9614	Die gewählte Stimme ist nicht installiert: {0}
@@ -2533,13 +2527,11 @@ bbebac15	Die Zeichenfläche konnte nicht erstellt werden.
 e4ce7c09	Zurück
 788210bc	Wenn Sie auf Aufnehmen klicken, wird das Programm minimiert und die Aufnahme beginnt nach einem Countdown von 5 Sekunden. Um die Aufnahme zu beenden, öffnen Sie das Programm erneut (über die Taskleiste oder das Dock) und klicken Sie auf Stopp.
 ab917f86	Neuen Hintergrund anwenden
-de3a9c77	Geben Sie den Text ein. Die Sprachausgabe wird mit den in macOS installierten Stimmen erzeugt (ohne Internet) und an der Cursorposition auf einer freien Audiospur eingefügt.
 c98c47b1	Geben Sie den Text ein. Die Sprachausgabe wird mit espeak-ng erzeugt (ohne Internet) und an der Cursorposition auf einer freien Audiospur eingefügt.
 07156da5	Informationen
 d149aeaf	Ändert das Projektformat (derzeit {0}) und positioniert jeden Video- und Bildclip neu, damit er das neue Bild ausfüllt. Texte bleiben unverändert. Alles lässt sich mit Strg+Z rückgängig machen.
 707f35de	Kein geöffnetes Fenster, um die Dateiauswahl anzuzeigen.
 ab173dd7	Keine Stimme gefunden. Installieren Sie das Paket espeak-ng (zum Beispiel sudo apt install espeak-ng).
-67353f3c	Keine Stimme gefunden. Installieren Sie Stimmen unter Systemeinstellungen › Bedienungshilfen › Gesprochene Inhalte.
 992ff84a	Nicht gefunden
 bb372cbd	Nicht speichern
 b84ba1f1	Die Anwendung wurde noch nicht gestartet.
@@ -2550,7 +2542,6 @@ aa5675a3	Im Handbuch suchen
 2fe966af	Weiter
 1b310d90	Nächster Treffer
 9a74cc03	Hintergrund entfernen
-2d023dea	Beenden
 ba5d2abf	Keine Zwischenablage verfügbar.
 f2b66c0c	Spuren der Zeitleiste
 3d3e005b	● Aufnahme  {0}   (F10 drücken oder auf Stopp klicken, um zu beenden)
@@ -2775,7 +2766,4 @@ f6f9872c	Lautstärke {0}
 5b066bdd	Whisper large-v3 turbo (mehrsprachig)
 fc450a13	Xiaobin Rong / GTCRN (Streaming-Export andrelgomes/gtcrn-stream)
 fadf924a	mv-lab/swin2sr (ONNX-Export Xenova/swin2SR-lightweight-x2-64)
-9132b1db	Auf Intel-Macs nicht verfügbar
-ad38f1e4	Auf diesem Mac nicht verfügbar: Diese Funktion läuft nicht auf Intel-Prozessoren.
 38a5658f	ONNX Runtime ist auf diesem System nicht verfügbar; die KI-Funktionen, die davon abhängen, funktionieren hier nicht.
-c189fdb7	Verwendet den Farbvergleich zwischen Bildern (weniger genau): Das Szenenmodell läuft nicht auf Intel-Macs.

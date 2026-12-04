@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -14,7 +14,7 @@ namespace MeuEditorDeVideo.Desktop.Controls;
 
 /// <summary>
 /// Camada de edição sobre o monitor (F9): desenha a máscara ou a região de rastreamento do clipe selecionado e permite
-/// arrastar os pontos (alças) ou a forma inteira. No contorno livre, Ctrl+clique (Cmd no macOS) insere um ponto e o clique com o botão
+/// arrastar os pontos (alças) ou a forma inteira. No contorno livre, Ctrl+clique insere um ponto e o clique com o botão
 /// direito numa alça o remove. As coordenadas seguem a imagem exibida (ajuste uniforme do quadro do projeto).
 /// </summary>
 public sealed class CompositionOverlay : Control, ICustomHitTest

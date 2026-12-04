@@ -17,7 +17,7 @@ public sealed record TextRaster(BgraImage Image, double BoxWidth, double BoxHeig
 /// <summary>
 /// Rasteriza textos com SkiaSharp e HarfBuzz: fontes do sistema e do usuário, quebra de linha, alinhamento,
 /// sublinhado, contorno (traço por fora), sombra com desfoque e caixa de fundo com barra de destaque (RF132–RF138).
-/// Funciona no Windows, no Linux e no macOS e pode ser chamado de qualquer thread (pré-visualização e exportação).
+/// Funciona no Windows e no Linux e pode ser chamado de qualquer thread (pré-visualização e exportação).
 /// Resultados ficam num cache pequeno (o mesmo texto se repete em muitos quadros).
 /// </summary>
 public static class TextRasterizer

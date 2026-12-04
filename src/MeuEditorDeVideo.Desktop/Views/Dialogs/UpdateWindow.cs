@@ -1,4 +1,4 @@
-// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
@@ -72,7 +72,7 @@ public sealed class UpdateWindow : Window
 
         var panel = new StackPanel { Spacing = 0 };
         panel.Children.Add(text);
-        // A Microsoft Store existe só no Windows; no Linux e no macOS o servidor responde com o link do site para o sistema.
+        // A Microsoft Store existe só no Windows; no Linux o servidor responde com o link do site para o sistema.
         if (UpdateEndpoints.ShowsMicrosoftStoreLink)
             AddLink(panel, Translator.T("Link para download na Microsoft Store:"), info.MicrosoftStoreLink);
         AddLink(panel, Translator.T("Link para download no site AplicativosIA.Online:"), info.InstallLink);

@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Aplicativo de interface multiplataforma (Avalonia): Windows, Linux e macOS. É o executável do produto
+    Aplicativo de interface multiplataforma (Avalonia): Windows e Linux. É o executável do produto
     (MeuEditorDeVideo.exe); a composição de serviços vem de Presentation.Hosting.EditorComposition. O sistema-alvo
-    vem do -r do dotnet publish (win-x64, linux-x64, osx-arm64...), por isso o RuntimeIdentifier não é fixado aqui.
+    vem do -r do dotnet publish (win-x64, linux-x64), por isso o RuntimeIdentifier não é fixado aqui.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>

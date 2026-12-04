@@ -7,7 +7,7 @@ using MeuEditorDeVideo.Core.Abstractions;
 namespace MeuEditorDeVideo.Infrastructure.Settings;
 
 /// <summary>
-/// Preferências do usuário em <c>preferences.json</c> na pasta de dados do usuário (Linux e macOS, onde não há registro):
+/// Preferências do usuário em <c>preferences.json</c> na pasta de dados do usuário (Linux, onde não há registro):
 /// <c>Name</c>, <c>Language</c>, <c>ThemeColor</c>, <c>CheckForNewVersions</c> e <c>LastCheck</c> (ISO 8601).
 /// Arquivo ausente ou corrompido equivale a nenhuma preferência salva. A gravação é atômica (temporário e substituição).
 /// </summary>

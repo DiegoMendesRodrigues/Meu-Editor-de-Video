@@ -14,7 +14,7 @@ public static class StartupArguments
         {
             var arg = raw.Trim().Trim('"');
             if (arg.Length == 0 || arg.StartsWith('-')) continue;
-            // "/" inicia uma opção só no Windows; no Linux e no macOS é o começo de todo caminho absoluto.
+            // "/" inicia uma opção só no Windows; no Linux é o começo de todo caminho absoluto.
             if (OperatingSystem.IsWindows() && arg.StartsWith('/')) continue;
             if (!arg.EndsWith(".med", StringComparison.OrdinalIgnoreCase)) continue;
             string full;

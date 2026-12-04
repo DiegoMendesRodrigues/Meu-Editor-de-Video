@@ -14,7 +14,7 @@ public sealed record ResolvedFont(SKTypeface Typeface, bool FakeBold, bool FakeI
 /// <summary>
 /// Fontes disponíveis para textos (RF136): as do sistema e as adicionadas pelo usuário numa pasta própria
 /// (arquivos .ttf/.otf/.ttc), sem precisar instalá-las no sistema. Usa o gerenciador de fontes do Skia
-/// (DirectWrite no Windows, Fontconfig no Linux, CoreText no macOS).
+/// (DirectWrite no Windows, Fontconfig no Linux).
 /// </summary>
 public static class FontCatalog
 {

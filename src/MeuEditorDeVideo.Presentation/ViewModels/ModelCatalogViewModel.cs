@@ -124,7 +124,7 @@ public sealed partial class ModelCatalogViewModel : ObservableObject, IDisposabl
 
     /// <summary>Dependências instaladas junto neste sistema.</summary>
     public IReadOnlyList<string> DependenciesOf(ModelCatalogEntry entry) =>
-        _installer?.Catalog.DependenciesOf(entry, AiPlatform.OnnxRuntimeAvailable) ?? entry.DependsOn;
+        _installer?.Catalog.DependenciesOf(entry) ?? entry.DependsOn;
 
     public string NameOf(string id) => _installer?.Catalog.Find(id)?.Name ?? id;
 

@@ -236,7 +236,7 @@ public class CodeWindowsTests
     {
         Ui.Run(() =>
         {
-            var info = new UpdateInfo("1.4.0", "Alemão, Espanhol, Francês, Inglês, Português", "Windows, Linux e macOS", "Diego Mendes Rodrigues",
+            var info = new UpdateInfo("1.4.0", "Alemão, Espanhol, Francês, Inglês, Português", "Windows e Linux", "Diego Mendes Rodrigues",
                 "https://apps.microsoft.com/detail/exemplo", "https://aplicativosia.online/instalar");
             var w = UpdateWindow.CreateNewVersion(info);
             w.Show();
