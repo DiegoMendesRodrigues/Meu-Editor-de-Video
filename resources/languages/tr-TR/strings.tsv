@@ -1,0 +1,3123 @@
+2c87774b	\n\n| Eylem | Kısayol |\n|---|---|\n
+38a184a5	\nEtiketler: {0}
+32adf98e	\n| Öğe | Değer |\n|---|---|\n
+f30f8899	 (TransNetV2).
+97b6e3dd	 (renk karşılaştırması).
+1af961a8	 (kopya)
+c5387d37	 (ayrılmış)
+f742d3de	 (ses seviyesine göre algılama; daha yüksek doğruluk için konuşma algılama modelini yükleyin).
+81d3ba59	 (uygulamaya dahil)
+be798572	 (dahil)
+0a8c017b	 (birlikte yüklendi)
+9a6e2b5f	 (tepe değerle sınırlı)
+f2816ecd	 (2 kat iyileştirilmiş).png
+f8fb0838	 Hz
+1a08744f	 L{0:0.###},{1:0.###}
+3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
+54f63e8c	 ve klip bölündü
+2ac71cca	 {0} kamera ve {1} mikrofon bulundu.
+96c0ff21	 · dosya {0} / {1}
+9b65b00b	 · {0} kaldı
+15339509	 · parlaklık
+c1b2f978	 · ton
+82048c39	 · doygunluk
+8ceb5546	 · {0:0.#} kare/sn
+3a6b6af4	 · {0} FPS
+74b4d17d	 · {0}×
+7e27ac9a	 — bağımlılık
+7e782e89	"{0}" bulundu.
+d0ecc7bb	"{0}" yüklendi (karma doğrulandı).
+aacb531f	"{0}" için ses yok.
+dadc7501	"{0}" kaldırıldı.
+f0db2438	"{0}": {1} çıkartma, {2} başlık ve {3} şablon.
+93bf130c	%0{0}d
+25222ca8	%d
+cc6b69b4	&amp;
+77d57e39	&gt;
+7857e72a	&lrm;
+3885ff5a	&lt;
+610c35ce	&nbsp;
+469d7f1a	&rlm;
+2adb3f6d	'{0}', '{1}' öğesine bağlı, ancak bu öğe kataloğda yok.
+3f9353b4	'{0}', {2} için mevcut olmayan '{1}' öğesine bağlı.
+02938909	(?:\\s*
+a55a37e4	(?:\\s*{0})*$
+7705116d	([-+]?\\d[\\d.,:]*)
+251c014e	(durduruldu)
+4aca7f2a	(yok)
+6a692da5	(kısayol yok)
+93d2a681	**Orijinal dosya:** 
+e4abebf7	**Lisans:** 
+5e916fef	**Diğer dosyalar:**
+264350ed	**Sürüm:** 
+0a80e9dd	+ (sayısal)
+1d83adde	+ İmlece ekle
+60f5114f	+ Elips
+62b0a591	+ Yazı tipi
+5429fd50	+ Serbest
+6396dda6	+ Yeni izleme
+092adb40	+ Dikdörtgen
+e72f9a6f	+faststart
+b465534e	, proxy'ler açık.
+f825cd42	- (yok)
+decfe535	- (sayısal)
+c3c89b51	- Birlikte yüklendi: 
+fefea52a	- Tahmini bellek: {0} MB
+c6dcba54	- GPU kullanır: 
+dc47d1d4	--aguardar-processo=
+9f38cad2	.NET {0} · Windows {1}
+58081400	.instalando-{0}
+693839b7	.install-{0}
+dce476dd	.tmp-{0}
+e81a9ca9	.{0}.tmp
+40486bc7	.{0}.{1:N}.tmp
+33e74aa1	/dev/{0}
+c4cd5f44	/proc/{0}/comm
+6797b477	/select,"{0}"
+042c3ccf	0,25× (yavaş çekim)
+08ba14a4	0,5× (yavaş çekim)
+3adae3c6	0,75×
+8c53c28f	0x{0:x}
+6c31b63a	1 GB
+30ae5c5b	1 sahne
+2000a3e6	1 klip seçildi
+b0db97bd	1 büyük ve 2 küçük
+6ba9d30c	1 medya dosyası bulundu.
+32836911	1,5×
+ef026517	Çözünürlüğün 1/2'si
+abf8b470	Çözünürlüğün 1/4'ü
+58114811	%100 = orijinal ses düzeyi. ◇ imlecin olduğu anda bir ses anahtar karesi oluşturur (ör.: konuşma sırasında müziği kısmak).
+c0ee73d7	1000 × 1500 · 30 FPS · dikey 2:3
+0da83999	1080 × 1080 · 30 FPS · kare 1:1
+88b862ab	1080 × 1080 · 30 FPS · sosyal medya
+34b0d211	1080 × 1350 · 30 FPS · sosyal medya
+ab87641e	1080 × 1350 · 30 FPS · dikey 4:5
+d84bff3f	1080 × 1920 · 30 FPS · dikey 9:16
+caf0af32	1080 × 1920 · 30 FPS · telefon için kısa videolar
+029b3c90	1280 × 720 · 30 FPS · yatay, hafif dosya
+39d9147d	16:9 (yatay)
+cf47486d	16:9 — yatay
+b063f4d6	1920 × 1080 · 30 FPS · yatay 16:9
+191786be	1920 × 1080 · 30 FPS · video platformları
+40564208	1920 × 1080 · 30 FPS · yatay video 16:9
+44d0ccfb	1:1 (kare)
+4ee930b2	1:1 — kare
+aa9d1dba	1×
+e197fed0	1× (normal)
+b2dd6247	2 GB
+0755b730	2 sütun
+e5f47aec	2 üst üste
+87773a4c	2 yan yana
+486ce5a9	2 satır
+9cb207d9	21:9 (ultra geniş)
+5c5a8e67	256 MB
+4c222ddc	2× (hızlı)
+2be7b894	3 sütun
+581c5f1d	3 şerit
+f7e3ec51	3840 × 2160 · 24 FPS
+ad8ea602	3840 × 2160 · 30 FPS
+e4612538	3840 × 2160 · 30 FPS · yatay video 16:9
+1cc5806d	3D (perspektif)
+64a21440	4 GB
+754b3f75	4 ızgarada
+badc0543	4 kare
+e548d2c2	44,1 kHz
+0f1a7608	48 kHz
+7b8807a6	4:5 (dikey)
+70bbc100	4:5 — dikey (akış)
+781e9daf	4× (hızlı)
+0af3f98f	512 MB
+d9f02f0f	720 × 1280 · 30 FPS · dikey 9:16, hafif dosya
+6d895b11	8× (hızlı)
+c352900b	9 kare
+4f059803	96 kHz
+f3bb51ca	9:16 (dikey)
+75d4ffa3	9:16 — dikey (Reels, TikTok, Shorts)
+714e03f7	; orijinal sessiz hale getirildi.
+da7709b6	; orijinal ses sessiz hale getirildi.
+daf6a506	</?[A-Za-z][^<>]*>
+9236d7de	<\\d{1,2}:\\d{2}(?::\\d{2})?\\.\\d{1,3}>
+e3015b6b	LUT {0} renk içermeliydi, ancak {1} renk içeriyor.
+dd917327	Her {0:0} dk
+9127d899	Ayarlama katmanının bir süresi olmalı.
+dba9d8ed	Kamera kişinin başını takip eder
+e377ade6	Kamera kişinin tüm vücudunu takip eder
+5db649fb	Kurtarma kopyası proje dosyasının yerini almaz; uygulama beklenmedik şekilde kapandıktan sonra açılırken sunulur.
+993fb9a7	Dosya başına en fazla süre en az 1 saniye olmalıdır.
+89dd5401	Yazı tipi zaten kullanılabilir durumdaydı ya da dosya geçerli bir yazı tipi değil.
+c7b19f04	Ekran kaydı Wayland oturumunda çalışmaz. Ekranı kaydetmek için X11 oturumuna geçin (giriş ekranında "Xorg" seçin); web kamerası ve mikrofon kullanılabilir kalır.
+3ab49fcd	Ekran kaydı bu sistemde kullanılamıyor.
+5af9aaf9	Kayıt başarısız oldu. 
+7fb47d4c	Kayıt başarısız oldu. {0}
+3883d477	Kayıt başlamadı. 
+d83f16db	Kayıt başlamadı. {0}
+54a4bf26	Kayıt başlamak üzere.
+e6efbd7c	Kayıt başlamak üzere.\nDurdurmak için F10'a basın.
+65c185f6	Görüntü oluşturuldu, ancak içe aktarılamadı.
+71290daf	Görüntü, kararsız bir ışık ya da stroboskop gibi yanıp söner.
+4cd84002	Yükleme devam ediyor. İptal edip kapatılsın mı?
+f30c229d	Yükleme durdu: 
+eac04eb7	Yükleme durdu: {0}
+172a92da	"{0}" penceresi seçilen ekranın dışında.
+f463afbd	"{0}" penceresi kapatıldı. Başka bir pencere seçin.
+902992cd	Zaman çizelgesi boş.
+697035c1	Web sitesindeki dil listesi geçerli bir JSON değil.
+24ce72bd	Web sitesindeki dil listesi bir JSON nesnesi değil.
+ba23cb4c	Web sitesindeki dil listesi daha yeni bir biçim kullanıyor; Meu Editor de Vídeos'u güncelleyin.
+a7236ffc	Web sitesindeki dil listesi çok büyük.
+264262f8	Çoklu kamera için imleçte en az iki video parçasında video klip gerekir.
+90a83863	Maske, bu klipte izlenen nesneyi takip eder
+6e099a28	"{0}" medyası zaman çizelgesinde kullanılıyor. Önce klipleri kaldırın.
+de7fe5d8	'{0}' medyasının kaynak yolu yok.
+cc172b83	Klibin medyası bulunamadı.
+d97f2e39	Kopyalanan kliplerin medyası artık projenin parçası değil.
+2fbc33c0	Medya zaten projenin parçası.
+d3d9733d	Medyada video akışı yok.
+9845c805	Medyada görüntü yok.
+2799ee04	Seslendirme oluşturuldu, ancak içe aktarılamadı: 
+e62f7e59	Seslendirme oluşturuldu, ancak içe aktarılamadı: {0}
+a4ef774a	{1} uygulamasının {0} sürümü kullanılabilir; kullandığınız sürümü güncelleyebilirsiniz.
+130205e9	Model kaynağı {0} hatasıyla yanıt verdi.
+cda0614c	Kaynak indirmeyi HTTPS kullanmayan bir adrese yönlendirdi; indirme iptal edildi.
+08ff63d1	Kaynak dosyayı kaldırdı ya da taşıdı: yeni adresi almak için uygulamayı güncelleyin ya da modeli bir .medmodel paketiyle yükleyin.
+0e23f29d	Soru ve kılavuz alıntıları dil modelinin sınırını aştı.
+9e4809a4	Kişi (ön plan)
+7e94ec89	Sabit kalite 0 ile 51 arasında olmalıdır.
+7eeaa42e	Çözünürlük her boyutta {0} ile {1} piksel arasında olmalıdır.
+e50beb48	Çözünürlük {0} ile {1} piksel arasında olmalıdır.
+2fe51419	Sürüm hizmetinin yanıtında "version" alanı yok.
+16e25796	Sürüm hizmetinin yanıtı geçerli bir JSON değil.
+37266cd5	Sürüm hizmetinin yanıtı bir JSON nesnesi değil.
+63b650a3	Sürüm hizmetinin yanıtı çok büyük.
+4f3fc79f	"{0}" görüntü dizisi henüz projeye paketlenemiyor. Medyaları bağlantılı tutun.
+68dbd634	Bileşik klibin dizisi yok.
+f6424ba8	Ses örnekleme hızı 44,1 kHz, 48 kHz veya 96 kHz olmalıdır.
+74701190	Örnekleme hızı 44,1 kHz, 48 kHz veya 96 kHz olmalıdır.
+45152ae6	Video bit hızı 100 kbps ile 500 Mbps arasında olmalıdır.
+5c59554f	Ses bit hızı 32 ile 640 kbps arasında olmalıdır.
+52f6d189	Kare hızı 1 ile 240 FPS arasında olmalıdır.
+4b26f857	F10 tuşu başka bir program tarafından kullanılıyor; programı kapatıp yeniden deneyin.
+f85e8e02	Geçiş için aynı parçada yan yana iki klip gerekir.
+05a9f4b2	"{0}" parçası kilitli.
+f72685ad	"{0}" parçası "{1}" öğesini kabul etmiyor.
+dca191f2	"{0}" parçasında {1} klip var. Yine de kaldırılsın mı?
+ce2fdefa	Kopyalanan kliplerin kaynak parçası artık yok.
+3933da5c	Hız 0,1× ile 16× arasında olmalıdır.
+201b0183	Proje bütünlük denetimi başarısız oldu (iç dosya "{0}" beklenenden farklı). 
+72b295a3	Proje bütünlük denetimi başarısız oldu (iç dosya "{0}" beklenenden farklı). Dosya bozulmuş olabilir. Bir yedek kopyayı açmayı deneyin.
+d4f07f6f	Seçilen ses yüklü değil: 
+e7bc9614	Seçilen ses yüklü değil: {0}
+1c4e7503	Kırpma alanı çok küçük.
+8970ea4a	Pano kullanımda. Yeniden deneyin.
+86a6e000	AMD AMF (GPU)
+81acaafb	Aa
+b40f023d	Sönümleme
+878a7adc	Diğer parçalarda konuşma olduğu sürece bu klibin sesini (ör. müziği) azaltır.
+073f2136	1×'in altında, hareketi izleyen ara kareler oluşturur (karıştırmadan daha akıcı; işlemesi daha yavaş)
+afa5a4d1	1×'in altında, takılmaları azaltmak için komşu kareleri karıştırır
+9cc1e882	Bu düzeyin altındaki ses sessizlik sayılır
+529f32a9	Açılış
+883e4b9d	Açılışlar
+a01a5fce	Aç
+6913e0b0	Dışa aktarılan dosyayı aç
+9b29e1bd	Kılavuzda aç
+0794ef86	Altyazı düzenleyicisini aç
+aa37929d	Başlangıçta son projeyi aç
+37106c1d	Günlükler klasörünü aç
+2e3c4535	Paketler klasörünü aç
+7577403d	Projeyi aç
+fd53bb6a	Aç…
+79336d17	Mutlak sol üst X
+c7525696	Mutlak sol üst Y
+38445407	Hızlanıyor
+a88536f3	Hızlandır
+a1dbcab3	İvmelenme
+62b10e70	GPU hızlandırma
+b715250f	.NET üzerinden FFmpeg erişimi
+242f8a3b	Takip et
+3bfabf36	Ölçeği takip et
+38822812	Nesnenin ölçeğini takip et
+4eb7d40e	İşletim sistemini takip et
+64cff131	Eylem
+967bcf34	Ekle
+3095ce94	_Ayarlama katmanı ekle
+fc7d6f6b	Ayarlama katmanı ekle
+4a7bc882	Jenerik ekle
+235669a8	Efekt ekle
+54d95a50	Ses efekti ekle
+4838bdb7	Grafik öğe ekle
+fcbe3fd7	İmlece grafik öğe ekle
+e4ef5ec6	Yazı tipi ekle
+b95e7e70	Şekil anahtarı ekle
+b628fbcc	Anahtar kare ekle
+3f8b3ca7	Bu anda {0} için anahtar kare ekle
+b9a919b8	Altyazı ekle
+065c4b73	İşaret ekle
+81290fc5	İşaret ekle (M)
+bade19cb	Maske ekle ({0})
+b7f76078	Elips maske ekle
+3d998840	Serbest maske ekle
+e4345363	Dikdörtgen maske ekle
+2cb9e9fc	İmlece ekle
+a07f22c4	Alt bant ekle
+eff50710	Metin ekle
+60329be2	İmlece metin ekle
+8ea091ea	Basit metin ekle
+0ba0cb9d	Parça ekle
+eba5a22e	"{0}" parçası ekle
+b62c9eb7	Başlık ekle
+9681eb86	Uygulamaya bir yazı tipi dosyası (.ttf, .otf) ekleyin
+6d5c031d	{0} ekle
+38d4657e	{0} işaret ekle
+464f1484	Zaman çizelgesine ekle
+7e9873c9	Yavaş uzaklaşma
+e45cb1f6	Uzaklaştır
+40935722	Uzaklaştır (Ctrl+−)
+a552ddd9	Sallama
+a73293ea	Şimdi değil
+acdbbcfc	Grupla
+c3b4ed57	Yüklemenin bitmesini bekleyin…
+f8838989	Tiz
+bb454060	Tizler
+3ac65040	Henüz kaydedilmedi
+15836e65	Henüz denetlenmedi.
+fe0addd7	Yardım
+9bdb3f6f	Yardım › Sanal asistan: kılavuzdaki kaynakla doğal dilde yanıtlar
+865f5b7a	İzleme bölgesini ayarla
+81d7338f	{0} ayarla
+2d15da41	{0} ayarla: {1}
+695e820e	Pencereye sığdır
+7bf29c9b	Pencereye sığdır (Shift+Z)
+3aa3a8a9	Ayarlama
+f5142cc2	Ayarlama {0}
+c33bc894	Renk ayarları
+e6c95e78	Almanca
+c0b1203e	Projenin bazı medyaları bulunamadı
+241021c5	Hizalama
+28684e32	Satır hizalaması; sola hizalıyken X konumu bloğun sol kenarıdır
+0d4a67f8	Metni hizala
+c91da2e0	Alt
+0ed8b5bc	Alt+D1
+93bdbf2f	Alt+D2
+6bbfe124	Alt+D3
+7c277917	Alt+D4
+967dc3a7	Bilgisayarda izlemek için yüksek sabit kalite.
+bef5ae1a	Ses perdesini değiştirir (kalın, ince, sincap, canavar) ya da hızı değiştirmeden robot tınısı verir.
+f64537aa	Proje ayarlarını değiştir
+eba2822f	Yazı tipini değiştir
+fc8bdc7c	Altyazı zamanlamasını değiştir
+05dcc06b	Açık/koyu temayı değiştir
+82c7c0d1	Alternatif ad
+0a82f0a7	Yüksek kontrast
+196624f8	Yükseklik
+de73d011	Yükseklik (px)
+3d0d217b	Piksel cinsinden yükseklik
+82b6cf63	Özel piksel yüksekliği
+bb4ffa92	Loudness hedefi
+52f0ddaf	Sarımsı, düşük kontrastlı.
+1875203b	Sarı
+95f551a3	Ortam (YZ)
+273d3c40	İç mekânlar
+84fc4947	Aşk
+51fd1b14	Görüntüyü büyütür: sabit yakınlaştırma, büyüteç, balık gözü, nabız gibi yakınlaştırma ve yavaş hareketler (Ken Burns).
+7d08482d	Fotoğrafları ayrıntıları yeniden oluşturarak 2× büyütür (görüntü iyileştirme).
+959b655e	Büyütme (0 = otomatik)
+16a2eed2	Dizi analiz ediliyor…
+b72e9d46	Medyalar analiz ediliyor…
+4e478494	Kamera hareketi analiz ediliyor…
+8de3ef77	Analiz et ve sabitle
+2704d2c1	Medyayı analiz et
+659f28ca	Metni sabitle
+7da2c197	İlerleme halkası
+08085e15	Animasyon
+9c6cd9bb	Giriş animasyonu
+7f716596	Çıkış animasyonu
+36c23353	Hazır animasyon
+e1563935	Animasyon: 3D kart çevirme
+7abe7a0c	Animasyon: {0}
+64678705	Hazır animasyonlar
+0717968e	Kadife Alacakaranlık
+e4ce7c09	Önceki
+3a386c75	Hareket analizi
+ea267171	Ses analizi
+788210bc	Kaydet'e tıkladığınızda program simge durumuna küçültülür ve 5 saniyelik geri sayımdan sonra kayıt başlar. Kaydı durdurmak için programı yeniden açın (görev çubuğundan ya da Dock'tan) ve Durdur'a tıklayın.
+c2544121	Kaydet'e tıkladığınızda program simge durumuna küçültülür ve 5 saniyelik geri sayımdan sonra kayıt başlar. Kaydı durdurmak için F10'a basın.
+008a9fe4	Yükleme sırasında uygulama model dosyalarını resmi kaynaklardan (huggingface.co ve github.com) indirir, 
+da2f8d8f	Yükleme sırasında uygulama model dosyalarını resmi kaynaklardan (huggingface.co ve github.com), sabit adreslerden indirir ve her birinin SHA-256 imzasını denetler. Verileriniz hiçbir şekilde gönderilmez: videolar, sesler ve projeler yalnızca bu bilgisayarda kalır. Oluşturulan .medmodel paketleri saklanır ve internet bağlantısı olmayan başka bir bilgisayara yüklemek için kopyalanabilir.
+d0f790ac	Kaydettiğinizde program yeni dilde yeniden başlar ve kaydedilen projeyi yeniden açar.
+ee313bb5	Küçük resimler, dalga formları, proxy'ler ve YZ maskeleri silinsin mi? Gerektiğinde yeniden oluşturulacaklar (proxy'ler ve maskeler biraz zaman alır).
+244b2e88	Klip sonunu kırp
+9c9faeaf	Klip başlangıcını kırp
+30d1d13a	Yakınlaşarak görün
+04f9f0a7	Görünüm
+7530c344	VHS kaseti, eski film, tüplü TV ya da 8 mm kamera görünümü.
+56f51b0c	Yalnızca bir pencere
+c17a983d	Seçili klipten önceki kesmeye uygulanır.
+3632e2c1	.cube biçiminde bir renk tablosu uygular.
+3a04898a	Uygula
+e942cbbb	Hazır animasyonu uygula
+47d0ed00	Seçili klibe uygula
+c4930de6	Bu stili parçadaki tüm altyazılara uygula
+08b9fad3	Stili {0} altyazıya uygula
+7b1ac665	Sınırı şimdi uygula
+ab917f86	Yeni arka planı uygula
+6e2cecee	{0} hazır ayarını uygula
+e6af9664	Kırpmayı videoya uygula
+332a87ef	Geçiş uygula
+0d2fb998	Apple ProRes
+0d023eef	Sunumlar
+0e37130c	Yakınlaştır
+8536a03a	Yakınlaştır (Ctrl+=)
+947e11d9	Yavaş yakınlaşma
+bf92b13c	Klip boyunca hafif kaymayla yavaş ve sürekli yakınlaşma.
+dcf0ce44	Sıcak hava
+cc487c63	Gökkuşağı
+aac91016	Arial
+73996866	Medya depolama
+d4d595d5	Mimari
+ba8a452f	Dosya
+f3a2c68a	Verilerden önce LUT_3D_SIZE içermeyen .cube dosyası.
+ed4f6762	Geçersiz WebVTT dosyası: WEBVTT üst bilgisi eksik.
+4d7672c3	Altyazı dosyası
+44b631ff	Videonun yanındaki altyazı dosyası
+75137ba5	Model dosyası bulunamadı.
+3ae31515	Dosya ve düzenleme
+d12eda2a	Oluşturulan dosya:\n
+4d88d3e0	Oluşturulan dosya:\n{0}
+2371413f	Uyumsuz dosya.
+28b66102	Dosya bulunamadı
+7923816a	Dosya bulunamadı.
+69e7f875	Çizikler
+97ccf959	Tutamaçları ya da şekli monitör üzerinde sürükleyin
+40b73d02	Kare üzerinde sürükleyerek videoda kalacak alanı işaretleyin. Uygulandığında ekranı kaplayacak şekilde büyütülür.
+7fe9e5a9	Noktaları sürükleyin; oluşturmak için tıklayın; sağ tıklama kaldırır
+61ea3ee1	Parçaların sırasını değiştirmek için yukarı veya aşağı sürükleyin
+035f634d	Karşılaştırmak için sürükleyin: solda efektsiz, sağda efektli
+6598a937	Yuvarlatılmış
+3a554420	FFmpeg kitaplıkları ({0}) bulunamadı.
+98b5d173	Dışa aktarma ayarları geçersiz:\n• 
+34b9998f	Dışa aktarma ayarları geçersiz:\n• {0}
+43148e31	Dizideki görüntüler okunamadı.
+29d81af6	Yanıtlar hata içerebilir: belirtilen kaynağı kullanarak kılavuzdan kontrol edin.
+c3ef05c4	HDR görünümü: gölge ve vurguları geri kazandırır ve yerel ayrıntıları güçlendirir.
+e8fba24d	Sanal asistan
+b6346552	Sabit kısayol
+4f30b1f8	Kısayollar
+9ad60b9d	Klavye kısayolları
+7bf604ba	Klavye kısayolları…
+ec090a77	Saldırı
+06071cd7	Konuşma sırasında kıs
+03bb166f	Otomatik kısma
+9b9131e8	Dikkat: {0} gerekiyor, ancak şu anda yalnızca {1} boş.
+25c2528e	Klibi etkinleştir
+b63a3ccf	Yumuşatılmış ağır çekimi etkinleştir
+c2553487	Sabitlemeyi etkinleştir
+232914b0	Kare enterpolasyonunu etkinleştir
+43d72881	Klibi etkinleştir veya devre dışı bırak
+88ae9947	Parçanın sesini aç
+5b54f4d2	"{0}" parçasının sesini aç
+dbd4cc7d	Gölgeyi etkinleştir
+753c5dc6	{0} etkinleştir
+e56911b9	Etkinleştir/devre dışı bırak
+15101329	Klibi etkinleştir/devre dışı bırak
+8dfa0c19	Gecikme
+1c133ec0	Geçerli: {0}
+dafb5961	Yenile
+b8afd1ae	Listeyi yenile
+1f2ce623	Uygulamayı güncelleyin veya modeli bir .medmodel paketiyle kurun.
+c1a82611	Netlik artırma
+be9c48b9	Kehribar şafak
+f508c492	Kehribar şafak ilkbahar
+02862497	Otomatik
+e51e19df	Otomatik
+1b4493cb	Otomatik (donanım ve projeye göre)
+dfebfa5f	Otomatik (türe göre)
+34631cc0	Otomatik (kullanılabilirse ekran kartı)
+9a0a0b54	Yazar: {0}.
+859e48c3	İleri
+3ccc32a1	1 saniye ileri
+b0bf526b	Mavi
+c29a915b	Soluk mavi
+e92a40db	Mavi · kaydırma
+b72e5a13	Mavi · kazanç
+76900f1b	Geri
+292fffe3	Backspace
+68707ab4	Şuradan indirildi:
+91afbbfb	{0} indiriliyor…
+b6e209c7	{0} indiriliyor… %{1}
+16257b8e	İndiriliyor… {0} / {1}
+99978bfe	Yapay zeka modellerini indir
+881c6e33	Modelleri indir…
+26238b0f	Mermi
+f4895a29	Sallan
+12b79a73	Beyaz dengesi
+25796500	Konuşma balonu
+676c833d	Vurgu çubuğu
+608c1ff8	İlerleme çubuğu
+277d0a64	Çubuklar
+faf634e0	Yansımalı çubuklar
+518ce4d1	Kitaplıktaki bir şarkının sesine göre dans eden çubuklar (kaynak altında medyayı seçin).
+7b47361a	Alt
+820b28ff	Blok alt kısmı
+cc9ea7f7	Taban çizgisi
+93968748	Basic Render
+ebb751ab	Vuruş
+7da0a509	Vuruşlar
+76c39a8e	Ruj
+0d4c8b58	Güzellik
+68059633	Güzellik (cilt, yüz, göz, burun, ağız ve kaşlar) ve sanal makyaj. Yüz nokta modelini kullanır (YZ sekmesi › Modeller › Face Mesh V2).
+d769c40b	Meu Editor de Vídeos'a hoş geldiniz
+a1d3b0f3	Medya Kitaplığı
+3f0d8ae9	Dürbün
+6f11ed86	Geçersiz WAV 'fmt' bloğu.
+dce7bba2	Bloklar
+dfbea4cf	Parçayı kilitle
+a27c1569	"{0}" parçasını kilitle
+c5c152f7	Allık
+ba08d63c	Ağız · boyut
+6b70f7a0	Bokeh
+88b9b18f	Romantik bokeh
+ca24d15e	Şişkinlik
+649f094a	Kabarcıklar
+0e7b59f5	Göz altı torbaları
+0af15356	Kenarlık
+1d566cf2	Beyaz kenarlık
+6b5da9b3	Neon kenarlık
+2d7e40a9	Siyah kenarlık
+ff070ada	Parlaklık
+00b53965	Şeftali parıltısı
+504c9fd6	Belirgin parlaklık
+c034acc3	Güneş parıltısı
+f07a65c5	Tatlı parıltı
+b2aa67ac	Pembe parıltı
+ef9d3884	Yumuşak parıltı
+2a74dcfa	Pırıltılar
+efdb929e	Yeşil esinti
+59d5811a	Yemyeşil esinti
+668c2ac7	Temel
+f55e100d	KREDİLER\n\nYönetmen\nAd Soyad\n\nKurgu\nAd Soyad\n\nMüzik\nAd Soyad\n\nİzlediğiniz için teşekkürler!
+d002e703	Kafa
+a76ce82a	Önbellek
+6005731b	Disk önbelleği
+ecdef51f	Önbellek temizlendi: {0} serbest bırakıldı.
+9e7970b6	Yukarıdan düşer ve 1,2 s içinde azalan yüksekliklerle üç kez zıplar.
+8d498979	Arka plan kutusu
+01b2dbc7	Kişi maskeleri hesaplanıyor…
+63257e4f	SHA-256 özeti hesaplanıyor…
+bef25b45	Hesaplanıyor…
+6005ab40	Maskeleri arka planda hesapla
+9b655f74	Kaleydoskop
+7841f970	Isı
+57e7ad24	Pakette geçersiz yol: {0}
+a9687773	Görüş alanı
+dacf0de7	Kanallar
+3926721b	Ses kanalları
+ce893ef1	Mikser kanalları
+3b5dddfe	Kanal {0}
+3d15e61f	İptal edildi
+bb9dbb40	İptal
+5a7b395d	Kurulumu iptal et
+145f6546	Analizi iptal et
+cdd64d8d	İndirmeyi iptal et
+b242b184	Dışa aktarmayı iptal et
+b838cbac	YZ işlemeyi iptal et
+68fa9b14	Sağ alt köşe
+b11ed988	Sol alt köşe
+61fc7586	Sağ üst köşe
+a2db4029	Sol üst köşe
+a68795a7	Köşeler
+6851e7e5	Yuvarlatılmış köşeler
+888caf2c	Kaos
+14cb89e6	Kaos 2
+ed5431fc	Kareyi yakala
+55c3143d	Kareyi yakala (PNG)
+8e5293ea	Macenta karnaval
+54276aa0	Kategori
+bb7428e5	Efekt kategorisi
+099d75f5	Filtre kategorisi
+dc7ababc	Katalog
+41e61f1c	Bayramları kutlama
+f2516d1f	Telefon
+941b287a	Sahne
+1a9c2cc2	Sahne {0}
+de518962	Sahneler
+fed34f04	Orta
+29d5180b	Blok ortası
+f3a9a5a4	Kare ortası (takip etmeden)
+4def9532	Yatay orta
+3f8d78bb	Dikey orta
+ed0de32d	Bir alana dikkat çeker: spot ışığı, daire, bulanıklaştırma veya çevresinde siyah beyaz.
+34faa6ec	Chroma key
+283a308d	Yağmur
+f751eb7c	Kalp yağmuru
+c954e4de	Camgöbeği
+89ec0bb8	Sinema
+a854ac9b	Sinematik
+59d1aeb3	Vintage parıltı
+bb4fba6f	Titreme
+1a31c2cb	Gri
+7e9d2446	Çelik gri
+56f7d949	Eterik gri
+2df0e123	Okyanus grisi
+7213da80	Açma
+e3909bfb	Stüdyo netliği
+2f3e8dcc	Açık
+feaae1f1	Açık ve ferah
+3861a24e	Klip
+6b2787bd	'{0}' parçasında negatif başlangıçlı klip.
+59f670ec	'{0}' parçasında negatif giriş noktalı klip.
+dfb167ac	Birleşik klip
+725538d9	'{0}' parçasındaki birleşik klip geçersiz bir diziye başvuruyor.
+5efcf38a	Klip çok kısa
+d56bab13	'{0}' parçasındaki klip var olmayan bir medyaya başvuruyor.
+b1ac18dd	Klip bulunamadı.
+70671217	'{0}' parçasında süresi olmayan klip.
+e039cb27	Klipler
+28c83cdd	Klipler vuruşlarda kesildi ({0} vuruş).
+2d222ad0	'{0}' parçasında üst üste binen klipler.
+e48f88e7	Bir şablona çift tıklayarak imlece ekleyin. İçeriği ve stili Metin sekmesinde düzenleyin.
+9fbdfc69	Bir şekle çift tıklayarak imlece ekleyin. Şekli, renkleri ve maskeleri Kompozisyon sekmesinde ayarlayın.
+a38d2879	Tıklayın ve yeni kombinasyona basın
+81f5e133	Kısayol alanına tıklayın ve yeni tuş kombinasyonuna basın.
+6d2c8ac0	Sesin anını değiştirmek için dalga formuna tıklayın veya sürükleyin (zaman çizelgesi imleci takip eder).
+08a99c92	Sesin anını değiştirmek için tıklayın veya sürükleyin
+dbffcdb9	İmleçte _yapıştır
+69d920c6	Video codec'i
+350dbf88	Ses codec'i
+0550d3b7	Kodlayıcı
+3b4e5a78	"{0}" kodlayıcısı eksik.
+37b25c10	"{0}" ses kodlayıcısı eksik.
+7f93c4ec	Kodlayıcı: {0}
+67075420	GPU kodlama
+781f27a7	Donanım kodlama
+83229f4f	Yapıştır
+d8b94490	İmlece yapıştır
+cb181a77	Birlikte görünmeleri için her klibi farklı bir parçaya yerleştirin.
+c023c053	Renk eşleştiriliyor…
+75e2df5e	Rengi eşleştir
+c2c8833a	Rengi önceki kliple eşleştir
+aaa36d27	Karıştırma
+5de9e781	Maske karıştırma
+c7bf3af8	Bir klibi nasıl iki parçaya bölerim?
+6a1670f6	Otomatik altyazıları nasıl oluştururum?
+7151d6aa	Bir videonun arka planını nasıl kaldırırım?
+daffd2d7	Sesler karşılaştırılıyor…
+3533a02b	Öncesi ve sonrasını karşılaştır
+a8f519e6	Monitörde öncesi/sonrası karşılaştır
+bb8b9160	CPU uyumlu
+5ad64b57	GPU uyumlu
+e1394269	Tam
+6134d3a8	Üçüncü taraf bileşenler
+9408883f	Kompozisyon
+75e948e4	Kompresör
+77b5da99	Dinamik sıkıştırma: yüksek ve düşük bölümleri birbirine yaklaştırır.
+bed3691d	Masaüstü ve dizüstü bilgisayarlar
+734601b1	Tamamlandı
+429ef04f	Tamamlandı ({0} dosya)
+509f67e8	SHA-256 kontrol ediliyor…
+1cd084df	Konfeti
+76b0fb6a	Ayarlar
+2a982144	Ayarlar…
+61cd11be	Kareyi dondur
+4c1740bf	Sabit (eğri yok)
+45ae09f1	Web sitesi kontrol ediliyor…
+9d8cef11	Geri sayım 3, 2, 1
+f87a8166	Kayıt geri sayımı
+e5151524	Geri sayım
+05b9cdf1	Kırmızı geri sayım
+1d040d0d	Klibin süresini takip eden geri sayım, kronometre veya ilerleme çubuğu.
+5fc11996	İçerik
+0e756f9c	Kılavuz içeriği
+002816b9	Metin içeriği
+63e2bbaf	Devam et
+4cd930f2	Medyasız devam et
+8185e1c3	Anahat
+00a5b712	Noktalı anahat: monitörde Ctrl+tıklama nokta ekler; sağ tıklama kaldırır
+dd561c36	Düz anahat
+7272a053	Yumuşak anahat
+921a92a5	Saydamlık kenarlarını daraltır veya genişletir, yumuşatır ve temizler (chroma key veya maskelerden sonra kullanın).
+aa7712a4	Daralt/genişlet
+23f7cd84	Kenarı daralt/genişlet
+7cfb945a	Kontrast
+774b1a64	Kontrast 01
+4fcccaac	Kontrast 02
+4d8d51de	Hız kontrolü
+7ed4feb8	Kapsayıcı
+d7ed6d13	Asistanla sohbet
+5741bd41	Bu video için renk dönüşümü desteklenmiyor.
+5edf5e79	Renk dönüşümü kodlayıcı tarafından desteklenmiyor.
+590fb42f	Panoya kopyalandı.
+39dcf1cb	Kopyala
+e09ddd11	Panoya kopyala
+c9cde35c	Telif hakkı © 2026 — GPL-3.0-or-later lisansı altındadır
+2237b88f	Renk
+f959e9b0	Renk önceki kliple eşleştirildi. Yoğunluğu Video › Renk › Rengi eşleştir bölümünden ayarlayın.
+d4127098	Kutu rengi
+0276f27a	Gölge rengi
+083815b9	İris rengi
+ca37f5e4	Kaş rengi
+1fe81875	Dolgu rengi
+d0cd77e4	Referans rengi (nötr olmalı)
+69597ec9	Kaldırma rengi
+4154f567	Ruj rengi
+74950218	Allık rengi
+a5d5bde3	Klip rengi
+e699c971	Anahat rengi
+d2d52596	Boşluk rengi
+0d9e3700	Arka plan rengi
+0a066496	Metin rengi
+203b9502	Metin rengi: {0}
+c4de21c5	Göz rengi
+aa69e649	#RRGGBB biçiminde renk
+f4c10d83	Onaltılık renk, ör.: #00B140
+109708c5	Onaltılık renk: #RRGGBB veya #AARRGGBB (AA = opaklık, 00 saydam, FF opak)
+fedb6cd1	Özel renk
+95d59946	Düz renk
+ad80e2c3	Kalp
+863ca108	Kalpler
+e5b5419b	Videonun üzerinde kalpler, konfeti, parıltılar, kar, yıldızlar, kabarcıklar, havai fişekler veya yağmur.
+7bff6181	Renkler
+20692ba7	Doygun renkler ve daha fazla kontrast.
+a130843a	Joker
+d3aff719	Gövde
+65ea563c	Tüm vücut
+6e0ac37f	Lens düzeltme
+82f28f3c	Uygulanan düzeltmeler (sırayla)
+1cf38b1a	Geniş açılı ve aksiyon kamerası lenslerinin (varil) veya teleobjektiflerin (yastık) bozulmasını düzeltir.
+4da3e4a0	Bozuk veya eksik — paketi yeniden kurun
+c3ed83c8	Klibin (ve bağlı videonun) sessizliklerini keser ve boşlukları kapatır
+506890a1	Kırp ve yakınlaştır
+b9f1ad20	Vuruşlarda kes
+e41ba7b0	Videoları vuruşlarda kes
+4ca2decc	Önceki kesme
+c3410a7b	Otomatik kesme (yakınlaştırma)
+5f3d541f	Bas kesimi
+f5bfe163	Sert kesme (yok)
+710fe5b9	Perde
+9e4f5f8a	Sağa perde
+db4f2ca2	Sola perde
+c3760820	Aşağı perde
+369cefdf	Yukarı perde
+ccd4dc1f	%30 boyuttan büyür, saydamlıktan belirir.
+fa473bff	Konuşma bölümlerinde bu klibi kısan ses anahtar karelerini oluşturur
+f19506e2	Sahne değişimlerinde işaretçi oluşturur (ve işaretlenirse klibi böler).
+e416dedb	Müziğin her vuruşunda bir işaretçi oluşturur
+b145bb85	Her karede kişinin konumunu içeren bir izleme oluşturur (öğeleri bağlamak için Kompozisyon sekmesini kullanın).
+f6d7d1b5	Oluşturulma tarihi
+16202f97	_Yedek oluştur
+f065fdb7	_Birleşik klip oluştur…
+b2dca5fa	Birleşik klip oluştur
+b7a40f61	Birleşik klip oluştur…
+474dec24	Yedek oluştur
+96ac0bc8	Proje oluştur
+cb9e7d84	Yaratıcı
+b6c65671	Kronometre
+d33d6a18	Kayan jenerik
+e2ee2909	Ctrl
+93400ebf	Ctrl+A
+b90d0854	Ctrl+Add
+6f29dc87	Ctrl+C
+e1e6cf23	Ctrl+D
+77a11d3b	Ctrl+E
+66065271	Ctrl+G
+6c4b3fda	Ctrl+I
+199f6f88	Ctrl+K
+9667e7c3	Ctrl+N
+41403515	Ctrl+O
+87d9a52c	Ctrl+OemComma
+9f8e803d	Ctrl+OemMinus
+f015dd6d	Ctrl+OemPlus
+9f67501b	Ctrl+S
+56fbb2ca	Ctrl+Shift+G
+3b815796	Ctrl+Shift+S
+d7aaa222	Ctrl+Shift+Z
+21693307	Ctrl+Subtract
+9b2e2e52	Ctrl+V
+d56dfe91	Ctrl+X
+872634de	Ctrl+Y
+f8f57100	Ctrl+Z
+b727d242	Eğri
+96de2ae3	Hız eğrisi
+6f940f29	Hız eğrisi: klip içinde süreyi değiştirmeden hızlanır ve yavaşlar. Klibin sesi kapanır; kırpma veya bölme sabit hıza geri döndürür.
+b7468bf8	Hız eğrisi: {0}
+a81a45dd	İmleçteki (veya önceki) anahtar karenin eğrisi sonrakine kadar
+c2b28f65	Eğri {0}
+cc8e766b	Eğriler
+f27d711b	Genel ve kanal bazlı (kırmızı, yeşil, mavi) ton eğrileri.
+69f500b7	Eğriler: {0}
+dafb61ac	Kamera
+1d8cd1d1	Kamera 1
+d154ea2e	Kamera 2
+1fe483d6	Kamera 3
+c81d0d1c	Kamera 4
+98d4a29b	8 mm kamera
+616d51ec	İmleçten itibaren Kamera _1
+176f6526	İmleçten itibaren Kamera _2
+6dd717af	İmleçten itibaren Kamera _3
+1fd93748	İmleçten itibaren Kamera _4
+3420643e	Güvenlik kamerası
+2909012b	Kamera kaydediyor
+284652b8	Enterpolasyonla ağır çekim (optik akış)
+49b2426b	Yumuşatılmış ağır çekim
+b219ec26	Yumuşatılmış ağır çekim (kare karıştırma)
+6a4ab5e4	Pastel gökyüzü
+f48bbcff	Pastel gökyüzü ilkbahar
+293c7774	Kirpikler
+b6802094	Daire
+d72b963b	Geçersiz dil kodu.
+f89d3290	Kod:
+77f2eef4	Yedek
+4aa32342	Yedek oluşturuldu:\n{0}
+0c0bbf4d	S {0}
+86f5314c	Yerel veriler
+60acc53f	Koyu
+49e49399	"{0}" için kod çözücü kullanılamıyor.
+f1c041e7	GPU kod çözme
+ee9361d0	Donanım kod çözme
+12172482	Tüm seçenekleri elle ayarla
+3602fb73	Kategori ayarla…
+a7ee0c03	Görüntüyü deforme eder: dalgalar, girdap, dalga, şişkinlik, ayna, kaleydoskop veya sıcak hava.
+b1c1c5b9	DejaVu Sans
+e2d0a549	Delete
+e0ac5283	Göz kalemi
+ddb12094	'{0}' içeren katalogda döngüsel bağımlılık var.
+0aa12720	Bağımlılıklar
+ef465860	Yavaşlatılıyor
+5f411070	Yavaşlat
+e9181b97	Grubu çöz
+30eed553	Klibi devre dışı bırak
+2b49d5a8	Yumuşatılmış ağır çekimi devre dışı bırak
+d466a526	Sabitlemeyi devre dışı bırak
+c7052a9a	Kare ara değerlemeyi devre dışı bırak
+7d4015d0	Parçanın solosunu kapat
+5d56e7ff	Gölgeyi devre dışı bırak
+0168ed63	{0} özelliğini devre dışı bırak
+aa58d0db	Parçanın kilidini aç
+d1ed6f3f	"{0}" parçasının kilidini aç
+9ac09183	Soluk
+f2a39118	Uygulamayla gelen şablonlardaki değişiklikler silinsin mi? Kendi şablonlarınız korunur.
+913d78bc	Maskeyi aşağı taşı
+0ad79817	Şimdi kurtarmak ister misiniz? Hayır derseniz kopya kaydedilmiş kalır ve bir dahaki sefere yeniden önerilir.
+592f4cc0	"{0}" üzerindeki değişiklikler kaydedilsin mi?
+ce274629	Performans
+c45641ba	Yüksek performans: bilgisayar önerilen yapılandırmada.
+31fad865	Temel performans: bilgisayar minimum yapılandırmanın altında; önizleme düşük çözünürlük kullanır.
+52f5eb2e	Orta performans: bilgisayar minimum yapılandırmada.
+674159e7	Altyazıları videoya çiz (gömülü altyazılar)
+fbf00a3b	Geliştirici: {0}
+1489b76a	İmleç noktasındaki bölmeyi geri alır (cetvelde bir kesimin üzerine tıklayın)
+786b4822	Geri al
+e8908ee8	Geri al (Ctrl+Z)
+87088714	Bileşik klibi geri al
+f68c9c48	Geri al: {0} (Ctrl+Z)
+c2ab8424	Bulanık
+6241dc80	Çevresini bulanıklaştır
+ff0ad18e	Yüzleri bulanıklaştır
+36cf41bb	Bulanıklaştırma
+1b6f8069	Hareket bulanıklığı
+1613c0b6	Arka plan bulanıklığı
+4916a7fb	Gauss bulanıklığı.
+9215f215	Maskenin tersini geri al
+40cdbb72	Sağ taraftan orijinal konumuna kayar.
+9f9edf69	Sol taraftan orijinal konumuna kayar.
+f63f4efb	Kaydır
+252c4d41	Sağa kaydır
+d307a5d3	Sola kaydır
+7322bd2f	Aşağı kaydır
+9b531f54	Yukarı kaydır
+1c82f02b	X kayması
+3c4d14a1	Y kayması
+94fb8d86	Altyazıları {0}{1} s kaydır
+9f27aa14	Tümünü kaydır
+8cf68614	Tüm altyazıları kaydır
+0fd111ea	Doygunluğu azaltılmış
+994e2875	Vurgu
+777a401b	Öne çıkanlar
+8e7290e4	Hedef
+42fccac8	Ses ve videonun bağlantısını kaldır
+62c95076	Ayrıntılar
+bc3097cd	Konuşma algılanıyor…
+94532fca	Vuruşlar algılanıyor…
+5c974c0c	Algılanıyor…
+6c1f9ebc	Otomatik algıla
+e7a739c9	Sahneleri algıla
+57156980	Sahneleri daha isabetli algıla (işaretçiler ve klip bölme)
+b01248cd	Sahne algılama
+a4197e5a	Konuşma algılama (sessizlikleri kaldır)
+801cfe0f	Deutsch
+c2b6e100	Güneşli Günler
+93a28e9d	Diego Mendes Rodrigues
+0837686d	Fark
+42be1f53	Dijital
+20cd12dd	Seslendirilecek metni yazın.
+566ebd31	Metni yazın. Seslendirme, Windows'a yüklü seslerle (internet gerekmez) üretilir ve boş bir ses parçasında imleç konumuna eklenir.
+c98c47b1	Metni yazın. Seslendirme espeak-ng ile (internet gerekmez) üretilir ve boş bir ses parçasında imleç konumuna eklenir.
+74c6975a	Sağ
+8e20dede	Yön (sol ↔ sağ)
+94bd0bab	Disk ({0})
+dda4a2bf	Disko
+1b5b305a	Bu bilgisayarda kullanılabilir: 
+a3d8a6fc	Bu bilgisayarda kullanılabilir: {0}
+c41f677a	Web sitesinde kullanılabilir
+9b99805f	Kullanılabilir
+ccf5462e	Kullanılabilir (D3D11VA)
+fa7c93d6	Kullanılabilir · {0} {1}
+e01a85b1	YZ aygıtı
+cf97a237	Çözündürme
+496b2da1	Bozulma
+957f2513	Bozulma (fıçı → yastık)
+db4db0b3	Müzikle birlikte çalan video ve görsel klipleri her vuruşta böler
+90373aee	Böl
+c651f92c	Klibi böl
+bc918795	İmleçteki yerde klibi böl
+fc99ef24	Dosyalara böl
+aebeadc5	En fazla (saniye) süreli dosyalara böl:
+a3b808cd	Sahnelerde böl ({0})
+89a4eae3	İmlecte böl (S)
+2abf9dcd	Klibi her sahnede böl
+17fb5805	RGB bölünmesi
+fc8d81f9	Projeden
+cbee450f	Belgeler
+019905bb	Şablon belgeleri
+b86d11af	Aşağı
+d6eafe82	İndirme
+e6b9dd39	Eksik indirme: {1} bayttan {0} bayt. Yeniden deneyin.
+88f77287	Çoğalt
+9a3f0084	Klibi çoğalt
+fadb4dd9	Klipleri çoğalt
+51af8632	Şablonu çoğalt
+f25c5c68	Sıfırlamak için çift tıklayın
+6cecb49a	Süre
+e3d88e40	Giriş süresi
+efebe6ab	Çıkış süresi
+904d8590	Geçiş süresi
+b8132eef	Azaltma geçişinin süresi
+8e0afda7	Dondurulmuş kare süresi (saniye)
+7c911b78	Geçersiz süre
+89c80e34	Dosya başına en fazla süre (saniye)
+64d1d6b0	En kısa süre
+837e69ec	En kısa sessizlik süresi
+1bf9f5bf	Sğ{0}
+8ec34711	So {0}
+330a4e5f	Yankı
+ccd3b56a	Boyalı Yankılar
+2eba946b	Düzenle
+d4573421	Maske şeklini düzenle
+f8208e09	Altyazıyı düzenle
+3c15d740	Maskeyi monitörde düzenle
+0596a7f2	Monitörde düzenle
+47076b85	Metni düzenle
+ae17790f	Eğri düzenleyici
+1eb3d8b3	Altyazı düzenleyici
+4a41756b	Altyazı düzenleyici…
+54f7a61f	Monitörde maske düzenleme
+fd2e8b1b	Basamaklı düzenleme (ripple)
+183c14a7	Bilinmeyen efekt: {0}
+020cdce1	Efektler
+91c1307d	Uygulanan efektler
+f1297822	Uygulanan efektler (sırayla)
+4dd2a527	Uygulanan ses efektleri
+0308909e	Uygulanan ses efektleri (sırayla)
+e4c2c394	Grafik öğe
+c10eef07	Grafik Öğeler
+a3ec6a2d	Grafik öğeler
+f2282c39	Grafik öğeler görüntü parçalarına eklenir.
+bf27b980	Elips
+29926e61	Kullanımda: {1} içinden {0}
+5118fb2b	Katmanı kırpmak yerine maske, renk düzeltmesini ve efektleri yalnızca kendi alanıyla sınırlar
+719052c2	Altta
+0838227e	Medyaları paketle
+d457deea	Medyaları projeye paketle
+f0c3253f	Medyaları projeye paketle (bağımsız .med)
+320af51f	Medyaları projeye paketle…
+92c5fc4a	Sağa it
+b9338cb5	Sola it
+f0dcbac7	Kapanış
+109bae17	Kapanışlar
+129a4490	Seçilen müziğin vuruşlarını bulur; zaman çizelgesini işaretlemek veya videoları ritme göre kesmek için kullanılır.
+07c29340	Klip işaretçileri oluşturmak ve klipleri bölmek için sahne değişikliklerini (kesmeler ve geçişler) bulur.
+8b5f9c27	Her karede yüzü bulur (yerel yüz noktaları modeli) ve bulanıklaştırır, pikselleştirir veya şeritle kapatır.
+38ee087e	Her karede yüzü bulur ve bulanıklaştırır, pikselleştirir veya şeritle kapatır (Face Mesh V2 modeli)
+f4db1e48	End
+224275de	'{0}' için alternatif adrese izin verilmiyor: {1}. {2} üzerinde HTTPS kullanın.
+8ba4bfdb	İndirme adresine izin verilmiyor: {0}
+c9d1f691	'{0}' için adrese izin verilmiyor: {1}. {2} üzerinde HTTPS kullanın.
+ba118bf7	English
+dc8659db	Enter
+d74ecb33	Enter satır sonu ekler
+b40b2944	Giriş
+bf58245f	Kart gibi dönerek giriş (Y Dönüşü anahtar kareleri)
+df142d59	Kademeli giriş
+5d96bdfe	Sağdan gir
+99f07dbb	Soldan gir
+8040ef70	Satır aralığı
+07c7f6db	Gönder (Enter)
+dc4070ab	Soruyu gönder
+3e43a712	Ekolayzer
+0685b0d0	Parametrik ekolayzer: bas, ayarlanabilir orta frekanslar, tiz ve bas kesimi.
+e7a30200	Bilinmeyen hata.
+52f878ed	Esc
+16877631	Çıkmak için Esc veya F11 · Boşluk oynatır/duraklatır
+6432ba75	Ölçek
+9e4ad44e	Kaydedilecek pencereyi seçin.
+4bad4af2	Hedef klasörü seçin.
+b686b59f	Proje klasörünü seçin
+d2745176	Ekranı, web kamerasını veya ikisini kaydetmeyi seçin.
+ebc78ef6	Kameranın neyi takip edeceğini seçin. Ardından otomatik kırpmayı, sallanmayı ve bulanık arka planı ayarlayın. Kişi kırpma modelini kullanır (YZ sekmesi).
+7d1929c8	Projeyi nereye kaydedeceğinizi seçin (Farklı kaydet).
+a5596e75	Bir altyazı parçası seçin.
+e3156f4a	LUT seç
+9c942e59	LUT dosyasını seç
+3854d62f	Seç…
+3f97c22a	Klibin sonunda videoyu gizler: solma, perde, iris, sinema çubukları, bulanıklık, yakınlaştırma, flaş…
+5261d1d0	Karenin kenarlarını karartır.
+ea73b2b1	Karart
+85f53d5f	Karartıp aydınlatma (solma)
+fde8bb83	Koyu
+04f4be29	Solma
+0fcedaab	Siyahtan solarak giriş
+13ba0569	Siyaha solma
+e08efb6d	İspanyolca
+f53807aa	Boşluk
+0d71445e	Kareler arası boşluk
+85a84081	Yetersiz alan
+94b382b6	Español
+30239564	Yatay aynala
+ebc1fe65	Dikey aynala
+0c9ce2cd	Ayna
+a4464bcd	Yatay ayna
+dae326a5	Dikey ayna
+b768a470	Kalınlık
+a4997ef5	Deniz Köpüğü
+f37ac76a	Deniz Köpüğü İlkbahar
+ed928968	Sol
+05e2db2f	Sincap
+4286721c	Bu sürüm {0} biçimine kadar olan projeleri açar. Meu Editor de Vídeo'yu güncelleyin.
+02831ab4	Bu ffmpeg sürümü gerekli yakalamayı (x11grab, pulse veya v4l2) içermiyor.
+cf22fcad	Videoyu sabitle
+06212f7a	Sabitleme
+ed20f426	Sabitleme açık
+ef62334f	Başlangıç durumu
+541d9e89	Bu bilgiler yalnızca bu bilgisayarda kalır. Yardım istemeniz gerekirse kopyalayın.
+1b943228	Bu konuyu kılavuzun şu bölümleri anlatır:
+0de5a654	Bu Windows'ta ses hizmeti (SAPI) kullanılabilir değil.
+1bc58133	Bu klip dondurulmuş bir kare.
+db6ba745	Bu bilgisayar
+47921936	Bu dil programın bir parçası; bir paketle değiştirilemez.
+ed79bce8	Bu şablon Meu Editor de Vídeo'nun daha yeni bir sürümünü gerektirir.
+460f299c	Bu şablon uygulamayla birlikte gelir ve kaldırılamaz.
+0f66a1e1	Bu paketin belgesi yok.
+a4cfbdb9	Bu paket programla birlikte gelir ve kaldırılamaz.
+a381073f	Bu proje uygulamanın daha yeni bir sürümüyle oluşturuldu ({0} biçimi). 
+93904df9	Bu proje uygulamanın daha yeni bir sürümüyle oluşturuldu ({0} biçimi). Bu sürüm {1} biçimine kadar olan projeleri açar. Meu Editor de Vídeo'yu güncelleyin.
+1c86d1a1	Bu sistem modelleri yalnızca CPU üzerinde çalıştırır.
+db9fe880	Bu kısayollar sabittir ve değiştirilemez.
+ebf8ff72	Stil
+c762e068	Siyah-beyaz stil
+7f93841d	Altyazı stili
+5bca03bf	Yaşam tarzı
+2f6412b8	Yıldız
+beacc3e3	Yıldızlar
+a8753786	Stroboskop
+9d99fd1a	Arayüz yapısı
+b8f41fc2	Stereo
+45774ce8	İşlenmeyen ölümcül istisna (kapatılıyor: {Terminating}).
+dd01bd46	Eşzamansız görevde gözlemlenmeyen istisna.
+62ec5467	Arayüzde işlenmeyen istisna.
+d0aa40d1	Tüm parçalardaki boşluğu siler ve kapatır; video, ses ve metinleri eşzamanlı tutar
+8b19518f	Sil
+73687237	Klibi sil
+3c5843cd	Klipleri sil
+101cbd6c	Sil ve _boşluğu kapat
+79327250	Sil ve _birleştir
+bc4300e4	Sil ve boşluğu kapat
+e1e6e158	Sil ve boşluğu kapat (Shift+Delete)
+d9da0b53	Sil ve boşluğu kapat
+5a086003	Sil ve birleştir
+e30250af	Şablonu sil
+07f1878b	"{0}" şablonu silinsin mi?
+139fd95e	Proxy'yi sil
+dbbd5fd0	Seçimi sil (Delete)
+97031e0c	Çalıştırılır:
+c3ca70d6	Modelleri şurada çalıştır:
+c62ff1b1	YZ modellerinin yerel çalıştırılması (CPU/GPU)
+99b554f5	Parçayı göster
+e5b989e0	"{0}" parçasını göster
+f5d41570	Dışa aktarılıyor…
+292f20ee	Dışa aktar
+ff0e4c7e	SRT/VTT dışa aktar…
+993f8ca5	Geçerli _kareyi dışa aktar…
+62d6cb2e	Altyazıları dışa aktar
+60610864	Altyazıları dışa aktar (SRT/VTT)…
+aa3ccd04	SRT veya VTT altyazılarını dışa aktar
+92d5ff67	Paketi dışa aktar
+fe50cd52	Geçerli kareyi dışa aktar
+93297572	Geçerli kareyi dışa aktar…
+8829c93e	Saydamlığı dışa aktar
+65bf658b	Saydamlığı dışa aktar (alfa kanalı)
+1b3c8d48	Videoyu dışa aktar
+b4899b01	Dışa aktar…
+09de0c0a	Dışa aktarma tamamlandı
+16c49152	Özel dışa aktarma
+e3b7bbc0	Dışa aktarmalar
+fd366f93	Dışa aktarmalar:
+5e8780b2	Pozlama
+23e05257	Pozlama, parlaklık, kontrast, doygunluk, sıcaklık, ton, gölgeler ve vurgular.
+50ad1b4f	Aşırı
+0a6fb928	Ölüler Ordusu
+9d88a6f0	FFV1 (kayıpsız)
+e044760a	FFmpeg 9.0 (x264, x265, libvpx, SVT-AV1, libaom, LAME, Opus, Vorbis)
+0abb8248	FLAC (kayıpsız)
+cede5ece	Geçersiz FPS.
+16956c08	Üretici {0}
+1df7a783	Üretici/kaynak
+5bcae3ef	Face Mesh V2 (yüz noktaları)
+feac0762	Facebook Feed
+b15adfe5	Facebook Reels
+95dd05a9	Facebook Stories
+1dbd6c98	Parçalar
+5b525319	Sinema çubukları
+853ecd69	Dışa aktarma sırasında "{0}" medyası çözülemedi. Dosya bozuk olabilir.
+b38bac0e	Dijital arıza
+8a6fd558	Metinden konuşmaya hatası: 
+59a37909	Metinden konuşmaya hatası: {0}
+c38bb613	Titreyen arıza
+253acf99	Başarısız
+73669c6a	Başarısız: {0}
+dfbd5d14	Bu klibin, mevcut konumdan (imleçte) başka bir klipteki izlenen bir nesneyi takip etmesini sağlar.
+0f2bd88e	Kapat
+05a3c463	Kayıt penceresini kapat
+2643d451	Bu pencereyi kapat
+7f957aad	Asistanı kapat
+b96a67bf	Araçlar
+0bdc4e3a	Renk araçları
+be8ad579	Çizim araçları
+fbbd4424	Parti
+3076a998	Çıkartmalar
+cac8788d	İşleme kuyruğu
+1018e49c	İşleme kuyruğu…
+59c2d9e8	Film
+7b855c5b	Eski film
+9af9a11a	Kirli film
+2ea13f09	Filtre: rengi, havayı ve stili bir arada değiştirir (Efektler sekmesinde düzenlenebilir kalır).
+aa49c435	Filtre: {0}
+57ac13ce	Filtreler
+672ff2e8	Son
+65f7a370	Altyazı sonu
+a79164d7	Aralık sonu
+93f020e7	Amaç
+9fc16cbd	Dosya tamamlanıyor…
+e1ecd20b	Bozuk bant
+f3577cb5	Flaş
+7747e4c1	Şeftali Çiçeği
+feb33e9b	Şeftali Çiçeği İlkbahar
+9f7cb82e	Otomatik odak
+6257cd61	Havai fişekler
+1bdb4add	Yazı tipi
+96171edc	Metin yazı tipi (sistemden veya uygulamaya eklenen)
+ae7f7ffc	Kılavuzdaki kaynak:
+7d82850f	Yazı tipleri (*.ttf;*.otf;*.ttc)|*.ttf;*.otf;*.ttc
+735c9686	Şekil
+2c4f7e19	Ses dalga formu
+a2917771	Öğe şekli
+f709edbe	İmleçteki maske anahtar şekli
+b4ea7511	Bu anda anahtar şekil: maske canlandırılmış.
+be5ba8e9	Şekil: {0}
+73e1804e	Biçim
+a25f7142	Desteklenmeyen dosya biçimi.
+65599055	Piksel biçimi
+74b4aba2	Dosya biçimi
+d799f13c	Proje fotoğrafı eksik.
+ae9f768b	Anlık fotoğraf
+04e0a642	Fransızca
+e495d53b	Français
+ad2a0c06	Geçersiz kesir: '{0}'.
+1c5236be	Tiz frekansı
+b72611cf	Bas frekansı
+8bca47f7	Orta frekans
+4f10a1b7	Soğuk
+f81c6c55	Full HD
+f0ed3a84	Arka plan
+12e43c54	Arka plan (YZ)
+118cbbe7	Bulanık arka plan
+9c24e660	Arka plan ve kişiler
+bc2db144	Arka plan kaldırıldı. Kenarları, rengi ve kareler arası yumuşatmayı Efektler sekmesindeki "Arka planı kaldır (YZ)" efektinde ayarlayın.
+77918f1b	Canlandırılmış GIF
+ca94328a	GPU (DirectML)
+42ecc8fd	GPU ({0})
+05f4821d	GTCRN (ses iyileştirme)
+09c7eebb	Telafi kazancı
+2130a3b5	Genel
+71735e7a	Üretiliyor ({0:0}%)
+5d8883aa	Seslendirme üretiliyor…
+57224ac7	.medmodel paketi üretiliyor…
+ff18f971	Üret ve ekle
+30752705	Altyazı üret
+40836cb5	Altyazı üret ({0})
+0f27b873	Konuşmadan altyazı üret (Portekizce, İngilizce, İspanyolca veya otomatik dil)
+e8c6a28c	YZ ile altyazı üret
+c43ee61f	1080p üzerindeki videolar için proxy'leri otomatik üret
+078f7908	Düzenleme proxy'si üret (540p)
+0ced23a0	YZ modellerini yönet
+91243d08	YZ modellerini yönet…
+0dbd11e2	Modelleri yönet…
+fb1adad4	Döndür
+25982bec	90 derece sağa döndür
+ae770c3a	90 derece sola döndür
+439a14b3	90° ↺ döndür
+9417c083	90° ↻ döndür
+64238dd1	Monitörde döndür
+1ce084c5	Dönüş
+0cb1e3b6	X dönüşü
+0f845589	Y dönüşü
+9616b67f	Glamour
+693abf71	Google MediaPipe Face Mesh V2 (ONNX dışa aktarımı fernandotonon/QtMeshEditor-facemesh-onnx)
+39406071	Aralığa göre derecelendirme: gölgeler (lift), orta tonlar (gamma) ve vurgular (gain).
+4465a37d	Tanecikli
+1e584c73	Geçerli parametreleri seçilen şablona kaydeder
+28c12b90	Dosya yazılıyor
+9f82554b	Kaydet
+e56d0d19	Ekranı kaydet
+7a4e934f	Ekranı kaydet
+55fe7f6c	Ekranı, web kamerayı ve mikrofonu kaydet…
+379c2854	Kayıt
+0b2e5195	Ekran kaydı
+40834843	Kayıt kitaplığa aktarıldı (Kayıtlar kategorisi).
+7e3bf162	Kayıt {0}.mp4
+3425d10a	Kayıtlar
+72fddc2b	Düşük
+4ea5eb8d	Bas
+7b69978c	Grunge
+3ea09c4a	SVG vektör grafiği
+3f3a9f9e	Grafikler
+67a83907	SVG vektör grafikleri
+a8d89df1	SVG vektör grafikleri (*.svg)|*.svg
+c1ecfe00	H.264 (AVC)
+5460bfc9	H.265 (HEVC)
+d868b4b5	Parlak alanlarda ışıltılı hale.
+7975300f	Donanım
+250f78f1	Algılanan donanım
+a9106914	Özet
+3af343f5	Özet (SHA-256)
+bfe2eca4	Yükseklik
+7d074411	Helvetica Neue
+05d6e3fc	Kahraman
+2b8a0ae1	Altıgen
+c4ebc6d4	Yüksek
+a80de96d	Geçmiş
+d605d93a	Spot
+3a786953	Home
+cc616954	Çelik adam
+873b4640	Sinematik çelik adam
+a75d067f	YZ
+a808da00	Konuşma içeren bölümleri ve aralarındaki sessizlikleri tanımlar.
+697131ea	Tanımlayıcı
+fe94b10c	Geçersiz model tanımlayıcısı.
+2e92d7f2	{0} içinde yinelenen tanımlayıcı: {1}.
+7ae9d418	Dil
+32a0cf03	Konuşma dili
+ca20957b	Sistem dili
+c6e452f4	Web sitesinde kullanılabilir diller
+0cd2d9aa	Meu Editor de Vídeos dilleri
+7c97c143	Yüklü diller
+1251dfbe	Windows ile aynı
+43fccb1b	Bu klibin rengini başka bir klibin rengine eşitler (kanal başına ortalama ve kontrast). Renk sekmesindeki "Rengi şununla eşle…" seçeneğini kullanın.
+ffe885ad	Bu klibin rengini ve kontrastını izdeki önceki klibe eşitler (Rengi eşle efekti, Renk sekmesinde ayarlanabilir).
+8fc6b8b6	Görüntü
+57d63eae	PNG görüntüsü (*.png)|*.png|JPEG görüntüsü (*.jpg)|*.jpg
+d19efdb7	Görüntü {0}×{1} boyutuna büyütüldü.
+49b825e0	Kitaplıktan görüntü veya video
+910a780e	Arka plan olarak kullanılan kitaplıktan görüntü veya video
+dfca0b15	Görüntüler
+e521737c	Görüntüler zaten durağandır; klip süresini ayarlayın.
+5eae0cf4	Görüntüler|{0}
+576a2e8c	{0} / {1} içe aktarılıyor
+3d3ec81d	{0} / {1} içe aktarılıyor{2}
+e7f0e6d9	İçe aktar
+00729350	"{0}" içe aktar
+84644aef	Medyayı İçe Aktar
+eadd8245	SRT/VTT içe aktar…
+e9109798	SVG içe aktar…
+2b0c5a91	Görüntü _dizisi içe aktar…
+46fabbb3	SVG vektör grafiği içe aktar
+2a8f3af4	Vektör grafikleri içe aktar
+924d7ac0	Altyazıları içe aktar
+3ec781fc	Altyazıları içe aktar (SRT/VTT)…
+a4121f4d	Altyazıları içe aktar ({0})
+333e7ea3	SRT veya VTT altyazılarını içe aktar
+07c62c93	Medyayı içe aktar
+c56a6f8f	Medyaları içe aktar
+f1375adc	Medyayı içe aktar…
+bb036ae9	Görüntü dizisini içe aktar
+d45c5191	Görüntü dizisini içe aktar — dizideki herhangi bir görüntüyü seçin
+f1a42086	Görüntü dizisini içe aktar…
+6efe6be3	{0} medyayı içe aktar
+0c22d156	Görselleştiriciyi kullanmadan önce kitaplığa bir şarkı (veya sesli bir video) aktarın.
+20abe171	Eğim (aşağı ↔ yukarı)
+ded554c8	Uygulamayla birlikte gelir
+fcd6b084	Uygulamayla birlikte gelir (kaldırılamaz)
+b47523e5	Nötr gri olması gereken rengi seçin; efekt renk sapmasını dengeler.
+60cf6b61	Kullanılamıyor
+651a7b19	Kullanılamıyor — "Modelleri indir…" bölümünden yükleyin
+98cf9ae3	Kullanılamıyor — modeli Araçlar › YZ modelleri bölümünden yükleyin.
+07156da5	Bilgi
+db472496	Medya bilgileri
+9170dd96	Proje bilgileri
+054fae56	Sistem bilgileri
+09b3be7d	Sistem bilgileri…
+72cac06a	Dosya başına en fazla süreyi saniye olarak girin.
+30abc330	Video bit hızını kbps olarak girin.
+4bd5688d	Ses bit hızını kbps olarak girin.
+0542a483	Genişlik ve yüksekliği piksel olarak girin.
+893056f0	Hedef boyutu MB olarak girin.
+e649cc8d	Geçerli bir dosya adı girin.
+af0af913	Geçerli bir proje adı girin (\\ / : * ? " < > | karakterleri olmadan).
+59040892	Medya için bir ad girin.
+258f9890	0,1 ile 600 arasında bir saniye değeri girin, örneğin 2 veya 1,5.
+f51273b7	0,1 ile 16 arasında bir sayı girin, örneğin 0,5 veya 2.
+18174d62	1 ile 100 arasında bir tam sayı girin.
+3f2796ef	Uygulama altyapısı
+85a560bc	İngilizce
+794fd4bd	Dışa aktarmayı başlat
+5eed6dcf	Durdurulan imlecin karesini birkaç saniye tutarak ekler
+663c4a55	Kaydı zaman çizelgesine, imlecin olduğu yere ekler
+bb6066d2	Seslendirme ekle
+00b6829b	Kaplama ekle
+60470949	Başlık ekle
+b7e6dc27	Kayıtlı başlık ekle
+54bd8b93	İşlenmiş sesi ekle
+05a5ec6b	Instagram Feed
+c39fe73b	Kare Instagram Feed
+b19565a5	Instagram Reels
+8ab5dcc9	Instagram Stories
+66846785	Yüklü
+982ab01b	Kullanıcı tarafından yüklendi
+07c8faa0	Kullanıcı tarafından yüklendi (.medmodel paketi)
+6547d1cd	Yüklü
+2f1d9c98	{0} yükleniyor…
+eff4000b	Yükleniyor…
+8e8a1dd4	Yükle
+89423cbc	YZ modeli yükle
+f3024191	YZ modellerini yükle
+03207eaa	Dil modelini yükle
+b0eb1a78	Paketi yükle
+ccbf50f2	İçerik paketini yükle
+d9939134	Model paketini yükle
+a8986614	Paketi yükle…
+0e7b405a	Tümünü yükle
+6fac26ea	Tüm modelleri yükle
+fc9464b2	Yeni bir dil yükle
+21fcc6cd	Kurulum
+b9b10d1f	Kurulum iptal edildi.
+c5e8f6d9	Kurulum iptal edildi. Daha önce indirilenler bir dahaki sefere yeniden kullanılır.
+e2c4812a	Uygulamanın web sitesinde yayımlanan dilleri yükleyin. Her paket yüklenmeden önce doğrulanır.
+670ca421	Metinden konuşmayı kullanmak için espeak-ng paketini yükleyin.
+6b00f1e9	Paketleri Araçlar › İçerik paketleri bölümünden yükleyin. Bir çıkartmaya tıklayarak imlece ekleyin.
+74676510	Bütünlük
+9dbe1a97	Intel
+863a6b27	Intel Quick Sync (GPU)
+02524e47	Yapay zekâ
+613006e0	Yerel yapay zekâ
+22046fdc	Yoğunluk
+caa82c0e	Gürültü azaltma yoğunluğu
+cb905053	Dijital parazit: kaydırılmış şeritler, ayrılmış renkler ve bozuk bloklar.
+652b779e	İnternet ve sosyal ağlar
+7565d946	İnterpolasyon
+387a32d5	Kare interpolasyonu
+3fba8694	Anahtar kare interpolasyonu
+14827c86	İnterpolasyon: {0}
+fd2c5555	Kesildi — devam ettirilebilir
+18409a9f	Kesişim
+0dd41921	Aralık
+d78d2f52	Döngü oynatma aralığı
+939c8811	Otomatik kaydetme aralığı
+b2de3267	Geçersiz aralık: ss:dd:sn:kk biçimini kullanın ve başlangıç bitişten önce olmalı.
+cc837ecf	Özel aralık
+ab3b4b5f	Renkleri ters çevirir.
+3cb1e0d2	Ters çevir
+6f812075	Maskeyi ters çevir
+325dfc37	Başlangıç
+20f6693f	Altyazı başlangıcı
+77521d99	Aralık başlangıcı
+e4b7653b	İmlecin olduğu yerde başlat
+99970c27	Git
+1761779d	Altyazıya git
+ce985e6c	Sona git
+ef49e594	Başa git
+6b1d8e2e	Ses yalıtımı ve gürültü azaltma
+abece812	Sesi yalıt (YZ)
+774ad01f	Sesi yalıt (ses ve ortam ayrı izlerde)
+002ea675	Sesi yalıt (ses ve ortam ayrık)
+e2c82f4a	Sesi YZ ile yalıt
+698a73c2	İtalik
+99698ee6	Bozuk JSON, bilinmeyen yetenek veya eksik zorunlu alan.
+5f468893	Kaydedilecek pencere
+c02f8848	Hayatta kalma oyunu
+831374b6	Kesimleri birleştir
+23235a80	Bu klasörde bu ada sahip bir proje zaten var.
+2b8b9582	Bu klasörde bu ada sahip bir proje zaten var:\n{0}
+85e60104	Bu dosya için kuyrukta zaten bir dışa aktarma var.
+15f36941	İmlecin olduğu yerde zaten bir altyazı var. İmleci boş bir yere taşıyın.
+c6d506f6	Önceki anahtar kare
+ce0ccfad	Kwai
+ca0d6116	3D LUT (*.cube)|*.cube
+439ba23f	3D LUT (.cube)
+3159bb96	Geçersiz LUT
+70041705	1D LUT'lar desteklenmez; 3D LUT (.cube) kullanın.
+798bd3ab	Yıldızlı lagün
+a4fe6526	Dil
+2b2b4ad0	Turuncu
+5d6a22d7	Genişlik
+b11e7ca5	Genişlik (px)
+bea5dcaa	Orta genişlik (Q)
+5024d904	Genişlik ve yükseklik çift sayı olmalıdır (video kodlayıcıların gereksinimi).
+f2aa03f9	Genişlik ve yükseklik çift sayı olmalıdır.
+dae519a0	Piksel cinsinden genişlik
+0848bd4e	En fazla genişlik
+cc9d944e	Piksel cinsinden özel genişlik
+60f89017	Yan
+dee237d3	Yan 1
+8042dd5c	Yan 2
+2746b738	Zaman çizelgesi düzeni
+348e5d7d	Varsayılan düzen
+b387f469	Video düzeni
+58eb9032	Sol
+61154f2a	Altyazı
+8a86d43f	Altyazı izinde, karenin altında koyu bir kutuyla altyazı.
+4c7d57aa	Altyazılar
+626f3120	Altyazılar (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
+0e873426	Altyazılar (YZ) · 
+961d7e4e	Altyazılar (YZ) · {0}
+b18667ee	Otomatik altyazılar
+9ffb6e4e	Videoya gömülü altyazılar
+29adb39c	Altyazılar · 
+680ebc8f	Altyazılar · {0}
+243c07d7	Video ve ses okuma ve dışa aktarma
+68db58fe	Liberation Sans
+42773e53	Serbest bırakma
+976d01c0	Depolama alanını boşaltıp dışa aktarmayı sürdürün; hazır olan bölümler yeniden kullanılacak.
+70dfbb51	Lisans
+2aacdb1b	Model lisansı bulunamadı.
+ff4f0c35	Üçüncü taraf lisansları
+ece5d28b	İmlecin olduğu anda bir şekil anahtarını açıp kapatır (animasyonlu maske)
+02ea4889	Mıknatısı aç/kapat
+dbcd5e7b	Açık
+3b46fb29	Eşik
+04c43e66	Maske eşiği
+d1e84cd3	Sessizlik eşiği
+68b34599	Her dosyanın boyutunu şuna sınırla (MB):
+ea7a85a6	Boyutu sınırla
+cfc84c18	Sınırlamalar
+6c75b95e	Sınır
+6b65694a	Önbellek sınırı
+54d9d017	Önbelleği temizle
+8d25baae	Tamamlananları temizle
+06789515	Kenar rengini temizle
+e6950b45	Doğrusal
+c6d3c6e0	Çizgi
+2bbefc50	Zaman çizelgesi
+250e2c1d	LUT'un {0}. satırında 3 değer olmalı.
+0c81a1c8	İfade satırları
+8a7754af	Tarama çizgileri
+7ac122aa	Kaydırılmış çizgiler
+e19b4ed8	Microsoft Store indirme bağlantısı:
+1df3dbbe	AplicativosIA.Online web sitesindeki indirme bağlantısı:
+a1fdc355	Klip boyunca ekranda yukarı kayan jenerik listesi.
+81411148	Boş
+c2de1da2	Güzellik retuşu ve sanal makyaj için yüzün 478 noktasını (gözler, kaşlar, burun, ağız, çene hattı ve iris) bulur.
+d1e6feab	Her karedeki kişi bulunuyor…
+820467cd	"{0}" konumunu bul
+eab631d5	Medyayı bul
+c0791fa7	Eksik medyayı bul
+65811c7b	Eksik medyayı bul…
+aabd2374	{0} medyayı bul
+bfbbed74	Konumu bul…
+4da4d95e	Konum
+8bcf12dd	Dosyaların doğru görünmesi için konumlarını gösterin. Dosyalar olmadan da devam edebilirsiniz; bu bölümler eksik olarak işaretlenir.
+f1068e39	Logo
+ea2100dc	Günlükler
+a0de5719	Görünüm
+0ca0a504	Hazır görünümler, kirpikler, göz farı, göz kalemi, kaş, ruj, allık, kontur, vurgular, göz rengi ve çiller
+96983038	Elmas
+e85928e2	Parlaklık
+6dca63d8	Parlaklık: {0}
+14b22ec0	Büyüteç
+007e20fe	Büyüteç ve yakınlaştırma
+10ee0862	Işık
+80424101	Dengesiz ışık
+6cbd77be	Yumuşak ışık
+252441a6	Parti ışıkları
+d9096f23	M, izi sessize alır; S (solo) yalnızca solo izleri çalar. Fader'a veya panoramaya çift tıklamak varsayılana döndürür. Ölçerler oynatma sırasında hareket eder.
+16dd74fc	M0,50
+cf875a0d	MANUAL_DO_USUARIO.{0}.md
+ac28b906	MKV (Matroska)
+ece7ffdf	MOV (QuickTime)
+c58b1a43	MPEG-2 (.mpg)
+e4925bc0	MPEG-2 yalnızca 23,976, 24, 25, 29,97, 30, 50, 59,94 veya 60 FPS kabul eder.
+27852896	M_ulticam
+1bcd0099	Macenta
+eb814be3	Ana
+83b2b3ad	Daha fazla ışık, yumuşak gölgeler ve açık renkler.
+00f93752	Koru
+df38600a	Tut (atlama)
+2534315e	Tonu koru
+e407e789	Hız değiştirilirken tonu koru
+4eb0e167	Hızdayken tonu koru
+0ab88c87	Klip hızlandırılıp yavaşlatılırken sesi doğal tutar
+e0836c56	Kullanım kılavuzu
+60165ffd	Kullanım kılavuzu — Meu Editor de Vídeo
+3c64e4a7	Makyaj
+6011bf83	Yüz nokta ağı üzerine uygulanan sanal makyaj (yerel model): hazır görünümler veya her öğe için renk ve yoğunluk.
+68247c27	İşaretçi bulunamadı.
+e4ed4d77	İşaretçi {0}
+e4f95dd5	Vuruşları işaretle
+5a806a7b	Sahneleri işaretle ({0})
+5b1505ea	İç boşluk
+3ea11abe	Nesneyi monitörde işaretleyin (bölgeyi sürükleyin) ve İzle'ye tıklayın. Maskeler ve diğer öğeler onu takip edebilir.
+0d6b52a5	Sakin kahve
+6483cc8f	Ton
+94fcdfab	Ton artı
+8bb7142c	Renk aralığına göre ton, doygunluk ve parlaklık (ör.: yalnızca gökyüzünün mavisi veya yaprakların yeşili).
+c11b9c88	Monitörü büyüt
+03ae90f8	Ses yüksekliğini (EBU R128) ölçer ve sesi hedefe göre ayarlar; tepe değeri −1 dBFS'yi aşmaz
+977ee6ea	Klip boyunca kamera hareketini ölçer ve titremeleri telafi eder
+f6225372	Media Foundation (Windows)
+2dc091b1	Ölçülen: {0} LUFS · kazanç {1} dB
+da2c3fb9	Ölçülen: {0} LUFS · kazanç {1} dB{2}
+0be8593b	Ses yüksekliği ölçülüyor…
+bfea1e6b	Görüntü iyileştiriliyor…
+2044b4f3	Görüntüyü iyileştir (YZ)
+ea46be2a	Görüntüyü iyileştir (2× büyüt)
+dd21499b	Görüntüyü YZ ile iyileştir
+e7097168	Görüntüyü iyileştir: fotoğrafları ayrıntıları yeniden oluşturarak 2× büyütür
+0188164c	Görüntü iyileştirme
+fcd95b14	Bellek
+6fee7bbe	Narenciye anısı
+9dbee951	{0} üzerindeki video belleği {1} (önerilen en az: 4 GB): YZ modelleri CPU'da çalışabilir.
+08dc5795	{0} belleği (önerilen en az: 16 GB): uzun veya 4K projeler yavaş olabilir ve önizleme daha az kare tutar.
+0d93a0a8	Dışa aktarmayı sürdürmek için yeterli bellek yok. Diğer programları kapatın veya çözünürlüğü düşürüp yeniden deneyin.
+10e15be5	Şu anda boş bellek: {0}.
+ba9f942a	Gerekli bellek
+d74ec111	Önizleme kareleri için bellek
+058fcb4f	Kareler için bellek:
+a6d59bff	Yeterli bellek ({0} boş).
+32208589	İleti
+c8b6078a	İletiler
+889b8640	Taze nane
+bae24cf8	Meta Virtual
+c0092693	Monitörün sol yarısı efektsiz ve renk düzeltmesiz
+08dcbbd4	Meu Editor de Vídeo
+fad0236a	Meu Editor de Vídeo — sistem bilgileri
+ac383980	Meu Editor de Vídeos
+b72a9846	Şablonum
+1885c8a7	Öğelerim
+39aa7e5f	Mikrofon
+c7bac469	Microsoft
+412ed2d5	Microsoft Basic
+1064940d	Microsoft Phi-4-mini-instruct, CPU için ONNX int4 sürümü (microsoft/Phi-4-mini-instruct-onnx)
+6f3929ce	Microsoft Phi-4-mini-instruct, DirectML için ONNX int4 sürümü (microsoft/Phi-4-mini-instruct-onnx)
+9837f4cc	Microsoft.Extensions (Hosting, DI, Logging)
+dc1b48bb	Küçük resimler, dalga formları ve proxy'ler
+876ffbf9	Küçük resimler, dalga formları, proxy'ler ve YZ maskeleri yeniden hesaplanmasın diye saklanır. Sınır aşıldığında en uzun süredir kullanılmayan öğeler silinir. Projeler hiçbir zaman silinmez.
+ef9ee12d	Nişangâh
+65d66874	Miks
+3c4dcce4	Ses miksajı
+5e2c614c	Model
+a5ab3212	Şablon
+947a2e03	"{0}" şablonu kaydedildi. Onunla bir proje başlatmak için Dosya › Şablondan yeni proje kullanın.
+a93f5408	'{0}' modeli katalogda yok.
+7c675143	Dışa aktarma şablonu
+e00023c4	Dil modeli (sanal asistan)
+f06001ea	Sanal asistanın yanıtlarını kılavuz bölümlerinden, programın dilinde ve bilgisayardan çıkmadan yazan dil modeli.
+250084d8	Proje şablonu
+b2b3f797	Bilinmeyen bölünmüş ekran şablonu.
+f9154968	YZ modelleri
+92776122	YZ modelleri:
+51f5a88c	YZ modelleri: yüklü değil
+350724c7	YZ modelleri…
+9507d266	Dışa aktarma şablonları
+01108940	Metin şablonları
+608b33b7	Kullanılabilir modeller
+620bf6a8	Yüklü modeller
+db1bcfbe	Değiştirilme tarihi
+6efe5e3c	Mod
+0df1ab9f	Karıştırma modu
+9b19dee8	Karıştırma modu: {0}
+5061f61d	Düzen modu
+1bab2e8f	Aşk çerçevesi
+45190a55	Odak çerçevesi
+8a791f6f	Videonun etrafında çerçeve: düz, neon, gökkuşağı, film, anlık fotoğraf veya bulanık.
+c716c5e7	Monitör 
+6f00156c	Mono
+e7c9cc1e	Tek renkli
+cf65fb76	Canavar
+2b72b31c	Montaj
+1fe85e56	Heyecan dolu yolculuk
+d35d462f	Blok mozaiği.
+a4d93982	Klibi (ve bağlı sesi) sondan başa oynatır
+369101e1	Düzenlemeyi monitörde göster
+a03292a8	{0} ayarlarını göster
+effbe5e6	Klasörde göster
+07e3fd12	Fare imlecini göster
+7019763a	Bölgeyi monitörde göster
+18d61fa3	Ayarları göster/gizle
+8873483d	Motion JPEG
+ddb5468b	Klibi taşı
+eace0ac0	İşaretçiyi taşı
+0e2f3080	Monitörde taşı
+b62c9d74	"{0}" konumuna taşı
+b063a2b4	Aşağı taşı
+971b6d49	Yukarı taşı
+3e9b33ff	Parçayı taşı
+8996824a	Parçayı aşağı taşı
+6985d69c	Parçayı yukarı taşı
+133b5561	{0} klibi taşı
+42967cd9	{0} öğesini aşağı taşı
+0c627066	{0} öğesini yukarı taşı
+768fb9c2	Klibi monitörde taşı, döndür ve boyutlandır
+95b530ba	Hareket {0} kare üzerinden ölçüldü. Kullanılan büyütme: {1}×.
+1599404a	Proje biçimini değiştirir (şu an {0}) ve her video ve resim klibini yeni kareyi kaplayacak şekilde yeniden konumlandırır. 
+d149aeaf	Proje biçimini değiştirir (şu an {0}) ve her video ve resim klibini yeni kareyi kaplayacak şekilde yeniden konumlandırır. Metinler olduğu gibi kalır. Tümü Ctrl+Z ile geri alınabilir.
+6711c37f	Proje boyutunu kırpılan alanın boyutuna değiştirir (orijinal medyanın piksel cinsinden). Dışa aktarma bu boyutlarla yapılır.
+3e0eae00	Sesi değiştir
+0202c3d4	Çoklu kamera
+1577f23f	Çoklu kamera: kamera 1
+7738a0c6	Çoklu kamera: kamera 2
+9588387c	Çoklu kamera: kamera 3
+7f22c681	Çoklu kamera: kamera 4
+13affe77	Çoklu kamera: kamera {0}
+2a21b0bc	Çarp
+b8364050	Daktilo
+8ae77c8d	Maske
+2e273755	Renk maskesi
+7e0113a6	Renk maskesi (yalnızca efektler)
+9cd2818e	Kırpma maskesi
+2a3a147a	Sabit maske
+3b76efd7	Maske {0} öğesini takip eder
+7e32a2d4	Maske {0}
+ecfce37f	Maske: {0}
+ac2cbab5	Maskeler
+d0438263	YZ maskeleri
+3bc02403	Maskeler videolar, resimler ve grafik öğeler için kullanılabilir.
+c3e811b3	Maskeler hazır: oynatma ve dışa aktarma önbelleği kullanır.
+ebe55185	PowerPoint, projektörler ve televizyonlarla en yüksek uyumluluk.
+8cf2f985	Orta tonlar
+73a72cc8	Medya
+0661b8e2	Arka plan medyası
+ea75073f	Üretilen medya bulunamadı.
+5627b3ae	Medya kullanılamıyor
+ef615877	Medya bulunamadı.
+fc5d92ee	Medya kaldırıldı
+18e0b11a	Medyalar
+34f565db	Eksik medyalar
+fbc1ac35	Üretilen medyalar (YZ)
+9ba2e998	Medyalar bulunamadı
+fa504e56	Desteklenen medyalar|
+e5d2c46e	Desteklenen medyalar|{0}|Videolar|{1}|Sesler|{2}|Resimler ve GIF'ler|{3}|Tüm dosyalar|*.*
+5b8c54fd	Çubukları hareket ettiren müzik (zaman çizelgesinde olmalı):
+52a2b4d2	NVIDIA NVENC (GPU)
+56564f14	Kuyrukta
+b523facc	Otomatik kalitede, bilgisayar kare hızına yetişemediğinde oynatma sırasında çözünürlük de düşürülür.
+8b9685fd	Eklenecek bir şey yok.
+dcd1d522	Ad
+8f15aa6f	Burun · inceltme
+602f8c0e	Seslendirme
+3143f1d7	Seslendirme - {0}.wav
+418bb50c	Seslendirme eklendi ({0} sn).
+d6acb6d5	Doğal
+4f45a05b	Negatif
+0466381b	Kalın
+496a53a0	Yok
+14382145	Yok (sabit maske)
+70fcce83	Dosya seçilmedi
+5eb230ec	Bölmek için imleçte klip yok.
+3b97a221	Donanım video kodlayıcısı yok: dışa aktarma işlemci kullanır ve daha yavaş olur.
+185a199f	Bu codec için kullanılabilir kodlayıcı yok.
+d0a15b1b	Bu bilgisayarda {0} için kullanılabilir kodlayıcı yok. Başka bir codec veya biçim seçin.
+1327273b	Efekt yok. Efektler listedeki sırayla birleşir; sırayı değiştirmek için okları kullanın.
+dae7a601	Ek dil yüklü değil.
+f3c6218c	Web sitesinde yeni dil yok.
+803d8783	Eklenecek yeni işaretçi yok.
+654fc003	Yüklü şablon yok. Proje › Şablon olarak kaydet ile bir proje kaydedin veya Araçlar › İçerik paketleri bölümünden bir paket yükleyin.
+b0bdf35c	Açık proje yok.
+c4d27f4e	Hiçbir kare çözülemedi: dosya bozuk görünüyor.
+afe2cac2	Bu ayarlarla sessizlik bulunamadı.
+54699d00	Konuşmalar arasında uzun sessizlik yok.
+5093fe1d	Çoklamalanacak bölüm yok.
+330b2927	Kaldırılacak bölüm yok.
+e368a5cc	Yok
+0d466a9a	Hiçbir vuruş video kliplerinin içine düşmüyor.
+0c7cb81d	Hiçbir vuruş seçili kliplerin içine düşmüyor.
+4f89c7f2	Vuruş bulunamadı. Hassasiyeti artırın.
+0013df89	Renk düzeltmesi yok. "Renk ayarları" ile başlayın; değerlendirmek için "Öncesi/sonrası karşılaştır" seçeneğini kullanın.
+d7b97f67	Eksik medyaların hiçbiri bu klasörde bulunamadı.
+f2aaed18	Kuyrukta dışa aktarma yok.
+8f74af45	Klipte konuşma algılanmadı; hiçbir şey kaldırılmadı.
+eb805d69	Bu klip çalarken konuşma bulunamadı.
+12e36b26	Klipte tanınan konuşma yok.
+ff8088b1	Bu ekranda açık pencere yok.
+707f35de	Dosya seçiciyi göstermek için açık pencere yok.
+0cbf53af	Sınırlama bulunamadı.
+c84d88c5	Sahne değişimi bulunamadı.
+c420cee5	Aramayla eşleşen medya yok.
+fb245260	İçe aktarılmış medya yok.
+86abe398	İçe aktarılmış medya yok. Dosya veya klasörleri buraya sürükleyin ya da "Medya içe aktar" seçeneğini kullanın.
+38e9c65b	Klipte kişi bulunamadı.
+77ba5003	Altyazı parçası yok. Bir SRT/VTT dosyası içe aktarın veya bir parça oluşturun.
+ab173dd7	Ses bulunamadı. espeak-ng paketini kurun (örneğin, sudo apt install espeak-ng).
+dadf3082	Ses bulunamadı. Windows Ayarları › Saat ve dil › Konuşma bölümünden ses yükleyin.
+618484e2	Neon
+1234d9b2	Mavi neon
+c4c2de01	Pembe neon
+9882a84f	Kar
+de26c2fc	Keskinlik
+363e04e9	Noir
+e8845dce	Gece
+1d300479	Amaro Gece
+24b89d20	Hefe Gece
+98c25576	Kaotik karnaval gecesi
+e141e107	Kuantum nabız gecesi
+20c652da	Sessiz karlı gece
+b9233f41	Şehirde karanlık gece
+50869006	Ad
+74db3158	Ad Soyad
+f5350d7d	Ad Soyad:
+546462a5	Ad Soyad\nUnvan veya açıklama
+e3272a97	Kategori adı (ör.: Röportajlar, Müzikler, Logolar):
+9330387d	Parça adı
+8e7b4b1a	'{0}' için dosya adı geçersiz veya tekrarlanmış: {1}.
+2069ecd0	'{0}' için dosya adı geçersiz.
+0fb7d072	Geçersiz ses adı: 
+696fe461	Geçersiz ses adı: {0}
+4dc131b3	Dosya adı
+003602ab	Birleşik klip adı
+91a4e4d1	İşaretçi adı
+c2440898	Şablon adı
+7688a23b	Şablon adı:
+abfb4b30	Proje adı
+4b845e0a	Başlık adı
+8b765514	Ad ve unvan sol alt köşede, kutu ve vurgu çubuğuyla.
+a7248eeb	Normal
+feb6cfe3	Normalleştir
+30df7956	Ses yüksekliğini normalleştir
+81d47037	Sesi normalleştir ({0} LUFS)
+e42550cc	Noto Sans
+f94cbdab	Gece
+2ec797fe	Yeni sohbet
+7b8168f3	Yeni altyazı
+5c8c4760	Yeni parça
+93496ca9	Yeni altyazı parçası
+9c73bac4	Yeni sürüm mevcut
+fed4a5b0	_Şablondan yeni…
+7dd3ac25	Şablondan yeni
+c7079ce8	Şablondan yeni…
+9b29bed0	Yeni biçim
+2e822378	Yeni arka plan
+23cfedf4	Kütüphanedeki yeni ad (özgün dosya değiştirilmez):
+c260f7a0	Yeni proje
+c35ea397	Yeni proje…
+f06da6b5	Yeni izleme
+9bc947e5	Hayır
+7150b8ac	Ölçeği takip etme
+143d7159	Algılanmadı
+992ff84a	Bulunamadı
+adac886e	Bu konuyu kılavuzda bulamadım. Farklı kelimelerle sorun; örneğin menü veya özellik adını kullanın.
+cb3a8443	Dizi bulunamadı: sırayla numaralandırılmış en az 2 resim gerekir (ör.: kare_0001.png, kare_0002.png).
+c61dc132	"{0}" açılamadı.
+fce04ab7	Video analiz edilemedi: {0}
+c11a24cc	{0} öğesi {1} adresinden indirilemedi: {2} {3}
+5304eae0	Resim kodlanamadı.
+c6d42e7a	Tamamlanamadı
+f6995716	Tamamlanamadı: {0}
+11284106	{0} sorgulanamadı: {1} İnternet bağlantınızı kontrol edip yeniden deneyin.
+b6c3a204	Yazı tipi kopyalanamadı: {0}
+bbebac15	Çizim yüzeyi oluşturulamadı.
+4c2d09e3	İşaretçiler oluşturulamadı.
+f1010a79	Ekran boyutu belirlenemedi (xrandr veya xdpyinfo kurun).
+113cb8d4	Ekran boyutu belirlenemedi.
+07770c0f	Algılanamadı: 
+f8e5eec2	Algılanamadı: {0}
+01590d5a	İki ses arasında ortak bir bölüm bulunamadı.
+1ab28fa2	Silip birleştirilemedi: "{0}" parçasında bir klip kaldırılan bölümün bir kısmını kaplıyor. "Sil ve boşluğu kapat" seçeneğini kullanın.
+9e094b4b	Metinden konuşmaya çalıştırılamadı: 
+13a5597e	Metinden konuşmaya çalıştırılamadı: {0}
+507f50c1	Dışa aktarılamadı
+4bb04799	Yanıt üretilemedi: {0}
+1a339743	Altyazılar "{0}" konumuna yazılamadı: {1}
+c5b052a0	Çıktı dosyası yazılamadı (izin yok veya başka bir program kullanıyor):\n{0}
+d093eaf9	Dosya yazılamadı: {0}
+1d546d89	Paket yazılamadı: 
+75bb54dc	Paket yazılamadı: {0}
+ac483d96	Dosyanın süresi belirlenemedi.
+4a091d4d	İçe aktarılamadı: 
+a944c0bd	İçe aktarılamadı: {0}
+33207c67	Kayıt başlatılamadı.
+ad8df3a5	Seslendirme zaman çizelgesine eklenemedi.
+820e8fc1	İşlenmiş ses eklenemedi.
+d1de969e	{0} yüklenemedi: {1}
+4990e6de	Belgeler okunamadı.
+0ed39f0c	Resim okunamadı.
+7a6e273d	Dosya okunamadı: 
+2b8a2ca2	Dosya okunamadı: {0}
+dbf57416	Model kataloğu okunamadı: 
+b6105c3d	Model kataloğu okunamadı: {0}
+400d96d0	İlk kare okunamadı.
+a07187e6	Klibin kareleri okunamadı.
+f3569683	Sesler listelenemedi: 
+23b11dab	Sesler listelenemedi: {0}
+adb7270d	Aygıtlar listelenemedi.
+db1bd3e9	Aygıtlar listelenemedi: 
+ca4a03a9	Aygıtlar listelenemedi: {0}
+ebf2cda6	"{0}" penceresi bulunamadı.
+7e3e9d65	Klip taşınamadı.
+97bf24fe	Resim hazırlanamadı.
+e2d9aa0e	Sessizlikler kaldırılamadı.
+949b190c	{0} kaldırılamadı: {1}
+f9eb55d0	Kaldırılamadı: {0}
+e718e93f	Resim kaydedilemedi
+1aebdf67	Proje şuraya kaydedilemedi:\n{0}\nÖnceki dosya korundu.
+6969fe0b	"{0}" kullanılamadı: {1}
+3ba121ec	Seçilen klasör kullanılamadı: {0}
+4f3d2b8c	Üretilmedi
+313aad8d	Üretilmedi (bu çözünürlük için önerilir)
+ae81b336	İmleçte {0}. kamera yok ({1} kamera var).
+26d01672	Bu müzikle birlikte çalan video veya resim klibi yok.
+3791f5fd	Şu konumda dışa aktarmayı tamamlamak için disk alanı yetersiz:\n{0}\n
+de5a9a6b	Şu konumda dışa aktarmayı tamamlamak için disk alanı yetersiz:\n{0}\nAlan açıp dışa aktarmaya devam edin; hazır bölümler yeniden kullanılacak.
+5e2fa470	Projeyi kaydetmek için disk alanı yetersiz. Alan açıp yeniden deneyin. 
+9a87121f	Projeyi kaydetmek için disk alanı yetersiz. Alan açıp yeniden deneyin. Önceki dosya korundu.
+09456467	Zaman çizelgesinde altyazı yok.
+5d537a71	Dizide altyazı yok; altyazı dosyası oluşturulmadı.
+d1a14ef8	{0} biçiminden kayıtlı bir geçiş yok.
+b631ad1e	Analiz edilecek kullanılabilir medya kütüphanede yok.
+2562cdf7	Dışa aktarılacak bir şey yok: dizi (veya seçilen aralık) boş.
+da3b0c44	Bununla birlikte çalan başka bir sesli klip yok. Seslendirmeyi veya konuşmayı başka bir parçaya koyup yeniden deneyin.
+540143aa	Referans olarak kullanılacak başka bir video veya resim klibi yok.
+5f1f5525	"{0}" için uyumlu bir parça yok.
+cd9ab984	Ses parçası yok. Zaman çizelgesine bir ses parçası ekleyin.
+74449404	Bu noktada birleştirilecek bir kesim yok.
+2ac059b4	Ekranı kaydetmek için grafik oturumu (DISPLAY değişkeni) yok.
+aa919d0d	Yüklü değil
+bb372cbd	Kaydetme
+7cb9296c	Denetlenmedi
+14d3347b	Proje paketlenemiyor: "{0}" medyası bulunamadı. Kaydetmeden önce konumunu bulun.
+26b772fe	Dışa aktarılamıyor: aşağıdaki medyalar bulunamadı. Konumlarını bulup yeniden deneyin.\n• 
+736429b4	Dışa aktarılamıyor: aşağıdaki medyalar bulunamadı. Konumlarını bulup yeniden deneyin.\n• {0}
+54365087	Taze sis
+0521b46d	Taze sis ilkbahar
+612d1094	Mor sis
+7eb24a73	Seviyeler
+1d777006	Video _yakınlaştırma düzeyi
+76ed2629	Video yakınlaştırma düzeyi
+9d9ef9d6	Sağ toplam seviye
+92705f24	Sol toplam seviye
+56ec9cd7	Çubuk sayısı
+f45e2e4b	Geçersiz sayı
+6b02665c	FFmpeg paketin yan verilerini ayıramadı.
+c88fc5d7	FFmpeg uygulama klasöründe bulunamadı. Programı yeniden yükleyin.
+38a5658f	ONNX Runtime bu sistemde kullanılamıyor; buna bağlı YZ özellikleri burada çalışmaz.
+701b2f70	WAV dosyasında ses verisi yok.
+0c0043fb	Windows'ta yüklü metinden konuşmaya sesi yok.
+b84ba1f1	Uygulama henüz başlamadı.
+c5d32e65	'{0}' model dosyası bozuk: SHA-256 özeti veya boyutu manifestoyla eşleşmiyor.
+ba20b1c3	SVG dosyası okunamadı.
+388cf37f	Önceki dosya korundu.
+91bece2a	İndirilen dosya kataloğun SHA-256 özetiyle eşleşmediği için atıldı: kaynak dosyayı değiştirmiş olabilir. 
+36a3af30	İndirilen dosya kataloğun SHA-256 özetiyle eşleşmediği için atıldı: kaynak dosyayı değiştirmiş olabilir. Uygulamayı güncelleyin veya modeli bir .medmodel paketiyle yükleyin.
+5eeb522d	'{0}' dosyası kataloğla eşleşmiyor (boyut veya SHA-256 farklı).
+de085fc7	Manifestoda belirtilen '{0}' belgelendirme dosyası pakette yok.
+31da6402	Manifestoda belirtilen '{0}' lisans dosyası pakette yok.
+edca4a4b	Proje dosyası bulunamadı:\n{0}
+390aeaee	Üretilen ses dosyası geçerli bir WAV değil.
+f7f4837b	Bu klibin dosyası bulunamadı. Medyayı yeniden bağlayıp deneyin.
+03ef44a2	Manifestoda belirtilen '{0}' model dosyası pakette yok.
+af546587	Model dosyası bozuk: SHA-256 özeti manifestoyla eşleşmiyor.
+831e1b98	Model dosyası bozuk: boyut manifestoyla eşleşmiyor.
+064a2689	Dosya bozuk ve çözülemedi.
+41a07328	Dosya bozuk veya eksik ve okunamadı.
+c46d4cbb	Dosya başka bir program tarafından kullanılıyor:\n{0}
+ef91a6e4	Dosya boş.
+cc7b20f3	Dışa aktarılan dosya son denetimi geçemedi:\n{0}\n\nAyrıntı: {1}
+7e42d8e8	Dosya daha büyük olacak. Devam etmek istiyor musunuz?
+2d3e2cdb	Dosya zaten var:\n{0}\n\nÜzerine yazmak istiyor musunuz?
+cd16bc71	Dosya geçerli altyazı içermiyor.
+b0d199f4	Dosya bir başlık içermiyor.
+bd45d76a	Dosya video, resim veya ses içermiyor.
+6d2b1ab0	Dosya bulunamadı.
+127bcf16	Dosyada içe aktarılacak altyazı yok.
+71079f9c	Dosya geçerli bir model paketi (.medmodel) değil.
+4d695638	Dosya geçerli bir paket değil (.medpack veya .zip).
+0c29e643	Dosya geçerli bir Meu Editor de Vídeos projesi değil veya bozuk:\n{0}
+0f4fda81	Dosya geçerli bir .cube LUT değil.
+c714b525	Dosya bozuk olabilir. Bir yedek kopyayı açmayı deneyin.
+7fb8a58b	{0} dosyası manifest.json ile eşleşmiyor (SHA-256 farklı).
+f29ee457	{0} dosyası manifest.json içinde listelenmiyor.
+fb428ba2	WAV'daki 'data' bölümü 'fmt'den önce geldi.
+c8d122f9	Önbellek zaten sınır içinde.
+c85c9bc6	Manifestodaki '{0}' alanı paketin kök dizinindeki bir dosyanın adı olmalı.
+28cee05d	Model kataloğu hatalı biçimlendirilmiş: 
+11a76f48	Model kataloğu hatalı biçimlendirilmiş: {0}
+354b7cc2	Model kataloğu uygulama klasöründe bulunamadı.
+d43a5efa	Katalog '{0}' modelini tekrarlıyor.
+ffabf7a5	Klip sessiz; normalleştirilecek bir şey yok.
+f0fd80f0	Klip, zaman çizelgesinin başlangıcından önce başlayamaz.
+f664370c	Klip "{0}" parçasına yerleştirilemez.
+5f4e661e	Klip medyadan uzun olamaz.
+7d0bb3f3	Klipte resim yok.
+a42ec6eb	Klipte kırpma yok. Kırpma bölümünde Sol, Üst, Sağ veya Alt değerini ayarlayıp yeniden deneyin.
+3e403e71	Klipte ses yok.
+f7d38b21	Klip birleşik bir klip değil.
+633366cb	Klip bir metin değil.
+05688f74	Hareket analizi için klipte en az iki kare olmalı.
+2df5e7ae	"{0}" codec'i desteklenmiyor.
+df4bc13a	{0} codec'i {1} biçiminde kullanılamaz.
+b1cd5de2	"{0}" kodlayıcısı dışa aktarma sırasında başarısız oldu.\n\nAyrıntı: {1}
+cd2b4486	Ekran kartının video kodlayıcısı ("{0}") başarısız oldu. 
+5ab644ff	Ekran kartının video kodlayıcısı ("{0}") başarısız oldu. Yazılım kodlayıcısıyla ("Kodlayıcı: yazılım" seçeneği) yeniden deneyin.
+328503cc	{0} kodlayıcısı başarısız oldu; {1} kullanıldı.
+8a443a3b	Paketteki dil kodu beklenen değil.
+5e1b8a06	Bitiş, başlangıçtan sonra olmalı.
+fbb8559b	Seçilen biçim saydamlığı (alfa kanalı) desteklemiyor.
+aa38493c	Arka plan (kişiyi kaldırır)
+12e7df83	Klavye kancası zamanında başlamadı.
+ea469185	Klavye kancası başlar başlamaz sonlandı.
+60893c2c	Manifestonun kimliği projeninkiyle eşleşmiyor.
+1bfac570	Model kimliği geçersiz ('{0}'): 2 ila 64 küçük harf, rakam, '.', '_' veya '-' kullanın; harf veya rakamla başlamalı.
+fdd6c021	Aralık, parçadaki başka bir klibin üzerine biniyor.
+0ccce9d9	Sınır negatif olamaz.
+deced5ef	Paketin manifest.json dosyası geçersiz.
+9735831f	manifest.json, paketinde bulunmayan {0} dosyasını listeliyor.
+b567b4b9	manifest.json strings.tsv dosyasını listelemiyor.
+192d2b9f	Model manifestosu geçersiz: {0}
+3cb5f362	Manifesto '{0}' dosyasını tekrarlıyor.
+e510a658	'{0}' işaretçisi negatif bir zamanda.
+df16032c	Medya motoru (FFmpeg) yüklenemedi. Uygulamayı yeniden yükleyin.\n\nAyrıntı: {0}
+68686e27	Konuşma algılama modeli yüklü değil.
+d18eb8af	Sanal asistanın dil modeli yüklü değil.
+c463002e	Resim iyileştirme modeli yüklü değil.
+1cf81317	Ses iyileştirme modeli yüklü değil.
+88df6d33	Konuşma tanıma modeli yüklü değil.
+4f323156	Kişi bölümleme modeli yüklü değil.
+9ddd13ca	Proje adı dosya adlarında izin verilmeyen karakterler içeriyor.
+2e57fd1e	Proje adı boş bırakılamaz.
+2eecd702	Ad şu karakterleri içeremez: \\ / : * ? " < > |
+8ba35013	Tekrar sayısı 1 ile 100 arasında olmalı.
+e6ff10b9	Paket yinelenen girişler içeriyor ('{0}').
+476362c1	Paket geçersiz bir dosya yolu içeriyor ('{0}'). Yükleme iptal edildi.
+2f7492c8	Dil paketi boş veya çok fazla dosya içeriyor.
+8c160a8c	Dil paketi çok büyük.
+878fe81e	Paket çıkarıldı, ancak dil okunamadı.
+5281dcd3	Paketin kökünde manifest.json dosyası yok.
+6508758a	Paket dil adını belirtmiyor.
+e1b7eed8	Pakette çıkartma, başlık veya şablon yok (klasörler figurinhas, titulos ve modelos).
+d3a7bf01	Pakette manifest.json ve strings.tsv yok.
+8850b688	Paket izin verilmeyen bir dosya içeriyor: {0}
+1f5d94a9	Paket, bu programın anlayamadığı daha yeni bir biçim kullanıyor. Meu Editor de Vídeos'u güncelleyin.
+90053151	Paket çok büyük (sınır 1 GB, dosya başına 200 MB).
+ff9823f3	Metinden konuşma programı çok uzun sürdü ve durduruldu.
+2df64e60	"{0}" projesi {1} tarihli otomatik kayıttan kurtarıldı.\n\n
+4db7a6aa	"{0}" projesi {1} tarihli otomatik kayıttan kurtarıldı.\n\nKurtarılan değişiklikleri korumak için projeyi kaydedin.
+cd2b0e42	"{0}" projesi düzgün kapatılmadı. {1:g} tarihli bir otomatik kayıt var.\n\n
+ca34b469	"{0}" projesi düzgün kapatılmadı. {1:g} tarihli bir otomatik kayıt var.\n\nŞimdi kurtarmak istiyor musunuz? Hayır derseniz kopya saklanır ve bir dahaki sefere yeniden sunulur.
+fcf5e5a1	Proje tutarsız veriler içeriyor:\n• 
+63b910bf	Proje tutarsız veriler içeriyor:\n• {0}
+b428cf3d	Proje {0} biçiminden {1} biçimine dönüştürüldü. Kaydederken özgünün bir yedek kopyası oluşturuldu.
+03d32210	Proje zaten {0}:{1} ({2}×{3}) biçiminde ve videolar kareyi ortalanmış olarak zaten kaplıyor. Değiştirilecek bir şey yok.\n\n
+32f42d5f	Proje zaten {0}:{1} ({2}×{3}) biçiminde ve videolar kareyi ortalanmış olarak zaten kaplıyor. Değiştirilecek bir şey yok.\n\nVideo kenarlarını kırpmak için Video sekmesindeki Kırpma'yı kullanın. Başka bir biçim için 9:16, 1:1 veya 4:5 seçin.
+79629b91	Proje zaten bu kırpmanın boyutunda.
+5e954ab7	Projede hiçbir dizi yok.
+29cd5809	Projenin bir adı olmalı.
+3e99f0eb	Şablon olması için proje kaydedilmiş olmalı. Şimdi kaydedilsin mi?
+6e1a4683	Proje {0} biçimini kullanıyor; bu sürümün biçiminden ({1}) daha yeni. 
+45d6d43a	Proje {0} biçimini kullanıyor; bu sürümün biçiminden ({1}) daha yeni. Bilinmeyen özellikler yok sayılır ve kaydederken kaybolabilir.
+7e3782a2	Ne kaydedilecek
+a33c279d	Kırpma videonun hiçbir bölümünü görünür bırakmıyor.
+b9c0bcfe	Sunucu modele beklenenden fazla veri gönderdi.
+0582b669	Sürüm hizmeti {0} ({1}) yanıtı verdi.
+b9d11d9a	Web sitesi henüz hiçbir dil paketi yayımlamadı.
+323b686e	Web sitesi dilleri listelerken {0} ({1}) yanıtı verdi.
+779aaedb	Hedef boyut sıfırdan büyük olmalı.
+3ecfb7a9	Metinden konuşma bu bilgisayarda kullanılamıyor.
+5a8806e9	Metinden konuşma ses üretmedi.
+267f7232	Başlık bozuk veya uyumsuz bir sürümden.
+a502658d	{0} uygulama klasöründe bulunamadı.
+1098b2ba	Ses mono, stereo veya 5.1 olmalı.
+f1bfb891	Proje sesi mono, stereo veya 5.1 olmalı.
+7ed5bb1c	{0} sesi {1} biçiminde kullanılamaz.
+e947ab9a	ONNX Runtime
+4ec416b1	DirectML ile ONNX Runtime
+8cdd8b73	Beklenmeyen bir hata oluştu. Teknik ayrıntılar günlüğe kaydedildi.
+20207fa0	Önceki eşleşme
+0f9df0fd	Parçayı gizle
+6a616597	"{0}" parçasını gizle
+7482e206	Balıkgözü
+cf44c902	Gözler · büyüt
+33f565ca	Dalga
+7da4cacd	Dalga
+212b6b7b	Opaklık
+0783a361	'{0}' parçasındaki bir klipte geçersiz opaklık.
+01bafbf8	OpenAI Whisper large-v3-turbo, ggerganov/whisper.cpp kaynağından GGML biçimi, nicemlenmiş (q5_0)
+f557fb0c	OpenCV / OpenCvSharp4
+adc96e39	Opus
+7b9afa8b	Kaynak
+06caa2d8	Dosyalar oluşturuldu, ancak içe aktarılamadı: 
+5b35d758	Dosyalar oluşturuldu, ancak içe aktarılamadı: {0}
+86156f83	Klipler zaten senkronize.
+daa319da	Klipler bir geçiş için çok kısa.
+96f7d901	Jeneriklar klip boyunca alttan üste kayar: daha yavaş kaydırmak için klibi uzatın.
+75385f91	Kullanılabilir diller: {0}.
+b7944505	Uyumlu modeller {0} kullanacak; gerekirse otomatik olarak CPU'ya geçecek.
+18b1ed4f	Modeller yalnızca bu bilgisayarda çalışır. Hiçbir dosya, ses ya da video internete gönderilmez; internet yalnızca siz istediğinizde, "Modelleri indir…" seçeneğiyle modelleri indirmek için kullanılır.
+65c492ea	Modeller yalnızca bu bilgisayarda çalışır; hiçbir şey internete gönderilmez. Bunları Araçlar › Yapay zeka modelleri bölümünden yönetin.
+581b58f9	Modeller yalnızca CPU kullanacak.
+416da133	Paketler daha önce indirilmiş; hiçbir şey indirilmeyecek.
+9ea4187c	Metinler olduğu gibi kalır. Her şey Ctrl+Z ile geri alınabilir.
+a4484ae1	Parçalar klibin tamamını kaplıyor; geriye hiçbir şey kalmazdı.
+ab8ecea6	Dönüşü her 0,25 s'de ±5° salınır ve özgün konumunda biter.
+e0fc542a	Siyah Altın
+37f2fd07	Diğer hız
+0e6dd87b	Diğer…
+29d12a26	Elektrikli Koyun
+57ff5ff1	PCM (sıkıştırmasız)
+52157c00	İçerik paketi (*.medpack)|*.medpack
+587f165b	Model paketi (*.medmodel)|*.medmodel
+a17a83d9	Meu Editor de Vídeo tarafından oluşturulan paket (Araçlar › Yapay zeka modelleri › Modelleri indir). Kopyalanabilir ve
+f45c2722	Paket yüklendi
+67c013aa	Paket bulunamadı.
+3cbfc485	Paketler
+4e7db727	İçerik paketleri
+c6d545bf	İçerik paketleri (*.medpack;*.zip)|*.medpack;*.zip
+0f317606	İçerik paketleri…
+8a8b5ccd	Yüklü paketler
+3493d15f	Paketler çıkartmaları (Grafik öğeler), başlıkları (Metinler) ve proje şablonlarını (Dosya › Şablondan yeni) içerir. 
+e5110962	Paketler çıkartmaları (Grafik öğeler), başlıkları (Metinler) ve proje şablonlarını (Dosya › Şablondan yeni) içerir. Bir paket, figurinhas, titulos e modelos klasörlerini içeren bir .medpack (ZIP) dosyasıdır. Her şey bu bilgisayarda kalır.
+b643bd60	Varsayılan
+0758c00e	Varsayılan
+a80390cb	Page Down
+6412aa45	Page Up
+cb76bf5d	Tel Palyaçosu
+a6d2c75c	Kaydırma (sol/sağ)
+508943cb	Parça kaydırma
+d0abad7f	Sağa kaydır
+afe1d5b6	Sola kaydır
+2e4dbbf9	Aşağı kaydır
+89446027	Yukarı kaydır
+26ee6bc2	Kaydırma {0}
+6d14108b	Eski kağıt
+cc751dd6	Kişiyi takip etmek için Araçlar › Yapay zeka modelleri bölümünden arka plan kaldırma modelini yükleyin.
+6dd2c42d	Kırpmayı uygulamak için klip döndürülmemiş olmalı. Dönüşü (ve 3B dönüşü) sıfırlayın ve tekrar deneyin.
+94944ce3	Kırpmayı uygulamak için klipte konum ya da ölçek anahtar kareleri olmamalı. Bunları kaldırın ve tekrar deneyin.
+8e55a42b	Videonun kenarlarını kırpmak için Video sekmesindeki Kırpma'yı kullanın. Başka bir biçim için 9:16, 1:1 ya da 4:5 seçin.
+1e1ee72e	Programdan daha iyi yararlanmanız için lütfen aşağıdaki alanlara tercihlerinizi doldurarak bana yardımcı olun.
+7f0ef377	Kesimi iyileştirmek için Kenarları iyileştir efektini uygulayın (Efektler sekmesi).
+a08a4981	Doğal dilde yanıtlar için {0} modelini ({1}) yükleyin. Bu bilgisayarda çalışır; o olmadan asistan kılavuz bölümlerini gösterir.
+36f71ab3	Senkronize etmek için klibin zaman çizelgesinin başlangıcından önce başlaması gerekir. Referansı uzaklaştırın ve tekrar deneyin.
+d36c5e50	Durdur
+0c60e5be	Ekran kaydını durdur
+a8677adf	Yanıtı durdur
+1ecb28b9	Kapatmadan önce kaydı durdurun.
+e80ce2af	Parsec
+e2d23b3c	Parçacıklar
+518e4791	Klasör
+6beafca2	Dışa aktarma klasörü
+288f2e4c	Hedef klasör
+69e07560	Önbellek klasörü
+df3425a3	Proje klasörü
+e58dce23	Projeler klasörü
+4f753a42	Varsayılan dışa aktarma klasörü
+3012f1c0	Varsayılan projeler klasörü
+c95d98b6	Varsayılan klasörler
+81682906	Asgari duraklama
+93430dd7	Konuşma olmayan asgari duraklama
+ad874ae7	Duraklat (Boşluk)
+826b1832	Yumuşak cilt, daha az çizgi ve torbalanma; yüz, göz, burun, ağız ve kaş ayarları
+36608fb2	Cilt · aydınlatma
+0dbae901	Cilt · yumuşatma
+57b8fe10	Düşünülüyor…
+00d551e6	Profil
+ed437c03	Diego Mendes Rodrigues'in LinkedIn profili
+cce6f32e	Renk profili
+e98fbfc2	Codec profili
+d6a7cb8d	Asistana soru
+07ef34b8	Önerilen sorular
+6b288621	Programın herhangi bir özelliği ya da video düzenleme hakkında sorun. Örneğin:
+59b77dbd	İzin reddedildi
+82c8717c	Panjur
+53d5198d	Panjurlar
+399810b4	Özel
+4290938e	Özel
+56f78534	Ara…
+1aa0b2d7	Kişi
+bd86e359	Kişi (YZ) {0}
+9ad24dec	Kişi {0} kare boyunca izlendi. Öğeleri Kompozisyon sekmesinde bağlayın.
+92569ec3	Phi-4-mini-instruct (sanal asistan)
+38438ea4	Phi-4-mini-instruct (sanal asistan, CPU)
+78dfd4d7	Pinterest
+66b92506	Yanıp sönme
+178e7d0d	Pikselleştir
+92c59180	Bozuk pikseller
+2d450a5f	Ekran kartı
+27d3c9f6	Ekran kartı (Media Foundation dahil)
+2ffcc172	'{0}' için geçersiz platform: '{1}'. {2} kullanın.
+d3321ea3	Toz
+2c7f3388	Çokgen
+a34aa6be	Köşe/kenar
+049d36d6	Dayanak noktası
+8ab186bd	Dikey dayanak noktası
+f67a21a5	Yüz noktaları (güzellik retuşu ve makyaj)
+489dc71c	Portugu
+98b01b89	Portekizce
+d4ada8ec	Portekizce
+25c0623b	Portekizce (Brezilya)
+a442dc64	Portekizce (Portekiz)
+c777cba8	Konum
+1298e512	Konum X
+b394f92c	Konum Y
+5b2beec5	Web kamerası konumu
+9835016e	Ekran üzerindeki web kamerası konumu
+37b584ab	Zaman çizelgesindeki konum
+b1f1f069	Klip içindeki konum
+f9250d2c	Konum, ölçek, döndürme, opaklık ve anahtar kareler Video sekmesinde.
+a1f0ebf7	Posterleştir
+b7e6c1d7	{0} ({1}) üzerinde boş alan az: {2}. Proxy'ler, önbellek ve dışa aktarmalar için alan gerekir.
+5df1b0a8	Sicilya Çayırı
+041295fb	Bilinmeyen animasyon ön ayarı: '{0}'.
+54b991fe	Renk ön ayarı: {0}
+2e32a32c	Oluşturucusu olmayan ön ayar: '{0}'.
+c98b709b	Ön ayarlar
+2d5cc50b	Renk ön ayarları
+3a0df3c5	Kareyi doldur
+a833a2ff	Kareyi doldur
+9c1e3034	Dolgu
+e1603818	Hazırlanıyor
+d2b92596	Hazırlanıyor…
+ef42bcf4	Ayrıntıları koru
+803b8572	Kılavuzda aramak için Ctrl+F tuşlarına basın.
+bdf1d163	Siyah beyaz
+8778d1c1	Çevresi siyah beyaz
+094ce26d	Sert siyah beyaz, derin gölgelerle.
+680417c6	Yükseltilmiş siyahlar ve yumuşak renkler, eski film görünümü.
+984edb7d	İlkbahar
+2bb2d843	Gizlilik
+5ee1a93f	Yapılandırma sorunları
+a5ba8caf	Tüm kareleri işler ve maskeleri önbellekte saklar: oynatma ve dışa aktarma daha hızlı olur.
+438effd7	İşlemci
+81ff0504	{0} mantıksal çekirdekli işlemci: dışa aktarma, transkripsiyon ve analizler daha yavaş olur.
+c6b8e501	Bilinmeyen işlemci
+75cd5d41	Kamera ve mikrofonlar aranıyor…
+af29197a	Diğer parçalarda konuşma aranıyor…
+e013582b	Sahne değişimleri aranıyor…
+82490d77	Medya aranıyor
+f6bfbe13	Sessizlikler aranıyor…
+35f42480	Klasörde ara
+9f50ebd5	Klasörde ara…
+9f9fef77	Bu klasörde eksik medyaları ara (alt klasörler dahil)
+aa5675a3	Kılavuzda ara
+f69a95e3	Klasöre göz at
+15c60c96	Dışa aktarma klasörüne göz at
+8380d244	Hedef klasöre göz at
+8a0ab8d5	Projeler klasörüne göz at
+e2083844	Göz at…
+d265dad7	Derinlik
+f5d0af32	Program Manager
+e6948c7a	YZ ilerlemesi
+2e4e5331	Analiz ilerlemesi
+21c8d0d0	Dışa aktarma ilerlemesi
+3f37c218	İçe aktarma ilerlemesi
+84fb8a36	Kurulum ilerlemesi
+4c7877d7	Proje
+0e96564b	Proje (*.med)|*.med
+97d1f7a4	Bu bilgisayarda 4K proje: önizleme düşürülmüş çözünürlükte çalışır ve proxy kullanılması önerilir.
+95f91ae8	Meu Editor de Vídeo projesi (*.med)|*.med
+3d9ce1b0	Proje kurtarıldı
+df82e183	Proje {0}×{1} ({2} {3}) olarak yeniden çerçevelendi.
+398f4b60	Proje: {0} × {1}, {2:0.###} FPS · süre {3}
+05009c10	Projeler
+59347891	Hazır (540p, önizlemede kullanılır)
+d81dfbac	Hazır · {0} {1}
+3d237e76	En boy oranı
+fc5de4d7	Görünümün en boy oranı
+05b337f9	Proje en boy oranı ({0})
+d0287f66	Özgün en boy oranı
+3deb3228	Animasyonlanamayan özellik: {0}
+ecaf3589	Özellikler
+29c43497	Proxy'ler
+a68ee416	Proxy
+dd39c51b	Düzenleme proxy'si
+1827b2f4	540p düzenleme proxy'si (yalnızca önizlemede kullanılır)
+f9ae06ca	Proxy başarısız
+f3a0b56a	Proxy sırada
+198d80fd	Proxy {0:0}%
+45f182aa	Önizleme
+758dcd0f	Tam ekran önizleme
+2fe966af	Sonraki
+1b310d90	Sonraki eşleşme
+69e0d3f0	Sonraki kesim
+4619e6f0	Sonraki anahtar kare
+52db6cdf	Sonraki kare
+cebcf0ea	Dikey paylaşım
+c4146628	Zıplama
+5987374c	Nabız
+ab48d386	Her yarım saniyede en fazla +%8 ölçek nabzı, saniyede bir döngü.
+7cf1238c	Parti Nabzı
+129cd069	Kentsel Nabız
+f8515210	Önceki kare
+0ed26265	Kodlayıcıdan farklı boyutta kare.
+aeff7dfe	Önizleme karesi
+b869a1eb	San Francisco Karesi
+ad136596	Boyutları olmayan kare.
+638d754c	Kare {0:N0} / {1:N0}
+00cd80cc	Saniyedeki kare sayısı
+d18d4ec5	Bloğun hangi kısmı Y konumunda durur (Video sekmesi). Altta yeni satırlar yukarı doğru büyür.
+31213b1e	Dışa aktarmak için hangi kalite kullanılmalı?
+36b77757	Qualcomm
+2525f3c6	Kalite 
+387e968c	Sabit kalite
+a855e974	Oynatma kalitesi
+8f9711cf	Varsayılan önizleme kalitesi
+61af0557	Varsayılan kalite:
+62a2eccd	Kalite otomatik olarak {0} seviyesine düşürüldü: bilgisayar oynatmaya yetişemedi.
+ad10b62e	Kalite {0}
+f6c8473d	Kalite: {0:0} (düşük = daha iyi; 18–23 önerilir)
+865599f5	Klipten sonra kaç tekrar yapılsın?
+c98e55fb	Yanmış
+179e051c	Sıcak
+bc314f33	Zıplatma
+59560dab	QuickTime Animation
+d0db601b	Yarıçap
+59704d7a	Işık ışınları
+60f92f6f	Yırtık
+ea74fffe	İzleme
+62609ef1	Takip edilecek izleme
+f7514da1	Kamera izleme
+1e60492a	Kamera izleme: {0}
+1e5e1bb5	Hareket izleme
+b4689945	Maske tarafından takip edilen izleme
+da1525a1	İzleme {0}
+68714cde	İzleme, sabitleme ve maskeler
+df4ca6e8	İzlemeler
+99c2a78a	Hareket izleniyor…
+67b47953	İzle
+4479a267	Kafayı izle
+772bee3a	Hareketi izle
+3c994d1d	Hareketi izle ({0} kare)
+1edad40a	Vücudu izle
+d4a3d974	Kişiyi izle
+824f6bec	Kişiyi izle (YZ)
+3bf6fd57	Kişiyi YZ ile izle
+07cf1cc3	İzle {0}
+892112df	Tarçın İzi
+3725b723	Servi İzi
+de98cdf6	Konum, ölçek veya döndürme anahtar karelerle animasyonlandığında hareket izi
+ac3e35fc	Oran
+9793a5a3	Vurgular
+1e866939	Detayları güçlendirir (keskinleştirme maskesi).
+51ed74e8	Rec. 2020
+c15ffc8e	Rec. 709 (video için standart)
+ce7b87d4	Full HD projeler için önerilir: önizleme {0}, hazır kareler için {1} MB
+1abf216d	Full HD projeler için önerilir: {0} önizleme, hazır kareler için {1} MB{2}
+494a569b	Konuşma tanıma (otomatik altyazılar)
+b2b73bb5	Altyazılar için konuşma tanıma
+b659da7f	Kırp
+33efa939	Kırpma
+b59eb5ff	Projeyi kurtar
+1305406c	Kaynak
+f0cda431	YZ özellikleri
+5dfeb2fb	Bilinmeyen özellikler yok sayılır ve kaydederken kaybolabilir.
+c755de94	Editör özellikleri
+fd609e59	Model özellikleri
+9889fca2	Özellikler: arka planı kaldırma ya da değiştirme, otomatik altyazılar, sesi ayırma, gürültü azaltma, sahne algılama, sessizlikleri kaldırma, kişiyi izleme ve görüntüyü iyileştirme. Yalnızca "Arka planı kaldır" yüklü gelir; diğer modeller yönetici üzerinden yüklenir.
+c54fabd9	Sıfırla
+21538449	Eğriyi sıfırla
+26a6efca	Eğri {0} sıfırla
+37a0a489	Dönüşümü sıfırla
+dc55af2c	Değerleri sıfırla
+1212c7f2	{0} sıfırla
+25f54698	Girdap
+dad8d9fb	Monitörde yeniden boyutlandır
+7ce6ecfa	Model indirilirken çok fazla yönlendirme.
+74f8a58e	Sürekli fısıltıyı ve arka plan gürültüsünü azaltır (fan, klima).
+d35c8a94	Ton sayısını azaltır.
+4ba77551	Gürültü azaltılıyor…
+76791ad9	Gürültüyü azalt
+4ba40cf2	Gürültüyü azalt (YZ)
+d97ce7ae	Gürültüyü YZ ile azalt
+6044853c	Ayarlanabilir şiddetle gürültü azaltma
+6ea914ef	Azaltma
+2a26d4b1	Gürültü azaltma
+94ad0fd2	Video gürültü azaltma
+72587b60	Konuşma sırasında ses azaltma
+00e6066c	Yeniden çerçeveleniyor…
+455fbf86	Yeniden çerçevele
+294088f9	360° yeniden çerçevele
+5c08e459	Otomatik yeniden çerçeveleme
+c9d2565f	Otomatik yeniden çerçeveleme…
+c354d10e	Klibi yeniden çerçevele
+8bd535e8	{0}:{1} oranına yeniden çerçevele
+7b659c9c	Yinele
+189406ff	Yinele (Ctrl+Y)
+398dbf76	Yinele: {0} (Ctrl+Y)
+e70460ad	Kenarları iyileştir
+be89bad2	Lens parlaması
+9c34b3cd	Yerel teknik günlük
+e9e0cbd8	Yeniden yükle
+75b6dc2a	Saat
+bd50c325	Remote Display
+f25c2a9f	Klibin ses animasyonunu kaldırır
+a2d635f9	Rengi kaldırır, biraz daha fazla kontrastla.
+cf1ef0f5	Rengi kaldırır.
+d9633a68	Konum, ölçek, döndürme ve opaklık animasyonlarını kaldırır.
+92e5d43d	Yeşil, mavi ya da başka bir renk arka planı kaldırır (RF112–RF118).
+a3037dc7	Kaldır
+8fe35595	"{0}" projeden kaldırılsın mı?\n\nÖzgün dosya silinmeyecek.
+f7ca4a2d	"{0}" kaldırılsın mı? Buna bağlı özellikler kullanılamaz hale gelir.
+c9b70322	{0} animasyonunu kaldır
+a689d5fe	Azaltmayı kaldır
+659a054f	Kategoriyi kaldır
+451fd00a	Hız eğrisini kaldır
+59edc3f0	Sıradan kaldır
+208d6759	Projeden kaldır
+aee6ac44	Efekti kaldır
+ebff964d	Sabitlemeyi kaldır
+8317d524	Anahtar şekli kaldır
+9a74cc03	Arka planı kaldır
+b2984529	Arka planı kaldır (YZ)
+1dd99ff6	Arka planı YZ ile kaldır
+4c124771	İtalik kaldır
+032a18e6	Anahtar kareyi kaldır
+7a8f424d	Bu anda {0} anahtar karesini kaldır
+223d4815	Altyazıyı kaldır
+e1914583	İşaretçiyi kaldır
+bf1976de	Modeli kaldır
+4b277df4	Maskeyi kaldır
+19a414f6	Medyayı kaldır
+c42d7a7e	Kalın kaldır
+a5d76ce6	{0} dilini kaldır
+eb0db893	"{0}" paketi bu bilgisayardan kaldırılsın mı? Çıkartmalarını kullanan projeler içe aktarılmış kopyalarını korur.
+63dc024a	Paketi kaldır
+abd7c83a	İzlemeyi kaldır
+7792337a	Renk yansımasını kaldır
+53a6ae34	Sessizlikleri kaldır
+51948b7a	Altı çizili kaldır
+20069d00	Geçişi kaldır
+289477e3	Bölümleri kaldır
+031bc0e2	Konuşma olmayan bölümleri kaldır
+ce16f759	Konuşma olmayan bölümleri YZ ile kaldır
+2a2d375c	Parçayı kaldır
+fe183a44	{0} kaldır
+f595a550	{0} {1} kaldır
+98b8ca4f	{0} {1} kaldır (YZ)
+3d6450e5	İşleniyor
+ca93daeb	Dışa aktarma sırasını arka planda işle
+2eeaa206	Arka planda işle
+75887a79	Arka planda işle (dışa aktarırken düzenlemeye devam et)
+ea44d3e6	İşleme
+1fc7eefa	İşaretçiyi yeniden adlandır
+d6399374	İşaretçiyi yeniden adlandır…
+910b85d5	Medyayı yeniden adlandır
+d7ba6b22	Medyayı "{0}" olarak yeniden adlandır
+b2b9b581	Projeyi yeniden adlandır
+5b078c47	Parçayı yeniden adlandır
+ba30f96d	Parçayı yeniden adlandır…
+4b01bca3	Yeniden adlandır…
+11deac2c	Efektleri yeniden sırala
+10dcbba1	Ses efektlerini yeniden sırala
+c77828a1	Maskeleri yeniden sırala
+ff34aa43	Klibi hemen ardından tekrarlar
+1bc887aa	Seçili kliplerin bölümünü tekrarlar; seçim yoksa tüm diziyi.
+2313f437	Videoyu yan yana ya da aynalı birkaç karede tekrarlar.
+77cc60ba	Bölümü tekrarla
+89ee5557	Bölümü {0}× tekrarla
+49ddd1cb	Tekrarlar
+86ae2870	Sesin gecikmeli tekrarları.
+35e011ce	Oynat (Boşluk)
+a495ed65	Oynat / duraklat
+46d1e868	Ters oynat
+21dd9981	Normal oynat
+d6daab90	Oynat/Duraklat
+fb8c80e2	Oynatma
+742773f3	Çözünürlük
+ab6ca17a	Önizleme çözünürlüğü
+cd883163	Proje çözünürlüğü ve kare hızı; tüm parametreleri serbestçe ayarlayın.
+34db3a15	Kılavuza dayanarak internet olmadan yanıtlar.
+9b94de36	Varsayılan şablonları geri yükle
+3d1dd24d	Monitörü geri yükle
+ae9f4b28	Varsayılana dön
+6e236e55	Şablon varsayılanına dön
+21049745	Tümünü geri yükle
+8db954de	Tüm varsayılan şablonları geri yükle
+b4fc57a4	Tüm varsayılanları geri yükle
+f29d8f09	Retuş
+58967e70	Retuş › Güzellik: cilt, mimik çizgileri, göz altı torbaları, yüz, gözler, burun, ağız ve kaşlar
+8481719d	Retuş › Makyaj: görünümler, kirpikler, göz farı, göz kalemi, kaşlar, ruj, allık, kontur, aydınlatma, göz rengi ve çiller
+112917dc	Retuş: güzellik
+bcefb06d	Retuş: makyaj
+a97a2f58	Retuş: {0}
+6304c501	Devam et
+8253f604	Dışa aktarmaya devam et
+f9801bb3	Yüz nokta ağıyla yüz retuşu (yerel model): cildi yumuşatır ve aydınlatır, mimik çizgilerini ve göz altı torbalarını azaltır; yüz, göz, burun, ağız ve kaş ayarları yapar.
+b1ec1e0a	Geri sar
+d10e481f	Retro
+0ff11311	Dikdörtgen
+22d5f75c	Yuvarlatılmış dikdörtgen
+502b2af6	Klibin başında videoyu ortaya çıkarır: solma, perde, iris, sinema çubukları, bulanıklık, yakınlaştırma, flaş…
+dfdb85c3	Yankı
+883361d5	Right
+1cbafdcf	Robot
+9ab0d1ea	Renk çarkı
+e9963f73	Renk çarkı: {0}
+9c0f9b45	Renk çarkları
+762ab498	Renk çarkları: {0}
+9353deae	Zaman çizelgesinin yatay kaydırması
+3bc3567a	Romantik
+46e58e97	Pembemsi
+a172f3db	Pembe Aşk
+a8bf82e2	Yüz (kafa)
+97615d97	Yüz · inceltme
+ae0506ab	Döndürme
+57a73ede	Mor
+f0005f9e	Çiçekli allık
+2e7c388d	Film greni.
+d547c308	_Cetvel
+4cc178d3	Cetvel
+49a11f80	Zaman cetveli
+8857e42a	SAPI kullanılamıyor.
+023910a6	SDL3 bir ses aygıtını açamadı: 
+23896bc5	SDL3 bir ses aygıtını açamadı: {0}
+01fe02bf	SDL3 sesi başlatamadı: 
+393abf95	SDL3 sesi başlatamadı: {0}
+30f9d184	'{0}' için geçersiz SHA-256 ({1}).
+b2b13af1	'{0}' için geçersiz SHA-256.
+d6a4f4dc	SVT-AV1 (yazılım)
+478a0bf8	SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}
+f8afdd8d	Görüntüyü elde tutulan bir kamera gibi sallar; güç ve ritim ayarlanabilir.
+94f6b18b	Zıplama (pop)
+cd57d86d	Otomatik kaydetme
+aef7cd5b	Kaydet
+50fc99c9	_Farklı kaydet…
+7368658c	Değişiklikleri kaydet
+5fee64c3	Şablondaki değişiklikleri kaydet
+836775bf	Tercihleri kaydet
+4fa1f152	Farklı kaydet
+2ac18b26	Şablon olarak _kaydet…
+97c7861a	Şablon olarak kaydet
+a31bca92	Şablon olarak kaydet…
+9a7d2d6d	Yeni şablon olarak kaydet
+233b170f	Yeni olarak kaydet…
+f9f64ce9	Başlık olarak kaydet
+cb5b463b	Farklı kaydet…
+aa846485	Ayarları kaydet
+2eed6249	Yeni projeyi şu adla kaydet
+0bcac467	Projeyi farklı kaydet
+a35b27c8	Metni başlık olarak kaydet…
+841e268c	Seçili metni başlık olarak kaydet
+9ed52789	Seçili metni başlık olarak kaydet…
+200f67c8	Başlığı kaydet
+3cf0f322	Kurtarma kopyasını otomatik olarak kaydet
+8295bfb6	Kurtarılan değişiklikleri korumak için projeyi kaydedin.
+7cdb7ed8	Çiller
+e18cbc44	Doygunluk
+e7480ffb	Ses doygunluğu.
+ddb5a44a	Çıkış
+f2b7aa54	Önizleme ses çıkışı
+bd44d5e0	Kademeli çıkış
+c86bc40d	İnsan bölütleme (arka planı kaldır, kişiyi izle)
+96c4069d	Segoe UI
+a22df4a4	Bölgeyi, işaretlendiği kareden başlayarak klibin tamamı boyunca takip eder
+87eae1d4	Takip et
+3eb96537	Hareketi takip et
+aeccaa09	Hareketi takip et
+c02993f6	İzlemeyi takip et
+3e3a300d	{0} takip et
+268c417e	Kaydırılacak saniye
+5821979a	Saniye; negatif değer altyazıları daha erken gösterir
+71a2cb59	_Tümünü seç
+6dc56b9d	Tümünü seç
+2d48ee32	Gruplamak için en az iki klip seçin.
+6f62c475	Bağlamak için en az iki klip seçin.
+f117b512	En az bir klip seçin.
+0f648cfe	Aynı olaya ait iki ses klibini seçin (Ctrl+tıklama). En üstteki parçadaki klip yerinde kalır; diğeri taşınır.
+3e44a0e4	Aynı olaya ait iki ses klibini seçin (ör.: kamera ve kayıt cihazı). En üstteki parçadaki klip yerinde kalır; diğeri taşınır.
+407a3e87	Birleşik klip için klipleri seçin.
+24461b9c	En az iki video veya görüntü klibi seçin.
+aef8d6e3	Bir klip seçin
+2b6ce560	Bir birleşik klip seçin.
+d7acb076	Efekt uygulamak ve rengi düzeltmek için zaman çizelgesinde bir video veya görüntü klibi seçin.
+dcc81347	Dönüşümü, anahtar kareleri, hızı ve geçişleri düzenlemek için zaman çizelgesinde bir video veya görüntü klibi seçin.
+33c23156	Zaman çizelgesinde bir video veya görüntü klibi seçin.
+3be475e0	Kırpmayı uygulamak için bir video veya görüntü klibi seçin.
+9101f57d	Kırpmak ve yakınlaştırmak için bir video veya görüntü klibi seçin.
+e612ee70	Bir video veya görüntü klibi seçin.
+b6937e77	Kareyi dondurmak için bir video klibi seçin.
+6ed8deff	Maskeleri, izlemeyi ve sabitlemeyi kullanmak için zaman çizelgesinde bir video, görüntü, metin veya grafik öğe klibi seçin.
+e98708b0	Bir video klibi seçin.
+5e295043	Ses seviyesini, efektleri ve loudness değerini ayarlamak için zaman çizelgesinde bir ses klibi (veya bağlı sesi olan bir video) seçin.
+623f2504	Zaman çizelgesinde bir ses klibi (veya bağlı sesi olan bir video) seçin.
+d5b35acf	Zaman çizelgesinde bir klip seçin ve özelliklerdeki YZ sekmesini açın. Her şey bu bilgisayarda işlenir.
+9b7db2e8	Zaman çizelgesinde bir klip seçin ve bir öğeye çift tıklayın (veya Uygula'yı kullanın).
+77f7e80e	Özelliklerini düzenlemek için zaman çizelgesinde bir klip seçin.
+1eacd2c6	Yapay zeka özelliklerini kullanmak için zaman çizelgesinde bir klip seçin (bu bilgisayarda işlenir).
+aa3a6b36	Zaman çizelgesinde bir metin seçin.
+9eb75f87	Zaman çizelgesinde bir metin, başlık, jenerik, alt şerit veya altyazı seçin. Yeni bir tane oluşturmak için kütüphanedeki Metinler bölümünü kullanın.
+77fbdf0b	Bilgileri görmek için kütüphanede bir medya seçin.
+1f2d5796	Animasyon yok
+ccad7dc6	Kategorisiz
+c466c139	Bundan önce bitişik bir klip yoksa geçiş bir giriştir: klibi alttaki parçaların üzerinde ortaya çıkarır.
+623e74ba	Donanım video kod çözme yok: yüksek çözünürlüklü videolar için proxy kullanın.
+769f6a0a	Model yok: renk karşılaştırması kullanır (daha az doğru)
+f43c3023	Model yok: kareler arasında renk karşılaştırması kullanır (daha az doğru). Daha iyi sonuç için sahne modelini yükleyin.
+0da0de24	Adsız
+104056ac	Erişim izni yok:\n{0}
+ca55db2c	Kameyi kullanma izniniz yok. Kullanıcınızı "video" grubuna ekleyin ve oturumu yeniden açın.
+3ec071bd	Ayrılmış ekran kartı yok: efektler ve YZ daha yavaş çalışır, önizleme düşük çözünürlükte gösterilir.
+751aa842	Gürültüsüz (YZ)
+9469c655	Başlıksız
+ba5d2abf	Panoda içerik yok.
+142c1048	Ses yok
+c76fa9d1	Hassasiyet
+16deab74	Vuruş hassasiyeti
+e7c1098a	Sahne hassasiyeti
+0e66ef4d	Kişiyi yerel bir bölütleme modeliyle arka plandan ayırır ve arka planı saydam yapar, renklendirir, bulanıklaştırır ya da başka bir görüntü/videoyla değiştirir (RF102–RF109).
+c7ef9804	Sesi diğer seslerden ayırır ve arka plan gürültüsünü azaltır.
+1b907390	Sesi diğer seslerden ayırıyor…
+ede479b1	Altyazı oluştururken konuşmayı sessizliklerden ayır (konuşulmayan bölümlerde uydurma metni azaltır)
+9791c58f	Dizi
+453b0ca2	Görüntü dizisi
+4cf809fc	Uyumsuz dizi.
+f95c7cec	Tüm dizi
+d70702a9	Dizi projede bulunamadı.
+d8a45bbe	Dizi bulunamadı.
+a432f80d	Ana dizi
+233187da	Çalılıkta Serenat
+2d670dbf	Serilog
+b47459a4	{0} resmi kaynaklardan indirilecek (huggingface.co ve github.com).
+65a38c35	Şu sırayla yüklenecek:\n{0}\n\n{1}\nHiçbir veriniz gönderilmez. Devam edilsin mi?
+d06fea30	Ok
+172b8b49	Metniniz burada
+64e1842b	Ayar bölümleri
+2e544a29	Shift
+6a042715	Shift+Delete
+2573bb36	Shift+F1
+8604a075	Shift+Left
+2d81cc7b	Shift+Right
+7db76b4c	Shift+Z
+d5eef8ad	Sierra
+d9eb530f	Orijinal sesi sessize al
+5da2091e	Parçayı sessize al
+a02d9202	"{0}" parçasını sessize al
+1375d7b5	{0} sessize al
+4485c795	Silero VAD 5
+9735f192	Sessizlikler
+9313455e	Evet
+31157b16	Evet ({0})
+2a153ba8	Evet, ama bu sistem yalnızca CPU kullanır
+1dd24ca2	Basit
+8666ae09	Bir odanın ortamını simüle eder.
+878cedb6	Zayıf sinyal
+b552a7df	Senkronize edildi: {0} sn kaydırıldı (güven {1}).
+87628281	Senkronize et
+91f4c48a	Sese göre senkronize et
+ee77dd94	Kırmızı Senfoni
+6975441d	Desteklenen işletim sistemleri: {0}.
+cf7d46de	Durum
+a0ffe381	Slaytlar
+60fbc8a7	Alttan yukarı, özgün konumuna kadar çıkar.
+c6fab07f	Kaşlar
+da88ad51	Kaşlar · kaldır
+97a0fa09	Hakkında
+28c195e3	Meu Editor de Vídeo hakkında
+8c661457	Üst üste bindir
+eeaea3b8	Üst üste bindirme
+054d9088	Bir kameranın, telefonun, nişangahın, gece görüşünün, dürbünün veya güvenlik kamerasının ekranını üst üste bindirir.
+9c2ace19	Yazılım (en uyumlu)
+d76b2abd	GPL-3.0-or-later ile lisanslanmış özgür yazılım (GNU General Public License, sürüm 3 veya sonrası). 
+ba309e78	GPL-3.0-or-later ile lisanslanmış özgür yazılım (GNU General Public License, sürüm 3 veya sonrası). Programı bu lisansın koşulları altında kullanabilir, inceleyebilir, değiştirebilir ve yeniden dağıtabilirsiniz; program garantisiz dağıtılır.
+af5855be	Software\\Meu Editor de Vídeo
+15b49896	Parça solo
+0e50c296	Solo {0}
+7677bcb8	Solo: yalnızca solo parçaları dinle
+fd58de69	Bırak
+7c8b936e	İzlemeden çıkar
+f0e8a4bf	İçe aktarmak için bırakın
+1c50785c	Eski telefon veya radyo sesi (dar bant).
+dc0761c7	Topla
+ffe53031	Gölge
+a9e12e61	Göz farı
+0f823152	Düşen gölge
+b63068f3	Gölgeler
+58eda3a6	Mavimsi gölgeler ve turuncu vurgular (teal & orange).
+9ca02d14	Sinematik Karanlık
+6ec59632	Yalnızca CPU
+20eac5aa	Space
+e8c62d33	Yumuşak
+b2d4d83b	Yumuşak (giriş ve çıkış)
+97d2111d	Yumuşaklık
+11cdc5f9	Geçiş yumuşaklığı
+2483bc5d	Az ışıkta çekilmiş kayıtların karıncalanmasını azaltır, kenarları korur.
+5e3ddc33	Yumuşat
+dac230c4	Kenarı yumuşat
+3d407cd9	Kenarları yumuşat
+d5515f4f	Kareler arası yumuşatma
+495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
+8c02a511	SubRip (.srt)
+57e96679	Alttan yukarı çık
+5224efb1	Maskeyi yukarı taşı
+6b104bc1	Altı çizili
+ce8f5d96	Dosyayı değiştir
+306dd9dc	Çıkar
+7d1e43f1	Kir
+178a4311	İçindekiler
+2003ea55	Teknik destek
+00e2a93d	Klibin başında saydamdan belirir, sonunda kaybolur.
+268bb9fe	Belirme ve kaybolma
+d1122bc8	Yüksek kontrastlı gerilim
+5e9eaa7e	Svg.Skia / SkiaSharp / HarfBuzzSharp
+97578a67	Swin2SR hafif 2×
+6725e7bb	Sistem
+175f9366	Yaklaşık {0} boş disk alanı gerekiyor 
+f3ab48cd	Modelleri indirmek ve paketlemek için yaklaşık {0} boş disk alanı gerekiyor, ancak {1} var.
+f36d6efc	Sepya
+cede683f	Yalnızca metin klipleri başlığa dönüştürülebilir.
+7ee2f064	Yalnızca 16 bit PCM WAV desteklenir.
+e1ff7057	T  {0}
+8c1b2d47	T  {0}…
+4ef7b9ca	Eski TV
+21bed0ea	Boyut
+3681e640	Hedef boyut (MB)
+a50c4359	FFT boyutu 2'nin kuvveti olmalıdır.
+9e6b6789	Oda boyutu
+0ad16ce4	Alan boyutu
+6295da7b	{0}. satırda geçersiz LUT boyutu.
+7e2b0832	Blok boyutu
+a811c9b4	'{0}' için geçersiz boyut ({1}).
+c10e2d3d	'{0}' için geçersiz boyut.
+cdb3bf8d	Alt şerit
+ecd8cf20	Alt şerit (lower third)
+d2ce481a	Siyah şerit
+5a56637c	Sabit bit hızı (CBR)
+5a21f8f7	Örnekleme hızı
+a0fddddc	Bilinmeyen örnekleme hızı.
+ffd495bc	Geçersiz örnekleme hızı.
+b27ca00f	Bit hızı
+152bf9ec	Video bit hızı (kbps)
+8f978747	Video bit hızı (kbps)
+911cdb53	Ses bit hızı (kbps)
+6ef27c6b	Ses bit hızı (kbps)
+1d1b1318	Kare hızı
+c55fd7cd	Kesirli kare hızı kesir olarak yazılmalıdır (ör.: "30000/1001").
+97099a8f	Geçersiz kare hızı: "{0}".
+78f1677d	Kare hızı boş.
+f3a14d10	Değişken bit hızı (VBR)
+2d31efc9	Ekran
+3ad25f2d	Kaydedilecek ekran
+cdd35dea	Tam ekran
+8998ed98	Tam ekran (F11)
+e6cd0bd5	Bölünmüş ekran
+db13f609	Tüm ekran
+3dea091f	Ekran {0} (ana) — {1} × {2}
+3e6a2a3d	Ekran {0} — {1} × {2}
+7dde99b5	Telefon / radyo
+d5df3708	Tema
+46757bac	Sıcaklık
+1880b1b3	Süre: {0}
+9e2ffdc1	Zamanlayıcı
+724b8eaf	Eğilimler
+c307b025	Yazılım kodlayıcısıyla yeniden deneyin ("Kodlayıcı: yazılım" seçeneği).
+6df3d666	Metin
+55a407f1	Metin (Enter satır sonu ekler)
+01007cb9	Metin 1
+03900a2b	Seslendirilecek metin
+3d345c85	Altyazı metni
+0d089536	Yumuşak gölgeli kalın metin; kademeli olarak belirir ve kaybolur.
+0dfff1df	Metinden konuşmaya
+15deb25f	Metinden konuşmaya…
+dba3d15a	Düz metin
+835dc419	Metinler
+b426f76d	Metinler yalnızca metin veya altyazı parçalarına eklenebilir.
+1feb7033	Aşınmış doku: çizikler, toz, eski kağıt, kir veya yanmış kenarlar.
+3868d284	Tür
+9e753333	Tüm kategoriler
+f2a404ee	Tüm medyalar proje dosyasının (.med) içine kopyalanacak; bu dosya başka bir bilgisayara taşınabilir.\n\n
+aaaa1558	Tüm medyalar proje dosyasının (.med) içine kopyalanacak; bu dosya başka bir bilgisayara taşınabilir.\n\nDosya daha büyük olacak. Devam etmek istiyor musunuz?
+3010760c	Tüm ekranlar
+6b90a5ae	Tüm dosyalar|*.*
+791b5a92	Tolerans
+81f3bf42	Ton
+50daaf94	Ton hıza göre değişir
+31f18c36	Eski ton.
+ff780827	Tomáš Souček / TransNetV2 (ONNX dışa aktarımı elya5/transnetv2)
+91993891	Ton (yeşil/macenta)
+e13f2454	Temiz, mavimsi tonlar.
+61889fa9	Gün batımı tonları.
+e757c88e	Orta tonlar
+a8621da1	Üst
+4bc31cf0	Blok üstü
+680101ba	Altın Tost
+c9b3c382	Toplam
+10c36c9b	Böyle bir iş yok.
+73ca49f9	TransNetV2 (sahne algılama)
+6fc9581d	Ses kaydındaki konuşmayı (Portekizce ve diğer dillerde) yüksek doğrulukla otomatik olarak yazıya dökerek altyazı oluşturur.
+c62f017a	Konuşma yazıya dökülüyor…
+3257ba09	360° (eşdikdörtgen) videoyu normal bir görünüme dönüştürür: kameranın nereye baktığını ve görüş alanını seçin. Kamerayı hareket ettirmek için anahtar karelerle canlandırın.
+b3dc418d	Dönüşüm
+076c68a9	Geçiş
+298eb9ed	Giriş geçişi
+05104eb4	Geçişler
+1c163cbc	Görüntü geçişleri yalnızca görsel parçalara uygulanır.
+0e733e44	Saydam
+b2ef043b	Saydam (alttaki parçaları gösterir)
+e046bcea	Saydamlık
+58397e06	Kaldırılan arka planın saydamlığı
+e9e86c21	Geçersiz işleme aralığı.
+1da54087	Eksik aralık: {0}
+c2e14f61	Titrek
+2791248f	Parça
+3ee84c6e	Efekt parçası
+b16877fc	Görüntü parçası
+9ef688e1	Altyazı parçası
+98374ac0	Altyazı parçası
+9f54018c	Metin parçası
+25065ec1	Video parçası
+afb4371a	Ses parçası
+233d94a9	Parça bulunamadı.
+d3d62cc2	Parçada altyazı yok. Ekle'yi kullanın.
+5346e9c6	Parçalar
+f2b66c0c	Zaman çizelgesi parçaları
+c5c2ad6d	Üçgen
+8bf6d35e	LUT değiştir
+cd409788	Arka planı değiştir (YZ)
+ac950bd2	Görselleştirici müziğini değiştir
+7084320b	Yumuşak turkuaz
+4c08a5d5	Başlık
+ddbb6686	"{0}" başlığı Öğelerim'e kaydedildi.
+4810863b	Ortada büyük başlık; yakınlaşarak girer.
+a559e5d2	Kaydedilmiş başlıklar
+26204b02	USR-{0}
+b2d639ee	Bir paket, figurinhas, titulos ve modelos klasörlerini içeren bir .medpack (ZIP) dosyasıdır. Her şey bu bilgisayarda kalır.
+c29337f0	Dondurulmuş bir kare ters oynatılamaz.
+64dee0dc	Dondurulmuş bir karenin hız eğrisi yoktur.
+2576a6be	Bu projedeki bir LUT ağdaki başka bir bilgisayarda bulunuyor ve proje internetten geldiği için kapatıldı. Projenin kaynağına güveniyorsanız efekti Özellikler panelinden açın.
+a83f2382	Sanal bir kamera kişinin başını veya vücudunu takip eder (yerel bölütleme modeli): otomatik kesme, sallanma ve bulanık arka plan.
+e2226fad	Klibin tamamı boyunca tam bir tur (360°).
+82c40983	Bilinmeyen giriş biçimi
+55490a4b	Up
+c628bd83	UpdateTrackCommand yalnızca parça özelliklerini değiştirebilir.
+820eaa6a	Kullan
+635c4024	GPU kullan
+af1b8596	Video kod çözme ve kodlama için ekran kartını kullan
+00e05d1d	Proje çözünürlüğünü kullan
+352e1bb6	Önizlemede proxy kullan (büyük videolar daha hafif olur; dışa aktarma her zaman özgün dosyayı kullanır)
+f070c3ff	Varsa önizlemede proxy kullan
+d3078cc6	Yalnızca CPU kullan
+5aecb57a	HH:MM:SS:KK biçimini kullanın (saat, dakika, saniye ve kare).
+432f6735	Önbellek kullanımı
+f53bbaa0	Kullanıcı
+849d2880	Yardımcı araçlar
+674bff60	VA-API (GPU)
+226ba415	LUT'un {0}. satırında geçersiz değer.
+678481aa	Işık sızıntısı
+44513567	Işık sızıntıları, lens parlaması, ışınlar, bokeh ve görüntünün üzerinde hareket eden renkli ışıklar.
+eff48b08	Eski günler
+7780d60c	Hız
+811994bb	Hız (0,1 ile 16 arası; 1 = normal)
+797088f1	Hız (yavaş ← → hızlı)
+f490af28	Konuşma hızı
+f779c799	Klip hızı
+59d5e221	Geçersiz hız
+5e82d5ac	Geçersiz hız.
+73125c38	Hazır hız
+b48e6cce	Hız {0}×
+4ffae93b	Hız…
+c73611a9	Kullanılabilir modelleri görün ve terminal kullanmadan yükleyin
+40598e1c	Yeşil
+ff7fbde4	Deniz köpüğü yeşili
+71d6e741	Yeşil · ofset
+4034d241	Yeşil · kazanç
+111fe10c	Turkuaz
+45843491	Paket denetleniyor ve yükleniyor…
+b4de2f0a	Sonuç denetleniyor
+fd732a2b	Güncellemeleri denetle
+6e2cb165	Bütünlüğü denetle
+c8c4334a	Aylık denetle
+a25648cb	Yeni güncellemeleri aylık denetle
+c0c555d2	Aylık denetle:
+be434a66	Güncelleme denetle
+a053b0c0	İnternet bağlantınızı denetleyip yeniden deneyin; daha önce indirilenler yeniden kullanılır.
+4641ce70	Kameranın ve mikrofonun başka bir programda kullanılmadığını denetleyin.
+6741b8b5	Kırmızı
+20defe23	Kırmızı · kaydırma
+8eb167bc	Kırmızı · kazanç
+15116ba3	Sürüm
+9f8f7a58	Sürüm 
+1b719fd0	Geçersiz biçim sürümü: '{0}'.
+c23c0fb4	Yeni sürüm var
+503b71a5	Sürüm {0}
+3cf7f953	Sürüm {0} · {1} · %{2} çevrildi
+727cd3a6	Dikey
+2a2939fa	Dikey 1
+c36ee81e	Dikey 2
+d534be82	Video
+b15d9e4c	Medyaları bağla (dosyalar olduğu yerde kalır)
+7be26e28	Harici medyaları bağla
+67cc3632	Ses ve videoyu bağla
+d4ceee12	Vinyet
+a340cd7f	Yumuşak mor
+92bea0f0	3B kart çevirme
+d02c86fe	Sanal
+99d8155c	Web sitemizi ziyaret edin
+d8faa83c	Meu Editor de Vídeo GitHub sayfasını ziyaret edin
+b11b8edc	Görüntüleyici
+17296860	Yaz görünümü
+b5b3551f	Ses görselleştirici
+1acb4b8f	Görüntüle
+f7e08538	Gece görüşü
+585cd8ea	Canlılık
+5e01d38c	En son sürümü kullanıyorsunuz!
+7bacbc5a	Programı bu lisansın koşulları altında kullanabilir, inceleyebilir, değiştirebilir ve yeniden dağıtabilirsiniz; program garantisiz dağıtılır.
+cbf8103b	1 saniye geri
+51180d5d	Geri almadan önce bileşik klibi normal hıza döndürün.
+b10fb966	Ses düzeyi
+7f6e6649	İz ses düzeyi
+e772276e	İz ses düzeyi (dB)
+422fed39	Klip ses düzeyi
+5b24e3ed	Monitör ses düzeyi
+94460ea5	Monitör ses düzeyi (dışa aktarmayı etkilemez)
+bf1a26a2	Konuşma sırasında ses {0} {1} azaltıldı
+8ae9c79c	Konuşma sırasında ses {0} {1} azaltıldı{2}
+f6f9872c	Ses düzeyi {0}
+5ff98236	Vorbis
+c9566ca4	Seslendirme
+4c65fff4	Seslendirme (YZ)
+eee0df8e	Konuşma ve ortam sesi ayrı izlerde
+4c17b0b8	Konuşma ve ortam sesi ayrı izlerde{0}
+bf2a6b1b	Londra Perdesi
+bc10c86c	Video
+de71e378	Video 1
+cdbc24ea	Video 2
+327771fc	Instagram akışı için 4:5 video.
+d9ca0b40	Yatay 4K video
+a1f6f67b	Yatay Full HD video
+3fee37c3	YouTube için yatay Full HD video. Projenin kare hızını korur.
+3a9fc0ce	Sohbetlerde göndermek için hafif yatay video, yaklaşık 16 MB ile sınırlı.
+f7206e7f	Kare video
+871aa6c3	Facebook akışı için 1:1 kare video.
+5cc33dc3	Dikey video
+ddd9ed7e	Facebook Reels için 9:16 dikey video.
+d08cb210	Reels için 9:16 dikey video.
+2b0f40dc	Shorts için 9:16 dikey video.
+a4366291	TikTok için 9:16 dikey video.
+1bee19fb	60 saniyeye kadar dosyalara bölünmüş hafif dikey video.
+a8316aaf	Vintage video
+a01b0354	Videolar
+e5432657	Videolar, sesler, görseller ve projeler yalnızca bu bilgisayarda işlenir. İnternet yalnızca 
+aa524ea7	Videolar, sesler, görseller ve projeler yalnızca bu bilgisayarda işlenir. İnternet yalnızca YZ modellerini indirmek için kullanılır: istediğinizde Araçlar › YZ modelleri › Modelleri indir.
+a9cb52c8	Canlı
+90b67b2b	WebVTT (.vtt)
+0edcc541	Webcam
+2505d743	WhatsApp Durum
+a44a7bf7	WhatsApp paylaşımı
+5b066bdd	Whisper large-v3 turbo (çok dilli)
+71d82da2	Whisper.net (whisper.cpp)
+3019947b	Genişlik
+d598026a	Windows
+89c9b653	X (Twitter)
+fc450a13	Xiaobin Rong / GTCRN (andrelgomes/gtcrn-stream akış dışa aktarımı)
+85a39ab3	Evet
+e720df12	YouTube 4K
+2f8b5495	YouTube Shorts
+509c517e	Yakınlaştırma
+4b0a67b2	Yakınlaştırma %10
+877ff6c8	Yakınlaştırma %100
+b56bbac8	Yakınlaştırma %200
+128b84ab	Yakınlaştırma %25
+014fd42a	Yakınlaştırma %400
+e4cceb68	Yakınlaştırma %50
+6148a4de	Yakınlaştırma %75
+433344e4	Zaman çizelgesi yakınlaştırması
+c8ca981d	Yavaş yakınlaştırma (Ken Burns)
+6c1a02a4	Kenarları gizlemek için yakınlaştırma
+55ec4084	Atan yakınlaştırma
+99df1621	Yakınlaştırma: sığdır
+354c64b6	[v]
+35ac4774	[{0}:v]scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p[v]
+25754c5c	[{0}:v]scale={1}:-2[cam];[{2}:v][cam]overlay={3}:{4}:shortest=0,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p[v]
+863cb778	^!\\[([^\\]]*)\\]\\(([^)\\s]+)\\)$
+73e0ad1a	^[0-9a-fA-F]{64}\\z
+9328f6ae	^[a-z0-9][a-z0-9._-]{1,63}\\z
+38987917	^\\s*(?:(\\d{1,3}):)?(\\d{1,2}):(\\d{2})[,.](\\d{1,3})\\s*-->\\s*(?:(\\d{1,3}):)?(\\d{1,2}):(\\d{2})[,.](\\d{1,3})(?:\\s.*)?$
+14770a87	_Aç…
+c80528f0	_Medyayı çözümle
+5b46cdc4	Medyaları projeye _paketle…
+8d451aba	_Dışa aktar…
+2b3f02df	Render _kuyruğu…
+226bb3a9	Ekranı, webcam'i ve mikrofonu _kaydet…
+8e6c50c3	Medya _içe aktar…
+89929850	Oynatma aralığını _döngüye al
+e710b660	_Zaman çizelgesi
+4f4ef64d	Eksik medyaları _bul…
+42e0bd2b	Düzen _modu
+5aac92de	_Yeni proje…
+7962c89c	İçerik _paketleri…
+2f3d9b7b	_Varsayılan
+81979bb4	Oynatma _kalitesi
+ae212840	_Otomatik yeniden çerçevele…
+c9fd8063	_Bölünmüş ekran
+66ca46a8	Metinden _konuşmaya…
+84d0a40a	_Video
+beeb8013	giriş.{0}
+2c0296cc	dosya aç
+9e27b666	çıktı dosyasını aç
+ef92a36f	{0} kodlayıcıyı aç
+934575b1	kod çözücüyü aç
+b9b5c397	paket ayır
+761b0219	kare ayır
+9d76050f	ses karesi ayır
+1361154d	ses ayır
+74aa10e2	izleri çözümle
+c715587d	animasyonlu
+7937c190	sesi depola
+ae270ee9	okunamayan dosya
+8ba9822a	audio=
+544dafe5	audio={0}
+10825006	baş
+91a303dc	klip
+29845357	kareyi kodla
+c33b502c	sesi kodla
+c9e84ea7	sesli
+48bc6790	tam
+dfad5520	ses dönüştürmeyi yapılandır
+11377e0b	kod çözücüyü yapılandır
+c082804e	ses izini yapılandır
+69a7696d	GIF paletini yapılandır
+e37e9336	yalnızca bu bilgisayarda kalır. Oluşturulan .medmodel paketleri saklanır ve 
+e864d54f	yalnızca bu bilgisayarda kalır. Oluşturulan .medmodel paketleri saklanır ve internet olmayan başka bir bilgisayara kurmak için kopyalanabilir.
+fc913a8b	renkleri dönüştür
+cf5e57be	kareyi dönüştür
+2e7f44cf	sesi dönüştür
+bd07c7d1	kanalları kopyala
+816f8dda	çıktı dosyası oluştur
+ddf085fe	giriş filtresi oluştur
+ba524c21	çıkış filtresi oluştur
+5f676671	curve.{0}
+db8ebca2	dd/MM/yyyy HH:mm
+2ff1a41c	kodunu çöz
+56182fa7	ayrılmış
+d32330ff	bilinmiyor
+f00aff1c	bilinmiyor
+f4ef89c4	kullanılabilir (D3D11VA)
+6e903ce8	süre {0:0.000} sn, beklenen {1:0.000} sn
+75adcb36	efekt
+dff4b789	elips
+f7bfeb5c	kapanış.{0}
+8d3ab4fe	modelleri yalnızca sabit adreslerden indirir ve her birinin SHA-256 imzasını denetler. Sizin hiçbir verileriniz gönderilmez: videolar, sesler ve projeler 
+b55b893b	modelleri yalnızca sabit adreslerden indirir ve her birinin SHA-256 imzasını denetler. Sizin hiçbir verileriniz gönderilmez: videolar, sesler ve projeler yalnızca bu bilgisayarda kalır. Oluşturulan .medmodel paketleri saklanır ve internet olmayan başka bir bilgisayara kurmak için kopyalanabilir.
+2a3f9dd2	paket gönder
+c6905cb4	kareyi palete gönder
+b9e41f3e	bilinmeyen hata
+d15917b6	stereo
+38b9b9dd	konuşma
+300aa066	dosyayı sonlandır
+c1e5e15e	kodlayıcıyı sonlandır
+506e319f	kod çözmeyi sonlandır
+58778b73	paleti sonlandır
+f9c187ef	sesi sonlandır
+4762edfd	{0} biçimi
+9e530d90	fx {0}
+386285e1	GIF paleti oluştur
+73c092d7	başlığı yaz
+955c0ab4	videoyu yaz
+3bc8d46b	sesi yaz
+69b273a2	yatay
+d36c5a99	görsel
+4ac612f8	kullanılamıyor
+729b076d	ses dönüştürmeyi başlat
+0a23d300	internet olmayan başka bir bilgisayara "Paket yükle…" ile kurulmuş.
+2a2dd579	internet olmayan başka bir bilgisayara kurmak için.
+984cb7c5	tümleşik/paylaşılan
+b33b8b9b	ters
+d7193032	paketi oku
+93a4057e	sesi oku
+a29adf61	libaom (yazılım)
+62d9ec53	libvpx (yazılım)
+c8f071fc	serbest
+14cc83c8	log-level=error
+2744bcd2	main_h-overlay_h-{0}
+3f434f27	main_w-overlay_w-{0}
+9719ffe5	mask.shape.{0}
+a600ac39	bilinmeyen bellek
+48f811e5	model name
+578d2df9	GIF paletini hazırla
+77d3a161	sahne değişimi işaretlendi
+4cf74d8b	sahne değişimleri işaretlendi
+fadf924a	mv-lab/swin2sr (Xenova/swin2SR-lightweight-x2-64 ONNX dışa aktarımı)
+d1065a79	medya
+98d59752	medya dosyası çözümlendi
+818512fa	eksik medya
+6a9ff032	medya dosyaları çözümlendi
+ab57bf31	yok (işlemciyi kullanır)
+7ba120ce	hayır (yalnızca CPU)
+4cbd0254	algılanmadı
+e447260d	izlenmiyor
+0b4a9d2c	'packageFormat' alanı 1 veya daha büyük olmalıdır.
+9686fe50	'sha256' alanı 64 onaltılık karakter içermelidir.
+3fef6833	'sizeBytes' alanı negatif olamaz.
+a6e38409	Zorunlu '{0}' alanı boş.
+a42d035a	Belge boş.
+36f8acb2	modelleri indirmek ve paketlemek için, ama {0} var.
+2ab756a6	YZ modellerini indirmek için kullanılır: istediğinizde Araçlar › YZ modelleri › Modelleri indir.
+560c350a	kişi
+5a894418	kareyi hazırla
+00cdcacc	preset:{0}
+a05df7bc	previews/{0}.jpg
+7514a21e	p{0:000}_s{1:00000}.medseg
+e8a08905	kare
+894c5b6d	izlenen
+86ec4e9c	rc=1
+776ab9af	rc=2
+c2573d84	ses paketini al
+f6b5588c	kodlayıcıdan paket al
+48d99ef7	ses dönüştürmeyi yeniden başlat
+bfcb20ec	çözünürlük {0}×{1} beklenenden farklı
+a25d0867	dikdörtgen
+941b4897	ayrıntı yok
+1539c27b	konuşma yok
+3ea47a2f	kişi yok
+aaa71991	gürültüsüz
+85e4ef24	sessiz
+8a536f7a	yarım ton
+d823a450	dizi
+19a815b7	sessizlik
+dbf0ecff	sessizlikler
+2a6cf99d	evet (Windows'ta DirectML), CPU'ya geri dönüşle
+11bb1524	split[a][b];[a]palettegen=stats_mode=single:reserve_transparent=0[p];[b][p]paletteuse=new=1:dither=sierra2_4a
+a0429600	split[a][b];[a]palettegen=stats_mode=single:reserve_transparent=1[p];[b][p]paletteuse=new=1:alpha_threshold=128
+7ebd5691	thumb_{0}_{1}.bgra
+c4a07dcb	track-pan:{0}
+f18e8122	track-volume:{0}
+8c956af8	tracker.region.{0}
+f2324da5	kareyi GPU'dan aktar
+e0b55ad0	transition:{0}:{1}
+4c0c5e01	bölüm
+9d9b2ad4	bölüm kaldırıldı
+26d14aa2	konuşmasız bölüm kaldırıldı
+3f5d0704	bölümler
+28de9814	bölümler kaldırıldı
+493c1192	konuşmasız bölümler kaldırıldı
+b53c780a	iz
+28d1a795	boş
+34da5602	dikey
+6e4c7e0d	video=
+33390d6f	video={0}
+6b4d1ffe	video_size={0}x{1}:pix_fmt={2}:time_base={3}/{4}:pixel_aspect=1/1
+b11740b5	video
+19608919	wheel.{0}
+ad9a1b65	x264 (yazılım)
+a815399d	x265 (yazılım)
+c6985a35	{0:0.#}% · {1}{2}{3} · geçen {4}{5}
+ca2e9647	{0:0.0} px/s
+3443f971	{0:0} GB
+4b990779	{0:0} px/s
+c4af3181	{0}\nDosya bulunamadı: {1}
+0f6cf465	{0} (boş: {1})
+8a3be517	{0} (no. {1} - {2})
+dfc7dc1b	{0} (yazılım)
+d9962654	{0} ({1} görsel)
+e631f0fb	{0} ({1} boş)
+43c6a22d	{0} ({1} mantıksal çekirdek)
+fec4e38e	{0} ({1}).wav
+45160b46	{0} FPS
+ed585b7b	{0} GB
+39a32242	{0} GPU
+77e3f271	{0} GPU [{1}]
+92083c69	{0} KB
+a698208f	{0} MB
+f017bf2a	{0} Mbit/s
+968025f2	{0} dosya projede zaten vardı ve atlandı.
+ccaa7e34	{0} dosya içe aktarılamadı:
+da56fad3	Zaman çizelgesinde {0} vuruş işaretlendi.
+5ad0649b	{0} bayt
+d449c235	{0} kanal
+bc27f047	{0} sahne
+465c8cc9	{0} klip seçildi
+54d5ecd2	{0} çakışan kombinasyon: kaydetmeden önce düzeltin.
+bd62479c	{0} kamera ve {1} mikrofon bulundu. Video MP4 olarak kaydedilir.
+13d33b3b	{0} video, {1} ses, {2} altyazı
+88e95c0a	{0} / {1}: {2} — {3}
+c066c8e9	{0} çıkartma, {1} başlık, {2} şablon
+fefaf00d	Sitede {0} dil kullanılabilir.
+7986371f	{0} kuruldu.
+a947d8e2	{0} kHz · {1}
+df42c346	{0} kbit/s
+c121cb08	{0} altyazı · {1} - {2}
+084700c8	{0} altyazı oluşturuldu. Metni Araçlar › Altyazı düzenleyicisi bölümünde gözden geçirin.
+ef6ae57d	{0} serbest bırakıldı (en uzun süredir kullanılmayan öğeler).
+2bf3bcd8	{0} model {1:0} sn içinde kuruldu. İlgili YZ özellikleri artık kullanılabilir.
+1c89b0ff	{0} medya şuraya paketlendi:\n{1}
+9909c673	{0} medya içe aktarıldı.
+c74ea951	{0} medya bulundu.
+0182c6db	{0} veya CPU
+c01fb16d	{0} kare
+422de1b1	{0} kaldırıldı.
+c33d5482	{0} ayrıca "{1}" içinde kullanılıyor
+0b5fb9ec	{0} {1} ({2} sn).
+a0932221	{0} {1}. Kitaplıkta "konuşma", "kişi" veya "dikey" gibi etiketlerle arama yapın.
+2078e93c	{0} {1}.png
+c923d90e	{0} · uygulamayla birlikte gelir
+9e08fe1b	{0} · {1} öğe
+9df19278	{0} · {2} içinden {1} boş
+c51615db	{0} · {1} mantıksal çekirdek
+6cf6a329	{0} · {1} × {2} · {3:0} ms
+1f0f5a4c	{0} × {1}
+4fe03f70	{0} × {1} ({2})
+4dc678e1	{0} × {1} · {2} FPS
+e890bd6d	{0} × {1}{2}
+2252ad0a	{0} — {2} içinden {1} boş
+947efc5e	{0}, CPU'ya geri dönüşle
+62b2c8af	{0}-{1}.medmodel
+526acf0c	{0}:\\s+(-?\\d+)
+7351ecda	{0}:a
+9c32a96a	{0}:audio:{1}
+5f6a6751	{0}:subtitle:text
+615b81d9	{0}:text:{1}
+93a17486	{0}?lang={1}
+1f6176fe	{0}_{1:yyyyMMdd-HHmmss-fff}.med
+bd1dc71f	{0}_{1}.med
+f2260aa1	{0}atendimento.php?lang={1}
+410196c8	{0}x{1}
+5761280e	{0}|*{1}|Tüm dosyalar|*.*
+b72135b1	{0}×{1}
+92808b7c	{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}
+6d2b0d64	|Görseller ve GIF'ler|
+4e7b2c21	|Görseller ve GIF'ler|{0}|Tüm dosyalar|*.*
+9db4fa74	|Tüm dosyalar|*.*
+3c40acb1	|Videolar|
+2350fda6	|Videolar|{0}|Sesler|{1}|Görseller ve GIF'ler|{2}|Tüm dosyalar|*.*
+ee7728ba	|Sesler|
+9ab3d578	|Sesler|{0}|Görseller ve GIF'ler|{1}|Tüm dosyalar|*.*
+d511fafa	Kırpma alanı
+195c60bb	Ses
+fb8cb31d	Ses 1
+f84dbc77	Önizleme sesi
+8a40875e	Gürültüsüz ses yeni bir izde
+2bfe28fe	Gürültüsüz ses yeni bir izde{0}
+05791d4c	Sesler
+b548f88c	Epik sinematik
+8b680f94	Hizalama mıknatısı (N)
+46a5f1fa	İndigo
+2d66dba8	Bütün (SHA-256 eşleşiyor)
+e9863888	İris
+4f8f39dd	Son denetim: {0:g}
+f9f5483c	ses
+c5303bde	… ve {0} tane daha.
+852d7316	−14 LUFS — internet (YouTube, sosyal medya)
+cbdccd2d	−16 LUFS — podcast
+0eba1991	−23 LUFS — televizyon (EBU R128)
+3db51a50	−∞ dB
+5ba6351b	◇ Şekil anahtarı
+a59fbd11	◇ imleç anında bir anahtar kare oluşturur; anahtar karelerle değeri değiştirmek yeni bir anahtar kare kaydeder.
+3d3e005b	● Kaydediliyor  {0}   (bitirmek için F10'a basın veya Durdur'a tıklayın)
+9a02a010	● kaydedilmedi
+612a3040	☰  Ayarlama katmanı
+65e573ea	☰ Ayarlama katmanı
+ddf40d55	⚠ Medya kaldırıldı
+150487bd	⧉  Bileşik klip
