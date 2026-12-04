@@ -20,7 +20,7 @@ Editor de vídeo não linear para **Windows 11 (64 bits)**, **Linux (64 bits)** 
 base de código, com interface e manual em **seis idiomas** e processamento 100% local, inclusive a inteligência
 artificial. Nenhum vídeo, áudio, imagem ou texto sai do computador.
 
-Versão **1.4.0**.
+Versão **1.4.1**.
 
 ## Instalação
 

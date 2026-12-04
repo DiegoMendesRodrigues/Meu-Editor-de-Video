@@ -43,7 +43,7 @@ The installers are published on the repository's **Releases** page on GitHub, wh
 To verify a downloaded file, in PowerShell:
 
 ```powershell
-Get-FileHash .\MeuEditorDeVideo-1.4.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\MeuEditorDeVideo-1.4.1-Setup.exe -Algorithm SHA256
 ```
 
 The result must match the corresponding line in `SHA256SUMS.txt`.
@@ -105,19 +105,19 @@ and verified with SHA-256. Details in the [user manual](documentation/MANUAL_DO_
 
 ```powershell
 # Setup.exe: Visual C++ (if missing) + program for all users
-MeuEditorDeVideo-1.4.0-Setup.exe /quiet /norestart
+MeuEditorDeVideo-1.4.1-Setup.exe /quiet /norestart
 
 # MSI for all users
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /qn ALLUSERS=1
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /qn ALLUSERS=1
 
 # MSI for the current user only (no administrator)
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /qn ALLUSERS=2 MSIINSTALLPERUSER=1
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /qn ALLUSERS=2 MSIINSTALLPERUSER=1
 
 # Without the desktop shortcut
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /qn ALLUSERS=1 ADDLOCAL=Aplicativo
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /qn ALLUSERS=1 ADDLOCAL=Aplicativo
 
 # With a detailed installation log
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /l*v install.log
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /l*v install.log
 ```
 
 ### Microsoft Store
@@ -144,7 +144,7 @@ on your system).
 **Windows:** from Windows, in **Settings › Apps › Meu Editor de Vídeo › Uninstall**, or with:
 
 ```powershell
-msiexec /x MeuEditorDeVideo-1.4.0-x64.msi
+msiexec /x MeuEditorDeVideo-1.4.1-x64.msi
 ```
 
 Uninstalling removes the program files, the shortcuts, the `.med` association and the registry preferences

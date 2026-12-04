@@ -20,7 +20,7 @@ A non-linear video editor for **Windows 11 (64-bit)**, **Linux (64-bit)** and **
 its interface and manual in **six languages** and 100% local processing, artificial intelligence included. No video,
 audio, image or text ever leaves the computer.
 
-Version **1.4.0**.
+Version **1.4.1**.
 
 ## Installation
 

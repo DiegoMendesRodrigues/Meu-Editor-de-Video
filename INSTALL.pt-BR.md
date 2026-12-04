@@ -43,7 +43,7 @@ Os instaladores são publicados na página **Releases** do repositório no GitHu
 Para conferir um arquivo baixado, no PowerShell:
 
 ```powershell
-Get-FileHash .\MeuEditorDeVideo-1.4.0-Setup.exe -Algorithm SHA256
+Get-FileHash .\MeuEditorDeVideo-1.4.1-Setup.exe -Algorithm SHA256
 ```
 
 O resultado deve ser igual à linha correspondente em `SHA256SUMS.txt`.
@@ -109,19 +109,19 @@ oficial e conferido por SHA-256. Detalhes no [manual do usuário](documentation/
 
 ```powershell
 # Setup.exe: Visual C++ (se faltar) + programa para todos os usuários
-MeuEditorDeVideo-1.4.0-Setup.exe /quiet /norestart
+MeuEditorDeVideo-1.4.1-Setup.exe /quiet /norestart
 
 # MSI para todos os usuários
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /qn ALLUSERS=1
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /qn ALLUSERS=1
 
 # MSI somente para o usuário atual (sem administrador)
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /qn ALLUSERS=2 MSIINSTALLPERUSER=1
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /qn ALLUSERS=2 MSIINSTALLPERUSER=1
 
 # Sem o atalho na área de trabalho
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /qn ALLUSERS=1 ADDLOCAL=Aplicativo
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /qn ALLUSERS=1 ADDLOCAL=Aplicativo
 
 # Com registro detalhado da instalação
-msiexec /i MeuEditorDeVideo-1.4.0-x64.msi /l*v instalacao.log
+msiexec /i MeuEditorDeVideo-1.4.1-x64.msi /l*v instalacao.log
 ```
 
 ### Microsoft Store
@@ -147,7 +147,7 @@ no seu sistema).
 **Windows:** pelo Windows, em **Configurações › Aplicativos › Meu Editor de Vídeo › Desinstalar**, ou com:
 
 ```powershell
-msiexec /x MeuEditorDeVideo-1.4.0-x64.msi
+msiexec /x MeuEditorDeVideo-1.4.1-x64.msi
 ```
 
 A desinstalação remove os arquivos do programa, os atalhos, a associação `.med` e as preferências do registro
