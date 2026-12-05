@@ -94,6 +94,8 @@ public sealed partial class CentralDeIaViewModel : PageViewModel
     {
         _servico.Changed += OnServiceChanged;
         Refresh();
+        // Depois de reiniciar, volta a acompanhar as tarefas que ficaram abertas (uma vez por sessão).
+        _ = _servico.ResumeAsync();
     }
 
     public override void OnNavigatedFrom() => _servico.Changed -= OnServiceChanged;

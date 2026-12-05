@@ -1,4 +1,4 @@
-﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using MeuEditorDeVideo.Application.Export;
 using MeuEditorDeVideo.Application.Media;
 using MeuEditorDeVideo.Application.Projects;
@@ -18,6 +18,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddSingleton<Help.HelpAssistantService>();
         services.AddSingleton<Languages.LanguagePackInstaller>();
         services.AddSingleton<AI.ProviderConnectionService>();
+        services.AddSingleton<Core.AI.Cloud.IAiExecutionPlanner, AI.AiExecutionPlanner>();
         return services;
     }
 }

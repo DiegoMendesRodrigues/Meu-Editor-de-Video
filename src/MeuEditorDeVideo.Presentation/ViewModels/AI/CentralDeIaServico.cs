@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
+using MeuEditorDeVideo.Application.AI;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI.Cloud;
 using MeuEditorDeVideo.Presentation.Services;
@@ -48,6 +49,9 @@ public enum EnvioResultado
     ConsentimentoNegado,
     Offline,
     Falhou,
+
+    /// <summary>O pedido pode ter chegado ao provedor, mas não foi possível confirmar: consultar antes de reenviar.</summary>
+    Incerto,
 }
 
 public sealed record EnvioResposta(EnvioResultado Resultado, string Mensagem, AiJobRecord? Job = null)
@@ -66,14 +70,24 @@ public sealed class CentralDeIaServico
     private readonly ISettingsService _settings;
     private readonly IDialogService _dialogs;
     private readonly ISecretStore? _secrets;
+    private readonly ICloudUsageStore _usageStore;
+    private readonly CloudBudgetService _budget;
+    private readonly AiJobManager _manager;
+    private bool _resumed;
 
-    public CentralDeIaServico(ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null)
+    public CentralDeIaServico(
+        ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null,
+        ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null)
     {
         _fonte = fonte;
         _settings = settings;
         _dialogs = dialogs;
         _secrets = secrets;
+        _usageStore = usage ?? new InMemoryCloudUsageStore();
+        _budget = new CloudBudgetService(_usageStore, settings, clock);
+        _manager = new AiJobManager(jobs ?? new InMemoryCloudJobStore(), _usageStore, fonte.Providers, _budget, clock);
         Accesses = Build(fonte.Catalog);
+        Sync();
     }
 
     public CloudCatalog Catalog => _fonte.Catalog;
@@ -161,23 +175,13 @@ public sealed class CentralDeIaServico
                 "Estimativa: a cobrança vem do provedor e pode variar até 20%."], DateTimeOffset.Now);
     }
 
-    private static decimal QuantityOf(string? unit, IReadOnlyDictionary<string, string> values)
-    {
-        decimal Number(string name, decimal fallback) =>
-            values.TryGetValue(name, out var raw) && decimal.TryParse(raw, NumberStyles.Number, CultureInfo.InvariantCulture, out var n) ? n : fallback;
-        int Length(string name) => values.TryGetValue(name, out var raw) ? raw.Length : 0;
-        return unit switch
-        {
-            "second" => Number("duracao", 1),
-            "image" => Number("quantidade", 1),
-            "1k-tokens" => Math.Max(0.001m, Length("prompt") / 4m / 1000m),
-            "1k-characters" => Math.Max(0.001m, Length("texto") / 1000m),
-            _ => 1,
-        };
-    }
+    private static decimal QuantityOf(string? unit, IReadOnlyDictionary<string, string> values) => CloudCostCalculator.QuantityOf(unit, values);
 
-    public decimal MonthSpent(DateTimeOffset now) =>
-        Usage.Where(u => u.At.Year == now.Year && u.At.Month == now.Month && u.Amount is not null).Sum(u => u.Amount!.Value);
+    public decimal MonthSpent(DateTimeOffset now)
+    {
+        var start = new DateTimeOffset(now.Year, now.Month, 1, 0, 0, 0, now.Offset);
+        return _budget.Spent(start, start.AddMonths(1), Cloud.BudgetCurrency);
+    }
 
     // ------------------------------------------------------------ envio
 
@@ -205,62 +209,45 @@ public sealed class CentralDeIaServico
         if (errors.Count > 0) return new EnvioResposta(EnvioResultado.Invalido, string.Join(Environment.NewLine, errors));
 
         var estimate = EstimateFor(info, values);
-        var budget = CheckBudget(estimate);
-        if (budget is not null) return new EnvioResposta(EnvioResultado.OrcamentoBloqueado, budget);
+        var blocked = BudgetText(_budget.Check(estimate));
+        if (blocked is not null) return new EnvioResposta(EnvioResultado.OrcamentoBloqueado, blocked);
 
         var disclosure = BuildDisclosure(info, adapter, values, purpose, estimate);
         var decision = _dialogs.AskAiConsent(disclosure);
         if (!decision.Granted)
             return new EnvioResposta(EnvioResultado.ConsentimentoNegado, "Você não autorizou o envio. Nada foi enviado ao provedor.");
 
-        var job = new AiJobRecord
-        {
-            Id = Guid.NewGuid(), ProviderId = info.Provider.Id, EndpointId = endpoint.Id, ModelId = info.Model.Id,
-            CapabilityId = info.Capabilities.FirstOrDefault() ?? CloudCapabilities.TextGeneration, Status = AiJobStatus.Queued,
-            CreatedAt = DateTimeOffset.Now, UpdatedAt = DateTimeOffset.Now, EstimatedCost = estimate.Expected, Currency = estimate.Currency,
-        };
+        var capability = info.Capabilities.FirstOrDefault() ?? CloudCapabilities.TextGeneration;
         var request = new AiJobRequest
         {
-            JobId = job.Id, ProviderId = info.Provider.Id, EndpointId = endpoint.Id, ProviderModelId = info.Access.ProviderModelId,
-            CapabilityId = job.CapabilityId, Parameters = values,
+            JobId = Guid.NewGuid(), ProviderId = info.Provider.Id, EndpointId = endpoint.Id, ProviderModelId = info.Access.ProviderModelId,
+            CapabilityId = capability, Parameters = values,
         };
-        ProviderSubmitResult result;
-        try
+        var (job, budget) = await _manager.SubmitAsync(request, capability, estimate, info.Model.Id, ct);
+        Sync();
+        if (!budget.Allowed) return new EnvioResposta(EnvioResultado.OrcamentoBloqueado, BudgetText(budget) ?? "Orçamento esgotado.");
+        return job.Status switch
         {
-            result = await adapter.SubmitAsync(request, ct);
-        }
-        catch (Exception ex) when (ex is IOException or InvalidOperationException or TimeoutException)
-        {
-            // A mensagem da exceção não vai para a tela nem para o registro: só um código seguro.
-            result = new ProviderSubmitResult(false, null, "falha");
-        }
-
-        if (!result.Accepted)
-        {
-            Jobs.Insert(0, job with { Status = AiJobStatus.Failed, SafeErrorCode = result.SafeErrorCode });
-            Raise();
-            return result.SafeErrorCode == "offline"
-                ? new EnvioResposta(EnvioResultado.Offline, "Sem conexão com a internet. Nada foi cobrado; o editor continua funcionando.", Jobs[0])
-                : new EnvioResposta(EnvioResultado.Falhou, "O provedor não aceitou o pedido.", Jobs[0]);
-        }
-
-        job = job with { Status = AiJobStatus.Submitted, ProviderTaskId = result.ProviderTaskId };
-        Jobs.Insert(0, job);
-        Usage.Insert(0, new UsoRegistro(DateTimeOffset.Now, info.Provider.Name, info.Model.Name, estimate.Expected, null, estimate.Currency));
-        Raise();
-        return new EnvioResposta(EnvioResultado.Enviado, $"Enviado ao provedor {info.Provider.Name}.", job);
+            AiJobStatus.Submitted => new EnvioResposta(EnvioResultado.Enviado, $"Enviado ao provedor {info.Provider.Name}.", job),
+            AiJobStatus.Unknown => new EnvioResposta(EnvioResultado.Incerto,
+                "Não foi possível confirmar se o provedor recebeu o pedido. Ele não será reenviado sozinho: confira em Tarefas antes de tentar de novo.", job),
+            _ when job.SafeErrorCode == "offline" => new EnvioResposta(EnvioResultado.Offline, "Sem conexão com a internet. Nada foi cobrado; o editor continua funcionando.", job),
+            _ => new EnvioResposta(EnvioResultado.Falhou, "O provedor não aceitou o pedido.", job),
+        };
     }
 
-    private string? CheckBudget(CloudCostEstimate estimate)
+    private string? BudgetText(BudgetDecision d)
     {
         var c = Cloud;
-        if (estimate.Expected is null)
-            return c.BlockWhenPriceUnknown ? "O preço deste acesso é desconhecido e o envio está bloqueado nas Configurações de IA." : null;
-        if (c.PerJobLimit is { } perJob && estimate.Maximum > perJob)
-            return $"O custo estimado ({CentralDeIaTexto.Money(estimate.Maximum!.Value, estimate.Currency)}) passa do limite por operação ({CentralDeIaTexto.Money(perJob, c.BudgetCurrency)}).";
-        if (c.MonthlyLimit is { } monthly && MonthSpent(DateTimeOffset.Now) + estimate.Expected > monthly)
-            return $"Esta operação passaria do limite mensal ({CentralDeIaTexto.Money(monthly, c.BudgetCurrency)}).";
-        return null;
+        return d.Block switch
+        {
+            BudgetBlock.None => null,
+            BudgetBlock.PriceUnknown => "O preço deste acesso é desconhecido e o envio está bloqueado nas Configurações de IA.",
+            BudgetBlock.CurrencyMismatch => $"A moeda do preço é diferente da moeda do orçamento ({c.BudgetCurrency}); ajuste os limites para comparar.",
+            BudgetBlock.PerJobLimit => $"O custo estimado passa do limite por operação ({CentralDeIaTexto.Money(d.Limit ?? 0, c.BudgetCurrency)}).",
+            BudgetBlock.DailyLimit => $"Esta operação passaria do limite diário ({CentralDeIaTexto.Money(d.Limit ?? 0, c.BudgetCurrency)}).",
+            _ => $"Esta operação passaria do limite mensal ({CentralDeIaTexto.Money(d.Limit ?? 0, c.BudgetCurrency)}).",
+        };
     }
 
     private static AiDataDisclosure BuildDisclosure(AcessoInfo info, ICloudAiProvider adapter, IReadOnlyDictionary<string, string> values, string purpose, CloudCostEstimate estimate)
@@ -293,44 +280,53 @@ public sealed class CentralDeIaServico
 
     // ------------------------------------------------------------ tarefas
 
+    /// <summary>Retoma o acompanhamento depois de reiniciar o aplicativo (uma vez por sessão).</summary>
+    public async Task ResumeAsync(CancellationToken ct = default)
+    {
+        if (_resumed) return;
+        _resumed = true;
+        await _manager.ResumeAsync(ct);
+        Sync();
+    }
+
     /// <summary>Consulta no provedor as tarefas ainda abertas e atualiza estado e custo reportado.</summary>
     public async Task RefreshJobsAsync(CancellationToken ct = default)
     {
-        for (var i = 0; i < Jobs.Count; i++)
-        {
-            var job = Jobs[i];
-            if (job.Status is AiJobStatus.Completed or AiJobStatus.Failed or AiJobStatus.Cancelled || job.ProviderTaskId is null || job.ProviderId is null) continue;
-            if (_fonte.Providers.Find(job.ProviderId) is not { } adapter) continue;
-            var snapshot = await adapter.GetJobAsync(job.ProviderTaskId, ct);
-            Jobs[i] = job with { Status = snapshot.Status, ActualCost = snapshot.ReportedCost ?? job.ActualCost, UpdatedAt = DateTimeOffset.Now, SafeErrorCode = snapshot.SafeErrorCode };
-            if (snapshot.Status == AiJobStatus.Completed && snapshot.ReportedCost is { } cost)
-            {
-                var provider = Catalog.Providers.FirstOrDefault(p => p.Id == job.ProviderId)?.Name ?? job.ProviderId;
-                var model = Catalog.Models.FirstOrDefault(m => m.Id == job.ModelId)?.Name ?? job.ModelId;
-                Usage.Insert(0, new UsoRegistro(DateTimeOffset.Now, provider, model, job.EstimatedCost, cost, job.Currency));
-            }
-        }
-        Raise();
+        foreach (var job in _manager.Jobs.Where(j => !AiJobManager.IsFinal(j.Status)))
+            await _manager.RefreshAsync(job.Id, ct);
+        Sync();
     }
 
     /// <summary>Pede o cancelamento. Sem cancelamento real no provedor, só o acompanhamento é interrompido (e a tela diz isso).</summary>
     public async Task<string> CancelJobAsync(Guid id, CancellationToken ct = default)
     {
-        var index = Jobs.ToList().FindIndex(j => j.Id == id);
-        if (index < 0) return "";
-        var job = Jobs[index];
-        var adapter = job.ProviderId is null ? null : _fonte.Providers.Find(job.ProviderId);
+        var job = _manager.Jobs.FirstOrDefault(j => j.Id == id);
+        if (job is null) return "";
         var supports = Catalog.Endpoints.FirstOrDefault(e => e.Id == job.EndpointId)?.SupportsCancel == true;
-        if (adapter is null || job.ProviderTaskId is null) return "";
-        if (supports && (await adapter.CancelAsync(job.ProviderTaskId, ct)).Confirmed)
+        var outcome = await _manager.CancelAsync(id, supports, ct);
+        Sync();
+        return outcome switch
         {
-            Jobs[index] = job with { Status = AiJobStatus.Cancelled, UpdatedAt = DateTimeOffset.Now };
-            Raise();
-            return "Tarefa cancelada no provedor.";
+            CancelOutcome.CancelledAtProvider => "Tarefa cancelada no provedor.",
+            CancelOutcome.TrackingStopped => "Acompanhamento interrompido: o provedor pode concluir e cobrar esta tarefa.",
+            _ => "",
+        };
+    }
+
+    /// <summary>Atualiza as listas da interface a partir do gerenciador de tarefas e do histórico de consumo.</summary>
+    private void Sync()
+    {
+        Jobs.Clear();
+        foreach (var j in _manager.Jobs) Jobs.Add(j);
+        Usage.Clear();
+        var now = DateTimeOffset.Now;
+        foreach (var u in _usageStore.Read(now.AddMonths(-3), now.AddDays(1)))
+        {
+            var provider = Catalog.Providers.FirstOrDefault(p => p.Id == u.ProviderId)?.Name ?? u.ProviderId;
+            var model = Catalog.Models.FirstOrDefault(m => m.Id == u.ModelId)?.Name ?? u.ModelId;
+            Usage.Add(new UsoRegistro(u.At, provider, model, u.Estimated, u.Reported, u.Currency));
         }
-        Jobs[index] = job with { Status = AiJobStatus.Cancelled, UpdatedAt = DateTimeOffset.Now };
         Raise();
-        return "Acompanhamento interrompido: o provedor pode concluir e cobrar esta tarefa.";
     }
 
     // ------------------------------------------------------------ catálogo

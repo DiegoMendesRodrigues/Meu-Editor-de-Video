@@ -219,7 +219,8 @@ public sealed class CentralDeIaTests
         var message = await f.Service.CancelJobAsync(f.Service.Jobs[0].Id);
 
         Assert.Contains("Acompanhamento interrompido", message);
-        Assert.Equal(AiJobStatus.Cancelled, f.Service.Jobs[0].Status);
+        // sem confirmação do provedor a tarefa nunca vira "Cancelada": o provedor ainda pode concluir e cobrar
+        Assert.Equal(AiJobStatus.CancelRequested, f.Service.Jobs[0].Status);
     }
 
     [Fact]

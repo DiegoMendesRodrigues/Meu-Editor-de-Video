@@ -16,7 +16,7 @@ public static class CentralDeIaComposition
         // Singleton: tarefas e consumo da sessão sobrevivem à troca de página. O cofre é opcional (ausente = nuvem indisponível).
         services.TryAddSingleton(sp => new CentralDeIaServico(
             sp.GetRequiredService<ICentralDeIaFonte>(), sp.GetRequiredService<ISettingsService>(), sp.GetRequiredService<IDialogService>(),
-            sp.GetService<ISecretStore>()));
+            sp.GetService<ISecretStore>(), sp.GetService<ICloudUsageStore>(), sp.GetService<ICloudJobStore>()));
         services.AddTransient<CentralDeIaViewModel>();
         return services;
     }

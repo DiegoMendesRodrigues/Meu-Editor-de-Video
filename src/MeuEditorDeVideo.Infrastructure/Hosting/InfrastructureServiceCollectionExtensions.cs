@@ -1,4 +1,4 @@
-﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.Export;
 using MeuEditorDeVideo.Infrastructure.Export;
@@ -42,6 +42,9 @@ public static class InfrastructureServiceCollectionExtensions
             services.AddSingleton<IExportTemplateStore, JsonExportTemplateStore>();
             // Cofre de chaves da IA na nuvem: Credential Manager (Windows) ou Secret Service (Linux); sem cofre, a nuvem fica indisponível.
             services.AddSingleton<MeuEditorDeVideo.Core.AI.Cloud.ISecretStore>(_ => Secrets.SecretStoreFactory.Create());
+            // Histórico de consumo (JSON Lines por mês) e tarefas da nuvem (JSON atômico), em %LOCALAPPDATA%/MeuEditorDeVideo/nuvem.
+            services.AddSingleton<MeuEditorDeVideo.Core.AI.Cloud.ICloudUsageStore, Cloud.JsonlCloudUsageStore>();
+            services.AddSingleton<MeuEditorDeVideo.Core.AI.Cloud.ICloudJobStore, Cloud.JsonCloudJobStore>();
         });
 
         return builder;

@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Text.RegularExpressions;
+using MeuEditorDeVideo.Core.AI.Cloud;
 
 namespace MeuEditorDeVideo.CloudAIEngine.Http;
 
@@ -59,14 +60,16 @@ internal static class CloudErrorCodes
 /// Falha de uma chamada ao provedor. <see cref="Ambiguous"/> = a requisição pode ter chegado ao provedor (timeout, queda de
 /// conexão, 5xx): o chamador deve consultar antes de reenviar, para não duplicar cobrança. Só tem código e mensagem já redigidos.
 /// </summary>
-internal sealed class CloudProviderException(string code, string message, bool ambiguous = false, TimeSpan? retryAfter = null, int? httpStatus = null, Exception? inner = null)
-    : Exception(message, inner)
+internal sealed class CloudProviderException : CloudCallFailedException
 {
-    public string Code { get; } = code;
-    public bool Ambiguous { get; } = ambiguous;
-    public TimeSpan? RetryAfter { get; } = retryAfter;
-    public int? HttpStatus { get; } = httpStatus;
-    public bool Retryable => HttpStatus is { } s ? CloudErrorCodes.IsRetryable(s) : Code is CloudErrorCodes.Timeout or CloudErrorCodes.Network;
+    public CloudProviderException(string code, string message, bool ambiguous = false, TimeSpan? retryAfter = null, int? httpStatus = null, Exception? inner = null)
+        : base(code, message, ambiguous, retryAfter,
+            httpStatus is { } s ? CloudErrorCodes.IsRetryable(s) : code is CloudErrorCodes.Timeout or CloudErrorCodes.Network, inner)
+    {
+        HttpStatus = httpStatus;
+    }
+
+    public int? HttpStatus { get; }
 }
 
 /// <summary>Redação de segredos para logs e mensagens: a chave de API nunca aparece em texto.</summary>
