@@ -21,6 +21,9 @@ OUT = os.path.join(ROOT, 'resources', 'i18n', 'origem.json')
 SKIP_DIRS = {'bin', 'obj'}
 # Instruções do modelo de linguagem do assistente virtual: já escritas em cada idioma, não são textos da interface.
 SKIP_FILES = {'HelpAssistantService.cs'}
+# Diagnósticos internos dos adaptadores de nuvem (exceções e logs redigidos): nunca chegam à interface, que só mostra mensagens
+# fixas por código (SafeMessage) e as de Presentation/Application, essas sim traduzidas.
+SKIP_RELATIVE = (os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Providers'), os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Http'))
 # Valores técnicos que parecem texto (códigos de tecla, colunas de grade, fontes, nomes de propriedades).
 # Palavras minúsculas que entram como valor de um modelo ("Adicionar máscara ({0})"): parecem identificadores.
 LOWER_WORDS = ('animada', 'clipe', 'completa', 'decodificar', 'dedicada', 'desconhecida', 'desconhecido', 'efeito', 'elipse',
@@ -325,7 +328,7 @@ def main():
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for f in filenames:
             p = os.path.join(dirpath, f)
-            if f in SKIP_FILES:
+            if f in SKIP_FILES or any(part in p for part in SKIP_RELATIVE):
                 continue
             if f.endswith('.cs') and not f.endswith(('.g.cs', '.g.i.cs', 'AssemblyInfo.cs')):
                 text = open(p, encoding='utf-8-sig').read()

@@ -12,7 +12,7 @@ public static class CloudAiEngineServiceCollectionExtensions
 {
     /// <summary>
     /// Registra o módulo de IA na nuvem: catálogo (<see cref="ICloudCatalogService"/>), adaptadores de provedor
-    /// (Kie.ai e Anthropic) e o <see cref="ICloudProviderRegistry"/>. A assinatura não expõe tipos de rede, para que o
+    /// (Kie.ai, Anthropic, OpenAI, fal.ai, Runware, WaveSpeedAI e ElevenLabs) e o <see cref="ICloudProviderRegistry"/>. A assinatura não expõe tipos de rede, para que o
     /// aplicativo não passe a depender de System.Net.Http (verificado pelo PrivacyTests). Precisa de <see cref="IAppPaths"/>;
     /// <see cref="ISecretStore"/> é opcional (sem ele nenhum provedor tem chave e nada é enviado).
     /// </summary>
@@ -24,6 +24,16 @@ public static class CloudAiEngineServiceCollectionExtensions
             sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("KieAi")));
         services.AddSingleton<ICloudAiProvider>(sp => new AnthropicProvider(
             sp.GetService<ISecretStore>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("Anthropic")));
+        services.AddSingleton<ICloudAiProvider>(sp => new OpenAiProvider(
+            sp.GetService<ISecretStore>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("OpenAi")));
+        services.AddSingleton<ICloudAiProvider>(sp => new FalAiProvider(
+            sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("FalAi")));
+        services.AddSingleton<ICloudAiProvider>(sp => new RunwareProvider(
+            sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("Runware")));
+        services.AddSingleton<ICloudAiProvider>(sp => new WaveSpeedProvider(
+            sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("WaveSpeed")));
+        services.AddSingleton<ICloudAiProvider>(sp => new ElevenLabsProvider(
+            sp.GetService<ISecretStore>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("ElevenLabs")));
         services.AddSingleton<ICloudProviderRegistry, CloudProviderRegistry>();
         return services;
     }

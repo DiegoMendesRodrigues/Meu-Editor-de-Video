@@ -1,12 +1,45 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
-    { "id": "anthropic", "name": "Anthropic", "website": "https://www.anthropic.com" },
-    { "id": "black-forest-labs", "name": "Black Forest Labs" },
-    { "id": "google", "name": "Google" }
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "website": "https://www.anthropic.com"
+    },
+    {
+      "id": "black-forest-labs",
+      "name": "Black Forest Labs"
+    },
+    {
+      "id": "google",
+      "name": "Google"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "website": "https://openai.com"
+    },
+    {
+      "id": "kuaishou",
+      "name": "Kuaishou (Kling)",
+      "website": "https://klingai.com"
+    },
+    {
+      "id": "alibaba",
+      "name": "Alibaba (Wan)"
+    },
+    {
+      "id": "alibaba-wan",
+      "name": "Alibaba (Wan)"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "website": "https://elevenlabs.io"
+    }
   ],
   "providers": [
     {
@@ -24,112 +57,1763 @@
       "documentationUrl": "https://docs.kie.ai",
       "privacyUrl": "https://kie.ai/privacy-policy",
       "termsUrl": "https://kie.ai/terms-of-use"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI (API própria)",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://developers.openai.com/api/reference/overview",
+      "privacyUrl": "https://developers.openai.com/api/docs/guides/your-data"
+    },
+    {
+      "id": "fal-ai",
+      "name": "fal.ai",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://fal.ai/docs/model-apis/model-endpoints/queue",
+      "privacyUrl": "https://fal.ai/privacy",
+      "termsUrl": "https://fal.ai/terms"
+    },
+    {
+      "id": "runware",
+      "name": "Runware",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://runware.ai/docs/models-api/introduction.md"
+    },
+    {
+      "id": "wavespeed",
+      "name": "WaveSpeedAI",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://wavespeed.ai/docs",
+      "privacyUrl": "https://wavespeed.ai/docs/privacy-policy",
+      "termsUrl": "https://wavespeed.ai/docs/terms-of-service"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs (API própria)",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/introduction",
+      "privacyUrl": "https://elevenlabs.io/privacy",
+      "termsUrl": "https://elevenlabs.io/terms"
     }
   ],
   "models": [
-    { "id": "claude-sonnet-5-5", "manufacturerId": "anthropic", "name": "Claude Sonnet 5.5", "version": "5.5", "categories": ["language"] },
-    { "id": "claude-haiku-5-5", "manufacturerId": "anthropic", "name": "Claude Haiku 5.5", "version": "5.5", "categories": ["language"] },
-    { "id": "flux-2-pro", "manufacturerId": "black-forest-labs", "name": "FLUX.2 Pro", "categories": ["image"] },
-    { "id": "nano-banana-2-lite", "manufacturerId": "google", "name": "Nano Banana 2 Lite", "categories": ["image"] }
+    {
+      "id": "claude-sonnet-5-5",
+      "manufacturerId": "anthropic",
+      "name": "Claude Sonnet 5.5",
+      "version": "5.5",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "manufacturerId": "anthropic",
+      "name": "Claude Haiku 5.5",
+      "version": "5.5",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "flux-2-pro",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX.2 Pro",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "nano-banana-2-lite",
+      "manufacturerId": "google",
+      "name": "Nano Banana 2 Lite",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "gpt-6-luna",
+      "manufacturerId": "openai",
+      "name": "GPT-6 Luna",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "manufacturerId": "openai",
+      "name": "GPT-6.2 Sol",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-image-2",
+      "manufacturerId": "openai",
+      "name": "GPT Image 2",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "flux-1-schnell",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX.1 [schnell]",
+      "version": "1",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "kling-2-6-pro-text-to-video",
+      "manufacturerId": "kuaishou",
+      "name": "Kling Video 2.6 Pro (texto para vídeo)",
+      "version": "2.6",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "wan-3-0",
+      "manufacturerId": "alibaba",
+      "name": "Wan 3.0",
+      "version": "3.0",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "flux-dev",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX.1 [dev]",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "wan-2-2",
+      "manufacturerId": "alibaba-wan",
+      "name": "Wan 2.2",
+      "version": "2.2",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "elevenlabs-multilingual-v2",
+      "manufacturerId": "elevenlabs",
+      "name": "Eleven Multilingual v2",
+      "version": "2",
+      "categories": [
+        "audio"
+      ],
+      "description": "Texto para voz, 29 idiomas, até 10.000 caracteres por requisição."
+    },
+    {
+      "id": "elevenlabs-flash-v2-5",
+      "manufacturerId": "elevenlabs",
+      "name": "Eleven Flash v2.5",
+      "version": "2.5",
+      "categories": [
+        "audio"
+      ],
+      "description": "Texto para voz de baixa latência, 32 idiomas, até 40.000 caracteres por requisição."
+    },
+    {
+      "id": "elevenlabs-v3",
+      "manufacturerId": "elevenlabs",
+      "name": "Eleven v3",
+      "version": "3",
+      "categories": [
+        "audio"
+      ],
+      "description": "Texto para voz expressivo, 70+ idiomas, até 5.000 caracteres por requisição."
+    },
+    {
+      "id": "elevenlabs-scribe-v2",
+      "manufacturerId": "elevenlabs",
+      "name": "Scribe v2",
+      "version": "2",
+      "categories": [
+        "audio"
+      ],
+      "description": "Voz para texto em lote, 90+ idiomas."
+    }
   ],
   "accesses": [
     {
-      "id": "anthropic-claude-sonnet-5-5", "modelId": "claude-sonnet-5-5", "providerId": "anthropic", "providerModelId": "claude-sonnet-5-5",
-      "accessType": "officialApi", "endpointIds": ["anthropic-messages"], "pricingProfileId": "anthropic-claude-sonnet-5-5",
-      "availability": "underEvaluation", "documentationUrl": "https://platform.claude.com/docs/en/api/messages", "isEnabled": true
+      "id": "anthropic-claude-sonnet-5-5",
+      "modelId": "claude-sonnet-5-5",
+      "providerId": "anthropic",
+      "providerModelId": "claude-sonnet-5-5",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "anthropic-messages"
+      ],
+      "pricingProfileId": "anthropic-claude-sonnet-5-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.claude.com/docs/en/api/messages",
+      "isEnabled": true
     },
     {
-      "id": "anthropic-claude-haiku-5-5", "modelId": "claude-haiku-5-5", "providerId": "anthropic", "providerModelId": "claude-haiku-5-5",
-      "accessType": "officialApi", "endpointIds": ["anthropic-messages"], "pricingProfileId": "anthropic-claude-haiku-5-5",
-      "availability": "underEvaluation", "documentationUrl": "https://platform.claude.com/docs/en/api/messages", "isEnabled": true
+      "id": "anthropic-claude-haiku-5-5",
+      "modelId": "claude-haiku-5-5",
+      "providerId": "anthropic",
+      "providerModelId": "claude-haiku-5-5",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "anthropic-messages"
+      ],
+      "pricingProfileId": "anthropic-claude-haiku-5-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.claude.com/docs/en/api/messages",
+      "isEnabled": true
     },
     {
-      "id": "kie-ai-flux-2-pro", "modelId": "flux-2-pro", "providerId": "kie-ai", "providerModelId": "flux-2/pro-text-to-image",
-      "accessType": "aggregator", "endpointIds": ["kie-ai-create-task-flux-2-pro"], "pricingProfileId": "kie-ai-credits",
-      "availability": "underEvaluation", "documentationUrl": "https://docs.kie.ai/market/flux2/pro-text-to-image", "isEnabled": true
+      "id": "kie-ai-flux-2-pro",
+      "modelId": "flux-2-pro",
+      "providerId": "kie-ai",
+      "providerModelId": "flux-2/pro-text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "kie-ai-create-task-flux-2-pro"
+      ],
+      "pricingProfileId": "kie-ai-credits",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.kie.ai/market/flux2/pro-text-to-image",
+      "isEnabled": true
     },
     {
-      "id": "kie-ai-nano-banana-2-lite", "modelId": "nano-banana-2-lite", "providerId": "kie-ai", "providerModelId": "nano-banana-2-lite",
-      "accessType": "aggregator", "endpointIds": ["kie-ai-create-task-nano-banana-2-lite"], "pricingProfileId": "kie-ai-credits",
-      "availability": "underEvaluation", "documentationUrl": "https://docs.kie.ai/market/google/nano-banana-2-lite", "isEnabled": true
+      "id": "kie-ai-nano-banana-2-lite",
+      "modelId": "nano-banana-2-lite",
+      "providerId": "kie-ai",
+      "providerModelId": "nano-banana-2-lite",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "kie-ai-create-task-nano-banana-2-lite"
+      ],
+      "pricingProfileId": "kie-ai-credits",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.kie.ai/market/google/nano-banana-2-lite",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-6-luna",
+      "modelId": "gpt-6-luna",
+      "providerId": "openai",
+      "providerModelId": "gpt-6-luna",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-6-luna",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-6-2-sol",
+      "modelId": "gpt-6.2-sol",
+      "providerId": "openai",
+      "providerModelId": "gpt-6.2-sol",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-6-2-sol",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-image-2",
+      "modelId": "gpt-image-2",
+      "providerId": "openai",
+      "providerModelId": "gpt-image-2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-images-generations"
+      ],
+      "pricingProfileId": "openai-gpt-image-2",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-flux-1-schnell",
+      "modelId": "flux-1-schnell",
+      "providerId": "fal-ai",
+      "providerModelId": "fal-ai/flux/schnell",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-flux-schnell"
+      ],
+      "pricingProfileId": "fal-ai-flux-1-schnell",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/flux/schnell/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-kling-2-6-pro-text-to-video",
+      "modelId": "kling-2-6-pro-text-to-video",
+      "providerId": "fal-ai",
+      "providerModelId": "fal-ai/kling-video/v2.6/pro/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-kling-2-6-pro-t2v"
+      ],
+      "pricingProfileId": "fal-ai-kling-2-6-pro-text-to-video",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-flux-1-schnell",
+      "modelId": "flux-1-schnell",
+      "providerId": "runware",
+      "providerModelId": "runware:100@1",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-flux-1-schnell"
+      ],
+      "pricingProfileId": "runware-flux-1-schnell",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-1-schnell.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-wan-3-0",
+      "modelId": "wan-3-0",
+      "providerId": "runware",
+      "providerModelId": "alibaba:wan@3.0",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-wan-3-0"
+      ],
+      "pricingProfileId": "runware-wan-3-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/alibaba-wan3-0.md",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-flux-dev",
+      "modelId": "flux-dev",
+      "providerId": "wavespeed",
+      "providerModelId": "wavespeed-ai/flux-dev",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-flux-dev"
+      ],
+      "pricingProfileId": "wavespeed-flux-dev",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/docs/docs-api/flux-dev",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-wan-2-2-t2v-720p",
+      "modelId": "wan-2-2",
+      "providerId": "wavespeed",
+      "providerModelId": "wavespeed-ai/wan-2.2/t2v-720p",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-wan-2-2-t2v-720p"
+      ],
+      "pricingProfileId": "wavespeed-wan-2-2-720p",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/wavespeed-ai/wan-2.2/t2v-720p/llms.txt",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-wan-2-2-i2v-720p",
+      "modelId": "wan-2-2",
+      "providerId": "wavespeed",
+      "providerModelId": "wavespeed-ai/wan-2.2/i2v-720p",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-wan-2-2-i2v-720p"
+      ],
+      "pricingProfileId": "wavespeed-wan-2-2-720p",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/wavespeed-ai/wan-2.2/i2v-720p/llms.txt",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-multilingual-v2",
+      "modelId": "elevenlabs-multilingual-v2",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_multilingual_v2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-text-to-speech"
+      ],
+      "pricingProfileId": "elevenlabs-tts-multilingual-v2",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-flash-v2-5",
+      "modelId": "elevenlabs-flash-v2-5",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_flash_v2_5",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-text-to-speech"
+      ],
+      "pricingProfileId": "elevenlabs-tts-flash",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-v3",
+      "modelId": "elevenlabs-v3",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_v3",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-text-to-speech"
+      ],
+      "pricingProfileId": "elevenlabs-tts-v3",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-scribe-v2",
+      "modelId": "elevenlabs-scribe-v2",
+      "providerId": "elevenlabs",
+      "providerModelId": "scribe_v2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-speech-to-text"
+      ],
+      "pricingProfileId": "elevenlabs-stt-scribe",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
+      "isEnabled": true
     }
   ],
   "endpoints": [
     {
-      "id": "anthropic-messages", "providerId": "anthropic", "apiVersion": "2026-10-21", "operation": "messages",
-      "httpMethod": "POST", "path": "/v1/messages", "auth": "bearerToken",
-      "inputFormat": "application/json", "outputFormat": "application/json", "execution": "synchronous",
-      "supportsCancel": false, "supportsCallbacks": false, "supportsTaskQuery": false, "billingUnit": "token",
+      "id": "anthropic-messages",
+      "providerId": "anthropic",
+      "apiVersion": "2026-10-21",
+      "operation": "messages",
+      "httpMethod": "POST",
+      "path": "/v1/messages",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "token",
       "capabilities": [
-        { "capabilityId": "text-generation", "availability": "underEvaluation" },
-        { "capabilityId": "prompt-generation", "availability": "underEvaluation" }
+        {
+          "capabilityId": "text-generation",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "prompt-generation",
+          "availability": "underEvaluation"
+        }
       ],
       "parameters": [
-        { "name": "prompt", "type": "text", "required": true, "maxLength": 200000 },
-        { "name": "system", "type": "text", "maxLength": 20000 },
-        { "name": "max_tokens", "type": "integer", "min": 1, "max": 8192, "default": "1024" }
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 200000
+        },
+        {
+          "name": "system",
+          "type": "text",
+          "maxLength": 20000
+        },
+        {
+          "name": "max_tokens",
+          "type": "integer",
+          "min": 1,
+          "max": 8192,
+          "default": "1024"
+        }
       ],
       "status": "underEvaluation",
       "documentationUrl": "https://platform.claude.com/docs/en/api/messages"
     },
     {
-      "id": "kie-ai-create-task-flux-2-pro", "providerId": "kie-ai", "modelId": "flux-2-pro", "operation": "createTask",
-      "httpMethod": "POST", "path": "/api/v1/jobs/createTask", "auth": "bearerToken",
-      "inputFormat": "application/json", "outputFormat": "application/json", "execution": "asyncPolling",
-      "supportsCancel": false, "supportsCallbacks": true, "supportsTaskQuery": true, "billingUnit": "credit",
-      "capabilities": [ { "capabilityId": "text-to-image", "availability": "underEvaluation" } ],
+      "id": "kie-ai-create-task-flux-2-pro",
+      "providerId": "kie-ai",
+      "modelId": "flux-2-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "credit",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
       "parameters": [
-        { "name": "prompt", "type": "text", "required": true, "maxLength": 5000 },
-        { "name": "aspect_ratio", "type": "choice", "required": true, "choices": ["1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3"] },
-        { "name": "resolution", "type": "choice", "required": true, "choices": ["1K", "2K"] },
-        { "name": "nsfw_checker", "type": "boolean", "default": "false" }
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "required": true,
+          "choices": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3"
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "required": true,
+          "choices": [
+            "1K",
+            "2K"
+          ]
+        },
+        {
+          "name": "nsfw_checker",
+          "type": "boolean",
+          "default": "false"
+        }
       ],
       "status": "underEvaluation",
       "documentationUrl": "https://docs.kie.ai/market/flux2/pro-text-to-image"
     },
     {
-      "id": "kie-ai-create-task-nano-banana-2-lite", "providerId": "kie-ai", "modelId": "nano-banana-2-lite", "operation": "createTask",
-      "httpMethod": "POST", "path": "/api/v1/jobs/createTask", "auth": "bearerToken",
-      "inputFormat": "application/json", "outputFormat": "application/json", "execution": "asyncPolling",
-      "supportsCancel": false, "supportsCallbacks": true, "supportsTaskQuery": true, "billingUnit": "credit",
+      "id": "kie-ai-create-task-nano-banana-2-lite",
+      "providerId": "kie-ai",
+      "modelId": "nano-banana-2-lite",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "credit",
       "capabilities": [
-        { "capabilityId": "text-to-image", "availability": "underEvaluation" },
-        { "capabilityId": "image-to-image", "availability": "underEvaluation" }
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
       ],
       "parameters": [
-        { "name": "prompt", "type": "text", "required": true, "maxLength": 20000 },
-        { "name": "aspect_ratio", "type": "choice", "required": true,
-          "choices": ["1:1", "1:4", "1:8", "2:3", "3:2", "3:4", "4:1", "4:3", "4:5", "5:4", "8:1", "9:16", "16:9", "21:9", "auto"] },
-        { "name": "image_urls", "type": "asset", "assetKinds": ["image"] }
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 20000
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "required": true,
+          "choices": [
+            "1:1",
+            "1:4",
+            "1:8",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "8:1",
+            "9:16",
+            "16:9",
+            "21:9",
+            "auto"
+          ]
+        },
+        {
+          "name": "image_urls",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
       ],
       "status": "underEvaluation",
       "documentationUrl": "https://docs.kie.ai/market/google/nano-banana-2-lite"
+    },
+    {
+      "id": "openai-responses",
+      "providerId": "openai",
+      "operation": "responses",
+      "httpMethod": "POST",
+      "path": "/v1/responses",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "token",
+      "capabilities": [
+        {
+          "capabilityId": "text-generation",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "prompt-generation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 200000
+        },
+        {
+          "name": "system",
+          "type": "text",
+          "maxLength": 20000
+        },
+        {
+          "name": "max_output_tokens",
+          "type": "integer",
+          "min": 16,
+          "max": 32768,
+          "default": "4096"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create"
+    },
+    {
+      "id": "openai-images-generations",
+      "providerId": "openai",
+      "operation": "images.generations",
+      "httpMethod": "POST",
+      "path": "/v1/images/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "token",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 32000
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "1024x1024",
+            "1536x1024",
+            "1024x1536"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "quality",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "png",
+            "jpeg",
+            "webp"
+          ],
+          "default": "png"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/images/methods/generate"
+    },
+    {
+      "id": "fal-ai-submit-flux-schnell",
+      "providerId": "fal-ai",
+      "modelId": "flux-1-schnell",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/fal-ai/flux/schnell",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "megapixel",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "image_size",
+          "type": "choice",
+          "choices": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9"
+          ],
+          "default": "landscape_4_3"
+        },
+        {
+          "name": "num_inference_steps",
+          "type": "integer",
+          "default": "4"
+        },
+        {
+          "name": "seed",
+          "type": "integer"
+        },
+        {
+          "name": "guidance_scale",
+          "type": "number",
+          "default": "3.5"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png"
+          ],
+          "default": "jpeg"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/flux/schnell/api"
+    },
+    {
+      "id": "fal-ai-submit-kling-2-6-pro-t2v",
+      "providerId": "fal-ai",
+      "modelId": "kling-2-6-pro-text-to-video",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/fal-ai/kling-video/v2.6/pro/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "duration",
+          "type": "choice",
+          "choices": [
+            "5",
+            "10"
+          ],
+          "default": "5"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "1:1"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "default": "blur, distort, and low quality"
+        },
+        {
+          "name": "cfg_scale",
+          "type": "number",
+          "default": "0.5"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/text-to-video/api"
+    },
+    {
+      "id": "runware-image-flux-1-schnell",
+      "providerId": "runware",
+      "modelId": "flux-1-schnell",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem (tempo de computação)",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "required": true,
+          "min": 128,
+          "max": 2048,
+          "default": "1024"
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "required": true,
+          "min": 128,
+          "max": 2048,
+          "default": "1024"
+        },
+        {
+          "name": "steps",
+          "type": "integer",
+          "min": 1,
+          "max": 100,
+          "default": "4"
+        },
+        {
+          "name": "CFGScale",
+          "type": "number",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 9223372036854775807
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": "0.8"
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG"
+        },
+        {
+          "name": "seedImage",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-1-schnell.md"
+    },
+    {
+      "id": "runware-video-wan-3-0",
+      "providerId": "runware",
+      "modelId": "wan-3-0",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 20000
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "min": 480,
+          "max": 1920
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "min": 480,
+          "max": 1920
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 30
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4"
+        },
+        {
+          "name": "settings.audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas (pares aceitos: 832x480, 480x832, 624x624, 1280x720, 720x1280, 960x960, 1920x1080, 1080x1920, 1440x1440, entre outros)."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution (só com imagem de entrada) ou width/height, não os dois."
+        },
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "positivePrompt",
+            "frameImages"
+          ],
+          "message": "Informe um texto ou uma imagem de entrada."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/alibaba-wan3-0.md"
+    },
+    {
+      "id": "wavespeed-create-flux-dev",
+      "providerId": "wavespeed",
+      "modelId": "flux-dev",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/wavespeed-ai/flux-dev",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "size",
+          "type": "text",
+          "maxLength": 9,
+          "default": "1024*1024"
+        },
+        {
+          "name": "num_inference_steps",
+          "type": "integer",
+          "min": 1,
+          "max": 50,
+          "default": "28"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        },
+        {
+          "name": "guidance_scale",
+          "type": "number",
+          "min": 1,
+          "max": 20,
+          "default": "3.5"
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "default": "1"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "jpeg"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/docs/docs-api/flux-dev"
+    },
+    {
+      "id": "wavespeed-create-wan-2-2-t2v-720p",
+      "providerId": "wavespeed",
+      "modelId": "wan-2-2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/wavespeed-ai/wan-2.2/t2v-720p",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "5 segundos de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 5000
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "1280*720",
+            "720*1280"
+          ],
+          "default": "1280*720"
+        },
+        {
+          "name": "duration",
+          "type": "choice",
+          "choices": [
+            "5",
+            "8"
+          ],
+          "default": "5"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/wavespeed-ai/wan-2.2/t2v-720p/llms.txt"
+    },
+    {
+      "id": "wavespeed-create-wan-2-2-i2v-720p",
+      "providerId": "wavespeed",
+      "modelId": "wan-2-2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/wavespeed-ai/wan-2.2/i2v-720p",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "5 segundos de video",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 5000
+        },
+        {
+          "name": "last_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "choice",
+          "choices": [
+            "5",
+            "8"
+          ],
+          "default": "5"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/wavespeed-ai/wan-2.2/i2v-720p/llms.txt"
+    },
+    {
+      "id": "elevenlabs-text-to-speech",
+      "providerId": "elevenlabs",
+      "operation": "textToSpeech",
+      "httpMethod": "POST",
+      "path": "/v1/text-to-speech/{voice_id}",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "audio/mpeg",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "character",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-speech",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "voice_id",
+          "type": "text",
+          "required": true,
+          "maxLength": 64
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "mp3_44100_128",
+            "mp3_44100_96",
+            "mp3_44100_64",
+            "mp3_22050_32",
+            "wav_24000",
+            "wav_48000"
+          ],
+          "default": "mp3_44100_128"
+        },
+        {
+          "name": "language_code",
+          "type": "text",
+          "maxLength": 8
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 4294967295
+        },
+        {
+          "name": "apply_text_normalization",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "default": "auto"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert"
+    },
+    {
+      "id": "elevenlabs-speech-to-text",
+      "providerId": "elevenlabs",
+      "operation": "speechToText",
+      "httpMethod": "POST",
+      "path": "/v1/speech-to-text",
+      "auth": "apiKeyHeader",
+      "inputFormat": "multipart/form-data",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "hour",
+      "capabilities": [
+        {
+          "capabilityId": "speech-to-text",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "audio",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio",
+            "video"
+          ]
+        },
+        {
+          "name": "language_code",
+          "type": "text",
+          "maxLength": 8
+        },
+        {
+          "name": "diarize",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "tag_audio_events",
+          "type": "boolean"
+        },
+        {
+          "name": "timestamps_granularity",
+          "type": "choice",
+          "choices": [
+            "none",
+            "word",
+            "character"
+          ]
+        },
+        {
+          "name": "num_speakers",
+          "type": "integer",
+          "min": 1,
+          "max": 32
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert"
     }
   ],
   "pricingProfiles": [
     {
       "id": "anthropic-claude-sonnet-5-5",
       "metrics": [
-        { "metricId": "input-mtok", "unit": "1M tokens de entrada", "unitPrice": 2, "currency": "USD", "effectiveAt": "2026-12-05T00:00:00Z",
-          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" },
-        { "metricId": "output-mtok", "unit": "1M tokens de saída", "unitPrice": 10, "currency": "USD", "effectiveAt": "2026-12-05T00:00:00Z",
-          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" }
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 2,
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 10,
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
       ]
     },
     {
       "id": "anthropic-claude-haiku-5-5",
       "metrics": [
-        { "metricId": "input-mtok", "unit": "1M tokens de entrada", "unitPrice": 0.10, "currency": "USD", "conditions": "Prompts de até 100.000 tokens; acima disso o preço é maior.",
-          "effectiveAt": "2026-12-05T00:00:00Z", "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" },
-        { "metricId": "output-mtok", "unit": "1M tokens de saída", "unitPrice": 0.50, "currency": "USD", "conditions": "Prompts de até 100.000 tokens; acima disso o preço é maior.",
-          "effectiveAt": "2026-12-05T00:00:00Z", "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" }
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Prompts de até 100.000 tokens; acima disso o preço é maior.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 0.5,
+          "currency": "USD",
+          "conditions": "Prompts de até 100.000 tokens; acima disso o preço é maior.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
       ]
     },
     {
       "id": "kie-ai-credits",
       "metrics": [
-        { "metricId": "credit", "unit": "crédito", "unitPrice": 0.005, "currency": "USD", "conditions": "Aproximado (1 crédito ≈ US$ 0,005). Créditos por tarefa dependem do modelo, da resolução e da duração; tarefas que falham não são cobradas.",
-          "effectiveAt": "2026-12-05T00:00:00Z", "sourceUrl": "https://kie.ai/pricing", "verifiedAt": "2026-12-05T00:00:00Z" }
+        {
+          "metricId": "credit",
+          "unit": "crédito",
+          "unitPrice": 0.005,
+          "currency": "USD",
+          "conditions": "Aproximado (1 crédito ≈ US$ 0,005). Créditos por tarefa dependem do modelo, da resolução e da duração; tarefas que falham não são cobradas.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://kie.ai/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-luna",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,01.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 0.5,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-sol",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 2,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,10.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 10,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-image-2",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "1M tokens de texto de entrada",
+          "unitPrice": 5,
+          "currency": "USD",
+          "conditions": "Camada Standard. A página de preços não traz valor por imagem (por qualidade/tamanho): o custo por imagem depende dos tokens de saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "1M tokens de imagem de entrada",
+          "unitPrice": 8,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "1M tokens de imagem de saída",
+          "unitPrice": 30,
+          "currency": "USD",
+          "conditions": "Camada Standard. Lote (Batch) custa cerca de metade.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-flux-1-schnell",
+      "metrics": [
+        {
+          "metricId": "megapixel",
+          "unit": "megapixel (arredondado para cima)",
+          "unitPrice": 0.003,
+          "currency": "USD",
+          "conditions": "Imagens são cobradas arredondando para o megapixel seguinte; só saídas bem-sucedidas são cobradas. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/flux/schnell",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-kling-2-6-pro-text-to-video",
+      "metrics": [
+        {
+          "metricId": "second-audio-off",
+          "unit": "segundo de vídeo gerado (sem áudio)",
+          "unitPrice": 0.07,
+          "currency": "USD",
+          "conditions": "generate_audio = false. A moeda não é nomeada na página (só o símbolo $); USD é presumido. A página fal.ai/pricing lista só US$ 0,07/s sem distinguir áudio.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-audio-on",
+          "unit": "segundo de vídeo gerado (com áudio nativo)",
+          "unitPrice": 0.14,
+          "currency": "USD",
+          "conditions": "generate_audio = true (padrão do modelo). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/kling-video/v2.6/pro/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-flux-1-schnell",
+      "metrics": [
+        {
+          "metricId": "image-1024",
+          "unit": "imagem 1024x1024, 4 passos",
+          "unitPrice": 0.002,
+          "currency": "USD",
+          "conditions": "Cobrança por tempo de computação: o valor real varia com resolução e passos (512x512 = US$ 0,001; 2048x2048 = US$ 0,0059). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-1-schnell.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-wan-3-0",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "Falhas não são cobradas.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-wan3-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Exemplo documentado: 720p, 5 s, primeiro quadro = US$ 0,504 (a documentação mostra que o total pode exceder taxa x segundos; usar includeCost para o valor real).",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-wan3-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.2,
+          "currency": "USD",
+          "conditions": "Exemplo documentado: 1080p, 10 s, vídeo de referência = US$ 2,01.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-wan3-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-flux-dev",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem",
+          "unitPrice": 0.012,
+          "currency": "USD",
+          "conditions": "Custo total = US$ 0,012 x num_images (1 a 4). Fonte oficial da pagina do modelo; a pagina de precos geral nao traz tabela, so a API POST /api/v3/model/price. Falhas causadas pelo sistema sao reembolsadas automaticamente (https://wavespeed.ai/docs/refund-policy).",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/docs/docs-api/flux-dev",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-wan-2-2-720p",
+      "metrics": [
+        {
+          "metricId": "video-5s",
+          "unit": "5 segundos de video",
+          "unitPrice": 0.3,
+          "currency": "USD",
+          "conditions": "5 s = US$ 0,30; 8 s = US$ 0,48 (duracao/5 x 0,30). Mesmo preco no texto-para-video 720p e na imagem-para-video 720p. Falhas causadas pelo sistema sao reembolsadas automaticamente.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models/wavespeed-ai/wan-2.2/t2v-720p/llms.txt",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-tts-multilingual-v2",
+      "metrics": [
+        {
+          "metricId": "tts-per-1k-characters",
+          "unit": "1000 caracteres",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "Página de preços da API; a página não informa data de vigência nem a que plano se aplica. Planos mensais incluem cota de caracteres.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-tts-v3",
+      "metrics": [
+        {
+          "metricId": "tts-per-1k-characters",
+          "unit": "1000 caracteres",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "Mesma ressalva do Multilingual v2.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-tts-flash",
+      "metrics": [
+        {
+          "metricId": "tts-per-1k-characters",
+          "unit": "1000 caracteres",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Flash/Turbo. Mesma ressalva do Multilingual v2.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-stt-scribe",
+      "metrics": [
+        {
+          "metricId": "stt-per-hour",
+          "unit": "hora de áudio",
+          "unitPrice": 0.2,
+          "currency": "USD",
+          "conditions": "Scribe v2/v3 em lote. Opções cobradas à parte (palavras-chave, edição de transcrição) não estão incluídas; multicanal é cobrado por canal.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
       ]
     }
   ]
