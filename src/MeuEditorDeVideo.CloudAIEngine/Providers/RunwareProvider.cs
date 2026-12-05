@@ -78,6 +78,9 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
     private const long MaxVideoUploadBytes = 50L * 1024 * 1024;
     private const long MaxAudioUploadBytes = 15L * 1024 * 1024;
 
+    /// <summary>Vídeos e áudios enviados ao armazenamento por tarefa (taskUUID → mediaUUIDs), apagados quando a geração termina.</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, List<string>> _mediaByTask = new(StringComparer.Ordinal);
+
     private readonly CloudHttpClient _api;
     private readonly HttpMessageHandler? _handler;
     private readonly CloudHttpOptions _options;
@@ -134,9 +137,12 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
 
     public override async Task<ProviderSubmitResult> SubmitAsync(AiJobRequest request, CancellationToken cancellationToken)
     {
+        // Vídeos e áudios enviados ao armazenamento da conta nesta chamada: apagados quando a geração termina ou se o pedido for recusado.
+        var uploadedMedia = new List<string>();
+        string? apiKey = null;
         try
         {
-            var key = RequireKey();
+            var key = apiKey = RequireKey();
             if (request.ProviderId != Id) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Pedido de outro provedor.");
             if (!AirIdPattern().IsMatch(request.ProviderModelId)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de modelo inválido.");
             if (request.JobId == Guid.Empty) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador do job inválido.");
@@ -174,7 +180,12 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
                     // Imagem vai embutida (Data URI). Vídeo e áudio não: sobem antes ao armazenamento da Runware e a tarefa recebe o mediaUUID.
                     var uris = new List<string>();
                     foreach (var asset in assets)
-                        uris.Add(asset.MediaType.StartsWith("image/", StringComparison.Ordinal) ? ToDataUri(asset) : await UploadMediaAsync(asset, key, cancellationToken).ConfigureAwait(false));
+                    {
+                        if (asset.MediaType.StartsWith("image/", StringComparison.Ordinal)) { uris.Add(ToDataUri(asset)); continue; }
+                        var mediaUuid = await UploadMediaAsync(asset, key, cancellationToken).ConfigureAwait(false);
+                        uploadedMedia.Add(mediaUuid);
+                        uris.Add(mediaUuid);
+                    }
                     if (AssetParameters[p.Name]) inputsObject[p.Name] = new JsonArray(uris.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
                     else inputsObject[p.Name] = uris[0];
                 }
@@ -194,7 +205,11 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
             var response = await PostAsync(task, key, cancellationToken).ConfigureAwait(false);
             using var env = Envelope.Parse(response, ambiguousOnFailure: true);
             // Reenvio do mesmo taskUUID: a tarefa original existe e continua; é só acompanhar.
-            if (env.Errors.Any(e => e.Code == "conflictTaskUUID")) return new ProviderSubmitResult(true, taskUuid);
+            if (env.Errors.Any(e => e.Code == "conflictTaskUUID"))
+            {
+                if (uploadedMedia.Count > 0) _mediaByTask[taskUuid] = uploadedMedia;
+                return new ProviderSubmitResult(true, taskUuid);
+            }
             env.Throw(key, ambiguousOnFailure: true);
             // Criar a tarefa NÃO significa geração concluída: só devolvemos o id para consulta.
             if (!env.Root.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Array)
@@ -202,12 +217,46 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
             foreach (var row in data.EnumerateArray())
                 if (Text(row, "taskUUID") is { } echoed && !string.Equals(echoed, taskUuid, StringComparison.OrdinalIgnoreCase))
                     throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação trouxe outro taskUUID.", ambiguous: true);
+            if (uploadedMedia.Count > 0) _mediaByTask[taskUuid] = uploadedMedia;
             return new ProviderSubmitResult(true, taskUuid);
         }
         catch (CloudProviderException ex)
         {
+            // Recusa definitiva: a tarefa não foi criada e nada mais usa os arquivos enviados. Resposta ambígua: a tarefa pode existir, os arquivos ficam.
+            if (!ex.Ambiguous && uploadedMedia.Count > 0 && apiKey is not null) await DeleteMediaAsync(uploadedMedia, apiKey).ConfigureAwait(false);
             return RejectOrThrow(ex);
         }
+    }
+
+    /// <summary>
+    /// Apaga do armazenamento da conta (<c>mediaStorage</c>, operação <c>delete</c>, o <c>mediaUUID</c> vai em <c>media</c>) os vídeos e
+    /// áudios enviados para uma geração. É uma limpeza: qualquer falha é só registrada, nunca vira erro da tarefa. A lista de cada
+    /// geração fica em memória; se o aplicativo for reiniciado antes de a geração terminar, esses arquivos ficam na conta.
+    /// </summary>
+    private async Task DeleteMediaAsync(IEnumerable<string> mediaUuids, string key)
+    {
+        foreach (var uuid in mediaUuids)
+        {
+            try
+            {
+                var task = new JsonObject
+                {
+                    ["taskType"] = "mediaStorage", ["taskUUID"] = Guid.NewGuid().ToString("D"), ["operation"] = "delete", ["media"] = uuid,
+                };
+                // CancellationToken.None de propósito: a limpeza não deve ser abortada junto com a consulta que a disparou.
+                var response = await PostAsync(task, key, CancellationToken.None).ConfigureAwait(false);
+                if (response.Status != 200) Logger?.LogInformation("Runware: não foi possível apagar um arquivo enviado (HTTP {Status}).", response.Status);
+            }
+            catch (CloudProviderException ex)
+            {
+                Logger?.LogInformation("Runware: não foi possível apagar um arquivo enviado ({Code}).", ex.Code);
+            }
+        }
+    }
+
+    private async Task CleanUpMediaAsync(string taskId, string key)
+    {
+        if (_mediaByTask.TryRemove(taskId, out var uuids)) await DeleteMediaAsync(uuids, key).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -289,6 +338,9 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
     {
         var key = RequireKey();
         var state = await FetchStateAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false);
+        // Terminou (com sucesso ou não): os arquivos enviados para esta geração não servem mais.
+        if (state.Status is AiJobStatus.Completed or AiJobStatus.Failed or AiJobStatus.Cancelled)
+            await CleanUpMediaAsync(providerTaskId, key).ConfigureAwait(false);
         return new ProviderJobSnapshot(state.Status, state.Progress, state.Cost, state.SafeErrorCode);
     }
 

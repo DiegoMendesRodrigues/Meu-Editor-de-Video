@@ -152,6 +152,77 @@ public sealed class ArquivosDeReferenciaTests : IDisposable
         Assert.Equal(media.ToString(), inputs.GetProperty("referenceAudios")[0].GetString());
     }
 
+    private static string TaskType(RecordedRequest r) => JsonDocument.Parse(r.Body!).RootElement[0].GetProperty("taskType").GetString()!;
+
+    private static string Operation(RecordedRequest r) => JsonDocument.Parse(r.Body!).RootElement[0].TryGetProperty("operation", out var o) ? o.GetString()! : "";
+
+    private static FakeHandler RunwareHandler(Guid media, Func<RecordedRequest, string?> outcome) => new(r =>
+    {
+        var task = TaskType(r);
+        if (task == "mediaStorage" && Operation(r) == "upload")
+            return FakeHandler.Json(200, $$"""{"data":[{"taskType":"mediaStorage","taskUUID":"{{TaskUuid(r)}}","mediaUUID":"{{media}}","mediaURL":"https://mm.runware.ai/x.mp4"}]}""");
+        if (task == "mediaStorage") return outcome(r) is { } text ? FakeHandler.Json(200, text) : FakeHandler.Json(200, $$"""{"data":[{"taskType":"mediaStorage","taskUUID":"{{TaskUuid(r)}}"}]}""");
+        if (task == "getResponse") return FakeHandler.Json(200, outcome(r)!.Replace("__ID__", TaskUuid(r)));
+        return FakeHandler.Json(200, $$"""{"data":[{"taskType":"videoInference","taskUUID":"{{TaskUuid(r)}}"}]}""");
+    });
+
+    [Fact]
+    public async Task Runware_apaga_video_e_audio_do_armazenamento_quando_a_geracao_termina_e_so_entao()
+    {
+        var media = Guid.NewGuid();
+        var state = """{"data":[{"taskUUID":"__ID__","status":"processing"}]}""";
+        var handler = RunwareHandler(media, r => TaskType(r) == "getResponse" ? state : null);
+        using var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), handler, null, _log);
+        var submitted = await provider.SubmitAsync(Request("runware", RunwareEndpoint, RunwareModel, [Video("referenceVideos"), Audio("referenceAudios"), Image("referenceImages")],
+            new Dictionary<string, string> { ["positivePrompt"] = "ondas" }), default);
+
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // ainda processando
+        Assert.DoesNotContain(handler.Requests, r => TaskType(r) == "mediaStorage" && Operation(r) == "delete");
+
+        state = """{"data":[{"taskUUID":"__ID__","status":"success","videoURL":"https://vm.runware.ai/v/a.mp4"}]}""";
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default);
+        var deletes = handler.Requests.Where(r => TaskType(r) == "mediaStorage" && Operation(r) == "delete").ToList();
+        Assert.Equal(2, deletes.Count); // vídeo e áudio; a imagem foi embutida e não está no armazenamento
+        Assert.All(deletes, d => Assert.Equal(media.ToString(), JsonDocument.Parse(d.Body!).RootElement[0].GetProperty("media").GetString()));
+
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // repetida: não apaga de novo
+        Assert.Equal(2, handler.Requests.Count(r => TaskType(r) == "mediaStorage" && Operation(r) == "delete"));
+    }
+
+    [Fact]
+    public async Task Runware_recusa_definitiva_apaga_o_que_subiu_e_resposta_ambigua_mantem()
+    {
+        var media = Guid.NewGuid();
+        var refused = new FakeHandler(r =>
+        {
+            if (TaskType(r) == "mediaStorage" && Operation(r) == "upload")
+                return FakeHandler.Json(200, $$"""{"data":[{"taskType":"mediaStorage","taskUUID":"{{TaskUuid(r)}}","mediaUUID":"{{media}}","mediaURL":"https://mm.runware.ai/x.mp4"}]}""");
+            if (TaskType(r) == "mediaStorage") return FakeHandler.Json(200, $$"""{"data":[{"taskType":"mediaStorage","taskUUID":"{{TaskUuid(r)}}"}]}""");
+            return FakeHandler.Json(200, $$"""{"data":[],"errors":[{"code":"invalidPrompt","status":"error","message":"x","taskUUID":"{{TaskUuid(r)}}"}]}""");
+        });
+        using (var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), refused, null, _log))
+        {
+            var result = await provider.SubmitAsync(Request("runware", RunwareEndpoint, RunwareModel, [Video("referenceVideos")],
+                new Dictionary<string, string> { ["positivePrompt"] = "p" }), default);
+            Assert.False(result.Accepted);
+        }
+        Assert.Single(refused.Requests, r => TaskType(r) == "mediaStorage" && Operation(r) == "delete");
+
+        var ambiguous = new FakeHandler(r =>
+        {
+            if (TaskType(r) == "mediaStorage" && Operation(r) == "upload")
+                return FakeHandler.Json(200, $$"""{"data":[{"taskType":"mediaStorage","taskUUID":"{{TaskUuid(r)}}","mediaUUID":"{{media}}","mediaURL":"https://mm.runware.ai/x.mp4"}]}""");
+            return FakeHandler.Json(503, "{}");
+        });
+        using (var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), ambiguous, null, _log))
+        {
+            var ex = await Assert.ThrowsAsync<CloudProviderException>(() => provider.SubmitAsync(Request("runware", RunwareEndpoint, RunwareModel, [Video("referenceVideos")],
+                new Dictionary<string, string> { ["positivePrompt"] = "p" }), default));
+            Assert.True(ex.Ambiguous);
+        }
+        Assert.DoesNotContain(ambiguous.Requests, r => TaskType(r) == "mediaStorage" && Operation(r) == "delete");
+    }
+
     [Fact]
     public async Task Runware_recusa_quadro_com_referencia_e_video_em_campo_de_imagem()
     {
