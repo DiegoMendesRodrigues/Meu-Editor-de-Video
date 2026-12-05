@@ -30,7 +30,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// <c>getTaskDetails</c> de um UUID aleatório (sem custo; espera-se <c>taskNotFound</c> com chave válida). Detalhes e lacunas em
 /// documentation/NUVEM_ADAPTADORES.md.
 /// </summary>
-internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
+internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteFileCleanup, IDisposable
 {
     public const string Id = "runware";
     public const string ApiHost = "api.runware.ai";
@@ -77,9 +77,6 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
     /// <summary>Limites dos arquivos de vídeo e áudio enviados ao armazenamento da Runware (do schema dos modelos Seedance; o armazenamento não declara limite).</summary>
     private const long MaxVideoUploadBytes = 50L * 1024 * 1024;
     private const long MaxAudioUploadBytes = 15L * 1024 * 1024;
-
-    /// <summary>Vídeos e áudios enviados ao armazenamento por tarefa (taskUUID → mediaUUIDs), apagados quando a geração termina.</summary>
-    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, List<string>> _mediaByTask = new(StringComparer.Ordinal);
 
     private readonly CloudHttpClient _api;
     private readonly HttpMessageHandler? _handler;
@@ -205,11 +202,7 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
             var response = await PostAsync(task, key, cancellationToken).ConfigureAwait(false);
             using var env = Envelope.Parse(response, ambiguousOnFailure: true);
             // Reenvio do mesmo taskUUID: a tarefa original existe e continua; é só acompanhar.
-            if (env.Errors.Any(e => e.Code == "conflictTaskUUID"))
-            {
-                if (uploadedMedia.Count > 0) _mediaByTask[taskUuid] = uploadedMedia;
-                return new ProviderSubmitResult(true, taskUuid);
-            }
+            if (env.Errors.Any(e => e.Code == "conflictTaskUUID")) return new ProviderSubmitResult(true, taskUuid, null, uploadedMedia);
             env.Throw(key, ambiguousOnFailure: true);
             // Criar a tarefa NÃO significa geração concluída: só devolvemos o id para consulta.
             if (!env.Root.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Array)
@@ -217,46 +210,45 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
             foreach (var row in data.EnumerateArray())
                 if (Text(row, "taskUUID") is { } echoed && !string.Equals(echoed, taskUuid, StringComparison.OrdinalIgnoreCase))
                     throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação trouxe outro taskUUID.", ambiguous: true);
-            if (uploadedMedia.Count > 0) _mediaByTask[taskUuid] = uploadedMedia;
-            return new ProviderSubmitResult(true, taskUuid);
+            // Os ids dos arquivos seguem com a tarefa (gravados no histórico) para serem apagados quando ela terminar, mesmo depois de reiniciar.
+            return new ProviderSubmitResult(true, taskUuid, null, uploadedMedia);
         }
         catch (CloudProviderException ex)
         {
             // Recusa definitiva: a tarefa não foi criada e nada mais usa os arquivos enviados. Resposta ambígua: a tarefa pode existir, os arquivos ficam.
-            if (!ex.Ambiguous && uploadedMedia.Count > 0 && apiKey is not null) await DeleteMediaAsync(uploadedMedia, apiKey).ConfigureAwait(false);
+            if (!ex.Ambiguous && uploadedMedia.Count > 0 && apiKey is not null) await DeleteMediaAsync(uploadedMedia, apiKey, CancellationToken.None).ConfigureAwait(false);
             return RejectOrThrow(ex);
         }
     }
 
     /// <summary>
     /// Apaga do armazenamento da conta (<c>mediaStorage</c>, operação <c>delete</c>, o <c>mediaUUID</c> vai em <c>media</c>) os vídeos e
-    /// áudios enviados para uma geração. É uma limpeza: qualquer falha é só registrada, nunca vira erro da tarefa. A lista de cada
-    /// geração fica em memória; se o aplicativo for reiniciado antes de a geração terminar, esses arquivos ficam na conta.
+    /// áudios enviados para uma geração. É uma limpeza: a falha de um arquivo é só registrada. Os ids vêm do histórico de tarefas e
+    /// são conferidos (precisam ser UUID) antes de irem ao provedor.
     /// </summary>
-    private async Task DeleteMediaAsync(IEnumerable<string> mediaUuids, string key)
+    public async Task DeleteRemoteFilesAsync(IReadOnlyList<string> remoteFileIds, CancellationToken cancellationToken) =>
+        await DeleteMediaAsync(remoteFileIds, RequireKey(), cancellationToken, rethrowTransient: true).ConfigureAwait(false);
+
+    /// <param name="rethrowTransient">Falha de conexão ou de prazo: quem chama guarda os ids para tentar de novo (na limpeza logo após uma recusa não há o que guardar).</param>
+    private async Task DeleteMediaAsync(IEnumerable<string> mediaUuids, string key, CancellationToken ct, bool rethrowTransient = false)
     {
         foreach (var uuid in mediaUuids)
         {
+            if (!Guid.TryParse(uuid, out _)) continue;
             try
             {
                 var task = new JsonObject
                 {
                     ["taskType"] = "mediaStorage", ["taskUUID"] = Guid.NewGuid().ToString("D"), ["operation"] = "delete", ["media"] = uuid,
                 };
-                // CancellationToken.None de propósito: a limpeza não deve ser abortada junto com a consulta que a disparou.
-                var response = await PostAsync(task, key, CancellationToken.None).ConfigureAwait(false);
+                var response = await PostAsync(task, key, ct).ConfigureAwait(false);
                 if (response.Status != 200) Logger?.LogInformation("Runware: não foi possível apagar um arquivo enviado (HTTP {Status}).", response.Status);
             }
-            catch (CloudProviderException ex)
+            catch (CloudProviderException ex) when (!rethrowTransient || ex.Code is not (CloudErrorCodes.Network or CloudErrorCodes.Timeout))
             {
                 Logger?.LogInformation("Runware: não foi possível apagar um arquivo enviado ({Code}).", ex.Code);
             }
         }
-    }
-
-    private async Task CleanUpMediaAsync(string taskId, string key)
-    {
-        if (_mediaByTask.TryRemove(taskId, out var uuids)) await DeleteMediaAsync(uuids, key).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -338,9 +330,6 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
     {
         var key = RequireKey();
         var state = await FetchStateAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false);
-        // Terminou (com sucesso ou não): os arquivos enviados para esta geração não servem mais.
-        if (state.Status is AiJobStatus.Completed or AiJobStatus.Failed or AiJobStatus.Cancelled)
-            await CleanUpMediaAsync(providerTaskId, key).ConfigureAwait(false);
         return new ProviderJobSnapshot(state.Status, state.Progress, state.Cost, state.SafeErrorCode);
     }
 

@@ -167,26 +167,36 @@ public sealed class ArquivosDeReferenciaTests : IDisposable
     });
 
     [Fact]
-    public async Task Runware_apaga_video_e_audio_do_armazenamento_quando_a_geracao_termina_e_so_entao()
+    public async Task Runware_devolve_os_ids_do_armazenamento_para_ficarem_com_a_tarefa_e_so_apaga_quando_mandado()
     {
         var media = Guid.NewGuid();
-        var state = """{"data":[{"taskUUID":"__ID__","status":"processing"}]}""";
-        var handler = RunwareHandler(media, r => TaskType(r) == "getResponse" ? state : null);
+        var handler = RunwareHandler(media, r => TaskType(r) == "getResponse" ? """{"data":[{"taskUUID":"__ID__","status":"success","videoURL":"https://vm.runware.ai/v/a.mp4"}]}""" : null);
         using var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), handler, null, _log);
         var submitted = await provider.SubmitAsync(Request("runware", RunwareEndpoint, RunwareModel, [Video("referenceVideos"), Audio("referenceAudios"), Image("referenceImages")],
             new Dictionary<string, string> { ["positivePrompt"] = "ondas" }), default);
 
-        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // ainda processando
+        Assert.Equal([media.ToString(), media.ToString()], submitted.RemoteFileIds); // vídeo e áudio; a imagem foi embutida
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default);
         Assert.DoesNotContain(handler.Requests, r => TaskType(r) == "mediaStorage" && Operation(r) == "delete");
 
-        state = """{"data":[{"taskUUID":"__ID__","status":"success","videoURL":"https://vm.runware.ai/v/a.mp4"}]}""";
-        await provider.GetJobAsync(submitted.ProviderTaskId!, default);
+        await ((ICloudRemoteFileCleanup)provider).DeleteRemoteFilesAsync(submitted.RemoteFileIds!, default);
         var deletes = handler.Requests.Where(r => TaskType(r) == "mediaStorage" && Operation(r) == "delete").ToList();
-        Assert.Equal(2, deletes.Count); // vídeo e áudio; a imagem foi embutida e não está no armazenamento
+        Assert.Equal(2, deletes.Count);
         Assert.All(deletes, d => Assert.Equal(media.ToString(), JsonDocument.Parse(d.Body!).RootElement[0].GetProperty("media").GetString()));
+    }
 
-        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // repetida: não apaga de novo
-        Assert.Equal(2, handler.Requests.Count(r => TaskType(r) == "mediaStorage" && Operation(r) == "delete"));
+    [Fact]
+    public async Task Runware_limpeza_so_aceita_uuid_e_avisa_quando_nao_deu_para_tentar()
+    {
+        var handler = new FakeHandler(r => FakeHandler.Json(200, $$"""{"data":[{"taskType":"mediaStorage","taskUUID":"{{TaskUuid(r)}}"}]}"""));
+        using (var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), handler, null, _log))
+        {
+            await ((ICloudRemoteFileCleanup)provider).DeleteRemoteFilesAsync(["nao-e-uuid", Guid.NewGuid().ToString()], default);
+            Assert.Single(handler.Requests);
+        }
+        var offline = new FakeHandler(_ => throw new HttpRequestException("sem rede"));
+        using var down = new RunwareProvider(new FakeSecrets(Key), Catalog(), offline, null, _log);
+        await Assert.ThrowsAsync<CloudProviderException>(() => ((ICloudRemoteFileCleanup)down).DeleteRemoteFilesAsync([Guid.NewGuid().ToString()], default));
     }
 
     [Fact]
@@ -327,42 +337,41 @@ public sealed class ArquivosDeReferenciaTests : IDisposable
     }
 
     [Fact]
-    public async Task ElevenLabs_apaga_os_assets_de_referencia_quando_a_geracao_termina()
+    public async Task ElevenLabs_devolve_os_ids_dos_assets_para_ficarem_com_a_tarefa_e_so_apaga_quando_mandado()
     {
-        var status = "generating";
         var handler = ElevenAssets(r =>
             r.Method == HttpMethod.Delete ? new HttpResponseMessage(System.Net.HttpStatusCode.NoContent)
-            : r.Method == HttpMethod.Get ? FakeHandler.Json(200, $$"""{"id":"gen_ref","status":"{{status}}"}""")
+            : r.Method == HttpMethod.Get ? FakeHandler.Json(200, """{"id":"gen_ref","status":"completed"}""")
             : FakeHandler.Json(200, """{"id":"gen_ref","status":"pending"}"""));
         using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
         var submitted = await provider.SubmitAsync(ElevenRequest([Image("images"), Video("videos")]), default);
 
-        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // ainda gerando: os assets ficam
+        Assert.Equal(["asset_1", "asset_2"], submitted.RemoteFileIds);
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // consultar nunca apaga: quem decide é o gerenciador de tarefas
         Assert.DoesNotContain(handler.Requests, r => r.Method == HttpMethod.Delete);
 
-        status = "completed";
-        await provider.GetJobAsync(submitted.ProviderTaskId!, default);
-        var deletes = handler.Requests.Where(r => r.Method == HttpMethod.Delete).Select(r => r.Uri.AbsolutePath).ToList();
-        Assert.Equal(["/v1/assets/asset_1", "/v1/assets/asset_2"], deletes);
-
-        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // consulta repetida: não apaga de novo
-        Assert.Equal(2, handler.Requests.Count(r => r.Method == HttpMethod.Delete));
+        await ((ICloudRemoteFileCleanup)provider).DeleteRemoteFilesAsync(submitted.RemoteFileIds!, default);
+        Assert.Equal(["/v1/assets/asset_1", "/v1/assets/asset_2"], handler.Requests.Where(r => r.Method == HttpMethod.Delete).Select(r => r.Uri.AbsolutePath));
+        Assert.All(handler.Requests.Where(r => r.Method == HttpMethod.Delete), r => Assert.Equal(Key, r.Header("xi-api-key")));
     }
 
     [Fact]
-    public async Task ElevenLabs_geracao_que_falhou_tambem_apaga_os_assets_e_falha_na_limpeza_nao_vira_erro()
+    public async Task ElevenLabs_limpeza_ignora_ids_invalidos_nao_falha_por_asset_e_avisa_quando_nao_deu_para_tentar()
     {
-        var handler = ElevenAssets(r =>
-            r.Method == HttpMethod.Delete ? FakeHandler.Json(500, "{}")
-            : r.Method == HttpMethod.Get ? FakeHandler.Json(200, """{"id":"gen_ref","status":"failed","failure_reason":"model_error"}""")
-            : FakeHandler.Json(200, """{"id":"gen_ref","status":"pending"}"""));
-        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
-        var submitted = await provider.SubmitAsync(ElevenRequest([Image("images")]), default);
+        var gone = new FakeHandler(r => FakeHandler.Json(404, """{"detail":{"code":"not_found"}}"""));
+        using (var provider = new ElevenLabsProvider(new FakeSecrets(Key), gone, null, _log))
+        {
+            await ((ICloudRemoteFileCleanup)provider).DeleteRemoteFilesAsync(["../../v1/voices", "asset_1"], default); // 404 = já apagado: não é erro
+            var delete = Assert.Single(gone.Requests); // o id fora do padrão nem chega à rede
+            Assert.Equal("/v1/assets/asset_1", delete.Uri.AbsolutePath);
+        }
 
-        var snapshot = await provider.GetJobAsync(submitted.ProviderTaskId!, default);
+        var offline = new FakeHandler(_ => throw new HttpRequestException("sem rede"));
+        using (var provider = new ElevenLabsProvider(new FakeSecrets(Key), offline, null, _log))
+            await Assert.ThrowsAsync<CloudProviderException>(() => ((ICloudRemoteFileCleanup)provider).DeleteRemoteFilesAsync(["asset_1"], default));
 
-        Assert.Equal(AiJobStatus.Failed, snapshot.Status);
-        Assert.Single(handler.Requests, r => r.Method == HttpMethod.Delete);
+        using var noKey = new ElevenLabsProvider(new FakeSecrets(null), gone, null, _log);
+        await Assert.ThrowsAsync<CloudProviderException>(() => ((ICloudRemoteFileCleanup)noKey).DeleteRemoteFilesAsync(["asset_1"], default));
     }
 
     [Fact]

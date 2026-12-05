@@ -19,8 +19,17 @@ public class CloudJobsTests
         public Task SaveAsync(AppSettings settings, CancellationToken cancellationToken = default) { Current = settings; return Task.CompletedTask; }
     }
 
-    private sealed class FakeProvider : ICloudAiProvider
+    private sealed class FakeProvider : ICloudAiProvider, ICloudRemoteFileCleanup
     {
+        public List<string> Deleted = [];
+        public bool CleanupUnavailable;
+        public Task DeleteRemoteFilesAsync(IReadOnlyList<string> remoteFileIds, CancellationToken ct)
+        {
+            if (CleanupUnavailable) throw new CloudCallFailedException("network-error", "sem conexão", ambiguous: false, null, retryable: true);
+            Deleted.AddRange(remoteFileIds);
+            return Task.CompletedTask;
+        }
+
         public Func<AiJobRequest, ProviderSubmitResult> OnSubmit = _ => new ProviderSubmitResult(true, "tarefa-1");
         public Queue<Func<ProviderJobSnapshot>> Snapshots = [];
         public Func<ProviderCancelResult> OnCancel = () => new ProviderCancelResult(true);
@@ -390,5 +399,85 @@ public class CloudJobsTests
             Assert.Equal(AiJobStatus.Running, Assert.Single(store.Load()).Status);
         }
         finally { Directory.Delete(root, recursive: true); }
+    }
+
+    // ---------- arquivos que a tarefa deixou no provedor ----------
+
+    private static readonly string[] RemoteFiles = ["asset_1", "asset_2"];
+
+    private async Task<(Rig Rig, AiJobRecord Job)> SubmittedWithFiles()
+    {
+        var rig = new Rig();
+        rig.Provider.OnSubmit = _ => new ProviderSubmitResult(true, "tarefa-1", null, RemoteFiles);
+        var (job, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.8m), "modelo-x");
+        return (rig, job);
+    }
+
+    [Fact]
+    public async Task Ids_dos_arquivos_no_provedor_ficam_gravados_com_a_tarefa_e_nada_e_apagado_enquanto_ela_roda()
+    {
+        var (rig, job) = await SubmittedWithFiles();
+        Assert.Equal(RemoteFiles, job.RemoteFileIds);
+        Assert.Equal(RemoteFiles, Assert.Single(rig.Jobs.Load()).RemoteFileIds);
+
+        await rig.Manager.RefreshAsync(job.Id); // ainda rodando
+        Assert.Empty(rig.Provider.Deleted);
+    }
+
+    [Theory]
+    [InlineData(AiJobStatus.Completed)]
+    [InlineData(AiJobStatus.Failed)]
+    public async Task Tarefa_que_termina_apaga_os_arquivos_e_limpa_os_ids_no_historico(AiJobStatus final)
+    {
+        var (rig, job) = await SubmittedWithFiles();
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(final, 1.0, null, final == AiJobStatus.Failed ? "generation-failed" : null));
+
+        var updated = await rig.Manager.RefreshAsync(job.Id);
+
+        Assert.Equal(RemoteFiles, rig.Provider.Deleted);
+        Assert.Empty(updated!.RemoteFileIds);
+        Assert.Empty(Assert.Single(rig.Jobs.Load()).RemoteFileIds);
+        await rig.Manager.RefreshAsync(job.Id); // já terminou: nada mais é apagado
+        Assert.Equal(2, rig.Provider.Deleted.Count);
+    }
+
+    [Fact]
+    public async Task Sem_conexao_para_apagar_os_ids_ficam_e_a_limpeza_roda_depois_de_reiniciar()
+    {
+        var (rig, job) = await SubmittedWithFiles();
+        rig.Provider.CleanupUnavailable = true;
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+
+        var updated = await rig.Manager.RefreshAsync(job.Id);
+
+        Assert.Equal(AiJobStatus.Completed, updated!.Status); // a falha da limpeza não muda o estado da tarefa
+        Assert.Equal(RemoteFiles, updated.RemoteFileIds);
+        Assert.Empty(rig.Provider.Deleted);
+
+        rig.Provider.CleanupUnavailable = false;
+        var restarted = rig.Build(); // outro processo: lê o historico gravado
+        await restarted.ResumeAsync();
+
+        Assert.Equal(RemoteFiles, rig.Provider.Deleted);
+        Assert.Empty(Assert.Single(rig.Jobs.Load()).RemoteFileIds);
+    }
+
+    [Fact]
+    public async Task Cancelamento_confirmado_apaga_os_arquivos_e_limpar_terminadas_preserva_o_que_ainda_nao_foi_apagado()
+    {
+        var (rig, job) = await SubmittedWithFiles();
+        rig.Provider.CleanupUnavailable = true;
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+        await rig.Manager.RefreshAsync(job.Id);
+
+        rig.Manager.ClearFinished(); // a limpeza ainda não conseguiu: a tarefa fica na lista até apagar
+        Assert.Single(rig.Manager.Jobs);
+
+        var other = new Rig();
+        other.Provider.OnSubmit = _ => new ProviderSubmitResult(true, "tarefa-2", null, ["asset_9"]);
+        var (second, _) = await other.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.8m), "modelo-x");
+        await other.Manager.CancelAsync(second.Id, endpointSupportsCancel: true);
+        Assert.Equal(["asset_9"], other.Provider.Deleted);
+        Assert.Empty(other.Manager.Jobs.Single().RemoteFileIds);
     }
 }

@@ -118,7 +118,26 @@ public sealed class AiJobManager
         }
 
         _usage.Append(new CloudUsageEntry(job.Id, _clock(), request.ProviderId, modelId, estimate.Expected, null, estimate.Currency));
-        return (Upsert(job with { Status = AiJobStatus.Submitted, ProviderTaskId = result.ProviderTaskId, UpdatedAt = _clock() }), decision);
+        return (Upsert(job with { Status = AiJobStatus.Submitted, ProviderTaskId = result.ProviderTaskId, UpdatedAt = _clock(), RemoteFileIds = result.RemoteFileIds ?? [] }), decision);
+    }
+
+    /// <summary>
+    /// Apaga do armazenamento do provedor os arquivos que a tarefa deixou lá (só quando ela já terminou). Os ids ficam gravados com a
+    /// tarefa, então isto também roda depois de reiniciar o aplicativo. Se não foi possível tentar (sem chave ou sem conexão) os ids
+    /// ficam para a próxima vez.
+    /// </summary>
+    private async Task<AiJobRecord> CleanUpRemoteFilesAsync(AiJobRecord job, CancellationToken cancellationToken)
+    {
+        if (job.RemoteFileIds.Count == 0 || job.ProviderId is null || _providers.Find(job.ProviderId) is not ICloudRemoteFileCleanup cleanup) return job;
+        try
+        {
+            await cleanup.DeleteRemoteFilesAsync(job.RemoteFileIds, cancellationToken).ConfigureAwait(false);
+        }
+        catch (CloudCallFailedException)
+        {
+            return job;
+        }
+        return Upsert(job with { RemoteFileIds = [], UpdatedAt = _clock() });
     }
 
     /// <summary>Consulta a tarefa no provedor (leitura: pode repetir com recuo se o erro for transitório) e atualiza estado e custo.</summary>
@@ -150,7 +169,8 @@ public sealed class AiJobManager
             if (snapshot.ReportedCost is { } cost && job.ProviderId is { } p)
                 _usage.Append(new CloudUsageEntry(job.Id, _clock(), p, job.ModelId, null, cost, job.Currency));
         }
-        return Upsert(updated);
+        var saved = Upsert(updated);
+        return IsFinal(saved.Status) ? await CleanUpRemoteFilesAsync(saved, cancellationToken).ConfigureAwait(false) : saved;
     }
 
     /// <summary>Consulta até a tarefa terminar, com recuo exponencial e jitter (e respeitando <c>Retry-After</c> nas leituras).</summary>
@@ -184,7 +204,7 @@ public sealed class AiJobManager
                 if ((await adapter.CancelAsync(job.ProviderTaskId, cancellationToken).ConfigureAwait(false)).Confirmed)
                 {
                     _budget.Release(id);
-                    Upsert(job with { Status = AiJobStatus.Cancelled, UpdatedAt = _clock() });
+                    await CleanUpRemoteFilesAsync(Upsert(job with { Status = AiJobStatus.Cancelled, UpdatedAt = _clock() }), cancellationToken).ConfigureAwait(false);
                     return CancelOutcome.CancelledAtProvider;
                 }
             }
@@ -212,6 +232,9 @@ public sealed class AiJobManager
                 _budget.TryReserve(job.Id, new CloudCostEstimate(est, est, est, job.Currency, true, [], _clock()));
             await RefreshAsync(job.Id, cancellationToken).ConfigureAwait(false);
         }
+        // Tarefas que terminaram, mas cujos arquivos no provedor ainda não foram apagados (o aplicativo fechou ou faltou conexão).
+        foreach (var job in Jobs.Where(j => IsFinal(j.Status) && j.RemoteFileIds.Count > 0))
+            await CleanUpRemoteFilesAsync(job, cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>Liga a tarefa ao arquivo importado na biblioteca (o histórico guarda o id da mídia, não o conteúdo).</summary>
@@ -224,7 +247,7 @@ public sealed class AiJobManager
     /// <summary>Remove da lista as tarefas terminadas (o histórico de consumo permanece).</summary>
     public void ClearFinished()
     {
-        lock (_gate) _jobs.RemoveAll(j => IsFinal(j.Status));
+        lock (_gate) _jobs.RemoveAll(j => IsFinal(j.Status) && j.RemoteFileIds.Count == 0); // com arquivos ainda no provedor, fica até a limpeza
         Persist();
         Changed?.Invoke(this, EventArgs.Empty);
     }

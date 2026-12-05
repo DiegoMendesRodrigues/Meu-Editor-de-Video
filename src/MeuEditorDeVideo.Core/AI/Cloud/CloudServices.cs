@@ -128,6 +128,13 @@ public sealed record AiJobRecord
     public string Currency { get; init; } = "USD";
     public string? ResultAssetId { get; init; }
     public string? SafeErrorCode { get; init; }
+
+    /// <summary>
+    /// Ids dos arquivos que este job deixou no armazenamento da conta do provedor (por exemplo vídeos e áudios de referência). Ficam
+    /// gravados com a tarefa para que a limpeza aconteça mesmo depois de reiniciar o aplicativo; esvaziam quando são apagados.
+    /// Nunca guardam caminho, nome de arquivo nem conteúdo local.
+    /// </summary>
+    public IReadOnlyList<string> RemoteFileIds { get; init; } = [];
 }
 
 /// <summary>Arquivo que será enviado. O adaptador lê pelo <see cref="OpenRead"/>; não conhece caminhos do projeto.</summary>
@@ -146,7 +153,7 @@ public sealed record AiJobRequest
 }
 
 /// <summary>Resposta ao envio. Sucesso HTTP na criação da tarefa NÃO significa geração concluída.</summary>
-public sealed record ProviderSubmitResult(bool Accepted, string? ProviderTaskId, string? SafeErrorCode = null);
+public sealed record ProviderSubmitResult(bool Accepted, string? ProviderTaskId, string? SafeErrorCode = null, IReadOnlyList<string>? RemoteFileIds = null);
 
 /// <summary>Estado de uma tarefa consultada no provedor.</summary>
 public sealed record ProviderJobSnapshot(AiJobStatus Status, double? Progress, decimal? ReportedCost, string? SafeErrorCode);
@@ -173,6 +180,16 @@ public interface ICloudAiProvider
     Task<ProviderJobSnapshot> GetJobAsync(string providerTaskId, CancellationToken cancellationToken);
     Task<ProviderCancelResult> CancelAsync(string providerTaskId, CancellationToken cancellationToken);
     Task<ProviderResult> DownloadResultAsync(string providerTaskId, string destinationDirectory, CancellationToken cancellationToken);
+}
+
+/// <summary>
+/// Opcional: adaptadores que enviam arquivos ao armazenamento da conta do provedor (e não só os anexam ao pedido) implementam isto
+/// para apagá-los quando a tarefa termina. A limpeza é uma tentativa: o adaptador não deve lançar por falha de um arquivo; só
+/// quando não foi possível tentar (sem chave, sem conexão) ele lança, e o chamador guarda os ids para tentar de novo.
+/// </summary>
+public interface ICloudRemoteFileCleanup
+{
+    Task DeleteRemoteFilesAsync(IReadOnlyList<string> remoteFileIds, CancellationToken cancellationToken);
 }
 
 /// <summary>Localiza o adaptador de um provedor.</summary>
