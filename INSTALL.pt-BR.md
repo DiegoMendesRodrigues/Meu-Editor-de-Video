@@ -56,9 +56,26 @@ O resultado deve ser igual à linha correspondente em `SHA256SUMS.txt`.
 4. Na primeira execução, a janela de **boas-vindas** pede seu nome, o idioma, o tema e se o programa deve verificar
    atualizações.
 
-### Linux (Debian e Ubuntu)
+### Linux (Debian, Ubuntu, Fedora, Arch e derivadas)
 
-Suportados: Debian 12 ou mais novo e Ubuntu 22.04 ou mais novo, 64 bits (x64). Os pacotes são arquivos `.deb`,
+Suportadas, 64 bits (x64): **Debian** 12+, **MX Linux**, **Ubuntu** 22.04+, **Linux Mint**, **Pop!_OS**, **Zorin OS** (todas com o
+`.deb`), **Fedora** (`.rpm`) e **Arch Linux**, **Manjaro**, **EndeavourOS** (pacote do Pacman). Os pacotes são publicados na
+página **Releases** do repositório junto com o `SHA256SUMS.txt`; escolha o da sua distribuição:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# Debian, MX Linux, Ubuntu, Linux Mint, Pop!_OS, Zorin OS
+sudo apt install ./meu-editor-de-video_<versão>_amd64.deb
+
+# Fedora
+sudo dnf install ./meu-editor-de-video-<versão>-1.x86_64.rpm
+
+# Arch Linux, Manjaro, EndeavourOS
+sudo pacman -U ./meu-editor-de-video-<versão>-1-x86_64.pkg.tar.zst
+```
+
+O gerenciador de pacotes instala as bibliotecas necessárias junto (o `apt` exige o `./` antes do nome). Os pacotes `.deb` são
 publicados na página **Releases** do repositório junto com o `SHA256SUMS.txt`.
 
 ```bash
@@ -148,7 +165,7 @@ Mais detalhes: [`documentation/INSTALADOR.md`](documentation/INSTALADOR.md).
 
 ### Pré-requisitos
 
-A mesma base de código compila no **Windows 11 x64**, no **Linux x64** (Debian 12+, Ubuntu 22.04+). O Linux é validado só pelo CI; os passos abaixo marcam o que muda em cada sistema.
+A mesma base de código compila no **Windows 11 x64**, no **Linux x64** (Debian, Ubuntu, Fedora, Arch e derivadas). O Linux é validado só pelo CI; os passos abaixo marcam o que muda em cada sistema.
 
 | Ferramenta | Uso |
 |---|---|
@@ -260,7 +277,8 @@ O `build-installer.ps1` aceita assinatura de código com `-CertificateThumbprint
 
 O CI (`.github/workflows/build.yml`) roda em `windows-latest` e `ubuntu-22.04`: compila, executa a suíte inteira e, nos pushes para `main`, gera os pacotes e os instala num ambiente limpo
 (instaladores no Windows, `.deb` em contêineres Debian 12, Ubuntu 22.04 e 24.04, um passo por imagem com
-limite próprio de 20 minutos, pelo `scripts/ci/testar-deb-conteiner.sh`; o `apt` tenta de novo quando um espelho falha).
+limite próprio de 20 minutos, pelo `scripts/ci/testar-deb-conteiner.sh`; o `apt` tenta de novo quando um espelho falha; `.rpm` num
+contêiner Fedora e o pacote do Pacman num contêiner Arch Linux, pelo `scripts/ci/testar-pacote-conteiner.sh`).
 
 O script publica o programa autocontido para o sistema de destino (`dotnet publish -r <rid> --self-contained`) e
 empacotam o resultado. Rode antes `pwsh scripts/fetch-deps.ps1` no mesmo sistema (ele preenche `deps/` com as
@@ -270,6 +288,12 @@ bibliotecas nativas desse sistema).
 # Pacote Debian/Ubuntu (.deb) em artifacts/linux, com SHA256SUMS.txt
 pwsh scripts/build-deb.ps1 -Maintainer "Nome <email>"   # ou defina MED_DEB_MAINTAINER
 ```
+
+**`.rpm` e pacote do Pacman do Linux.** Mesma disposição de arquivos do `.deb` (a mesma pasta de publicação), gerados por
+`scripts/build-rpm.ps1` (`rpmbuild`, nomes de pacote do Fedora em `Requires`) e `scripts/build-arch.ps1` (`.PKGINFO`,
+`.INSTALL`, `tar` + `zstd`). Os dois só rodam no Linux e usam `scripts/lib/arvore-linux.ps1`. Instalam com
+`sudo dnf install ./…rpm` ou `sudo pacman -U ./…pkg.tar.zst`. Mantenha as três listas de dependências iguais (ver
+`documentation/DEPENDENCIAS.md`).
 
 **`.deb` do Linux** (Debian 12+, Ubuntu 22.04+, x64). O pacote instala a pasta inteira da publicação em
 `/opt/meu-editor-de-video/`, o comando `meu-editor-de-video` em `/usr/bin`, a entrada no menu, o tipo de arquivo `.med`

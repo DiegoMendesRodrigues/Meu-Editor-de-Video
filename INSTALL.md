@@ -16,7 +16,7 @@ This guide has two parts:
 
 | | Minimum | Recommended |
 |---|---|---|
-| Operating system | Windows 11 64-bit (x64); Debian 12+ or Ubuntu 22.04+ (x64) | The same |
+| Operating system | Windows 11 64-bit (x64); Debian 12+, Ubuntu 22.04+, Fedora, Arch Linux or a derivative (x64) | The same |
 | Processor | Intel Core i5 or AMD Ryzen 5 | Intel Core i7 or AMD Ryzen 7 |
 | Memory | 16 GB | 32 GB |
 | Graphics card | Direct3D compatible on Windows; any on Linux | NVIDIA RTX or AMD Radeon with 8 GB |
@@ -55,20 +55,29 @@ The result must match the corresponding line in `SHA256SUMS.txt`.
 4. On the first run, the **welcome** window asks for your name, language, theme and whether the program should check
    for updates.
 
-### Linux (Debian and Ubuntu)
+### Linux (Debian, Ubuntu, Fedora, Arch and derivatives)
 
-Supported: Debian 12 or newer and Ubuntu 22.04 or newer, 64-bit (x64). The packages are `.deb` files, published on the
-repository's **Releases** page together with `SHA256SUMS.txt`.
+Supported, 64-bit (x64): **Debian** 12+, **MX Linux**, **Ubuntu** 22.04+, **Linux Mint**, **Pop!_OS**, **Zorin OS** (all with the
+`.deb`), **Fedora** (`.rpm`) and **Arch Linux**, **Manjaro**, **EndeavourOS** (Pacman package). The packages are published on
+the repository's **Releases** page together with `SHA256SUMS.txt`; pick the one for your distribution:
 
 ```bash
 sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# Debian, MX Linux, Ubuntu, Linux Mint, Pop!_OS, Zorin OS
 sudo apt install ./meu-editor-de-video_<version>_amd64.deb
+
+# Fedora
+sudo dnf install ./meu-editor-de-video-<version>-1.x86_64.rpm
+
+# Arch Linux, Manjaro, EndeavourOS
+sudo pacman -U ./meu-editor-de-video-<version>-1-x86_64.pkg.tar.zst
 ```
 
-`apt` installs the required libraries along with the package (it needs `./` before the file name). The program goes to
+The package manager installs the required libraries along with the package (`apt` needs `./` before the file name). The program goes to
 `/opt/meu-editor-de-video`, with the `meu-editor-de-video` command, the entry in the applications menu, the icons and the
-`.med` file type. For narration (**Text to speech**), also install `espeak-ng` (the package recommends it). To
-install without the recommended packages: `sudo apt install --no-install-recommends ./…deb`.
+`.med` file type. For narration (**Text to speech**), also install `espeak-ng` (the packages recommend it). To
+install without the recommended packages on Debian/Ubuntu: `sudo apt install --no-install-recommends ./…deb`.
 
 - **Screen recording needs an Xorg (X11) session.** On Wayland (the default with GNOME on Ubuntu and Debian) the system
   does not let other programs capture the screen: recording is unavailable, with a notice, and **F10** only works with
@@ -146,7 +155,7 @@ More details (in Portuguese): [`documentation/INSTALADOR.md`](documentation/INST
 
 ### Prerequisites
 
-The same code base builds on **Windows 11 x64**, **Linux x64** (Debian 12+, Ubuntu 22.04+). Linux is validated by the CI only; the steps below mark what changes per system.
+The same code base builds on **Windows 11 x64**, **Linux x64** (Debian, Ubuntu, Fedora, Arch and derivatives). Linux is validated by the CI only; the steps below mark what changes per system.
 
 | Tool | Purpose |
 |---|---|
@@ -258,7 +267,8 @@ python scripts/extract-strings.py
 
 The CI (`.github/workflows/build.yml`) runs on `windows-latest` and `ubuntu-22.04`: it builds, runs the whole suite and, on pushes to `main`, builds the packages and installs them in a clean
 environment (installers on Windows, `.deb` in Debian 12, Ubuntu 22.04 and 24.04 containers, one step per
-image with its own 20-minute limit, through `scripts/ci/testar-deb-conteiner.sh`; `apt` retries when a mirror fails).
+image with its own 20-minute limit, through `scripts/ci/testar-deb-conteiner.sh`; `apt` retries when a mirror fails; `.rpm` in a
+Fedora container and the Pacman package in an Arch Linux container, through `scripts/ci/testar-pacote-conteiner.sh`).
 
 The script publishes the self-contained program for the target OS (`dotnet publish -r <rid> --self-contained`) and package
 the result. Run `pwsh scripts/fetch-deps.ps1` first on the same OS (it fills `deps/` with that OS's native libraries).
@@ -266,6 +276,9 @@ the result. Run `pwsh scripts/fetch-deps.ps1` first on the same OS (it fills `de
 ```powershell
 # Debian/Ubuntu package (.deb) into artifacts/linux, with SHA256SUMS.txt
 pwsh scripts/build-deb.ps1 -Maintainer "Name <email>"   # or set MED_DEB_MAINTAINER
+# Fedora package (.rpm; needs rpmbuild) and Arch/Manjaro/EndeavourOS package (.pkg.tar.zst; needs tar and zstd), same folder
+pwsh scripts/build-rpm.ps1 -Packager "Name <email>"
+pwsh scripts/build-arch.ps1 -Packager "Name <email>"
 ```
 
 **Linux `.deb`** (Debian 12+, Ubuntu 22.04+, x64). The package installs the whole publish folder in
@@ -274,6 +287,12 @@ and the icons. It uses `dpkg-deb --root-owner-group` when available (any Debian/
 otherwise the script writes the `.deb` itself, which also works on Windows for testing the layout. The
 dependency list is at the top of `scripts/build-deb.ps1` (see `documentation/DEPENDENCIAS.md`). Install with
 `sudo apt install ./meu-editor-de-video_<version>_amd64.deb`.
+
+**Linux `.rpm` and Pacman package.** Same file layout as the `.deb` (the same publish folder), built by
+`scripts/build-rpm.ps1` (`rpmbuild`, Fedora package names in `Requires`) and `scripts/build-arch.ps1` (`.PKGINFO`,
+`.INSTALL`, `tar` + `zstd`). Both scripts only run on Linux and share `scripts/lib/arvore-linux.ps1`. Install with
+`sudo dnf install ./…rpm` or `sudo pacman -U ./…pkg.tar.zst`. Keep the three dependency lists in step (see
+`documentation/DEPENDENCIAS.md`).
 
 ### Things to watch when testing the real program
 

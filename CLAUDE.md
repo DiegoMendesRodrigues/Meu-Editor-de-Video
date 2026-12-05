@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**Meu Editor de Vídeo** — non-linear video editor for Windows 11 x64, Linux x64 (Debian 12+, Ubuntu 22.04+), from one code base. Linux is validated by CI only (no local VM). C#/.NET 10, Avalonia 12 with the Fluent theme, MVVM via CommunityToolkit.Mvvm, DI via Microsoft.Extensions.Hosting. FFmpeg (via FFmpeg.AutoGen), ONNX Runtime (DirectML/CPU), Whisper.net, NAudio (WASAPI) / SDL3 audio, SkiaSharp + HarfBuzz text, OpenCvSharp. License GPL-3.0-or-later (`LICENSE.md`; the build copies it as `LICENSE.txt` next to the exe, and `build-installer.ps1` / `generate-notices.ps1` read it).
+**Meu Editor de Vídeo** — non-linear video editor for Windows 11 x64, Linux x64 (Debian, MX Linux, Ubuntu, Linux Mint, Pop!_OS, Zorin OS with the `.deb`; Fedora with the `.rpm`; Arch Linux, Manjaro, EndeavourOS with the Pacman package), from one code base. Linux is validated by CI only (no local VM). C#/.NET 10, Avalonia 12 with the Fluent theme, MVVM via CommunityToolkit.Mvvm, DI via Microsoft.Extensions.Hosting. FFmpeg (via FFmpeg.AutoGen), ONNX Runtime (DirectML/CPU), Whisper.net, NAudio (WASAPI) / SDL3 audio, SkiaSharp + HarfBuzz text, OpenCvSharp. License GPL-3.0-or-later (`LICENSE.md`; the build copies it as `LICENSE.txt` next to the exe, and `build-installer.ps1` / `generate-notices.ps1` read it).
 
 - UI text, docs (`documentation/`), code comments, and commit messages are in **Portuguese (pt-BR)**.
 - `website/` (PHP site, 6 languages) is git-ignored and not part of the build; its notes are in `website/LEIA-ME.md`. Its Manual do usuário page shows the same `documentation/MANUAL_DO_USUARIO*.md` (copy them with `website/sincronizar-manual.ps1` after changing a manual).
@@ -26,6 +26,8 @@ pwsh scripts/build-installer.ps1                  # publish + WiX MSI (installer
 pwsh scripts/build-msix.ps1                      # MSIX for the Microsoft Store into artifacts/store (-TestSign for a local install test); see documentation/MICROSOFT_STORE.md
 pwsh scripts/generate-notices.ps1                 # regenerate THIRD-PARTY-NOTICES.txt after any dependency change (GPL text comes from LICENSE.md)
 pwsh scripts/build-deb.ps1 -Maintainer "Name <email>"  # Linux .deb into artifacts/linux (or env MED_DEB_MAINTAINER)
+pwsh scripts/build-rpm.ps1 -Packager "Name <email>"    # Fedora .rpm (rpmbuild) into artifacts/linux; same publish folder and file layout as the .deb (scripts/lib/arvore-linux.ps1)
+pwsh scripts/build-arch.ps1 -Packager "Name <email>"   # Arch/Manjaro/EndeavourOS .pkg.tar.zst (tar + zstd) into artifacts/linux
 python scripts/build-language-pack.py it-IT            # (use a folder name of resources/languages, or --all) builds the language pack .zip + index.json into artifacts/languages
 pwsh scripts/offline-check.ps1                    # runtime check that the app opens no network connections (Windows, Linux `ss`)
 ```

@@ -27,7 +27,9 @@ Version **1.4.1**.
 | System | Package | Requirements |
 |---|---|---|
 | Windows | `Setup.exe` (recommended) or `.msi` | Windows 11 64-bit (x64) |
-| Linux | `.deb`: `sudo apt install ./meu-editor-de-video_<version>_amd64.deb` | Debian 12+ or Ubuntu 22.04+, x64 |
+| Linux | `.deb`: `sudo apt install ./meu-editor-de-video_<version>_amd64.deb` | Debian 12+, MX Linux, Ubuntu 22.04+, Linux Mint, Pop!_OS, Zorin OS, x64 |
+| Linux | `.rpm`: `sudo dnf install ./meu-editor-de-video-<version>-1.x86_64.rpm` | Fedora, x64 |
+| Linux | `.pkg.tar.zst`: `sudo pacman -U ./meu-editor-de-video-<version>-1-x86_64.pkg.tar.zst` | Arch Linux, Manjaro, EndeavourOS, x64 |
 
 Step by step, silent installation, uninstalling and the development environment on each system:
 [`INSTALL.md`](INSTALL.md). Limits that depend on the system (Wayland) are listed in
@@ -161,7 +163,7 @@ Step by step, silent installation, uninstalling and the development environment 
 | Languages | Translation of the visual tree at load time (`Translator`, one `.tsv` file per language) |
 | System integration | Code behind `OperatingSystem.Is…()`; F10 global hotkey with SharpHook; preferences in the Windows registry or, on Linux, in a JSON file |
 | Tests | xUnit, NetArchTest (layering and privacy), Avalonia.Headless (UI), coverlet; `offline-check.ps1` runtime check (Windows and Linux) |
-| Installers | Windows: WiX Toolset 6 (MSI and Setup.exe with the Visual C++ Redistributable) and MSIX for the Microsoft Store; Linux: `.deb` |
+| Installers | Windows: WiX Toolset 6 (MSI and Setup.exe with the Visual C++ Redistributable) and MSIX for the Microsoft Store; Linux: `.deb`, `.rpm` and Pacman package |
 | CI | GitHub Actions on win-x64 and linux-x64: build, tests, packages and installation tests |
 
 ## Structure

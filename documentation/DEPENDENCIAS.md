@@ -75,6 +75,9 @@ Maior versão de símbolo exigida pelos nativos distribuídos (leitura dos arqui
 
 ### Dependências do sistema no Linux
 
+Os pacotes `.rpm` (`scripts/build-rpm.ps1`, nomes do Fedora) e do Arch (`scripts/build-arch.ps1`, nomes do Arch) declaram as mesmas
+bibliotecas do `.deb`, com os nomes de cada distribuição: mantenha as três listas iguais ao mudar uma delas.
+
 Pacotes que o aplicativo (e o `.deb`, no campo `Depends`) precisa ter instalados. Levantados dos ELF de `-r linux-x64`: `DT_NEEDED` de cada `.so` nativo (FFmpeg, SkiaSharp, HarfBuzzSharp, OpenCvSharpExtern, ONNX Runtime, ONNX Runtime GenAI, whisper.cpp, SDL3, libuiohook). Os nomes com `t64` são os do Ubuntu 24.04 e posteriores (Debian 13), por causa da transição de 64 bits para `time_t`; o Debian 12 e o Ubuntu 22.04 usam o nome antigo.
 
 | Biblioteca (`DT_NEEDED`) | Quem exige | Pacote Debian/Ubuntu |

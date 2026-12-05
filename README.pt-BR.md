@@ -27,7 +27,9 @@ Versão **1.4.1**.
 | Sistema | Pacote | Requisitos |
 |---|---|---|
 | Windows | `Setup.exe` (recomendado) ou `.msi` | Windows 11 64 bits (x64) |
-| Linux | `.deb`: `sudo apt install ./meu-editor-de-video_<versão>_amd64.deb` | Debian 12+ ou Ubuntu 22.04+, x64 |
+| Linux | `.deb`: `sudo apt install ./meu-editor-de-video_<versão>_amd64.deb` | Debian 12+, MX Linux, Ubuntu 22.04+, Linux Mint, Pop!_OS, Zorin OS, x64 |
+| Linux | `.rpm`: `sudo dnf install ./meu-editor-de-video-<versão>-1.x86_64.rpm` | Fedora, x64 |
+| Linux | `.pkg.tar.zst`: `sudo pacman -U ./meu-editor-de-video-<versão>-1-x86_64.pkg.tar.zst` | Arch Linux, Manjaro, EndeavourOS, x64 |
 
 Passo a passo, instalação silenciosa, desinstalação e o ambiente de desenvolvimento em cada sistema:
 [`INSTALL.pt-BR.md`](INSTALL.pt-BR.md). Os limites que dependem do sistema (Wayland)
@@ -162,7 +164,7 @@ estão em [Observações por sistema](#observações-por-sistema).
 | Idiomas | Tradução da árvore visual em tempo de carga (`Translator`, arquivos `.tsv` por idioma) |
 | Integração com o sistema | Código atrás de `OperatingSystem.Is…()`; atalho global F10 com SharpHook; preferências no registro do Windows ou, no Linux, num arquivo JSON |
 | Testes | xUnit, NetArchTest (camadas e privacidade), Avalonia.Headless (interface), coverlet; bateria `offline-check.ps1` em execução (Windows e Linux) |
-| Instaladores | Windows: WiX Toolset 6 (MSI e Setup.exe com o Visual C++ Redistributable) e MSIX para a Microsoft Store; Linux: `.deb` |
+| Instaladores | Windows: WiX Toolset 6 (MSI e Setup.exe com o Visual C++ Redistributable) e MSIX para a Microsoft Store; Linux: `.deb`, `.rpm` e pacote do Pacman |
 | CI | GitHub Actions em win-x64 e linux-x64: compilação, testes, pacotes e testes de instalação |
 
 ## Estrutura
