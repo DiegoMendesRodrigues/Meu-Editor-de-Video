@@ -1,0 +1,303 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Presentation.Services;
+
+namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
+
+/// <summary>Selo de origem do processamento: deixa claro se algo ficou no computador ou foi enviado a um provedor.</summary>
+public sealed record OrigemSelo(string Text, bool IsCloud)
+{
+    public static OrigemSelo Local { get; } = new("Processado localmente", false);
+
+    public static OrigemSelo Cloud(string providerName) => new($"Enviado ao provedor {providerName}", true);
+}
+
+/// <summary>Seção (aba) da Central de IA.</summary>
+public abstract class SecaoCentralDeIaViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : ObservableObject
+{
+    protected CentralDeIaServico Servico { get; } = servico;
+
+    protected CentralDeIaViewModel Page { get; } = page;
+
+    public abstract string Title { get; }
+
+    /// <summary>Relê o estado (preferências, chaves, tarefas, consumo) depois de qualquer mudança.</summary>
+    public virtual void Refresh()
+    {
+    }
+}
+
+/// <summary>
+/// Central de IA: página aberta por Ferramentas › Central de IA. Reúne local e nuvem, mas separa os dois: a nuvem vem
+/// desligada e nada é enviado sem consentimento. Os dados vêm de <see cref="ICentralDeIaFonte"/> (na fase 3, fictícios).
+/// </summary>
+public sealed partial class CentralDeIaViewModel : PageViewModel
+{
+    private readonly CentralDeIaServico _servico;
+    private readonly INavigationService _navigation;
+
+    public CentralDeIaViewModel(CentralDeIaServico servico, INavigationService navigation)
+    {
+        _servico = servico;
+        _navigation = navigation;
+        Overview = new VisaoGeralViewModel(servico, this);
+        Providers = new ProvedoresViewModel(servico, this);
+        Catalog = new CatalogoViewModel(servico, this);
+        Comparer = new ComparadorViewModel(servico, this);
+        Simulator = new SimuladorViewModel(servico, this);
+        History = new HistoricoViewModel(servico, this);
+        Jobs = new TarefasViewModel(servico, this);
+        Settings = new ConfiguracoesIaViewModel(servico, this);
+        Sections = [Overview, Providers, Catalog, Comparer, Simulator, History, Jobs, Settings];
+        SelectedSection = Overview;
+        Refresh();
+    }
+
+    public VisaoGeralViewModel Overview { get; }
+
+    public ProvedoresViewModel Providers { get; }
+
+    public CatalogoViewModel Catalog { get; }
+
+    public ComparadorViewModel Comparer { get; }
+
+    public SimuladorViewModel Simulator { get; }
+
+    public HistoricoViewModel History { get; }
+
+    public TarefasViewModel Jobs { get; }
+
+    public ConfiguracoesIaViewModel Settings { get; }
+
+    public IReadOnlyList<SecaoCentralDeIaViewModel> Sections { get; }
+
+    [ObservableProperty]
+    public partial SecaoCentralDeIaViewModel SelectedSection { get; set; }
+
+    [ObservableProperty]
+    public partial string CloudStatus { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string BudgetText { get; set; } = "";
+
+    /// <summary>Gasto do mês sobre o limite mensal, de 0 a 100 (0 quando não há limite).</summary>
+    [ObservableProperty]
+    public partial double BudgetPercent { get; set; }
+
+    public bool IsTestData => _servico.IsTestData;
+
+    public string TestDataNotice => "Dados de teste: modelos, provedores e preços desta tela são fictícios, e o provedor é simulado (nada é enviado pela internet).";
+
+    public override void OnNavigatedTo()
+    {
+        _servico.Changed += OnServiceChanged;
+        Refresh();
+    }
+
+    public override void OnNavigatedFrom() => _servico.Changed -= OnServiceChanged;
+
+    private void OnServiceChanged(object? sender, EventArgs e) => Refresh();
+
+    public void Refresh()
+    {
+        var cloud = _servico.Cloud;
+        CloudStatus = cloud.Enabled ? "Nuvem ligada" : "Nuvem desligada";
+        var spent = _servico.MonthSpent(DateTimeOffset.Now);
+        var currency = cloud.BudgetCurrency;
+        BudgetText = cloud.MonthlyLimit is { } limit
+            ? $"{CentralDeIaTexto.Money(spent, currency)} de {CentralDeIaTexto.Money(limit, currency)}"
+            : $"{CentralDeIaTexto.Money(spent, currency)} (sem limite mensal)";
+        BudgetPercent = cloud.MonthlyLimit is { } l and > 0 ? Math.Min(100, (double)(spent / l * 100)) : 0;
+        foreach (var section in Sections) section.Refresh();
+    }
+
+    public void Show(SecaoCentralDeIaViewModel section) => SelectedSection = section;
+
+    [RelayCommand]
+    private void BackToEditor() => _navigation.NavigateTo<EditorViewModel>();
+
+    [RelayCommand]
+    private void OpenSettings() => SelectedSection = Settings;
+
+    [RelayCommand]
+    private void OpenSimulator() => SelectedSection = Simulator;
+}
+
+// ================================================================== Visão geral
+
+/// <summary>Atalho da visão geral: abre o catálogo já filtrado por uma capacidade.</summary>
+public sealed record AcaoRapida(string Title, string Description, string CapabilityId);
+
+public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : SecaoCentralDeIaViewModel(servico, page)
+{
+    public override string Title => "Visão geral";
+
+    public OrigemSelo LocalBadge => OrigemSelo.Local;
+
+    public OrigemSelo CloudBadge => OrigemSelo.Cloud("escolhido");
+
+    public string LocalText => "IA local (remover fundo, legendas, rastreamento…) roda só neste computador e não envia nada pela internet.";
+
+    public string CloudText => "IA na nuvem envia o texto, imagens ou trechos escolhidos a um provedor, só depois do seu consentimento a cada operação, e é cobrada pelo provedor.";
+
+    public string SubscriptionNotice => CentralDeIaAvisos.Subscriptions;
+
+    public IReadOnlyList<AcaoRapida> QuickActions { get; } =
+    [
+        new("Criar vídeo", "A partir de uma descrição", Core.AI.Cloud.CloudCapabilities.TextToVideo),
+        new("Criar imagem", "A partir de uma descrição", Core.AI.Cloud.CloudCapabilities.TextToImage),
+        new("Criar roteiro", "Roteiros e textos para narração", Core.AI.Cloud.CloudCapabilities.TextGeneration),
+        new("Narração (TTS)", "Gerar voz para o vídeo", Core.AI.Cloud.CloudCapabilities.TextToSpeech),
+    ];
+
+    [ObservableProperty]
+    public partial string Summary { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool CloudEnabled { get; set; }
+
+    public override void Refresh()
+    {
+        CloudEnabled = Servico.Cloud.Enabled;
+        var providers = Servico.Catalog.Providers.Count(p => Servico.Access(p.Id) == Core.AI.Cloud.CloudAiAccess.Allowed && Servico.HasAdapter(p.Id));
+        var usable = Servico.Accesses.Count(a => a.IsUsable && Servico.HasAdapter(a.Provider.Id));
+        Summary = $"{providers} de {Servico.Catalog.Providers.Count} provedores conectados · {usable} acessos prontos";
+    }
+
+    [RelayCommand]
+    private Task ToggleCloudAsync() => Servico.SetCloudEnabledAsync(!Servico.Cloud.Enabled);
+
+    [RelayCommand]
+    private void OpenAction(AcaoRapida action)
+    {
+        Page.Catalog.FilterByCapability(action.CapabilityId);
+        Page.Show(Page.Catalog);
+    }
+
+    [RelayCommand]
+    private void OpenProviders() => Page.Show(Page.Providers);
+}
+
+/// <summary>Textos de aviso reaproveitados por mais de uma tela.</summary>
+public static class CentralDeIaAvisos
+{
+    public const string Subscriptions =
+        "Assinaturas de produtos como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs desses fabricantes. " +
+        "Para usar a API de um provedor é preciso uma chave de API e o faturamento próprio de API do provedor.";
+}
+
+// ================================================================== Provedores
+
+public sealed partial class ProvedorCardViewModel : ObservableObject
+{
+    private readonly CentralDeIaServico _servico;
+    private readonly Core.AI.Cloud.CloudProvider _provider;
+
+    public ProvedorCardViewModel(CentralDeIaServico servico, Core.AI.Cloud.CloudProvider provider)
+    {
+        _servico = servico;
+        _provider = provider;
+        ModelsText = string.Join(", ", servico.Accesses.Where(a => a.Provider.Id == provider.Id).Select(a => a.Model.Name).Distinct());
+        Refresh();
+    }
+
+    public string Id => _provider.Id;
+
+    public string Name => _provider.Name;
+
+    public string ModelsText { get; }
+
+    [ObservableProperty]
+    public partial string StatusText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool IsConnected { get; set; }
+
+    [ObservableProperty]
+    public partial bool Enabled { get; set; }
+
+    [ObservableProperty]
+    public partial bool HasKey { get; set; }
+
+    [ObservableProperty]
+    public partial bool HasAdapter { get; set; }
+
+    [ObservableProperty]
+    public partial string Hint { get; set; } = "";
+
+    /// <summary>Chave digitada. Vai direto ao cofre e é apagada daqui; nunca é lida de volta.</summary>
+    [ObservableProperty]
+    public partial string NewKey { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string KeyMessage { get; set; } = "";
+
+    public bool CanSaveKey => _servico.SecretStoreAvailable;
+
+    public void Refresh()
+    {
+        var access = _servico.Access(Id);
+        Enabled = _servico.Cloud.EnabledProviders.Contains(Id);
+        HasKey = _servico.HasKey(Id);
+        HasAdapter = _servico.HasAdapter(Id);
+        IsConnected = access == Core.AI.Cloud.CloudAiAccess.Allowed && HasAdapter;
+        StatusText = !HasAdapter ? "Aguardando validação"
+            : IsConnected ? "Conectado"
+            : !_servico.Cloud.Enabled || !Enabled ? "Desligado" : "Não conectado";
+        Hint = !HasAdapter ? "Ainda não há adaptador validado para este provedor." : CentralDeIaServico.AccessText(access);
+        OnPropertyChanged(nameof(CanSaveKey));
+    }
+
+    [RelayCommand]
+    private Task ToggleEnabledAsync() => _servico.SetProviderEnabledAsync(Id, !_servico.Cloud.EnabledProviders.Contains(Id));
+
+    [RelayCommand]
+    private void SaveKey()
+    {
+        var key = NewKey;
+        NewKey = "";
+        if (!_servico.SaveKey(Id, key))
+        {
+            KeyMessage = _servico.SecretStoreAvailable ? "Digite a chave de API." : "O cofre do sistema não está disponível: a chave não foi guardada.";
+            return;
+        }
+        KeyMessage = "Chave guardada no cofre do sistema.";
+    }
+
+    [RelayCommand]
+    private void RemoveKey()
+    {
+        _servico.RemoveKey(Id);
+        KeyMessage = "Chave removida.";
+    }
+}
+
+public sealed partial class ProvedoresViewModel : SecaoCentralDeIaViewModel
+{
+    public ProvedoresViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : base(servico, page) =>
+        Cards = [.. servico.Catalog.Providers.Select(p => new ProvedorCardViewModel(servico, p))];
+
+    public override string Title => "Provedores";
+
+    public ObservableCollection<ProvedorCardViewModel> Cards { get; }
+
+    public string SubscriptionNotice => CentralDeIaAvisos.Subscriptions;
+
+    [ObservableProperty]
+    public partial bool ShowSubscriptionNotice { get; set; } = true;
+
+    public bool SecretStoreUnavailable => !Servico.SecretStoreAvailable;
+
+    public string SecretStoreNotice => "O cofre de credenciais do sistema não está disponível neste computador. Sem ele não é possível guardar chaves de API e a nuvem fica indisponível; o restante do editor funciona normalmente.";
+
+    public override void Refresh()
+    {
+        foreach (var c in Cards) c.Refresh();
+        OnPropertyChanged(nameof(SecretStoreUnavailable));
+    }
+
+    [RelayCommand]
+    private void DismissNotice() => ShowSubscriptionNotice = false;
+}

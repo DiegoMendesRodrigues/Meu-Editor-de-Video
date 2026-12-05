@@ -6,6 +6,7 @@ using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.MediaEngine;
 using MeuEditorDeVideo.Presentation.Services;
 using MeuEditorDeVideo.Presentation.ViewModels;
+using MeuEditorDeVideo.Presentation.ViewModels.AI;
 using MeuEditorDeVideo.ProjectEngine;
 using MeuEditorDeVideo.RenderingEngine;
 using Microsoft.Extensions.DependencyInjection;
@@ -49,6 +50,7 @@ public static class EditorComposition
         services.AddTransient<ViewModels.Media.MediaLibraryViewModel>();
         services.AddSingleton<ShellViewModel>();
         services.AddTransient<EditorViewModel>();
+        services.AddCentralDeIa();
 
         // F11: configurações e desempenho.
         services.AddSingleton<ShortcutService>();

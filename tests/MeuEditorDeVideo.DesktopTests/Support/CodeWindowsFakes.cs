@@ -153,4 +153,15 @@ public sealed class FakeDialogService : IDialogService
     public TextToSpeechRequest? AskTextToSpeech(IReadOnlyList<string> voices) => null;
 
     public void ShowUpdateResult(UpdateInfo info, bool isNewer) { }
+
+    /// <summary>Resposta do consentimento de IA na nuvem (negada por padrão) e o que foi mostrado ao usuário.</summary>
+    public bool ConsentAnswer { get; set; }
+
+    public List<MeuEditorDeVideo.Core.AI.Cloud.AiDataDisclosure> Disclosures { get; } = [];
+
+    public MeuEditorDeVideo.Core.AI.Cloud.ConsentDecision AskAiConsent(MeuEditorDeVideo.Core.AI.Cloud.AiDataDisclosure disclosure)
+    {
+        Disclosures.Add(disclosure);
+        return new MeuEditorDeVideo.Core.AI.Cloud.ConsentDecision(ConsentAnswer, DateTimeOffset.Now, "teste");
+    }
 }

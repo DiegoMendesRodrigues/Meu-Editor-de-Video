@@ -55,6 +55,12 @@ public partial class DialogsTests
             "Windows e Linux", "Autor de teste", "https://apps.microsoft.com/detail/exemplo", "https://aplicativosia.online/instalar"))),
         ("boas-vindas", () => new WelcomeWindow(new UserPreferences(null, null, null, null, null))),
         ("idiomas", () => new LanguagePacksWindow(IdiomasVm())),
+        ("consentimento-ia", () => new ConsentimentoIaWindow(new MeuEditorDeVideo.Core.AI.Cloud.AiDataDisclosure
+        {
+            ProviderId = "prov-alfa", ProviderName = "Provedor Alfa (fictício)", ModelName = "Vídeo Exemplo 1", DestinationHost = "prov-alfa.exemplo.invalid",
+            Purpose = "Gerar vídeo", SendsPrompt = true, Inputs = [.. Enumerable.Range(1, 40).Select(i => new MeuEditorDeVideo.Core.AI.Cloud.AiInputDisclosure($"imagem: quadro-{i}", "image", 2048))],
+            RetentionNotice = "Retenção desconhecida.", BillingNotice = "Cobrança pelo provedor.",
+        })),
         ("aguarde", () => new WaitWindow("Instalar um novo idioma", "Aguarde a instalação…")),
     ];
 

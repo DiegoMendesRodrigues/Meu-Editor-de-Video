@@ -9,6 +9,7 @@ using MeuEditorDeVideo.Core.Projects;
 using MeuEditorDeVideo.Core.Updates;
 using MeuEditorDeVideo.Desktop.Views.Dialogs;
 using MeuEditorDeVideo.Presentation.ViewModels;
+using MeuEditorDeVideo.Presentation.ViewModels.AI;
 using MeuEditorDeVideo.Presentation.ViewModels.Export;
 using L = MeuEditorDeVideo.Presentation.Localization.Translator;
 
@@ -195,5 +196,12 @@ public sealed class DialogService : IDialogService
     {
         if (isNewer) UpdateWindow.ShowNewVersion(DialogHost.Owner, info);
         else UpdateWindow.ShowUpToDate(DialogHost.Owner);
+    }
+
+    public Core.AI.Cloud.ConsentDecision AskAiConsent(Core.AI.Cloud.AiDataDisclosure disclosure)
+    {
+        var window = new ConsentimentoIaWindow(disclosure);
+        DialogHost.ShowModal(window);
+        return new Core.AI.Cloud.ConsentDecision(window.Granted, DateTimeOffset.Now, CentralDeIaServico.Fingerprint(disclosure));
     }
 }

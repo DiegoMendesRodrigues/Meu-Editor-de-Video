@@ -59,6 +59,8 @@ public sealed class SettingsViewModelTests
         public ReframeChoice? AskReframe(string currentSize, bool trackingAvailable) => null;
         public TextToSpeechRequest? AskTextToSpeech(IReadOnlyList<string> voices) => null;
         public void ShowUpdateResult(UpdateInfo info, bool isNewer) { }
+        public MeuEditorDeVideo.Core.AI.Cloud.ConsentDecision AskAiConsent(MeuEditorDeVideo.Core.AI.Cloud.AiDataDisclosure disclosure) =>
+            new(false, DateTimeOffset.Now, "");
         public bool ShowSettings() => false;
     }
 

@@ -1,0 +1,366 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Collections.ObjectModel;
+using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Core.AI.Cloud;
+
+namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
+
+/// <summary>Item marcável de um filtro do catálogo.</summary>
+public sealed partial class FiltroItem(string key, string name, int count, Action changed) : ObservableObject
+{
+    public string Key { get; } = key;
+
+    public string Name { get; } = name;
+
+    public string Label { get; } = $"{name} ({count})";
+
+    [ObservableProperty]
+    public partial bool IsChecked { get; set; }
+
+    partial void OnIsCheckedChanged(bool value) => changed();
+}
+
+/// <summary>Um modelo do catálogo. Aparece uma única vez, com as opções de acesso de cada provedor.</summary>
+public sealed class ModeloLinhaViewModel
+{
+    public ModeloLinhaViewModel(CloudModel model, IReadOnlyList<AcessoInfo> accesses, CentralDeIaServico servico)
+    {
+        Model = model;
+        Manufacturer = accesses.Select(a => a.Manufacturer?.Name).FirstOrDefault(n => n is not null) ?? "";
+        Accesses = [.. accesses.Select(a => new AcessoViewModel(a, servico))];
+    }
+
+    public CloudModel Model { get; }
+
+    public string Name => Model.Name;
+
+    public string Manufacturer { get; }
+
+    public string Categories => string.Join(", ", Model.Categories);
+
+    public IReadOnlyList<AcessoViewModel> Accesses { get; }
+
+    public string ProvidersText => string.Join(", ", Accesses.Select(a => a.Info.Provider.Name));
+
+    public IReadOnlyList<string> CapabilityIds => [.. Accesses.SelectMany(a => a.Info.Capabilities).Distinct()];
+
+    public string CapabilitiesText => string.Join(" · ", CapabilityIds.Select(CentralDeIaTexto.Capability));
+
+    /// <summary>Menor preço entre os acessos utilizáveis (cada um na sua unidade; aqui só o texto do mais barato por unidade).</summary>
+    public string PriceText => Accesses.Any(a => a.Info.Price is not null)
+        ? string.Join(" / ", Accesses.Where(a => a.Info.Price is not null).GroupBy(a => a.Info.Price!.Unit)
+            .Select(g => $"a partir de {CentralDeIaTexto.Money(g.Min(a => a.Info.Price!.UnitPrice), g.First().Info.Price!.Currency)}/{CentralDeIaTexto.Unit(g.Key)}"))
+        : "Preço desconhecido";
+
+    public decimal? SortPrice => Accesses.Where(a => a.Info.Price is not null).Select(a => (decimal?)a.Info.Price!.UnitPrice).Min();
+}
+
+/// <summary>Opção de acesso a um modelo, com o selo de envio e o motivo de estar bloqueada, se estiver.</summary>
+public sealed class AcessoViewModel(AcessoInfo info, CentralDeIaServico servico) : ObservableObject
+{
+    /// <summary>Reavalia o bloqueio (nuvem ligada ou desligada, provedor, chave) sem recriar a tela.</summary>
+    public void Refresh()
+    {
+        OnPropertyChanged(nameof(BlockedReason));
+        OnPropertyChanged(nameof(CanUse));
+    }
+
+    public AcessoInfo Info { get; } = info;
+
+    public string ProviderName => Info.Provider.Name;
+
+    public string PriceText => Info.PriceText;
+
+    public string AvailabilityText => Info.AvailabilityText;
+
+    public OrigemSelo Badge => OrigemSelo.Cloud(Info.Provider.Name);
+
+    public string CapabilitiesText => string.Join(", ", Info.Capabilities.Select(CentralDeIaTexto.Capability));
+
+    /// <summary>Por que este acesso não pode ser usado agora (vazio = pode).</summary>
+    public string BlockedReason
+    {
+        get
+        {
+            if (!Info.IsUsable || !servico.HasAdapter(Info.Provider.Id)) return "Aguardando validação: ainda não pode ser usado.";
+            var access = servico.Access(Info.Provider.Id);
+            return access == CloudAiAccess.Allowed ? "" : CentralDeIaServico.AccessText(access);
+        }
+    }
+
+    public bool CanUse => BlockedReason.Length == 0;
+
+    public override string ToString() => $"{ProviderName} — {PriceText}";
+}
+
+public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
+{
+    private bool _loading;
+    private readonly IReadOnlyList<ModeloLinhaViewModel> _all;
+
+    public CatalogoViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : base(servico, page)
+    {
+        _loading = true;
+        var all = servico.Accesses;
+        _all = [.. all.GroupBy(a => a.Model.Id).Select(g => new ModeloLinhaViewModel(g.First().Model, [.. g], servico))];
+        ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, p.Name, all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, c, all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        CapabilityFilters = [.. all.SelectMany(a => a.Capabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.Capabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        SortOptions = ["Nome", "Preço (menor)", "Preço (maior)"];
+        SelectedSort = SortOptions[0];
+        _loading = false;
+        Apply();
+    }
+
+    public override string Title => "Catálogo de modelos";
+
+    public ObservableCollection<FiltroItem> ProviderFilters { get; }
+
+    public ObservableCollection<FiltroItem> CategoryFilters { get; }
+
+    public ObservableCollection<FiltroItem> CapabilityFilters { get; }
+
+    public IReadOnlyList<string> SortOptions { get; }
+
+    public ObservableCollection<ModeloLinhaViewModel> Rows { get; } = [];
+
+    [ObservableProperty]
+    public partial string Search { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string SelectedSort { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string CountText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial ModeloLinhaViewModel? SelectedRow { get; set; }
+
+    [ObservableProperty]
+    public partial ModeloDetalheViewModel? Detail { get; set; }
+
+    partial void OnSearchChanged(string value) => Apply();
+
+    partial void OnSelectedSortChanged(string value) => Apply();
+
+    partial void OnSelectedRowChanged(ModeloLinhaViewModel? value) => Detail = value is null ? null : new ModeloDetalheViewModel(value, Servico);
+
+    public override void Refresh()
+    {
+        foreach (var a in _all.SelectMany(r => r.Accesses)) a.Refresh();
+    }
+
+    /// <summary>Filtros: sem nenhum item marcado num grupo, o grupo não filtra; marcados, o modelo precisa casar com algum.</summary>
+    private void Apply()
+    {
+        if (_loading) return;
+        var providers = ProviderFilters.Where(f => f.IsChecked).Select(f => f.Key).ToHashSet();
+        var categories = CategoryFilters.Where(f => f.IsChecked).Select(f => f.Key).ToHashSet();
+        var capabilities = CapabilityFilters.Where(f => f.IsChecked).Select(f => f.Key).ToHashSet();
+        var text = Search.Trim();
+
+        var groups = _all;
+        var filtered = groups.Where(r =>
+            (providers.Count == 0 || r.Accesses.Any(a => providers.Contains(a.Info.Provider.Id)))
+            && (categories.Count == 0 || r.Model.Categories.Any(categories.Contains))
+            && (capabilities.Count == 0 || r.CapabilityIds.Any(capabilities.Contains))
+            && (text.Length == 0 || Matches(r, text)));
+        filtered = SelectedSort switch
+        {
+            "Preço (menor)" => filtered.OrderBy(r => r.SortPrice ?? decimal.MaxValue),
+            "Preço (maior)" => filtered.OrderByDescending(r => r.SortPrice ?? -1),
+            _ => filtered.OrderBy(r => r.Name, StringComparer.CurrentCultureIgnoreCase),
+        };
+        Rows.Clear();
+        foreach (var r in filtered) Rows.Add(r);
+        CountText = $"Mostrando {Rows.Count} de {groups.Count} modelos";
+    }
+
+    private static bool Matches(ModeloLinhaViewModel r, string text) =>
+        Contains(r.Name, text) || Contains(r.Model.Description, text) || Contains(r.Categories, text) || Contains(r.CapabilitiesText, text) || Contains(r.ProvidersText, text);
+
+    private static bool Contains(string? source, string text) =>
+        source is not null && CultureInfo.CurrentCulture.CompareInfo.IndexOf(source, text, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0;
+
+    [RelayCommand]
+    private void ClearFilters()
+    {
+        _loading = true;
+        foreach (var f in ProviderFilters.Concat(CategoryFilters).Concat(CapabilityFilters)) f.IsChecked = false;
+        Search = "";
+        _loading = false;
+        Apply();
+    }
+
+    /// <summary>Mostra só o que atende uma capacidade (atalho da visão geral).</summary>
+    public void FilterByCapability(string capabilityId)
+    {
+        _loading = true;
+        foreach (var f in ProviderFilters.Concat(CategoryFilters).Concat(CapabilityFilters)) f.IsChecked = false;
+        Search = "";
+        foreach (var f in CapabilityFilters) f.IsChecked = f.Key == capabilityId;
+        _loading = false;
+        Apply();
+    }
+}
+
+/// <summary>Detalhe do modelo escolhido: acessos de cada provedor e o formulário do acesso selecionado.</summary>
+public sealed partial class ModeloDetalheViewModel : ObservableObject
+{
+    private readonly CentralDeIaServico _servico;
+
+    public ModeloDetalheViewModel(ModeloLinhaViewModel row, CentralDeIaServico servico)
+    {
+        _servico = servico;
+        Row = row;
+        SelectedAccess = row.Accesses.FirstOrDefault(a => a.CanUse) ?? row.Accesses.FirstOrDefault();
+    }
+
+    public ModeloLinhaViewModel Row { get; }
+
+    public string Description => Row.Model.Description ?? "";
+
+    [ObservableProperty]
+    public partial AcessoViewModel? SelectedAccess { get; set; }
+
+    [ObservableProperty]
+    public partial FormularioEndpointViewModel? Form { get; set; }
+
+    partial void OnSelectedAccessChanged(AcessoViewModel? value) =>
+        Form = value is { Info.Endpoint: not null, Info.IsUsable: true } ? new FormularioEndpointViewModel(value, _servico) : null;
+}
+
+// ================================================================== Formulário do endpoint
+
+/// <summary>Campo do formulário, montado a partir de um <see cref="CloudEndpointParameter"/>.</summary>
+public sealed partial class CampoViewModel : ObservableObject
+{
+    public CampoViewModel(CloudEndpointParameter parameter)
+    {
+        Parameter = parameter;
+        Value = parameter.Default ?? "";
+    }
+
+    public CloudEndpointParameter Parameter { get; }
+
+    public string Name => Parameter.Name;
+
+    public string Label => Parameter.Required ? $"{Parameter.Name} *" : Parameter.Name;
+
+    public bool IsChoice => Parameter.Type == CloudParameterType.Choice;
+
+    public bool IsBoolean => Parameter.Type == CloudParameterType.Boolean;
+
+    public bool IsAsset => Parameter.Type == CloudParameterType.Asset;
+
+    public bool IsTextLike => Parameter.Type is CloudParameterType.Text or CloudParameterType.Integer or CloudParameterType.Number or CloudParameterType.Asset;
+
+    public IReadOnlyList<string> Choices => Parameter.Choices;
+
+    public string Hint => Parameter.Type switch
+    {
+        CloudParameterType.Integer or CloudParameterType.Number when Parameter.Min is not null || Parameter.Max is not null =>
+            $"{Parameter.Min?.ToString(CultureInfo.InvariantCulture) ?? "…"} a {Parameter.Max?.ToString(CultureInfo.InvariantCulture) ?? "…"}",
+        CloudParameterType.Text when Parameter.MaxLength is { } m => $"até {m} caracteres",
+        CloudParameterType.Asset => $"id de um arquivo do projeto ({string.Join(", ", Parameter.AssetKinds)}), enviado só após o consentimento",
+        _ => "",
+    };
+
+    [ObservableProperty]
+    public partial string Value { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string Error { get; set; } = "";
+
+    public bool BoolValue
+    {
+        get => Value == "true";
+        set
+        {
+            Value = value ? "true" : "false";
+            OnPropertyChanged();
+        }
+    }
+}
+
+/// <summary>
+/// Formulário do endpoint montado pelo esquema (<see cref="CloudEndpoint.Parameters"/>) e validado por
+/// <see cref="CloudEndpointValidator"/>. Mostra o custo estimado e o selo de envio antes do botão.
+/// </summary>
+public sealed partial class FormularioEndpointViewModel : ObservableObject
+{
+    private readonly AcessoViewModel _access;
+    private readonly CentralDeIaServico _servico;
+
+    public FormularioEndpointViewModel(AcessoViewModel access, CentralDeIaServico servico)
+    {
+        _access = access;
+        _servico = servico;
+        Fields = [.. access.Info.Endpoint!.Parameters.Select(p => new CampoViewModel(p))];
+        foreach (var f in Fields) f.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(CampoViewModel.Value)) UpdateEstimate(); };
+        UpdateEstimate();
+        access.PropertyChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(BlockedReason));
+            OnPropertyChanged(nameof(CanSubmit));
+        };
+    }
+
+    public IReadOnlyList<CampoViewModel> Fields { get; }
+
+    public OrigemSelo Badge => _access.Badge;
+
+    public string BlockedReason => _access.BlockedReason;
+
+    public bool CanSubmit => _access.CanUse;
+
+    [ObservableProperty]
+    public partial string EstimateText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string ResultMessage { get; set; } = "";
+
+    [ObservableProperty]
+    public partial EnvioResultado? Result { get; set; }
+
+    [ObservableProperty]
+    public partial string Errors { get; set; } = "";
+
+    public IReadOnlyDictionary<string, string> Values =>
+        Fields.Where(f => !string.IsNullOrWhiteSpace(f.Value)).ToDictionary(f => f.Name, f => f.Value, StringComparer.Ordinal);
+
+    /// <summary>Valida pelo esquema do endpoint e marca cada campo com o seu erro.</summary>
+    public bool Validate()
+    {
+        var errors = CloudEndpointValidator.Validate(_access.Info.Endpoint!, Values);
+        foreach (var f in Fields) f.Error = string.Join(" ", errors.Where(e => e.Contains($"'{f.Name}'", StringComparison.Ordinal)));
+        Errors = string.Join(Environment.NewLine, errors.Where(e => Fields.All(f => !e.Contains($"'{f.Name}'", StringComparison.Ordinal))));
+        return errors.Count == 0;
+    }
+
+    private void UpdateEstimate()
+    {
+        var estimate = CentralDeIaServico.EstimateFor(_access.Info, Values);
+        EstimateText = estimate.Expected is null
+            ? "Custo estimado: desconhecido."
+            : $"Custo estimado: {CentralDeIaTexto.Money(estimate.Expected.Value, estimate.Currency)} (até {CentralDeIaTexto.Money(estimate.Maximum!.Value, estimate.Currency)}). A cobrança vem do provedor.";
+    }
+
+    [RelayCommand]
+    private async Task SubmitAsync()
+    {
+        if (!Validate())
+        {
+            Result = EnvioResultado.Invalido;
+            ResultMessage = "Corrija os campos destacados.";
+            return;
+        }
+        var response = await _servico.SendAsync(_access.Info, Values, $"Gerar com {_access.Info.Model.Name}");
+        Result = response.Resultado;
+        ResultMessage = response.Mensagem;
+        OnPropertyChanged(nameof(BlockedReason));
+        OnPropertyChanged(nameof(CanSubmit));
+    }
+}

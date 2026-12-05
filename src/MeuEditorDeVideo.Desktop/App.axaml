@@ -2,6 +2,8 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:MeuEditorDeVideo.Presentation.ViewModels"
+             xmlns:aivm="using:MeuEditorDeVideo.Presentation.ViewModels.AI"
+             xmlns:aiv="using:MeuEditorDeVideo.Desktop.Views.AI"
              xmlns:v="using:MeuEditorDeVideo.Desktop.Views"
              xmlns:conv="using:MeuEditorDeVideo.Desktop.Converters"
              xmlns:panels="using:MeuEditorDeVideo.Desktop.Views.Panels"
@@ -38,6 +40,9 @@
     <Application.DataTemplates>
         <DataTemplate DataType="vm:EditorViewModel">
             <v:EditorView />
+        </DataTemplate>
+        <DataTemplate DataType="aivm:CentralDeIaViewModel">
+            <aiv:CentralDeIaView />
         </DataTemplate>
         <!-- Itens do inspetor do clipe (parâmetros, efeitos, valores animáveis): modelos em InspectorTemplates.axaml -->
         <panels:InspectorTemplateSelector />

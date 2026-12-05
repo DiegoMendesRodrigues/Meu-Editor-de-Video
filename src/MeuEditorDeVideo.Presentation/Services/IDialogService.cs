@@ -93,4 +93,10 @@ public interface IDialogService
 
     /// <summary>Resultado de Verificar atualizações: versão nova disponível ou programa atualizado.</summary>
     void ShowUpdateResult(UpdateInfo info, bool isNewer);
+
+    /// <summary>
+    /// Consentimento antes de enviar algo a um provedor de IA na nuvem (Central de IA). Mostra o que sai, para onde, por quê e o
+    /// custo estimado. Fechar a janela ou não responder é negar.
+    /// </summary>
+    MeuEditorDeVideo.Core.AI.Cloud.ConsentDecision AskAiConsent(MeuEditorDeVideo.Core.AI.Cloud.AiDataDisclosure disclosure);
 }

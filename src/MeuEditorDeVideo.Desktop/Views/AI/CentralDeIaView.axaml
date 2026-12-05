@@ -1,0 +1,484 @@
+<!-- Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/ -->
+<UserControl x:Class="MeuEditorDeVideo.Desktop.Views.AI.CentralDeIaView"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ai="using:MeuEditorDeVideo.Presentation.ViewModels.AI"
+             x:DataType="ai:CentralDeIaViewModel"
+             AutomationProperties.Name="Central de IA"
+             Background="{DynamicResource Med.Background}"
+             Foreground="{DynamicResource Med.Text}">
+    <UserControl.Styles>
+        <Style Selector="Border.ia-card">
+            <Setter Property="Background" Value="{DynamicResource Med.Panel}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
+        <Style Selector="Border.ia-badge">
+            <Setter Property="Background" Value="{DynamicResource Med.PanelAlt}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Border}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="8,2" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="Border.ia-badge.cloud">
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Accent}" />
+        </Style>
+        <Style Selector="Border.ia-notice">
+            <Setter Property="Background" Value="{DynamicResource Med.PanelAlt}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Accent}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="12,8" />
+        </Style>
+        <Style Selector="TabControl TabItem">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Padding" Value="10,6" />
+        </Style>
+        <Style Selector="TextBlock.ia-title">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="TextBlock.ia-error">
+            <Setter Property="Foreground" Value="{DynamicResource Med.Danger}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.ia-wrap">
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </UserControl.Styles>
+
+    <UserControl.DataTemplates>
+        <!-- Selo de origem: "Processado localmente" ou "Enviado ao provedor X" -->
+        <DataTemplate DataType="ai:OrigemSelo">
+            <Border Classes="ia-badge" Classes.cloud="{Binding IsCloud}" AutomationProperties.Name="{Binding Text}">
+                <TextBlock Text="{Binding Text}" FontSize="11" />
+            </Border>
+        </DataTemplate>
+
+        <!-- ============ Visão geral ============ -->
+        <DataTemplate DataType="ai:VisaoGeralViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="12" Margin="0,12,12,12" x:DataType="ai:VisaoGeralViewModel">
+                    <Border Classes="ia-card">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="IA local e IA na nuvem" Classes="ia-title" />
+                            <ContentControl Content="{Binding LocalBadge}" />
+                            <TextBlock Text="{Binding LocalText}" Classes="ia-wrap" />
+                            <ContentControl Content="{Binding CloudBadge}" />
+                            <TextBlock Text="{Binding CloudText}" Classes="ia-wrap" />
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="ia-card">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Nuvem desligada por padrão" Classes="ia-title" />
+                            <TextBlock Text="{Binding Summary}" Classes="ia-wrap med-muted" />
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Ligar ou desligar a nuvem" Command="{Binding ToggleCloudCommand}" Classes="med-accent" Padding="12,4"
+                                        AutomationProperties.Name="Ligar ou desligar a nuvem" />
+                                <Button Content="Ver provedores" Command="{Binding OpenProvidersCommand}" Padding="12,4" AutomationProperties.Name="Ver provedores" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Classes="ia-notice">
+                        <TextBlock Text="{Binding SubscriptionNotice}" Classes="ia-wrap" AutomationProperties.Name="Aviso sobre assinaturas e APIs" />
+                    </Border>
+                    <TextBlock Text="Ações rápidas" Classes="ia-title" />
+                    <ItemsControl ItemsSource="{Binding QuickActions}" AutomationProperties.Name="Ações rápidas">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="ai:AcaoRapida">
+                                <Button Width="170" Height="76" Margin="0,0,8,8" HorizontalContentAlignment="Center"
+                                        Command="{Binding $parent[ItemsControl].((ai:VisaoGeralViewModel)DataContext).OpenActionCommand}" CommandParameter="{Binding}"
+                                        AutomationProperties.Name="{Binding Title}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextAlignment="Center" HorizontalAlignment="Center" />
+                                        <TextBlock Text="{Binding Description}" Classes="med-muted ia-wrap" FontSize="11" TextAlignment="Center" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- ============ Provedores ============ -->
+        <DataTemplate DataType="ai:ProvedoresViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="12" Margin="0,12,12,12" x:DataType="ai:ProvedoresViewModel">
+                    <Border Classes="ia-notice" IsVisible="{Binding ShowSubscriptionNotice}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Importante sobre assinaturas e APIs" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding SubscriptionNotice}" Classes="ia-wrap" AutomationProperties.Name="Aviso sobre assinaturas e APIs" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Fechar aviso" Command="{Binding DismissNoticeCommand}" VerticalAlignment="Top" Padding="8,2"
+                                    AutomationProperties.Name="Fechar aviso" />
+                        </Grid>
+                    </Border>
+                    <Border Classes="ia-notice" IsVisible="{Binding SecretStoreUnavailable}">
+                        <TextBlock Text="{Binding SecretStoreNotice}" Classes="ia-wrap" AutomationProperties.Name="Cofre de credenciais indisponível" />
+                    </Border>
+                    <ItemsControl ItemsSource="{Binding Cards}" AutomationProperties.Name="Provedores">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="ai:ProvedorCardViewModel">
+                                <Border Classes="ia-card" Width="300" Margin="0,0,10,10" AutomationProperties.Name="{Binding Name}">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="{Binding Name}" Classes="ia-title" TextWrapping="Wrap" />
+                                        <Border Classes="ia-badge" Classes.cloud="{Binding IsConnected}">
+                                            <TextBlock Text="{Binding StatusText}" FontSize="11" AutomationProperties.Name="Estado do provedor" />
+                                        </Border>
+                                        <TextBlock Text="{Binding ModelsText}" Classes="med-muted ia-wrap" FontSize="11" />
+                                        <TextBlock Text="{Binding Hint}" Classes="ia-wrap" FontSize="11" />
+                                        <CheckBox Content="Habilitar este provedor" IsChecked="{Binding Enabled, Mode=OneWay}" Command="{Binding ToggleEnabledCommand}"
+                                                  IsEnabled="{Binding HasAdapter}" AutomationProperties.Name="Habilitar provedor" />
+                                        <TextBlock Text="Chave de API (guardada só no cofre do sistema)" Classes="med-muted" FontSize="11" />
+                                        <TextBox Text="{Binding NewKey}" PasswordChar="•" PlaceholderText="Cole a chave de API" IsEnabled="{Binding CanSaveKey}"
+                                                 AutomationProperties.Name="Chave de API" />
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <Button Content="Guardar chave" Command="{Binding SaveKeyCommand}" Classes="med-accent" Padding="10,3" IsEnabled="{Binding CanSaveKey}"
+                                                    AutomationProperties.Name="Guardar chave de API" />
+                                            <Button Content="Remover chave" Command="{Binding RemoveKeyCommand}" Padding="10,3" IsEnabled="{Binding HasKey}"
+                                                    AutomationProperties.Name="Remover chave de API" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding KeyMessage}" Classes="ia-wrap med-muted" FontSize="11" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- ============ Catálogo de modelos ============ -->
+        <DataTemplate DataType="ai:CatalogoViewModel">
+            <Grid ColumnDefinitions="230,12,*,12,360" Margin="0,12,0,0" x:DataType="ai:CatalogoViewModel">
+                <Border Classes="ia-card" Grid.Column="0">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock Text="Filtros" Classes="ia-title" />
+                                <Button Grid.Column="1" Content="Limpar filtros" Command="{Binding ClearFiltersCommand}" Padding="6,1" FontSize="11"
+                                        AutomationProperties.Name="Limpar filtros" />
+                            </Grid>
+                            <TextBlock Text="Provedor" FontWeight="SemiBold" Margin="0,8,0,0" />
+                            <ItemsControl ItemsSource="{Binding ProviderFilters}" AutomationProperties.Name="Filtro de provedor">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="ai:FiltroItem">
+                                        <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Categoria" FontWeight="SemiBold" Margin="0,8,0,0" />
+                            <ItemsControl ItemsSource="{Binding CategoryFilters}" AutomationProperties.Name="Filtro de categoria">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="ai:FiltroItem">
+                                        <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="Recursos (capacidades)" FontWeight="SemiBold" Margin="0,8,0,0" />
+                            <ItemsControl ItemsSource="{Binding CapabilityFilters}" AutomationProperties.Name="Filtro de capacidade">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="ai:FiltroItem">
+                                        <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+
+                <DockPanel Grid.Column="2">
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,8">
+                        <TextBox Text="{Binding Search}" PlaceholderText="Buscar modelo, recurso ou descrição…" AutomationProperties.Name="Buscar modelo" />
+                        <TextBlock Grid.Column="1" Text="Ordenar por:" VerticalAlignment="Center" Margin="12,0,6,0" />
+                        <ComboBox Grid.Column="2" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" MinWidth="150" AutomationProperties.Name="Ordenar por" />
+                    </Grid>
+                    <TextBlock DockPanel.Dock="Bottom" Text="{Binding CountText}" Classes="med-muted" Margin="0,6,0,0" AutomationProperties.Name="Quantidade de modelos" />
+                    <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" AutomationProperties.Name="Modelos">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="ai:ModeloLinhaViewModel">
+                                <StackPanel Margin="2,4" AutomationProperties.Name="{Binding Name}">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Classes="med-muted" FontSize="11">
+                                        <Run Text="{Binding Manufacturer}" /> · <Run Text="{Binding Categories}" />
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding CapabilitiesText}" Classes="ia-wrap" FontSize="11" />
+                                    <TextBlock Classes="med-muted ia-wrap" FontSize="11">
+                                        <Run Text="{Binding ProvidersText}" /> · <Run Text="{Binding PriceText}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+
+                <Border Classes="ia-card" Grid.Column="4">
+                    <Panel>
+                        <TextBlock Text="Escolha um modelo na lista para ver os detalhes." Classes="med-muted ia-wrap"
+                                   IsVisible="{Binding Detail, Converter={x:Static ObjectConverters.IsNull}}" />
+                        <ContentControl Content="{Binding Detail}" IsVisible="{Binding Detail, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </Panel>
+                </Border>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Detalhe do modelo + formulário montado pelo esquema do endpoint -->
+        <DataTemplate DataType="ai:ModeloDetalheViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="8" Margin="0,0,10,0" x:DataType="ai:ModeloDetalheViewModel">
+                    <TextBlock Text="{Binding Row.Name}" Classes="ia-title" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Description}" Classes="ia-wrap med-muted" />
+                    <TextBlock Text="Acessos (provedores)" FontWeight="SemiBold" />
+                    <ListBox ItemsSource="{Binding Row.Accesses}" SelectedItem="{Binding SelectedAccess}" AutomationProperties.Name="Acessos do modelo">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="ai:AcessoViewModel">
+                                <StackPanel AutomationProperties.Name="{Binding ProviderName}">
+                                    <TextBlock Text="{Binding ProviderName}" FontWeight="SemiBold" />
+                                    <TextBlock Classes="med-muted" FontSize="11">
+                                        <Run Text="{Binding PriceText}" /> · <Run Text="{Binding AvailabilityText}" />
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <ContentControl Content="{Binding SelectedAccess.Badge}" />
+                    <TextBlock Text="{Binding SelectedAccess.BlockedReason}" Classes="ia-error" AutomationProperties.Name="Motivo do bloqueio" />
+                    <ContentControl Content="{Binding Form}" />
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <DataTemplate DataType="ai:FormularioEndpointViewModel">
+            <StackPanel Spacing="6" x:DataType="ai:FormularioEndpointViewModel">
+                <TextBlock Text="Parâmetros" FontWeight="SemiBold" />
+                <ItemsControl ItemsSource="{Binding Fields}" AutomationProperties.Name="Formulário do endpoint">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="ai:CampoViewModel">
+                            <StackPanel Margin="0,0,0,6">
+                                <TextBlock Text="{Binding Label}" FontSize="11" />
+                                <TextBox Text="{Binding Value}" IsVisible="{Binding IsTextLike}" AcceptsReturn="False" AutomationProperties.Name="{Binding Name}" />
+                                <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Value}" IsVisible="{Binding IsChoice}" MinWidth="160"
+                                          AutomationProperties.Name="{Binding Name}" />
+                                <CheckBox IsChecked="{Binding BoolValue}" Content="Sim" IsVisible="{Binding IsBoolean}" AutomationProperties.Name="{Binding Name}" />
+                                <TextBlock Text="{Binding Hint}" Classes="med-muted ia-wrap" FontSize="10" />
+                                <TextBlock Text="{Binding Error}" Classes="ia-error" FontSize="11" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding Errors}" Classes="ia-error" />
+                <TextBlock Text="{Binding EstimateText}" Classes="ia-wrap" AutomationProperties.Name="Custo estimado" />
+                <Button Content="Enviar ao provedor…" Command="{Binding SubmitCommand}" IsEnabled="{Binding CanSubmit}" Classes="med-accent" Padding="12,4"
+                        HorizontalAlignment="Left" AutomationProperties.Name="Enviar ao provedor" />
+                <TextBlock Text="{Binding ResultMessage}" Classes="ia-wrap" AutomationProperties.Name="Resultado do envio" />
+            </StackPanel>
+        </DataTemplate>
+
+        <!-- ============ Comparador ============ -->
+        <DataTemplate DataType="ai:ComparadorViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:ComparadorViewModel">
+                    <TextBlock Text="Comparador de preços" Classes="ia-title" />
+                    <TextBlock Text="{Binding Note}" Classes="ia-wrap med-muted" />
+                    <ComboBox ItemsSource="{Binding Capabilities}" SelectedItem="{Binding SelectedCapability}" MinWidth="260" AutomationProperties.Name="Capacidade a comparar" />
+                    <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
+                    <ItemsControl ItemsSource="{Binding Groups}" AutomationProperties.Name="Preços por unidade">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="ai:GrupoDePreco">
+                                <Border Classes="ia-card" Margin="0,0,0,8">
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{Binding Unit}" FontWeight="SemiBold" />
+                                        <ItemsControl ItemsSource="{Binding Rows}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="ai:LinhaDePreco">
+                                                    <Grid ColumnDefinitions="2*,2*,2*,Auto" AutomationProperties.Name="{Binding Provider}">
+                                                        <TextBlock Text="{Binding Model}" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding Provider}" Classes="med-muted" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding PriceText}" />
+                                                        <TextBlock Grid.Column="3" Text="Menor preço" Classes="med-accent" IsVisible="{Binding IsCheapest}" />
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- ============ Simulador de custos ============ -->
+        <DataTemplate DataType="ai:SimuladorViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="10" Margin="0,12,12,12" MaxWidth="640" HorizontalAlignment="Left" x:DataType="ai:SimuladorViewModel">
+                    <TextBlock Text="Simulador de custos" Classes="ia-title" />
+                    <TextBlock Text="Estime o custo antes de enviar. Nada é enviado nesta tela." Classes="ia-wrap med-muted" />
+                    <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" MinWidth="320" AutomationProperties.Name="Modelo e provedor">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="ai:AcessoInfo">
+                                <TextBlock>
+                                    <Run Text="{Binding Model.Name}" /> — <Run Text="{Binding Provider.Name}" />
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Quantidade:" VerticalAlignment="Center" />
+                        <NumericUpDown Value="{Binding Quantity}" Minimum="0" Increment="1" FormatString="0.###" Width="140" AutomationProperties.Name="Quantidade" />
+                        <TextBlock Text="{Binding UnitText}" VerticalAlignment="Center" />
+                        <TextBlock Text="× execuções:" VerticalAlignment="Center" Margin="12,0,0,0" />
+                        <NumericUpDown Value="{Binding Runs}" Minimum="1" Increment="1" FormatString="0" Width="110" AutomationProperties.Name="Execuções" />
+                    </StackPanel>
+                    <Border Classes="ia-card">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding ResultText}" FontWeight="SemiBold" Classes="ia-wrap" AutomationProperties.Name="Custo simulado" />
+                            <TextBlock Text="{Binding AssumptionsText}" Classes="ia-wrap med-muted" FontSize="11" />
+                            <TextBlock Text="{Binding BudgetText}" Classes="ia-wrap" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- ============ Histórico de consumo ============ -->
+        <DataTemplate DataType="ai:HistoricoViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:HistoricoViewModel">
+                    <TextBlock Text="Histórico de consumo" Classes="ia-title" />
+                    <TextBlock Classes="ia-wrap" AutomationProperties.Name="Total do mês">
+                        <Run Text="Total do mês:" FontWeight="SemiBold" /> <Run Text="{Binding MonthTotal}" />
+                    </TextBlock>
+                    <TextBlock Text="{Binding Note}" Classes="ia-wrap med-muted" FontSize="11" />
+                    <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
+                    <ItemsControl ItemsSource="{Binding Totals}" AutomationProperties.Name="Total por provedor">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="ai:TotalPorProvedor">
+                                <TextBlock>
+                                    <Run Text="{Binding Provider}" /> — <Run Text="{Binding Total}" />
+                                </TextBlock>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <ItemsControl ItemsSource="{Binding Entries}" AutomationProperties.Name="Consumo">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="ai:UsoRegistro">
+                                <Border Classes="ia-card" Margin="0,0,0,6">
+                                    <Grid ColumnDefinitions="*,*,Auto">
+                                        <TextBlock Text="{Binding ModelName}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding ProviderName}" Classes="med-muted" />
+                                        <TextBlock Grid.Column="2" Text="{Binding Kind}" Classes="med-muted" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- ============ Tarefas ============ -->
+        <DataTemplate DataType="ai:TarefasViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:TarefasViewModel">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Tarefas na nuvem" Classes="ia-title" />
+                        <Button Grid.Column="1" Content="Atualizar" Command="{Binding RefreshJobsCommand}" Padding="10,3" AutomationProperties.Name="Atualizar tarefas" />
+                    </Grid>
+                    <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
+                    <TextBlock Text="{Binding Message}" Classes="ia-wrap" AutomationProperties.Name="Mensagem das tarefas" />
+                    <ItemsControl ItemsSource="{Binding Items}" AutomationProperties.Name="Tarefas">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="ai:TarefaViewModel">
+                                <Border Classes="ia-card" Margin="0,0,0,6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
+                                            <ContentControl Content="{Binding Badge}" />
+                                            <TextBlock Text="{Binding StatusText}" />
+                                            <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="11" />
+                                            <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Content="Cancelar" IsEnabled="{Binding CanCancel}" VerticalAlignment="Top" Padding="10,3"
+                                                Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
+                                                AutomationProperties.Name="Cancelar tarefa" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+
+        <!-- ============ Configurações de IA ============ -->
+        <DataTemplate DataType="ai:ConfiguracoesIaViewModel">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="10" Margin="0,12,12,12" MaxWidth="640" HorizontalAlignment="Left" x:DataType="ai:ConfiguracoesIaViewModel">
+                    <TextBlock Text="Configurações de IA" Classes="ia-title" />
+                    <TextBlock Text="{Binding CloudNotice}" Classes="ia-wrap med-muted" />
+                    <CheckBox IsChecked="{Binding CloudEnabled, Mode=OneWay}" Command="{Binding ToggleCloudCommand}" Content="Ligar a IA na nuvem (chave geral)"
+                              AutomationProperties.Name="Ligar a IA na nuvem" />
+                    <TextBlock Text="{Binding SecretStoreText}" Classes="ia-wrap" />
+                    <TextBlock Text="Limites de custo" FontWeight="SemiBold" Margin="0,8,0,0" />
+                    <Grid ColumnDefinitions="200,160" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                        <TextBlock Text="Por operação (US$)" VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding PerJobLimit}" Minimum="0" Increment="0.5" FormatString="0.00" AutomationProperties.Name="Limite por operação" />
+                        <TextBlock Grid.Row="1" Text="Por dia (US$)" VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Row="1" Grid.Column="1" Value="{Binding DailyLimit}" Minimum="0" Increment="1" FormatString="0.00" AutomationProperties.Name="Limite por dia" />
+                        <TextBlock Grid.Row="2" Text="Por mês (US$)" VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Row="2" Grid.Column="1" Value="{Binding MonthlyLimit}" Minimum="0" Increment="5" FormatString="0.00" AutomationProperties.Name="Limite por mês" />
+                    </Grid>
+                    <CheckBox IsChecked="{Binding BlockWhenPriceUnknown}" Content="Bloquear o envio quando o preço for desconhecido" AutomationProperties.Name="Bloquear quando o preço for desconhecido" />
+                    <Button Content="Salvar" Command="{Binding SaveCommand}" Classes="med-accent" Padding="16,4" HorizontalAlignment="Left" AutomationProperties.Name="Salvar configurações de IA" />
+                    <TextBlock Text="{Binding Message}" Classes="ia-wrap" AutomationProperties.Name="Mensagem das configurações" />
+                </StackPanel>
+            </ScrollViewer>
+        </DataTemplate>
+    </UserControl.DataTemplates>
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="16,12,16,12">
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+            <StackPanel>
+                <TextBlock Text="Central de IA" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="Provedores, modelos, preços e consumo. A IA local não envia nada; a nuvem só com o seu consentimento." Classes="med-muted ia-wrap" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" HorizontalAlignment="Right" MinWidth="240">
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                    <Border Classes="ia-badge" AutomationProperties.Name="Estado da nuvem">
+                        <TextBlock Text="{Binding CloudStatus}" FontSize="11" />
+                    </Border>
+                    <Button Content="Voltar ao editor" Command="{Binding BackToEditorCommand}" Padding="12,4" AutomationProperties.Name="Voltar ao editor" />
+                </StackPanel>
+                <TextBlock Text="{Binding BudgetText}" HorizontalAlignment="Right" FontSize="11" AutomationProperties.Name="Orçamento mensal" />
+                <ProgressBar Value="{Binding BudgetPercent}" Minimum="0" Maximum="100" Height="6" AutomationProperties.Name="Uso do orçamento mensal" />
+            </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Classes="ia-notice" Margin="0,8,0,0" IsVisible="{Binding IsTestData}">
+            <TextBlock Text="{Binding TestDataNotice}" Classes="ia-wrap" FontSize="11" AutomationProperties.Name="Aviso de dados de teste" />
+        </Border>
+        <TabControl Grid.Row="2" Margin="0,8,0,0" ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}" AutomationProperties.Name="Seções da Central de IA">
+            <TabControl.ItemTemplate>
+                <DataTemplate x:DataType="ai:SecaoCentralDeIaViewModel">
+                    <TextBlock Text="{Binding Title}" />
+                </DataTemplate>
+            </TabControl.ItemTemplate>
+        </TabControl>
+    </Grid>
+</UserControl>

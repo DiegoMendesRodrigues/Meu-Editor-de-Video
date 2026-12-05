@@ -644,6 +644,10 @@ public partial class EditorView : UserControl
         MostrarNaoModal(_modelos);
     }
 
+    /// <summary>Central de IA: página própria (troca a tela do editor; o projeto continua aberto e "Voltar ao editor" retorna).</summary>
+    private void CentralDeIa_Click(object? sender, RoutedEventArgs e) =>
+        Sp?.GetService<MeuEditorDeVideo.Presentation.Services.INavigationService>()?.NavigateTo<MeuEditorDeVideo.Presentation.ViewModels.AI.CentralDeIaViewModel>();
+
     /// <summary>Abre (ou traz para a frente) o editor de legendas (RF143).</summary>
     private void EditorLegendas_Click(object? sender, RoutedEventArgs e)
     {
