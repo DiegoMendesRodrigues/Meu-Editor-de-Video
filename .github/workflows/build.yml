@@ -71,7 +71,10 @@ jobs:
         run: |
           dbus-run-session -- bash -c '
             set -e
-            echo -n "" | gnome-keyring-daemon --daemonize --unlock --components=secrets > /dev/null
+            # Sem chaveiro prévio o gnome-keyring pede a criação por um diálogo (gcr-prompter, que precisa de tela). "--login" cria e
+            # destrava o chaveiro "login" lendo a senha da entrada, sem diálogo; depois o serviço de segredos sobe sobre ele.
+            eval "$(printf %s ci-teste | gnome-keyring-daemon --login)"
+            eval "$(printf %s ci-teste | gnome-keyring-daemon --start --components=secrets)"
             dotnet test tests/MeuEditorDeVideo.IntegrationTests -c Release --no-build --filter "FullyQualifiedName~SecretServiceRealTests" --logger "console;verbosity=normal"
           '
 
