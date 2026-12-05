@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "updatedAt": "2026-12-05T00:00:00Z",
+  "assinatura": null,
+  "manufacturers": [
+    { "id": "anthropic", "name": "Anthropic", "website": "https://www.anthropic.com" },
+    { "id": "black-forest-labs", "name": "Black Forest Labs" },
+    { "id": "google", "name": "Google" }
+  ],
+  "providers": [
+    {
+      "id": "anthropic",
+      "name": "Anthropic (API própria)",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://platform.claude.com/docs/en/api/overview",
+      "privacyUrl": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+      "termsUrl": "https://www.anthropic.com/legal/commercial-terms"
+    },
+    {
+      "id": "kie-ai",
+      "name": "Kie.ai",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://docs.kie.ai",
+      "privacyUrl": "https://kie.ai/privacy-policy",
+      "termsUrl": "https://kie.ai/terms-of-use"
+    }
+  ],
+  "models": [
+    { "id": "claude-sonnet-5-5", "manufacturerId": "anthropic", "name": "Claude Sonnet 5.5", "version": "5.5", "categories": ["language"] },
+    { "id": "claude-haiku-5-5", "manufacturerId": "anthropic", "name": "Claude Haiku 5.5", "version": "5.5", "categories": ["language"] },
+    { "id": "flux-2-pro", "manufacturerId": "black-forest-labs", "name": "FLUX.2 Pro", "categories": ["image"] },
+    { "id": "nano-banana-2-lite", "manufacturerId": "google", "name": "Nano Banana 2 Lite", "categories": ["image"] }
+  ],
+  "accesses": [
+    {
+      "id": "anthropic-claude-sonnet-5-5", "modelId": "claude-sonnet-5-5", "providerId": "anthropic", "providerModelId": "claude-sonnet-5-5",
+      "accessType": "officialApi", "endpointIds": ["anthropic-messages"], "pricingProfileId": "anthropic-claude-sonnet-5-5",
+      "availability": "underEvaluation", "documentationUrl": "https://platform.claude.com/docs/en/api/messages", "isEnabled": true
+    },
+    {
+      "id": "anthropic-claude-haiku-5-5", "modelId": "claude-haiku-5-5", "providerId": "anthropic", "providerModelId": "claude-haiku-5-5",
+      "accessType": "officialApi", "endpointIds": ["anthropic-messages"], "pricingProfileId": "anthropic-claude-haiku-5-5",
+      "availability": "underEvaluation", "documentationUrl": "https://platform.claude.com/docs/en/api/messages", "isEnabled": true
+    },
+    {
+      "id": "kie-ai-flux-2-pro", "modelId": "flux-2-pro", "providerId": "kie-ai", "providerModelId": "flux-2/pro-text-to-image",
+      "accessType": "aggregator", "endpointIds": ["kie-ai-create-task-flux-2-pro"], "pricingProfileId": "kie-ai-credits",
+      "availability": "underEvaluation", "documentationUrl": "https://docs.kie.ai/market/flux2/pro-text-to-image", "isEnabled": true
+    },
+    {
+      "id": "kie-ai-nano-banana-2-lite", "modelId": "nano-banana-2-lite", "providerId": "kie-ai", "providerModelId": "nano-banana-2-lite",
+      "accessType": "aggregator", "endpointIds": ["kie-ai-create-task-nano-banana-2-lite"], "pricingProfileId": "kie-ai-credits",
+      "availability": "underEvaluation", "documentationUrl": "https://docs.kie.ai/market/google/nano-banana-2-lite", "isEnabled": true
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "anthropic-messages", "providerId": "anthropic", "apiVersion": "2026-10-21", "operation": "messages",
+      "httpMethod": "POST", "path": "/v1/messages", "auth": "bearerToken",
+      "inputFormat": "application/json", "outputFormat": "application/json", "execution": "synchronous",
+      "supportsCancel": false, "supportsCallbacks": false, "supportsTaskQuery": false, "billingUnit": "token",
+      "capabilities": [
+        { "capabilityId": "text-generation", "availability": "underEvaluation" },
+        { "capabilityId": "prompt-generation", "availability": "underEvaluation" }
+      ],
+      "parameters": [
+        { "name": "prompt", "type": "text", "required": true, "maxLength": 200000 },
+        { "name": "system", "type": "text", "maxLength": 20000 },
+        { "name": "max_tokens", "type": "integer", "min": 1, "max": 8192, "default": "1024" }
+      ],
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.claude.com/docs/en/api/messages"
+    },
+    {
+      "id": "kie-ai-create-task-flux-2-pro", "providerId": "kie-ai", "modelId": "flux-2-pro", "operation": "createTask",
+      "httpMethod": "POST", "path": "/api/v1/jobs/createTask", "auth": "bearerToken",
+      "inputFormat": "application/json", "outputFormat": "application/json", "execution": "asyncPolling",
+      "supportsCancel": false, "supportsCallbacks": true, "supportsTaskQuery": true, "billingUnit": "credit",
+      "capabilities": [ { "capabilityId": "text-to-image", "availability": "underEvaluation" } ],
+      "parameters": [
+        { "name": "prompt", "type": "text", "required": true, "maxLength": 5000 },
+        { "name": "aspect_ratio", "type": "choice", "required": true, "choices": ["1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3"] },
+        { "name": "resolution", "type": "choice", "required": true, "choices": ["1K", "2K"] },
+        { "name": "nsfw_checker", "type": "boolean", "default": "false" }
+      ],
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.kie.ai/market/flux2/pro-text-to-image"
+    },
+    {
+      "id": "kie-ai-create-task-nano-banana-2-lite", "providerId": "kie-ai", "modelId": "nano-banana-2-lite", "operation": "createTask",
+      "httpMethod": "POST", "path": "/api/v1/jobs/createTask", "auth": "bearerToken",
+      "inputFormat": "application/json", "outputFormat": "application/json", "execution": "asyncPolling",
+      "supportsCancel": false, "supportsCallbacks": true, "supportsTaskQuery": true, "billingUnit": "credit",
+      "capabilities": [
+        { "capabilityId": "text-to-image", "availability": "underEvaluation" },
+        { "capabilityId": "image-to-image", "availability": "underEvaluation" }
+      ],
+      "parameters": [
+        { "name": "prompt", "type": "text", "required": true, "maxLength": 20000 },
+        { "name": "aspect_ratio", "type": "choice", "required": true,
+          "choices": ["1:1", "1:4", "1:8", "2:3", "3:2", "3:4", "4:1", "4:3", "4:5", "5:4", "8:1", "9:16", "16:9", "21:9", "auto"] },
+        { "name": "image_urls", "type": "asset", "assetKinds": ["image"] }
+      ],
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.kie.ai/market/google/nano-banana-2-lite"
+    }
+  ],
+  "pricingProfiles": [
+    {
+      "id": "anthropic-claude-sonnet-5-5",
+      "metrics": [
+        { "metricId": "input-mtok", "unit": "1M tokens de entrada", "unitPrice": 2, "currency": "USD", "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" },
+        { "metricId": "output-mtok", "unit": "1M tokens de saída", "unitPrice": 10, "currency": "USD", "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" }
+      ]
+    },
+    {
+      "id": "anthropic-claude-haiku-5-5",
+      "metrics": [
+        { "metricId": "input-mtok", "unit": "1M tokens de entrada", "unitPrice": 0.10, "currency": "USD", "conditions": "Prompts de até 100.000 tokens; acima disso o preço é maior.",
+          "effectiveAt": "2026-12-05T00:00:00Z", "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" },
+        { "metricId": "output-mtok", "unit": "1M tokens de saída", "unitPrice": 0.50, "currency": "USD", "conditions": "Prompts de até 100.000 tokens; acima disso o preço é maior.",
+          "effectiveAt": "2026-12-05T00:00:00Z", "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing", "verifiedAt": "2026-12-05T00:00:00Z" }
+      ]
+    },
+    {
+      "id": "kie-ai-credits",
+      "metrics": [
+        { "metricId": "credit", "unit": "crédito", "unitPrice": 0.005, "currency": "USD", "conditions": "Aproximado (1 crédito ≈ US$ 0,005). Créditos por tarefa dependem do modelo, da resolução e da duração; tarefas que falham não são cobradas.",
+          "effectiveAt": "2026-12-05T00:00:00Z", "sourceUrl": "https://kie.ai/pricing", "verifiedAt": "2026-12-05T00:00:00Z" }
+      ]
+    }
+  ]
+}

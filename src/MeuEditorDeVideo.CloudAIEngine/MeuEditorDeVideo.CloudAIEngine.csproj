@@ -11,4 +11,9 @@
   <ItemGroup>
     <ProjectReference Include="..\MeuEditorDeVideo.Core\MeuEditorDeVideo.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Catálogo-base embutido: funciona offline e é o piso do catálogo da nuvem. -->
+    <EmbeddedResource Include="Catalog\catalogo-base.json" LogicalName="MeuEditorDeVideo.CloudAIEngine.Catalog.catalogo-base.json" />
+    <InternalsVisibleTo Include="MeuEditorDeVideo.UnitTests" />
+  </ItemGroup>
 </Project>
