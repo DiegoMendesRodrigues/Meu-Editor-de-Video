@@ -62,6 +62,9 @@ public sealed record AppSettings
     public string? DefaultProjectsDirectory { get; init; }
     public string? DefaultExportDirectory { get; init; }
     public IReadOnlyList<string> RecentProjects { get; init; } = [];
+
+    /// <summary>Preferências não secretas da IA na nuvem (desligada por padrão). Chaves de API ficam só no cofre do sistema.</summary>
+    public MeuEditorDeVideo.Core.AI.Cloud.CloudAiSettings CloudAi { get; init; } = new();
 }
 
 public interface ISettingsService

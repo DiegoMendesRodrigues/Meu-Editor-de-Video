@@ -40,6 +40,8 @@ public static class InfrastructureServiceCollectionExtensions
             services.AddSingleton<ISettingsService>(sp => new JsonSettingsService(
                 sp.GetRequiredService<IAppPaths>(), sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<JsonSettingsService>>(), preferences));
             services.AddSingleton<IExportTemplateStore, JsonExportTemplateStore>();
+            // Cofre de chaves da IA na nuvem: Credential Manager (Windows) ou Secret Service (Linux); sem cofre, a nuvem fica indisponível.
+            services.AddSingleton<MeuEditorDeVideo.Core.AI.Cloud.ISecretStore>(_ => Secrets.SecretStoreFactory.Create());
         });
 
         return builder;

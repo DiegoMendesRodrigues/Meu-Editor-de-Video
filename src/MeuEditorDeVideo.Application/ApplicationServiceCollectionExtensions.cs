@@ -17,6 +17,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddSingleton<Core.Projects.IContentPackStore, Packs.ContentPackStore>();
         services.AddSingleton<Help.HelpAssistantService>();
         services.AddSingleton<Languages.LanguagePackInstaller>();
+        services.AddSingleton<AI.ProviderConnectionService>();
         return services;
     }
 }
