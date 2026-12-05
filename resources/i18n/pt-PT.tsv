@@ -1561,7 +1561,6 @@ c9782bb0	O tipo declarado pelo fornecedor não corresponde ao ficheiro.
 1a3788ee	consumo-{0:0000}-{1:00}.jsonl
 9582c257	local-available;no-cost;no-upload
 fc50cf4e	no-local-equivalent;cloud-disabled
-4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Não foi possível validar a ligação ao fornecedor.
 ef10e99a	Animar uma imagem (transforma-a num vídeo)
 9073a0cf	As subscrições como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs.
@@ -1600,3 +1599,5 @@ d1444c1b	O conteúdo de "{0}" não corresponde ao tipo indicado pela extensão.
 9592317e	O tipo do ficheiro "{0}" não é aceite para envio.
 9f81f219	Só cabem {0} ficheiros neste campo; os restantes foram ignorados.
 80abde3f	Um ficheiro de {0} do computador. Só é enviado depois do seu consentimento.
+0aebccd1	Da biblioteca
+791bc512	Escolher da biblioteca do projeto

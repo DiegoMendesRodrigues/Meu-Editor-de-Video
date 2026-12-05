@@ -3469,7 +3469,6 @@ c9782bb0	Den type, udbyderen har angivet, svarer ikke til filen.
 1a3788ee	consumo-{0:0000}-{1:00}.jsonl
 9582c257	local-available;no-cost;no-upload
 fc50cf4e	no-local-equivalent;cloud-disabled
-4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Forbindelsen til udbyderen kunne ikke valideres.
 ef10e99a	Animér et billede (laver det om til en video)
 9073a0cf	Abonnementer som ChatGPT Plus/Pro og Claude Pro giver ikke adgang til API'erne. 
@@ -3508,3 +3507,5 @@ d1444c1b	Indholdet i "{0}" passer ikke til filtypen, som filendelsen angiver.
 9592317e	Filtypen for "{0}" kan ikke sendes.
 9f81f219	Der er kun plads til {0} filer i dette felt; de øvrige blev ignoreret.
 80abde3f	En fil af {0} fra computeren. Den sendes først, når du har givet samtykke.
+0aebccd1	Fra biblioteket
+791bc512	Vælg fra projektbiblioteket

@@ -8,6 +8,7 @@ using MeuEditorDeVideo.Domain.Editing;
 using MeuEditorDeVideo.Domain.Time;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Presentation.Services;
 
 namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
@@ -32,6 +33,9 @@ public sealed record AcessoInfo(
 
     public string AvailabilityText => CentralDeIaTexto.Availability(Access.Availability);
 }
+
+/// <summary>Mídia do projeto aberto que pode ir a um campo de arquivo (o caminho fica no aplicativo; só o nome aparece na tela).</summary>
+public sealed record ItemDaBiblioteca(string Name, string Path);
 
 /// <summary>Registro de consumo (estimado antes, reportado pelo provedor depois).</summary>
 public sealed record UsoRegistro(DateTimeOffset At, string ProviderName, string ModelName, decimal? Estimated, decimal? Reported, string Currency)
@@ -269,6 +273,20 @@ public sealed class CentralDeIaServico
     /// <summary>Abre o seletor de arquivos do sistema com o filtro dos tipos que o campo aceita (imagem, vídeo, áudio).</summary>
     public IReadOnlyList<string> PickAssetFiles(CloudEndpointParameter parameter) =>
         _dialogs.PickFiles($"Escolher {EntradasDeArquivo.Describe(parameter.AssetKinds)}", EntradasDeArquivo.FileFilter(parameter.AssetKinds), null);
+
+    /// <summary>
+    /// Mídias do projeto aberto (vídeo, áudio, imagem) que o campo aceita, só as que o arquivo original ainda existe no disco. Sem projeto
+    /// aberto a lista é vazia. Mídia só dentro do pacote .med não entra: ainda não tem caminho em disco.
+    /// </summary>
+    public IReadOnlyList<ItemDaBiblioteca> ProjectMediaFor(CloudEndpointParameter parameter)
+    {
+        var media = _timeline?.Current?.Project?.Media;
+        if (media is null) return [];
+        static string? KindOf(MediaKind kind) => kind switch { MediaKind.Video => "video", MediaKind.Audio => "audio", MediaKind.Image => "image", _ => null };
+        return [.. media
+            .Where(m => KindOf(m.Kind) is { } k && (parameter.AssetKinds.Count == 0 || parameter.AssetKinds.Contains(k)) && File.Exists(m.OriginalPath))
+            .Select(m => new ItemDaBiblioteca(m.Name, m.OriginalPath))];
+    }
 
     private string? BudgetText(BudgetDecision d)
     {

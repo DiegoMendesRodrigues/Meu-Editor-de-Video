@@ -3469,7 +3469,6 @@ c9782bb0	Jenis yang dinyatakan oleh penyedia tidak sesuai dengan file.
 1a3788ee	consumo-{0:0000}-{1:00}.jsonl
 9582c257	local-available;no-cost;no-upload
 fc50cf4e	no-local-equivalent;cloud-disabled
-4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Tidak dapat memvalidasi koneksi dengan penyedia.
 ef10e99a	Animasikan gambar (jadi video)
 9073a0cf	Langganan seperti ChatGPT Plus/Pro dan Claude Pro tidak memberi akses ke API.
@@ -3508,3 +3507,5 @@ d1444c1b	Isi "{0}" tidak sesuai dengan jenis yang ditunjukkan oleh ekstensinya.
 9592317e	Jenis berkas "{0}" tidak diterima untuk dikirim.
 9f81f219	Hanya {0} berkas yang muat di kolom ini; sisanya diabaikan.
 80abde3f	Satu berkas {0} dari komputer. Berkas hanya dikirim setelah Anda menyetujuinya.
+0aebccd1	Dari pustaka
+791bc512	Pilih dari pustaka proyek

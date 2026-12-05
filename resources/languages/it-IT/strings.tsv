@@ -3467,7 +3467,6 @@ c9782bb0	Il tipo dichiarato dal provider non corrisponde al file.
 1a3788ee	consumo-{0:0000}-{1:00}.jsonl
 9582c257	local-available;no-cost;no-upload
 fc50cf4e	no-local-equivalent;cloud-disabled
-4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Impossibile convalidare la connessione con il provider.
 ef10e99a	Anima un'immagine (diventa un video)
 9073a0cf	Gli abbonamenti come ChatGPT Plus/Pro e Claude Pro non danno accesso alle API.
@@ -3506,3 +3505,5 @@ d1444c1b	Il contenuto di "{0}" non corrisponde al tipo indicato dall'estensione.
 9592317e	Il tipo di file "{0}" non è accettato per l'invio.
 9f81f219	In questo campo ci stanno solo {0} file; gli altri sono stati ignorati.
 80abde3f	Un file di {0} dal computer. Viene inviato solo dopo il tuo consenso.
+0aebccd1	Dalla libreria
+791bc512	Scegli dalla libreria del progetto

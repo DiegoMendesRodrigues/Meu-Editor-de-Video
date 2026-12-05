@@ -3150,7 +3150,6 @@ c9782bb0	The type declared by the provider does not match the file.
 1a3788ee	consumo-{0:0000}-{1:00}.jsonl
 9582c257	local-available;no-cost;no-upload
 fc50cf4e	no-local-equivalent;cloud-disabled
-4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Could not validate the connection with the provider.
 ef10e99a	Animate an image (turns it into a video)
 9073a0cf	Subscriptions like ChatGPT Plus/Pro and Claude Pro do not give access to the APIs.
@@ -3189,3 +3188,5 @@ d1444c1b	The content of "{0}" does not match the type indicated by its extension
 9592317e	The file type of "{0}" is not accepted for upload.
 9f81f219	Only {0} files fit in this field; the others were ignored.
 80abde3f	One {0} file from your computer. It is sent only after you give consent.
+0aebccd1	From library
+791bc512	Choose from project library

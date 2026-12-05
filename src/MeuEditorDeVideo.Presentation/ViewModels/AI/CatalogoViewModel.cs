@@ -238,12 +238,35 @@ public sealed partial class ModeloDetalheViewModel : ObservableObject
 public sealed partial class CampoViewModel : ObservableObject
 {
     private readonly Func<IReadOnlyList<string>>? _picker;
+    private readonly Func<IReadOnlyList<ItemDaBiblioteca>>? _library;
 
-    public CampoViewModel(CloudEndpointParameter parameter, Func<IReadOnlyList<string>>? picker = null)
+    public CampoViewModel(CloudEndpointParameter parameter, Func<IReadOnlyList<string>>? picker = null, Func<IReadOnlyList<ItemDaBiblioteca>>? library = null)
     {
         Parameter = parameter;
         _picker = picker;
+        _library = library;
         Value = parameter.Default ?? "";
+        LoadLibrary();
+    }
+
+    /// <summary>Mídias do projeto aberto que este campo aceita (atualizada ao abrir a lista).</summary>
+    public ObservableCollection<ItemDaBiblioteca> LibraryItems { get; } = [];
+
+    public bool HasLibraryItems => LibraryItems.Count > 0;
+
+    [RelayCommand]
+    private void LoadLibrary()
+    {
+        LibraryItems.Clear();
+        if (_library is not null)
+            foreach (var item in _library()) LibraryItems.Add(item);
+        OnPropertyChanged(nameof(HasLibraryItems));
+    }
+
+    [RelayCommand]
+    private void AddFromLibrary(ItemDaBiblioteca? item)
+    {
+        if (item is not null) Apply([item.Path]);
     }
 
     public CloudEndpointParameter Parameter { get; }
@@ -273,7 +296,11 @@ public sealed partial class CampoViewModel : ObservableObject
     private void PickFiles()
     {
         if (_picker is null) return;
-        var chosen = _picker();
+        Apply(_picker());
+    }
+
+    private void Apply(IReadOnlyList<string> chosen)
+    {
         if (chosen.Count == 0) return;
         var max = Math.Max(1, Parameter.MaxItems);
         // Campo de um arquivo só: a nova escolha substitui a anterior. Campo de lista: acrescenta, sem repetir, até o limite.
@@ -339,7 +366,9 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
     {
         _access = access;
         _servico = servico;
-        Fields = [.. access.Info.Endpoint!.Parameters.Select(p => new CampoViewModel(p, p.Type == CloudParameterType.Asset ? () => servico.PickAssetFiles(p) : null))];
+        Fields = [.. access.Info.Endpoint!.Parameters.Select(p => new CampoViewModel(p,
+            p.Type == CloudParameterType.Asset ? () => servico.PickAssetFiles(p) : null,
+            p.Type == CloudParameterType.Asset ? () => servico.ProjectMediaFor(p) : null))];
         foreach (var f in Fields) f.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(CampoViewModel.Value)) UpdateEstimate(); };
         UpdateEstimate();
         access.PropertyChanged += (_, _) =>

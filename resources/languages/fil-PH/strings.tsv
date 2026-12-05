@@ -3469,7 +3469,6 @@ c9782bb0	Hindi tumutugma sa file ang uri na idineklara ng provider.
 1a3788ee	consumo-{0:0000}-{1:00}.jsonl
 9582c257	local-available;no-cost;no-upload
 fc50cf4e	no-local-equivalent;cloud-disabled
-4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Hindi ma-validate ang koneksyon sa provider.
 ef10e99a	Bigyan ng galaw ang larawan (magiging video)
 9073a0cf	Ang mga subscription tulad ng ChatGPT Plus/Pro at Claude Pro ay hindi nagbibigay ng access sa mga API. 
@@ -3508,3 +3507,5 @@ d1444c1b	Hindi tugma ang laman ng "{0}" sa uri ng file batay sa extension nito.
 9592317e	Hindi tinatanggap sa pagpapadala ang uri ng file na "{0}".
 9f81f219	{0} file lang ang kasya sa field na ito; ang iba ay hindi isinama.
 80abde3f	Isang file ng {0} mula sa computer. Ipapadala lamang ito pagkatapos ng iyong pahintulot.
+0aebccd1	Mula sa library
+791bc512	Pumili mula sa library ng proyekto

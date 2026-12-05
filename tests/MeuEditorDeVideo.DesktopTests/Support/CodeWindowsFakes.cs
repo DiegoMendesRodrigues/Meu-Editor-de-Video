@@ -126,7 +126,16 @@ public sealed class FakeDialogService : IDialogService
 
     public string? PickFolder(string title, string? initialDirectory) => null;
 
-    public IReadOnlyList<string> PickFiles(string title, string filter, string? initialDirectory) => [];
+    /// <summary>Arquivos que o seletor "devolve" (os testes preenchem antes de clicar); <see cref="PickFilesFilters"/> guarda o filtro pedido.</summary>
+    public List<string> PickedFiles { get; } = [];
+
+    public List<string> PickFilesFilters { get; } = [];
+
+    public IReadOnlyList<string> PickFiles(string title, string filter, string? initialDirectory)
+    {
+        PickFilesFilters.Add(filter);
+        return [.. PickedFiles];
+    }
 
     public string? Prompt(string title, string label, string initialValue) => null;
 

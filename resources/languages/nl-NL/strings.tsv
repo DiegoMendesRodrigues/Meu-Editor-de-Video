@@ -3469,7 +3469,6 @@ c9782bb0	Het door de aanbieder opgegeven type komt niet overeen met het bestand.
 1a3788ee	consumo-{0:0000}-{1:00}.jsonl
 9582c257	local-available;no-cost;no-upload
 fc50cf4e	no-local-equivalent;cloud-disabled
-4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	De verbinding met de aanbieder kon niet worden gevalideerd.
 ef10e99a	Een afbeelding animeren (wordt een video)
 9073a0cf	Abonnementen zoals ChatGPT Plus/Pro en Claude Pro geven geen toegang tot de API's. 
@@ -3508,3 +3507,5 @@ d1444c1b	De inhoud van "{0}" komt niet overeen met het bestandstype dat de exten
 9592317e	Het bestandstype van "{0}" kan niet worden verzonden.
 9f81f219	Er passen maar {0} bestanden in dit veld; de overige zijn genegeerd.
 80abde3f	Eén bestand van {0} op de computer. Het wordt pas verzonden nadat u hiervoor toestemming hebt gegeven.
+0aebccd1	Uit de bibliotheek
+791bc512	Kiezen uit de projectbibliotheek

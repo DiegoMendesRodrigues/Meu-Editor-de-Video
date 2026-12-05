@@ -276,6 +276,26 @@ public sealed class CentralDeIaTests
         Assert.Equal("Nenhum arquivo escolhido", field.FilesText);
     }
 
+    [Fact]
+    public void Campo_de_arquivo_oferece_as_midias_da_biblioteca_e_atualiza_a_lista_ao_abrir()
+    {
+        var parameter = new CloudEndpointParameter { Name = "imagens", Type = CloudParameterType.Asset, AssetKinds = ["image"], MaxItems = 3 };
+        IReadOnlyList<ItemDaBiblioteca> library = [];
+        var field = new CampoViewModel(parameter, null, () => library);
+        Assert.False(field.HasLibraryItems); // sem projeto ou sem mídia: o botão fica escondido
+
+        library = [new ItemDaBiblioteca("praia.png", @"C:\midia\praia.png"), new ItemDaBiblioteca("casa.png", @"C:\midia\casa.png")];
+        field.LoadLibraryCommand.Execute(null); // o botão recarrega a lista ao abrir
+        Assert.True(field.HasLibraryItems);
+        Assert.Equal(["praia.png", "casa.png"], field.LibraryItems.Select(i => i.Name));
+
+        field.AddFromLibraryCommand.Execute(field.LibraryItems[0]);
+        field.AddFromLibraryCommand.Execute(field.LibraryItems[1]);
+        field.AddFromLibraryCommand.Execute(field.LibraryItems[0]); // repetida: não entra de novo
+        Assert.Equal(@"C:\midia\praia.png" + "\n" + @"C:\midia\casa.png", field.Value);
+        Assert.Equal("praia.png, casa.png", field.FilesText); // só os nomes aparecem na tela
+    }
+
     [Theory]
     [InlineData("image/png", new byte[] { 0x89, 0x50, 0x4E, 0x47, 0, 0, 0, 0 }, true)]
     [InlineData("image/png", new byte[] { 0xFF, 0xD8, 0xFF, 0xE0, 0, 0, 0, 0 }, false)]

@@ -73,6 +73,10 @@ public class CentralDeIaViewTests
     private static Button ButtonNamed(Control root, string name) =>
         root.GetVisualDescendants().OfType<Button>().First(b => AutomationProperties.GetName(b) == name);
 
+    /// <summary>Cada campo do formulário desenha o painel de arquivo e esconde nos que não são de arquivo: vale o botão visível.</summary>
+    private static Button VisibleButtonNamed(Control root, string name) =>
+        root.GetVisualDescendants().OfType<Button>().First(b => AutomationProperties.GetName(b) == name && b.IsEffectivelyVisible);
+
     private static void Show(Setup s, SecaoCentralDeIaViewModel section)
     {
         s.Page.Show(section);
@@ -112,6 +116,110 @@ public class CentralDeIaViewTests
             Assert.Empty(s.Dialogs.Disclosures);
             return 0;
         });
+    }
+
+    private static readonly byte[] PngBytes = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4, 5, 6, 7, 8];
+
+    [Fact]
+    public void Campo_de_arquivo_mostra_os_botoes_escolhe_pelo_seletor_com_filtro_de_imagem_e_limpa()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "med-teste-" + Guid.NewGuid().ToString("N") + ".png");
+        File.WriteAllBytes(path, PngBytes);
+        try
+        {
+            Run(s =>
+            {
+                SelectVideoAlfa(s);
+                var choose = VisibleButtonNamed(s.Window, "Escolher arquivo");
+                var clear = VisibleButtonNamed(s.Window, "Limpar arquivos");
+                Assert.True(choose.IsEffectivelyVisible);
+                Assert.False(clear.IsEnabled); // nada escolhido ainda
+                Assert.Contains("Nenhum arquivo escolhido", Texts(s.Window));
+                Assert.Contains(Texts(s.Window), t => t.Contains("Um arquivo de imagem do computador"));
+
+                s.Dialogs.PickedFiles.Add(path);
+                choose.Command!.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+
+                Assert.Contains("*.png", Assert.Single(s.Dialogs.PickFilesFilters)); // o seletor só mostra imagens
+                Assert.DoesNotContain("*.mp4", s.Dialogs.PickFilesFilters[0]);
+                Assert.Contains(Path.GetFileName(path), Texts(s.Window));
+                Assert.DoesNotContain(Texts(s.Window), t => t.Contains(Path.GetTempPath().TrimEnd(Path.DirectorySeparatorChar))); // a pasta não aparece
+                Assert.True(clear.IsEnabled);
+
+                clear.Command!.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+                Assert.Contains("Nenhum arquivo escolhido", Texts(s.Window));
+                Assert.False(clear.IsEnabled);
+                return 0;
+            }, cloud: true, key: true);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Arquivo_escolhido_chega_ao_provedor_e_o_consentimento_mostra_so_nome_tipo_e_tamanho()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "med-teste-" + Guid.NewGuid().ToString("N") + ".png");
+        File.WriteAllBytes(path, PngBytes);
+        try
+        {
+            Run(s =>
+            {
+                SelectVideoAlfa(s);
+                s.Dialogs.PickedFiles.Add(path);
+                VisibleButtonNamed(s.Window, "Escolher arquivo").Command!.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+
+                ButtonNamed(s.Window, "Enviar ao provedor").Command!.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+
+                var input = Assert.Single(Assert.Single(s.Dialogs.Disclosures).Inputs);
+                Assert.Contains(Path.GetFileName(path), input.Description);
+                Assert.DoesNotContain(Path.GetDirectoryName(path)!, input.Description);
+                Assert.Equal("image/png", input.MediaType);
+                Assert.Equal(PngBytes.Length, input.SizeBytes);
+                var sent = Assert.Single(s.Fonte.FakeProvider.LastRequest!.Inputs);
+                Assert.Equal(Path.GetFileName(path), sent.FileName);
+                Assert.False(s.Fonte.FakeProvider.LastRequest.Parameters.ContainsKey("imagem")); // o caminho não vai ao provedor
+                return 0;
+            }, cloud: true, key: true, consent: true);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Arquivo_renomeado_e_recusado_na_tela_antes_do_consentimento()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "med-teste-" + Guid.NewGuid().ToString("N") + ".png");
+        File.WriteAllText(path, "isto nao e uma imagem");
+        try
+        {
+            Run(s =>
+            {
+                SelectVideoAlfa(s);
+                s.Dialogs.PickedFiles.Add(path);
+                VisibleButtonNamed(s.Window, "Escolher arquivo").Command!.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+                ButtonNamed(s.Window, "Enviar ao provedor").Command!.Execute(null);
+                Dispatcher.UIThread.RunJobs();
+
+                Assert.Empty(s.Dialogs.Disclosures);
+                Assert.Equal(0, s.Fonte.FakeProvider.Submissions);
+                Assert.Contains(Texts(s.Window), t => t.Contains("não corresponde ao tipo"));
+                return 0;
+            }, cloud: true, key: true, consent: true);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Fact]

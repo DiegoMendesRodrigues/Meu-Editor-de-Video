@@ -273,6 +273,22 @@
                                     <StackPanel Orientation="Horizontal" Spacing="6">
                                         <Button Content="Escolher arquivo…" Command="{Binding PickFilesCommand}" Padding="8,2" FontSize="11"
                                                 AutomationProperties.Name="Escolher arquivo" />
+                                        <DropDownButton Content="Da biblioteca" IsVisible="{Binding HasLibraryItems}" Command="{Binding LoadLibraryCommand}" Padding="8,2" FontSize="11"
+                                                        AutomationProperties.Name="Escolher da biblioteca do projeto">
+                                            <DropDownButton.Flyout>
+                                                <Flyout Placement="BottomEdgeAlignedLeft">
+                                                    <ItemsControl ItemsSource="{Binding LibraryItems}" MaxHeight="260">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="ai:ItemDaBiblioteca">
+                                                                <Button Content="{Binding Name}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="8,3" FontSize="11"
+                                                                        Command="{Binding $parent[ItemsControl].((ai:CampoViewModel)DataContext).AddFromLibraryCommand}"
+                                                                        CommandParameter="{Binding}" AutomationProperties.Name="{Binding Name}" />
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </Flyout>
+                                            </DropDownButton.Flyout>
+                                        </DropDownButton>
                                         <Button Content="Limpar" Command="{Binding ClearFilesCommand}" IsEnabled="{Binding HasFiles}" Padding="8,2" FontSize="11"
                                                 AutomationProperties.Name="Limpar arquivos" />
                                     </StackPanel>
