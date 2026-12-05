@@ -15,5 +15,6 @@
     <!-- Catálogo-base embutido: funciona offline e é o piso do catálogo da nuvem. -->
     <EmbeddedResource Include="Catalog\catalogo-base.json" LogicalName="MeuEditorDeVideo.CloudAIEngine.Catalog.catalogo-base.json" />
     <InternalsVisibleTo Include="MeuEditorDeVideo.UnitTests" />
+    <InternalsVisibleTo Include="MeuEditorDeVideo.IntegrationTests" />
   </ItemGroup>
 </Project>
