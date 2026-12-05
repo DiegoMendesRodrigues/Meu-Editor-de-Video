@@ -1,0 +1,3123 @@
+2c87774b	\n\n| Handling | Genvej |\n|---|---|\n
+38a184a5	\nEtiketter: {0}
+32adf98e	\n| Punkt | Værdi |\n|---|---|\n
+f30f8899	 (TransNetV2).
+97b6e3dd	 (farvesammenligning).
+1af961a8	 (kopi)
+c5387d37	 (dedikeret)
+f742d3de	 (detektion ud fra lydniveau; installer talegenkendelsesmodellen for større præcision).
+81d3ba59	 (medfølger programmet)
+be798572	 (inkluderet)
+0a8c017b	 (installeret sammen med)
+9a6e2b5f	 (begrænset af toppen)
+f2816ecd	 (forbedret 2x).png
+f8fb0838	 Hz
+1a08744f	 L{0:0.###},{1:0.###}
+3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
+54f63e8c	 og klip opdelt
+2ac71cca	 {0} kamera(er) og {1} mikrofon(er) fundet.
+96c0ff21	 · fil {0} af {1}
+9b65b00b	 · {0} tilbage
+15339509	 · luminans
+c1b2f978	 · nuance
+82048c39	 · mætning
+8ceb5546	 · {0:0.#} billeder/s
+3a6b6af4	 · {0} FPS
+74b4d17d	 · {0}×
+7e27ac9a	 — afhængighed
+7e782e89	"{0}" blev fundet.
+d0ecc7bb	"{0}" installeret (hash verificeret).
+aacb531f	"{0}" har ingen lyd.
+dadc7501	"{0}" fjernet.
+f0db2438	"{0}": {1} klistermærke(r), {2} titel(er) og {3} skabelon(er).
+93bf130c	%0{0}d
+25222ca8	%d
+cc6b69b4	&amp;
+77d57e39	&gt;
+7857e72a	&lrm;
+3885ff5a	&lt;
+610c35ce	&nbsp;
+469d7f1a	&rlm;
+2adb3f6d	'{0}' afhænger af '{1}', som ikke findes i kataloget.
+3f9353b4	'{0}' afhænger af '{1}', som ikke findes for {2}.
+02938909	(?:\\s*
+a55a37e4	(?:\\s*{0})*$
+7705116d	([-+]?\\d[\\d.,:]*)
+251c014e	(afbrudt)
+4aca7f2a	(ingen)
+6a692da5	(ingen genvej)
+93d2a681	**Originalfil:** 
+e4abebf7	**Licens:** 
+5e916fef	**Andre filer:**
+264350ed	**Version:** 
+0a80e9dd	+ (numerisk)
+1d83adde	+ Tilføj ved afspilningshoved
+60f5114f	+ Ellipse
+62b0a591	+ Skrifttype
+5429fd50	+ Frihånd
+6396dda6	+ Ny sporing
+092adb40	+ Rektangel
+e72f9a6f	+faststart
+b465534e	, proxyer slået til.
+f825cd42	- (ingen)
+decfe535	- (numerisk)
+c3c89b51	- Installeret sammen med: 
+fefea52a	- Estimeret hukommelse: {0} MB
+c6dcba54	- Bruger GPU: 
+dc47d1d4	--aguardar-processo=
+9f38cad2	.NET {0} · Windows {1}
+58081400	.instalando-{0}
+693839b7	.install-{0}
+dce476dd	.tmp-{0}
+e81a9ca9	.{0}.tmp
+40486bc7	.{0}.{1:N}.tmp
+33e74aa1	/dev/{0}
+c4cd5f44	/proc/{0}/comm
+6797b477	/select,"{0}"
+042c3ccf	0,25× (langsom bevægelse)
+08ba14a4	0,5× (langsom bevægelse)
+3adae3c6	0,75×
+8c53c28f	0x{0:x}
+6c31b63a	1 GB
+30ae5c5b	1 scene
+2000a3e6	1 klip valgt
+b0db97bd	1 stor og 2 små
+6ba9d30c	1 medie blev fundet.
+32836911	1,5×
+ef026517	1/2 opløsning
+abf8b470	1/4 opløsning
+58114811	100 % = originallydstyrke. ◇ opretter et keyframe for lydstyrke ved afspilningshovedet (f.eks. sænk musikken under tale).
+c0ee73d7	1000 × 1500 · 30 FPS · portræt 2:3
+0da83999	1080 × 1080 · 30 FPS · kvadrat 1:1
+88b862ab	1080 × 1080 · 30 FPS · sociale medier
+34b0d211	1080 × 1350 · 30 FPS · sociale medier
+ab87641e	1080 × 1350 · 30 FPS · portræt 4:5
+d84bff3f	1080 × 1920 · 30 FPS · lodret 9:16
+caf0af32	1080 × 1920 · 30 FPS · korte videoer til telefon
+029b3c90	1280 × 720 · 30 FPS · vandret, lille fil
+39d9147d	16:9 (vandret)
+cf47486d	16:9 — landskab
+b063f4d6	1920 × 1080 · 30 FPS · vandret 16:9
+191786be	1920 × 1080 · 30 FPS · videoplatforme
+40564208	1920 × 1080 · 30 FPS · vandret video 16:9
+44d0ccfb	1:1 (kvadrat)
+4ee930b2	1:1 — kvadrat
+aa9d1dba	1×
+e197fed0	1× (normal)
+b2dd6247	2 GB
+0755b730	2 kolonner
+e5f47aec	2 stablet
+87773a4c	2 side om side
+486ce5a9	2 rækker
+9cb207d9	21:9 (ultrabred)
+5c5a8e67	256 MB
+4c222ddc	2× (hurtig)
+2be7b894	3 kolonner
+581c5f1d	3 bånd
+f7e3ec51	3840 × 2160 · 24 FPS
+ad8ea602	3840 × 2160 · 30 FPS
+e4612538	3840 × 2160 · 30 FPS · vandret video 16:9
+1cc5806d	3D (perspektiv)
+64a21440	4 GB
+754b3f75	4 i gitter
+badc0543	4 billeder
+e548d2c2	44,1 kHz
+0f1a7608	48 kHz
+7b8807a6	4:5 (portræt)
+70bbc100	4:5 — portræt (feed)
+781e9daf	4× (hurtig)
+0af3f98f	512 MB
+d9f02f0f	720 × 1280 · 30 FPS · lodret 9:16, lille fil
+6d895b11	8× (hurtig)
+c352900b	9 billeder
+4f059803	96 kHz
+f3bb51ca	9:16 (lodret)
+75d4ffa3	9:16 — lodret (Reels, TikTok, Shorts)
+714e03f7	; originalen blev gjort lydløs.
+da7709b6	; den oprindelige lyd blev gjort lydløs.
+daf6a506	</?[A-Za-z][^<>]*>
+9236d7de	<\\d{1,2}:\\d{2}(?::\\d{2})?\\.\\d{1,3}>
+e3015b6b	LUT'en skulle have {0} farver, men har {1}.
+dd917327	Hver {0:0} min
+9127d899	Justeringslaget skal have en varighed.
+dba9d8ed	Kameraet følger personens hoved
+e377ade6	Kameraet følger hele personens krop
+5db649fb	Gendannelseskopien erstatter ikke projektfilen; den tilbydes, når programmet åbnes efter en uventet lukning.
+993fb9a7	Den maksimale varighed pr. fil skal være mindst 1 sekund.
+89dd5401	Skrifttypen var allerede tilgængelig, eller filen er ikke en gyldig skrifttype.
+c7b19f04	Skærmoptagelse virker ikke i en Wayland-session. Log ind i en X11-session (vælg "Xorg" på loginskærmen) for at optage skærmen; webcam og mikrofon er stadig tilgængelige.
+3ab49fcd	Skærmoptagelse er ikke tilgængelig på dette system.
+5af9aaf9	Optagelsen mislykkedes. 
+7fb47d4c	Optagelsen mislykkedes. {0}
+3883d477	Optagelsen startede ikke. 
+d83f16db	Optagelsen startede ikke. {0}
+54a4bf26	Optagelsen starter snart.
+e6efbd7c	Optagelsen starter snart.\nTryk på F10 for at stoppe.
+65c185f6	Billedet blev genereret, men kunne ikke importeres.
+71290daf	Billedet blinker, som et ustabilt lys eller et stroboskop.
+4cd84002	Installationen er i gang. Annullere og lukke?
+f30c229d	Installationen stoppede: 
+eac04eb7	Installationen stoppede: {0}
+172a92da	Vinduet "{0}" er uden for den valgte skærm.
+f463afbd	Vinduet "{0}" blev lukket. Vælg et andet vindue.
+902992cd	Tidslinjen er tom.
+697035c1	Sprogslisten på webstedet er ikke gyldig JSON.
+24ce72bd	Sprogslisten på webstedet er ikke et JSON-objekt.
+ba23cb4c	Sprogslisten på webstedet bruger et nyere format; opdater Meu Editor de Vídeos.
+a7236ffc	Sprogslisten på webstedet er for stor.
+264262f8	Multikamera kræver videoklip på mindst to videospor ved afspilningshovedet.
+90a83863	Masken følger det sporede objekt i dette klip
+6e099a28	Mediet "{0}" bruges på tidslinjen. Fjern klippene først.
+de7fe5d8	Mediet '{0}' har ingen kildesti.
+cc172b83	Klippets medie blev ikke fundet.
+d97f2e39	Mediet for de kopierede klip er ikke længere en del af projektet.
+2fbc33c0	Mediet er allerede en del af projektet.
+d3d9733d	Mediet har ingen videostream.
+9845c805	Mediet har intet billede.
+2799ee04	Fortællingen blev genereret, men kunne ikke importeres: 
+e62f7e59	Fortællingen blev genereret, men kunne ikke importeres: {0}
+a4ef774a	Den nye version {0} af {1} er nu tilgængelig, så du kan opdatere den, du bruger.
+130205e9	Kilden til modellen svarede med fejl {0}.
+cda0614c	Kilden omdirigerede downloadet til en adresse uden HTTPS; download annulleret.
+08ff63d1	Kilden har fjernet eller flyttet filen: opdater programmet for at få den nye adresse, eller installer modellen fra en .medmodel-pakke.
+0e23f29d	Spørgsmålet og uddragene fra manualen overskred sprogmodellens grænse.
+9e4809a4	Personen (forgrund)
+7e94ec89	Konstant kvalitet skal være mellem 0 og 51.
+7eeaa42e	Opløsningen skal være mellem {0} og {1} pixels i hver dimension.
+e50beb48	Opløsningen skal være mellem {0} og {1} pixels.
+2fe51419	Svaret fra versionstjenesten mangler feltet "version".
+16e25796	Svaret fra versionstjenesten er ikke gyldig JSON.
+37266cd5	Svaret fra versionstjenesten er ikke et JSON-objekt.
+63b650a3	Svaret fra versionstjenesten er for stort.
+4f3fc79f	Billedsekvensen "{0}" kan endnu ikke pakkes ind i projektet. Behold medierne linket.
+68dbd634	Sekvensen for det sammensatte klip findes ikke.
+f6424ba8	Lydens samplefrekvens skal være 44,1 kHz, 48 kHz eller 96 kHz.
+74701190	Samplefrekvensen skal være 44,1 kHz, 48 kHz eller 96 kHz.
+45152ae6	Videoens bitrate skal være mellem 100 kbps og 500 Mbps.
+5c59554f	Lydens bitrate skal være mellem 32 og 640 kbps.
+52f6d189	Billedfrekvensen skal være mellem 1 og 240 FPS.
+4b26f857	Tasten F10 bruges af et andet program; luk det og prøv igen.
+f85e8e02	Overgangen kræver to klip, der støder op til hinanden på samme spor.
+05a9f4b2	Sporet "{0}" er låst.
+f72685ad	Sporet "{0}" accepterer ikke "{1}".
+dca191f2	Sporet "{0}" har {1} klip. Fjern alligevel?
+ce2fdefa	Kildesporet for de kopierede klip findes ikke længere.
+3933da5c	Hastigheden skal være mellem 0,1× og 16×.
+201b0183	Projektets integritetskontrol mislykkedes (intern fil "{0}" afviger fra det forventede). 
+72b295a3	Projektets integritetskontrol mislykkedes (intern fil "{0}" afviger fra det forventede). Filen kan være beskadiget. Prøv at åbne en sikkerhedskopi.
+d4f07f6f	Den valgte stemme er ikke installeret: 
+e7bc9614	Den valgte stemme er ikke installeret: {0}
+1c4e7503	Beskæringsområdet er for lille.
+8970ea4a	Udklipsholderen er i brug. Prøv igen.
+86a6e000	AMD AMF (GPU)
+81acaafb	Aa
+b40f023d	Dæmpning
+878a7adc	Sænker lydstyrken for dette klip (f.eks. musikken), mens der er tale på de andre spor.
+073f2136	Under 1× oprettes mellemliggende billeder efter bevægelsen (glattere end blanding; langsommere at behandle)
+afa5a4d1	Under 1× blandes nabobilleder for at reducere hakken
+9cc1e882	Under dette niveau regnes lyden som stilhed
+529f32a9	Åbning
+883e4b9d	Åbninger
+a01a5fce	Åbn
+6913e0b0	Åbn eksporteret fil
+9b29e1bd	Åbn i manualen
+0794ef86	Åbn undertekstredigeringen
+aa37929d	Åbn det sidste projekt ved start
+37106c1d	Åbn logmappen
+2e3c4535	Åbn pakkemappen
+7577403d	Åbn projekt
+fd53bb6a	Åbn…
+79336d17	Absolut øvre venstre X
+c7525696	Absolut øvre venstre Y
+38445407	Accelererer
+a88536f3	Accelerer
+a1dbcab3	Acceleration
+62b10e70	GPU-acceleration
+b715250f	FFmpeg-adgang fra .NET
+242f8a3b	Følg
+3bfabf36	Følg skala
+38822812	Følg objektets skala
+4eb7d40e	Følg operativsystemet
+64cff131	Handling
+967bcf34	Tilføj
+3095ce94	Tilføj _justeringslag
+fc7d6f6b	Tilføj justeringslag
+4a7bc882	Tilføj krediteringer
+235669a8	Tilføj effekt
+54d95a50	Tilføj lydeffekt
+4838bdb7	Tilføj grafisk element
+fcbe3fd7	Tilføj grafisk element ved afspilningshoved
+e4ef5ec6	Tilføj skrifttype
+b95e7e70	Tilføj formnøgle
+b628fbcc	Tilføj keyframe
+3f8b3ca7	Tilføj {0}-keyframe på dette tidspunkt
+b9a919b8	Tilføj undertekst
+065c4b73	Tilføj markør
+81290fc5	Tilføj markør (M)
+bade19cb	Tilføj maske ({0})
+b7f76078	Tilføj elliptisk maske
+3d998840	Tilføj frihåndsmaske
+e4345363	Tilføj rektangulær maske
+2cb9e9fc	Tilføj ved afspilningshoved
+a07f22c4	Tilføj nedre tredjedel
+eff50710	Tilføj tekst
+60329be2	Tilføj tekst ved afspilningshoved
+8ea091ea	Tilføj simpel tekst
+0ba0cb9d	Tilføj spor
+eba5a22e	Tilføj spor "{0}"
+b62c9eb7	Tilføj titel
+9681eb86	Tilføj en skriftfil (.ttf, .otf) til programmet
+6d5c031d	Tilføj {0}
+38d4657e	Tilføj {0} markører
+464f1484	Tilføj til tidslinjen
+7e9873c9	Langsom udzoomning
+e45cb1f6	Zoom ud
+40935722	Zoom ud (Ctrl+−)
+a552ddd9	Ryst
+a73293ea	Ikke nu
+acdbbcfc	Gruppér
+c3b4ed57	Vent venligst på installationen…
+f8838989	Høj
+bb454060	Diskant
+3ac65040	Ikke gemt endnu
+15836e65	Ikke kontrolleret endnu.
+fe0addd7	Hjælp
+9bdb3f6f	Hjælp › Virtuel assistent: svar i naturligt sprog med kilden i manualen
+865f5b7a	Justér sporingsområde
+81d7338f	Justér {0}
+2d15da41	Justér {0}: {1}
+695e820e	Tilpas til vindue
+7bf29c9b	Tilpas til vindue (Shift+Z)
+3aa3a8a9	Justering
+f5142cc2	Justering {0}
+c33bc894	Farvejusteringer
+e6c95e78	Tysk
+c0b1203e	Nogle projektmedier blev ikke fundet
+241021c5	Justering
+28684e32	Linjernes justering; ved venstrestilling er X-positionen blokkens venstre kant
+0d4a67f8	Justér tekst
+c91da2e0	Alt
+0ed8b5bc	Alt+D1
+93bdbf2f	Alt+D2
+6bbfe124	Alt+D3
+7c277917	Alt+D4
+967dc3a7	Høj konstant kvalitet til afspilning på computer.
+bef5ae1a	Ændrer stemmens tonehøjde (dyb, høj, jordegern, monster) eller giver den en robottone uden at ændre hastigheden.
+f64537aa	Ændr projektindstillinger
+eba2822f	Skift skrifttype
+fc8bdc7c	Ændr undertekstens tidspunkt
+05dcc06b	Skift lyst/mørkt tema
+82c7c0d1	Alternativt navn
+0a82f0a7	Høj kontrast
+196624f8	Højde
+de73d011	Højde (px)
+3d0d217b	Højde i pixels
+82b6cf63	Brugerdefineret højde i pixels
+bb4ffa92	Lydstyrkemål (loudness)
+52f0ddaf	Gullig, med lav kontrast.
+1875203b	Gul
+95f551a3	Omgivelser (AI)
+273d3c40	Indendørs
+84fc4947	Kærlighed
+51fd1b14	Forstørrer billedet: fast zoom, lup, fisheye, pulserende zoom og langsomme bevægelser (Ken Burns).
+7d08482d	Opskalerer fotos 2× ved at genskabe detaljer (billedforbedring).
+959b655e	Forstørrelse (0 = automatisk)
+16a2eed2	Analyserer sekvensen…
+b72e9d46	Analyserer medier…
+4e478494	Analyserer kameraets bevægelse…
+8de3ef77	Analysér og stabilisér
+2704d2c1	Analysér medie
+659f28ca	Forankr tekst
+7da2c197	Statusring
+08085e15	Animation
+9c6cd9bb	Indgangsanimation
+7f716596	Udgangsanimation
+36c23353	Færdig animation
+e1563935	Animation: vend 3D-kort
+7abe7a0c	Animation: {0}
+64678705	Færdige animationer
+0717968e	Fløjlsnat
+e4ce7c09	Forrige
+3a386c75	Bevægelsesanalyse
+ea267171	Lydanalyse
+788210bc	Når du klikker på Optag, minimeres programmet, og optagelsen starter efter en nedtælling på 5 sekunder. For at stoppe optagelsen skal du åbne programmet igen (fra proceslinjen eller Dock) og klikke på Stop.
+c2544121	Når du klikker på Optag, minimeres programmet, og optagelsen starter efter en nedtælling på 5 sekunder. For at stoppe optagelsen skal du trykke på F10.
+008a9fe4	Ved installation downloader programmet modelfilerne fra de officielle kilder (huggingface.co og github.com), på 
+da2f8d8f	Ved installation downloader programmet modelfilerne fra de officielle kilder (huggingface.co og github.com), på faste adresser, og kontrollerer SHA-256-signaturen for hver fil. Ingen af dine data sendes: videoer, lyd og projekter bliver kun på denne computer. De genererede .medmodel-pakker gemmes og kan kopieres til installation på en anden computer uden internet.
+d0f790ac	Når du gemmer, genstarter programmet med det nye sprog og genåbner det gemte projekt.
+ee313bb5	Slet miniaturer, bølgeformer, proxyer og AI-masker? De genskabes, når det er nødvendigt (proxyer og masker tager noget tid).
+244b2e88	Beskær klippets slutning
+9c9faeaf	Beskær klippets start
+30d1d13a	Zoom ind ved visning
+04f9f0a7	Udseende
+7530c344	Ligner en VHS-bånd, gammel film, rør-TV eller et 8 mm-kamera.
+56f51b0c	Kun ét vindue
+c17a983d	Gælder for overgangen før det valgte klip.
+3632e2c1	Anvender en farvetabel i .cube-format.
+3a04898a	Anvend
+e942cbbb	Anvend færdig animation
+47d0ed00	Anvend på det valgte klip
+c4930de6	Anvend denne stil på alle undertekster på sporet
+08b9fad3	Anvend stil på {0} undertekster
+7b1ac665	Anvend grænsen nu
+ab917f86	Anvend den nye baggrund
+6e2cecee	Anvend forudindstilling {0}
+e6af9664	Anvend beskæring på videoen
+332a87ef	Anvend overgang
+0d2fb998	Apple ProRes
+0d023eef	Præsentationer
+0e37130c	Zoom ind
+8536a03a	Zoom ind (Ctrl+=)
+947e11d9	Langsom indzoomning
+bf92b13c	Langsom, jævn indzoomning over hele klippet med en let forskydning.
+dcf0ce44	Varmedis
+cc487c63	Regnbue
+aac91016	Arial
+73996866	Mediernes lager
+d4d595d5	Arkitektur
+ba8a452f	Fil
+f3a2c68a	.cube-fil uden LUT_3D_SIZE før dataene.
+ed4f6762	Ugyldig WebVTT-fil: WEBVTT-headeren mangler.
+4d7672c3	Undertekstfil
+44b631ff	Undertekstfil ved siden af videoen
+75137ba5	Modelfilen blev ikke fundet.
+3ae31515	Fil og redigering
+d12eda2a	Fil genereret:\n
+4d88d3e0	Fil genereret:\n{0}
+2371413f	Inkompatibel fil.
+28b66102	Fil ikke fundet
+7923816a	Fil ikke fundet.
+69e7f875	Ridser
+97ccf959	Træk håndtagene eller formen på skærmen
+40b73d02	Træk i billedet for at markere det område, der bliver i videoen. Når du anvender, forstørres det, så det fylder skærmen.
+7fe9e5a9	Træk punkterne; klik for at oprette; højreklik fjerner
+61ea3ee1	Træk op eller ned for at ændre rækkefølgen af spor
+035f634d	Træk for at sammenligne: til venstre uden effekter; til højre med effekter
+6598a937	Afrundet
+3a554420	FFmpeg-bibliotekerne ({0}) blev ikke fundet.
+98b5d173	Eksportindstillingerne er ugyldige:\n• 
+34b9998f	Eksportindstillingerne er ugyldige:\n• {0}
+43148e31	Billederne i sekvensen kunne ikke læses.
+29d81af6	Svarene kan indeholde fejl: kontrollér i vejledningen ud fra den angivne kilde.
+c3ef05c4	HDR-udseende: gendanner skygger og lys og forstærker de lokale detaljer.
+e8fba24d	Virtuel assistent
+b6346552	Fast genvej
+4f30b1f8	Genveje
+9ad60b9d	Tastaturgenveje
+7bf604ba	Tastaturgenveje…
+ec090a77	Angreb
+06071cd7	Dæmp under tale
+03bb166f	Automatisk dæmpning
+9b9131e8	Advarsel: kræver {0}, men der er kun {1} ledig lige nu.
+25c2528e	Aktivér klip
+b63a3ccf	Aktivér udjævnet slowmotion
+c2553487	Aktivér stabilisering
+232914b0	Aktivér billedinterpolation
+43d72881	Aktivér eller deaktivér klip
+88ae9947	Slå lyd til for spor
+5b54f4d2	Slå lyd til for spor "{0}"
+dbd4cc7d	Aktivér skygge
+753c5dc6	Aktivér {0}
+e56911b9	Aktivér/deaktivér
+15101329	Aktivér/deaktivér klip
+8dfa0c19	Forsinkelse
+1c133ec0	Aktuel: {0}
+dafb5961	Opdatér
+b8afd1ae	Opdatér listen
+1f2ce623	Opdatér programmet, eller installér modellen fra en .medmodel-pakke.
+c1a82611	Klarhedsforstærkning
+be9c48b9	Ravgul morgen
+f508c492	Ravgul morgen forår
+02862497	Auto
+e51e19df	Automatisk
+1b4493cb	Automatisk (efter hardware og projekt)
+dfebfa5f	Automatisk (efter type)
+34631cc0	Automatisk (grafikkort når tilgængeligt)
+9a0a0b54	Forfatter: {0}.
+859e48c3	Frem
+3ccc32a1	Frem 1 sekund
+b0bf526b	Blå
+c29a915b	Falmet blå
+e92a40db	Blå · forskydning
+b72e5a13	Blå · forstærkning
+76900f1b	Tilbage
+292fffe3	Backspace
+68707ab4	Hentet fra
+91afbbfb	Henter {0}…
+b6e209c7	Henter {0}… {1}%
+16257b8e	Henter… {0} af {1}
+99978bfe	Hent AI-modeller
+881c6e33	Hent modeller…
+26238b0f	Kugle
+f4895a29	Svaj
+12b79a73	Hvidbalance
+25796500	Talebobbel
+676c833d	Fremhævelsesbjælke
+608c1ff8	Fremskridtsbjælke
+277d0a64	Søjler
+faf634e0	Spejlede søjler
+518ce4d1	Søjler der danser til lyden af en sang fra biblioteket (vælg mediet under Kilde).
+7b47361a	Bund
+820b28ff	Blokkens bund
+cc9ea7f7	Grundlinje
+93968748	Basic Render
+ebb751ab	Slag
+7da0a509	Slag
+76c39a8e	Læbestift
+0d4c8b58	Skønhed
+68059633	Skønhed (hud, ansigt, øjne, næse, mund og øjenbryn) og virtuel makeup. Bruger ansigtspunktmodellen (fanen AI › Modeller › Face Mesh V2).
+d769c40b	Velkommen til Meu Editor de Vídeos
+a1d3b0f3	Medietek
+3f0d8ae9	Kikkert
+6f11ed86	Ugyldig 'fmt'-blok i WAV.
+dce7bba2	Blokke
+dfbea4cf	Lås spor
+a27c1569	Lås spor "{0}"
+c5c152f7	Rouge
+ba08d63c	Mund · størrelse
+6b70f7a0	Bokeh
+88b9b18f	Romantisk bokeh
+ca24d15e	Bule
+649f094a	Bobler
+0e7b59f5	Poser under øjnene
+0af15356	Kant
+1d566cf2	Hvid kant
+6b5da9b3	Neonkant
+2d7e40a9	Sort kant
+ff070ada	Lysstyrke
+00b53965	Ferskenglød
+504c9fd6	Defineret lysstyrke
+c034acc3	Solskin
+f07a65c5	Sød glød
+b2aa67ac	Rosa glød
+ef9d3884	Blød glød
+2a74dcfa	Gnister
+efdb929e	Grøn brise
+59d5811a	Frodig brise
+668c2ac7	Grundlæggende
+f55e100d	KREDITTER\n\nInstruktion\nFornavn Efternavn\n\nKlipning\nFornavn Efternavn\n\nLydspor\nFornavn Efternavn\n\nTak fordi du så med!
+d002e703	Hoved
+a76ce82a	Cache
+6005731b	Diskcache
+ecdef51f	Cache ryddet: {0} frigivet.
+9e7970b6	Falder ovenfra og hopper tre gange med aftagende højde, inden for 1,2 s.
+8d498979	Baggrundsboks
+01b2dbc7	Beregner personmaskerne…
+63257e4f	Beregner SHA-256-hashen…
+bef25b45	Beregner…
+6005ab40	Beregn masker i baggrunden
+9b655f74	Kaleidoskop
+7841f970	Varme
+57e7ad24	Ugyldig sti i pakken: {0}
+a9687773	Synsfelt
+dacf0de7	Kanaler
+3926721b	Lydkanaler
+ce893ef1	Mixerkanaler
+3b5dddfe	Kanal {0}
+3d15e61f	Annulleret
+bb9dbb40	Annullér
+5a7b395d	Annullér installationen
+145f6546	Annullér analyse
+cdd64d8d	Annullér download
+b242b184	Annullér eksport
+b838cbac	Annullér AI-behandling
+68fa9b14	Nederste højre hjørne
+b11ed988	Nederste venstre hjørne
+61fc7586	Øverste højre hjørne
+a2db4029	Øverste venstre hjørne
+a68795a7	Hjørner
+6851e7e5	Afrundede hjørner
+888caf2c	Kaos
+14cb89e6	Kaos 2
+ed5431fc	Fang billede
+55c3143d	Fang billede (PNG)
+8e5293ea	Magenta karneval
+54276aa0	Kategori
+bb7428e5	Effektkategori
+099d75f5	Filterkategori
+dc7ababc	Katalog
+41e61f1c	Fejring af helligdage
+f2516d1f	Mobil
+941b287a	Scene
+1a9c2cc2	Scene {0}
+de518962	Scener
+fed34f04	Midte
+29d5180b	Blokkens midte
+f3a9a5a4	Billedets midte (uden sporing)
+4def9532	Vandret midte
+3f8d78bb	Lodret midte
+ed0de32d	Fremhæver et område: spotlight, cirkel, sløring eller sort-hvid omkring det.
+34faa6ec	Chroma key
+283a308d	Regn
+f751eb7c	Hjerteregn
+c954e4de	Cyan
+89ec0bb8	Biograf
+a854ac9b	Filmisk
+59d1aeb3	Vintage-glimt
+bb4fba6f	Flimmer
+1a31c2cb	Grå
+7e9d2446	Stålgrå
+56f7d949	Æterisk grå
+2df0e123	Havgrå
+7213da80	Gør lysere
+e3909bfb	Studieklarhed
+2f3e8dcc	Lys
+feaae1f1	Lys og luftig
+3861a24e	Klip
+6b2787bd	Klip med negativ start på sporet '{0}'.
+59f670ec	Klip med negativt indpunkt på sporet '{0}'.
+dfb167ac	Sammensat klip
+725538d9	Det sammensatte klip på sporet '{0}' refererer til en ugyldig sekvens.
+5efcf38a	Klippet er for kort
+d56bab13	Klippet på sporet '{0}' refererer til et medie, der ikke findes.
+b1ac18dd	Klip ikke fundet.
+70671217	Klip uden varighed på sporet '{0}'.
+e039cb27	Klip
+28c83cdd	Klip klippet på slagene ({0} slag).
+2d222ad0	Overlappende klip på sporet '{0}'.
+e48f88e7	Dobbeltklik på en skabelon for at indsætte den ved afspilningshovedet. Redigér indhold og stil på fanen Tekst.
+9fbdfc69	Dobbeltklik på en form for at indsætte den ved afspilningshovedet. Justér form, farver og masker på fanen Sammensætning.
+a38d2879	Klik, og tryk på den nye kombination
+81f5e133	Klik i genvejsfeltet, og tryk på den nye tastekombination.
+6d2c8ac0	Klik eller træk i bølgeformen for at ændre lydens tidspunkt (afspilningshovedet på tidslinjen følger med).
+08a99c92	Klik eller træk for at ændre lydens tidspunkt
+dbffcdb9	Inds_æt ved afspilningshoved
+69d920c6	Videokodek
+350dbf88	Lydkodek
+0550d3b7	Encoder
+3b4e5a78	Encoderen "{0}" mangler.
+37b25c10	Lydencoderen "{0}" mangler.
+7f93c4ec	Encoder: {0}
+67075420	GPU-kodning
+781f27a7	Hardwarekodning
+83229f4f	Indsæt
+d8b94490	Indsæt ved afspilningshoved
+cb181a77	Placér hvert klip på et særskilt spor, så de vises samtidigt.
+c023c053	Tilpasser farven…
+75e2df5e	Tilpas farve
+c2c8833a	Tilpas farve til forrige klip
+aaa36d27	Blanding
+5de9e781	Maskeblanding
+c7bf3af8	Hvordan deler jeg et klip i to dele?
+6a1670f6	Hvordan genererer jeg automatiske undertekster?
+7151d6aa	Hvordan fjerner jeg baggrunden fra en video?
+daffd2d7	Sammenligner lydene…
+3533a02b	Sammenlign før og efter
+a8f519e6	Sammenlign før/efter i monitoren
+bb8b9160	Kompatibel med CPU
+5ad64b57	Kompatibel med GPU
+e1394269	Fuld
+6134d3a8	Tredjepartskomponenter
+9408883f	Sammensætning
+75e948e4	Kompressor
+77b5da99	Dynamikkompression: udjævner forskellen mellem kraftige og svage passager.
+bed3691d	Stationære computere og bærbare
+734601b1	Fuldført
+429ef04f	Fuldført ({0} filer)
+509f67e8	Kontrollerer SHA-256…
+1cd084df	Konfetti
+76b0fb6a	Indstillinger
+2a982144	Indstillinger…
+61cd11be	Frys billede
+4c1740bf	Konstant (ingen kurve)
+45ae09f1	Henter oplysninger fra webstedet…
+9d8cef11	Nedtælling 3, 2, 1
+f87a8166	Optagelsesnedtælling
+e5151524	Nedtælling
+05b9cdf1	Rød nedtælling
+1d040d0d	Nedtælling, stopur eller fremskridtsbjælke, der følger klippets varighed.
+5fc11996	Indhold
+0e756f9c	Vejledningens indhold
+002816b9	Tekstindhold
+63e2bbaf	Fortsæt
+4cd930f2	Fortsæt uden medierne
+8185e1c3	Kontur
+00a5b712	Punktkontur: Ctrl+klik i monitoren tilføjer et punkt; højreklik fjerner
+dd561c36	Lige kontur
+7272a053	Blød kontur
+921a92a5	Trækker sammen eller udvider, udglatter og renser kanterne af gennemsigtigheden (brug efter chroma key eller masker).
+aa7712a4	Sammentræk/udvid
+23f7cd84	Sammentræk/udvid kant
+7cfb945a	Kontrast
+774b1a64	Kontrast 01
+4fcccaac	Kontrast 02
+4d8d51de	Bitratestyring
+7ed4feb8	Container
+d7ed6d13	Samtale med assistenten
+5741bd41	Farvekonvertering understøttes ikke for denne video.
+5edf5e79	Farvekonvertering understøttes ikke af encoderen.
+590fb42f	Kopieret til udklipsholderen.
+39dcf1cb	Kopiér
+e09ddd11	Kopiér til udklipsholderen
+c9cde35c	Copyright © 2026 — Licenseret under GPL-3.0-or-later
+2237b88f	Farve
+f959e9b0	Farve tilpasset det forrige klip. Justér styrken under Video › Farve › Tilpas farve.
+d4127098	Boksfarve
+0276f27a	Skyggefarve
+083815b9	Irisfarve
+ca37f5e4	Øjenbrynsfarve
+1fe81875	Udfyldningsfarve
+d0cd77e4	Referencefarve (bør være neutral)
+69597ec9	Farve der fjernes
+4154f567	Læbestiftfarve
+74950218	Rougefarve
+a5d5bde3	Klipfarve
+e699c971	Konturfarve
+d2d52596	Mellemrumsfarve
+0d9e3700	Baggrundsfarve
+0a066496	Tekstfarve
+203b9502	Tekstfarve: {0}
+c4de21c5	Øjenfarve
+aa69e649	Farve som #RRGGBB
+f4c10d83	Farve i hexadecimal, f.eks.: #00B140
+109708c5	Farve i hexadecimal: #RRGGBB eller #AARRGGBB (AA = dækning, 00 gennemsigtig til FF uigennemsigtig)
+fedb6cd1	Brugerdefineret farve
+95d59946	Ensfarvet
+ad80e2c3	Hjerte
+863ca108	Hjerter
+e5b5419b	Hjerter, konfetti, gnister, sne, stjerner, bobler, fyrværkeri eller regn over videoen.
+7bff6181	Farver
+20692ba7	Mættede farver og mere kontrast.
+a130843a	Joker
+d3aff719	Krop
+65ea563c	Hel krop
+6e0ac37f	Linsekorrektion
+82f28f3c	Anvendte korrektioner (i rækkefølge)
+1cf38b1a	Retter forvrængningen fra vidvinkel- og actionkameraobjektiver (tøndeformet) eller teleobjektiver (puteformet).
+4da3e4a0	Beskadiget eller mangler — geninstallér pakken
+c3ed83c8	Klipper klippets pauser (og den tilknyttede videos) ud og lukker mellemrummene
+506890a1	Beskær og zoom
+b9f1ad20	Klip på slagene
+e41ba7b0	Klip videoer på slagene
+4ca2decc	Forrige snit
+c3410a7b	Automatisk klip (zoom)
+5f3d541f	Bas-afskæring
+f5bfe163	Hård overgang (ingen)
+710fe5b9	Viskeovergang
+9e4f5f8a	Viskning mod højre
+db4f2ca2	Viskning mod venstre
+c3760820	Viskning nedad
+369cefdf	Viskning opad
+ccd4dc1f	Vokser fra 30 % af størrelsen og dukker op fra gennemsigtighed.
+fa473bff	Opretter volumen-nøglebilleder, der sænker dette klip under tale
+f19506e2	Opretter markører ved sceneskift (og deler klippet, hvis markeret).
+e416dedb	Opretter en markør på hvert slag i musikken
+b145bb85	Opretter et spor med personens position i hvert billede (brug på fanen Sammensætning for at knytte elementer).
+f6d7d1b5	Oprettet den
+16202f97	Opret _sikkerhedskopi
+f065fdb7	Opret _sammensat klip…
+b2dca5fa	Opret sammensat klip
+b7a40f61	Opret sammensat klip…
+474dec24	Opret sikkerhedskopi
+96ac0bc8	Opret projekt
+cb9e7d84	Kreative
+b6c65671	Stopur
+d33d6a18	Rullende kreditter
+e2ee2909	Ctrl
+93400ebf	Ctrl+A
+b90d0854	Ctrl+Add
+6f29dc87	Ctrl+C
+e1e6cf23	Ctrl+D
+77a11d3b	Ctrl+E
+66065271	Ctrl+G
+6c4b3fda	Ctrl+I
+199f6f88	Ctrl+K
+9667e7c3	Ctrl+N
+41403515	Ctrl+O
+87d9a52c	Ctrl+OemComma
+9f8e803d	Ctrl+OemMinus
+f015dd6d	Ctrl+OemPlus
+9f67501b	Ctrl+S
+56fbb2ca	Ctrl+Shift+G
+3b815796	Ctrl+Shift+S
+d7aaa222	Ctrl+Shift+Z
+21693307	Ctrl+Subtract
+9b2e2e52	Ctrl+V
+d56dfe91	Ctrl+X
+872634de	Ctrl+Y
+f8f57100	Ctrl+Z
+b727d242	Kurve
+96de2ae3	Hastighedskurve
+6f940f29	Hastighedskurve: accelererer og bremser inden for klippet uden at ændre varigheden. Klippets lyd dæmpes; trimning eller deling vender tilbage til konstant hastighed.
+b7468bf8	Hastighedskurve: {0}
+a81a45dd	Kurve fra nøglebilledet ved afspilningshovedet (eller det forrige) til det næste
+c2b28f65	Kurve {0}
+cc8e766b	Kurver
+f27d711b	Tonekurver for helheden og pr. kanal (rød, grøn, blå).
+69f500b7	Kurver: {0}
+dafb61ac	Kamera
+1d8cd1d1	Kamera 1
+d154ea2e	Kamera 2
+1fe483d6	Kamera 3
+c81d0d1c	Kamera 4
+98d4a29b	8 mm-kamera
+616d51ec	Kamera _1 fra afspilningshoved
+176f6526	Kamera _2 fra afspilningshoved
+6dd717af	Kamera _3 fra afspilningshoved
+1fd93748	Kamera _4 fra afspilningshoved
+3420643e	Overvågningskamera
+2909012b	Kamera optager
+284652b8	Slowmotion ved interpolation (optisk flow)
+49b2426b	Udjævnet slowmotion
+b219ec26	Udjævnet slowmotion (billedblanding)
+6a4ab5e4	Pastelhimmel
+f48bbcff	Pastelhimmel forår
+293c7774	Øjenvipper
+b6802094	Cirkel
+d72b963b	Ugyldig sprogkode.
+f89d3290	Kode:
+77f2eef4	Sikkerhedskopi
+4aa32342	Sikkerhedskopi oprettet:\n{0}
+0c0bbf4d	R {0}
+86f5314c	Lokale data
+60acc53f	Mørk
+49e49399	Dekoder ikke tilgængelig for "{0}".
+f1c041e7	GPU-dekodning
+ee9361d0	Hardwaredekodning
+12172482	Angiv alle indstillinger manuelt
+3602fb73	Angiv kategori…
+a7ee0c03	Forvrænger billedet: bølger, hvirvel, rippel, bule, spejl, kaleidoskop eller varmedis.
+b1c1c5b9	DejaVu Sans
+e2d0a549	Slet
+e0ac5283	Eyeliner
+ddb12094	Cirkulær afhængighed i kataloget, som involverer '{0}'.
+0aa12720	Afhængigheder
+ef465860	Bremser ned
+5f411070	Bremse ned
+e9181b97	Fjern gruppering
+30eed553	Deaktiver klip
+2b49d5a8	Deaktiver udglattet slowmotion
+d466a526	Deaktiver stabilisering
+c7052a9a	Deaktiver billedinterpolation
+7d4015d0	Fravælg solo for spor
+5d56e7ff	Deaktiver skygge
+0168ed63	Deaktiver {0}
+aa58d0db	Lås spor op
+d1ed6f3f	Lås spor "{0}" op
+9ac09183	Udtonet
+f2a39118	Kassér de ændringer, der er foretaget i skabelonerne, som følger med programmet? Dine egne skabeloner bevares.
+913d78bc	Flyt maske ned
+0ad79817	Vil du gendanne den nu? Hvis du vælger nej, gemmes kopien stadig, og den tilbydes igen næste gang.
+592f4cc0	Vil du gemme ændringerne i "{0}"?
+ce274629	Ydeevne
+c45641ba	Høj ydeevne: computeren opfylder den anbefalede konfiguration.
+31fad865	Grundlæggende ydeevne: computeren ligger under minimumskonfigurationen; forhåndsvisningen bruger reduceret opløsning.
+52f5eb2e	Mellemste ydeevne: computeren opfylder minimumskonfigurationen.
+674159e7	Tegn undertekster ind i videoen (indbrændte undertekster)
+fbf00a3b	Udvikler: {0}
+1489b76a	Fortryder opdelingen ved playhead (klik på linealen over et snit)
+786b4822	Fortryd
+e8908ee8	Fortryd (Ctrl+Z)
+87088714	Fortryd sammensat klip
+f68c9c48	Fortryd: {0} (Ctrl+Z)
+c2ab8424	Sløret
+6241dc80	Slør omgivelserne
+ff0ad18e	Slør ansigter
+36cf41bb	Sløring
+1b6f8069	Bevægelsesslør
+1613c0b6	Baggrundssløring
+4916a7fb	Gaussisk sløring.
+9215f215	Fjern invertering af maske
+40cdbb72	Glider fra højre side til den oprindelige position.
+9f9edf69	Glider ind fra venstre til den oprindelige position.
+f63f4efb	Glid
+252c4d41	Glid til højre
+d307a5d3	Glid til venstre
+7322bd2f	Glid nedad
+9b531f54	Glid opad
+1c82f02b	X-forskydning
+3c4d14a1	Y-forskydning
+94fb8d86	Forskyd undertekster {0}{1} s
+9f27aa14	Forskyd alle
+8cf68614	Forskyd alle undertekster
+0fd111ea	Afmættet
+994e2875	Fremhævning
+777a401b	Fremhævede
+8e7290e4	Mål
+42fccac8	Fjern kobling mellem lyd og video
+62c95076	Detaljer
+bc3097cd	Registrerer tale…
+94532fca	Registrerer beats…
+5c974c0c	Registrerer…
+6c1f9ebc	Registrer automatisk
+e7a739c9	Find scener
+57156980	Find scener mere præcist (markører og klipopdeling)
+b01248cd	Scenedetektion
+a4197e5a	Taledetektion (fjern pauser)
+801cfe0f	Deutsch
+c2b6e100	Solskinsdage
+93a28e9d	Diego Mendes Rodrigues
+0837686d	Differens
+42be1f53	Digital
+20cd12dd	Skriv den tekst, der skal læses op.
+566ebd31	Skriv teksten. Voice-over genereres med de stemmer, der er installeret i Windows (uden internet), og indsættes ved playhead på et ledigt lydspor.
+c98c47b1	Skriv teksten. Voice-over genereres med espeak-ng (uden internet), og indsættes ved markøren på et ledigt lydspor.
+74c6975a	Højre
+8e20dede	Retning (venstre ↔ højre)
+94bd0bab	Disk ({0})
+dda4a2bf	Disco
+1b5b305a	Tilgængelige på denne computer: 
+a3d8a6fc	Tilgængelige på denne computer: {0}
+c41f677a	Tilgængelige på webstedet
+9b99805f	Tilgængelig
+ccf5462e	Tilgængelig (D3D11VA)
+fa7c93d6	Tilgængelig · {0} {1}
+e01a85b1	AI-enhed
+cf97a237	Overtoning
+496b2da1	Forvrængning
+957f2513	Forvrængning (tønde → pude)
+db4db0b3	Deler video- og billedklip, der afspilles sammen med musikken, ved hver beat
+90373aee	Del
+c651f92c	Del klip
+bc918795	Del klip ved playhead
+fc99ef24	Del i filer
+aebeadc5	Del i filer på op til (sekunder):
+a3b808cd	Del ved scener ({0})
+89a4eae3	Del ved playhead (S)
+2abf9dcd	Del klippet ved hver scene
+17fb5805	RGB-opdeling
+fc8d81f9	Fra projektet
+cbee450f	Dokumentation
+019905bb	Modeldokumentation
+b86d11af	Ned
+d6eafe82	Download
+e6b9dd39	Ufuldstændig download: {0} af {1} bytes. Prøv igen.
+88f77287	Dupliker
+9a3f0084	Dupliker klip
+fadb4dd9	Dupliker klip
+51af8632	Dupliker skabelon
+f25c5c68	Dobbeltklik for at nulstille
+6cecb49a	Varighed
+e3d88e40	Indgangsvarighed
+efebe6ab	Udgangsvarighed
+904d8590	Overgangsvarighed
+b8132eef	Overgangsvarighed for dæmpning
+8e0afda7	Varighed for frosset billede (sekunder)
+7c911b78	Ugyldig varighed
+89c80e34	Maksimal varighed pr. fil i sekunder
+64d1d6b0	Mindste varighed
+837e69ec	Mindste varighed for stilhed
+1bf9f5bf	R{0}
+8ec34711	V {0}
+330a4e5f	Ekko
+ccd3b56a	Malede ekkoer
+2eba946b	Rediger
+d4573421	Rediger maskeform
+f8208e09	Rediger undertekst
+3c15d740	Rediger maske i monitoren
+0596a7f2	Rediger i monitoren
+47076b85	Rediger tekst
+ae17790f	Kurveditor
+1eb3d8b3	Undertekstredigering
+4a41756b	Undertekstredigering…
+54f7a61f	Redigering af maske i monitoren
+fd2e8b1b	Rippelredigering
+183c14a7	Ukendt effekt: {0}
+020cdce1	Effekter
+91c1307d	Anvendte effekter
+f1297822	Anvendte effekter (i rækkefølge)
+4dd2a527	Anvendte lydeffekter
+0308909e	Anvendte lydeffekter (i rækkefølge)
+e4c2c394	Grafisk element
+c10eef07	Grafiske elementer
+a3ec6a2d	Grafiske elementer
+f2282c39	Grafiske elementer placeres på billedspor.
+bf27b980	Ellipse
+29926e61	I brug: {0} af {1}
+5118fb2b	I stedet for at beskære laget begrænser masken farvekorrektion og effekter til sit område
+719052c2	Nederst
+0838227e	Pak medier
+d457deea	Pak medier ind i projektet
+f0c3253f	Pak medier ind i projektet (selvstændig .med)
+320af51f	Pak medier ind i projektet…
+92c5fc4a	Skub til højre
+b9338cb5	Skub til venstre
+f0dcbac7	Afslutning
+109bae17	Afslutninger
+129a4490	Finder beats i den valgte musik for at markere tidslinjen eller klippe videoerne i takt med rytmen.
+07c29340	Finder sceneskift (klip og overgange) for at oprette markører og dele klip.
+8b5f9c27	Finder ansigtet i hver billedramme (lokal model for ansigtspunkter) og slører, pixelerer eller dækker det med en bjælke.
+38ee087e	Finder ansigtet i hver billedramme og slører, pixelerer eller dækker det med en bjælke (Face Mesh V2-model)
+f4db1e48	End
+224275de	Alternativ adresse ikke tilladt for '{0}': {1}. Brug HTTPS på {2}.
+8ba4bfdb	Downloadadresse ikke tilladt: {0}
+c9d1f691	Adresse ikke tilladt for '{0}': {1}. Brug HTTPS på {2}.
+ba118bf7	English
+dc8659db	Enter
+d74ecb33	Enter giver linjeskift
+b40b2944	Ind
+bf58245f	Indgang med kortvending (Y-rotations-keyframes)
+df142d59	Gradvis indtoning
+5d96bdfe	Kom ind fra højre
+99f07dbb	Kom ind fra venstre
+8040ef70	Linjeafstand
+07c7f6db	Send (Enter)
+dc4070ab	Send spørgsmål
+3e43a712	Equalizer
+0685b0d0	Parametrisk equalizer: bas, justerbare mellemtoner, diskant og lavsnitsfilter.
+e7a30200	Ukendt fejl.
+52f878ed	Esc
+16877631	Esc eller F11 for at afslutte · Mellemrum afspiller/pauser
+6432ba75	Skala
+9e4ad44e	Vælg det vindue, der skal optages.
+4bad4af2	Vælg målmappen.
+b686b59f	Vælg projektmappen
+d2745176	Vælg at optage skærmen, webcam eller begge.
+ebc78ef6	Vælg, hvad kameraet følger. Juster derefter den automatiske beskæring, rystelse og slørede baggrund. Bruger modellen til personudskæring (fanen AI).
+7d1929c8	Vælg, hvor projektet skal gemmes (Gem som).
+a5596e75	Vælg et undertekstspor.
+e3156f4a	Vælg LUT
+9c942e59	Vælg LUT-fil
+3854d62f	Vælg…
+3f97c22a	Skjuler videoen i slutningen af klippet: udtoning, gardin, iris, filmbjælker, sløring, zoom, flash…
+5261d1d0	Mørkner billedkanterne.
+ea73b2b1	Mørkn
+85f53d5f	Mørkn og lys op (fade)
+fde8bb83	Mørk
+04f4be29	Udtoning
+0fcedaab	Udtoning fra sort
+13ba0569	Udtoning til sort
+e08efb6d	Spansk
+f53807aa	Mellemrum
+0d71445e	Mellemrum mellem billeder
+85a84081	Utilstrækkelig plads
+94b382b6	Español
+30239564	Spejl vandret
+ebc1fe65	Spejl lodret
+0c9ce2cd	Spejl
+a4464bcd	Vandret spejl
+dae326a5	Lodret spejl
+b768a470	Tykkelse
+a4997ef5	Havskum
+f37ac76a	Havskum forår
+ed928968	Venstre
+05e2db2f	Jordegern
+4286721c	Denne version åbner projekter op til format {0}. Opdater Meu Editor de Vídeo.
+02831ab4	Denne version af ffmpeg indeholder ikke den nødvendige optagelse (x11grab, pulse eller v4l2).
+cf22fcad	Stabilisér video
+06212f7a	Stabilisering
+ed20f426	Stabilisering aktiv
+ef62334f	Startstatus
+541d9e89	Disse oplysninger forbliver kun på denne computer. Kopiér dem, hvis du har brug for hjælp.
+1b943228	Disse afsnit i manualen handler om dette:
+0de5a654	Denne Windows har ikke stemmetjenesten (SAPI) tilgængelig.
+1bc58133	Dette klip er et frosset billede.
+db6ba745	Denne computer
+47921936	Dette sprog er allerede en del af programmet og kan ikke erstattes af en pakke.
+ed79bce8	Denne skabelon kræver en nyere version af Meu Editor de Vídeo.
+460f299c	Denne skabelon følger med programmet og kan ikke fjernes.
+0f66a1e1	Denne pakke indeholder ingen dokumentation.
+a4cfbdb9	Denne pakke følger med programmet og kan ikke fjernes.
+a381073f	Dette projekt er oprettet med en nyere version af programmet (format {0}). 
+93904df9	Dette projekt er oprettet med en nyere version af programmet (format {0}). Denne version åbner projekter op til format {1}. Opdater Meu Editor de Vídeo.
+1c86d1a1	Dette system kører modellerne kun på CPU'en.
+db9fe880	Disse genveje er faste og kan ikke ændres.
+ebf8ff72	Stil
+c762e068	Stil S/H
+7f93841d	Undertekststil
+5bca03bf	Livsstil
+2f6412b8	Stjerne
+beacc3e3	Stjerner
+a8753786	Stroboskop
+9d99fd1a	Grænsefladens struktur
+b8f41fc2	Stereo
+45774ce8	Ubehandlet fatal undtagelse (afslutter: {Terminating}).
+dd01bd46	Ikke-observeret undtagelse i asynkron opgave.
+62ec5467	Ubehandlet undtagelse i grænsefladen.
+d0aa40d1	Sletter og lukker mellemrummet på alle spor, så video, lyd og tekster forbliver synkroniseret
+8b19518f	Slet
+73687237	Slet klip
+3c5843cd	Slet klip
+101cbd6c	Slet og _luk mellemrum
+79327250	Slet og _sammenføj
+bc4300e4	Slet og luk mellemrum
+e1e6e158	Slet og luk mellemrum (Shift+Delete)
+d9da0b53	Slet og luk mellemrummet
+5a086003	Slet og sammenføj
+e30250af	Slet skabelon
+07f1878b	Slet skabelonen "{0}"?
+139fd95e	Slet proxy
+dbbd5fd0	Slet markering (Delete)
+97031e0c	Kører på
+c3ca70d6	Kør modeller på:
+c62ff1b1	Lokal kørsel af AI-modeller (CPU/GPU)
+99b554f5	Vis spor
+e5b989e0	Vis spor "{0}"
+f5d41570	Eksporterer…
+292f20ee	Eksportér
+ff0e4c7e	Eksportér SRT/VTT…
+993f8ca5	Eksportér aktuel _billedramme…
+62d6cb2e	Eksportér undertekster
+60610864	Eksportér undertekster (SRT/VTT)…
+aa3ccd04	Eksportér SRT- eller VTT-undertekster
+92d5ff67	Eksportér pakke
+fe50cd52	Eksportér aktuel billedramme
+93297572	Eksportér aktuel billedramme…
+8829c93e	Eksportér gennemsigtighed
+65bf658b	Eksportér gennemsigtighed (alfakanal)
+1b3c8d48	Eksportér video
+b4899b01	Eksportér…
+09de0c0a	Eksport fuldført
+16c49152	Tilpasset eksport
+e3b7bbc0	Eksporter
+fd366f93	Eksporter:
+5e8780b2	Eksponering
+23e05257	Eksponering, lysstyrke, kontrast, mætning, temperatur, nuance, skygger og højlys.
+50ad1b4f	Ekstrem
+0a6fb928	De dødes hær
+9d88a6f0	FFV1 (tabsfri)
+e044760a	FFmpeg 9.0 (x264, x265, libvpx, SVT-AV1, libaom, LAME, Opus, Vorbis)
+0abb8248	FLAC (tabsfri)
+cede5ece	Ugyldig FPS.
+16956c08	Producent {0}
+1df7a783	Producent/kilde
+5bcae3ef	Face Mesh V2 (ansigtspunkter)
+feac0762	Facebook Feed
+b15adfe5	Facebook Reels
+95dd05a9	Facebook Stories
+1dbd6c98	Spor
+5b525319	Filmbjælker
+853ecd69	Kunne ikke afkode mediet "{0}" under eksporten. Filen kan være beskadiget.
+b38bac0e	Digital fejl
+8a6fd558	Tekst-til-tale mislykkedes: 
+59a37909	Tekst-til-tale mislykkedes: {0}
+c38bb613	Rystende fejl
+253acf99	Mislykkedes
+73669c6a	Mislykkedes: {0}
+dfbd5d14	Får dette klip til at følge et sporet objekt i et andet klip fra den aktuelle position (ved playhead).
+0f2bd88e	Luk
+05a3c463	Luk optagelsesvinduet
+2643d451	Luk dette vindue
+7f957aad	Luk assistenten
+b96a67bf	Værktøjer
+0bdc4e3a	Farveværktøjer
+be8ad579	Tegneværktøjer
+fbbd4424	Fest
+3076a998	Klistermærker
+cac8788d	Renderingskø
+1018e49c	Renderingskø…
+59c2d9e8	Film
+7b855c5b	Gammel film
+9af9a11a	Snavset film
+2ea13f09	Filter: ændrer farve, stemning og stil på én gang (kan stadig redigeres på fanen Effekter).
+aa49c435	Filter: {0}
+57ac13ce	Filtre
+672ff2e8	Slut
+65f7a370	Undertekstens slut
+a79164d7	Intervallets slut
+93f020e7	Formål
+9fc16cbd	Afslutter filen…
+e1ecd20b	Beskadiget bånd
+f3577cb5	Flash
+7747e4c1	Ferskenblomst
+feb33e9b	Ferskenblomst forår
+9f7cb82e	Autofokus
+6257cd61	Fyrværkeri
+1bdb4add	Skrifttype
+96171edc	Tekstskrifttype (fra systemet eller tilføjet til programmet)
+ae7f7ffc	Kilde i manualen:
+7d82850f	Skrifttyper (*.ttf;*.otf;*.ttc)|*.ttf;*.otf;*.ttc
+735c9686	Form
+2c4f7e19	Lydbølgeform
+a2917771	Elementets form
+f709edbe	Maskeformens nøglebillede ved playhead
+b4ea7511	Nøglebillede med form på dette tidspunkt: masken er animeret.
+be5ba8e9	Form: {0}
+73e1804e	Format
+a25f7142	Filformatet understøttes ikke.
+65599055	Pixelformat
+74b4aba2	Filformat
+d799f13c	Projektets foto mangler.
+ae9f768b	Øjeblikkeligt foto
+04e0a642	Fransk
+e495d53b	Français
+ad2a0c06	Ugyldig brøk: '{0}'.
+1c5236be	Diskantfrekvens
+b72611cf	Basfrekvens
+8bca47f7	Mellemtonefrekvens
+4f10a1b7	Kølig
+f81c6c55	Full HD
+f0ed3a84	Baggrund
+12e43c54	Baggrund (AI)
+118cbbe7	Sløret baggrund
+9c24e660	Baggrund og personer
+bc2db144	Baggrund fjernet. Juster kanter, farve og udglatning mellem billeder i effekten "Fjern baggrund (AI)" på fanen Effekter.
+77918f1b	Animeret GIF
+ca94328a	GPU (DirectML)
+42ecc8fd	GPU ({0})
+05f4821d	GTCRN (taleforbedring)
+09c7eebb	Kompensationsforstærkning
+2130a3b5	Generelt
+71735e7a	Genererer ({0:0}%)
+5d8883aa	Genererer voice-over…
+57224ac7	Genererer .medmodel-pakke…
+ff18f971	Generer og indsæt
+30752705	Generer undertekster
+40836cb5	Generer undertekster ({0})
+0f27b873	Generer undertekster ud fra tale (portugisisk, engelsk, spansk eller automatisk sprog)
+e8c6a28c	Generer undertekster med AI
+c43ee61f	Generer proxyer automatisk for videoer over 1080p
+078f7908	Generer redigeringsproxy (540p)
+0ced23a0	Administrer AI-modeller
+91243d08	Administrer AI-modeller…
+0dbd11e2	Administrer modeller…
+fb1adad4	Roter
+25982bec	Roter 90 grader til højre
+ae770c3a	Roter 90 grader til venstre
+439a14b3	Roter 90° ↺
+9417c083	Roter 90° ↻
+64238dd1	Roter i monitoren
+1ce084c5	Rotation
+0cb1e3b6	Rotation X
+0f845589	Rotation Y
+9616b67f	Glamour
+693abf71	Google MediaPipe Face Mesh V2 (eksport til ONNX fra fernandotonon/QtMeshEditor-facemesh-onnx)
+39406071	Gradering efter tonesområde: skygger (lift), mellemtoner (gamma) og lys (gain).
+4465a37d	Kornet
+1e584c73	Gemmer de aktuelle parametre i den valgte skabelon
+28c12b90	Skriver filen
+9f82554b	Optag
+e56d0d19	Optag skærmen
+7a4e934f	Optag skærm
+55fe7f6c	Optag skærm, webcam og mikrofon…
+379c2854	Optagelse
+0b2e5195	Skærmoptagelse
+40834843	Optagelsen er importeret til biblioteket (kategorien Optagelser).
+7e3bf162	Optagelse {0}.mp4
+3425d10a	Optagelser
+72fddc2b	Lav
+4ea5eb8d	Bas
+7b69978c	Grunge
+3ea09c4a	SVG-vektorgrafik
+3f3a9f9e	Grafik
+67a83907	SVG-vektorgrafikker
+a8d89df1	SVG-vektorgrafik (*.svg)|*.svg
+c1ecfe00	H.264 (AVC)
+5460bfc9	H.265 (HEVC)
+d868b4b5	Lysende glød i de lyse områder.
+7975300f	Hardware
+250f78f1	Fundet hardware
+a9106914	Hash
+3af343f5	Hash (SHA-256)
+bfe2eca4	Højde
+7d074411	Helvetica Neue
+05d6e3fc	Helt
+2b8a0ae1	Sekskant
+c4ebc6d4	Høj
+a80de96d	Historik
+d605d93a	Spotlys
+3a786953	Hjem
+cc616954	Stålmand
+873b4640	Stålmand filmisk
+a75d067f	AI
+a808da00	Finder de passager med tale og pauserne mellem dem.
+697131ea	Identifikator
+fe94b10c	Ugyldig modelidentifikator.
+2e92d7f2	Dobbelt identifikator i {0}: {1}.
+7ae9d418	Sprog
+32a0cf03	Talesprog
+ca20957b	Systemsprog
+c6e452f4	Sprog tilgængelige på webstedet
+0cd2d9aa	Sprog til Meu Editor de Vídeos
+7c97c143	Installerede sprog
+1251dfbe	Som Windows
+43fccb1b	Tilpasser farven på dette klip til et andets (gennemsnit og kontrast pr. kanal). Brug "Tilpas farve til…" på fanen Farve.
+ffe885ad	Tilpasser farven og kontrasten på dette klip til det forrige klip på sporet (effekten Tilpas farve, som kan justeres på fanen Farve).
+8fc6b8b6	Billede
+57d63eae	PNG-billede (*.png)|*.png|JPEG-billede (*.jpg)|*.jpg
+d19efdb7	Billedet er forstørret til {0}×{1}.
+49b825e0	Billede eller video fra biblioteket
+910a780e	Billede eller video fra biblioteket, brugt som baggrund
+dfca0b15	Billeder
+e521737c	Billeder er allerede stillbilleder; juster klippets varighed.
+5eae0cf4	Billeder|{0}
+576a2e8c	Importerer {0} af {1}
+3d3ec81d	Importerer {0} af {1}{2}
+e7f0e6d9	Importer
+00729350	Importer "{0}"
+84644aef	Importer medier
+eadd8245	Importer SRT/VTT…
+e9109798	Importer SVG…
+2b0c5a91	Importer _billedsekvens…
+46fabbb3	Importer SVG-vektorgrafik
+2a8f3af4	Importer vektorgrafik
+924d7ac0	Importer undertekster
+3ec781fc	Importer undertekster (SRT/VTT)…
+a4121f4d	Importer undertekster ({0})
+333e7ea3	Importer SRT- eller VTT-undertekster
+07c62c93	Importer medie
+c56a6f8f	Importer medier
+f1375adc	Importer medie…
+bb036ae9	Importer billedsekvens
+d45c5191	Importer billedsekvens — vælg et vilkårligt billede i sekvensen
+f1a42086	Importer billedsekvens…
+6efe6be3	Importer {0} medier
+0c22d156	Importer en sang (eller en video med lyd) til biblioteket, før visualiseringen bruges.
+20abe171	Hældning (ned ↔ op)
+ded554c8	Følger med programmet
+fcd6b084	Følger med programmet (kan ikke fjernes)
+b47523e5	Angiv den farve, der skal være neutral gråt; effekten kompenserer for farvetonen.
+60cf6b61	Ikke tilgængelig
+651a7b19	Ikke tilgængelig — installér under "Hent modeller…"
+98cf9ae3	Ikke tilgængelig — installér modellen under Værktøjer › AI-modeller.
+07156da5	Oplysninger
+db472496	Medieoplysninger
+9170dd96	Projektoplysninger
+054fae56	Systemoplysninger
+09b3be7d	Systemoplysninger…
+72cac06a	Angiv den maksimale varighed pr. fil i sekunder.
+30abc330	Angiv videoens bitrate i kbps.
+4bd5688d	Angiv lydens bitrate i kbps.
+0542a483	Angiv bredde og højde i pixels.
+893056f0	Angiv målstørrelsen i MB.
+e649cc8d	Angiv et gyldigt filnavn.
+af0af913	Angiv et gyldigt projektnavn (uden tegnene \\ / : * ? " < > |).
+59040892	Angiv et navn til mediet.
+258f9890	Angiv et antal sekunder mellem 0,1 og 600, f.eks. 2 eller 1,5.
+f51273b7	Angiv et tal mellem 0,1 og 16, f.eks. 0,5 eller 2.
+18174d62	Angiv et heltal mellem 1 og 100.
+3f2796ef	Programmets infrastruktur
+85a560bc	Engelsk
+794fd4bd	Start eksport
+5eed6dcf	Indsætter billedet under afspilningshovedet, holdt i nogle sekunder
+663c4a55	Indsæt optagelsen på tidslinjen ved afspilningshovedet
+bb6066d2	Indsæt fortællerstemme
+00b6829b	Indsæt overlejring
+60470949	Indsæt titel
+b7e6dc27	Indsæt gemt titel
+54bd8b93	Indsæt behandlet lyd
+05a5ec6b	Instagram Feed
+c39fe73b	Instagram Feed kvadratisk
+b19565a5	Instagram Reels
+8ab5dcc9	Instagram Stories
+66846785	Installeret
+982ab01b	Installeret af brugeren
+07c8faa0	Installeret af brugeren (.medmodel-pakke)
+6547d1cd	Installerede
+2f1d9c98	Installerer {0}…
+eff4000b	Installerer…
+8e8a1dd4	Installer
+89423cbc	Installer AI-model
+f3024191	Installer AI-modeller
+03207eaa	Installer sprogmodellen
+b0eb1a78	Installer pakke
+ccbf50f2	Installer indholdspakke
+d9939134	Installer modelpakke
+a8986614	Installer pakke…
+0e7b405a	Installer alle
+6fac26ea	Installer alle modeller
+fc9464b2	Installer et nyt sprog
+21fcc6cd	Installation
+b9b10d1f	Installation annulleret.
+c5e8f6d9	Installation annulleret. Det, der allerede er hentet, genbruges næste gang.
+e2c4812a	Installer sprog, der er udgivet på programmets websted. Hver pakke kontrolleres, før den installeres.
+670ca421	Installer pakken espeak-ng for at bruge tekst-til-tale.
+6b00f1e9	Installer pakker under Værktøjer › Indholdspakker. Klik på et klistermærke for at indsætte det ved afspilningshovedet.
+74676510	Integritet
+9dbe1a97	Intel
+863a6b27	Intel Quick Sync (GPU)
+02524e47	Kunstig intelligens
+613006e0	Lokal kunstig intelligens
+22046fdc	Intensitet
+caa82c0e	Styrke af støjreduktion
+cb905053	Digital interferens: forskudte striber, adskilte farver og korrupte blokke.
+652b779e	Internet og sociale medier
+7565d946	Interpolation
+387a32d5	Billedinterpolation
+3fba8694	Nøglebilledeinterpolation
+14827c86	Interpolation: {0}
+fd2c5555	Afbrudt — kan genoptages
+18409a9f	Skæring
+0dd41921	Interval
+d78d2f52	Interval for afspilning i løkke
+939c8811	Interval for automatisk lagring
+b2de3267	Ugyldigt interval: brug tt:mm:ss:ff, med start før slut.
+cc837ecf	Brugerdefineret interval
+ab3b4b5f	Inverterer farverne.
+3cb1e0d2	Invertér
+6f812075	Invertér maske
+325dfc37	Start
+20f6693f	Start for undertekst
+77521d99	Start for interval
+e4b7653b	Start ved afspilningshovedet
+99970c27	Gå til
+1761779d	Gå til undertekst
+ce985e6c	Gå til slut
+ef49e594	Gå til start
+6b1d8e2e	Stemmeisolering og støjreduktion
+abece812	Isolér stemme (AI)
+774ad01f	Isolér stemme (stemme og baggrund på separate spor)
+002ea675	Isolér stemme (stemme og baggrund adskilt)
+e2c82f4a	Isolér stemme med AI
+698a73c2	Kursiv
+99698ee6	Ugyldig JSON, ukendt funktion eller manglende obligatorisk felt.
+5f468893	Vindue der skal optages
+c02f8848	Overlevelsesspil
+831374b6	Sammenføj klip
+23235a80	Der findes allerede et projekt med dette navn i denne mappe.
+2b8b9582	Der findes allerede et projekt med dette navn i denne mappe:\n{0}
+85e60104	Der står allerede en eksport i køen for denne fil.
+15f36941	Der er allerede en undertekst ved afspilningshovedet. Flyt afspilningshovedet til en ledig plads.
+c6d506f6	Forrige nøglebillede
+ce0ccfad	Kwai
+ca0d6116	3D LUT (*.cube)|*.cube
+439ba23f	3D LUT (.cube)
+3159bb96	Ugyldig LUT
+70041705	1D LUT'er understøttes ikke; brug en 3D LUT (.cube).
+798bd3ab	Stjerneklar lagune
+a4fe6526	Sprog
+2b2b4ad0	Orange
+5d6a22d7	Bredde
+b11e7ca5	Bredde (px)
+bea5dcaa	Mellemområdets bredde (Q)
+5024d904	Bredde og højde skal være lige tal (kræves af videokodnings-programmerne).
+f2aa03f9	Bredde og højde skal være lige tal.
+dae519a0	Bredde i pixels
+0848bd4e	Maksimal bredde
+cc9d944e	Brugerdefineret bredde i pixels
+60f89017	Sidelæns
+dee237d3	Sidelæns 1
+8042dd5c	Sidelæns 2
+2746b738	Tidslinjelayout
+348e5d7d	Standardlayout
+b387f469	Videolayout
+58eb9032	Venstre
+61154f2a	Undertekst
+8a86d43f	Undertekst på undertekstsporet med en mørk boks nederst i billedet.
+4c7d57aa	Undertekster
+626f3120	Undertekster (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
+0e873426	Undertekster (AI) · 
+961d7e4e	Undertekster (AI) · {0}
+b18667ee	Automatiske undertekster
+9ffb6e4e	Undertekster brændt ind i videoen
+29adb39c	Undertekster · 
+680ebc8f	Undertekster · {0}
+243c07d7	Læsning og eksport af video og lyd
+68db58fe	Liberation Sans
+42773e53	Frigivelse
+976d01c0	Frigør plads, og genoptag eksporten; de dele, der allerede er klar, genbruges.
+70dfbb51	Licens
+2aacdb1b	Modellens licens blev ikke fundet.
+ff4f0c35	Tredjepartslicenser
+ece5d28b	Slår en nøgleform til eller fra ved afspilningshovedet (animeret maske)
+02ea4889	Slå magnet til/fra
+dbcd5e7b	Lys
+3b46fb29	Tærskel
+04c43e66	Maskens tærskel
+d1e84cd3	Tærskel for stilhed
+68b34599	Begræns størrelsen pr. fil til (MB):
+ea7a85a6	Begræns størrelse
+cfc84c18	Begrænsninger
+6c75b95e	Grænse
+6b65694a	Cachegrænse
+54d9d017	Ryd cache
+8d25baae	Ryd gennemførte
+06789515	Rens kantfarve
+e6950b45	Lineær
+c6d3c6e0	Linje
+2bbefc50	Tidslinje
+250e2c1d	LUT-linje {0} skulle have 3 værdier.
+0c81a1c8	Udtryksliner
+8a7754af	Scanlinjer
+7ac122aa	Forskudte linjer
+e19b4ed8	Link til download i Microsoft Store:
+1df3dbbe	Link til download på webstedet AplicativosIA.Online:
+a1fdc355	Liste over rulleteksten, der kører op over skærmen under klippet.
+81411148	Ledig
+c2de1da2	Finder 478 punkter i ansigtet (øjne, øjenbryn, næse, mund, kontur og iris) til skønhedsretouchering og virtuel makeup.
+d1e6feab	Finder personen i hvert billede…
+820467cd	Find "{0}"
+eab631d5	Find medie
+c0791fa7	Find manglende medie
+65811c7b	Find manglende medier…
+aabd2374	Find {0} medier
+bfbbed74	Find…
+4da4d95e	Placering
+8bcf12dd	Angiv filernes placering, så de vises korrekt. Du kan fortsætte uden dem; delene markeres som manglende.
+f1068e39	Logo
+ea2100dc	Logfiler
+a0de5719	Look
+0ca0a504	Færdige looks, vipper, øjenskygge, eyeliner, øjenbryn, læbestift, blush, kontur, highlights, øjenfarve og fregner
+96983038	Rombe
+e85928e2	Luminans
+6dca63d8	Luminans: {0}
+14b22ec0	Lup
+007e20fe	Lup og zoom
+10ee0862	Lys
+80424101	Ustabilt lys
+6cbd77be	Blødt lys
+252441a6	Festlys
+d9096f23	M dæmper sporet; S (solo) får kun sporene i solo til at høres. Dobbeltklik på faderen eller panoreringen for at nulstille. Målerne bevæger sig under afspilning.
+16dd74fc	M0,50
+cf875a0d	MANUAL_DO_USUARIO.{0}.md
+ac28b906	MKV (Matroska)
+ece7ffdf	MOV (QuickTime)
+c58b1a43	MPEG-2 (.mpg)
+e4925bc0	MPEG-2 accepterer kun 23,976, 24, 25, 29,97, 30, 50, 59,94 eller 60 FPS.
+27852896	M_ulticam
+1bcd0099	Magenta
+eb814be3	Main
+83b2b3ad	Mere lys, bløde skygger og lyse farver.
+00f93752	Behold
+df38600a	Hold (spring)
+2534315e	Behold tonehøjden
+e407e789	Behold tonehøjden ved ændring af hastighed
+4eb0e167	Behold tonehøjden ved hastighed
+0ab88c87	Holder stemmen naturlig, når klippet fremskyndes eller bremses
+e0836c56	Brugermanual
+60165ffd	Brugermanual — Meu Editor de Vídeo
+3c64e4a7	Makeup
+6011bf83	Virtuel makeup lagt over ansigtets punktnet (lokal model): færdige looks, eller hvert element med farve og intensitet.
+68247c27	Markør ikke fundet.
+e4ed4d77	Markør {0}
+e4f95dd5	Markér slag
+5a806a7b	Markér scener ({0})
+5b1505ea	Indvendig margen
+3ea11abe	Markér objektet på skærmen (træk området), og klik på Spor. Masker og andre elementer kan følge det.
+0d6b52a5	Rolig brun
+6483cc8f	Farvetone
+94fcdfab	Farvetone plus
+8bb7142c	Farvetone, mætning og lysstyrke pr. farveområde (f.eks. kun himlens blå eller bladenes grønne).
+c11b9c88	Maksimer skærmen
+03ae90f8	Måler loudness (EBU R128) og justerer lydstyrken til målet uden at overskride −1 dBFS i top
+977ee6ea	Måler kameraets bevægelse over hele klippet og kompenserer for rystelser
+f6225372	Media Foundation (Windows)
+2dc091b1	Målt: {0} LUFS · forstærkning {1} dB
+da2c3fb9	Målt: {0} LUFS · forstærkning {1} dB{2}
+0be8593b	Måler loudness…
+bfea1e6b	Forbedrer billedet…
+2044b4f3	Forbedr billede (AI)
+ea46be2a	Forbedr billede (forstør 2×)
+dd21499b	Forbedr billede med AI
+e7097168	Forbedr billede: forstør fotos 2× ved at genskabe detaljer
+0188164c	Billedforbedring
+fcd95b14	Hukommelse
+6fee7bbe	Citrus-hukommelse
+9dbee951	Videohukommelse på {0} i {1} (anbefalet minimum: 4 GB): AI-modeller kan køre på processoren.
+08dc5795	Hukommelse på {0} (anbefalet minimum: 16 GB): lange projekter eller 4K kan være langsomme, og forhåndsvisningen gemmer færre billeder.
+0d93a0a8	Ikke nok hukommelse til at fortsætte eksporten. Luk andre programmer, eller reducér opløsningen, og prøv igen.
+10e15be5	Ledig hukommelse nu: {0}.
+ba9f942a	Nødvendig hukommelse
+d74ec111	Hukommelse til forhåndsvisningens billeder
+058fcb4f	Hukommelse til billeder:
+a6d59bff	Nok hukommelse ({0} ledig).
+32208589	Besked
+c8b6078a	Beskeder
+889b8640	Frisk mint
+bae24cf8	Meta Virtual
+c0092693	Venstre halvdel af skærmen uden effekter og uden farvekorrektion
+08dcbbd4	Meu Editor de Vídeo
+fad0236a	Meu Editor de Vídeo — systemoplysninger
+ac383980	Meu Editor de Vídeos
+b72a9846	Min skabelon
+1885c8a7	Mine elementer
+39aa7e5f	Mikrofon
+c7bac469	Microsoft
+412ed2d5	Microsoft Basic
+1064940d	Microsoft Phi-4-mini-instruct, ONNX int4-version til CPU (microsoft/Phi-4-mini-instruct-onnx)
+6f3929ce	Microsoft Phi-4-mini-instruct, ONNX int4-version til DirectML (microsoft/Phi-4-mini-instruct-onnx)
+9837f4cc	Microsoft.Extensions (Hosting, DI, Logging)
+dc1b48bb	Miniaturer, bølgeformer og proxyer
+876ffbf9	Miniaturer, bølgeformer, proxyer og AI-masker gemmes, så de ikke skal genberegnes. Når grænsen overskrides, slettes de elementer, der er brugt for længst siden. Projekterne slettes aldrig.
+ef9ee12d	Sigtekorn
+65d66874	Mix
+3c4dcce4	Lydmixer
+5e2c614c	Model
+a5ab3212	Skabelon
+947a2e03	Skabelonen "{0}" er gemt. Brug Fil › Ny fra skabelon for at starte et projekt med den.
+a93f5408	Modellen '{0}' findes ikke i kataloget.
+7c675143	Eksportskabelon
+e00023c4	Sprogmodel (virtuel assistent)
+f06001ea	Sprogmodel, der skriver den virtuelle assistents svar ud fra uddrag fra manualen, på programmets sprog, uden at forlade computeren.
+250084d8	Projektskabelon
+b2b3f797	Ukendt skærmdelingsskabelon.
+f9154968	AI-modeller
+92776122	AI-modeller:
+51f5a88c	AI-modeller: ingen installeret
+350724c7	AI-modeller…
+9507d266	Eksportskabeloner
+01108940	Tekstskabeloner
+608b33b7	Tilgængelige modeller
+620bf6a8	Installerede modeller
+db1bcfbe	Ændret den
+6efe5e3c	Tilstand
+0df1ab9f	Blandingstilstand
+9b19dee8	Blandingstilstand: {0}
+5061f61d	Layouttilstand
+1bab2e8f	Kærlighedsramme
+45190a55	Fokusramme
+8a791f6f	Ramme omkring videoen: enkel, neon, regnbue, film, øjeblikkeligt foto eller sløret.
+c716c5e7	Monitor 
+6f00156c	Mono
+e7c9cc1e	Monokrom
+cf65fb76	Monster
+2b72b31c	Montage
+1fe85e56	Følelsernes berg-og-dal-bane
+d35d462f	Blokmosaik.
+a4d93982	Afspiller klippet (og tilknyttet lyd) fra slut til start
+369101e1	Vis redigeringen på skærmen
+a03292a8	Vis indstillinger for {0}
+effbe5e6	Vis i mappe
+07e3fd12	Vis musemarkøren
+7019763a	Vis område på skærmen
+18d61fa3	Vis/skjul indstillinger
+8873483d	Motion JPEG
+ddb5468b	Flyt klip
+eace0ac0	Flyt markør
+0e2f3080	Flyt i monitor
+b62c9d74	Flyt til "{0}"
+b063a2b4	Flyt ned
+971b6d49	Flyt op
+3e9b33ff	Flyt spor
+8996824a	Flyt spor ned
+6985d69c	Flyt spor op
+133b5561	Flyt {0} klip
+42967cd9	Flyt {0} ned
+0c627066	Flyt {0} op
+768fb9c2	Flyt, roter og ændr størrelse på klippet i monitoren
+95b530ba	Bevægelse målt over {0} billeder. Forstørrelse brugt: {1}×.
+1599404a	Ændrer projektformatet (nu {0}) og placerer hvert video- og billedklip igen, så det dækker den nye ramme. 
+d149aeaf	Ændrer projektformatet (nu {0}) og placerer hvert video- og billedklip igen, så det dækker den nye ramme. Tekster forbliver, som de er. Alt kan fortrydes med Ctrl+Z.
+6711c37f	Ændrer projektstørrelsen til det beskårne områdes (i pixels af den originale medie). Eksporten får disse dimensioner.
+3e0eae00	Skift stemme
+0202c3d4	Multikamera
+1577f23f	Multikamera: kamera 1
+7738a0c6	Multikamera: kamera 2
+9588387c	Multikamera: kamera 3
+7f22c681	Multikamera: kamera 4
+13affe77	Multikamera: kamera {0}
+2a21b0bc	Multiplicer
+b8364050	Skrivemaskine
+8ae77c8d	Maske
+2e273755	Farvemaske
+7e0113a6	Farvemaske (kun effekter)
+9cd2818e	Udklipsmaske
+2a3a147a	Statisk maske
+3b76efd7	Maske følger {0}
+7e32a2d4	Maske {0}
+ecfce37f	Maske: {0}
+ac2cbab5	Masker
+d0438263	AI-masker
+3bc02403	Masker er tilgængelige for videoer, billeder og grafiske elementer.
+c3e811b3	Masker klar: afspilning og eksport bruger cachen.
+ebe55185	Maksimal kompatibilitet med PowerPoint, projektorer og tv.
+8cf2f985	Mellemtoner
+73a72cc8	Medie
+0661b8e2	Baggrundsmedie
+ea75073f	Genereret medie blev ikke fundet.
+5627b3ae	Medie utilgængelig
+ef615877	Medie blev ikke fundet.
+fc5d92ee	Medie fjernet
+18e0b11a	Medier
+34f565db	Manglende medier
+fbc1ac35	Genererede medier (AI)
+9ba2e998	Medier blev ikke fundet
+fa504e56	Understøttede medier|
+e5d2c46e	Understøttede medier|{0}|Videoer|{1}|Lyd|{2}|Billeder og GIF'er|{3}|Alle filer|*.*
+5b8c54fd	Musik der bevæger søjlerne (den skal ligge på tidslinjen):
+52a2b4d2	NVIDIA NVENC (GPU)
+56564f14	I køen
+b523facc	Ved automatisk kvalitet reduceres opløsningen også under afspilning, når computeren ikke kan følge med billedfrekvensen.
+8b9685fd	Intet at indsætte.
+dcd1d522	Navn
+8f15aa6f	Næse · slank
+602f8c0e	Voiceover
+3143f1d7	Voiceover - {0}.wav
+418bb50c	Voiceover indsat ({0} s).
+d6acb6d5	Naturlig
+4f45a05b	Negativ
+0466381b	Fed
+496a53a0	Ingen
+14382145	Ingen (statisk maske)
+70fcce83	Ingen fil valgt
+5eb230ec	Intet klip under playhead at dele.
+3b97a221	Ingen hardwarebaseret videoencoder: eksporten bruger processoren og er langsommere.
+185a199f	Ingen encoder til rådighed for dette codec.
+d0a15b1b	Ingen encoder til rådighed for {0} på denne computer. Vælg et andet codec eller format.
+1327273b	Ingen effekter. Effekterne kombineres i listens rækkefølge; brug pilene til at ændre rækkefølgen.
+dae7a601	Ingen ekstra sprog installeret.
+f3c6218c	Ingen nye sprog tilgængelige på webstedet.
+803d8783	Ingen nye markører at tilføje.
+654fc003	Ingen skabeloner installeret. Gem et projekt med Projekt › Gem som skabelon, eller installér en pakke under Værktøjer › Indholdspakker.
+b0bdf35c	Intet projekt åbent.
+c4d27f4e	Ingen billeder kunne afkodes: filen ser ud til at være beskadiget.
+afe2cac2	Ingen stilhed fundet med disse indstillinger.
+54699d00	Ingen lang stilhed mellem talerne.
+5093fe1d	Intet segment at multiplexe.
+330b2927	Intet segment at fjerne.
+e368a5cc	Ingen
+0d466a9a	Ingen takt falder inden for videoklippene.
+0c7cb81d	Ingen takt falder inden for de valgte klip.
+4f89c7f2	Ingen takt fundet. Øg følsomheden.
+0013df89	Ingen farvekorrektion. Start med "Farvejusteringer"; brug "Sammenlign før/efter" til at vurdere.
+d7b97f67	Ingen af de manglende medier blev fundet i denne mappe.
+f2aaed18	Ingen eksporter i køen.
+8f74af45	Ingen tale registreret i klippet; intet blev fjernet.
+eb805d69	Ingen tale fundet, mens dette klip afspilles.
+12e36b26	Ingen tale genkendt i klippet.
+ff8088b1	Ingen åbne vinduer på denne skærm.
+707f35de	Intet åbent vindue til at vise filvælgeren.
+0cbf53af	Ingen begrænsninger fundet.
+c84d88c5	Ingen sceneskift fundet.
+c420cee5	Ingen medier matcher søgningen.
+fb245260	Ingen medier importeret.
+86abe398	Ingen medier importeret. Træk filer eller mapper hertil, eller brug "Importér medier".
+38e9c65b	Ingen person fundet i klippet.
+77ba5003	Ingen undertekstspor. Importér en SRT/VTT-fil, eller opret et spor.
+ab173dd7	Ingen stemme fundet. Installér pakken espeak-ng (f.eks. sudo apt install espeak-ng).
+dadf3082	Ingen stemmer fundet. Installér stemmer under Windows-indstillinger › Tid og sprog › Tale.
+618484e2	Neon
+1234d9b2	Blåt neon
+c4c2de01	Pink neon
+9882a84f	Sne
+de26c2fc	Skarphed
+363e04e9	Noir
+e8845dce	Nat
+1d300479	Amaro-nat
+24b89d20	Hefe-nat
+98c25576	Kaotisk karnevalsnat
+e141e107	Kvantepulsnat
+20c652da	Stille snenat
+b9233f41	Dyster bynat
+50869006	Navn
+74db3158	Fuldt navn
+f5350d7d	Fuldt navn:
+546462a5	Fornavn Efternavn\nRolle eller beskrivelse
+e3272a97	Kategorinavn (f.eks. Interviews, Lydspor, Logoer):
+9330387d	Sporets navn
+8e7b4b1a	Ugyldigt eller gentaget filnavn for '{0}': {1}.
+2069ecd0	Ugyldigt filnavn for '{0}'.
+0fb7d072	Ugyldigt stemmenavn: 
+696fe461	Ugyldigt stemmenavn: {0}
+4dc131b3	Filnavn
+003602ab	Navn på sammensat klip
+91a4e4d1	Markørnavn
+c2440898	Skabelonnavn
+7688a23b	Skabelonnavn:
+abfb4b30	Projektnavn
+4b845e0a	Titelnavn
+8b765514	Navn og rolle i nederste venstre hjørne, med boks og fremhævningslinje.
+a7248eeb	Normal
+feb6cfe3	Normalisér
+30df7956	Normalisér lydstyrke
+81d47037	Normalisér lyd ({0} LUFS)
+e42550cc	Noto Sans
+f94cbdab	Nat
+2ec797fe	Ny samtale
+7b8168f3	Ny undertekst
+5c8c4760	Nyt spor
+93496ca9	Nyt undertekstspor
+9c73bac4	Ny version tilgængelig
+fed4a5b0	Ny fra _skabelon…
+7dd3ac25	Ny fra skabelon
+c7079ce8	Ny fra skabelon…
+9b29bed0	Nyt format
+2e822378	Ny baggrund
+23cfedf4	Nyt navn i biblioteket (den originale fil ændres ikke):
+c260f7a0	Nyt projekt
+c35ea397	Nyt projekt…
+f06da6b5	Ny sporing
+9bc947e5	Nej
+7150b8ac	Følg ikke skalaen
+143d7159	Ikke registreret
+992ff84a	Ikke fundet
+adac886e	Jeg kunne ikke finde dette emne i manualen. Prøv at spørge med andre ord, f.eks. med navnet på menuen eller funktionen.
+cb3a8443	Ingen sekvens fundet: der kræves mindst 2 nummererede billeder i rækkefølge (f.eks. billede_0001.png, billede_0002.png).
+c61dc132	Kunne ikke åbne "{0}".
+fce04ab7	Kunne ikke analysere videoen: {0}
+c11a24cc	Kunne ikke hente {0} fra {1}: {2} {3}
+5304eae0	Kunne ikke kode billedet.
+c6d42e7a	Kunne ikke fuldføre
+f6995716	Kunne ikke fuldføre: {0}
+11284106	Kunne ikke kontakte {0}: {1} Kontrollér internetforbindelsen, og prøv igen.
+b6c3a204	Kunne ikke kopiere skrifttypen: {0}
+bbebac15	Kunne ikke oprette tegneoverfladen.
+4c2d09e3	Kunne ikke oprette markørerne.
+f1010a79	Kunne ikke finde skærmstørrelsen (installér xrandr eller xdpyinfo).
+113cb8d4	Kunne ikke finde skærmstørrelsen.
+07770c0f	Kunne ikke registrere: 
+f8e5eec2	Kunne ikke registrere: {0}
+01590d5a	Kunne ikke finde et fælles segment mellem de to lydspor.
+1ab28fa2	Kunne ikke slette og samle: på spor "{0}" optager et klip en del af det fjernede segment. Brug "Slet og luk mellemrummet".
+9e094b4b	Kunne ikke køre tekst-til-tale: 
+13a5597e	Kunne ikke køre tekst-til-tale: {0}
+507f50c1	Kunne ikke eksportere
+4bb04799	Kunne ikke generere svaret: {0}
+1a339743	Kunne ikke gemme underteksterne i "{0}": {1}
+c5b052a0	Kunne ikke skrive outputfilen (ingen tilladelse, eller den bruges af et andet program):\n{0}
+d093eaf9	Kunne ikke gemme filen: {0}
+1d546d89	Kunne ikke gemme pakken: 
+75bb54dc	Kunne ikke gemme pakken: {0}
+ac483d96	Kunne ikke bestemme filens varighed.
+4a091d4d	Kunne ikke importere: 
+a944c0bd	Kunne ikke importere: {0}
+33207c67	Kunne ikke starte optagelsen.
+ad8df3a5	Kunne ikke indsætte voiceoveren på tidslinjen.
+820e8fc1	Kunne ikke indsætte den behandlede lyd.
+d1de969e	Kunne ikke installere {0}: {1}
+4990e6de	Kunne ikke læse dokumentationen.
+0ed39f0c	Kunne ikke læse billedet.
+7a6e273d	Kunne ikke læse filen: 
+2b8a2ca2	Kunne ikke læse filen: {0}
+dbf57416	Kunne ikke læse modelkataloget: 
+b6105c3d	Kunne ikke læse modelkataloget: {0}
+400d96d0	Kunne ikke læse første billede.
+a07187e6	Kunne ikke læse klippets billeder.
+f3569683	Kunne ikke hente stemmerne: 
+23b11dab	Kunne ikke hente stemmerne: {0}
+adb7270d	Kunne ikke vise enhederne.
+db1bd3e9	Kunne ikke vise enhederne: 
+ca4a03a9	Kunne ikke vise enhederne: {0}
+ebf2cda6	Kunne ikke finde vinduet "{0}".
+7e3e9d65	Kunne ikke flytte klippet.
+97bf24fe	Kunne ikke forberede billedet.
+e2d9aa0e	Kunne ikke fjerne stilhederne.
+949b190c	Kunne ikke fjerne {0}: {1}
+f9eb55d0	Kunne ikke fjerne: {0}
+e718e93f	Kunne ikke gemme billedet
+1aebdf67	Kunne ikke gemme projektet i:\n{0}\nDen forrige fil er bevaret.
+6969fe0b	Kunne ikke bruge "{0}": {1}
+3ba121ec	Kunne ikke bruge den valgte mappe: {0}
+4f3d2b8c	Ikke genereret
+313aad8d	Ikke genereret (anbefalet til denne opløsning)
+ae81b336	Der er ingen kamera {0} ved playhead (der er {1}).
+26d01672	Der er ingen video- eller billedklip, der afspilles sammen med denne musik.
+3791f5fd	Der er ikke nok ledig diskplads til at fuldføre eksporten i:\n{0}\n
+de5a9a6b	Der er ikke nok ledig diskplads til at fuldføre eksporten i:\n{0}\nFrigør plads, og genoptag eksporten; færdige dele genbruges.
+5e2fa470	Der er ikke nok ledig diskplads til at gemme projektet. Frigør plads, og prøv igen. 
+9a87121f	Der er ikke nok ledig diskplads til at gemme projektet. Frigør plads, og prøv igen. Den forrige fil er bevaret.
+09456467	Der er ingen undertekster på tidslinjen.
+5d537a71	Der er ingen undertekster i sekvensen; undertekstfilen blev ikke oprettet.
+d1a14ef8	Der er ingen registreret migrering fra format {0}.
+b631ad1e	Der er ingen medier til rådighed i biblioteket at analysere.
+2562cdf7	Der er intet at eksportere: sekvensen (eller det valgte interval) er tom.
+da3b0c44	Der er ikke et andet klip med lyd, der afspilles sammen med dette. Læg voiceover eller tale på et andet spor, og prøv igen.
+540143aa	Der er ikke et andet video- eller billedklip at bruge som reference.
+5f1f5525	Der er intet kompatibelt spor til "{0}".
+cd9ab984	Der er ingen lydspor. Tilføj et lydspor på tidslinjen.
+74449404	Der er ingen klippekant at samle på dette punkt.
+2ac059b4	Der er ingen grafisk session (variablen DISPLAY) til at optage skærmen.
+aa919d0d	Ikke installeret
+bb372cbd	Gem ikke
+7cb9296c	Ikke kontrolleret
+14d3347b	Projektet kan ikke pakkes: mediet "{0}" blev ikke fundet. Find det, før du gemmer.
+26b772fe	Eksport er ikke mulig: medierne nedenfor blev ikke fundet. Find dem, og prøv igen.\n• 
+736429b4	Eksport er ikke mulig: medierne nedenfor blev ikke fundet. Find dem, og prøv igen.\n• {0}
+54365087	Frisk tåge
+0521b46d	Frisk tåge forår
+612d1094	Lilla tåge
+7eb24a73	Niveauer
+1d777006	_Zoomniveau i video
+76ed2629	Zoomniveau i video
+9d9ef9d6	Højre samlede niveau
+92705f24	Venstre samlede niveau
+56ec9cd7	Antal søjler
+f45e2e4b	Ugyldigt tal
+6b02665c	FFmpeg kunne ikke allokere pakkens sidedata.
+c88fc5d7	FFmpeg blev ikke fundet i programmappen. Geninstallér programmet.
+38a5658f	ONNX Runtime er ikke tilgængelig på dette system; AI-funktionerne, der afhænger af den, virker ikke her.
+701b2f70	WAV-filen har ingen lyddata.
+0c0043fb	Windows har ingen tekst-til-tale-stemmer installeret.
+b84ba1f1	Programmet er ikke startet endnu.
+c5d32e65	Modelfilen '{0}' er beskadiget: SHA-256-hashen eller størrelsen stemmer ikke med manifestet.
+ba20b1c3	SVG-filen kunne ikke læses.
+388cf37f	Den forrige fil er bevaret.
+91bece2a	Den downloadede fil stemmer ikke med katalogets SHA-256 og blev kasseret: kilden kan have erstattet filen. 
+36a3af30	Den downloadede fil stemmer ikke med katalogets SHA-256 og blev kasseret: kilden kan have erstattet filen. Opdatér programmet, eller installér modellen fra en .medmodel-pakke.
+5eeb522d	Filen for '{0}' stemmer ikke med kataloget (anden størrelse eller SHA-256).
+de085fc7	Dokumentationsfilen '{0}' angivet i manifestet findes ikke i pakken.
+31da6402	Licensfilen '{0}' angivet i manifestet findes ikke i pakken.
+edca4a4b	Projektfilen blev ikke fundet:\n{0}
+390aeaee	Den genererede lydfil er ikke en gyldig WAV.
+f7f4837b	Dette klips fil blev ikke fundet. Forbind mediet igen, og prøv igen.
+03ef44a2	Modelfilen '{0}' angivet i manifestet findes ikke i pakken.
+af546587	Modelfilen er beskadiget: SHA-256-hashen stemmer ikke med manifestet.
+831e1b98	Modelfilen er beskadiget: størrelsen stemmer ikke med manifestet.
+064a2689	Filen er beskadiget og kunne ikke afkodes.
+41a07328	Filen er beskadiget eller ufuldstændig og kunne ikke læses.
+c46d4cbb	Filen bruges af et andet program:\n{0}
+ef91a6e4	Filen er tom.
+cc7b20f3	Den eksporterede fil bestod ikke den endelige kontrol:\n{0}\n\nDetalje: {1}
+7e42d8e8	Filen bliver større. Vil du fortsætte?
+2d3e2cdb	Filen findes allerede:\n{0}\n\nVil du erstatte den?
+cd16bc71	Filen indeholder ingen gyldige undertekster.
+b0d199f4	Filen indeholder ingen titel.
+bd45d76a	Filen indeholder ingen video, billede eller lyd.
+6d2b1ab0	Filen blev ikke fundet.
+127bcf16	Filen har ingen undertekster at importere.
+71079f9c	Filen er ikke en gyldig modelpakke (.medmodel).
+4d695638	Filen er ikke en gyldig pakke (.medpack eller .zip).
+0c29e643	Filen er ikke et gyldigt projekt i Meu Editor de Vídeos, eller den er beskadiget:\n{0}
+0f4fda81	Filen er ikke en gyldig .cube-LUT.
+c714b525	Filen kan være beskadiget. Prøv at åbne en sikkerhedskopi.
+7fb8a58b	Filen {0} stemmer ikke med manifest.json (anden SHA-256).
+f29ee457	Filen {0} er ikke opført i manifest.json.
+fb428ba2	WAV-blokken 'data' kom før 'fmt'.
+c8d122f9	Cachen er allerede inden for grænsen.
+c85c9bc6	Manifestfeltet '{0}' skal være navnet på en fil i pakkens rod.
+28cee05d	Modelkataloget er ugyldigt: 
+11a76f48	Modelkataloget er ugyldigt: {0}
+354b7cc2	Modelkataloget blev ikke fundet i programmappen.
+d43a5efa	Kataloget indeholder modellen '{0}' flere gange.
+ffabf7a5	Klippet er tavst; intet at normalisere.
+f0fd80f0	Klippet kan ikke starte før tidslinjens begyndelse.
+f664370c	Klippet kan ikke placeres på sporet "{0}".
+5f4e661e	Klippet kan ikke være længere end mediet.
+7d0bb3f3	Klippet har intet billede.
+a42ec6eb	Klippet har ingen beskæring. Justér Venstre, Top, Højre eller Bund i sektionen Beskæring, og prøv igen.
+3e403e71	Klippet har ingen lyd.
+f7d38b21	Klippet er ikke et sammensat klip.
+633366cb	Klippet er ikke en tekst.
+05688f74	Klippet skal have mindst to billeder til bevægelsesanalyse.
+2df5e7ae	Codec "{0}" understøttes ikke.
+df4bc13a	Codec {0} kan ikke bruges i formatet {1}.
+b1cd5de2	Encoderen "{0}" fejlede under eksporten.\n\nDetalje: {1}
+cd2b4486	Grafikkortets videoencoder ("{0}") fejlede. 
+5ab644ff	Grafikkortets videoencoder ("{0}") fejlede. Prøv igen med softwareencoderen (indstillingen "Encoder: software").
+328503cc	Encoderen {0} fejlede; {1} blev brugt.
+8a443a3b	Sprogkoden i pakken er ikke den forventede.
+5e1b8a06	Slutningen skal være efter starten.
+fbb8559b	Det valgte format understøtter ikke gennemsigtighed (alfakanal).
+aa38493c	Baggrunden (fjerner personen)
+12e7df83	Tastaturhooken startede ikke i tide.
+ea469185	Tastaturhooken stoppede lige efter start.
+60893c2c	Manifestets identifikator stemmer ikke med projektets.
+1bfac570	Modelidentifikatoren er ugyldig ('{0}'): brug 2 til 64 små bogstaver, cifre, '.', '_' eller '-', og start med et bogstav eller et ciffer.
+fdd6c021	Intervallet overlapper et andet klip på sporet.
+0ccce9d9	Grænsen kan ikke være negativ.
+deced5ef	Pakkens manifest.json er ugyldig.
+9735831f	manifest.json lister {0}, som ikke findes i pakken.
+b567b4b9	manifest.json lister ikke strings.tsv.
+192d2b9f	Modelmanifestet er ugyldigt: {0}
+3cb5f362	Manifestet gentager filen '{0}'.
+e510a658	Markøren '{0}' har negativ tid.
+df16032c	Mediemotoren (FFmpeg) kunne ikke indlæses. Geninstallér appen.\n\nDetalje: {0}
+68686e27	Modellen til talegenkendelse er ikke installeret.
+d18eb8af	Sprogmodellen til den virtuelle assistent er ikke installeret.
+c463002e	Modellen til billedforbedring er ikke installeret.
+1cf81317	Modellen til stemmeforbedring er ikke installeret.
+88df6d33	Modellen til talegenkendelse er ikke installeret.
+4f323156	Modellen til personsegmentering er ikke installeret.
+9ddd13ca	Projektnavnet indeholder tegn, der ikke må bruges i filnavne.
+2e57fd1e	Projektnavnet må ikke være tomt.
+2eecd702	Navnet må ikke indeholde tegnene \\ / : * ? " < > |
+8ba35013	Antallet af gentagelser skal være mellem 1 og 100.
+e6ff10b9	Pakken indeholder dublerede poster ('{0}').
+476362c1	Pakken indeholder en ugyldig filsti ('{0}'). Installationen blev annulleret.
+2f7492c8	Sprogpakken er tom, eller den har for mange filer.
+8c160a8c	Sprogpakken er for stor.
+878fe81e	Pakken blev udpakket, men sproget kunne ikke læses.
+5281dcd3	Pakken indeholder ikke filen manifest.json i roden.
+6508758a	Pakken angiver ikke sprogets navn.
+e1b7eed8	Pakken har ingen klistermærker, titler eller skabeloner (mapperne figurinhas, titulos og modelos).
+d3a7bf01	Pakken indeholder ikke manifest.json og strings.tsv.
+8850b688	Pakken indeholder en fil, der ikke er tilladt: {0}
+1f5d94a9	Pakken bruger et nyere format, end dette program forstår. Opdatér Meu Editor de Vídeos.
+90053151	Pakken er for stor (grænse på 1 GB, 200 MB pr. fil).
+ff9823f3	Programmet til tekst-til-tale tog for lang tid og blev stoppet.
+2df64e60	Projektet "{0}" blev gendannet fra den automatiske gemning fra {1}.\n\n
+4db7a6aa	Projektet "{0}" blev gendannet fra den automatiske gemning fra {1}.\n\nGem projektet for at beholde de gendannede ændringer.
+cd2b0e42	Projektet "{0}" blev ikke lukket korrekt. Der er en automatisk gemning fra {1:g}.\n\n
+ca34b469	Projektet "{0}" blev ikke lukket korrekt. Der er en automatisk gemning fra {1:g}.\n\nVil du gendanne den nu? Hvis du vælger Nej, gemmes kopien, og den tilbydes igen næste gang.
+fcf5e5a1	Projektet indeholder inkonsistente data:\n• 
+63b910bf	Projektet indeholder inkonsistente data:\n• {0}
+b428cf3d	Projektet blev konverteret fra format {0} til {1}. En sikkerhedskopi af originalen blev oprettet ved gemning.
+03d32210	Projektet er allerede i formatet {0}:{1} ({2}×{3}), og videoerne dækker allerede rammen, centreret. Der er intet at ændre.\n\n
+32f42d5f	Projektet er allerede i formatet {0}:{1} ({2}×{3}), og videoerne dækker allerede rammen, centreret. Der er intet at ændre.\n\nVil du beskære videoens kanter, så brug Beskær på fanen Video. Til et andet format, vælg 9:16, 1:1 eller 4:5.
+79629b91	Projektet har allerede størrelsen på dette udsnit.
+5e954ab7	Projektet har ingen sekvens.
+29cd5809	Projektet skal have et navn.
+3e99f0eb	Projektet skal være gemt, før det kan blive en skabelon. Gem nu?
+6e1a4683	Projektet bruger format {0}, som er nyere end denne versions ({1}). 
+45d6d43a	Projektet bruger format {0}, som er nyere end denne versions ({1}). Ukendte funktioner ignoreres og kan gå tabt ved gemning.
+7e3782a2	Hvad der skal optages
+a33c279d	Beskæringen efterlader ingen synlig del af videoen.
+b9c0bcfe	Serveren sendte flere data end forventet for modellen.
+0582b669	Versionstjenesten svarede {0} ({1}).
+b9d11d9a	Webstedet har endnu ikke udgivet nogen sprogpakke.
+323b686e	Webstedet svarede {0} ({1}) ved hentning af sprogene.
+779aaedb	Målstørrelsen skal være større end nul.
+3ecfb7a9	Tekst-til-tale er ikke tilgængelig på denne computer.
+5a8806e9	Tekst-til-tale producerede ingen lyd.
+267f7232	Titlen er beskadiget eller fra en inkompatibel version.
+a502658d	{0} blev ikke fundet i programmappen.
+1098b2ba	Lyden skal være mono, stereo eller 5.1.
+f1bfb891	Projektlyden skal være mono, stereo eller 5.1.
+7ed5bb1c	Lyden {0} kan ikke bruges i formatet {1}.
+e947ab9a	ONNX Runtime
+4ec416b1	ONNX Runtime med DirectML
+8cdd8b73	Der opstod en uventet fejl. De tekniske detaljer er registreret i loggen.
+20207fa0	Forrige forekomst
+0f9df0fd	Skjul spor
+6a616597	Skjul spor "{0}"
+7482e206	Fisheye
+cf44c902	Øjne · forstør
+33f565ca	Bølge
+7da4cacd	Bølgning
+212b6b7b	Uigennemsigtighed
+0783a361	Ugyldig uigennemsigtighed i klip på sporet '{0}'.
+01bafbf8	OpenAI Whisper large-v3-turbo, kvantiseret GGML-format (q5_0) fra ggerganov/whisper.cpp
+f557fb0c	OpenCV / OpenCvSharp4
+adc96e39	Opus
+7b9afa8b	Kilde
+06caa2d8	Filerne blev genereret, men kunne ikke importeres: 
+5b35d758	Filerne blev genereret, men kunne ikke importeres: {0}
+86156f83	Klipene er allerede synkroniseret.
+daa319da	Klipene er for korte til en overgang.
+96f7d901	Teksten ruller nedefra og op under hele klippet: gør klippet længere for at rulle langsommere.
+75385f91	De tilgængelige sprog er: {0}.
+b7944505	De kompatible modeller bruger {0}, med automatisk skift til CPU.
+18b1ed4f	Modellerne kører kun på denne computer. Ingen filer, lyd eller video sendes til internettet; det bruges kun til at hente modeller, når du beder om det under "Hent modeller…".
+65c492ea	Modellerne kører kun på denne computer; intet sendes til internettet. Administrer dem under Værktøjer › AI-modeller.
+581b58f9	Modellerne bruger kun CPU'en.
+416da133	Pakkerne er allerede hentet tidligere; intet hentes.
+9ea4187c	Teksten forbliver uændret. Alt kan fortrydes med Ctrl+Z.
+a4484ae1	Segmenterne dækker hele klippet; intet ville være tilbage.
+ab8ecea6	Svinger rotationen ±5° hvert 0,25 s og ender i den oprindelige position.
+e0fc542a	Sort guld
+37f2fd07	Anden hastighed
+0e6dd87b	Andet…
+29d12a26	Elektrisk får
+57ff5ff1	PCM (ukomprimeret)
+52157c00	Indholdspakke (*.medpack)|*.medpack
+587f165b	Modelpakke (*.medmodel)|*.medmodel
+a17a83d9	Pakke genereret af Meu Editor de Vídeo (Værktøjer › AI-modeller › Hent modeller). Kan kopieres og
+f45c2722	Pakke installeret
+67c013aa	Pakken blev ikke fundet.
+3cbfc485	Pakker
+4e7db727	Indholdspakker
+c6d545bf	Indholdspakker (*.medpack;*.zip)|*.medpack;*.zip
+0f317606	Indholdspakker…
+8a8b5ccd	Installerede pakker
+3493d15f	Pakker indeholder klistermærker (Grafiske elementer), titler (Tekster) og projektskabeloner (Fil › Ny fra skabelon). 
+e5110962	Pakker indeholder klistermærker (Grafiske elementer), titler (Tekster) og projektskabeloner (Fil › Ny fra skabelon). En pakke er en .medpack-fil (ZIP) med mapperne figurinhas, titulos og modelos. Alt bliver på denne computer.
+b643bd60	Standard
+0758c00e	Standard
+a80390cb	Page Down
+6412aa45	Page Up
+cb76bf5d	Strengeclown
+a6d2c75c	Panorering (venstre/højre)
+508943cb	Sporpanorering
+d0abad7f	Panorer til højre
+afe1d5b6	Panorer til venstre
+2e4dbbf9	Panorer nedad
+89446027	Panorer opad
+26ee6bc2	Panorering {0}
+6d14108b	Gammelt papir
+cc751dd6	For at følge personen skal du installere baggrundsfjernelsesmodellen under Værktøjer › AI-modeller.
+6dd2c42d	For at anvende beskæringen må klippet ikke være roteret. Nulstil Rotation (og 3D-rotation) og prøv igen.
+94944ce3	For at anvende beskæringen må klippet ikke have keyframes for position eller skala. Fjern dem og prøv igen.
+8e55a42b	Til at beskære videoens kanter skal du bruge Beskær på fanen Video. Til et andet format vælger du 9:16, 1:1 eller 4:5.
+1e1ee72e	For at du kan bruge programmet bedst muligt, bedes du hjælpe mig ved at udfylde dine præferencer nedenfor.
+7f0ef377	For at forfine udskæringen skal du anvende effekten Forfin kanter (fanen Effekter).
+a08a4981	For svar i naturligt sprog skal du installere modellen {0} ({1}). Den kører på denne computer; uden den viser assistenten afsnittene i manualen.
+36f71ab3	For at synkronisere skulle klippet starte før tidslinjens start. Flyt referencen væk og prøv igen.
+d36c5e50	Stop
+0c60e5be	Stop skærmoptagelse
+a8677adf	Stop svaret
+1ecb28b9	Stop optagelsen, før du lukker.
+e80ce2af	Parsec
+e2d23b3c	Partikler
+518e4791	Mappe
+6beafca2	Eksportmappe
+288f2e4c	Destinationsmappe
+69e07560	Cachemappe
+df3425a3	Projektmappe
+e58dce23	Projektmappe
+4f753a42	Standardmappe for eksporter
+3012f1c0	Standardmappe for projekter
+c95d98b6	Standardmapper
+81682906	Minimumspause
+93430dd7	Minimumspause uden tale
+ad874ae7	Pause (mellemrum)
+826b1832	Blød hud, færre linjer og poser; justeringer af ansigt, øjne, næse, mund og øjenbryn
+36608fb2	Hud · lysne
+0dbae901	Hud · glat
+57b8fe10	Tænker…
+00d551e6	Profil
+ed437c03	Diego Mendes Rodrigues' profil på LinkedIn
+cce6f32e	Farveprofil
+e98fbfc2	Codecprofil
+d6a7cb8d	Spørgsmål til assistenten
+07ef34b8	Foreslåede spørgsmål
+6b288621	Spørg om en hvilken som helst funktion i programmet eller om videoredigering. For eksempel:
+59b77dbd	Adgang nægtet
+82c8717c	Persienne
+53d5198d	Persienner
+399810b4	Tilpasset
+4290938e	Tilpasset
+56f78534	Søg…
+1aa0b2d7	Person
+bd86e359	Person (AI) {0}
+9ad24dec	Person sporet over {0} billeder. Forbind elementer på fanen Sammensætning.
+92569ec3	Phi-4-mini-instruct (virtuel assistent)
+38438ea4	Phi-4-mini-instruct (virtuel assistent, CPU)
+78dfd4d7	Pinterest
+66b92506	Blink
+178e7d0d	Pixelér
+92c59180	Ødelagte pixels
+2d450a5f	Grafikkort
+27d3c9f6	Grafikkort (inkl. Media Foundation)
+2ffcc172	Ugyldig platform for '{0}': '{1}'. Brug {2}.
+d3321ea3	Støv
+2c7f3388	Polygon
+a34aa6be	Spidser/sider
+049d36d6	Ankerpunkt
+8ab186bd	Lodret ankerpunkt
+f67a21a5	Ansigtspunkter (skønhedsretouch og makeup)
+489dc71c	Portugisisk
+98b01b89	Portugisisk
+d4ada8ec	Portugisisk
+25c0623b	Portugisisk (Brasilien)
+a442dc64	Portugisisk (Portugal)
+c777cba8	Position
+1298e512	Position X
+b394f92c	Position Y
+5b2beec5	Webcamposition
+9835016e	Webcamposition over skærmen
+37b584ab	Position på tidslinjen
+b1f1f069	Position i klippet
+f9250d2c	Position, skala, rotation, uigennemsigtighed og keyframes findes på fanen Video.
+a1f0ebf7	Posterisér
+b7e6c1d7	Lidt ledig plads på {0} ({1}): {2}. Proxyer, cache og eksporter har brug for plads.
+5df1b0a8	Sicilianske eng
+041295fb	Ukendt animationsforudindstilling: '{0}'.
+54b991fe	Farveforudindstilling: {0}
+2e32a32c	Forudindstilling uden konstruktør: '{0}'.
+c98b709b	Forudindstillinger
+2d5cc50b	Farveforudindstillinger
+3a0df3c5	Udfyld billedet
+a833a2ff	Udfyld billede
+9c1e3034	Udfyldning
+e1603818	Forbereder
+d2b92596	Forbereder…
+ef42bcf4	Bevar detaljer
+803b8572	Tryk på Ctrl+F for at søge i manualen.
+bdf1d163	Sort og hvid
+8778d1c1	Sort og hvid omkring
+094ce26d	Hård sort og hvid med dybe skygger.
+680417c6	Løftede sorte og bløde farver, gammel filmlook.
+984edb7d	Forår
+2bb2d843	Privatliv
+5ee1a93f	Problemer med konfigurationen
+a5ba8caf	Behandler alle billeder og gemmer maskerne i cachen: afspilning og eksport bliver hurtigere.
+438effd7	Processor
+81ff0504	Processor med {0} logiske kerner: eksport, transskription og analyser bliver langsommere.
+c6b8e501	Ukendt processor
+75cd5d41	Søger efter kameraer og mikrofoner…
+af29197a	Søger efter tale på de andre spor…
+e013582b	Søger efter scenskift…
+82490d77	Søger efter medier
+f6bfbe13	Søger efter stilhed…
+35f42480	Søg i mappe
+9f50ebd5	Søg i mappe…
+9f9fef77	Søg efter manglende medier i denne mappe (inkl. undermapper)
+aa5675a3	Søg i manualen
+f69a95e3	Gennemse mappe
+15c60c96	Gennemse eksportmappe
+8380d244	Gennemse destinationsmappe
+8a0ab8d5	Gennemse projektmappe
+e2083844	Gennemse…
+d265dad7	Dybde
+f5d0af32	Program Manager
+e6948c7a	AI-fremskridt
+2e4e5331	Analysefremskridt
+21c8d0d0	Eksportfremskridt
+3f37c218	Importfremskridt
+84fb8a36	Installationsfremskridt
+4c7877d7	Projekt
+0e96564b	Projekt (*.med)|*.med
+97d1f7a4	4K-projekt på denne computer: forhåndsvisningen bruger reduceret opløsning, og proxyer anbefales.
+95f91ae8	Meu Editor de Vídeo-projekt (*.med)|*.med
+3d9ce1b0	Projekt gendannet
+df82e183	Projekt omformatet til {0}×{1} ({2} {3}).
+398f4b60	Projekt: {0} × {1}, {2:0.###} FPS · varighed {3}
+05009c10	Projekter
+59347891	Klar (540p, bruges i forhåndsvisningen)
+d81dfbac	Klar · {0} {1}
+3d237e76	Billedformat
+fc5de4d7	Visningens billedformat
+05b337f9	Projektets billedformat ({0})
+d0287f66	Oprindeligt billedformat
+3deb3228	Egenskab, der ikke kan animeres: {0}
+ecaf3589	Egenskaber
+29c43497	Proxyer
+a68ee416	Proxy
+dd39c51b	Redigeringsproxy
+1827b2f4	Redigeringsproxy 540p (bruges kun i forhåndsvisningen)
+f9ae06ca	Proxy mislykkedes
+f3a0b56a	Proxy i kø
+198d80fd	Proxy {0:0}%
+45f182aa	Forhåndsvisning
+758dcd0f	Forhåndsvisning i fuld skærm
+2fe966af	Næste
+1b310d90	Næste forekomst
+69e0d3f0	Næste klipning
+4619e6f0	Næste keyframe
+52db6cdf	Næste billede
+cebcf0ea	Portrætopslag
+c4146628	Hop
+5987374c	Puls
+ab48d386	Skalapuls på op til +8% hvert halve sekund, én cyklus pr. sekund.
+7cf1238c	Festpuls
+129cd069	Byens puls
+f8515210	Forrige billede
+0ed26265	Billede med en anden størrelse end encoderen.
+aeff7dfe	Forhåndsvisningsbillede
+b869a1eb	San Francisco-billede
+ad136596	Billede uden dimensioner.
+638d754c	Billede {0:N0} af {1:N0}
+00cd80cc	Billeder pr. sekund
+d18d4ec5	Hvilken del af blokken der står på Y-positionen (fanen Video). Nederst vokser nye linjer opad.
+31213b1e	Hvilken kvalitet skal jeg bruge til eksport?
+36b77757	Qualcomm
+2525f3c6	Kvalitet 
+387e968c	Konstant kvalitet
+a855e974	Afspilningskvalitet
+8f9711cf	Standardkvalitet for forhåndsvisning
+61af0557	Standardkvalitet:
+62a2eccd	Kvaliteten blev automatisk reduceret til {0}: computeren kunne ikke følge med afspilningen.
+ad10b62e	Kvalitet {0}
+f6c8473d	Kvalitet: {0:0} (lavere = bedre; 18–23 anbefalet)
+865599f5	Hvor mange gentagelser efter klippet?
+c98e55fb	Udbrændt
+179e051c	Varm
+bc314f33	Bounce
+59560dab	QuickTime Animation
+d0db601b	Radius
+59704d7a	Lysstråler
+60f92f6f	Revet
+ea74fffe	Sporing
+62609ef1	Sporing at følge
+f7514da1	Kameraesporing
+1e60492a	Kameraesporing: {0}
+1e5e1bb5	Bevægelsessporing
+b4689945	Sporing fulgt af masken
+da1525a1	Sporing {0}
+68714cde	Sporing, stabilisering og masker
+df4ca6e8	Sporinger
+99c2a78a	Sporer bevægelsen…
+67b47953	Spor
+4479a267	Spor hovedet
+772bee3a	Spor bevægelse
+3c994d1d	Spor bevægelse ({0} billeder)
+1edad40a	Spor kroppen
+d4a3d974	Spor person
+824f6bec	Spor person (AI)
+3bf6fd57	Spor person med AI
+07cf1cc3	Spor {0}
+892112df	Kanelspor
+3725b723	Cypresspor
+de98cdf6	Bevægelsesspor, når position, skala eller rotation er animeret med keyframes
+ac3e35fc	Forhold
+9793a5a3	Højlys
+1e866939	Fremhæver detaljer (uskarp maske).
+51ed74e8	Rec. 2020
+c15ffc8e	Rec. 709 (standard for video)
+ce7b87d4	Anbefalet til Full HD-projekter: forhåndsvisning {0}, {1} MB til færdige billeder
+1abf216d	Anbefalet til Full HD-projekter: {0} forhåndsvisning, {1} MB til færdige billeder{2}
+494a569b	Talegenkendelse (automatiske undertekster)
+b2b73bb5	Talegenkendelse til undertekster
+b659da7f	Beskær
+33efa939	Beskæring
+b59eb5ff	Gendan projekt
+1305406c	Kilde
+f0cda431	AI-funktioner
+5dfeb2fb	Ukendte funktioner ignoreres og kan gå tabt ved gemning.
+c755de94	Editorens funktioner
+fd609e59	Modellens funktioner
+9889fca2	Funktioner: fjern eller erstat baggrunden, automatiske undertekster, isolér stemmen, reducér støj, find scener, fjern stilhed, spor personen og forbedr billedet. Kun "Fjern baggrund" er installeret; de øvrige modeller installeres via administratoren.
+c54fabd9	Nulstil
+21538449	Nulstil kurve
+26a6efca	Nulstil kurve {0}
+37a0a489	Nulstil transformation
+dc55af2c	Nulstil værdier
+1212c7f2	Nulstil {0}
+25f54698	Hvirvel
+dad8d9fb	Ændr størrelse i monitoren
+7ce6ecfa	For mange omdirigeringer ved hentning af modellen.
+74f8a58e	Reducerer hvæsen og konstant baggrundsstøj (ventilator, aircondition).
+d35c8a94	Reducerer antallet af toner.
+4ba77551	Reducerer støjen…
+76791ad9	Reducér støj
+4ba40cf2	Reducér støj (AI)
+d97ce7ae	Reducér støj med AI
+6044853c	Reducér støj med justerbar styrke
+6ea914ef	Reduktion
+2a26d4b1	Støjreduktion
+94ad0fd2	Videostøjreduktion
+72587b60	Lydstyrkereduktion under tale
+00e6066c	Omformaterer…
+455fbf86	Omformatér
+294088f9	Omformatér 360°
+5c08e459	Automatisk omformatering
+c9d2565f	Automatisk omformatering…
+c354d10e	Omformatér klip
+8bd535e8	Omformatér til {0}:{1}
+7b659c9c	Gentag
+189406ff	Gentag (Ctrl+Y)
+398dbf76	Gentag: {0} (Ctrl+Y)
+e70460ad	Forfin kanter
+be89bad2	Linseflare
+9c34b3cd	Lokal teknisk log
+e9e0cbd8	Geninstallér
+75b6dc2a	Ur
+bd50c325	Remote Display
+f25c2a9f	Fjerner klippets lydstyrkeanimation
+a2d635f9	Fjerner farven med lidt mere kontrast.
+cf1ef0f5	Fjerner farven.
+d9633a68	Fjerner animationerne for position, skala, rotation og uigennemsigtighed.
+92e5d43d	Fjerner den grønne, blå eller anden farvebaggrund (RF112–RF118).
+a3037dc7	Fjern
+8fe35595	Fjern "{0}" fra projektet?\n\nDen oprindelige fil slettes ikke.
+f7ca4a2d	Fjern "{0}"? Funktioner, der afhænger af den, bliver utilgængelige.
+c9b70322	Fjern animation af {0}
+a689d5fe	Fjern nedtoning
+659a054f	Fjern kategori
+451fd00a	Fjern hastighedskurve
+59edc3f0	Fjern fra køen
+208d6759	Fjern fra projektet
+aee6ac44	Fjern effekt
+ebff964d	Fjern stabilisering
+8317d524	Fjern formnøgle
+9a74cc03	Fjern baggrund
+b2984529	Fjern baggrund (AI)
+1dd99ff6	Fjern baggrund med AI
+4c124771	Fjern kursiv
+032a18e6	Fjern keyframe
+7a8f424d	Fjern keyframe for {0} på dette tidspunkt
+223d4815	Fjern undertekst
+e1914583	Fjern markør
+bf1976de	Fjern model
+4b277df4	Fjern maske
+19a414f6	Fjern medie
+c42d7a7e	Fjern fed
+a5d76ce6	Fjern sproget {0}
+eb0db893	Fjern pakken "{0}" fra denne computer? Projekter, der allerede bruger dens klistermærker, beholder de importerede kopier.
+63dc024a	Fjern pakke
+abd7c83a	Fjern sporing
+7792337a	Fjern farvereflekser
+53a6ae34	Fjern stilhed
+51948b7a	Fjern understregning
+20069d00	Fjern overgang
+289477e3	Fjern segmenter
+031bc0e2	Fjern segmenter uden tale
+ce16f759	Fjern segmenter uden tale med AI
+2a2d375c	Fjern spor
+fe183a44	Fjern {0}
+f595a550	Fjern {0} {1}
+98b8ca4f	Fjern {0} {1} (AI)
+3d6450e5	Renderer
+ca93daeb	Render eksportkøen i baggrunden
+2eeaa206	Render i baggrunden
+75887a79	Render i baggrunden (fortsæt redigering under eksport)
+ea44d3e6	Rendering
+1fc7eefa	Omdøb markør
+d6399374	Omdøb markør…
+910b85d5	Omdøb medie
+d7ba6b22	Omdøb medie til "{0}"
+b2b9b581	Omdøb projekt
+5b078c47	Omdøb spor
+ba30f96d	Omdøb spor…
+4b01bca3	Omdøb…
+11deac2c	Omarrangér effekter
+10dcbba1	Omarrangér lydeffekter
+c77828a1	Omarrangér masker
+ff34aa43	Gentager klippet lige efter det
+1bc887aa	Gentager segmentet af de valgte klip eller, uden valg, hele sekvensen
+2313f437	Gentager videoen i flere billeder side om side eller spejlvendt.
+77cc60ba	Gentag segment
+89ee5557	Gentag segment {0}×
+49ddd1cb	Gentagelser
+86ae2870	Forsinkede gentagelser af lyden.
+35e011ce	Afspil (mellemrum)
+a495ed65	Afspil / pause
+46d1e868	Afspil baglæns
+21dd9981	Afspil normalt
+d6daab90	Afspil/Pause
+fb8c80e2	Afspilning
+742773f3	Opløsning
+ab6ca17a	Forhåndsvisningens opløsning
+cd883163	Projektets opløsning og billedfrekvens; justér alle parametre frit.
+34db3a15	Svarer ud fra manualen, uden internet.
+9b94de36	Gendan standardskabeloner
+3d1dd24d	Gendan monitoren
+ae9f4b28	Gendan standard
+6e236e55	Gendan modelens standard
+21049745	Gendan alle
+8db954de	Gendan alle standardskabeloner
+b4fc57a4	Gendan alle standarder
+f29d8f09	Retusering
+58967e70	Retusering › Skønhed: hud, udtryksrynker, øjenposer, ansigt, øjne, næse, mund og øjenbryn
+8481719d	Retusering › Makeup: looks, øjenvipper, øjenskygge, eyeliner, øjenbryn, læbestift, blush, kontur, highlights, øjenfarve og fregner
+112917dc	Retusering: skønhed
+bcefb06d	Retusering: makeup
+a97a2f58	Retusering: {0}
+6304c501	Genoptag
+8253f604	Genoptag eksport
+f9801bb3	Ansigtsretusering med ansigtsmasken (lokal model): blødere og lysere hud, færre udtryksrynker og øjenposer under øjnene samt justeringer af ansigt, øjne, næse, mund og øjenbryn.
+b1ec1e0a	Spol tilbage
+d10e481f	Retro
+0ff11311	Rektangel
+22d5f75c	Afrundet rektangel
+502b2af6	Viser videoen i begyndelsen af klippet: udtoning, gardin, iris, filmbjælker, sløring, zoom, flash…
+dfdb85c3	Efterklang
+883361d5	Right
+1cbafdcf	Robot
+9ab0d1ea	Farvehjul
+e9963f73	Farvehjul: {0}
+9c0f9b45	Farvehjul
+762ab498	Farvehjul: {0}
+9353deae	Vandret rulning af tidslinjen
+3bc3567a	Romantik
+46e58e97	Rosaagtig
+a172f3db	Pinkamour
+a8bf82e2	Ansigt (hoved)
+97615d97	Ansigt · slank
+ae0506ab	Rotation
+57a73ede	Lilla
+f0005f9e	Blomstrende blush
+2e7c388d	Filmkorn.
+d547c308	_Lineal
+4cc178d3	Lineal
+49a11f80	Tidslineal
+8857e42a	SAPI er ikke tilgængelig.
+023910a6	SDL3 kunne ikke åbne en lydenhed: 
+23896bc5	SDL3 kunne ikke åbne en lydenhed: {0}
+01fe02bf	SDL3 kunne ikke starte lyden: 
+393abf95	SDL3 kunne ikke starte lyden: {0}
+30f9d184	Ugyldig SHA-256 for '{0}' ({1}).
+b2b13af1	Ugyldig SHA-256 for '{0}'.
+d6a4f4dc	SVT-AV1 (software)
+478a0bf8	SYSTEM\\CurrentControlSet\\Control\\Class\\{4d36e968-e325-11ce-bfc1-08002be10318}
+f8afdd8d	Ryster billedet som et håndholdt kamera, med justerbar styrke og rytme.
+94f6b18b	Hop (pop)
+cd57d86d	Automatisk gem
+aef7cd5b	Gem
+50fc99c9	Gem _som…
+7368658c	Gem ændringer
+5fee64c3	Gem ændringer i skabelonen
+836775bf	Gem præferencerne
+4fa1f152	Gem som
+2ac18b26	Gem som _skabelon…
+97c7861a	Gem som skabelon
+a31bca92	Gem som skabelon…
+9a7d2d6d	Gem som ny skabelon
+233b170f	Gem som ny…
+f9f64ce9	Gem som titel
+cb5b463b	Gem som…
+aa846485	Gem indstillinger
+2eed6249	Gem det nye projekt som
+0bcac467	Gem projekt som
+a35b27c8	Gem tekst som titel…
+841e268c	Gem den valgte tekst som titel
+9ed52789	Gem den valgte tekst som titel…
+200f67c8	Gem titel
+3cf0f322	Gem automatisk en gendannelseskopi
+8295bfb6	Gem projektet for at beholde de gendannede ændringer.
+7cdb7ed8	Fregner
+e18cbc44	Mætning
+e7480ffb	Lydmætning.
+ddb5a44a	Ud
+f2b7aa54	Lydudgang for forhåndsvisningen
+bd44d5e0	Udtoning
+c86bc40d	Personsegmentering (fjern baggrund, spor person)
+96c4069d	Segoe UI
+a22df4a4	Følger området gennem hele klippet, fra billedet hvor det blev markeret
+87eae1d4	Følg
+3eb96537	Følg bevægelse
+aeccaa09	Følg bevægelsen
+c02993f6	Følg sporing
+3e3a300d	Følg {0}
+268c417e	Sekunder at forskyde
+5821979a	Sekunder; negativ værdi flytter underteksterne tidligere
+71a2cb59	Vælg _alle
+6dc56b9d	Vælg alle
+2d48ee32	Vælg mindst to klip for at gruppere.
+6f62c475	Vælg mindst to klip for at knytte dem sammen.
+f117b512	Vælg mindst ét klip.
+0f648cfe	Vælg to lydklip fra samme begivenhed (Ctrl+klik). Den på det øverste spor forbliver stående, den anden flyttes.
+3e44a0e4	Vælg to lydklip fra samme begivenhed (f.eks. kamera og optager). Den på det øverste spor forbliver stående, den anden flyttes.
+407a3e87	Vælg klippene til det sammensatte klip.
+24461b9c	Vælg mindst to video- eller billedklip.
+aef8d6e3	Vælg et klip
+2b6ce560	Vælg et sammensat klip.
+d7acb076	Vælg et video- eller billedklip på tidslinjen for at anvende effekter og rette farven.
+dcc81347	Vælg et video- eller billedklip på tidslinjen for at redigere transformation, keyframes, hastighed og overgange.
+33c23156	Vælg et video- eller billedklip på tidslinjen.
+3be475e0	Vælg et video- eller billedklip for at anvende beskæringen.
+9101f57d	Vælg et video- eller billedklip for at beskære og zoome.
+e612ee70	Vælg et video- eller billedklip.
+b6937e77	Vælg et videoklip for at fryse billedet.
+6ed8deff	Vælg et video-, billede-, tekst- eller grafikklip på tidslinjen for at bruge masker, sporing og stabilisering.
+e98708b0	Vælg et videoklip.
+5e295043	Vælg et lydklip (eller en video med tilknyttet lyd) på tidslinjen for at justere lydstyrke, effekter og loudness.
+623f2504	Vælg et lydklip (eller en video med tilknyttet lyd) på tidslinjen.
+d5b35acf	Vælg et klip på tidslinjen, og åbn fanen AI i egenskaberne. Alt behandles på denne computer.
+9b7db2e8	Vælg et klip på tidslinjen, og dobbeltklik på et element (eller brug Anvend).
+77f7e80e	Vælg et klip på tidslinjen for at redigere dets egenskaber.
+1eacd2c6	Vælg et klip på tidslinjen for at bruge funktionerne for kunstig intelligens (behandles på denne computer).
+aa3a6b36	Vælg en tekst på tidslinjen.
+9eb75f87	Vælg en tekst, titel, kredit, bundlinje eller undertekst på tidslinjen. For at oprette en, brug sektionen Tekster i biblioteket.
+77fbdf0b	Vælg et medie i biblioteket for at se oplysningerne.
+1f2d5796	Ingen animation
+ccad7dc6	Uden kategori
+c466c139	Hvis der ikke er noget klip lige før dette, er overgangen en indgang: den afslører klippet over sporene nedenunder.
+623e74ba	Ingen hardwareafkodning af video: brug proxyer til videoer i høj opløsning.
+769f6a0a	Ingen model: bruger farvesammenligning (mindre præcis)
+f43c3023	Ingen model: bruger farvesammenligning mellem billeder (mindre præcis). Installer scenemodellen for et bedre resultat.
+0da0de24	Unavngivet
+104056ac	Ingen tilladelse til at få adgang til:\n{0}
+ca55db2c	Ingen tilladelse til at bruge kameraet. Tilføj din bruger til gruppen "video", og log ind igen.
+3ec071bd	Intet dedikeret grafikkort: effekter og AI bliver langsommere, og forhåndsvisningen bruger reduceret opløsning.
+751aa842	Støjfri (AI)
+9469c655	Uden titel
+ba5d2abf	Ingen udklipsholder tilgængelig.
+142c1048	Ingen lyd
+c76fa9d1	Følsomhed
+16deab74	Følsomhed for slag
+e7c1098a	Følsomhed for scener
+0e66ef4d	Adskiller personen fra baggrunden med en lokal segmenteringsmodel og gør baggrunden gennemsigtig, farvet, sløret eller erstattet af et andet billede/en anden video (RF102–RF109).
+c7ef9804	Adskiller stemmen fra de andre lyde og reducerer baggrundsstøj.
+1b907390	Adskiller stemmen fra de andre lyde…
+ede479b1	Adskil tale fra stilhed ved generering af undertekster (mindre opdigtet tekst i passager uden tale)
+9791c58f	Sekvens
+453b0ca2	Billedsekvens
+4cf809fc	Inkompatibel sekvens.
+f95c7cec	Hele sekvensen
+d70702a9	Sekvensen blev ikke fundet i projektet.
+d8a45bbe	Sekvensen blev ikke fundet.
+a432f80d	Hovedsekvens
+233187da	Serenade i krattet
+2d670dbf	Serilog
+b47459a4	{0} downloades fra de officielle kilder (huggingface.co og github.com).
+65a38c35	Følgende installeres i denne rækkefølge:\n{0}\n\n{1}\nIngen af dine data sendes. Fortsæt?
+d06fea30	Pil
+172b8b49	Din tekst her
+64e1842b	Indstillingssektioner
+2e544a29	Shift
+6a042715	Shift+Delete
+2573bb36	Shift+F1
+8604a075	Shift+Left
+2d81cc7b	Shift+Right
+7db76b4c	Shift+Z
+d5eef8ad	Sierra
+d9eb530f	Gør den originale lyd stum
+5da2091e	Gør spor stum
+a02d9202	Gør sporet "{0}" stumt
+1375d7b5	Gør {0} stum
+4485c795	Silero VAD 5
+9735f192	Stilheder
+9313455e	Ja
+31157b16	Ja ({0})
+2a153ba8	Ja, men dette system bruger kun CPU'en
+1dd24ca2	Enkel
+8666ae09	Simulerer rummets klangmiljø.
+878cedb6	Svagt signal
+b552a7df	Synkroniseret: forskudt {0} s (konfidens {1}).
+87628281	Synkroniser
+91f4c48a	Synkroniser via lyd
+ee77dd94	Skarlagenrød symfoni
+6975441d	Understøttede operativsystemer: {0}.
+cf7d46de	Status
+a0ffe381	Slides
+60fbc8a7	Stiger op nedefra til den oprindelige position.
+c6fab07f	Øjenbryn
+da88ad51	Øjenbryn · hæv
+97a0fa09	Om
+28c195e3	Om Meu Editor de Vídeo
+8c661457	Overlejring
+eeaea3b8	Overlejring
+054d9088	Overlejrer skærmen på et kamera, en telefon, et sigte, nattesyn, en kikkert eller et overvågningskamera.
+9c2ace19	Software (mest kompatibel)
+d76b2abd	Fri software licenseret under GPL-3.0-or-later (GNU General Public License, version 3 eller nyere). 
+ba309e78	Fri software licenseret under GPL-3.0-or-later (GNU General Public License, version 3 eller nyere). Du må bruge, studere, ændre og videredistribuere programmet under vilkårene i denne licens; programmet distribueres uden garanti.
+af5855be	Software\\Meu Editor de Vídeo
+15b49896	Solo på spor
+0e50c296	Solo {0}
+7677bcb8	Solo: hør kun spor i solo
+fd58de69	Slip
+7c8b936e	Slip sporingen
+f0e8a4bf	Slip for at importere
+1c50785c	Lyd fra en gammel telefon eller radio (smalbånd).
+dc0761c7	Læg til
+ffe53031	Skygge
+a9e12e61	Øjenskygge
+0f823152	Slagskygge
+b63068f3	Skygger
+58eda3a6	Blå skygger og orange højlys (teal & orange).
+9ca02d14	Mørk stemningsfuld filmisk
+6ec59632	Kun CPU
+20eac5aa	Space
+e8c62d33	Mild
+b2d4d83b	Blød (ind- og udtoning)
+97d2111d	Blødhed
+11cdc5f9	Overgangens blødhed
+2483bc5d	Udjævner kornet i optagelser med lidt lys og bevarer kanterne.
+5e3ddc33	Udjæv
+dac230c4	Blødgør kant
+3d407cd9	Blødgør kanter
+d5515f4f	Udjævning mellem billeder
+495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
+8c02a511	SubRip (.srt)
+57e96679	Stig op fra neden
+5224efb1	Flyt masken op
+6b104bc1	Understregning
+ce8f5d96	Erstat fil
+306dd9dc	Træk fra
+7d1e43f1	Snavs
+178a4311	Indhold
+2003ea55	Teknisk support
+00e2a93d	Toner ind fra gennemsigtig i begyndelsen og ud igen i slutningen af klippet.
+268bb9fe	Tonet ind og ud
+d1122bc8	Høj kontrast-thriller
+5e9eaa7e	Svg.Skia / SkiaSharp / HarfBuzzSharp
+97578a67	Swin2SR let 2×
+6725e7bb	System
+175f9366	Der kræves cirka {0} ledig diskplads 
+f3ab48cd	Der kræves cirka {0} ledig diskplads for at downloade og pakke modellerne, men der er {1}.
+f36d6efc	Sepia
+cede683f	Kun tekstklip kan blive til titler.
+7ee2f064	Kun 16-bit PCM WAV understøttes.
+e1ff7057	T  {0}
+8c1b2d47	T  {0}…
+4ef7b9ca	Gammelt tv
+21bed0ea	Størrelse
+3681e640	Målstørrelse i MB
+a50c4359	FFT-størrelsen skal være en potens af 2.
+9e6b6789	Rumstørrelse
+0ad16ce4	Områdestørrelse
+6295da7b	Ugyldig LUT-størrelse på linje {0}.
+7e2b0832	Blokstørrelse
+a811c9b4	Ugyldig størrelse for '{0}' ({1}).
+c10e2d3d	Ugyldig størrelse for '{0}'.
+cdb3bf8d	Bundlinje
+ecd8cf20	Bundlinje (lower third)
+d2ce481a	Sort bjælke
+5a56637c	Konstant bitrate (CBR)
+5a21f8f7	Samplingfrekvens
+a0fddddc	Ukendt samplingfrekvens.
+ffd495bc	Ugyldig samplingfrekvens.
+b27ca00f	Bitrate
+152bf9ec	Videobitrate (kbps)
+8f978747	Videobitrate i kbps
+911cdb53	Lydbitrate (kbps)
+6ef27c6b	Lydbitrate i kbps
+1d1b1318	Billedfrekvens
+c55fd7cd	Brøkagtig billedfrekvens skal skrives som en brøk (f.eks. "30000/1001").
+97099a8f	Ugyldig billedfrekvens: "{0}".
+78f1677d	Tom billedfrekvens.
+f3a14d10	Variabel bitrate (VBR)
+2d31efc9	Skærm
+3ad25f2d	Skærm der skal optages
+cdd35dea	Fuld skærm
+8998ed98	Fuld skærm (F11)
+e6cd0bd5	Delt skærm
+db13f609	Hele skærmen
+3dea091f	Skærm {0} (primær) — {1} × {2}
+3e6a2a3d	Skærm {0} — {1} × {2}
+7dde99b5	Telefon / radio
+d5df3708	Tema
+46757bac	Temperatur
+1880b1b3	Tid: {0}
+9e2ffdc1	Timer
+724b8eaf	Tendenser
+c307b025	Prøv igen med software-encoderen (valgmulighed "Encoder: software").
+6df3d666	Tekst
+55a407f1	Tekst (Enter laver et linjeskift)
+01007cb9	Tekst 1
+03900a2b	Tekst der skal læses op
+3d345c85	Undertekstens tekst
+0d089536	Fed tekst med blød skygge; toner ind og ud.
+0dfff1df	Tekst til tale
+15deb25f	Tekst til tale…
+dba3d15a	Almindelig tekst
+835dc419	Tekster
+b426f76d	Tekster kan kun placeres på tekst- eller undertekstspor.
+1feb7033	Slidt tekstur: ridser, støv, gammelt papir, snavs eller brændte kanter.
+3868d284	Type
+9e753333	Alle kategorier
+f2a404ee	Alle medier kopieres ind i projektfilen (.med), som derefter kan tages med til en anden computer.\n\n
+aaaa1558	Alle medier kopieres ind i projektfilen (.med), som derefter kan tages med til en anden computer.\n\nFilen bliver større. Vil du fortsætte?
+3010760c	Alle skærme
+6b90a5ae	Alle filer|*.*
+791b5a92	Tolerance
+81f3bf42	Tonehøjde
+50daaf94	Tonehøjde følger hastigheden
+31f18c36	Gammel tone.
+ff780827	Tomáš Souček / TransNetV2 (ONNX-eksport elya5/transnetv2)
+91993891	Farvetone (grøn/magenta)
+e13f2454	Rene, blålige toner.
+61889fa9	Solnedgangstoner.
+e757c88e	Mellemtoner
+a8621da1	Top
+4bc31cf0	Blokkens top
+680101ba	Gylden toast
+c9b3c382	Total
+10c36c9b	Ikke-eksisterende job.
+73ca49f9	TransNetV2 (scenedetektering)
+6fc9581d	Transskriberer talen i lyden (portugisisk og andre sprog) for automatisk at generere undertekster med høj præcision.
+c62f017a	Transskriberer tale…
+3257ba09	Omdanner en 360°-video (ækvirektangulær) til en almindelig visning: vælg hvor kameraet kigger hen og synsfeltet. Animer med keyframes for at flytte kameraet.
+b3dc418d	Transformation
+076c68a9	Overgang
+298eb9ed	Indgangsovergang
+05104eb4	Overgange
+1c163cbc	Billedovergange gælder kun for visuelle spor.
+0e733e44	Gennemsigtig
+b2ef043b	Gennemsigtig (viser sporene nedenunder)
+e046bcea	Gennemsigtighed
+58397e06	Gennemsigtighed for den fjernede baggrund
+e9e86c21	Ugyldigt renderingsinterval.
+1da54087	Ufuldstændigt interval: {0}
+c2e14f61	Rystelse
+2791248f	Spor
+3ee84c6e	Effektspor
+b16877fc	Billedspor
+9ef688e1	Undertekstspor
+98374ac0	Undertekstspor
+9f54018c	Tekstspor
+25065ec1	Videospor
+afb4371a	Lydspor
+233d94a9	Spor ikke fundet.
+d3d62cc2	Sporet har ingen undertekster. Brug Tilføj.
+5346e9c6	Spor
+f2b66c0c	Tidslinjens spor
+c5c2ad6d	Trekant
+8bf6d35e	Skift LUT
+cd409788	Skift baggrund (AI)
+ac950bd2	Skift musik til visualiseringen
+7084320b	Dæmpet turkis
+4c08a5d5	Titel
+ddbb6686	Titlen "{0}" er gemt i Mine elementer.
+4810863b	Stor centreret titel, der zoomer ind.
+a559e5d2	Gemte titler
+26204b02	USR-{0}
+b2d639ee	En pakke er en .medpack-fil (ZIP) med mapperne figurinhas, titulos og modelos. Alt bliver på denne computer.
+c29337f0	Et frosset billede kan ikke afspilles baglæns.
+64dee0dc	Et frosset billede har ingen hastighedskurve.
+2576a6be	En LUT i dette projekt ligger på en anden computer i netværket og er blevet slået fra, fordi projektet kommer fra internettet. Slå effekten til i panelet Egenskaber, hvis du stoler på projektets kilde.
+a83f2382	Et virtuelt kamera følger personens hoved eller krop (lokal segmenteringsmodel): automatisk klipning, rystelse og sløret baggrund.
+e2226fad	Ét fuldt omløb (360°) over hele klippet.
+82c40983	Ukendt inputformat
+55490a4b	Up
+c628bd83	UpdateTrackCommand må kun ændre sporegenskaber.
+820eaa6a	Brug
+635c4024	Brug GPU
+af1b8596	Brug grafikkortet til at afkode og kode video
+00e05d1d	Brug projektets opløsning
+352e1bb6	Brug proxyer i forhåndsvisningen (store videoer bliver lettere; eksport bruger altid originalen)
+f070c3ff	Brug proxyer i forhåndsvisningen når de findes
+d3078cc6	Brug kun CPU
+5aecb57a	Brug formatet TT:MM:SS:BB (timer, minutter, sekunder og billede).
+432f6735	Cacheforbrug
+f53bbaa0	Bruger
+849d2880	Værktøjer
+674bff60	VA-API (GPU)
+226ba415	Ugyldig værdi på LUT-linje {0}.
+678481aa	Lyslækage
+44513567	Lyslækager, linseflare, stråler, bokeh og farvede lys, der bevæger sig over billedet.
+eff48b08	Gamle dage
+7780d60c	Hastighed
+811994bb	Hastighed (0,1 til 16; 1 = normal)
+797088f1	Hastighed (langsom ← → hurtig)
+f490af28	Talehastighed
+f779c799	Klipets hastighed
+59d5e221	Ugyldig hastighed
+5e82d5ac	Ugyldig hastighed.
+73125c38	Forudindstillet hastighed
+b48e6cce	Hastighed {0}×
+4ffae93b	Hastighed…
+c73611a9	Se de tilgængelige modeller og installer uden at bruge terminalen
+40598e1c	Grøn
+ff7fbde4	Havskumsgrøn
+71d6e741	Grøn · forskydning
+4034d241	Grøn · forstærkning
+111fe10c	Blågrøn
+45843491	Kontrollerer og installerer pakken…
+b4de2f0a	Kontrollerer resultatet
+fd732a2b	Søg efter opdateringer
+6e2cb165	Kontrollér integritet
+c8c4334a	Kontrollér månedligt
+a25648cb	Kontrollér månedligt for nye opdateringer
+c0c555d2	Kontrollér månedligt:
+be434a66	Søg efter opdateringer
+a053b0c0	Kontrollér internetforbindelsen og prøv igen; det, der allerede er downloadet, genbruges.
+4641ce70	Kontrollér, at kameraet og mikrofonen ikke bruges af et andet program.
+6741b8b5	Rød
+20defe23	Rød · forskydning
+8eb167bc	Rød · forstærkning
+15116ba3	Version
+9f8f7a58	Version 
+1b719fd0	Ugyldig formatversion: '{0}'.
+c23c0fb4	Ny version tilgængelig
+503b71a5	Version {0}
+3cf7f953	Version {0} · {1} · {2}% oversat
+727cd3a6	Lodret
+2a2939fa	Lodret 1
+c36ee81e	Lodret 2
+d534be82	Video
+b15d9e4c	Forbind medier (filerne bliver, hvor de er)
+7be26e28	Forbind eksterne medier
+67cc3632	Forbind lyd og video
+d4ceee12	Vignet
+a340cd7f	Blød violet
+92bea0f0	3D-kortvending
+d02c86fe	Virtuel
+99d8155c	Besøg vores websted
+d8faa83c	Besøg Meu Editor de Vídeo på GitHub
+b11b8edc	Søger
+17296860	Sommervisning
+b5b3551f	Lydvisualisering
+1acb4b8f	Vis
+f7e08538	Nattesyn
+585cd8ea	Livlighed
+5e01d38c	Du har den nyeste version!
+7bacbc5a	Du må bruge, studere, ændre og videredistribuere programmet på vilkårene i denne licens; programmet distribueres uden garanti.
+cbf8103b	Spol 1 sekund tilbage
+51180d5d	Sæt det sammensatte klip tilbage til normal hastighed, før du fortryder det.
+b10fb966	Lydstyrke
+7f6e6649	Sporets lydstyrke
+e772276e	Sporets lydstyrke (dB)
+422fed39	Klippets lydstyrke
+5b24e3ed	Monitorens lydstyrke
+94460ea5	Monitorens lydstyrke (påvirker ikke eksporten)
+bf1a26a2	Lydstyrke reduceret med {0} {1} ved tale
+8ae9c79c	Lydstyrke reduceret med {0} {1} ved tale{2}
+f6f9872c	Lydstyrke {0}
+5ff98236	Vorbis
+c9566ca4	Stemme
+4c65fff4	Stemme (AI)
+eee0df8e	Stemme og baggrund på separate spor
+4c17b0b8	Stemme og baggrund på separate spor{0}
+bf2a6b1b	London-slør
+bc10c86c	Video
+de71e378	Video 1
+cdbc24ea	Video 2
+327771fc	4:5-video til Instagram-feeden.
+d9ca0b40	Vandret 4K-video
+a1f6f67b	Vandret Full HD-video
+3fee37c3	Vandret Full HD-video til YouTube. Bevarer projektets billedhastighed.
+3a9fc0ce	Let vandret video til afsendelse i chats, begrænset til ca. 16 MB.
+f7206e7f	Kvadratisk video
+871aa6c3	Kvadratisk 1:1-video til Facebook-feeden.
+5cc33dc3	Lodret video
+ddd9ed7e	Lodret 9:16-video til Facebook Reels.
+d08cb210	Lodret 9:16-video til Reels.
+2b0f40dc	Lodret 9:16-video til Shorts.
+a4366291	Lodret 9:16-video til TikTok.
+1bee19fb	Let lodret video, delt op i filer på op til 60 sekunder.
+a8316aaf	Vintage-video
+a01b0354	Videoer
+e5432657	Videoer, lyd, billeder og projekter behandles kun på denne computer. Internettet bruges kun 
+aa524ea7	Videoer, lyd, billeder og projekter behandles kun på denne computer. Internettet bruges kun til at downloade AI-modeller, når du beder om det, under Værktøjer › AI-modeller › Download modeller.
+a9cb52c8	Livlig
+90b67b2b	WebVTT (.vtt)
+0edcc541	Webcam
+2505d743	WhatsApp Status
+a44a7bf7	WhatsApp-deling
+5b066bdd	Whisper large-v3 turbo (flersproget)
+71d82da2	Whisper.net (whisper.cpp)
+3019947b	Bredde
+d598026a	Windows
+89c9b653	X (Twitter)
+fc450a13	Xiaobin Rong / GTCRN (streaming-eksport andrelgomes/gtcrn-stream)
+85a39ab3	Ja
+e720df12	YouTube 4K
+2f8b5495	YouTube Shorts
+509c517e	Zoom
+4b0a67b2	Zoom 10%
+877ff6c8	Zoom 100%
+b56bbac8	Zoom 200%
+128b84ab	Zoom 25%
+014fd42a	Zoom 400%
+e4cceb68	Zoom 50%
+6148a4de	Zoom 75%
+433344e4	Tidslinjens zoom
+c8ca981d	Langsom zoom (Ken Burns)
+6c1a02a4	Zoom for at skjule kanterne
+55ec4084	Pulserende zoom
+99df1621	Zoom: tilpas
+354c64b6	[v]
+35ac4774	[{0}:v]scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p[v]
+25754c5c	[{0}:v]scale={1}:-2[cam];[{2}:v][cam]overlay={3}:{4}:shortest=0,scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p[v]
+863cb778	^!\\[([^\\]]*)\\]\\(([^)\\s]+)\\)$
+73e0ad1a	^[0-9a-fA-F]{64}\\z
+9328f6ae	^[a-z0-9][a-z0-9._-]{1,63}\\z
+38987917	^\\s*(?:(\\d{1,3}):)?(\\d{1,2}):(\\d{2})[,.](\\d{1,3})\\s*-->\\s*(?:(\\d{1,3}):)?(\\d{1,2}):(\\d{2})[,.](\\d{1,3})(?:\\s.*)?$
+14770a87	_Åbn…
+c80528f0	_Analysér medie
+5b46cdc4	_Pak medier ind i projektet…
+8d451aba	_Eksportér…
+2b3f02df	_Renderingskø…
+226bb3a9	_Optag skærm, webcam og mikrofon…
+8e6c50c3	_Importér medier…
+89929850	_Afspilningsområde i loop
+e710b660	_Tidslinje
+4f4ef64d	_Find manglende medier…
+42e0bd2b	_Layouttilstand
+5aac92de	_Nyt projekt…
+7962c89c	_Indholdspakker…
+2f3d9b7b	_Standard
+81979bb4	Afspilnings_kvalitet
+ae212840	_Automatisk genindramning…
+c9fd8063	_Delt skærm
+66ca46a8	_Tekst til tale…
+84d0a40a	_Video
+beeb8013	åbning.{0}
+2c0296cc	åbn fil
+9e27b666	åbn outputfil
+ef92a36f	åbn encoder {0}
+934575b1	åbn decoder
+b9b5c397	allokér pakke
+761b0219	allokér billede
+9d76050f	allokér lydbillede
+1361154d	allokér lyd
+74aa10e2	analysér spor
+c715587d	animeret
+7937c190	gem lyd
+ae270ee9	ulæselig fil
+8ba9822a	audio=
+544dafe5	audio={0}
+10825006	hoved
+91a303dc	klip
+29845357	kodning af billede
+c33b502c	kodning af lyd
+c9e84ea7	med lyd
+48bc6790	fuld
+dfad5520	konfigurér lydkonvertering
+11377e0b	konfigurér decoder
+c082804e	konfigurér lydspor
+69a7696d	konfigurér GIF-palet
+e37e9336	forbliver kun på denne computer. De genererede .medmodel-pakker gemmes og kan kopieres til 
+e864d54f	forbliver kun på denne computer. De genererede .medmodel-pakker gemmes og kan kopieres til at installere på en anden computer uden internet.
+fc913a8b	konvertér farver
+cf5e57be	konvertér billede
+2e7f44cf	konvertér lyd
+bd07c7d1	kopiér kanaler
+816f8dda	opret outputfil
+ddf085fe	opret inputfilter
+ba524c21	opret outputfilter
+5f676671	curve.{0}
+db8ebca2	dd/MM/yyyy HH:mm
+2ff1a41c	afkodning
+56182fa7	dedikeret
+d32330ff	ukendt
+f00aff1c	ukendt
+f4ef89c4	tilgængelig (D3D11VA)
+6e903ce8	varighed {0:0.000} s, forventet {1:0.000} s
+75adcb36	effekt
+dff4b789	ellipse
+f7bfeb5c	afslutning.{0}
+8d3ab4fe	faste adresser og kontrollerer SHA-256-signaturen for hver enkelt. Ingen af dine data sendes: videoer, lyd og projekter 
+b55b893b	faste adresser og kontrollerer SHA-256-signaturen for hver enkelt. Ingen af dine data sendes: videoer, lyd og projekter forbliver kun på denne computer. De genererede .medmodel-pakker gemmes og kan kopieres til at installere på en anden computer uden internet.
+2a3f9dd2	send pakke
+c6905cb4	send billede til paletten
+b9e41f3e	ukendt fejl
+d15917b6	stereo
+38b9b9dd	tale
+300aa066	afslut fil
+c1e5e15e	afslut encoder
+506e319f	afslut dekodning
+58778b73	afslut palet
+f9c187ef	afslut lyd
+4762edfd	format {0}
+9e530d90	fx {0}
+386285e1	generér GIF-palet
+73c092d7	skriv header
+955c0ab4	skriv video
+3bc8d46b	skriv lyd
+69b273a2	vandret
+d36c5a99	billede
+4ac612f8	utilgængelig
+729b076d	start lydkonvertering
+0a23d300	installeret på en anden computer uden internet via „Installér pakke…“.
+2a2dd579	installere på en anden computer uden internet.
+984cb7c5	integreret/delt
+b33b8b9b	omvendt
+d7193032	læs pakke
+93a4057e	læs lyd
+a29adf61	libaom (software)
+62d9ec53	libvpx (software)
+c8f071fc	frihånd
+14cc83c8	log-level=error
+2744bcd2	main_h-overlay_h-{0}
+3f434f27	main_w-overlay_w-{0}
+9719ffe5	mask.shape.{0}
+a600ac39	ukendt hukommelse
+48f811e5	model name
+578d2df9	opbyg GIF-palet
+77d3a161	scenskift markeret
+4cf74d8b	scenskift markeret
+fadf924a	mv-lab/swin2sr (ONNX-eksport Xenova/swin2SR-lightweight-x2-64)
+d1065a79	medie
+98d59752	medie analyseret
+818512fa	manglende medie
+6a9ff032	medier analyseret
+ab57bf31	ingen (bruger processoren)
+7ba120ce	nej (kun CPU)
+4cbd0254	ikke fundet
+e447260d	ikke sporet
+0b4a9d2c	feltet 'packageFormat' skal være 1 eller højere.
+9686fe50	feltet 'sha256' skal indeholde 64 hexadecimale tegn.
+3fef6833	feltet 'sizeBytes' kan ikke være negativt.
+a6e38409	det obligatoriske felt '{0}' er tomt.
+a42d035a	dokumentet er tomt.
+36f8acb2	for at downloade og pakke modellerne, men der er {0}.
+2ab756a6	for at downloade AI-modeller, når du beder om det, under Værktøjer › AI-modeller › Download modeller.
+560c350a	person
+5a894418	forbered billede
+00cdcacc	preset:{0}
+a05df7bc	previews/{0}.jpg
+7514a21e	p{0:000}_s{1:00000}.medseg
+e8a08905	kvadrat
+894c5b6d	sporet
+86ec4e9c	rc=1
+776ab9af	rc=2
+c2573d84	modtag lydpakke
+f6b5588c	modtag pakke fra encoderen
+48d99ef7	genstart lydkonvertering
+bfcb20ec	opløsning {0}×{1} afviger fra den forventede
+a25d0867	rektangel
+941b4897	ingen detaljer
+1539c27b	ingen tale
+3ea47a2f	ingen personer
+aaa71991	uden støj
+85e4ef24	uden lyd
+8a536f7a	halvtoner
+d823a450	sekvens
+19a815b7	stilhed
+dbf0ecff	stilheder
+2a6cf99d	ja (DirectML på Windows), med tilbagefald til CPU
+11bb1524	split[a][b];[a]palettegen=stats_mode=single:reserve_transparent=0[p];[b][p]paletteuse=new=1:dither=sierra2_4a
+a0429600	split[a][b];[a]palettegen=stats_mode=single:reserve_transparent=1[p];[b][p]paletteuse=new=1:alpha_threshold=128
+7ebd5691	thumb_{0}_{1}.bgra
+c4a07dcb	track-pan:{0}
+f18e8122	track-volume:{0}
+8c956af8	tracker.region.{0}
+f2324da5	overfør billede fra GPU
+e0b55ad0	transition:{0}:{1}
+4c0c5e01	passage
+9d9b2ad4	passage fjernet
+26d14aa2	passage uden tale fjernet
+3f5d0704	passager
+28de9814	passager fjernet
+493c1192	passager uden tale fjernet
+b53c780a	spor
+28d1a795	tom
+34da5602	lodret
+6e4c7e0d	video=
+33390d6f	video={0}
+6b4d1ffe	video_size={0}x{1}:pix_fmt={2}:time_base={3}/{4}:pixel_aspect=1/1
+b11740b5	video
+19608919	wheel.{0}
+ad9a1b65	x264 (software)
+a815399d	x265 (software)
+c6985a35	{0:0.#}% · {1}{2}{3} · forløbet {4}{5}
+ca2e9647	{0:0.0} px/s
+3443f971	{0:0} GB
+4b990779	{0:0} px/s
+c4af3181	{0}\nFil ikke fundet: {1}
+0f6cf465	{0} (ledig: {1})
+8a3be517	{0} (nr. {1} til {2})
+dfc7dc1b	{0} (software)
+d9962654	{0} ({1} billeder)
+e631f0fb	{0} ({1} ledige)
+43c6a22d	{0} ({1} logiske kerner)
+fec4e38e	{0} ({1}).wav
+45160b46	{0} FPS
+ed585b7b	{0} GB
+39a32242	{0} GPU
+77e3f271	{0} GPU [{1}]
+92083c69	{0} KB
+a698208f	{0} MB
+f017bf2a	{0} Mbit/s
+968025f2	{0} fil(er) var allerede i projektet og blev sprunget over.
+ccaa7e34	{0} fil(er) kunne ikke importeres:
+da56fad3	{0} beats markeret på tidslinjen.
+5ad0649b	{0} bytes
+d449c235	{0} kanaler
+bc27f047	{0} scener
+465c8cc9	{0} klip valgt
+54d5ecd2	{0} konfliktende kombination(er): ret, før du gemmer.
+bd62479c	{0} kamera(er) og {1} mikrofon(er) fundet. Videoen optages i MP4.
+13d33b3b	{0} video, {1} lyd, {2} undertekst
+88e95c0a	{0} af {1}: {2} — {3}
+c066c8e9	{0} klistermærke(r), {1} titel(er), {2} skabelon(er)
+fefaf00d	{0} sprog tilgængelige på webstedet.
+7986371f	{0} installeret.
+a947d8e2	{0} kHz · {1}
+df42c346	{0} kbit/s
+c121cb08	{0} undertekst(er) · fra {1} til {2}
+084700c8	{0} undertekster genereret. Gennemgå teksten under Værktøjer › Undertekstredigering.
+ef6ae57d	{0} frigivet (de længst ubrugte elementer).
+2bf3bcd8	{0} model(ler) installeret på {1:0} s. De tilhørende AI-funktioner er nu tilgængelige.
+1c89b0ff	{0} medie(r) pakket ind i:\n{1}
+9909c673	{0} medie(r) importeret.
+c74ea951	{0} medier blev fundet.
+0182c6db	{0} eller CPU
+c01fb16d	{0} billeder
+422de1b1	{0} fjernet.
+c33d5482	{0} bruges også i „{1}“
+0b5fb9ec	{0} {1} ({2} s).
+a0932221	{0} {1}. Søg i biblioteket efter tags som „tale“, „person“ eller „lodret“.
+2078e93c	{0} {1}.png
+c923d90e	{0} · inkluderet i programmet
+9e08fe1b	{0} · {1} elementer
+9df19278	{0} · {1} ledige af {2}
+c51615db	{0} · {1} logiske kerner
+6cf6a329	{0} · {1} × {2} · {3:0} ms
+1f0f5a4c	{0} × {1}
+4fe03f70	{0} × {1} ({2})
+4dc678e1	{0} × {1} · {2} FPS
+e890bd6d	{0} × {1}{2}
+2252ad0a	{0} — {1} ledig af {2}
+947efc5e	{0}, med tilbagefald til CPU
+62b2c8af	{0}-{1}.medmodel
+526acf0c	{0}:\\s+(-?\\d+)
+7351ecda	{0}:a
+9c32a96a	{0}:audio:{1}
+5f6a6751	{0}:subtitle:text
+615b81d9	{0}:text:{1}
+93a17486	{0}?lang={1}
+1f6176fe	{0}_{1:yyyyMMdd-HHmmss-fff}.med
+bd1dc71f	{0}_{1}.med
+f2260aa1	{0}atendimento.php?lang={1}
+410196c8	{0}x{1}
+5761280e	{0}|*{1}|Alle filer|*.*
+b72135b1	{0}×{1}
+92808b7c	{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}
+6d2b0d64	|Billeder og GIF'er|
+4e7b2c21	|Billeder og GIF'er|{0}|Alle filer|*.*
+9db4fa74	|Alle filer|*.*
+3c40acb1	|Videoer|
+2350fda6	|Videoer|{0}|Lyd|{1}|Billeder og GIF'er|{2}|Alle filer|*.*
+ee7728ba	|Lyd|
+9ab3d578	|Lyd|{0}|Billeder og GIF'er|{1}|Alle filer|*.*
+d511fafa	Beskæringsområde
+195c60bb	Lyd
+fb8cb31d	Lyd 1
+f84dbc77	Forhåndsvisningslyd
+8a40875e	Støjfri lyd på et nyt spor
+2bfe28fe	Støjfri lyd på et nyt spor{0}
+05791d4c	Lyd
+b548f88c	Episk filmisk
+8b680f94	Justeringsmagnet (N)
+46a5f1fa	Indigo
+2d66dba8	Intakt (SHA-256 stemmer)
+e9863888	Iris
+4f8f39dd	Seneste kontrol: {0:g}
+f9f5483c	lyd
+c5303bde	… og {0} mere.
+852d7316	−14 LUFS — internet (YouTube, sociale medier)
+cbdccd2d	−16 LUFS — podcast
+0eba1991	−23 LUFS — tv (EBU R128)
+3db51a50	−∞ dB
+5ba6351b	◇ Formnøgle
+a59fbd11	◇ opretter et keyframe ved markørens position; med keyframes gemmes en ny keyframe, når værdien ændres.
+3d3e005b	● Optager  {0}   (tryk på F10 eller klik på Stop for at afslutte)
+9a02a010	● ikke gemt
+612a3040	☰  Justeringslag
+65e573ea	☰ Justeringslag
+ddf40d55	⚠ Medie fjernet
+150487bd	⧉  Sammensat klip
