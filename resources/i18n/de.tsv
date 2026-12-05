@@ -2825,28 +2825,15 @@ ed984fe6	'{0}' muss true oder false sein.
 213e7a71	'{0}' muss eine Zahl sein.
 6b14eddb	--label={0} ({1})
 a08bd7e3	/languages/{0}
-3930cb29	Die API hat {0} geantwortet
-0054430c	Die API hat {0}{1}{2} geantwortet
 e65ee222	Die Cloud-KI ist ausgeschaltet. Aktivieren Sie sie unter KI-Einstellungen.
 e2c3884d	Die Cloud-KI ist standardmäßig ausgeschaltet. Auch eingeschaltet muss jeder Anbieter einzeln aktiviert und sein API-Schlüssel hinterlegt werden; jede Übermittlung verlangt eine eigene Einwilligung.
 bfee8651	Die Autorisierung gilt nicht für diese Übermittlung (Dateien, Modell oder Zweck haben sich geändert).
-883ef802	Der Schlüssel ist für diesen Vorgang nicht berechtigt.
 369e99a2	Der Schlüssel ist größer als der Windows-Tresor zulässt.
 357bb766	Die Abrechnung erfolgt durch den Anbieter über Ihr API-Konto.
-25853481	Die Abfrage der Aufgabe kam ohne Status zurück.
-4dd1ff24	Das Konto beim Anbieter hat kein ausreichendes Guthaben oder Kontingent.
-70092b6b	Die Generierung ist beim Anbieter noch nicht abgeschlossen.
 816014bf	Die Integration mit diesem Anbieter wurde noch nicht validiert.
-92041397	Die Modellliste kam in einem unerwarteten Format zurück.
 cc94bcf2	Die Liste der Website ist kein gültiges JSON.
 e2ac64d6	Die Liste der Website ist zu groß.
 3785fa3e	Aus einer Beschreibung
-5b7554a6	Die Antwort auf die Erstellung enthielt keine taskId.
-4f35b27e	Die Antwort des Anbieters hat das zulässige Limit überschritten.
-11ef09cc	Die Antwort des Anbieters ist größer als das zulässige Limit.
-546bda47	Die Upload-Antwort enthielt keine HTTPS-URL.
-dc553edb	Die Antwort ist keine Nachricht von Claude.
-4e43a94e	Die Antwort kam ohne Text.
 49debbfe	Die Katalogversion weicht von der ab, die die Website angibt.
 f8e2a096	Die Katalogversion muss positiv sein.
 10c64477	Zugang '{0}' verweist auf den nicht vorhandenen Endpunkt '{1}'.
@@ -2867,24 +2854,19 @@ f5d2e6bd	Für diesen Anbieter gibt es noch keinen validierten Adapter.
 f4d08e2c	Analyse
 5ede56da	Bildanalyse
 d6ae8027	Videoanalyse
-c5f2eebb	Datei leer oder größer als das Übermittlungslimit.
 aa11c6c1	Dateien, die übermittelt werden:
 a35acdfa	Abonnements von Produkten wie ChatGPT Plus/Pro und Claude Pro gewähren keinen Zugang zu den APIs dieser Hersteller.
 4236e3f5	Abonnements von Produkten wie ChatGPT Plus/Pro und Claude Pro gewähren keinen Zugang zu den APIs dieser Hersteller. Für die API eines Anbieters werden ein API-Schlüssel und die eigene API-Abrechnung des Anbieters benötigt.
 7b0f259d	Aufgaben aktualisieren
-ca5839e3	Authorization
 21522dac	Hinweis zu Testdaten
 29e63dcf	Hinweis zu Abonnements und APIs
 a85ff21e	Schnellaktionen
 3b58808c	Ergebnis wird heruntergeladen
-35e5a963	Bearer
-fe2af2c9	Bearer {0}
 e35a4672	Übermittlung blockieren, wenn der Preis unbekannt ist
 19635ac3	Blockieren, wenn der Preis unbekannt ist
 1d06c306	Modell suchen
 bc97134d	Modell, Fähigkeit oder Beschreibung suchen…
 d80e7a7f	Hinterlegen Sie den API-Schlüssel dieses Anbieters.
-d89265a0	Pfad abgelehnt: Das Ziel muss ein Pfad relativ zum festen Host des Anbieters sein.
 ae7238f2	Abbruch angefordert
 b8d47818	Aufgabe abbrechen
 c55d0e91	Zu vergleichende Fähigkeit
@@ -2910,10 +2892,8 @@ e1896953	Preisvergleich
 7444e37e	Verbunden
 62234598	KI-Einstellungen
 0a582aa3	Einstellungen gespeichert.
-3ec384dd	Abfrage abgelehnt: ungültige Zeichen.
 26335d9d	Verbrauch
 31e47f4b	Testkonto
-45823eaa	Cookie
 bbe3fa7c	Korrigieren Sie die markierten Felder.
 013c25b2	Bild erstellen
 83cd3e69	Drehbuch erstellen
@@ -2932,7 +2912,6 @@ e784fee8	Geben Sie den API-Schlüssel ein.
 23ca55d4	Bildbearbeitung (Inpainting)
 d6f77958	In Bearbeitung
 334646fd	Endpunkt '{0}'
-71cfe60d	Unbekannter Endpunkt im Katalog.
 bb575bda	An den Anbieter übermittelt
 3814037e	An den Anbieter {0} übermittelt
 79c61d3b	An den Anbieter {0} übermittelt.
@@ -2945,7 +2924,6 @@ c9be602b	Wählen Sie ein Modell aus der Liste, um die Details zu sehen.
 5a4bb82f	Dieser Vorgang würde das Monatslimit überschreiten ({0}).
 db1a5370	Diese Simulation würde das Monatslimit überschreiten.
 4b7fa1ed	Status der Cloud
-a1b58dc5	Unbekannter Aufgabenstatus in der Antwort.
 77d4565c	Status des Anbieters
 f8f6a8cd	Status unsicher
 a2f0f6e8	Dieser Zugang wartet noch auf Validierung und kann nicht verwendet werden.
@@ -2957,8 +2935,6 @@ b7377ae8	Geschätzt: {0} (bis {1})
 5398bd5b	Testlabor
 a2cccb06	Ausführungen
 3fe92941	Beispiel-Hersteller
-d46c6f8b	Verbindungsfehler zum Anbieter:
-20a8be42	Verbindungsfehler zum Anbieter: {0}
 f39dd9ba	Hinweis schließen
 bdf62909	Fähigkeitsfilter
 c17460bf	Kategoriefilter
@@ -2980,12 +2956,10 @@ c1909452	Bildgenerierung aus Text (fiktiv).
 f0c1a96c	Diesen Anbieter aktivieren
 9792f479	Anbieter aktivieren
 ab619655	Verbrauchsverlauf
-cc924de1	Ungültiger Host: Geben Sie nur den Hostnamen an.
 e0e2f563	Lokale KI (Hintergrund entfernen, Untertitel, Tracking…) läuft nur auf diesem Computer und sendet nichts über das Internet.
 c1627a41	Lokale KI und Cloud-KI
 2fc9e92c	Die Cloud-KI sendet den Text, die Bilder oder die ausgewählten Ausschnitte an einen Anbieter, nur nach Ihrer Einwilligung für jeden Vorgang, und die Abrechnung erfolgt durch den Anbieter.
 b466467a	Ungültige Anbieter-ID: '{0}'.
-a7a9eae8	Ungültige Aufgabenkennung.
 350380cc	Ungültige Kennung von {0}: '{1}'.
 ba56c4ad	Doppelte Kennung von {0}: '{1}'.
 789c62cf	Testbild 2
@@ -3000,7 +2974,6 @@ a4ae1801	Wichtig zu Abonnements und APIs
 cd793513	Cloud-KI einschalten (globaler Schlüssel)
 d75d7995	Cloud ein- oder ausschalten
 84c61d17	Begrenzt
-a8752096	Nutzungslimit des Anbieters erreicht. Versuchen Sie es später erneut.
 49d40b0e	Limit pro Tag
 98261186	Limit pro Monat
 8a70dba0	Limit pro Vorgang
@@ -3022,8 +2995,6 @@ ba0c2101	Modell: {0}
 f1726671	Kein validierter Zugang mit Preis für diese Fähigkeit.
 b21fb7de	Kein Verbrauch erfasst. Nichts wurde an die Cloud gesendet.
 bcdcea8d	Es wird kein Text gesendet.
-444e6983	Kein Schlüssel konfiguriert.
-23cf8a4b	Für diesen Anbieter ist kein API-Schlüssel konfiguriert.
 0f14856a	Es werden keine Bilder, Videos oder Audios gesendet.
 c5862625	Keine Cloud-Aufgaben. Lokale Vorgänge werden hier nicht angezeigt.
 18332342	Cloud ausgeschaltet
@@ -3046,49 +3017,27 @@ f762119b	Der Katalog ist abgelaufen.
 78aeffea	Der Systemtresor (Secret Service) ist nicht verfügbar.
 717e4b39	Der Systemtresor ist nicht verfügbar: Der Schlüssel wurde nicht gespeichert.
 00b749fa	Der Systemtresor ist nicht verfügbar; die Cloud-KI kann nicht verwendet werden.
-ae79c77a	Die geschätzten Kosten ({0}) überschreiten das Limit pro Vorgang ({1}).
-5c5bb95b	Der Download des Ergebnisses hat angehalten und wurde abgebrochen.
-37b2b1fd	Der Download des Ergebnisses wurde abgebrochen.
-5af3d810	Der Download des Ergebnisses hat {0} geantwortet.
-b3fc23da	Der Download endete vor dem Ende der Datei.
-2f39f39e	Die Adresse des Ergebnisses gehört nicht zu den zulässigen Hosts des Anbieters.
 8a213c49	Die Übermittlung wurde abgebrochen.
 93d2fcb3	Die Übermittlung wurde nicht autorisiert.
 2e2e11fb	Der Hash des heruntergeladenen Katalogs stimmt nicht mit dem der Website überein.
 0fd09142	Das Element cloudCatalog der Website entspricht nicht dem Standard.
-d25714d6	Das Modell hat die Anfrage abgelehnt.
 1dc2be97	Der Parameter '{0}' existiert nicht in diesem Endpunkt.
 47d2c7fe	Der Parameter '{0}' ist erforderlich.
 f6ec37c1	Der Preis dieses Zugangs ist unbekannt, und die Übermittlung ist in den KI-Einstellungen blockiert.
-69baac55	Der Prompt ist erforderlich.
 f39e5fb9	Der Anbieter '{0}' wurde aus dem Katalog entfernt.
-d5470717	Der Anbieter ist derzeit nicht verfügbar.
 f1330135	Der simulierte Anbieter erzeugt keine Dateien.
 7d150dd9	Der Anbieter hat die Anfrage nicht angenommen.
 747fc3e7	Der Anbieter hat die Aufgabe nicht abgeschlossen.
-57031923	Der Anbieter konnte den Vorgang nicht ausführen.
-180b7445	Der Anbieter hat nicht rechtzeitig geantwortet.
-c1f54b27	Der Anbieter hat den API-Schlüssel abgelehnt.
-af78359d	Der Anbieter hat in einem unerwarteten Format geantwortet.
-8a0dba72	Der Anbieter hat {0} geantwortet
-93608478	Der Anbieter hat {0}{1} geantwortet
-a5bf5a51	Der Anbieter hat versucht, die Anfrage umzuleiten; aus Sicherheitsgründen abgelehnt.
-8cda7679	Das Ergebnis hat während des Downloads das zulässige Limit überschritten.
-d837372f	Das Ergebnis ist leer.
-f915b7ac	Das Ergebnis ist größer als das zulässige Limit.
 b9217561	secret-tool hat nicht geantwortet.
 c6e9fc3f	Die Website hat noch keinen Cloud-Katalog veröffentlicht.
 c28c61c0	Die Website hat beim Herunterladen des Katalogs {0} geantwortet.
 12abed8f	Die Website hat {0} geantwortet.
 c08e3f68	Die Größe des heruntergeladenen Katalogs weicht von der Angabe der Website ab.
-121ff34e	Der Upload wurde vom Anbieter abgelehnt.
 1b8d52ae	Sortieren nach
 a12a342d	Sortieren nach:
 460dd15b	Monatsbudget
 16cff640	Für die API eines Anbieters werden ein API-Schlüssel und die eigene API-Abrechnung des Anbieters benötigt.
 ab91f8c2	Parameter
-c1238389	Die Parameter entsprechen nicht dem Endpunkt.
-cb19bf9d	Anfrage eines anderen Anbieters.
 ff5cedbd	Preisprofil '{0}' wiederholt die Metrik '{1}'.
 4eec18dc	Pro Tag (US$)
 e2459212	Pro Monat (US$)
@@ -3118,15 +3067,10 @@ dd6378cf	Anbieter
 f214e93d	Anzahl der Modelle
 d7dbc9c5	Entwurf
 4208112a	Ressourcen (Fähigkeiten)
-0568e96c	Umleitung beim Download abgelehnt.
 5b455ade	Schlüssel entfernen
 9eba8e04	API-Schlüssel entfernen
 0000ab42	Gemeldet
-9efd4e52	Die Antwort des Anbieters ist kein JSON.
-a5175a8f	Die Antwort des Anbieters enthält kein Feld code.
 1c45d339	Ergebnis der Übermittlung
-dd53c5b0	Ergebnis nicht gefunden (synchrone Übermittlung übersteht keinen Neustart).
-65c0b06b	Ergebnis nicht gefunden.
 a07b55d1	Aufbewahrung und Nutzung für Training: unbekannt. Lesen Sie die Datenschutzrichtlinie des Anbieters.
 f32babc7	Drehbücher und Textanalyse (fiktiv).
 b80d38ac	Drehbücher und Texte für die Sprachausgabe
@@ -3134,14 +3078,12 @@ deeb347b	KI-Einstellungen speichern
 a863b400	Keine Internetverbindung.
 635ea02a	Keine Internetverbindung. Es wurde nichts berechnet; der Editor funktioniert weiter.
 b21ee87b	Kein Monatslimit festgelegt (KI-Einstellungen).
-67e232c2	Keine Antwort des Anbieters. Prüfen Sie die Verbindung.
 ecd1fae1	Nicht unterstützt
 0201659b	Der von Ihnen geschriebene Text (Prompt) wird gesendet.
 c1509b8b	Abschnitte der KI-Zentrale
 3e9a275a	Kostensimulator
 bd2d2d14	Preise lassen sich nur in derselben Abrechnungseinheit vergleichen (pro Sekunde, pro Bild, pro tausend Token…). Preise sind Schätzungen; die Abrechnung erfolgt durch den Anbieter.
 5415931a	Aufgabe beim Anbieter abgebrochen.
-1d99c39f	Aufgabe ohne resultJson abgeschlossen.
 4b2b8ace	Aufgaben
 8a1bd5d3	Cloud-Aufgaben
 36c1ea90	Nutzungsbedingungen des Anbieters: {0}
@@ -3150,7 +3092,6 @@ ed890a89	Beispieltext
 3374749d	Text zu Bild
 bbd0e2ac	Text zu Sprache (TTS)
 45ecc58a	Text zu Video
-0667c53c	Dateityp für die Übermittlung nicht zulässig.
 1c3f0a05	Gesamt im Monat
 516dcb43	Gesamt im Monat:
 d3e7939b	Gesamt pro Anbieter
@@ -3168,28 +3109,17 @@ c555d98e	Sprache zu Text
 94a3332a	Beispielvideo 1
 faedeebd	Video zu Video
 e54b74eb	[REDACTED]
-2f69b4a7	[^A-Za-z0-9._-]
 08923978	ab {0}/{1}
 244767a2	Zugang '{0}'
 f3396edd	bis {0} Zeichen
-e71bc15d	claude-{0}.txt
 9cc3f818	Hersteller '{0}'
 4eb93a96	fake-{0}-{1}
-6c4cfe82	http-{0}
 5a31c4cd	Kennung einer Datei des Projekts ({0}), erst nach der Einwilligung gesendet
-74a9dd4d	kie-{0}{1}
-1e160302	limit=1
-dcdc32f9	max_tokens außerhalb des zulässigen Bereichs.
 20edc23d	Tausend Zeichen
 1c94a834	Tausend Token
-43253d5d	msg_{0}
 20f3d1c7	Preisprofil
 c052ba97	Preis '{0}/{1}'
 3c90071b	Anbieter '{0}'
-4d4e6838	resultJson ohne verwendbare resultUrls.
-78a9e5b7	taskId=
-67cf8de9	taskId={0}
-74df46b3	text/plain; charset=utf-8
 7aacdd69	{0} (geschätzt)
 b99cf319	{0} (gemeldet)
 84b7c07a	{0} (ohne Monatslimit)
@@ -3212,3 +3142,46 @@ af744d2f	{0}.exemplo.invalid
 2fb27f82	{0}: Eine Einschränkung verweist auf den nicht vorhandenen Parameter '{1}'.
 4050a37e	Audio / Stimme
 80ae94cc	× Ausführungen:
+639518e5	 (Video)
+5b2ca93a	 (Audio)
+84fe6ba5	"{0}" wurde in die Bibliothek importiert (Kategorie "{1}"). Es befindet sich noch nicht auf der Zeitleiste.
+7a5280df	Der Import ist derzeit nicht verfügbar.
+bbc5db07	Die Preiswährung unterscheidet sich von der Budgetwährung ({0}); passen Sie die Grenzwerte an, um sie zu vergleichen.
+03d0f4a2	Die Aufgabe ist noch nicht abgeschlossen.
+d268ae24	Öffnen Sie ein Projekt im Editor, um es auf der Zeitleiste einzufügen.
+c679ffe1	Dieses Medium wurde nicht von der KI in der Cloud erzeugt.
+952e41c8	Dieser Vorgang würde das Tageslimit ({0}) überschreiten.
+bd9104ea	Dieser Anbieter kann noch keine Ergebnisse liefern.
+c6a83ba4	KI (Cloud)
+b8e0097c	Ergebnis in die Bibliothek importieren
+6105c45b	In die Bibliothek importieren
+881d5e1c	Importieren Sie das Ergebnis in die Bibliothek, bevor Sie es einfügen.
+a83f83f9	Von der KI erzeugtes Medium einfügen
+708a78eb	Auf der Zeitleiste einfügen
+4919026e	Ergebnis auf der Zeitleiste einfügen
+f2e64d4a	Medium auf der Zeitleiste eingefügt. Verwenden Sie Rückgängig, um es zurückzunehmen.
+ec3af9eb	Das Ergebnis kann im Moment nicht heruntergeladen werden. Versuchen Sie es später erneut: Die Anbieter bewahren die Dateien nur für begrenzte Zeit auf.
+a76c3948	Es konnte nicht bestätigt werden, ob der Anbieter die Anfrage erhalten hat. Sie wird nicht automatisch erneut gesendet: Prüfen Sie unter Aufgaben, bevor Sie es erneut versuchen.
+0ddd1b5e	Das Ergebnis konnte nicht importiert werden: 
+39437719	Das Ergebnis konnte nicht importiert werden: {0}
+afaab01f	Einfügen nicht möglich: Prüfen Sie, ob die Spur nicht gesperrt ist.
+926b3ed4	Die Datei wurde empfangen, konnte aber nicht importiert werden: 
+998f6621	Die Datei wurde empfangen, konnte aber nicht importiert werden: {0}
+867a5bfa	Die empfangene Datei liegt außerhalb des Ergebnisordners und wurde abgelehnt.
+7a972494	Die empfangene Datei ist leer.
+5528d1e4	Die empfangene Datei wurde nicht gefunden.
+7c9e134a	Die empfangene Datei ist größer als das zulässige Limit.
+a6baa8ab	Die empfangene Datei ist eine Verknüpfung und wurde abgelehnt.
+d6c49375	Der Pfad der empfangenen Datei ist ungültig.
+479b1021	Der Dateiinhalt entspricht nicht dem durch die Erweiterung angegebenen Typ.
+538836b0	Die geschätzten Kosten überschreiten das Limit pro Vorgang ({0}).
+9e5d226b	Der Download ist unvollständig: Die Größe stimmt nicht überein.
+ef5bd00a	Der Dateityp "{0}" wird nicht akzeptiert.
+c9782bb0	Der vom Anbieter angegebene Typ stimmt nicht mit der Datei überein.
+21360a0a	Budget erschöpft.
+4eab15dd	budget-{0}
+1a3788ee	consumo-{0:0000}-{1:00}.jsonl
+9582c257	local-available;no-cost;no-upload
+fc50cf4e	no-local-equivalent;cloud-disabled
+4b5d0f3f	quantity={0};unit={1};unit-price={2}
+2f7e5120	Die Verbindung zum Anbieter konnte nicht überprüft werden.

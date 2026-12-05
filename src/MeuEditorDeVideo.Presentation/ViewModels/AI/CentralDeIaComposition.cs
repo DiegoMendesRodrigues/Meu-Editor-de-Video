@@ -12,11 +12,18 @@ public static class CentralDeIaComposition
 {
     public static IServiceCollection AddCentralDeIa(this IServiceCollection services)
     {
-        services.TryAddSingleton<ICentralDeIaFonte, CentralDeIaFonteDeTeste>();
+        // Com o CloudAIEngine registrado, a Central usa o catálogo e os adaptadores reais; sem ele (testes), a fonte fictícia sem rede.
+        services.TryAddSingleton<ICentralDeIaFonte>(sp =>
+            sp.GetService<CloudAIEngine.Catalog.ICloudCatalogService>() is { } catalog && sp.GetService<ICloudProviderRegistry>() is { } registry
+                ? new CentralDeIaFonteReal(catalog, registry)
+                : new CentralDeIaFonteDeTeste());
         // Singleton: tarefas e consumo da sessão sobrevivem à troca de página. O cofre é opcional (ausente = nuvem indisponível).
         services.TryAddSingleton(sp => new CentralDeIaServico(
             sp.GetRequiredService<ICentralDeIaFonte>(), sp.GetRequiredService<ISettingsService>(), sp.GetRequiredService<IDialogService>(),
-            sp.GetService<ISecretStore>(), sp.GetService<ICloudUsageStore>(), sp.GetService<ICloudJobStore>()));
+            sp.GetService<ISecretStore>(), sp.GetService<ICloudUsageStore>(), sp.GetService<ICloudJobStore>(), clock: null,
+            importer: sp.GetService<Application.AI.GeneratedMediaImporter>(), timeline: sp.GetService<EditorTimelineAccessor>(),
+            resultsRoot: sp.GetService<IAppPaths>() is { } paths ? Path.Combine(paths.LocalData, "nuvem", "resultados") : null));
+        services.TryAddSingleton<EditorTimelineAccessor>();
         services.AddTransient<CentralDeIaViewModel>();
         return services;
     }

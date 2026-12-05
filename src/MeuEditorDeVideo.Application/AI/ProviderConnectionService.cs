@@ -44,8 +44,10 @@ public sealed class ProviderConnectionService(ISecretStore secrets, ICloudProvid
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             Restore(key, previous);
-            return new ProviderConnection(providerId, ProviderConnectionStatus.Unavailable, ErrorCode: "validation-failed",
-                SafeErrorMessage: SecretRedactor.Redact(ex.Message));
+            // Só o código vai adiante (e uma mensagem fixa): o texto da exceção é diagnóstico interno e não chega à tela.
+            return new ProviderConnection(providerId, ProviderConnectionStatus.Unavailable,
+                ErrorCode: ex is CloudCallFailedException call ? call.Code : "validation-failed",
+                SafeErrorMessage: "Não foi possível validar a conexão com o provedor.");
         }
         catch (OperationCanceledException)
         {

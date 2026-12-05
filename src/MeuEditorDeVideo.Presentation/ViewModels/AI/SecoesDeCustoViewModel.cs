@@ -174,6 +174,12 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     public string CostText => Job.ActualCost is { } a ? $"{CentralDeIaTexto.Money(a, Job.Currency)} (reportado)"
         : Job.EstimatedCost is { } e ? $"{CentralDeIaTexto.Money(e, Job.Currency)} (estimado)" : "";
 
+    /// <summary>Concluída e ainda não importada: oferece trazer o arquivo para a biblioteca.</summary>
+    public bool CanImport => Job.Status == AiJobStatus.Completed && Job.ResultAssetId is null;
+
+    /// <summary>Já está na biblioteca: oferece inserir na linha do tempo (com o editor aberto).</summary>
+    public bool CanInsert => Job.ResultAssetId is not null && servico.CanInsert;
+
     public bool CanCancel => Job.Status is AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Queued or AiJobStatus.Unknown;
 
     public string ErrorText => Job.SafeErrorCode switch
@@ -210,6 +216,12 @@ public sealed partial class TarefasViewModel : SecaoCentralDeIaViewModel
 
     [RelayCommand]
     private async Task CancelAsync(TarefaViewModel item) => Message = await Servico.CancelJobAsync(item.Job.Id);
+
+    [RelayCommand]
+    private async Task ImportResultAsync(TarefaViewModel item) => Message = await Servico.ImportResultAsync(item.Job.Id);
+
+    [RelayCommand]
+    private void InsertResult(TarefaViewModel item) => Message = Servico.InsertResult(item.Job.Id);
 }
 
 // ================================================================== Configurações de IA

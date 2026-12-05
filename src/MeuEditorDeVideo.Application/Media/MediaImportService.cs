@@ -29,7 +29,7 @@ public interface IMediaImportService
     /// Arquivos incompatíveis ou danificados são listados em <see cref="MediaImportResult.Failed"/> (RF036).
     /// </summary>
     Task<MediaImportResult> ImportAsync(IReadOnlyList<string> paths, string? category = null,
-        IProgress<ImportProgress>? progress = null, CancellationToken cancellationToken = default);
+        IProgress<ImportProgress>? progress = null, CancellationToken cancellationToken = default, AiOrigin? origin = null);
 
     /// <summary>Importa a sequência de imagens numeradas que contém o arquivo informado (RF025).</summary>
     Task<MediaImportResult> ImportSequenceAsync(string anyFrame, FrameRate? frameRate = null, string? category = null,
@@ -43,7 +43,7 @@ public sealed class MediaImportService(
     ILogger<MediaImportService> logger) : IMediaImportService
 {
     public async Task<MediaImportResult> ImportAsync(IReadOnlyList<string> paths, string? category = null,
-        IProgress<ImportProgress>? progress = null, CancellationToken cancellationToken = default)
+        IProgress<ImportProgress>? progress = null, CancellationToken cancellationToken = default, AiOrigin? origin = null)
     {
         var session = projects.Current ?? throw new InvalidOperationException("Nenhum projeto aberto.");
         var (files, rejected) = Expand(paths);
@@ -63,7 +63,7 @@ public sealed class MediaImportService(
                 var result = await probe.ProbeAsync(path, cancellationToken).ConfigureAwait(false);
                 if (!result.IsOk) return (Asset: (MediaAsset?)null, Failure: new ImportFailure(path, result.Error ?? "Arquivo incompatível."));
                 var fingerprint = await locator.ComputeFingerprintAsync(path, cancellationToken).ConfigureAwait(false);
-                return (Asset: Build(path, result, fingerprint, category, sequence: null), Failure: (ImportFailure?)null);
+                return (Asset: Build(path, result, fingerprint, category, sequence: null) with { Origin = origin }, Failure: (ImportFailure?)null);
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {

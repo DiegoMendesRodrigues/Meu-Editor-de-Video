@@ -214,6 +214,13 @@ public sealed class AiJobManager
         }
     }
 
+    /// <summary>Liga a tarefa ao arquivo importado na biblioteca (o histórico guarda o id da mídia, não o conteúdo).</summary>
+    public AiJobRecord? SetResult(Guid id, Guid assetId)
+    {
+        var job = Find(id);
+        return job is null ? null : Upsert(job with { ResultAssetId = assetId.ToString(), UpdatedAt = _clock() });
+    }
+
     /// <summary>Remove da lista as tarefas terminadas (o histórico de consumo permanece).</summary>
     public void ClearFinished()
     {

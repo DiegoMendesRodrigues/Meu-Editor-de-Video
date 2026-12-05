@@ -18,6 +18,7 @@ public static class ApplicationServiceCollectionExtensions
         services.AddSingleton<Help.HelpAssistantService>();
         services.AddSingleton<Languages.LanguagePackInstaller>();
         services.AddSingleton<AI.ProviderConnectionService>();
+        services.AddSingleton<AI.GeneratedMediaImporter>();
         services.AddSingleton<Core.AI.Cloud.IAiExecutionPlanner, AI.AiExecutionPlanner>();
         return services;
     }

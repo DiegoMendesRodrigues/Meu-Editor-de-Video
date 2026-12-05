@@ -40,9 +40,9 @@ public readonly record struct MedVersion(int Major, int Minor) : IComparable<Med
 public sealed class MedMigrator(IEnumerable<IMedMigration> migrations)
 {
     /// <summary>Versão gravada por este aplicativo.</summary>
-    public static readonly MedVersion Current = new(1, 4);
+    public static readonly MedVersion Current = new(1, 5);
 
-    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4()]);
+    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4(), new Migration1_4To1_5()]);
 
     private readonly IReadOnlyList<IMedMigration> _migrations = migrations.OrderBy(m => m.From).ToList();
 
@@ -132,6 +132,21 @@ public sealed class Migration1_3To1_4 : IMedMigration
 {
     public MedVersion From => new(1, 3);
     public MedVersion To => new(1, 4);
+
+    public void Migrate(JsonObject project)
+    {
+        // Sem alterações estruturais.
+    }
+}
+
+/// <summary>
+/// 1.4 → 1.5: mídias geradas pela IA na nuvem ganham <c>origin</c> (provedor, modelo, endpoint, tarefa, data e, se o usuário
+/// escolher, o texto do pedido). Ausente = mídia do próprio usuário; nada a converter.
+/// </summary>
+public sealed class Migration1_4To1_5 : IMedMigration
+{
+    public MedVersion From => new(1, 4);
+    public MedVersion To => new(1, 5);
 
     public void Migrate(JsonObject project)
     {

@@ -3130,28 +3130,15 @@ ed984fe6	'{0}' harus berupa true atau false.
 213e7a71	'{0}' harus berupa angka.
 6b14eddb	--label={0} ({1})
 a08bd7e3	/languages/{0}
-3930cb29	API merespons {0}
-0054430c	API merespons {0}{1}{2}
 e65ee222	AI di cloud nonaktif. Aktifkan di Pengaturan AI.
 e2c3884d	AI di cloud dimulai dalam keadaan nonaktif. Setelah diaktifkan, setiap penyedia tetap harus diaktifkan dan kunci API-nya didaftarkan; setiap pengiriman meminta persetujuan Anda.
 bfee8651	Otorisasi tidak berlaku untuk pengiriman ini (file, model, atau tujuan telah berubah).
-883ef802	Kunci tidak memiliki izin untuk operasi ini.
 369e99a2	Kunci lebih besar dari yang diterima oleh Windows Credential Vault.
 357bb766	Penagihan dilakukan oleh penyedia, di akun API Anda.
-25853481	Kueri status tugas datang tanpa status.
-4dd1ff24	Akun penyedia tidak memiliki saldo atau kredit yang cukup.
-70092b6b	Pembuatan belum selesai di penyedia.
 816014bf	Integrasi dengan penyedia ini belum divalidasi.
-92041397	Daftar model datang dalam format yang tidak terduga.
 cc94bcf2	Daftar dari situs bukan JSON yang valid.
 e2ac64d6	Daftar dari situs terlalu besar.
 3785fa3e	Dari sebuah deskripsi
-5b7554a6	Respons pembuatan tidak menyertakan taskId.
-4f35b27e	Respons penyedia melewati batas yang diizinkan.
-11ef09cc	Respons penyedia lebih besar dari batas yang diizinkan.
-546bda47	Respons unggahan tidak menyertakan URL HTTPS.
-dc553edb	Respons bukan pesan dari Claude.
-4e43a94e	Respons datang tanpa teks.
 49debbfe	Versi katalog berbeda dari yang diinformasikan situs.
 f8e2a096	Versi katalog harus positif.
 10c64477	Akses '{0}' merujuk ke endpoint '{1}' yang tidak ada.
@@ -3172,24 +3159,19 @@ f5d2e6bd	Belum ada adaptor tervalidasi untuk penyedia ini.
 f4d08e2c	Analisis
 5ede56da	Analisis gambar
 d6ae8027	Analisis video
-c5f2eebb	File kosong atau lebih besar dari batas pengiriman.
 aa11c6c1	File yang akan dikirim:
 a35acdfa	Langganan produk seperti ChatGPT Plus/Pro dan Claude Pro tidak memberi akses ke API dari produsen tersebut.
 4236e3f5	Langganan produk seperti ChatGPT Plus/Pro dan Claude Pro tidak memberi akses ke API dari produsen tersebut. Untuk menggunakan API penyedia diperlukan kunci API dan penagihan API tersendiri dari penyedia.
 7b0f259d	Perbarui tugas
-ca5839e3	Authorization
 21522dac	Peringatan data uji
 29e63dcf	Peringatan tentang langganan dan API
 a85ff21e	Tindakan cepat
 3b58808c	Mengunduh hasil
-35e5a963	Bearer
-fe2af2c9	Bearer {0}
 e35a4672	Blokir pengiriman saat harga tidak diketahui
 19635ac3	Blokir saat harga tidak diketahui
 1d06c306	Cari model
 bc97134d	Cari model, kemampuan, atau deskripsi…
 d80e7a7f	Daftarkan kunci API penyedia ini.
-d89265a0	Jalur ditolak: tujuan harus berupa jalur relatif terhadap host tetap penyedia.
 ae7238f2	Pembatalan diminta
 b8d47818	Batalkan tugas
 c55d0e91	Kapasitas untuk dibandingkan
@@ -3215,10 +3197,8 @@ e1896953	Pembanding harga
 7444e37e	Terhubung
 62234598	Pengaturan AI
 0a582aa3	Pengaturan disimpan.
-3ec384dd	Kueri ditolak: karakter tidak valid.
 26335d9d	Konsumsi
 31e47f4b	Akun uji
-45823eaa	Cookie
 bbe3fa7c	Perbaiki kolom yang disorot.
 013c25b2	Buat gambar
 83cd3e69	Buat naskah
@@ -3237,7 +3217,6 @@ e784fee8	Ketik kunci API.
 23ca55d4	Pengeditan gambar (inpainting)
 d6f77958	Sedang berjalan
 334646fd	Endpoint '{0}'
-71cfe60d	Endpoint tidak dikenal di katalog.
 bb575bda	Terkirim ke penyedia
 3814037e	Terkirim ke penyedia {0}
 79c61d3b	Terkirim ke penyedia {0}.
@@ -3250,7 +3229,6 @@ c9be602b	Pilih model dari daftar untuk melihat detailnya.
 5a4bb82f	Operasi ini akan melampaui batas bulanan ({0}).
 db1a5370	Simulasi ini akan melampaui batas bulanan.
 4b7fa1ed	Status cloud
-a1b58dc5	Status tugas tidak dikenal dalam respons.
 77d4565c	Status penyedia
 f8f6a8cd	Status tidak pasti
 a2f0f6e8	Akses ini masih menunggu validasi dan tidak dapat digunakan.
@@ -3262,8 +3240,6 @@ b7377ae8	Diperkirakan: {0} (hingga {1})
 5398bd5b	Studio Uji
 a2cccb06	Eksekusi
 3fe92941	Produsen Contoh
-d46c6f8b	Koneksi ke penyedia gagal:
-20a8be42	Koneksi ke penyedia gagal: {0}
 f39dd9ba	Tutup peringatan
 bdf62909	Filter kapasitas
 c17460bf	Filter kategori
@@ -3285,12 +3261,10 @@ c1909452	Pembuatan gambar dari teks (fiktif).
 f0c1a96c	Aktifkan penyedia ini
 9792f479	Aktifkan penyedia
 ab619655	Riwayat konsumsi
-cc924de1	Host tidak valid: masukkan hanya nama host.
 e0e2f563	AI lokal (hapus latar belakang, subtitle, pelacakan…) hanya berjalan di komputer ini dan tidak mengirim apa pun lewat internet.
 c1627a41	AI lokal dan AI di cloud
 2fc9e92c	AI di cloud mengirim teks, gambar, atau cuplikan yang dipilih ke penyedia, hanya setelah persetujuan Anda untuk setiap operasi, dan ditagih oleh penyedia.
 b466467a	ID penyedia tidak valid: '{0}'.
-a7a9eae8	ID tugas tidak valid.
 350380cc	ID {0} tidak valid: '{1}'.
 ba56c4ad	ID {0} duplikat: '{1}'.
 789c62cf	Gambar Uji 2
@@ -3305,7 +3279,6 @@ a4ae1801	Penting tentang langganan dan API
 cd793513	Aktifkan AI di cloud (kunci umum)
 d75d7995	Aktifkan atau nonaktifkan cloud
 84c61d17	Terbatas
-a8752096	Batas penggunaan penyedia tercapai. Coba lagi nanti.
 49d40b0e	Batas per hari
 98261186	Batas per bulan
 8a70dba0	Batas per operasi
@@ -3327,8 +3300,6 @@ ba0c2101	Model: {0}
 f1726671	Tidak ada akses tervalidasi dengan harga untuk kapasitas ini.
 b21fb7de	Tidak ada konsumsi tercatat. Tidak ada yang dikirim ke cloud.
 bcdcea8d	Tidak ada teks yang akan dikirim.
-444e6983	Belum ada kunci yang dikonfigurasi.
-23cf8a4b	Belum ada kunci API yang dikonfigurasi untuk penyedia ini.
 0f14856a	Tidak ada gambar, video, atau audio yang akan dikirim.
 c5862625	Tidak ada tugas di cloud. Operasi lokal tidak muncul di sini.
 18332342	Cloud nonaktif
@@ -3351,49 +3322,27 @@ f762119b	Katalog sudah kedaluwarsa.
 78aeffea	Vault sistem (Secret Service) tidak tersedia.
 717e4b39	Vault sistem tidak tersedia: kunci tidak disimpan.
 00b749fa	Vault sistem tidak tersedia; AI di cloud tidak dapat digunakan.
-ae79c77a	Perkiraan biaya ({0}) melewati batas per operasi ({1}).
-5c5bb95b	Unduhan hasil terhenti dan dibatalkan.
-37b2b1fd	Unduhan hasil dibatalkan.
-5af3d810	Unduhan hasil merespons {0}.
-b3fc23da	Unduhan selesai sebelum akhir file.
-2f39f39e	Alamat hasil tidak termasuk dalam host yang diizinkan untuk penyedia.
 8a213c49	Pengiriman dibatalkan.
 93d2fcb3	Pengiriman tidak diotorisasi.
 2e2e11fb	Hash katalog yang diunduh tidak cocok dengan yang ada di situs.
 0fd09142	Item cloudCatalog di situs tidak sesuai standar.
-d25714d6	Model menolak permintaan.
 1dc2be97	Parameter '{0}' tidak ada di endpoint ini.
 47d2c7fe	Parameter '{0}' wajib diisi.
 f6ec37c1	Harga akses ini tidak diketahui dan pengiriman diblokir di Pengaturan AI.
-69baac55	Prompt wajib diisi.
 f39e5fb9	Penyedia '{0}' sudah tidak ada di katalog.
-d5470717	Penyedia tidak tersedia saat ini.
 f1330135	Penyedia palsu tidak menghasilkan file.
 7d150dd9	Penyedia tidak menerima permintaan.
 747fc3e7	Penyedia tidak menyelesaikan tugas.
-57031923	Penyedia tidak dapat memenuhi operasi.
-180b7445	Penyedia tidak merespons tepat waktu.
-c1f54b27	Penyedia menolak kunci API.
-af78359d	Penyedia merespons dalam format yang tidak terduga.
-8a0dba72	Penyedia merespons {0}
-93608478	Penyedia merespons {0}{1}
-a5bf5a51	Penyedia mencoba mengalihkan permintaan; ditolak demi keamanan.
-8cda7679	Hasil melewati batas yang diizinkan selama unduhan.
-d837372f	Hasil datang kosong.
-f915b7ac	Hasil lebih besar dari batas yang diizinkan.
 b9217561	secret-tool tidak merespons.
 c6e9fc3f	Situs belum menerbitkan katalog cloud.
 c28c61c0	Situs merespons {0} saat mengunduh katalog.
 12abed8f	Situs merespons {0}.
 c08e3f68	Ukuran katalog yang diunduh berbeda dari yang diinformasikan situs.
-121ff34e	Unggahan ditolak oleh penyedia.
 1b8d52ae	Urutkan berdasarkan
 a12a342d	Urutkan berdasarkan:
 460dd15b	Anggaran bulanan
 16cff640	Untuk menggunakan API penyedia diperlukan kunci API dan penagihan API tersendiri dari penyedia.
 ab91f8c2	Parameter
-c1238389	Parameter tidak sesuai dengan endpoint.
-cb19bf9d	Permintaan dari penyedia lain.
 ff5cedbd	Profil harga '{0}' mengulang metrik '{1}'.
 4eec18dc	Per hari (US$)
 e2459212	Per bulan (US$)
@@ -3423,15 +3372,10 @@ dd6378cf	Penyedia
 f214e93d	Jumlah model
 d7dbc9c5	Draf
 4208112a	Kemampuan (capabilities)
-0568e96c	Pengalihan ditolak saat unduhan.
 5b455ade	Hapus kunci
 9eba8e04	Hapus kunci API
 0000ab42	Dilaporkan
-9efd4e52	Respons penyedia bukan JSON.
-a5175a8f	Respons penyedia tidak memiliki kolom code.
 1c45d339	Hasil pengiriman
-dd53c5b0	Hasil tidak ditemukan (pengiriman sinkron tidak bertahan setelah restart).
-65c0b06b	Hasil tidak ditemukan.
 a07b55d1	Retensi dan penggunaan untuk pelatihan: tidak diketahui. Lihat kebijakan privasi penyedia.
 f32babc7	Naskah dan analisis teks (fiktif).
 b80d38ac	Naskah dan teks untuk narasi
@@ -3439,14 +3383,12 @@ deeb347b	Simpan pengaturan AI
 a863b400	Tidak ada koneksi internet.
 635ea02a	Tidak ada koneksi internet. Tidak ada yang ditagih; editor tetap berfungsi.
 b21ee87b	Belum ada batas bulanan (Pengaturan AI).
-67e232c2	Tidak ada respons dari penyedia. Periksa koneksi.
 ecd1fae1	Tidak didukung
 0201659b	Teks yang Anda tulis (prompt) akan dikirim.
 c1509b8b	Bagian Pusat AI
 3e9a275a	Simulator biaya
 bd2d2d14	Harga hanya dibandingkan dalam satuan penagihan yang sama (per detik, per gambar, per seribu token…). Harga adalah perkiraan; penagihan dilakukan oleh penyedia.
 5415931a	Tugas dibatalkan di penyedia.
-1d99c39f	Tugas selesai tanpa resultJson.
 4b2b8ace	Tugas
 8a1bd5d3	Tugas di cloud
 36c1ea90	Ketentuan penyedia: {0}
@@ -3455,7 +3397,6 @@ ed890a89	Teks Contoh
 3374749d	Teks ke gambar
 bbd0e2ac	Teks ke suara (TTS)
 45ecc58a	Teks ke video
-0667c53c	Jenis file tidak diterima untuk pengiriman.
 1c3f0a05	Total bulan ini
 516dcb43	Total bulan ini:
 d3e7939b	Total per penyedia
@@ -3473,28 +3414,17 @@ c555d98e	Suara ke teks
 94a3332a	Video Contoh 1
 faedeebd	Video ke video
 e54b74eb	[REDACTED]
-2f69b4a7	[^A-Za-z0-9._-]
 08923978	dari {0}/{1}
 244767a2	akses '{0}'
 f3396edd	hingga {0} karakter
-e71bc15d	claude-{0}.txt
 9cc3f818	produsen '{0}'
 4eb93a96	fake-{0}-{1}
-6c4cfe82	http-{0}
 5a31c4cd	ID file proyek ({0}), dikirim hanya setelah persetujuan
-74a9dd4d	kie-{0}{1}
-1e160302	limit=1
-dcdc32f9	max_tokens di luar rentang yang diizinkan.
 20edc23d	ribu karakter
 1c94a834	ribu token
-43253d5d	msg_{0}
 20f3d1c7	profil harga
 c052ba97	harga '{0}/{1}'
 3c90071b	penyedia '{0}'
-4d4e6838	resultJson tanpa resultUrls yang dapat digunakan.
-78a9e5b7	taskId=
-67cf8de9	taskId={0}
-74df46b3	text/plain; charset=utf-8
 7aacdd69	{0} (diperkirakan)
 b99cf319	{0} (dilaporkan)
 84b7c07a	{0} (tanpa batas bulanan)
@@ -3517,3 +3447,46 @@ af744d2f	{0}.exemplo.invalid
 2fb27f82	{0}: sebuah batasan merujuk ke parameter '{1}' yang tidak ada.
 4050a37e	Audio / Suara
 80ae94cc	× eksekusi:
+639518e5	 (video)
+5b2ca93a	 (audio)
+84fe6ba5	"{0}" telah diimpor ke pustaka (kategori "{1}"). Belum ada di lini masa.
+7a5280df	Impor tidak tersedia saat ini.
+bbc5db07	Mata uang harga berbeda dari mata uang anggaran ({0}); sesuaikan batasnya agar bisa dibandingkan.
+03d0f4a2	Tugas belum selesai.
+d268ae24	Buka proyek di editor untuk menyisipkan ke lini masa.
+c679ffe1	Media ini tidak dibuat oleh AI di cloud.
+952e41c8	Operasi ini akan melewati batas harian ({0}).
+bd9104ea	Penyedia ini belum dapat mengirim hasil.
+c6a83ba4	AI (cloud)
+b8e0097c	Impor hasil ke pustaka
+6105c45b	Impor ke pustaka
+881d5e1c	Impor hasilnya ke pustaka sebelum menyisipkan.
+a83f83f9	Sisipkan media yang dibuat AI
+708a78eb	Sisipkan ke lini masa
+4919026e	Sisipkan hasil ke lini masa
+f2e64d4a	Media disisipkan ke lini masa. Gunakan Urungkan untuk kembali.
+ec3af9eb	Hasil belum dapat diunduh sekarang. Coba lagi nanti: penyedia hanya menyimpan file selama jangka waktu tertentu.
+a76c3948	Tidak dapat memastikan apakah penyedia menerima permintaan. Permintaan tidak akan dikirim ulang otomatis: periksa di Tugas sebelum mencoba lagi.
+0ddd1b5e	Tidak dapat mengimpor hasil:
+39437719	Tidak dapat mengimpor hasil: {0}
+afaab01f	Tidak dapat menyisipkan: periksa apakah trek tidak terkunci.
+926b3ed4	File telah diterima, tetapi tidak dapat diimpor:
+998f6621	File telah diterima, tetapi tidak dapat diimpor: {0}
+867a5bfa	File yang diterima berada di luar folder hasil dan ditolak.
+7a972494	File yang diterima kosong.
+5528d1e4	File yang diterima tidak ditemukan.
+7c9e134a	File yang diterima lebih besar dari batas yang diizinkan.
+a6baa8ab	File yang diterima adalah pintasan dan ditolak.
+d6c49375	Jalur file yang diterima tidak valid.
+479b1021	Isi file tidak sesuai dengan jenis yang ditunjukkan oleh ekstensinya.
+538836b0	Biaya perkiraan melewati batas per operasi ({0}).
+9e5d226b	Unduhan tidak lengkap: ukurannya tidak cocok.
+ef5bd00a	Jenis file "{0}" tidak diterima.
+c9782bb0	Jenis yang dinyatakan oleh penyedia tidak sesuai dengan file.
+21360a0a	Anggaran habis.
+4eab15dd	budget-{0}
+1a3788ee	consumo-{0:0000}-{1:00}.jsonl
+9582c257	local-available;no-cost;no-upload
+fc50cf4e	no-local-equivalent;cloud-disabled
+4b5d0f3f	quantity={0};unit={1};unit-price={2}
+2f7e5120	Tidak dapat memvalidasi koneksi dengan penyedia.

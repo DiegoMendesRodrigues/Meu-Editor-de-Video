@@ -3130,28 +3130,15 @@ ed984fe6	'{0}' moet true of false zijn.
 213e7a71	'{0}' moet een getal zijn.
 6b14eddb	--label={0} ({1})
 a08bd7e3	/languages/{0}
-3930cb29	De API antwoordde {0}
-0054430c	De API antwoordde {0}{1}{2}
 e65ee222	Cloud-AI is uitgeschakeld. Schakel het in via AI-instellingen.
 e2c3884d	Cloud-AI is standaard uitgeschakeld. Als het is ingeschakeld, moet elke aanbieder nog worden ingeschakeld en moet de API-sleutel ervan worden geregistreerd; elke verzending vraagt om zijn eigen toestemming.
 bfee8651	De autorisatie geldt niet voor deze verzending (bestanden, model of doel zijn gewijzigd).
-883ef802	De sleutel heeft geen toestemming voor deze bewerking.
 369e99a2	De sleutel is groter dan wat de Windows-kluis accepteert.
 357bb766	De kosten worden door de aanbieder in rekening gebracht, op uw eigen API-account.
-25853481	De taakquery kwam zonder status.
-4dd1ff24	Het account bij de aanbieder heeft onvoldoende saldo of tegoed.
-70092b6b	De generatie is bij de aanbieder nog niet voltooid.
 816014bf	De integratie met deze aanbieder is nog niet gevalideerd.
-92041397	De modellijst had een onverwacht formaat.
 cc94bcf2	De lijst op de site is geen geldige JSON.
 e2ac64d6	De lijst op de site is te groot.
 3785fa3e	Op basis van een beschrijving
-5b7554a6	Het antwoord op het aanmaken bevatte geen taskId.
-4f35b27e	Het antwoord van de aanbieder heeft de toegestane limiet overschreden.
-11ef09cc	Het antwoord van de aanbieder is groter dan de toegestane limiet.
-546bda47	Het uploadantwoord bevatte geen HTTPS-URL.
-dc553edb	Het antwoord is geen Claude-bericht.
-4e43a94e	Het antwoord kwam zonder tekst.
 49debbfe	De catalogusversie verschilt van de versie die de site opgaf.
 f8e2a096	De catalogusversie moet positief zijn.
 10c64477	Toegang '{0}' verwijst naar het niet-bestaande endpoint '{1}'.
@@ -3172,24 +3159,19 @@ f5d2e6bd	Er is nog geen gevalideerde adapter voor deze aanbieder.
 f4d08e2c	Analyse
 5ede56da	Beeldanalyse
 d6ae8027	Videoanalyse
-c5f2eebb	Leeg bestand of groter dan de verzendlimiet.
 aa11c6c1	Bestanden die worden verzonden:
 a35acdfa	Abonnementen voor producten zoals ChatGPT Plus/Pro en Claude Pro geven geen toegang tot de API's van die fabrikanten.
 4236e3f5	Abonnementen voor producten zoals ChatGPT Plus/Pro en Claude Pro geven geen toegang tot de API's van die fabrikanten. Om de API van een aanbieder te gebruiken, is een API-sleutel en de eigen API-facturering van die aanbieder nodig.
 7b0f259d	Taken bijwerken
-ca5839e3	Authorization
 21522dac	Waarschuwing testgegevens
 29e63dcf	Waarschuwing over abonnementen en API's
 a85ff21e	Snelle acties
 3b58808c	Resultaat downloaden
-35e5a963	Bearer
-fe2af2c9	Bearer {0}
 e35a4672	Verzending blokkeren wanneer de prijs onbekend is
 19635ac3	Blokkeren wanneer de prijs onbekend is
 1d06c306	Model zoeken
 bc97134d	Zoek model, mogelijkheid of beschrijving…
 d80e7a7f	Registreer de API-sleutel van deze aanbieder.
-d89265a0	Pad geweigerd: de bestemming moet een pad zijn dat relatief is aan de vaste host van de aanbieder.
 ae7238f2	Annulering aangevraagd
 b8d47818	Taak annuleren
 c55d0e91	Te vergelijken capaciteit
@@ -3215,10 +3197,8 @@ e1896953	Prijsvergelijker
 7444e37e	Verbonden
 62234598	AI-instellingen
 0a582aa3	Instellingen opgeslagen.
-3ec384dd	Zoekopdracht geweigerd: ongeldige tekens.
 26335d9d	Verbruik
 31e47f4b	Testaccount
-45823eaa	Cookie
 bbe3fa7c	Corrigeer de gemarkeerde velden.
 013c25b2	Afbeelding maken
 83cd3e69	Script maken
@@ -3237,7 +3217,6 @@ e784fee8	Typ de API-sleutel.
 23ca55d4	Beeldbewerking (inpainting)
 d6f77958	Bezig
 334646fd	Endpoint '{0}'
-71cfe60d	Onbekend endpoint in de catalogus.
 bb575bda	Naar de aanbieder verzonden
 3814037e	Verzonden naar aanbieder {0}
 79c61d3b	Verzonden naar aanbieder {0}.
@@ -3250,7 +3229,6 @@ c9be602b	Kies een model in de lijst om de details te zien.
 5a4bb82f	Deze bewerking zou de maandlimiet overschrijden ({0}).
 db1a5370	Deze simulatie zou de maandlimiet overschrijden.
 4b7fa1ed	Status van de cloud
-a1b58dc5	Onbekende taakstatus in het antwoord.
 77d4565c	Status van de aanbieder
 f8f6a8cd	Onzekere status
 a2f0f6e8	Deze toegang wacht nog op validatie en kan niet worden gebruikt.
@@ -3262,8 +3240,6 @@ b7377ae8	Geschat: {0} (tot {1})
 5398bd5b	Testatelier
 a2cccb06	Uitvoeringen
 3fe92941	Voorbeeldfabrikant
-d46c6f8b	Verbindingsfout met de aanbieder:
-20a8be42	Verbindingsfout met de aanbieder: {0}
 f39dd9ba	Melding sluiten
 bdf62909	Capaciteitsfilter
 c17460bf	Categoriefilter
@@ -3285,12 +3261,10 @@ c1909452	Afbeeldingen genereren op basis van tekst (fictief).
 f0c1a96c	Deze aanbieder inschakelen
 9792f479	Aanbieder inschakelen
 ab619655	Verbruiksgeschiedenis
-cc924de1	Ongeldige host: vermeld alleen de hostnaam.
 e0e2f563	Lokale AI (achtergrond verwijderen, ondertiteling, tracking…) draait alleen op deze computer en verstuurt niets via internet.
 c1627a41	Lokale AI en cloud-AI
 2fc9e92c	Cloud-AI stuurt de gekozen tekst, afbeeldingen of fragmenten naar een aanbieder, alleen na uw toestemming bij elke bewerking, en wordt door de aanbieder in rekening gebracht.
 b466467a	Ongeldige aanbieder-id: '{0}'.
-a7a9eae8	Ongeldige taak-id.
 350380cc	Ongeldige {0}-id: '{1}'.
 ba56c4ad	Dubbele {0}-id: '{1}'.
 789c62cf	Afbeelding Test 2
@@ -3305,7 +3279,6 @@ a4ae1801	Belangrijk over abonnementen en API's
 cd793513	Cloud-AI inschakelen (algemene sleutel)
 d75d7995	Cloud in- of uitschakelen
 84c61d17	Beperkt
-a8752096	Gebruikslimiet van de aanbieder bereikt. Probeer het later opnieuw.
 49d40b0e	Limiet per dag
 98261186	Limiet per maand
 8a70dba0	Limiet per bewerking
@@ -3327,8 +3300,6 @@ ba0c2101	Model: {0}
 f1726671	Geen gevalideerde toegang met prijs voor deze capaciteit.
 b21fb7de	Geen verbruik geregistreerd. Er is niets naar de cloud verzonden.
 bcdcea8d	Er wordt geen tekst verzonden.
-444e6983	Geen sleutel ingesteld.
-23cf8a4b	Geen API-sleutel ingesteld voor deze aanbieder.
 0f14856a	Er wordt geen afbeelding, video of audio verzonden.
 c5862625	Geen cloudtaken. Lokale bewerkingen verschijnen hier niet.
 18332342	Cloud uitgeschakeld
@@ -3351,49 +3322,27 @@ f762119b	De catalogus is verlopen.
 78aeffea	De systeemkluis (Secret Service) is niet beschikbaar.
 717e4b39	De systeemkluis is niet beschikbaar: de sleutel is niet opgeslagen.
 00b749fa	De systeemkluis is niet beschikbaar; cloud-AI kan niet worden gebruikt.
-ae79c77a	De geschatte kosten ({0}) overschrijden de limiet per bewerking ({1}).
-5c5bb95b	Het downloaden van het resultaat is stilgevallen en onderbroken.
-37b2b1fd	Het downloaden van het resultaat is onderbroken.
-5af3d810	Het downloaden van het resultaat antwoordde {0}.
-b3fc23da	De download eindigde voordat het bestand compleet was.
-2f39f39e	Het adres van het resultaat staat niet op de toegestane hosts van de aanbieder.
 8a213c49	Het verzenden is geannuleerd.
 93d2fcb3	Het verzenden is niet geautoriseerd.
 2e2e11fb	De hash van de gedownloade catalogus komt niet overeen met die van de site.
 0fd09142	Het item cloudCatalog op de site voldoet niet aan de standaard.
-d25714d6	Het model heeft het verzoek geweigerd.
 1dc2be97	De parameter '{0}' bestaat niet op dit endpoint.
 47d2c7fe	De parameter '{0}' is verplicht.
 f6ec37c1	De prijs van deze toegang is onbekend en het verzenden is geblokkeerd in de AI-instellingen.
-69baac55	De prompt is verplicht.
 f39e5fb9	De aanbieder '{0}' is uit de catalogus verdwenen.
-d5470717	De aanbieder is momenteel niet beschikbaar.
 f1330135	De nepaanbieder genereert geen bestanden.
 7d150dd9	De aanbieder heeft het verzoek niet geaccepteerd.
 747fc3e7	De aanbieder heeft de taak niet voltooid.
-57031923	De aanbieder kon de bewerking niet uitvoeren.
-180b7445	De aanbieder heeft niet op tijd gereageerd.
-c1f54b27	De aanbieder heeft de API-sleutel geweigerd.
-af78359d	De aanbieder antwoordde in een onverwacht formaat.
-8a0dba72	De aanbieder antwoordde {0}
-93608478	De aanbieder antwoordde {0}{1}
-a5bf5a51	De aanbieder probeerde het verzoek om te leiden; geweigerd om veiligheidsredenen.
-8cda7679	Het resultaat overschreed de toegestane limiet tijdens het downloaden.
-d837372f	Het resultaat is leeg.
-f915b7ac	Het resultaat is groter dan de toegestane limiet.
 b9217561	secret-tool reageerde niet.
 c6e9fc3f	De site heeft nog geen cloudcatalogus gepubliceerd.
 c28c61c0	De site antwoordde {0} bij het downloaden van de catalogus.
 12abed8f	De site antwoordde {0}.
 c08e3f68	De grootte van de gedownloade catalogus verschilt van die welke de site opgaf.
-121ff34e	De upload is door de aanbieder geweigerd.
 1b8d52ae	Sorteren op
 a12a342d	Sorteren op:
 460dd15b	Maandbudget
 16cff640	Om de API van een aanbieder te gebruiken, is een API-sleutel en de eigen API-facturering van die aanbieder nodig.
 ab91f8c2	Parameters
-c1238389	Parameters voldoen niet aan het endpoint.
-cb19bf9d	Verzoek van een andere aanbieder.
 ff5cedbd	Prijsprofiel '{0}' herhaalt de meting '{1}'.
 4eec18dc	Per dag (US$)
 e2459212	Per maand (US$)
@@ -3423,15 +3372,10 @@ dd6378cf	Aanbieders
 f214e93d	Aantal modellen
 d7dbc9c5	Concept
 4208112a	Mogelijkheden (capaciteiten)
-0568e96c	Omleiding geweigerd bij het downloaden.
 5b455ade	Sleutel verwijderen
 9eba8e04	API-sleutel verwijderen
 0000ab42	Gemeld
-9efd4e52	Antwoord van de aanbieder is geen JSON.
-a5175a8f	Antwoord van de aanbieder zonder het veld code.
 1c45d339	Resultaat van het verzenden
-dd53c5b0	Resultaat niet gevonden (synchroon verzenden overleeft geen herstart).
-65c0b06b	Resultaat niet gevonden.
 a07b55d1	Bewaring en gebruik voor training: onbekend. Raadpleeg het privacybeleid van de aanbieder.
 f32babc7	Scripts en tekstanalyse (fictief).
 b80d38ac	Scripts en teksten voor voice-over
@@ -3439,14 +3383,12 @@ deeb347b	AI-instellingen opslaan
 a863b400	Geen internetverbinding.
 635ea02a	Geen internetverbinding. Er is niets in rekening gebracht; de editor blijft werken.
 b21ee87b	Geen maandlimiet ingesteld (AI-instellingen).
-67e232c2	Geen antwoord van de aanbieder. Controleer de verbinding.
 ecd1fae1	Geen ondersteuning
 0201659b	De tekst die u hebt geschreven (prompt) wordt verzonden.
 c1509b8b	Onderdelen van het AI-centrum
 3e9a275a	Kostensimulator
 bd2d2d14	Prijzen worden alleen vergeleken in dezelfde factureringseenheid (per seconde, per afbeelding, per duizend tokens…). Prijzen zijn schattingen; de kosten worden door de aanbieder in rekening gebracht.
 5415931a	Taak geannuleerd bij de aanbieder.
-1d99c39f	Taak voltooid zonder resultJson.
 4b2b8ace	Taken
 8a1bd5d3	Taken in de cloud
 36c1ea90	Voorwaarden van de aanbieder: {0}
@@ -3455,7 +3397,6 @@ ed890a89	Voorbeeldtekst
 3374749d	Tekst naar afbeelding
 bbd0e2ac	Tekst naar spraak (TTS)
 45ecc58a	Tekst naar video
-0667c53c	Bestandstype niet toegestaan voor verzending.
 1c3f0a05	Totaal van de maand
 516dcb43	Totaal van de maand:
 d3e7939b	Totaal per aanbieder
@@ -3473,28 +3414,17 @@ c555d98e	Spraak naar tekst
 94a3332a	Voorbeeldvideo 1
 faedeebd	Video naar video
 e54b74eb	[REDACTED]
-2f69b4a7	[^A-Za-z0-9._-]
 08923978	vanaf {0}/{1}
 244767a2	toegang '{0}'
 f3396edd	tot {0} tekens
-e71bc15d	claude-{0}.txt
 9cc3f818	fabrikant '{0}'
 4eb93a96	fake-{0}-{1}
-6c4cfe82	http-{0}
 5a31c4cd	id van een projectbestand ({0}), pas verzonden na toestemming
-74a9dd4d	kie-{0}{1}
-1e160302	limit=1
-dcdc32f9	max_tokens buiten het toegestane bereik.
 20edc23d	duizend tekens
 1c94a834	duizend tokens
-43253d5d	msg_{0}
 20f3d1c7	prijsprofiel
 c052ba97	prijs '{0}/{1}'
 3c90071b	aanbieder '{0}'
-4d4e6838	resultJson zonder bruikbare resultUrls.
-78a9e5b7	taskId=
-67cf8de9	taskId={0}
-74df46b3	text/plain; charset=utf-8
 7aacdd69	{0} (geschat)
 b99cf319	{0} (gemeld)
 84b7c07a	{0} (zonder maandlimiet)
@@ -3517,3 +3447,46 @@ af744d2f	{0}.exemplo.invalid
 2fb27f82	{0}: een beperking verwijst naar de niet-bestaande parameter '{1}'.
 4050a37e	Audio / stem
 80ae94cc	× uitvoeringen:
+639518e5	 (video)
+5b2ca93a	 (audio)
+84fe6ba5	"{0}" is in de bibliotheek geïmporteerd (categorie "{1}"). Staat nog niet op de tijdlijn.
+7a5280df	Importeren is op dit moment niet beschikbaar.
+bbc5db07	De valuta van de prijs verschilt van de budgetvaluta ({0}); pas de limieten aan om te kunnen vergelijken.
+03d0f4a2	De taak is nog niet voltooid.
+d268ae24	Open een project in de editor om op de tijdlijn in te voegen.
+c679ffe1	Deze media is niet door AI in de cloud gegenereerd.
+952e41c8	Deze bewerking zou de dagelijkse limiet ({0}) overschrijden.
+bd9104ea	Deze aanbieder kan nog geen resultaten leveren.
+c6a83ba4	AI (cloud)
+b8e0097c	Het resultaat importeren in de bibliotheek
+6105c45b	Importeren in de bibliotheek
+881d5e1c	Importeer het resultaat in de bibliotheek voordat u het invoegt.
+a83f83f9	AI-gegenereerde media invoegen
+708a78eb	Invoegen op de tijdlijn
+4919026e	Het resultaat op de tijdlijn invoegen
+f2e64d4a	Media op de tijdlijn ingevoegd. Gebruik Ongedaan maken om terug te gaan.
+ec3af9eb	Het resultaat kan nu niet worden gedownload. Probeer het later opnieuw: aanbieders bewaren bestanden maar een tijdje.
+a76c3948	Het is niet te bevestigen of de aanbieder de aanvraag heeft ontvangen. Die wordt niet automatisch opnieuw verzonden: controleer eerst bij Taken voordat u het opnieuw probeert.
+0ddd1b5e	Het resultaat kon niet worden geïmporteerd:
+39437719	Het resultaat kon niet worden geïmporteerd: {0}
+afaab01f	Invoegen mislukt: controleer of de track niet vergrendeld is.
+926b3ed4	Het bestand is ontvangen, maar kon niet worden geïmporteerd:
+998f6621	Het bestand is ontvangen, maar kon niet worden geïmporteerd: {0}
+867a5bfa	Het ontvangen bestand staat buiten de resultatenmap en is geweigerd.
+7a972494	Het ontvangen bestand is leeg.
+5528d1e4	Het ontvangen bestand is niet gevonden.
+7c9e134a	Het ontvangen bestand is groter dan de toegestane limiet.
+a6baa8ab	Het ontvangen bestand is een snelkoppeling en is geweigerd.
+d6c49375	Het pad van het ontvangen bestand is ongeldig.
+479b1021	De inhoud van het bestand komt niet overeen met het type dat de extensie aangeeft.
+538836b0	De geschatte kosten overschrijden de limiet per bewerking ({0}).
+9e5d226b	De download is onvolledig: de grootte klopt niet.
+ef5bd00a	Het bestandstype "{0}" wordt niet ondersteund.
+c9782bb0	Het door de aanbieder opgegeven type komt niet overeen met het bestand.
+21360a0a	Budget op.
+4eab15dd	budget-{0}
+1a3788ee	consumo-{0:0000}-{1:00}.jsonl
+9582c257	local-available;no-cost;no-upload
+fc50cf4e	no-local-equivalent;cloud-disabled
+4b5d0f3f	quantity={0};unit={1};unit-price={2}
+2f7e5120	De verbinding met de aanbieder kon niet worden gevalideerd.

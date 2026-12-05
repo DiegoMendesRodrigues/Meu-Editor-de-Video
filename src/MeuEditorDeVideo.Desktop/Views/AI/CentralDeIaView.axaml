@@ -415,9 +415,17 @@
                                             <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="11" />
                                             <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
                                         </StackPanel>
-                                        <Button Grid.Column="1" Content="Cancelar" IsEnabled="{Binding CanCancel}" VerticalAlignment="Top" Padding="10,3"
-                                                Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
-                                                AutomationProperties.Name="Cancelar tarefa" />
+                                        <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
+                                            <Button Content="Importar para a biblioteca" IsVisible="{Binding CanImport}" Padding="10,3"
+                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).ImportResultCommand}" CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="Importar o resultado para a biblioteca" />
+                                            <Button Content="Inserir na linha do tempo" IsVisible="{Binding CanInsert}" Padding="10,3"
+                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).InsertResultCommand}" CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="Inserir o resultado na linha do tempo" />
+                                            <Button Content="Cancelar" IsEnabled="{Binding CanCancel}" Padding="10,3"
+                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="Cancelar tarefa" />
+                                        </StackPanel>
                                     </Grid>
                                 </Border>
                             </DataTemplate>

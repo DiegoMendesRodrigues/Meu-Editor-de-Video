@@ -131,8 +131,42 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.4.med"));
 
         Assert.Equal("1.4", loaded.FormatVersionOnDisk);
+        Assert.True(loaded.WasMigrated); // 1.4 → 1.5 (origem da mídia gerada pela IA): campo novo, ausente = mídia do usuário
+        AssertReference(loaded.Project);
+        Assert.Null(loaded.Project.Media[0].Origin);
+    }
+
+    [Fact]
+    public async Task Arquivo_gravado_pela_versao_1_5_abre_com_os_mesmos_dados()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.5.med"));
+
+        Assert.Equal("1.5", loaded.FormatVersionOnDisk);
         Assert.False(loaded.WasMigrated);
         AssertReference(loaded.Project);
+    }
+
+    [Fact]
+    public async Task Origem_da_midia_gerada_pela_IA_e_gravada_e_lida_sem_o_prompt_por_padrao()
+    {
+        var job = Guid.NewGuid();
+        var reference = BuildReferenceProject();
+        var withOrigin = reference with
+        {
+            Media = [reference.Media[0] with { Origin = new AiOrigin { ProviderId = "prov-1", ModelId = "modelo-x", EndpointId = "ep-1", JobId = job, CreatedAt = new DateTimeOffset(2026, 12, 5, 1, 2, 3, TimeSpan.Zero) } }],
+        };
+        Directory.CreateDirectory(_root);
+        var target = Path.Combine(_root, "origem.med");
+        var store = NewStore();
+        await store.SaveAsync(new SaveRequest(withOrigin, target, IncludeMedia: false, new Dictionary<Guid, string>()));
+
+        var loaded = await store.LoadAsync(target);
+        var origin = loaded.Project.Media[0].Origin!;
+        Assert.Equal(("prov-1", "modelo-x", "ep-1", job), (origin.ProviderId, origin.ModelId, origin.EndpointId, origin.JobId));
+        Assert.Null(origin.Prompt);
+        using var zip = ZipFile.OpenRead(target);
+        using var reader = new StreamReader(zip.GetEntry(MedLayout.Project)!.Open());
+        Assert.DoesNotContain("\"prompt\":\"", reader.ReadToEnd().Replace(" ", ""), StringComparison.OrdinalIgnoreCase);
     }
 
     [Theory]

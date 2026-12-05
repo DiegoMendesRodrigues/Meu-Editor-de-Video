@@ -4,6 +4,8 @@ using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
 using MeuEditorDeVideo.Application.AI;
+using MeuEditorDeVideo.Domain.Editing;
+using MeuEditorDeVideo.Domain.Time;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI.Cloud;
 using MeuEditorDeVideo.Presentation.Services;
@@ -74,11 +76,18 @@ public sealed class CentralDeIaServico
     private readonly CloudBudgetService _budget;
     private readonly AiJobManager _manager;
     private bool _resumed;
+    private readonly GeneratedMediaImporter? _importer;
+    private readonly EditorTimelineAccessor? _timeline;
+    private readonly string? _resultsRoot;
 
     public CentralDeIaServico(
         ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null,
-        ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null)
+        ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null,
+        GeneratedMediaImporter? importer = null, EditorTimelineAccessor? timeline = null, string? resultsRoot = null)
     {
+        _importer = importer;
+        _timeline = timeline;
+        _resultsRoot = resultsRoot;
         _fonte = fonte;
         _settings = settings;
         _dialogs = dialogs;
@@ -311,6 +320,56 @@ public sealed class CentralDeIaServico
             CancelOutcome.TrackingStopped => "Acompanhamento interrompido: o provedor pode concluir e cobrar esta tarefa.",
             _ => "",
         };
+    }
+
+    // ------------------------------------------------------------ resultado: biblioteca e linha do tempo
+
+    /// <summary>Há uma linha do tempo aberta para receber a mídia gerada?</summary>
+    public bool CanInsert => _timeline?.Current is not null;
+
+    /// <summary>
+    /// Baixa o resultado de uma tarefa concluída (só de hosts permitidos pelo adaptador), valida o arquivo e o importa para a
+    /// biblioteca do projeto com a origem gravada. Não insere na linha do tempo.
+    /// </summary>
+    public async Task<string> ImportResultAsync(Guid jobId, CancellationToken ct = default)
+    {
+        var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
+        if (job is null || job.Status != AiJobStatus.Completed || job.ProviderTaskId is null || job.ProviderId is null) return "A tarefa ainda não foi concluída.";
+        if (_importer is null || _resultsRoot is null) return "A importação não está disponível neste momento.";
+        if (_fonte.Providers.Find(job.ProviderId) is not { } adapter) return "Este provedor ainda não pode entregar resultados.";
+        var folder = Path.Combine(_resultsRoot, job.Id.ToString("N"));
+        try
+        {
+            Directory.CreateDirectory(folder);
+            var result = await adapter.DownloadResultAsync(job.ProviderTaskId, folder, ct);
+            var asset = await _importer.ImportAsync(job, result, folder, prompt: null, ct);
+            _manager.SetResult(job.Id, asset.Id);
+            Sync();
+            return $"\"{asset.Name}\" foi importado para a biblioteca (categoria \"{GeneratedMediaImporter.Category}\"). Ainda não está na linha do tempo.";
+        }
+        catch (GeneratedMediaRejectedException ex)
+        {
+            return ex.Message;
+        }
+        catch (CloudCallFailedException)
+        {
+            return "Não foi possível baixar o resultado agora. Tente de novo mais tarde: os provedores guardam os arquivos só por um tempo.";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return "Não foi possível importar o resultado: " + ex.Message;
+        }
+    }
+
+    /// <summary>Insere a mídia já importada na linha do tempo, no cursor, por uma ação que pode ser desfeita.</summary>
+    public string InsertResult(Guid jobId)
+    {
+        var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
+        if (job?.ResultAssetId is null || !Guid.TryParse(job.ResultAssetId, out var assetId)) return "Importe o resultado para a biblioteca antes de inserir.";
+        if (_timeline?.Current is not { } timeline) return "Abra um projeto no editor para inserir na linha do tempo.";
+        return timeline.Execute(new PlaceGeneratedMediaCommand(timeline.SequenceId, assetId, timeline.Playhead, MediaTime.FromSeconds(5)))
+            ? "Mídia inserida na linha do tempo. Use Desfazer para voltar atrás."
+            : "Não foi possível inserir: confira se a trilha não está bloqueada.";
     }
 
     /// <summary>Atualiza as listas da interface a partir do gerenciador de tarefas e do histórico de consumo.</summary>

@@ -218,6 +218,7 @@ public sealed partial class EditorViewModel(
         Library = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<MediaLibraryViewModel>(services);
         Library.Filter = FilterFor(SelectedSection);
         Timeline = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<TimelineViewModel>(services, Library);
+        if (services.GetService(typeof(AI.EditorTimelineAccessor)) is AI.EditorTimelineAccessor accessor) accessor.Current = Timeline;
         Preview = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<PreviewViewModel>(services, Timeline);
         Inspector = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<ClipInspectorViewModel>(services, Timeline, Preview);
         AudioInspector = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<AudioInspectorViewModel>(services, Timeline);

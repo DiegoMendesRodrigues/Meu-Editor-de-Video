@@ -52,6 +52,9 @@ public sealed record MediaAsset
     /// <summary>Etiquetas da análise de mídia (ex.: "fala", "pessoa", "cenas"), usadas na busca da biblioteca.</summary>
     public ImmutableList<string> Tags { get; init; } = [];
 
+    /// <summary>Preenchida só em mídia gerada pela IA na nuvem (provedor, modelo, tarefa). Ausente = mídia do próprio usuário.</summary>
+    public AiOrigin? Origin { get; init; }
+
     public bool HasVideo => Kind != MediaKind.Audio;
     public bool HasAudio => Kind == MediaKind.Audio || (Kind == MediaKind.Video && Info?.AudioCodec is not null);
 }

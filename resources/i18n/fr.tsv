@@ -2812,28 +2812,15 @@ ed984fe6	'{0}' doit être true ou false.
 213e7a71	'{0}' doit être un nombre.
 6b14eddb	--label={0} ({1})
 a08bd7e3	/languages/{0}
-3930cb29	L'API a répondu {0}
-0054430c	L'API a répondu {0}{1}{2}
 e65ee222	L'IA cloud est désactivée. Activez-la dans Paramètres de l'IA.
 e2c3884d	L'IA cloud est désactivée par défaut. Une fois activée, il faut encore activer chaque fournisseur et enregistrer sa clé API ; chaque envoi demande son consentement.
 bfee8651	L'autorisation ne vaut pas pour cet envoi (fichiers, modèle ou finalité modifiés).
-883ef802	La clé n'a pas l'autorisation pour cette opération.
 369e99a2	La clé est plus grande que ce que le coffre-fort de Windows accepte.
 357bb766	La facturation est assurée par le fournisseur, sur votre compte API.
-25853481	La requête de la tâche est arrivée sans état.
-4dd1ff24	Le compte du fournisseur n'a pas de solde ou de crédit suffisant.
-70092b6b	La génération n'est pas encore terminée chez le fournisseur.
 816014bf	L'intégration avec ce fournisseur n'a pas encore été validée.
-92041397	La liste de modèles est arrivée dans un format inattendu.
 cc94bcf2	La liste du site n'est pas un JSON valide.
 e2ac64d6	La liste du site est trop volumineuse.
 3785fa3e	À partir d'une description
-5b7554a6	La réponse de création n'a pas renvoyé de taskId.
-4f35b27e	La réponse du fournisseur a dépassé la limite autorisée.
-11ef09cc	La réponse du fournisseur est plus grande que la limite autorisée.
-546bda47	La réponse de l'envoi de fichier n'a pas renvoyé d'URL HTTPS.
-dc553edb	La réponse n'est pas un message de Claude.
-4e43a94e	La réponse est arrivée sans texte.
 49debbfe	La version du catalogue diffère de celle indiquée par le site.
 f8e2a096	La version du catalogue doit être positive.
 10c64477	L'accès '{0}' cite l'endpoint inexistant '{1}'.
@@ -2854,24 +2841,19 @@ f5d2e6bd	Il n'existe pas encore d'adaptateur validé pour ce fournisseur.
 f4d08e2c	Analyse
 5ede56da	Analyse d'image
 d6ae8027	Analyse de vidéo
-c5f2eebb	Fichier vide ou plus grand que la limite d'envoi.
 aa11c6c1	Fichiers qui seront envoyés :
 a35acdfa	Les abonnements de produits comme ChatGPT Plus/Pro et Claude Pro ne donnent pas accès aux API de ces fabricants.
 4236e3f5	Les abonnements de produits comme ChatGPT Plus/Pro et Claude Pro ne donnent pas accès aux API de ces fabricants. Pour utiliser l'API d'un fournisseur, il faut une clé API et la facturation propre à l'API de ce fournisseur.
 7b0f259d	Actualiser les tâches
-ca5839e3	Authorization
 21522dac	Avis sur les données de test
 29e63dcf	Avis sur les abonnements et les API
 a85ff21e	Actions rapides
 3b58808c	Téléchargement du résultat en cours
-35e5a963	Bearer
-fe2af2c9	Bearer {0}
 e35a4672	Bloquer l'envoi lorsque le prix est inconnu
 19635ac3	Bloquer lorsque le prix est inconnu
 1d06c306	Rechercher un modèle
 bc97134d	Rechercher un modèle, une capacité ou une description…
 d80e7a7f	Enregistrez la clé API de ce fournisseur.
-d89265a0	Chemin refusé : la destination doit être un chemin relatif à l'hôte fixe du fournisseur.
 ae7238f2	Annulation demandée
 b8d47818	Annuler la tâche
 c55d0e91	Capacité à comparer
@@ -2897,10 +2879,8 @@ e1896953	Comparateur de prix
 7444e37e	Connecté
 62234598	Paramètres de l'IA
 0a582aa3	Paramètres enregistrés.
-3ec384dd	Requête refusée : caractères invalides.
 26335d9d	Consommation
 31e47f4b	Compte de test
-45823eaa	Cookie
 bbe3fa7c	Corrigez les champs en surbrillance.
 013c25b2	Créer une image
 83cd3e69	Créer un script
@@ -2919,7 +2899,6 @@ e784fee8	Saisissez la clé API.
 23ca55d4	Édition d'image (inpainting)
 d6f77958	En cours
 334646fd	Endpoint '{0}'
-71cfe60d	Endpoint inconnu dans le catalogue.
 bb575bda	Envoyée au fournisseur
 3814037e	Envoyé au fournisseur {0}
 79c61d3b	Envoyé au fournisseur {0}.
@@ -2932,7 +2911,6 @@ c9be602b	Choisissez un modèle dans la liste pour voir les détails.
 5a4bb82f	Cette opération dépasserait la limite mensuelle ({0}).
 db1a5370	Cette simulation dépasserait la limite mensuelle.
 4b7fa1ed	État du cloud
-a1b58dc5	État de tâche inconnu dans la réponse.
 77d4565c	État du fournisseur
 f8f6a8cd	État incertain
 a2f0f6e8	Cet accès attend encore la validation et ne peut pas être utilisé.
@@ -2944,8 +2922,6 @@ b7377ae8	Estimé : {0} (jusqu'à {1})
 5398bd5b	Studio de test
 a2cccb06	Exécutions
 3fe92941	Fabricant exemple
-d46c6f8b	Échec de connexion au fournisseur :
-20a8be42	Échec de connexion au fournisseur : {0}
 f39dd9ba	Fermer l'avis
 bdf62909	Filtre de capacité
 c17460bf	Filtre de catégorie
@@ -2967,12 +2943,10 @@ c1909452	Génération d'images à partir de texte (fictif).
 f0c1a96c	Activer ce fournisseur
 9792f479	Activer le fournisseur
 ab619655	Historique de consommation
-cc924de1	Hôte invalide : indiquez seulement le nom de l'hôte.
 e0e2f563	L'IA locale (supprimer l'arrière-plan, sous-titres, suivi…) s'exécute uniquement sur cet ordinateur et n'envoie rien par Internet.
 c1627a41	IA locale et IA cloud
 2fc9e92c	L'IA cloud envoie le texte, les images ou les extraits choisis à un fournisseur, seulement après votre consentement pour chaque opération, et la facturation est assurée par le fournisseur.
 b466467a	Identifiant de fournisseur invalide : '{0}'.
-a7a9eae8	Identifiant de tâche invalide.
 350380cc	Identifiant de {0} invalide : '{1}'.
 ba56c4ad	Identifiant de {0} répété : '{1}'.
 789c62cf	Image test 2
@@ -2987,7 +2961,6 @@ a4ae1801	Point important sur les abonnements et les API
 cd793513	Activer l'IA cloud (clé générale)
 d75d7995	Activer ou désactiver le cloud
 84c61d17	Limité
-a8752096	Limite d'utilisation du fournisseur atteinte. Réessayez plus tard.
 49d40b0e	Limite par jour
 98261186	Limite par mois
 8a70dba0	Limite par opération
@@ -3009,8 +2982,6 @@ ba0c2101	Modèle : {0}
 f1726671	Aucun accès validé avec prix pour cette capacité.
 b21fb7de	Aucune consommation enregistrée. Rien n'a été envoyé au cloud.
 bcdcea8d	Aucun texte ne sera envoyé.
-444e6983	Aucune clé configurée.
-23cf8a4b	Aucune clé API configurée pour ce fournisseur.
 0f14856a	Aucune image, vidéo ou audio ne sera envoyé.
 c5862625	Aucune tâche dans le cloud. Les opérations locales n'apparaissent pas ici.
 18332342	Cloud désactivé
@@ -3033,49 +3004,27 @@ f762119b	Le catalogue a expiré.
 78aeffea	Le coffre-fort du système (Secret Service) n'est pas disponible.
 717e4b39	Le coffre-fort du système n'est pas disponible : la clé n'a pas été enregistrée.
 00b749fa	Le coffre-fort du système n'est pas disponible ; l'IA cloud ne peut pas être utilisée.
-ae79c77a	Le coût estimé ({0}) dépasse la limite par opération ({1}).
-5c5bb95b	Le téléchargement du résultat s'est bloqué et a été interrompu.
-37b2b1fd	Le téléchargement du résultat a été interrompu.
-5af3d810	Le téléchargement du résultat a répondu {0}.
-b3fc23da	Le téléchargement s'est terminé avant la fin du fichier.
-2f39f39e	L'adresse du résultat ne figure pas parmi les hôtes autorisés du fournisseur.
 8a213c49	L'envoi a été annulé.
 93d2fcb3	L'envoi n'a pas été autorisé.
 2e2e11fb	Le hash du catalogue téléchargé ne correspond pas à celui du site.
 0fd09142	L'élément cloudCatalog du site est hors standard.
-d25714d6	Le modèle a refusé la demande.
 1dc2be97	Le paramètre '{0}' n'existe pas dans cet endpoint.
 47d2c7fe	Le paramètre '{0}' est obligatoire.
 f6ec37c1	Le prix de cet accès est inconnu et l'envoi est bloqué dans les Paramètres de l'IA.
-69baac55	Le prompt est obligatoire.
 f39e5fb9	Le fournisseur '{0}' a quitté le catalogue.
-d5470717	Le fournisseur est indisponible pour le moment.
 f1330135	Le fournisseur factice ne génère pas de fichiers.
 7d150dd9	Le fournisseur n'a pas accepté la demande.
 747fc3e7	Le fournisseur n'a pas terminé la tâche.
-57031923	Le fournisseur n'a pas pu traiter l'opération.
-180b7445	Le fournisseur n'a pas répondu à temps.
-c1f54b27	Le fournisseur a refusé la clé API.
-af78359d	Le fournisseur a répondu dans un format inattendu.
-8a0dba72	Le fournisseur a répondu {0}
-93608478	Le fournisseur a répondu {0}{1}
-a5bf5a51	Le fournisseur a tenté une redirection ; refusée par sécurité.
-8cda7679	Le résultat a dépassé la limite autorisée pendant le téléchargement.
-d837372f	Le résultat est arrivé vide.
-f915b7ac	Le résultat est plus grand que la limite autorisée.
 b9217561	secret-tool n'a pas répondu.
 c6e9fc3f	Le site n'a pas encore publié de catalogue cloud.
 c28c61c0	Le site a répondu {0} au téléchargement du catalogue.
 12abed8f	Le site a répondu {0}.
 c08e3f68	La taille du catalogue téléchargé diffère de celle indiquée par le site.
-121ff34e	L'envoi a été refusé par le fournisseur.
 1b8d52ae	Trier par
 a12a342d	Trier par :
 460dd15b	Budget mensuel
 16cff640	Pour utiliser l'API d'un fournisseur, il faut une clé API et la facturation propre à l'API de ce fournisseur.
 ab91f8c2	Paramètres
-c1238389	Les paramètres ne correspondent pas à l'endpoint.
-cb19bf9d	Demande d'un autre fournisseur.
 ff5cedbd	Le profil de prix '{0}' répète la métrique '{1}'.
 4eec18dc	Par jour (US$)
 e2459212	Par mois (US$)
@@ -3105,15 +3054,10 @@ dd6378cf	Fournisseurs
 f214e93d	Nombre de modèles
 d7dbc9c5	Brouillon
 4208112a	Ressources (capacités)
-0568e96c	Redirection refusée au téléchargement.
 5b455ade	Supprimer la clé
 9eba8e04	Supprimer la clé API
 0000ab42	Signalé
-9efd4e52	La réponse du fournisseur n'est pas du JSON.
-a5175a8f	Réponse du fournisseur sans le champ code.
 1c45d339	Résultat de l'envoi
-dd53c5b0	Résultat introuvable (l'envoi synchrone ne survit pas au redémarrage).
-65c0b06b	Résultat introuvable.
 a07b55d1	Conservation et utilisation pour l'entraînement : inconnues. Consultez la politique de confidentialité du fournisseur.
 f32babc7	Scripts et analyse de texte (fictif).
 b80d38ac	Scripts et textes pour narration
@@ -3121,14 +3065,12 @@ deeb347b	Enregistrer les paramètres de l'IA
 a863b400	Pas de connexion Internet.
 635ea02a	Pas de connexion Internet. Rien n'a été facturé ; l'éditeur continue de fonctionner.
 b21ee87b	Aucune limite mensuelle définie (Paramètres de l'IA).
-67e232c2	Pas de réponse du fournisseur. Vérifiez la connexion.
 ecd1fae1	Non pris en charge
 0201659b	Le texte que vous avez écrit (prompt) sera envoyé.
 c1509b8b	Sections du Centre d'IA
 3e9a275a	Simulateur de coûts
 bd2d2d14	Les prix ne se comparent que dans la même unité de facturation (par seconde, par image, par mille tokens…). Les prix sont des estimations ; la facturation est assurée par le fournisseur.
 5415931a	Tâche annulée chez le fournisseur.
-1d99c39f	Tâche terminée sans resultJson.
 4b2b8ace	Tâches
 8a1bd5d3	Tâches dans le cloud
 36c1ea90	Conditions du fournisseur : {0}
@@ -3137,7 +3079,6 @@ ed890a89	Texte exemple
 3374749d	Texte vers image
 bbd0e2ac	Texte vers voix (TTS)
 45ecc58a	Texte vers vidéo
-0667c53c	Type de fichier non accepté pour l'envoi.
 1c3f0a05	Total du mois
 516dcb43	Total du mois :
 d3e7939b	Total par fournisseur
@@ -3155,28 +3096,17 @@ c555d98e	Voix vers texte
 94a3332a	Vidéo exemple 1
 faedeebd	Vidéo vers vidéo
 e54b74eb	[REDACTED]
-2f69b4a7	[^A-Za-z0-9._-]
 08923978	à partir de {0}/{1}
 244767a2	accès '{0}'
 f3396edd	jusqu'à {0} caractères
-e71bc15d	claude-{0}.txt
 9cc3f818	fabricant '{0}'
 4eb93a96	fake-{0}-{1}
-6c4cfe82	http-{0}
 5a31c4cd	identifiant d'un fichier du projet ({0}), envoyé seulement après le consentement
-74a9dd4d	kie-{0}{1}
-1e160302	limit=1
-dcdc32f9	max_tokens hors de la plage autorisée.
 20edc23d	mille caractères
 1c94a834	mille tokens
-43253d5d	msg_{0}
 20f3d1c7	profil de prix
 c052ba97	prix '{0}/{1}'
 3c90071b	fournisseur '{0}'
-4d4e6838	resultJson sans resultUrls utilisables.
-78a9e5b7	taskId=
-67cf8de9	taskId={0}
-74df46b3	text/plain; charset=utf-8
 7aacdd69	{0} (estimé)
 b99cf319	{0} (déclaré)
 84b7c07a	{0} (sans limite mensuelle)
@@ -3199,3 +3129,46 @@ af744d2f	{0}.exemplo.invalid
 2fb27f82	{0} : une contrainte cite le paramètre inexistant '{1}'.
 4050a37e	Audio / voix
 80ae94cc	× exécutions :
+639518e5	 (vidéo)
+5b2ca93a	 (audio)
+84fe6ba5	"{0}" a été importé dans la bibliothèque (catégorie "{1}"). Il n'est pas encore dans la timeline.
+7a5280df	L'importation n'est pas disponible pour le moment.
+bbc5db07	La devise du prix est différente de celle du budget ({0}) ; ajustez les limites pour les comparer.
+03d0f4a2	La tâche n'est pas encore terminée.
+d268ae24	Ouvrez un projet dans l'éditeur pour insérer dans la timeline.
+c679ffe1	Ce média n'a pas été généré par l'IA dans le cloud.
+952e41c8	Cette opération dépasserait la limite quotidienne ({0}).
+bd9104ea	Ce fournisseur ne peut pas encore livrer de résultats.
+c6a83ba4	IA (cloud)
+b8e0097c	Importer le résultat dans la bibliothèque
+6105c45b	Importer dans la bibliothèque
+881d5e1c	Importez le résultat dans la bibliothèque avant de l'insérer.
+a83f83f9	Insérer le média généré par l'IA
+708a78eb	Insérer dans la timeline
+4919026e	Insérer le résultat dans la timeline
+f2e64d4a	Média inséré dans la timeline. Utilisez Annuler pour revenir en arrière.
+ec3af9eb	Impossible de télécharger le résultat pour l'instant. Réessayez plus tard : les fournisseurs ne conservent les fichiers que pendant un certain temps.
+a76c3948	Impossible de confirmer si le fournisseur a reçu la demande. Elle ne sera pas renvoyée automatiquement : vérifiez dans Tâches avant de réessayer.
+0ddd1b5e	Impossible d'importer le résultat : 
+39437719	Impossible d'importer le résultat : {0}
+afaab01f	Impossible d'insérer : vérifiez que la piste n'est pas verrouillée.
+926b3ed4	Le fichier a été reçu, mais n'a pas pu être importé : 
+998f6621	Le fichier a été reçu, mais n'a pas pu être importé : {0}
+867a5bfa	Le fichier reçu est en dehors du dossier des résultats et a été refusé.
+7a972494	Le fichier reçu est vide.
+5528d1e4	Le fichier reçu est introuvable.
+7c9e134a	Le fichier reçu dépasse la limite autorisée.
+a6baa8ab	Le fichier reçu est un raccourci et a été refusé.
+d6c49375	Le chemin du fichier reçu est invalide.
+479b1021	Le contenu du fichier ne correspond pas au type indiqué par son extension.
+538836b0	Le coût estimé dépasse la limite par opération ({0}).
+9e5d226b	Le téléchargement est incomplet : la taille ne correspond pas.
+ef5bd00a	Le type de fichier "{0}" n'est pas accepté.
+c9782bb0	Le type déclaré par le fournisseur ne correspond pas au fichier.
+21360a0a	Budget épuisé.
+4eab15dd	budget-{0}
+1a3788ee	consumo-{0:0000}-{1:00}.jsonl
+9582c257	local-available;no-cost;no-upload
+fc50cf4e	no-local-equivalent;cloud-disabled
+4b5d0f3f	quantity={0};unit={1};unit-price={2}
+2f7e5120	Impossible de valider la connexion avec le fournisseur.

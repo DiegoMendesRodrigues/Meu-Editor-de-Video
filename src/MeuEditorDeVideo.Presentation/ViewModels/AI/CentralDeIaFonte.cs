@@ -17,6 +17,16 @@ public interface ICentralDeIaFonte
     bool IsTestData { get; }
 }
 
+/// <summary>Fonte real: catálogo em uso (base embutido, cache ou atualização validada) e os adaptadores de provedor do CloudAIEngine.</summary>
+public sealed class CentralDeIaFonteReal(CloudAIEngine.Catalog.ICloudCatalogService catalog, ICloudProviderRegistry providers) : ICentralDeIaFonte
+{
+    public CloudCatalog Catalog => catalog.Current;
+
+    public ICloudProviderRegistry Providers => providers;
+
+    public bool IsTestData => false;
+}
+
 /// <summary>Fonte de teste: catálogo fictício embutido e provedor falso em memória. Nunca abre conexão de rede.</summary>
 public sealed class CentralDeIaFonteDeTeste : ICentralDeIaFonte
 {

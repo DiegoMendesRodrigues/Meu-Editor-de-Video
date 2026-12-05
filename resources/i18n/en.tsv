@@ -2811,28 +2811,15 @@ ed984fe6	'{0}' must be true or false.
 213e7a71	'{0}' must be a number.
 6b14eddb	--label={0} ({1})
 a08bd7e3	/languages/{0}
-3930cb29	The API responded {0}
-0054430c	The API responded {0}{1}{2}
 e65ee222	Cloud AI is turned off. Turn it on in AI Settings.
 e2c3884d	Cloud AI is off by default. Once it is on, each provider still needs to be enabled and have its API key registered; each submission asks for its consent.
 bfee8651	The authorization does not apply to this submission (files, model or purpose have changed).
-883ef802	The key does not have permission for this operation.
 369e99a2	The key is larger than the Windows vault accepts.
 357bb766	Billing is handled by the provider, in your API account.
-25853481	The task query came back without a state.
-4dd1ff24	The provider account has no balance or insufficient credit.
-70092b6b	Generation has not been completed by the provider yet.
 816014bf	The integration with this provider has not been validated yet.
-92041397	The model list came back in an unexpected format.
 cc94bcf2	The site list is not valid JSON.
 e2ac64d6	The site list is too large.
 3785fa3e	From a description
-5b7554a6	The creation response did not include a taskId.
-4f35b27e	The provider's response exceeded the allowed limit.
-11ef09cc	The provider's response is larger than the allowed limit.
-546bda47	The upload response did not include an HTTPS URL.
-dc553edb	The response is not a Claude message.
-4e43a94e	The response came back without text.
 49debbfe	The catalog version differs from the one informed by the site.
 f8e2a096	The catalog version must be positive.
 10c64477	Access '{0}' references the nonexistent endpoint '{1}'.
@@ -2853,24 +2840,19 @@ f5d2e6bd	There is no validated adapter for this provider yet.
 f4d08e2c	Analysis
 5ede56da	Image analysis
 d6ae8027	Video analysis
-c5f2eebb	Empty file or larger than the upload limit.
 aa11c6c1	Files to be sent:
 a35acdfa	Product subscriptions such as ChatGPT Plus/Pro and Claude Pro do not grant access to those vendors' APIs.
 4236e3f5	Product subscriptions such as ChatGPT Plus/Pro and Claude Pro do not grant access to those vendors' APIs. To use a provider's API you need an API key and that provider's own API billing.
 7b0f259d	Refresh tasks
-ca5839e3	Authorization
 21522dac	Test data notice
 29e63dcf	Notice about subscriptions and APIs
 a85ff21e	Quick actions
 3b58808c	Downloading result
-35e5a963	Bearer
-fe2af2c9	Bearer {0}
 e35a4672	Block sending when the price is unknown
 19635ac3	Block when the price is unknown
 1d06c306	Search model
 bc97134d	Search model, resource or description…
 d80e7a7f	Register this provider's API key.
-d89265a0	Path rejected: the destination must be a path relative to the provider's fixed host.
 ae7238f2	Cancellation requested
 b8d47818	Cancel task
 c55d0e91	Capability to compare
@@ -2896,10 +2878,8 @@ e1896953	Price comparator
 7444e37e	Connected
 62234598	AI Settings
 0a582aa3	Settings saved.
-3ec384dd	Query rejected: invalid characters.
 26335d9d	Usage
 31e47f4b	Test account
-45823eaa	Cookie
 bbe3fa7c	Fix the highlighted fields.
 013c25b2	Create image
 83cd3e69	Create script
@@ -2918,7 +2898,6 @@ e784fee8	Type the API key.
 23ca55d4	Image editing (inpainting)
 d6f77958	In progress
 334646fd	Endpoint '{0}'
-71cfe60d	Unknown endpoint in the catalog.
 bb575bda	Sent to provider
 3814037e	Sent to provider {0}
 79c61d3b	Sent to provider {0}.
@@ -2931,7 +2910,6 @@ c9be602b	Choose a model from the list to see the details.
 5a4bb82f	This operation would exceed the monthly limit ({0}).
 db1a5370	This simulation would exceed the monthly limit.
 4b7fa1ed	Cloud status
-a1b58dc5	Unknown task state in the response.
 77d4565c	Provider status
 f8f6a8cd	Uncertain status
 a2f0f6e8	This access is still awaiting validation and cannot be used.
@@ -2943,8 +2921,6 @@ b7377ae8	Estimated: {0} (up to {1})
 5398bd5b	Test Studio
 a2cccb06	Runs
 3fe92941	Example Manufacturer
-d46c6f8b	Connection failure with the provider:
-20a8be42	Connection failure with the provider: {0}
 f39dd9ba	Close notice
 bdf62909	Capability filter
 c17460bf	Category filter
@@ -2966,12 +2942,10 @@ c1909452	Image generation from text (fictitious).
 f0c1a96c	Enable this provider
 9792f479	Enable provider
 ab619655	Usage history
-cc924de1	Invalid host: enter only the host name.
 e0e2f563	Local AI (background removal, subtitles, tracking…) runs only on this computer and sends nothing over the internet.
 c1627a41	Local AI and cloud AI
 2fc9e92c	Cloud AI sends the text, images or excerpts you choose to a provider, only after your consent for each operation, and is billed by the provider.
 b466467a	Invalid provider id: '{0}'.
-a7a9eae8	Invalid task identifier.
 350380cc	Invalid {0} identifier: '{1}'.
 ba56c4ad	Repeated {0} identifier: '{1}'.
 789c62cf	Test Image 2
@@ -2986,7 +2960,6 @@ a4ae1801	Important about subscriptions and APIs
 cd793513	Turn on cloud AI (global key)
 d75d7995	Turn cloud on or off
 84c61d17	Limited
-a8752096	Provider usage limit reached. Try again later.
 49d40b0e	Daily limit
 98261186	Monthly limit
 8a70dba0	Per-operation limit
@@ -3008,8 +2981,6 @@ ba0c2101	Model: {0}
 f1726671	No validated access with a price for this capability.
 b21fb7de	No usage recorded. Nothing was sent to the cloud.
 bcdcea8d	No text will be sent.
-444e6983	No key configured.
-23cf8a4b	No API key configured for this provider.
 0f14856a	No image, video or audio will be sent.
 c5862625	No cloud tasks. Local operations do not appear here.
 18332342	Cloud off
@@ -3032,49 +3003,27 @@ f762119b	The catalog has expired.
 78aeffea	The system vault (Secret Service) is not available.
 717e4b39	The system vault is not available: the key was not saved.
 00b749fa	The system vault is not available; cloud AI cannot be used.
-ae79c77a	The estimated cost ({0}) exceeds the per-operation limit ({1}).
-5c5bb95b	The result download stalled and was interrupted.
-37b2b1fd	The result download was interrupted.
-5af3d810	The result download responded {0}.
-b3fc23da	The download ended before the end of the file.
-2f39f39e	The result address is not among the provider's allowed hosts.
 8a213c49	Sending was canceled.
 93d2fcb3	Sending was not authorized.
 2e2e11fb	The hash of the downloaded catalog does not match the site's.
 0fd09142	The site's cloudCatalog item is out of the standard format.
-d25714d6	The model refused the request.
 1dc2be97	Parameter '{0}' does not exist on this endpoint.
 47d2c7fe	Parameter '{0}' is required.
 f6ec37c1	The price of this access is unknown and sending is blocked in AI Settings.
-69baac55	The prompt is required.
 f39e5fb9	Provider '{0}' has left the catalog.
-d5470717	The provider is unavailable at the moment.
 f1330135	The fake provider does not generate files.
 7d150dd9	The provider did not accept the request.
 747fc3e7	The provider did not complete the task.
-57031923	The provider could not fulfill the operation.
-180b7445	The provider did not respond in time.
-c1f54b27	The provider rejected the API key.
-af78359d	The provider responded in an unexpected format.
-8a0dba72	The provider responded {0}
-93608478	The provider responded {0}{1}
-a5bf5a51	The provider tried to redirect the request; refused for security.
-8cda7679	The result exceeded the allowed limit during download.
-d837372f	The result came back empty.
-f915b7ac	The result is larger than the allowed limit.
 b9217561	secret-tool did not respond.
 c6e9fc3f	The site has not published a cloud catalog yet.
 c28c61c0	The site responded {0} when downloading the catalog.
 12abed8f	The site responded {0}.
 c08e3f68	The size of the downloaded catalog differs from the one informed by the site.
-121ff34e	The upload was refused by the provider.
 1b8d52ae	Sort by
 a12a342d	Sort by:
 460dd15b	Monthly budget
 16cff640	To use a provider's API you need an API key and that provider's own API billing.
 ab91f8c2	Parameters
-c1238389	Parameters do not match the endpoint.
-cb19bf9d	Request from another provider.
 ff5cedbd	Price profile '{0}' repeats the metric '{1}'.
 4eec18dc	Per day (US$)
 e2459212	Per month (US$)
@@ -3104,15 +3053,10 @@ dd6378cf	Providers
 f214e93d	Number of models
 d7dbc9c5	Draft
 4208112a	Resources (capabilities)
-0568e96c	Redirect refused on download.
 5b455ade	Remove key
 9eba8e04	Remove API key
 0000ab42	Reported
-9efd4e52	Provider response is not JSON.
-a5175a8f	Provider response without the code field.
 1c45d339	Send result
-dd53c5b0	Result not found (a synchronous send does not survive a restart).
-65c0b06b	Result not found.
 a07b55d1	Retention and use for training: unknown. See the provider's privacy policy.
 f32babc7	Scripts and text analysis (fictitious).
 b80d38ac	Scripts and texts for narration
@@ -3120,14 +3064,12 @@ deeb347b	Save AI settings
 a863b400	No internet connection.
 635ea02a	No internet connection. Nothing was charged; the editor keeps working.
 b21ee87b	No monthly limit set (AI Settings).
-67e232c2	No response from the provider. Check the connection.
 ecd1fae1	Not supported
 0201659b	The text you wrote (prompt) will be sent.
 c1509b8b	AI Center sections
 3e9a275a	Cost simulator
 bd2d2d14	Prices can only be compared in the same billing unit (per second, per image, per thousand tokens…). Prices are estimates; billing comes from the provider.
 5415931a	Task canceled at the provider.
-1d99c39f	Task completed without resultJson.
 4b2b8ace	Tasks
 8a1bd5d3	Cloud tasks
 36c1ea90	Provider terms: {0}
@@ -3136,7 +3078,6 @@ ed890a89	Example Text
 3374749d	Text to image
 bbd0e2ac	Text to speech (TTS)
 45ecc58a	Text to video
-0667c53c	File type not accepted for sending.
 1c3f0a05	Month total
 516dcb43	Month total:
 d3e7939b	Total by provider
@@ -3154,28 +3095,17 @@ c555d98e	Speech to text
 94a3332a	Example Video 1
 faedeebd	Video to video
 e54b74eb	[REDACTED]
-2f69b4a7	[^A-Za-z0-9._-]
 08923978	from {0}/{1}
 244767a2	access '{0}'
 f3396edd	up to {0} characters
-e71bc15d	claude-{0}.txt
 9cc3f818	manufacturer '{0}'
 4eb93a96	fake-{0}-{1}
-6c4cfe82	http-{0}
 5a31c4cd	project file id ({0}), sent only after consent
-74a9dd4d	kie-{0}{1}
-1e160302	limit=1
-dcdc32f9	max_tokens outside the allowed range.
 20edc23d	thousand characters
 1c94a834	thousand tokens
-43253d5d	msg_{0}
 20f3d1c7	price profile
 c052ba97	price '{0}/{1}'
 3c90071b	provider '{0}'
-4d4e6838	resultJson without usable resultUrls.
-78a9e5b7	taskId=
-67cf8de9	taskId={0}
-74df46b3	text/plain; charset=utf-8
 7aacdd69	{0} (estimated)
 b99cf319	{0} (reported)
 84b7c07a	{0} (no monthly limit)
@@ -3198,3 +3128,46 @@ af744d2f	{0}.exemplo.invalid
 2fb27f82	{0}: a constraint references the nonexistent parameter '{1}'.
 4050a37e	Audio / Voice
 80ae94cc	× runs:
+639518e5	 (video)
+5b2ca93a	 (audio)
+84fe6ba5	"{0}" was imported into the library (category "{1}"). It is not on the timeline yet.
+7a5280df	Import is not available at the moment.
+bbc5db07	The price currency differs from the budget currency ({0}); adjust the limits to compare.
+03d0f4a2	The task has not been completed yet.
+d268ae24	Open a project in the editor to insert on the timeline.
+c679ffe1	This media was not generated by cloud AI.
+952e41c8	This operation would exceed the daily limit ({0}).
+bd9104ea	This provider cannot deliver results yet.
+c6a83ba4	AI (cloud)
+b8e0097c	Import the result to the library
+6105c45b	Import to library
+881d5e1c	Import the result to the library before inserting.
+a83f83f9	Insert AI-generated media
+708a78eb	Insert on timeline
+4919026e	Insert the result on the timeline
+f2e64d4a	Media inserted on the timeline. Use Undo to revert.
+ec3af9eb	The result could not be downloaded now. Try again later: providers keep files only for a limited time.
+a76c3948	Could not confirm whether the provider received the request. It will not be resent automatically: check Tasks before trying again.
+0ddd1b5e	Could not import the result: 
+39437719	Could not import the result: {0}
+afaab01f	Could not insert: check whether the track is not locked.
+926b3ed4	The file was received, but could not be imported: 
+998f6621	The file was received, but could not be imported: {0}
+867a5bfa	The received file is outside the results folder and was rejected.
+7a972494	The received file is empty.
+5528d1e4	The received file was not found.
+7c9e134a	The received file is larger than the allowed limit.
+a6baa8ab	The received file is a shortcut and was rejected.
+d6c49375	The path of the received file is invalid.
+479b1021	The file content does not match the type indicated by the extension.
+538836b0	The estimated cost exceeds the per-operation limit ({0}).
+9e5d226b	The download is incomplete: the size does not match.
+ef5bd00a	The file type "{0}" is not accepted.
+c9782bb0	The type declared by the provider does not match the file.
+21360a0a	Budget exhausted.
+4eab15dd	budget-{0}
+1a3788ee	consumo-{0:0000}-{1:00}.jsonl
+9582c257	local-available;no-cost;no-upload
+fc50cf4e	no-local-equivalent;cloud-disabled
+4b5d0f3f	quantity={0};unit={1};unit-price={2}
+2f7e5120	Could not validate the connection with the provider.

@@ -1222,28 +1222,15 @@ ed984fe6	'{0}' tem de ser true ou false.
 213e7a71	'{0}' tem de ser um número.
 6b14eddb	--label={0} ({1})
 a08bd7e3	/languages/{0}
-3930cb29	A API respondeu {0}
-0054430c	A API respondeu {0}{1}{2}
 e65ee222	A IA na nuvem está desligada. Ative-a em Definições de IA.
 e2c3884d	A IA na nuvem vem desligada. Depois de a ligar, ainda é necessário ativar cada fornecedor e registar a respetiva chave de API; cada envio pede o seu consentimento.
 bfee8651	A autorização não vale para este envio (ficheiros, modelo ou finalidade mudaram).
-883ef802	A chave não tem permissão para esta operação.
 369e99a2	A chave é maior do que o cofre do Windows aceita.
 357bb766	A faturação é feita pelo fornecedor, na sua conta de API.
-25853481	A consulta da tarefa veio sem estado.
-4dd1ff24	A conta do fornecedor não tem saldo ou crédito suficiente.
-70092b6b	A geração ainda não foi concluída no fornecedor.
 816014bf	A integração com este fornecedor ainda não foi validada.
-92041397	A lista de modelos veio em formato inesperado.
 cc94bcf2	A lista do site não é um JSON válido.
 e2ac64d6	A lista do site é demasiado grande.
 3785fa3e	A partir de uma descrição
-5b7554a6	A resposta de criação não trouxe taskId.
-4f35b27e	A resposta do fornecedor passou do limite permitido.
-11ef09cc	A resposta do fornecedor é maior que o limite permitido.
-546bda47	A resposta do carregamento não trouxe um URL HTTPS.
-dc553edb	A resposta não é uma mensagem do Claude.
-4e43a94e	A resposta veio sem texto.
 49debbfe	A versão do catálogo difere da informada pelo site.
 f8e2a096	A versão do catálogo tem de ser positiva.
 10c64477	Acesso '{0}' cita o endpoint inexistente '{1}'.
@@ -1264,24 +1251,19 @@ f5d2e6bd	Ainda não há adaptador validado para este fornecedor.
 f4d08e2c	Análise
 5ede56da	Análise de imagem
 d6ae8027	Análise de vídeo
-c5f2eebb	Ficheiro vazio ou maior que o limite de envio.
 aa11c6c1	Ficheiros que serão enviados:
 a35acdfa	Subscrições de produtos como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs desses fabricantes.
 4236e3f5	Subscrições de produtos como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs desses fabricantes. Para usar a API de um fornecedor é necessária uma chave de API e a faturação própria da API do fornecedor.
 7b0f259d	Atualizar tarefas
-ca5839e3	Authorization
 21522dac	Aviso de dados de teste
 29e63dcf	Aviso sobre subscrições e APIs
 a85ff21e	Ações rápidas
 3b58808c	A transferir resultado
-35e5a963	Bearer
-fe2af2c9	Bearer {0}
 e35a4672	Bloquear o envio quando o preço for desconhecido
 19635ac3	Bloquear quando o preço for desconhecido
 1d06c306	Pesquisar modelo
 bc97134d	Pesquisar modelo, recurso ou descrição…
 d80e7a7f	Registe a chave de API deste fornecedor.
-d89265a0	Caminho recusado: o destino tem de ser um caminho relativo ao anfitrião fixo do fornecedor.
 ae7238f2	Cancelamento pedido
 b8d47818	Cancelar tarefa
 c55d0e91	Capacidade a comparar
@@ -1307,10 +1289,8 @@ e1896953	Comparador de preços
 7444e37e	Ligado
 62234598	Definições de IA
 0a582aa3	Definições guardadas.
-3ec384dd	Consulta recusada: caracteres inválidos.
 26335d9d	Consumo
 31e47f4b	Conta de teste
-45823eaa	Cookie
 bbe3fa7c	Corrija os campos destacados.
 013c25b2	Criar imagem
 83cd3e69	Criar guião
@@ -1329,7 +1309,6 @@ e784fee8	Introduza a chave de API.
 23ca55d4	Edição de imagem (inpainting)
 d6f77958	Em curso
 334646fd	Endpoint '{0}'
-71cfe60d	Endpoint desconhecido no catálogo.
 bb575bda	Enviada ao fornecedor
 3814037e	Enviado ao fornecedor {0}
 79c61d3b	Enviado ao fornecedor {0}.
@@ -1342,7 +1321,6 @@ c9be602b	Escolha um modelo na lista para ver os detalhes.
 5a4bb82f	Esta operação ultrapassaria o limite mensal ({0}).
 db1a5370	Esta simulação ultrapassaria o limite mensal.
 4b7fa1ed	Estado da nuvem
-a1b58dc5	Estado de tarefa desconhecido na resposta.
 77d4565c	Estado do fornecedor
 f8f6a8cd	Estado incerto
 a2f0f6e8	Este acesso ainda está a aguardar validação e não pode ser utilizado.
@@ -1354,8 +1332,6 @@ b7377ae8	Estimado: {0} (até {1})
 5398bd5b	Estúdio de Teste
 a2cccb06	Execuções
 3fe92941	Fabricante Exemplo
-d46c6f8b	Falha de ligação ao fornecedor:
-20a8be42	Falha de ligação ao fornecedor: {0}
 f39dd9ba	Fechar aviso
 bdf62909	Filtro de capacidade
 c17460bf	Filtro de categoria
@@ -1377,12 +1353,10 @@ c1909452	Geração de imagens a partir de texto (fictício).
 f0c1a96c	Ativar este fornecedor
 9792f479	Ativar fornecedor
 ab619655	Histórico de consumo
-cc924de1	Anfitrião inválido: indique apenas o nome do anfitrião.
 e0e2f563	A IA local (remover fundo, legendas, seguimento…) funciona apenas neste computador e não envia nada pela Internet.
 c1627a41	IA local e IA na nuvem
 2fc9e92c	A IA na nuvem envia o texto, imagens ou excertos escolhidos a um fornecedor, apenas depois do seu consentimento em cada operação, e é faturada pelo fornecedor.
 b466467a	Identificador de fornecedor inválido: '{0}'.
-a7a9eae8	Identificador de tarefa inválido.
 350380cc	Identificador de {0} inválido: '{1}'.
 ba56c4ad	Identificador de {0} repetido: '{1}'.
 789c62cf	Imagem Teste 2
@@ -1397,7 +1371,6 @@ a4ae1801	Informação importante sobre subscrições e APIs
 cd793513	Ativar a IA na nuvem (chave geral)
 d75d7995	Ligar ou desligar a nuvem
 84c61d17	Limitado
-a8752096	Limite de utilização do fornecedor atingido. Tente novamente mais tarde.
 49d40b0e	Limite por dia
 98261186	Limite por mês
 8a70dba0	Limite por operação
@@ -1419,8 +1392,6 @@ ba0c2101	Modelo: {0}
 f1726671	Nenhum acesso validado com preço para esta capacidade.
 b21fb7de	Nenhum consumo registado. Nada foi enviado para a nuvem.
 bcdcea8d	Nenhum texto será enviado.
-444e6983	Nenhuma chave configurada.
-23cf8a4b	Nenhuma chave de API configurada para este fornecedor.
 0f14856a	Nenhuma imagem, vídeo ou áudio será enviado.
 c5862625	Nenhuma tarefa na nuvem. As operações locais não aparecem aqui.
 18332342	Nuvem desligada
@@ -1443,49 +1414,27 @@ f762119b	O catálogo está expirado.
 78aeffea	O cofre do sistema (Secret Service) não está disponível.
 717e4b39	O cofre do sistema não está disponível: a chave não foi guardada.
 00b749fa	O cofre do sistema não está disponível; a IA na nuvem não pode ser utilizada.
-ae79c77a	O custo estimado ({0}) ultrapassa o limite por operação ({1}).
-5c5bb95b	A transferência do resultado ficou parada e foi interrompida.
-37b2b1fd	A transferência do resultado foi interrompida.
-5af3d810	A transferência do resultado respondeu {0}.
-b3fc23da	A transferência terminou antes do fim do ficheiro.
-2f39f39e	O endereço do resultado não está entre os anfitriões permitidos do fornecedor.
 8a213c49	O envio foi cancelado.
 93d2fcb3	O envio não foi autorizado.
 2e2e11fb	O hash do catálogo transferido não corresponde ao do site.
 0fd09142	O item cloudCatalog do site está fora do padrão.
-d25714d6	O modelo recusou o pedido.
 1dc2be97	O parâmetro '{0}' não existe neste endpoint.
 47d2c7fe	O parâmetro '{0}' é obrigatório.
 f6ec37c1	O preço deste acesso é desconhecido e o envio está bloqueado nas Definições de IA.
-69baac55	O prompt é obrigatório.
 f39e5fb9	O fornecedor '{0}' saiu do catálogo.
-d5470717	O fornecedor está indisponível de momento.
 f1330135	O fornecedor falso não gera ficheiros.
 7d150dd9	O fornecedor não aceitou o pedido.
 747fc3e7	O fornecedor não concluiu a tarefa.
-57031923	O fornecedor não conseguiu atender à operação.
-180b7445	O fornecedor não respondeu a tempo.
-c1f54b27	O fornecedor recusou a chave de API.
-af78359d	O fornecedor respondeu num formato inesperado.
-8a0dba72	O fornecedor respondeu {0}
-93608478	O fornecedor respondeu {0}{1}
-a5bf5a51	O fornecedor tentou redirecionar o pedido; recusado por segurança.
-8cda7679	O resultado excedeu o limite permitido durante a transferência.
-d837372f	O resultado veio vazio.
-f915b7ac	O resultado é maior que o limite permitido.
 b9217561	O secret-tool não respondeu.
 c6e9fc3f	O site ainda não publicou catálogo da nuvem.
 c28c61c0	O site respondeu {0} ao transferir o catálogo.
 12abed8f	O site respondeu {0}.
 c08e3f68	O tamanho do catálogo transferido difere do informado pelo site.
-121ff34e	O carregamento foi recusado pelo fornecedor.
 1b8d52ae	Ordenar por
 a12a342d	Ordenar por:
 460dd15b	Orçamento mensal
 16cff640	Para usar a API de um fornecedor é necessária uma chave de API e a faturação própria da API do fornecedor.
 ab91f8c2	Parâmetros
-c1238389	Parâmetros não atendem ao endpoint.
-cb19bf9d	Pedido de outro fornecedor.
 ff5cedbd	Perfil de preço '{0}' repete a métrica '{1}'.
 4eec18dc	Por dia (US$)
 e2459212	Por mês (US$)
@@ -1515,15 +1464,10 @@ dd6378cf	Fornecedores
 f214e93d	Quantidade de modelos
 d7dbc9c5	Rascunho
 4208112a	Recursos (capacidades)
-0568e96c	Redirecionamento recusado na transferência.
 5b455ade	Remover chave
 9eba8e04	Remover chave de API
 0000ab42	Reportado
-9efd4e52	A resposta do fornecedor não é JSON.
-a5175a8f	Resposta do fornecedor sem o campo code.
 1c45d339	Resultado do envio
-dd53c5b0	Resultado não encontrado (envio síncrono não sobrevive a reinício).
-65c0b06b	Resultado não encontrado.
 a07b55d1	Retenção e utilização para treino: desconhecidas. Consulte a política de privacidade do fornecedor.
 f32babc7	Guiões e análise de texto (fictício).
 b80d38ac	Guiões e textos para narração
@@ -1531,14 +1475,12 @@ deeb347b	Guardar definições de IA
 a863b400	Sem ligação à Internet.
 635ea02a	Sem ligação à Internet. Nada foi faturado; o editor continua a funcionar.
 b21ee87b	Sem limite mensal definido (Definições de IA).
-67e232c2	Sem resposta do fornecedor. Verifique a ligação.
 ecd1fae1	Sem suporte
 0201659b	Será enviado o texto que escreveu (prompt).
 c1509b8b	Secções da Central de IA
 3e9a275a	Simulador de custos
 bd2d2d14	Apenas se comparam preços na mesma unidade de faturação (por segundo, por imagem, por mil tokens…). Os preços são estimativas; a faturação é feita pelo fornecedor.
 5415931a	Tarefa cancelada no fornecedor.
-1d99c39f	Tarefa concluída sem resultJson.
 4b2b8ace	Tarefas
 8a1bd5d3	Tarefas na nuvem
 36c1ea90	Termos do fornecedor: {0}
@@ -1547,7 +1489,6 @@ ed890a89	Texto Exemplo
 3374749d	Texto para imagem
 bbd0e2ac	Texto para voz (TTS)
 45ecc58a	Texto para vídeo
-0667c53c	Tipo de ficheiro não aceite para envio.
 1c3f0a05	Total do mês
 516dcb43	Total do mês:
 d3e7939b	Total por fornecedor
@@ -1565,28 +1506,17 @@ c555d98e	Voz para texto
 94a3332a	Vídeo Exemplo 1
 faedeebd	Vídeo para vídeo
 e54b74eb	[REDACTED]
-2f69b4a7	[^A-Za-z0-9._-]
 08923978	a partir de {0}/{1}
 244767a2	acesso '{0}'
 f3396edd	até {0} caracteres
-e71bc15d	claude-{0}.txt
 9cc3f818	fabricante '{0}'
 4eb93a96	fake-{0}-{1}
-6c4cfe82	http-{0}
 5a31c4cd	id de um ficheiro do projeto ({0}), enviado apenas após o consentimento
-74a9dd4d	kie-{0}{1}
-1e160302	limit=1
-dcdc32f9	max_tokens fora do intervalo permitido.
 20edc23d	mil caracteres
 1c94a834	mil tokens
-43253d5d	msg_{0}
 20f3d1c7	perfil de preço
 c052ba97	preço '{0}/{1}'
 3c90071b	fornecedor '{0}'
-4d4e6838	resultJson sem resultUrls utilizáveis.
-78a9e5b7	taskId=
-67cf8de9	taskId={0}
-74df46b3	text/plain; charset=utf-8
 7aacdd69	{0} (estimado)
 b99cf319	{0} (reportado)
 84b7c07a	{0} (sem limite mensal)
@@ -1609,3 +1539,46 @@ af744d2f	{0}.exemplo.invalid
 2fb27f82	{0}: uma restrição cita o parâmetro inexistente '{1}'.
 4050a37e	Áudio / Voz
 80ae94cc	× execuções:
+639518e5	 (vídeo)
+5b2ca93a	 (áudio)
+84fe6ba5	"{0}" foi importado para a biblioteca (categoria "{1}"). Ainda não está na linha do tempo.
+7a5280df	A importação não está disponível neste momento.
+bbc5db07	A moeda do preço é diferente da moeda do orçamento ({0}); ajuste os limites para comparar.
+03d0f4a2	A tarefa ainda não foi concluída.
+d268ae24	Abra um projeto no editor para inserir na linha do tempo.
+c679ffe1	Este ficheiro multimédia não foi gerado pela IA na nuvem.
+952e41c8	Esta operação ultrapassaria o limite diário ({0}).
+bd9104ea	Este fornecedor ainda não pode entregar resultados.
+c6a83ba4	IA (nuvem)
+b8e0097c	Importar o resultado para a biblioteca
+6105c45b	Importar para a biblioteca
+881d5e1c	Importe o resultado para a biblioteca antes de inserir.
+a83f83f9	Inserir multimédia gerada pela IA
+708a78eb	Inserir na linha do tempo
+4919026e	Inserir o resultado na linha do tempo
+f2e64d4a	Multimédia inserida na linha do tempo. Use Desfazer para voltar atrás.
+ec3af9eb	Não foi possível transferir o resultado agora. Tente novamente mais tarde: os fornecedores guardam os ficheiros só durante um período.
+a76c3948	Não foi possível confirmar se o fornecedor recebeu o pedido. Ele não será reenviado automaticamente: verifique em Tarefas antes de tentar novamente.
+0ddd1b5e	Não foi possível importar o resultado: 
+39437719	Não foi possível importar o resultado: {0}
+afaab01f	Não foi possível inserir: verifique se a faixa não está bloqueada.
+926b3ed4	O ficheiro foi recebido, mas não pôde ser importado: 
+998f6621	O ficheiro foi recebido, mas não pôde ser importado: {0}
+867a5bfa	O ficheiro recebido está fora da pasta de resultados e foi recusado.
+7a972494	O ficheiro recebido está vazio.
+5528d1e4	O ficheiro recebido não foi encontrado.
+7c9e134a	O ficheiro recebido é maior do que o limite permitido.
+a6baa8ab	O ficheiro recebido é um atalho e foi recusado.
+d6c49375	O caminho do ficheiro recebido é inválido.
+479b1021	O conteúdo do ficheiro não corresponde ao tipo indicado pela extensão.
+538836b0	O custo estimado ultrapassa o limite por operação ({0}).
+9e5d226b	A transferência ficou incompleta: o tamanho não corresponde.
+ef5bd00a	O tipo de ficheiro "{0}" não é aceite.
+c9782bb0	O tipo declarado pelo fornecedor não corresponde ao ficheiro.
+21360a0a	Orçamento esgotado.
+4eab15dd	budget-{0}
+1a3788ee	consumo-{0:0000}-{1:00}.jsonl
+9582c257	local-available;no-cost;no-upload
+fc50cf4e	no-local-equivalent;cloud-disabled
+4b5d0f3f	quantity={0};unit={1};unit-price={2}
+2f7e5120	Não foi possível validar a ligação ao fornecedor.
