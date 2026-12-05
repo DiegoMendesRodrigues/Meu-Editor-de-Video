@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -39,6 +39,10 @@
       "id": "elevenlabs",
       "name": "ElevenLabs",
       "website": "https://elevenlabs.io"
+    },
+    {
+      "id": "bytedance",
+      "name": "ByteDance"
     }
   ],
   "providers": [
@@ -238,6 +242,141 @@
         "audio"
       ],
       "description": "Voz para texto em lote, 90+ idiomas."
+    },
+    {
+      "id": "seedance-2-5",
+      "manufacturerId": "bytedance",
+      "name": "Seedance 2.5",
+      "categories": [
+        "video"
+      ],
+      "version": "2.5"
+    },
+    {
+      "id": "seedance-2-5-flash",
+      "manufacturerId": "bytedance",
+      "name": "Seedance 2.5 Flash",
+      "categories": [
+        "video"
+      ],
+      "version": "2.5"
+    },
+    {
+      "id": "seedance-2-0",
+      "manufacturerId": "bytedance",
+      "name": "Seedance 2.0",
+      "categories": [
+        "video"
+      ],
+      "version": "2.0"
+    },
+    {
+      "id": "wan-3-0-prime",
+      "manufacturerId": "alibaba",
+      "name": "Wan 3.0 Prime",
+      "categories": [
+        "video"
+      ],
+      "version": "3.0"
+    },
+    {
+      "id": "wan-2-7",
+      "manufacturerId": "alibaba",
+      "name": "Wan 2.7",
+      "categories": [
+        "video"
+      ],
+      "version": "2.7"
+    },
+    {
+      "id": "kling-4-0",
+      "manufacturerId": "kuaishou",
+      "name": "Kling 4.0",
+      "categories": [
+        "video"
+      ],
+      "version": "4.0"
+    },
+    {
+      "id": "kling-3-0",
+      "manufacturerId": "kuaishou",
+      "name": "Kling 3.0",
+      "categories": [
+        "video"
+      ],
+      "version": "3.0"
+    },
+    {
+      "id": "veo-3-1-fast",
+      "manufacturerId": "google",
+      "name": "Veo 3.1 Fast",
+      "categories": [
+        "video"
+      ],
+      "version": "3.1"
+    },
+    {
+      "id": "gpt-image-2-6-flare",
+      "manufacturerId": "openai",
+      "name": "GPT Image 2.6 Flare",
+      "categories": [
+        "image"
+      ],
+      "version": "2.6"
+    },
+    {
+      "id": "nano-banana-2-1",
+      "manufacturerId": "google",
+      "name": "Nano Banana 2.1",
+      "categories": [
+        "image"
+      ],
+      "version": "2.1"
+    },
+    {
+      "id": "nano-banana-2",
+      "manufacturerId": "google",
+      "name": "Nano Banana 2",
+      "categories": [
+        "image"
+      ],
+      "version": "2"
+    },
+    {
+      "id": "seedream-5-5",
+      "manufacturerId": "bytedance",
+      "name": "Seedream 5.5",
+      "categories": [
+        "image"
+      ],
+      "version": "5.5"
+    },
+    {
+      "id": "seedream-4-5",
+      "manufacturerId": "bytedance",
+      "name": "Seedream 4.5",
+      "categories": [
+        "image"
+      ],
+      "version": "4.5"
+    },
+    {
+      "id": "flux-2-klein",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX.2 Klein 9B",
+      "categories": [
+        "image"
+      ],
+      "version": "2"
+    },
+    {
+      "id": "flux-3-1",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX 3.1",
+      "categories": [
+        "image"
+      ],
+      "version": "3.1"
     }
   ],
   "accesses": [
@@ -491,6 +630,321 @@
       "pricingProfileId": "elevenlabs-stt-scribe",
       "availability": "underEvaluation",
       "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-5-t2v",
+      "modelId": "seedance-2-5",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.5/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-5-t2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-5-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-5-i2v",
+      "modelId": "seedance-2-5",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.5/image-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-5-i2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-5-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-5-flash-t2v",
+      "modelId": "seedance-2-5-flash",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.5-flash/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-5-flash-t2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-5-flash-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5-flash/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-5-flash-i2v",
+      "modelId": "seedance-2-5-flash",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.5-flash/image-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-5-flash-i2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-5-flash-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-0-t2v",
+      "modelId": "seedance-2-0",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.0/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-0-t2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-0-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-0-i2v",
+      "modelId": "seedance-2-0",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.0/image-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-0-i2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-0-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-wan-3-0-t2v",
+      "modelId": "wan-3-0",
+      "providerId": "wavespeed",
+      "providerModelId": "alibaba/wan-3.0/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-wan-3-0-t2v"
+      ],
+      "pricingProfileId": "wavespeed-wan-3-0-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-wan-3-0-i2v",
+      "modelId": "wan-3-0",
+      "providerId": "wavespeed",
+      "providerModelId": "alibaba/wan-3.0/image-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-wan-3-0-i2v"
+      ],
+      "pricingProfileId": "wavespeed-wan-3-0-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-wan-3-0-prime-t2v",
+      "modelId": "wan-3-0-prime",
+      "providerId": "wavespeed",
+      "providerModelId": "alibaba/wan-3.0-prime/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-wan-3-0-prime-t2v"
+      ],
+      "pricingProfileId": "wavespeed-wan-3-0-prime-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0-prime/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-wan-3-0-prime-i2v",
+      "modelId": "wan-3-0-prime",
+      "providerId": "wavespeed",
+      "providerModelId": "alibaba/wan-3.0-prime/image-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-wan-3-0-prime-i2v"
+      ],
+      "pricingProfileId": "wavespeed-wan-3-0-prime-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0-prime/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-wan-2-7-t2v",
+      "modelId": "wan-2-7",
+      "providerId": "wavespeed",
+      "providerModelId": "alibaba/wan-2.7/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-wan-2-7-t2v"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-2.7/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-kling-4-0-t2v",
+      "modelId": "kling-4-0",
+      "providerId": "wavespeed",
+      "providerModelId": "kwaivgi/kling-v4.0/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-kling-4-0-t2v"
+      ],
+      "pricingProfileId": "wavespeed-kling-4-0-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-kling-4-0-i2v",
+      "modelId": "kling-4-0",
+      "providerId": "wavespeed",
+      "providerModelId": "kwaivgi/kling-v4.0/image-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-kling-4-0-i2v"
+      ],
+      "pricingProfileId": "wavespeed-kling-4-0-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-kling-3-0-t2v",
+      "modelId": "kling-3-0",
+      "providerId": "wavespeed",
+      "providerModelId": "kwaivgi/kling-v3.0-std/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-kling-3-0-t2v"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/kwaivgi/kling-v3.0-std/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-veo-3-1-fast-t2v",
+      "modelId": "veo-3-1-fast",
+      "providerId": "wavespeed",
+      "providerModelId": "google/veo3.1-fast/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-veo-3-1-fast-t2v"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/google/veo3.1-fast/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-gpt-image-2-t2i",
+      "modelId": "gpt-image-2",
+      "providerId": "wavespeed",
+      "providerModelId": "openai/gpt-image-2/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-gpt-image-2-t2i"
+      ],
+      "pricingProfileId": "wavespeed-gpt-image-2-t2i",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/openai/gpt-image-2/text-to-image",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-gpt-image-2-6-flare-t2i",
+      "modelId": "gpt-image-2-6-flare",
+      "providerId": "wavespeed",
+      "providerModelId": "openai/gpt-image-2.6-flare/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-gpt-image-2-6-flare-t2i"
+      ],
+      "pricingProfileId": "wavespeed-gpt-image-2-6-flare-t2i",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/openai/gpt-image-2.6-flare/text-to-image",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-nano-banana-2-1-t2i",
+      "modelId": "nano-banana-2-1",
+      "providerId": "wavespeed",
+      "providerModelId": "google/nano-banana-2.1/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-nano-banana-2-1-t2i"
+      ],
+      "pricingProfileId": "wavespeed-nano-banana-2-1-t2i",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/google/nano-banana-2.1/text-to-image",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-nano-banana-2-t2i",
+      "modelId": "nano-banana-2",
+      "providerId": "wavespeed",
+      "providerModelId": "google/nano-banana-2/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-nano-banana-2-t2i"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/google/nano-banana-2/text-to-image",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedream-5-5-t2i",
+      "modelId": "seedream-5-5",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedream-v5.5",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedream-5-5-t2i"
+      ],
+      "pricingProfileId": "wavespeed-seedream-5-5-t2i",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedream-v5.5",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedream-4-5-t2i",
+      "modelId": "seedream-4-5",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedream-v4.5",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedream-4-5-t2i"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedream-v4.5",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-flux-2-klein-t2i",
+      "modelId": "flux-2-klein",
+      "providerId": "wavespeed",
+      "providerModelId": "wavespeed-ai/flux-2-klein-9b/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-flux-2-klein-t2i"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/wavespeed-ai/flux-2-klein-9b/text-to-image",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-flux-3-1-t2i",
+      "modelId": "flux-3-1",
+      "providerId": "wavespeed",
+      "providerModelId": "black-forest-labs/flux-3.1-image/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-flux-3-1-t2i"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image",
       "isEnabled": true
     }
   ],
@@ -1485,6 +1939,928 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-5-t2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-5",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.5/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-5-i2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-5",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.5/image-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5/image-to-video"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-5-flash-t2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-5-flash",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.5-flash/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5-flash/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-5-flash-i2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-5-flash",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.5-flash/image-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.5-flash/image-to-video"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-0-t2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.0/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-0-i2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.0/image-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0/image-to-video"
+    },
+    {
+      "id": "wavespeed-create-wan-3-0-t2v",
+      "providerId": "wavespeed",
+      "modelId": "wan-3-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/alibaba/wan-3.0/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-wan-3-0-i2v",
+      "providerId": "wavespeed",
+      "modelId": "wan-3-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/alibaba/wan-3.0/image-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0/image-to-video"
+    },
+    {
+      "id": "wavespeed-create-wan-3-0-prime-t2v",
+      "providerId": "wavespeed",
+      "modelId": "wan-3-0-prime",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/alibaba/wan-3.0-prime/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0-prime/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-wan-3-0-prime-i2v",
+      "providerId": "wavespeed",
+      "modelId": "wan-3-0-prime",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/alibaba/wan-3.0-prime/image-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-3.0-prime/image-to-video"
+    },
+    {
+      "id": "wavespeed-create-wan-2-7-t2v",
+      "providerId": "wavespeed",
+      "modelId": "wan-2-7",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/alibaba/wan-2.7/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/alibaba/wan-2.7/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-kling-4-0-t2v",
+      "providerId": "wavespeed",
+      "modelId": "kling-4-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/kwaivgi/kling-v4.0/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/kwaivgi/kling-v4.0/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-kling-4-0-i2v",
+      "providerId": "wavespeed",
+      "modelId": "kling-4-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/kwaivgi/kling-v4.0/image-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/kwaivgi/kling-v4.0/image-to-video"
+    },
+    {
+      "id": "wavespeed-create-kling-3-0-t2v",
+      "providerId": "wavespeed",
+      "modelId": "kling-3-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/kwaivgi/kling-v3.0-std/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/kwaivgi/kling-v3.0-std/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-veo-3-1-fast-t2v",
+      "providerId": "wavespeed",
+      "modelId": "veo-3-1-fast",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/google/veo3.1-fast/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de video",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/google/veo3.1-fast/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-gpt-image-2-t2i",
+      "providerId": "wavespeed",
+      "modelId": "gpt-image-2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/openai/gpt-image-2/text-to-image",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/openai/gpt-image-2/text-to-image"
+    },
+    {
+      "id": "wavespeed-create-gpt-image-2-6-flare-t2i",
+      "providerId": "wavespeed",
+      "modelId": "gpt-image-2-6-flare",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/openai/gpt-image-2.6-flare/text-to-image",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/openai/gpt-image-2.6-flare/text-to-image"
+    },
+    {
+      "id": "wavespeed-create-nano-banana-2-1-t2i",
+      "providerId": "wavespeed",
+      "modelId": "nano-banana-2-1",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/google/nano-banana-2.1/text-to-image",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/google/nano-banana-2.1/text-to-image"
+    },
+    {
+      "id": "wavespeed-create-nano-banana-2-t2i",
+      "providerId": "wavespeed",
+      "modelId": "nano-banana-2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/google/nano-banana-2/text-to-image",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/google/nano-banana-2/text-to-image"
+    },
+    {
+      "id": "wavespeed-create-seedream-5-5-t2i",
+      "providerId": "wavespeed",
+      "modelId": "seedream-5-5",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedream-v5.5",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedream-v5.5"
+    },
+    {
+      "id": "wavespeed-create-seedream-4-5-t2i",
+      "providerId": "wavespeed",
+      "modelId": "seedream-4-5",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedream-v4.5",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedream-v4.5"
+    },
+    {
+      "id": "wavespeed-create-flux-2-klein-t2i",
+      "providerId": "wavespeed",
+      "modelId": "flux-2-klein",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/wavespeed-ai/flux-2-klein-9b/text-to-image",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/wavespeed-ai/flux-2-klein-9b/text-to-image"
+    },
+    {
+      "id": "wavespeed-create-flux-3-1-t2i",
+      "providerId": "wavespeed",
+      "modelId": "flux-3-1",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/black-forest-labs/flux-3.1-image/text-to-image",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image"
     }
   ],
   "pricingProfiles": [
@@ -1812,6 +3188,246 @@
           "conditions": "Scribe v2/v3 em lote. Opções cobradas à parte (palavras-chave, edição de transcrição) não estão incluídas; multicanal é cobrado por canal.",
           "effectiveAt": "2026-12-05T00:00:00Z",
           "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedance-2-5-t2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.18,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedance-2-5-i2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.18,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedance-2-5-flash-t2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedance-2-5-flash-i2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedance-2-0-t2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedance-2-0-i2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-wan-3-0-t2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-wan-3-0-i2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-wan-3-0-prime-t2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-wan-3-0-prime-i2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-kling-4-0-t2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.157,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-kling-4-0-i2v",
+      "metrics": [
+        {
+          "metricId": "video-s",
+          "unit": "segundo de video",
+          "unitPrice": 0.157,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-gpt-image-2-t2i",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem",
+          "unitPrice": 0.01,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-gpt-image-2-6-flare-t2i",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem",
+          "unitPrice": 0.03,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-nano-banana-2-1-t2i",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedream-5-5-t2i",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem",
+          "unitPrice": 0.02,
+          "currency": "USD",
+          "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models",
           "verifiedAt": "2026-12-05T00:00:00Z"
         }
       ]

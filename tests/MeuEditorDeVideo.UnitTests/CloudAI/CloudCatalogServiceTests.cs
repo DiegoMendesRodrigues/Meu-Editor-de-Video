@@ -118,13 +118,13 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Cache_guarda_o_ultimo_valido_anterior()
     {
-        var service = Service(Site(Bytes(Next(2))));
+        var service = Service(Site(Bytes(Next(Embedded.Version + 10))));
         await service.UpdateAsync();
-        var second = Service(Site(Bytes(Next(3))));
+        var second = Service(Site(Bytes(Next(Embedded.Version + 11))));
         await second.UpdateAsync();
         using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllBytes(CacheFile));
-        Assert.Equal(3, doc.RootElement.GetProperty("current").GetProperty("version").GetInt64());
-        Assert.Equal(2, doc.RootElement.GetProperty("lastValid").GetProperty("version").GetInt64());
+        Assert.Equal(Embedded.Version + 11, doc.RootElement.GetProperty("current").GetProperty("version").GetInt64());
+        Assert.Equal(Embedded.Version + 10, doc.RootElement.GetProperty("lastValid").GetProperty("version").GetInt64());
     }
 
     [Fact]
