@@ -33,7 +33,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libfontconfig1 libfreetype6 libx11-6 libice6 libsm6 libgl1 libasound2 libpulse0 libva2 libva-drm2 libva-x11-2 libgtk-3-0 libxkbcommon0 libxtst6 libxt6 libinput10 libwayland-client0 libdrm2 libgomp1 libatomic1 espeak-ng
+          sudo apt-get install -y libfontconfig1 libfreetype6 libx11-6 libice6 libsm6 libgl1 libasound2 libpulse0 libva2 libva-drm2 libva-x11-2 libgtk-3-0 libxkbcommon0 libxtst6 libxt6 libinput10 libwayland-client0 libdrm2 libgomp1 libatomic1 espeak-ng gnome-keyring libsecret-tools dbus
 
       - name: Cache das dependências nativas
         uses: actions/cache@v6
@@ -59,6 +59,21 @@ jobs:
           # Sem o ffmpeg de deps/ os testes de mídia reprovam em vez de serem ignorados.
           MED_REQUIRE_FFMPEG: '1'
         run: dotnet test MeuEditorDeVideo.sln -c Release --no-build --logger trx --results-directory TestResults --blame-hang-timeout 10m --blame-hang-dump-type none
+
+      # O cofre de chaves da nuvem no Linux é o Secret Service (secret-tool). Aqui roda de verdade: sessão do D-Bus própria e
+      # gnome-keyring destravado com senha vazia (só no CI; nunca no computador de quem desenvolve). Sem MED_REQUIRE_SECRET_SERVICE
+      # esses testes são ignorados no passo "Testar".
+      - name: Testar o cofre do sistema (Linux)
+        if: ${{ !cancelled() && steps.compilar.outcome == 'success' && runner.os == 'Linux' }}
+        timeout-minutes: 5
+        env:
+          MED_REQUIRE_SECRET_SERVICE: '1'
+        run: |
+          dbus-run-session -- bash -c '
+            set -e
+            echo -n "" | gnome-keyring-daemon --daemonize --unlock --components=secrets > /dev/null
+            dotnet test tests/MeuEditorDeVideo.IntegrationTests -c Release --no-build --filter "FullyQualifiedName~SecretServiceRealTests" --logger "console;verbosity=normal"
+          '
 
       - uses: actions/upload-artifact@v7
         if: always()

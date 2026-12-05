@@ -18,9 +18,10 @@ public interface ISecretToolRunner
 }
 
 /// <summary>Executa o <c>secret-tool</c> do sistema como processo, sem shell e sem segredo na linha de comando.</summary>
-public sealed class SecretToolProcessRunner : ISecretToolRunner
+public sealed class SecretToolProcessRunner(TimeSpan? timeout = null) : ISecretToolRunner
 {
     private const string Tool = "secret-tool";
+    private readonly TimeSpan _timeout = timeout ?? TimeSpan.FromSeconds(15);
 
     public bool IsAvailable =>
         !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("DBUS_SESSION_BUS_ADDRESS")) && OnPath(Tool);
@@ -37,16 +38,26 @@ public sealed class SecretToolProcessRunner : ISecretToolRunner
         };
         foreach (var a in arguments) info.ArgumentList.Add(a);
         using var process = Process.Start(info) ?? throw new InvalidOperationException("Não foi possível iniciar o secret-tool.");
-        if (standardInput is not null) process.StandardInput.Write(standardInput);
-        process.StandardInput.Close();
-        var output = process.StandardOutput.ReadToEnd();
-        process.StandardError.ReadToEnd();
-        if (!process.WaitForExit(15_000))
+        // Saída e erro lidos em paralelo e o prazo vale desde o início: o secret-tool pode ficar esperando (por exemplo, um pedido
+        // de desbloqueio do chaveiro), e ler até o fim antes de esperar deixaria a chamada presa sem limite.
+        var output = process.StandardOutput.ReadToEndAsync();
+        var errors = process.StandardError.ReadToEndAsync();
+        try
+        {
+            if (standardInput is not null) process.StandardInput.Write(standardInput);
+            process.StandardInput.Close();
+        }
+        catch (IOException)
+        {
+            // o processo terminou antes de ler a entrada: o código de saída conta o que houve
+        }
+        if (!process.WaitForExit(_timeout))
         {
             process.Kill(entireProcessTree: true);
             throw new TimeoutException("O secret-tool não respondeu.");
         }
-        return new SecretToolResult(process.ExitCode, output);
+        Task.WaitAll([output, errors], TimeSpan.FromSeconds(5));
+        return new SecretToolResult(process.ExitCode, output.IsCompletedSuccessfully ? output.Result : "");
     }
 
     private static bool OnPath(string tool) =>
