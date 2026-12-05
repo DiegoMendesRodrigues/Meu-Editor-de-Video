@@ -66,6 +66,13 @@ voz e texto. Esse recurso é diferente de todo o resto do aplicativo, porque **d
 - **O que fica no computador.** Histórico de tarefas e de consumo (provedor, modelo, estado, custo estimado e reportado,
   identificador da tarefa), sem a chave e sem o texto dos pedidos. A mídia gerada que você importa passa a fazer parte do
   projeto, com a indicação de origem (provedor, modelo e tarefa); o texto do pedido não é gravado no projeto por padrão.
+- **Arquivos que você escolhe enviar.** Imagens, vídeos e áudios de referência só saem do computador se você os escolher no
+  formulário e confirmar a janela de consentimento, que mostra o nome, o tipo e o tamanho de cada um (nunca a pasta). O
+  aplicativo confere a extensão e o conteúdo antes de enviar. Alguns provedores (hoje ElevenLabs e Runware, para vídeo e áudio
+  de referência) guardam o arquivo enviado na **sua conta** até ele ser apagado: o aplicativo o apaga quando a tarefa termina
+  e, se não houver conexão naquele momento, repete a tentativa depois; os identificadores desses arquivos ficam no histórico
+  local de tarefas até a limpeza. Outros provedores guardam o arquivo pelo prazo das regras deles (segundo a documentação,
+  24 horas na Kie.ai e 7 dias na WaveSpeedAI).
 - **Conteúdo recebido não é confiável.** Antes de importar, o aplicativo confere o tipo real, o tamanho e o local do arquivo
   baixado e nunca executa o que recebe.
 - **Sem telemetria.** O aplicativo não envia ao desenvolvedor informação sobre o seu uso da IA na nuvem.
