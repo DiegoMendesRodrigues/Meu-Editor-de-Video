@@ -54,6 +54,18 @@ Kling e Seedance **não têm adaptador próprio**: são modelos, não provedores
 - **Sem model_id na documentação (não incluídos):** Nano Banana 2.1, Krea 2, Recraft V4.x, Veo 3.1 Lite, Kling 3.0, O3 e O1, MiniMax H3, LTX 2 Fast, Wan 2.6 e 2.5 e FLUX 3 como modelos da ElevenLabs.
 - **Planos ChatGPT Plus/Pro e Claude Pro:** são assinaturas de consumidor, sem acesso à API; o aplicativo usa chave de API, então não há o que integrar.
 
+**Seedance 2.0 Mini (catálogo-base versão 5).** Conferido em 05/12/2026 na documentação oficial: existe em cinco provedores, mas só entrou onde o adaptador consegue executá-lo.
+
+| Provedor | Id | Estado no app | Preço por segundo (USD) |
+|---|---|---|---|
+| WaveSpeedAI | `bytedance/seedance-2.0-mini/text-to-video` e `/image-to-video` | Entrou (texto e imagem para vídeo; 480p a 4k) | 480p 0,048; 720p 0,096; 1080p 0,24; 4k 0,48 (já com 20% de desconto vigente) |
+| Runware | AIR `bytedance:seedance@2.0-mini` | Entrou (texto e imagem para vídeo; 480p e 720p) | 480p 0,038; 720p 0,0817 |
+| fal.ai | `bytedance/seedance-2.0/mini/text-to-video` | Entrou só texto para vídeo (o adaptador recusa arquivos de entrada) | 480p ≈ 0,0721; 720p ≈ 0,1547 (cobrança real por token) |
+| Kie.ai | `bytedance/seedance-2-mini` (`/api/v1/jobs/createTask`) | Fora: o adaptador da Kie.ai só executa imagem | 480p ≈ 0,019; 720p ≈ 0,041 (créditos) |
+| ElevenLabs | `bytedance-seedance-v2-mini` (`/v1/flows/video`) | Fora: o adaptador só executa voz | não informado |
+
+OpenAI e Anthropic não oferecem o modelo. Os nomes e tipos dos parâmetros diferem entre provedores (por exemplo `duration` é texto na fal.ai e inteiro nos demais), por isso cada acesso tem o seu próprio conjunto. Na WaveSpeedAI o vídeo de referência soma tempo cobrado.
+
 ## Validar um acesso (antes de habilitar)
 
 1. Conferir a documentação e os preços oficiais atuais (os links acima).

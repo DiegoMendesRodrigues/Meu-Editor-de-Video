@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 4,
+  "version": 5,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -705,6 +705,16 @@
         "audio"
       ],
       "description": "Voz para texto em lote, o mais preciso para áudio gravado, 90+ idiomas, separação de até 32 falantes."
+    },
+    {
+      "id": "seedance-2-0-mini",
+      "manufacturerId": "bytedance",
+      "name": "Seedance 2.0 Mini",
+      "version": "2.0",
+      "categories": [
+        "video"
+      ],
+      "description": "Vídeo curto (4 a 15 s) a partir de texto ou imagem, com áudio. Versão mais barata do Seedance 2.0."
     }
   ],
   "accesses": [
@@ -1889,6 +1899,62 @@
       "pricingProfileId": "elevenlabs-stt-scribe",
       "availability": "underEvaluation",
       "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-0-mini-t2v",
+      "modelId": "seedance-2-0-mini",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.0-mini/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-0-mini-t2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-0-mini",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "wavespeed-seedance-2-0-mini-i2v",
+      "modelId": "seedance-2-0-mini",
+      "providerId": "wavespeed",
+      "providerModelId": "bytedance/seedance-2.0-mini/image-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "wavespeed-create-seedance-2-0-mini-i2v"
+      ],
+      "pricingProfileId": "wavespeed-seedance-2-0-mini",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-seedance-2-0-mini",
+      "modelId": "seedance-2-0-mini",
+      "providerId": "fal-ai",
+      "providerModelId": "bytedance/seedance-2.0/mini/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-seedance-2-0-mini"
+      ],
+      "pricingProfileId": "fal-ai-seedance-2-0-mini",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-seedance-2-0-mini",
+      "modelId": "seedance-2-0-mini",
+      "providerId": "runware",
+      "providerModelId": "bytedance:seedance@2.0-mini",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-seedance-2-0-mini"
+      ],
+      "pricingProfileId": "runware-seedance-2-0-mini",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bytedance-seedance-2-0-mini",
       "isEnabled": true
     }
   ],
@@ -5935,6 +6001,326 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://runware.ai/docs/models/meta-muse-image.md"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-0-mini-t2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-0-mini",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.0-mini/text-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "1:1",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 4,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/text-to-video"
+    },
+    {
+      "id": "wavespeed-create-seedance-2-0-mini-i2v",
+      "providerId": "wavespeed",
+      "modelId": "seedance-2-0-mini",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/bytedance/seedance-2.0-mini/image-to-video",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "1:1",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 4,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/image-to-video"
+    },
+    {
+      "id": "fal-ai-submit-seedance-2-0-mini",
+      "providerId": "fal-ai",
+      "modelId": "seedance-2-0-mini",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/bytedance/seedance-2.0/mini/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "duration",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "codec",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "H264",
+            "H265"
+          ],
+          "default": "auto"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video/api"
+    },
+    {
+      "id": "runware-video-seedance-2-0-mini",
+      "providerId": "runware",
+      "modelId": "seedance-2-0-mini",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 10000
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 4,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4"
+        },
+        {
+          "name": "settings.audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "positivePrompt",
+            "frameImages"
+          ],
+          "message": "Informe um texto ou uma imagem de entrada."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bytedance-seedance-2-0-mini"
     }
   ],
   "pricingProfiles": [
@@ -7918,6 +8304,101 @@
           "conditions": "Mesma ressalva do Multilingual v2.",
           "effectiveAt": "2026-12-05T00:00:00Z",
           "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "wavespeed-seedance-2-0-mini",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.048,
+          "currency": "USD",
+          "conditions": "Preço por segundo da página do modelo, já com 20% de desconto vigente em 05/12/2026 (sem desconto: 0,06; 0,12; 0,30; 0,60). A página avisa que os valores podem estar desatualizados e que prevalece a cobrança final. Vídeo de referência soma tempo cobrado.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.096,
+          "currency": "USD",
+          "conditions": "Preço por segundo da página do modelo, já com 20% de desconto vigente em 05/12/2026 (sem desconto: 0,06; 0,12; 0,30; 0,60). A página avisa que os valores podem estar desatualizados e que prevalece a cobrança final. Vídeo de referência soma tempo cobrado.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.24,
+          "currency": "USD",
+          "conditions": "Preço por segundo da página do modelo, já com 20% de desconto vigente em 05/12/2026 (sem desconto: 0,06; 0,12; 0,30; 0,60). A página avisa que os valores podem estar desatualizados e que prevalece a cobrança final. Vídeo de referência soma tempo cobrado.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4k",
+          "unitPrice": 0.48,
+          "currency": "USD",
+          "conditions": "Preço por segundo da página do modelo, já com 20% de desconto vigente em 05/12/2026 (sem desconto: 0,06; 0,12; 0,30; 0,60). A página avisa que os valores podem estar desatualizados e que prevalece a cobrança final. Vídeo de referência soma tempo cobrado.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://wavespeed.ai/models/bytedance/seedance-2.0-mini/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-seedance-2-0-mini",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.0721,
+          "currency": "USD",
+          "conditions": "A página diz \"roughly\" e cobra por token (US$ 0,007 por 1.000 tokens; tokens = altura x largura x duração x 24 / 1024). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1547,
+          "currency": "USD",
+          "conditions": "A página diz \"roughly\" e cobra por token (US$ 0,007 por 1.000 tokens; tokens = altura x largura x duração x 24 / 1024). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedance-2.0/mini/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-seedance-2-0-mini",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.038,
+          "currency": "USD",
+          "conditions": "Tarifa de texto ou imagem para vídeo publicada na página do modelo (com vídeo de entrada é maior: 0,043 e 0,106). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bytedance-seedance-2-0-mini",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.0817,
+          "currency": "USD",
+          "conditions": "Tarifa de texto ou imagem para vídeo publicada na página do modelo (com vídeo de entrada é maior: 0,043 e 0,106). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bytedance-seedance-2-0-mini",
           "verifiedAt": "2026-12-05T00:00:00Z"
         }
       ]

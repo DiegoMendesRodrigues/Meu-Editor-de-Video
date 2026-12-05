@@ -95,13 +95,13 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Atualizacao_valida_troca_o_catalogo_grava_o_cache_e_sobrevive_a_reinicio()
     {
-        var file = Bytes(Next(7));
+        var file = Bytes(Next(Embedded.Version + 7));
         var handler = Site(file);
         var service = Service(handler);
         var result = await service.UpdateAsync();
 
         Assert.Equal(CloudCatalogUpdateStatus.Updated, result.Status);
-        Assert.Equal(7, service.Current.Version);
+        Assert.Equal(Embedded.Version + 7, service.Current.Version);
         Assert.Equal(CloudCatalogOrigin.Remote, service.Origin);
         Assert.True(File.Exists(CacheFile));
         Assert.All(handler.Requests, r =>
@@ -111,7 +111,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
         });
 
         var restarted = Service();
-        Assert.Equal(7, restarted.Current.Version);
+        Assert.Equal(Embedded.Version + 7, restarted.Current.Version);
         Assert.Equal(CloudCatalogOrigin.LocalCache, restarted.Origin);
     }
 
@@ -130,7 +130,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Hash_diferente_e_recusado_e_o_catalogo_atual_continua()
     {
-        var service = Service(Site(Bytes(Next(7)), sha: new string('a', 64)));
+        var service = Service(Site(Bytes(Next(Embedded.Version + 7)), sha: new string('a', 64)));
         var result = await service.UpdateAsync();
         Assert.Equal(CloudCatalogUpdateStatus.Rejected, result.Status);
         Assert.Equal(Embedded.Version, service.Current.Version);
@@ -140,7 +140,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Tamanho_diferente_do_informado_e_recusado()
     {
-        var file = Bytes(Next(7));
+        var file = Bytes(Next(Embedded.Version + 7));
         var result = await Service(Site(file, size: file.Length + 1)).UpdateAsync();
         Assert.Equal(CloudCatalogUpdateStatus.Rejected, result.Status);
     }
@@ -148,16 +148,16 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Versao_anterior_e_recusada_e_a_mesma_versao_e_so_atual()
     {
-        var service = Service(Site(Bytes(Next(5))));
+        var service = Service(Site(Bytes(Next(Embedded.Version + 10))));
         Assert.Equal(CloudCatalogUpdateStatus.Updated, (await service.UpdateAsync()).Status);
 
-        var older = new CloudCatalogService(_paths, Site(Bytes(Next(3))), () => Now);
+        var older = new CloudCatalogService(_paths, Site(Bytes(Next(Embedded.Version + 8))), () => Now);
         _disposables.Add(older);
         var rejected = await older.UpdateAsync();
         Assert.Equal(CloudCatalogUpdateStatus.Rejected, rejected.Status);
-        Assert.Equal(5, older.Current.Version);
+        Assert.Equal(Embedded.Version + 10, older.Current.Version);
 
-        var same = new CloudCatalogService(_paths, Site(Bytes(Next(5))), () => Now);
+        var same = new CloudCatalogService(_paths, Site(Bytes(Next(Embedded.Version + 10))), () => Now);
         _disposables.Add(same);
         Assert.Equal(CloudCatalogUpdateStatus.UpToDate, (await same.UpdateAsync()).Status);
     }
@@ -172,7 +172,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Catalogo_vencido_e_recusado()
     {
-        var expired = Next(7, c => c with { ValidUntil = Now.AddDays(-1) });
+        var expired = Next(Embedded.Version + 7, c => c with { ValidUntil = Now.AddDays(-1) });
         var service = Service(Site(Bytes(expired)));
         var result = await service.UpdateAsync();
         Assert.Equal(CloudCatalogUpdateStatus.Rejected, result.Status);
@@ -182,7 +182,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Catalogo_que_tenta_mudar_o_destino_e_recusado()
     {
-        var hostile = Next(7, c => c with
+        var hostile = Next(Embedded.Version + 7, c => c with
         {
             Endpoints = [.. c.Endpoints.Select(e => e.Id == "anthropic-messages" ? e with { Path = "https://evil.example/v1/messages" } : e)],
         });
@@ -209,7 +209,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Campo_assinatura_e_reservado_e_ainda_nao_verificado()
     {
-        var service = Service(Site(Bytes(Next(7, c => c with { Assinatura = "qualquer-coisa" }))));
+        var service = Service(Site(Bytes(Next(Embedded.Version + 7, c => c with { Assinatura = "qualquer-coisa" }))));
         Assert.Equal(CloudCatalogUpdateStatus.Updated, (await service.UpdateAsync()).Status);
         Assert.Equal("qualquer-coisa", service.Current.Assinatura);
     }
@@ -217,7 +217,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Variacao_grande_de_preco_gera_alerta_mas_nao_bloqueia()
     {
-        var pricey = Next(7, c => c with
+        var pricey = Next(Embedded.Version + 7, c => c with
         {
             PricingProfiles = [.. c.PricingProfiles.Select(p => p.Id == "kie-ai-credits" ? p with { Metrics = [.. p.Metrics.Select(m => m with { UnitPrice = m.UnitPrice * 10 })] } : p)],
         });
