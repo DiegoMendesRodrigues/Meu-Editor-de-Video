@@ -84,6 +84,9 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
     private readonly CloudHttpOptions _options;
     private readonly ConcurrentDictionary<string, StoredResult> _results = new(StringComparer.Ordinal);
 
+    /// <summary>Assets de referência enviados por geração de vídeo (id da tarefa → ids dos assets), apagados quando a geração termina.</summary>
+    private readonly ConcurrentDictionary<string, List<string>> _assetsByTask = new(StringComparer.Ordinal);
+
     public ElevenLabsProvider(ISecretStore? secrets, HttpMessageHandler? handler = null, CloudHttpOptions? options = null,
         ILogger? logger = null, Func<DateTimeOffset>? clock = null)
         : base(secrets, logger, clock)
@@ -337,20 +340,66 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
             if (buffer.Length != input.SizeBytes) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O tamanho da imagem não confere.");
             body[input.ParameterName] = new JsonObject { ["type"] = "inline_base64", ["content_base64"] = Convert.ToBase64String(buffer.GetBuffer(), 0, (int)buffer.Length), ["mime_type"] = mime };
         }
-        foreach (var group in references.GroupBy(r => r.ParameterName))
+        // Os assets enviados ficam na biblioteca da conta (cota por plano): ficam anotados para serem apagados quando a geração terminar.
+        var uploaded = new List<string>();
+        try
         {
-            var list = new JsonArray();
-            foreach (var input in group) list.Add(new JsonObject { ["type"] = "asset", ["asset_id"] = await UploadAssetAsync(input, key, ct).ConfigureAwait(false) });
-            body[group.Key] = list;
-        }
+            foreach (var group in references.GroupBy(r => r.ParameterName))
+            {
+                var list = new JsonArray();
+                foreach (var input in group)
+                {
+                    var assetId = await UploadAssetAsync(input, key, ct).ConfigureAwait(false);
+                    uploaded.Add(assetId);
+                    list.Add(new JsonObject { ["type"] = "asset", ["asset_id"] = assetId });
+                }
+                body[group.Key] = list;
+            }
 
-        using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
-        var response = await SendBilledAsync(HttpMethod.Post, "/v1/flows/video", null, content, Headers(key), key, ct).ConfigureAwait(false);
-        EnsureOk(response, key);
-        using var doc = ParseJson(response, ambiguous: true);
-        if (Str(doc.RootElement, "id") is not { } id || !RemoteVideoIdPattern().IsMatch(id))
-            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação não trouxe um id de geração utilizável.", ambiguous: true);
-        return new ProviderSubmitResult(true, VideoTaskPrefix + id);
+            using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+            var response = await SendBilledAsync(HttpMethod.Post, "/v1/flows/video", null, content, Headers(key), key, ct).ConfigureAwait(false);
+            EnsureOk(response, key);
+            using var doc = ParseJson(response, ambiguous: true);
+            if (Str(doc.RootElement, "id") is not { } id || !RemoteVideoIdPattern().IsMatch(id))
+                throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação não trouxe um id de geração utilizável.", ambiguous: true);
+            var taskId = VideoTaskPrefix + id;
+            if (uploaded.Count > 0) _assetsByTask[taskId] = uploaded;
+            return new ProviderSubmitResult(true, taskId);
+        }
+        catch (CloudProviderException ex) when (!ex.Ambiguous && uploaded.Count > 0)
+        {
+            // Recusa definitiva (a geração não foi criada): nada mais usa os assets enviados. Se o resultado for ambíguo, a geração
+            // pode existir e usá-los, então eles ficam.
+            await DeleteAssetsAsync(uploaded, key).ConfigureAwait(false);
+            throw;
+        }
+    }
+
+    /// <summary>
+    /// <c>DELETE /v1/assets/{asset_id}</c> (204 sem corpo) para os assets de referência já usados. É uma limpeza: qualquer falha é só
+    /// registrada, nunca vira erro da tarefa. A lista de assets de cada geração fica em memória; se o aplicativo for reiniciado
+    /// antes da geração terminar, os assets dessa geração ficam na biblioteca da conta.
+    /// </summary>
+    private async Task DeleteAssetsAsync(IEnumerable<string> assetIds, string key)
+    {
+        foreach (var assetId in assetIds)
+        {
+            try
+            {
+                // CancellationToken.None de propósito: a limpeza não deve ser abortada junto com a consulta que a disparou.
+                var response = await _api.SendAsync(HttpMethod.Delete, "/v1/assets/" + assetId, null, null, Headers(key), key, CancellationToken.None).ConfigureAwait(false);
+                if (response.Status is not (200 or 204)) Logger?.LogInformation("ElevenLabs: não foi possível apagar um asset de referência (HTTP {Status}).", response.Status);
+            }
+            catch (CloudProviderException ex)
+            {
+                Logger?.LogInformation("ElevenLabs: não foi possível apagar um asset de referência ({Code}).", ex.Code);
+            }
+        }
+    }
+
+    private async Task CleanUpAssetsAsync(string taskId, string key)
+    {
+        if (_assetsByTask.TryRemove(taskId, out var ids)) await DeleteAssetsAsync(ids, key).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -441,13 +490,17 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
         RequireTaskId(providerTaskId);
         if (IsVideoTask(providerTaskId, out var remoteId))
         {
-            using var doc = await FetchVideoAsync(remoteId, RequireKey(), cancellationToken).ConfigureAwait(false);
+            var key = RequireKey();
+            using var doc = await FetchVideoAsync(remoteId, key, cancellationToken).ConfigureAwait(false);
             switch (Str(doc.RootElement, "status"))
             {
                 case "pending": return new ProviderJobSnapshot(AiJobStatus.Queued, null, null, null);
                 case "generating": return new ProviderJobSnapshot(AiJobStatus.Running, null, null, null);
-                case "completed": return new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null);
+                case "completed":
+                    await CleanUpAssetsAsync(providerTaskId, key).ConfigureAwait(false);
+                    return new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null);
                 case "failed":
+                    await CleanUpAssetsAsync(providerTaskId, key).ConfigureAwait(false);
                     var reason = Str(doc.RootElement, "failure_reason");
                     var safe = reason is not null && FailureReasons.Contains(reason) ? $"{CloudErrorCodes.GenerationFailed}-{reason}" : CloudErrorCodes.GenerationFailed;
                     Logger?.LogInformation("ElevenLabs: geração de vídeo falhou ({Code}).", safe);

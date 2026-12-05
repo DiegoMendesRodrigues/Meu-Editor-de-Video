@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Text.Json;
 using MeuEditorDeVideo.CloudAIEngine.Catalog;
+using MeuEditorDeVideo.CloudAIEngine.Http;
 using MeuEditorDeVideo.CloudAIEngine.Providers;
 using MeuEditorDeVideo.Core.AI.Cloud;
 
@@ -244,6 +245,73 @@ public sealed class ArquivosDeReferenciaTests : IDisposable
             Assert.False(result.Accepted);
         }
         Assert.Empty(handler.Requests);
+    }
+
+    private static FakeHandler ElevenAssets(Func<RecordedRequest, HttpResponseMessage> otherwise)
+    {
+        var n = 0;
+        return new FakeHandler(r => r.Uri.AbsolutePath == "/v1/assets" && r.Method == HttpMethod.Post
+            ? FakeHandler.Json(200, $$"""{"asset_id":"asset_{{++n}}","name":"x","mime_type":"image/png","created_at_unix":1,"content_url":null}""")
+            : otherwise(r));
+    }
+
+    [Fact]
+    public async Task ElevenLabs_apaga_os_assets_de_referencia_quando_a_geracao_termina()
+    {
+        var status = "generating";
+        var handler = ElevenAssets(r =>
+            r.Method == HttpMethod.Delete ? new HttpResponseMessage(System.Net.HttpStatusCode.NoContent)
+            : r.Method == HttpMethod.Get ? FakeHandler.Json(200, $$"""{"id":"gen_ref","status":"{{status}}"}""")
+            : FakeHandler.Json(200, """{"id":"gen_ref","status":"pending"}"""));
+        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
+        var submitted = await provider.SubmitAsync(ElevenRequest([Image("images"), Video("videos")]), default);
+
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // ainda gerando: os assets ficam
+        Assert.DoesNotContain(handler.Requests, r => r.Method == HttpMethod.Delete);
+
+        status = "completed";
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default);
+        var deletes = handler.Requests.Where(r => r.Method == HttpMethod.Delete).Select(r => r.Uri.AbsolutePath).ToList();
+        Assert.Equal(["/v1/assets/asset_1", "/v1/assets/asset_2"], deletes);
+
+        await provider.GetJobAsync(submitted.ProviderTaskId!, default); // consulta repetida: não apaga de novo
+        Assert.Equal(2, handler.Requests.Count(r => r.Method == HttpMethod.Delete));
+    }
+
+    [Fact]
+    public async Task ElevenLabs_geracao_que_falhou_tambem_apaga_os_assets_e_falha_na_limpeza_nao_vira_erro()
+    {
+        var handler = ElevenAssets(r =>
+            r.Method == HttpMethod.Delete ? FakeHandler.Json(500, "{}")
+            : r.Method == HttpMethod.Get ? FakeHandler.Json(200, """{"id":"gen_ref","status":"failed","failure_reason":"model_error"}""")
+            : FakeHandler.Json(200, """{"id":"gen_ref","status":"pending"}"""));
+        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
+        var submitted = await provider.SubmitAsync(ElevenRequest([Image("images")]), default);
+
+        var snapshot = await provider.GetJobAsync(submitted.ProviderTaskId!, default);
+
+        Assert.Equal(AiJobStatus.Failed, snapshot.Status);
+        Assert.Single(handler.Requests, r => r.Method == HttpMethod.Delete);
+    }
+
+    [Fact]
+    public async Task ElevenLabs_recusa_definitiva_apaga_o_que_subiu_mas_resposta_ambigua_mantem()
+    {
+        var refused = ElevenAssets(r => r.Method == HttpMethod.Delete ? new HttpResponseMessage(System.Net.HttpStatusCode.NoContent) : FakeHandler.Json(422, """{"detail":[{"msg":"x"}]}"""));
+        using (var provider = new ElevenLabsProvider(new FakeSecrets(Key), refused, null, _log))
+        {
+            var result = await provider.SubmitAsync(ElevenRequest([Image("images")]), default);
+            Assert.False(result.Accepted);
+        }
+        Assert.Single(refused.Requests, r => r.Method == HttpMethod.Delete);
+
+        var ambiguous = ElevenAssets(r => r.Method == HttpMethod.Delete ? new HttpResponseMessage(System.Net.HttpStatusCode.NoContent) : FakeHandler.Json(503, "{}"));
+        using (var provider = new ElevenLabsProvider(new FakeSecrets(Key), ambiguous, null, _log))
+        {
+            var ex = await Assert.ThrowsAsync<CloudProviderException>(() => provider.SubmitAsync(ElevenRequest([Image("images")]), default));
+            Assert.True(ex.Ambiguous);
+        }
+        Assert.DoesNotContain(ambiguous.Requests, r => r.Method == HttpMethod.Delete);
     }
 
     [Fact]
