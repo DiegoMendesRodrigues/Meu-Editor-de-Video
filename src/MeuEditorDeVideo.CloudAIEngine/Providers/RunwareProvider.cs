@@ -137,6 +137,7 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
         // Vídeos e áudios enviados ao armazenamento da conta nesta chamada: apagados quando a geração termina ou se o pedido for recusado.
         var uploadedMedia = new List<string>();
         string? apiKey = null;
+        var posted = false;
         try
         {
             var key = apiKey = RequireKey();
@@ -179,7 +180,7 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
                     foreach (var asset in assets)
                     {
                         if (asset.MediaType.StartsWith("image/", StringComparison.Ordinal)) { uris.Add(ToDataUri(asset)); continue; }
-                        var mediaUuid = await UploadMediaAsync(asset, key, cancellationToken).ConfigureAwait(false);
+                        var mediaUuid = await UploadStepAsync(() => UploadMediaAsync(asset, key, cancellationToken)).ConfigureAwait(false);
                         uploadedMedia.Add(mediaUuid);
                         uris.Add(mediaUuid);
                     }
@@ -199,6 +200,7 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
             }
             if (inputsObject.Count > 0) task["inputs"] = inputsObject;
 
+            posted = true;
             var response = await PostAsync(task, key, cancellationToken).ConfigureAwait(false);
             using var env = Envelope.Parse(response, ambiguousOnFailure: true);
             // Reenvio do mesmo taskUUID: a tarefa original existe e continua; é só acompanhar.
@@ -217,7 +219,22 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
         {
             // Recusa definitiva: a tarefa não foi criada e nada mais usa os arquivos enviados. Resposta ambígua: a tarefa pode existir, os arquivos ficam.
             if (!ex.Ambiguous && uploadedMedia.Count > 0 && apiKey is not null) await DeleteMediaAsync(uploadedMedia, apiKey, CancellationToken.None).ConfigureAwait(false);
+            else if (ex.Ambiguous) ex.RemoteFileIds = uploadedMedia; // o gerenciador grava os ids na tarefa para apagar depois
             return RejectOrThrow(ex);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && uploadedMedia.Count > 0 && apiKey is not null)
+        {
+            await DeleteMediaAsync(uploadedMedia, apiKey, CancellationToken.None).ConfigureAwait(false);
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Não foi possível ler um dos arquivos de entrada.", inner: ex);
+        }
+        catch (OperationCanceledException) when (uploadedMedia.Count > 0 && apiKey is not null)
+        {
+            if (!posted)
+            {
+                await DeleteMediaAsync(uploadedMedia, apiKey, CancellationToken.None).ConfigureAwait(false);
+                throw;
+            }
+            throw new CloudProviderException(CloudErrorCodes.Timeout, "Envio cancelado durante o pedido.", ambiguous: true) { RemoteFileIds = uploadedMedia };
         }
     }
 
@@ -242,7 +259,19 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
                     ["taskType"] = "mediaStorage", ["taskUUID"] = Guid.NewGuid().ToString("D"), ["operation"] = "delete", ["media"] = uuid,
                 };
                 var response = await PostAsync(task, key, ct).ConfigureAwait(false);
-                if (response.Status != 200) Logger?.LogInformation("Runware: não foi possível apagar um arquivo enviado (HTTP {Status}).", response.Status);
+                if (response.Status != 200)
+                {
+                    Logger?.LogInformation("Runware: não foi possível apagar um arquivo enviado (HTTP {Status}).", response.Status);
+                    if (rethrowTransient && response.Status is 401 or 403 or 408 or 429 or >= 500) throw new CloudProviderException(CloudErrorCodes.Network, "O provedor não apagou o arquivo.", httpStatus: response.Status);
+                    continue;
+                }
+                // A Runware devolve erros no corpo com HTTP 200: sem confirmar, os ids ficam para uma nova tentativa (arquivo já inexistente conta como apagado).
+                using var env = Envelope.Parse(response, ambiguousOnFailure: false);
+                if (env.Errors.Count > 0 && !env.Errors.Any(e => (e.Code ?? "").Contains("notFound", StringComparison.OrdinalIgnoreCase) || (e.Code ?? "").Contains("invalidMedia", StringComparison.OrdinalIgnoreCase)))
+                {
+                    Logger?.LogInformation("Runware: o provedor recusou apagar um arquivo enviado ({Code}).", env.Errors[0].Code);
+                    if (rethrowTransient) throw new CloudProviderException(CloudErrorCodes.Network, "O provedor não confirmou a exclusão do arquivo.");
+                }
             }
             catch (CloudProviderException ex) when (!rethrowTransient || ex.Code is not (CloudErrorCodes.Network or CloudErrorCodes.Timeout))
             {

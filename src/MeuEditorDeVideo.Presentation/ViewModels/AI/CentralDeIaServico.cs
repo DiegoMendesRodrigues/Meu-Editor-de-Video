@@ -164,6 +164,7 @@ public sealed class CentralDeIaServico
     {
         if (_secrets is not { IsAvailable: true } store || string.IsNullOrWhiteSpace(key)) return false;
         store.Save(new SecretKey(providerId), key.Trim());
+        _connections.Remove(providerId); // chave nova: o teste anterior não vale mais
         Raise();
         return true;
     }
@@ -171,7 +172,36 @@ public sealed class CentralDeIaServico
     public void RemoveKey(string providerId)
     {
         _secrets?.Delete(new SecretKey(providerId));
+        _connections.Remove(providerId);
         Raise();
+    }
+
+    private readonly Dictionary<string, ProviderConnectionStatus> _connections = new(StringComparer.Ordinal);
+
+    /// <summary>Resultado do último teste de conexão desta sessão; sem teste, a chave só está guardada (não se sabe se vale).</summary>
+    public ProviderConnectionStatus? ConnectionOf(string providerId) => _connections.TryGetValue(providerId, out var s) ? s : null;
+
+    /// <summary>
+    /// Testa a chave guardada no próprio provedor (ação do usuário, ao guardar a chave): só a chave vai ao host fixo do adaptador, nenhum
+    /// dado do projeto. Não apaga a chave se recusada; mostra o estado para o usuário corrigir.
+    /// </summary>
+    public async Task<ProviderConnectionStatus> TestConnectionAsync(string providerId, CancellationToken ct = default)
+    {
+        var status = ProviderConnectionStatus.Unavailable;
+        if (_fonte.Providers.Find(providerId) is { } adapter && HasKey(providerId))
+        {
+            try
+            {
+                status = (await adapter.ValidateConnectionAsync(ct)).Status;
+            }
+            catch (CloudCallFailedException)
+            {
+                status = ProviderConnectionStatus.Unavailable;
+            }
+        }
+        _connections[providerId] = status;
+        Raise();
+        return status;
     }
 
     public void Raise() => Changed?.Invoke(this, EventArgs.Empty);
@@ -247,6 +277,13 @@ public sealed class CentralDeIaServico
         var decision = _dialogs.AskAiConsent(disclosure);
         if (!decision.Granted)
             return new EnvioResposta(EnvioResultado.ConsentimentoNegado, "Você não autorizou o envio. Nada foi enviado ao provedor.");
+        // A autorização vale só para o que foi mostrado: a resposta precisa trazer a impressão digital desse conteúdo, e os arquivos
+        // (nome, tipo e tamanho) não podem ter mudado entre o diálogo e o envio.
+        if (!string.Equals(decision.DisclosureFingerprint, Fingerprint(disclosure), StringComparison.Ordinal))
+            return new EnvioResposta(EnvioResultado.ConsentimentoNegado, "A autorização não vale para este envio. Nada foi enviado ao provedor.");
+        var (filesNow, changedError) = EntradasDeArquivo.Resolve(endpoint, values);
+        if (changedError is not null || !string.Equals(Fingerprint(BuildDisclosure(info, adapter, values, filesNow, purpose, estimate)), decision.DisclosureFingerprint, StringComparison.Ordinal))
+            return new EnvioResposta(EnvioResultado.Invalido, "Um dos arquivos mudou depois da sua autorização. Nada foi enviado ao provedor; confira os arquivos e tente de novo.");
 
         var capability = ChooseCapability(info.Capabilities, files);
         var request = new AiJobRequest
@@ -284,8 +321,19 @@ public sealed class CentralDeIaServico
         if (media is null) return [];
         static string? KindOf(MediaKind kind) => kind switch { MediaKind.Video => "video", MediaKind.Audio => "audio", MediaKind.Image => "image", _ => null };
         return [.. media
-            .Where(m => KindOf(m.Kind) is { } k && (parameter.AssetKinds.Count == 0 || parameter.AssetKinds.Contains(k)) && File.Exists(m.OriginalPath))
+            .Where(m => KindOf(m.Kind) is { } k && (parameter.AssetKinds.Count == 0 || parameter.AssetKinds.Contains(k)) && IsLocalPath(m.OriginalPath) && File.Exists(m.OriginalPath))
             .Select(m => new ItemDaBiblioteca(m.Name, m.OriginalPath))];
+    }
+
+    /// <summary>
+    /// Caminho de unidade local. Caminhos de rede (UNC) e de dispositivo vêm do arquivo do projeto, que pode ser de terceiros: consultá-los
+    /// faria o Windows autenticar num servidor escolhido por quem criou o projeto.
+    /// </summary>
+    public static bool IsLocalPath(string? path)
+    {
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path)) return false;
+        if (path.StartsWith(@"\\", StringComparison.Ordinal) || path.StartsWith("//", StringComparison.Ordinal)) return false;
+        return !OperatingSystem.IsWindows() || (path.Length >= 3 && char.IsAsciiLetter(path[0]) && path[1] == ':');
     }
 
     private string? BudgetText(BudgetDecision d)
@@ -322,12 +370,7 @@ public sealed class CentralDeIaServico
     }
 
     /// <summary>Impressão digital do que foi mostrado: o consentimento vale só para esse conteúdo, modelo e finalidade.</summary>
-    public static string Fingerprint(AiDataDisclosure d)
-    {
-        var text = string.Join('|', d.ProviderId, d.ModelName, d.DestinationHost, d.Purpose, d.SendsPrompt,
-            string.Join(';', d.Inputs.Select(i => $"{i.Description}/{i.MediaType}/{i.SizeBytes}")));
-        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..16];
-    }
+    public static string Fingerprint(AiDataDisclosure d) => Application.AI.AiDisclosureFingerprint.Compute(d);
 
     // ------------------------------------------------------------ tarefas
 
@@ -343,7 +386,8 @@ public sealed class CentralDeIaServico
     /// <summary>Consulta no provedor as tarefas ainda abertas e atualiza estado e custo reportado.</summary>
     public async Task RefreshJobsAsync(CancellationToken ct = default)
     {
-        foreach (var job in _manager.Jobs.Where(j => !AiJobManager.IsFinal(j.Status)))
+        // Também as terminadas que ainda deixaram arquivos no provedor: a limpeza é repetida a cada rodada.
+        foreach (var job in _manager.Jobs.Where(j => !AiJobManager.IsFinal(j.Status) || j.RemoteFileIds.Count > 0))
             await _manager.RefreshAsync(job.Id, ct);
         Sync();
     }

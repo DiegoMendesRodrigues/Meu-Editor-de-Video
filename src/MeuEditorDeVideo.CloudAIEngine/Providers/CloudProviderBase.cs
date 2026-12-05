@@ -59,6 +59,22 @@ internal abstract partial class CloudProviderBase(ISecretStore? secrets, ILogger
     /// Erro definitivo (4xx, exceto 408/409/429): o provedor rejeitou e nada foi criado, então vira "não aceito". Erros
     /// ambíguos ou que pedem espera (timeout, rede, 5xx, 429) sobem como exceção, com <c>Retry-After</c>, para o orquestrador consultar antes de reenviar.
     /// </summary>
+    /// <summary>
+    /// Etapa de upload de arquivo: não gera cobrança nem tarefa, então queda de rede ou prazo aqui é uma falha simples, nunca "tarefa
+    /// incerta" (que bloquearia o reenvio sem necessidade).
+    /// </summary>
+    protected static async Task<T> UploadStepAsync<T>(Func<Task<T>> upload)
+    {
+        try
+        {
+            return await upload().ConfigureAwait(false);
+        }
+        catch (CloudProviderException ex) when (ex.Ambiguous)
+        {
+            throw new CloudProviderException(ex.Code, ex.Message, ambiguous: false, ex.RetryAfter, ex.HttpStatus, ex);
+        }
+    }
+
     protected ProviderSubmitResult RejectOrThrow(CloudProviderException ex)
     {
         if (ex.Ambiguous || ex.Retryable) throw ex;

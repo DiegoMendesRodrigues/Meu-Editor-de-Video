@@ -283,17 +283,33 @@ public class CloudJobsTests
     public async Task Depois_de_reiniciar_tarefa_sem_id_fica_incerta_e_as_com_id_sao_consultadas_e_reservadas()
     {
         var rig = new Rig(new CloudAiSettings { Enabled = true, DailyLimit = 1m });
+        var runningId = Guid.NewGuid();
         rig.Jobs.Save(
         [
             new AiJobRecord { Id = Guid.NewGuid(), ProviderId = "prov-1", EndpointId = "ep-1", ModelId = "m", CapabilityId = "text-to-video", Status = AiJobStatus.Queued, CreatedAt = Now, UpdatedAt = Now },
-            new AiJobRecord { Id = Guid.NewGuid(), ProviderId = "prov-1", EndpointId = "ep-1", ModelId = "m", CapabilityId = "text-to-video", Status = AiJobStatus.Running, CreatedAt = Now, UpdatedAt = Now, ProviderTaskId = "t9", EstimatedCost = 0.8m, Currency = "USD" },
+            new AiJobRecord { Id = runningId, ProviderId = "prov-1", EndpointId = "ep-1", ModelId = "m", CapabilityId = "text-to-video", Status = AiJobStatus.Running, CreatedAt = Now, UpdatedAt = Now, ProviderTaskId = "t9", EstimatedCost = 0.8m, Currency = "USD" },
         ]);
+        // o histórico de consumo (gravado ao enviar) sobrevive ao reinício e leva a estimativa da tarefa aberta
+        rig.Usage.Append(new CloudUsageEntry(runningId, Now, "prov-1", "m", 0.8m, null, "USD"));
         var manager = rig.Build();
         await manager.ResumeAsync();
         var jobs = manager.Jobs;
         Assert.Equal(AiJobStatus.Unknown, jobs.Single(j => j.ProviderTaskId is null).Status);
         Assert.Equal(1, rig.Provider.GetCalls);
-        // a tarefa aberta voltou a reservar 0,8: mais 0,5 passaria de 1,0
+        // a tarefa aberta segue contando 0,8 (uma vez só): mais 0,5 passaria de 1,0
+        Assert.Equal(BudgetBlock.DailyLimit, rig.Budget.Check(Estimate(0.5m)).Block);
+    }
+
+    [Fact]
+    public async Task Tarefa_em_andamento_conta_uma_vez_so_no_limite_diario()
+    {
+        // Limite 1,00; uma tarefa de 0,60 em andamento: um novo envio de 0,30 cabe (0,90). Antes contava 0,60 duas vezes e bloqueava.
+        var rig = new Rig(new CloudAiSettings { Enabled = true, DailyLimit = 1m });
+        var (job, budget) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.6m), "m");
+        Assert.True(budget.Allowed);
+        Assert.Equal(AiJobStatus.Submitted, job.Status);
+
+        Assert.True(rig.Budget.Check(Estimate(0.3m)).Allowed);
         Assert.Equal(BudgetBlock.DailyLimit, rig.Budget.Check(Estimate(0.5m)).Block);
     }
 
@@ -439,6 +455,22 @@ public class CloudJobsTests
         Assert.Empty(Assert.Single(rig.Jobs.Load()).RemoteFileIds);
         await rig.Manager.RefreshAsync(job.Id); // já terminou: nada mais é apagado
         Assert.Equal(2, rig.Provider.Deleted.Count);
+    }
+
+    [Fact]
+    public async Task Limpeza_pendente_e_repetida_na_proxima_consulta_sem_reiniciar()
+    {
+        var (rig, job) = await SubmittedWithFiles();
+        rig.Provider.CleanupUnavailable = true;
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+        await rig.Manager.RefreshAsync(job.Id);
+        Assert.Empty(rig.Provider.Deleted);
+
+        rig.Provider.CleanupUnavailable = false; // a conexão voltou
+        var again = await rig.Manager.RefreshAsync(job.Id); // a tarefa já é final: ainda assim a limpeza roda
+
+        Assert.Equal(RemoteFiles, rig.Provider.Deleted);
+        Assert.Empty(again!.RemoteFileIds);
     }
 
     [Fact]

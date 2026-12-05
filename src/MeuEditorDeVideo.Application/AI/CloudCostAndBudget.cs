@@ -105,9 +105,13 @@ public static class CloudCostCalculator
     private static decimal Seconds(CloudEndpoint? endpoint, IReadOnlyDictionary<string, string> values)
     {
         string[] names = ["duracao", "duration", "duration_secs", "seconds"];
-        if (Number(values, names) is { } given && given > 0) return given;
+        var given = Number(values, names);
+        if (given is > 0) return given.Value;
         var parameter = endpoint?.Parameters.FirstOrDefault(p => names.Contains(p.Name));
-        if (decimal.TryParse(parameter?.Default, NumberStyles.Number, CultureInfo.InvariantCulture, out var standard) && standard > 0) return standard;
+        // Valor não positivo (a Kie.ai usa -1 para o modelo escolher) é "automático": estima pelo maior valor aceito, não pelo padrão.
+        var automatic = given is <= 0;
+        if (!automatic && decimal.TryParse(parameter?.Default, NumberStyles.Number, CultureInfo.InvariantCulture, out var standard) && standard > 0) return standard;
+        if (automatic && parameter?.Max is > 0 and var max) return max;
         var choices = parameter?.Choices.Select(c => decimal.TryParse(c, NumberStyles.Number, CultureInfo.InvariantCulture, out var n) ? n : 0m).Where(n => n > 0).ToList();
         if (choices is { Count: > 0 }) return choices.Max();
         return parameter?.Max ?? 5m;

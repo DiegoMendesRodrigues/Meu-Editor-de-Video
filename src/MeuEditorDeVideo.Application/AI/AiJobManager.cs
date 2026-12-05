@@ -93,12 +93,12 @@ public sealed class AiJobManager
         }
         catch (CloudCallFailedException ex) when (ex.Ambiguous)
         {
-            return (Upsert(job with { Status = AiJobStatus.Unknown, SafeErrorCode = ex.Code, UpdatedAt = _clock() }), decision);
+            return (Upsert(job with { Status = AiJobStatus.Unknown, SafeErrorCode = ex.Code, UpdatedAt = _clock(), RemoteFileIds = ex.RemoteFileIds }), decision);
         }
         catch (CloudCallFailedException ex)
         {
             _budget.Release(job.Id);
-            return (Upsert(job with { Status = AiJobStatus.Failed, SafeErrorCode = ex.Code, UpdatedAt = _clock() }), decision);
+            return (Upsert(job with { Status = AiJobStatus.Failed, SafeErrorCode = ex.Code, UpdatedAt = _clock(), RemoteFileIds = ex.RemoteFileIds }), decision);
         }
         catch (OperationCanceledException)
         {
@@ -118,6 +118,8 @@ public sealed class AiJobManager
         }
 
         _usage.Append(new CloudUsageEntry(job.Id, _clock(), request.ProviderId, modelId, estimate.Expected, null, estimate.Currency));
+        // Daqui em diante o valor conta pelo histórico de consumo; a reserva só cobre o intervalo até a gravação (senão contaria em dobro).
+        _budget.Release(job.Id);
         return (Upsert(job with { Status = AiJobStatus.Submitted, ProviderTaskId = result.ProviderTaskId, UpdatedAt = _clock(), RemoteFileIds = result.RemoteFileIds ?? [] }), decision);
     }
 
@@ -144,6 +146,7 @@ public sealed class AiJobManager
     public async Task<AiJobRecord?> RefreshAsync(Guid id, CancellationToken cancellationToken = default)
     {
         var job = Find(id);
+        if (job is not null && IsFinal(job.Status) && job.RemoteFileIds.Count > 0) return await CleanUpRemoteFilesAsync(job, cancellationToken).ConfigureAwait(false);
         if (job is null || IsFinal(job.Status) || job.ProviderTaskId is null || job.ProviderId is null) return job;
         if (job.Status == AiJobStatus.CancelRequested && job.SafeErrorCode == TrackingStoppedCode) return job;
         if (_providers.Find(job.ProviderId) is not { } adapter) return job;
@@ -228,8 +231,7 @@ public sealed class AiJobManager
                     Upsert(job with { Status = AiJobStatus.Unknown, SafeErrorCode = "interrupted", UpdatedAt = _clock() });
                 continue;
             }
-            if (job.EstimatedCost is { } est && job.Status != AiJobStatus.CancelRequested)
-                _budget.TryReserve(job.Id, new CloudCostEstimate(est, est, est, job.Currency, true, [], _clock()));
+            // O histórico de consumo (gravado ao enviar) já leva a estimativa das tarefas abertas ao orçamento: não se reserva de novo.
             await RefreshAsync(job.Id, cancellationToken).ConfigureAwait(false);
         }
         // Tarefas que terminaram, mas cujos arquivos no provedor ainda não foram apagados (o aplicativo fechou ou faltou conexão).

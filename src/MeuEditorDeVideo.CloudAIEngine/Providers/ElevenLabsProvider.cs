@@ -340,6 +340,7 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         }
         // Os assets enviados ficam na biblioteca da conta (cota por plano): ficam anotados para serem apagados quando a geração terminar.
         var uploaded = new List<string>();
+        var posted = false;
         try
         {
             foreach (var group in references.GroupBy(r => r.ParameterName))
@@ -347,7 +348,7 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
                 var list = new JsonArray();
                 foreach (var input in group)
                 {
-                    var assetId = await UploadAssetAsync(input, key, ct).ConfigureAwait(false);
+                    var assetId = await UploadStepAsync(() => UploadAssetAsync(input, key, ct)).ConfigureAwait(false);
                     uploaded.Add(assetId);
                     list.Add(new JsonObject { ["type"] = "asset", ["asset_id"] = assetId });
                 }
@@ -355,6 +356,7 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
             }
 
             using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+            posted = true;
             var response = await SendBilledAsync(HttpMethod.Post, "/v1/flows/video", null, content, Headers(key), key, ct).ConfigureAwait(false);
             EnsureOk(response, key);
             using var doc = ParseJson(response, ambiguous: true);
@@ -365,10 +367,30 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         }
         catch (CloudProviderException ex) when (!ex.Ambiguous && uploaded.Count > 0)
         {
-            // Recusa definitiva (a geração não foi criada): nada mais usa os assets enviados. Se o resultado for ambíguo, a geração
-            // pode existir e usá-los, então eles ficam.
+            // Recusa definitiva (a geração não foi criada): nada mais usa os assets enviados.
             await DeleteAssetsAsync(uploaded, key, CancellationToken.None).ConfigureAwait(false);
             throw;
+        }
+        catch (CloudProviderException ex) when (ex.Ambiguous && uploaded.Count > 0)
+        {
+            // A geração pode existir e usar os assets: eles seguem na exceção e o gerenciador os grava na tarefa para apagar depois.
+            ex.RemoteFileIds = uploaded;
+            throw;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException && uploaded.Count > 0)
+        {
+            await DeleteAssetsAsync(uploaded, key, CancellationToken.None).ConfigureAwait(false);
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Não foi possível ler um dos arquivos de entrada.", inner: ex);
+        }
+        catch (OperationCanceledException) when (uploaded.Count > 0)
+        {
+            if (!posted)
+            {
+                await DeleteAssetsAsync(uploaded, key, CancellationToken.None).ConfigureAwait(false);
+                throw;
+            }
+            // Cancelado com o pedido em andamento: pode ter chegado ao provedor.
+            throw new CloudProviderException(CloudErrorCodes.Timeout, "Envio cancelado durante o pedido.", ambiguous: true) { RemoteFileIds = uploaded };
         }
     }
 
@@ -385,15 +407,20 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         foreach (var assetId in assetIds)
         {
             if (!RemoteVideoIdPattern().IsMatch(assetId)) continue;
+            CloudProviderException? refused = null;
             try
             {
                 var response = await _api.SendAsync(HttpMethod.Delete, "/v1/assets/" + assetId, null, null, Headers(key), key, ct).ConfigureAwait(false);
-                if (response.Status is not (200 or 204)) Logger?.LogInformation("ElevenLabs: não foi possível apagar um asset de referência (HTTP {Status}).", response.Status);
+                if (response.Status is 200 or 204 or 404) continue; // 404: já não existe
+                Logger?.LogInformation("ElevenLabs: não foi possível apagar um asset de referência (HTTP {Status}).", response.Status);
+                // Chave recusada, limite de uso ou erro do servidor: quem chama guarda os ids e tenta de novo (outros 4xx não mudam com o tempo).
+                if (rethrowTransient && response.Status is 401 or 403 or 408 or 429 or >= 500) refused = FromResponse(response, key, ambiguousOnFailure: false);
             }
             catch (CloudProviderException ex) when (!rethrowTransient || ex.Code is not (CloudErrorCodes.Network or CloudErrorCodes.Timeout))
             {
                 Logger?.LogInformation("ElevenLabs: não foi possível apagar um asset de referência ({Code}).", ex.Code);
             }
+            if (refused is not null) throw refused;
         }
     }
 

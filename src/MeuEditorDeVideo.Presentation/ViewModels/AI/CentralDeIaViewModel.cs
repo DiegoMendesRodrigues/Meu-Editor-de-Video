@@ -249,9 +249,13 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
         Enabled = _servico.Cloud.EnabledProviders.Contains(Id);
         HasKey = _servico.HasKey(Id);
         HasAdapter = _servico.HasAdapter(Id);
-        IsConnected = access == Core.AI.Cloud.CloudAiAccess.Allowed && HasAdapter;
+        var tested = _servico.ConnectionOf(Id);
+        // "Conectado" só depois de o provedor aceitar a chave; chave guardada e ainda não testada, ou recusada, não é "conectado".
+        IsConnected = access == Core.AI.Cloud.CloudAiAccess.Allowed && HasAdapter && tested == Core.AI.Cloud.ProviderConnectionStatus.Connected;
         StatusText = !HasAdapter ? "Aguardando validação"
             : IsConnected ? "Conectado"
+            : tested is Core.AI.Cloud.ProviderConnectionStatus.InvalidCredential or Core.AI.Cloud.ProviderConnectionStatus.Limited or Core.AI.Cloud.ProviderConnectionStatus.Unavailable && HasKey
+                ? CentralDeIaTexto.Connection(tested.Value)
             : !_servico.Cloud.Enabled || !Enabled ? "Desligado" : "Não conectado";
         Hint = !HasAdapter ? "Ainda não há adaptador validado para este provedor." : CentralDeIaServico.AccessText(access);
         OnPropertyChanged(nameof(CanSaveKey));
@@ -261,7 +265,7 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
     private Task ToggleEnabledAsync() => _servico.SetProviderEnabledAsync(Id, !_servico.Cloud.EnabledProviders.Contains(Id));
 
     [RelayCommand]
-    private void SaveKey()
+    private async Task SaveKeyAsync()
     {
         var key = NewKey;
         NewKey = "";
@@ -272,6 +276,10 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
         }
         HasKey = _servico.HasKey(Id);
         KeyMessage = "Chave guardada no cofre do sistema.";
+        Refresh();
+        // Testa a chave no provedor (só a chave, ao host fixo do adaptador): "Conectado" só aparece se ele a aceitar.
+        await _servico.TestConnectionAsync(Id);
+        Refresh();
     }
 
     [RelayCommand]

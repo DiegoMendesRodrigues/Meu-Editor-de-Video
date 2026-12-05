@@ -14,6 +14,12 @@ public class CloudCallFailedException(string code, string message, bool ambiguou
 
     /// <summary>Vale tentar de novo mais tarde (operações de leitura; um envio cobrado nunca é repetido sozinho).</summary>
     public bool Retryable { get; } = retryable;
+
+    /// <summary>
+    /// Arquivos que o envio já tinha deixado no armazenamento do provedor quando falhou de forma ambígua. O gerenciador os grava na
+    /// tarefa para a limpeza posterior (a tarefa pode existir e usá-los, então não se apaga na hora).
+    /// </summary>
+    public IReadOnlyList<string> RemoteFileIds { get; set; } = [];
 }
 
 /// <summary>Uma linha do histórico de consumo: estimativa gravada ao enviar e custo reportado pelo provedor ao concluir.</summary>

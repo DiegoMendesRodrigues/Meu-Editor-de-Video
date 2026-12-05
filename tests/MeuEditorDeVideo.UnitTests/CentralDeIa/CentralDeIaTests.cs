@@ -1,5 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Reflection;
+using MeuEditorDeVideo.Application.AI;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI.Cloud;
 using MeuEditorDeVideo.Presentation.Services;
@@ -45,6 +46,9 @@ public sealed class CentralDeIaTests
     {
         public bool Answer { get; set; }
 
+        /// <summary>Simula um diálogo que concede, mas com a impressão digital de outro conteúdo.</summary>
+        public bool WrongFingerprint { get; set; }
+
         public List<AiDataDisclosure> Shown { get; } = [];
 
         protected override object? Invoke(MethodInfo? targetMethod, object?[]? args)
@@ -52,7 +56,7 @@ public sealed class CentralDeIaTests
             if (targetMethod?.Name != nameof(IDialogService.AskAiConsent)) return null;
             var disclosure = (AiDataDisclosure)args![0]!;
             Shown.Add(disclosure);
-            return new ConsentDecision(Answer, DateTimeOffset.Now, "teste");
+            return new ConsentDecision(Answer, DateTimeOffset.Now, WrongFingerprint ? "de-outro-envio" : AiDisclosureFingerprint.Compute(disclosure));
         }
     }
 
@@ -150,6 +154,19 @@ public sealed class CentralDeIaTests
         Assert.Equal(f.Fonte.FakeProvider.Host, shown.DestinationHost);
         Assert.True(shown.SendsPrompt);
         Assert.NotNull(shown.Estimate?.Expected);
+    }
+
+    [Fact]
+    public async Task Consentimento_com_impressao_digital_de_outro_conteudo_nao_envia()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        f.Dialogs.WrongFingerprint = true;
+
+        var r = await f.Service.SendAsync(f.VideoAlfa, Fixture.Video(), "Gerar vídeo");
+
+        Assert.Equal(EnvioResultado.ConsentimentoNegado, r.Resultado);
+        Assert.Equal(0, f.Fonte.FakeProvider.Submissions);
+        Assert.Empty(f.Service.Jobs);
     }
 
     [Fact]
@@ -411,6 +428,20 @@ public sealed class CentralDeIaTests
         form.Fields.Single(x => x.Name == "duracao").Value = "500";
         Assert.False(form.Validate());
         Assert.NotEmpty(form.Fields.Single(x => x.Name == "duracao").Error);
+    }
+
+    [Theory]
+    [InlineData(@"\\servidor\pasta\a.png", false)]
+    [InlineData("//servidor/pasta/a.png", false)]
+    [InlineData("relativo/a.png", false)]
+    public void Biblioteca_ignora_caminhos_de_rede_e_relativos(string path, bool expected) =>
+        Assert.Equal(expected, CentralDeIaServico.IsLocalPath(path));
+
+    [Fact]
+    public void Biblioteca_aceita_caminho_de_unidade_local()
+    {
+        var local = Path.Combine(Path.GetTempPath(), "a.png");
+        Assert.True(CentralDeIaServico.IsLocalPath(local));
     }
 
     [Fact]

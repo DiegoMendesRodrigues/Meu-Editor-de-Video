@@ -43,6 +43,14 @@ public class CustoEstimadoTests
     }
 
     [Fact]
+    public void Duracao_menos_um_o_modelo_escolhe_usa_o_maior_valor_aceito()
+    {
+        var automatic = Estimate("kie-ai-seedance-2-0-mini", Values(("prompt", "x"), ("duration", "-1"), ("resolution", "720p")));
+        var fifteen = Estimate("kie-ai-seedance-2-0-mini", Values(("prompt", "x"), ("duration", "15"), ("resolution", "720p")));
+        Assert.Equal(fifteen.Expected, automatic.Expected);
+    }
+
+    [Fact]
     public void Runware_e_Kie_usam_os_proprios_campos_e_precos()
     {
         Assert.Equal(8 * 0.0817m, Estimate("runware-seedance-2-0-mini", Values(("positivePrompt", "x"), ("duration", "8"), ("resolution", "720p"))).Expected);

@@ -403,4 +403,66 @@ public sealed class ArquivosDeReferenciaTests : IDisposable
         Assert.False(result.Accepted);
         Assert.DoesNotContain(handler.Requests, r => r.Uri.AbsolutePath == "/v1/flows/video");
     }
+
+    // ---- achados da revisão: arquivos órfãos, DELETE que falha e upload não cobrado ----------------------------------------
+
+    [Fact]
+    public async Task ElevenLabs_pedido_ambiguo_leva_os_ids_dos_assets_na_excecao_para_o_gerenciador_gravar()
+    {
+        var handler = ElevenAssets(r => r.Method == HttpMethod.Post ? throw new HttpRequestException("caiu") : new HttpResponseMessage(System.Net.HttpStatusCode.NoContent));
+        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
+
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => provider.SubmitAsync(ElevenRequest([Image("images"), Video("videos")]), default));
+
+        Assert.True(ex.Ambiguous);
+        Assert.Equal(["asset_1", "asset_2"], ex.RemoteFileIds);
+        Assert.DoesNotContain(handler.Requests, r => r.Method == HttpMethod.Delete); // a geração pode existir: nada é apagado agora
+    }
+
+    [Fact]
+    public async Task ElevenLabs_queda_de_rede_no_upload_nao_vira_tarefa_incerta()
+    {
+        var handler = new FakeHandler(_ => throw new HttpRequestException("caiu"));
+        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
+
+        // falha simples (não ambígua): o gerenciador marca a tarefa como falha, não como "incerta" que bloquearia o reenvio
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => provider.SubmitAsync(ElevenRequest([Image("images")]), default));
+
+        Assert.False(ex.Ambiguous);
+        Assert.DoesNotContain(handler.Requests, r => r.Uri.AbsolutePath == "/v1/flows/video"); // o pedido cobrado nem foi feito
+    }
+
+    [Fact]
+    public async Task ElevenLabs_arquivo_que_some_no_meio_apaga_o_que_ja_subiu()
+    {
+        var handler = ElevenAssets(_ => new HttpResponseMessage(System.Net.HttpStatusCode.NoContent));
+        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
+        var vanishing = new AiInputAsset("videos", "sumiu.mp4", "video/mp4", 4, () => throw new FileNotFoundException("sumiu"));
+
+        var result = await provider.SubmitAsync(ElevenRequest([Image("images"), vanishing]), default);
+
+        Assert.False(result.Accepted);
+        Assert.Equal(["/v1/assets/asset_1"], handler.Requests.Where(r => r.Method == HttpMethod.Delete).Select(r => r.Uri.AbsolutePath));
+    }
+
+    [Theory]
+    [InlineData(429)]
+    [InlineData(503)]
+    [InlineData(401)]
+    public async Task ElevenLabs_limpeza_repassa_a_falha_do_DELETE_para_os_ids_serem_mantidos(int status)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(status, """{"detail":"x"}"""));
+        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
+
+        await Assert.ThrowsAsync<CloudProviderException>(() => ((ICloudRemoteFileCleanup)provider).DeleteRemoteFilesAsync(["asset_1"], default));
+    }
+
+    [Fact]
+    public async Task Runware_limpeza_com_erro_no_corpo_e_HTTP_200_nao_conta_como_apagada()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"errors":[{"code":"internalError","message":"x","taskUUID":"00000000-0000-0000-0000-000000000001"}]}"""));
+        using var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), handler, null, _log);
+
+        await Assert.ThrowsAsync<CloudProviderException>(() => ((ICloudRemoteFileCleanup)provider).DeleteRemoteFilesAsync([Guid.NewGuid().ToString()], default));
+    }
 }

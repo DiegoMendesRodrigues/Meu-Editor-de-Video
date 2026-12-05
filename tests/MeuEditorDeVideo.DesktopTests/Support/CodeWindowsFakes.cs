@@ -171,6 +171,6 @@ public sealed class FakeDialogService : IDialogService
     public MeuEditorDeVideo.Core.AI.Cloud.ConsentDecision AskAiConsent(MeuEditorDeVideo.Core.AI.Cloud.AiDataDisclosure disclosure)
     {
         Disclosures.Add(disclosure);
-        return new MeuEditorDeVideo.Core.AI.Cloud.ConsentDecision(ConsentAnswer, DateTimeOffset.Now, "teste");
+        return new MeuEditorDeVideo.Core.AI.Cloud.ConsentDecision(ConsentAnswer, DateTimeOffset.Now, MeuEditorDeVideo.Application.AI.AiDisclosureFingerprint.Compute(disclosure));
     }
 }

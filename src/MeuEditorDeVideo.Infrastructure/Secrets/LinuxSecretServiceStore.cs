@@ -69,8 +69,14 @@ public sealed class SecretToolProcessRunner(TimeSpan? timeout = null) : ISecretT
 /// Cofre do Linux: Secret Service (GNOME Keyring, KWallet e similares) pelo <c>secret-tool</c> (pacote libsecret-tools). Sem o
 /// serviço, <see cref="IsAvailable"/> é falso e a nuvem fica indisponível: nunca se grava a chave em texto puro.
 /// </summary>
-public sealed class LinuxSecretServiceStore(ISecretToolRunner runner, string application = "MeuEditorDeVideo") : ISecretStore
+public sealed class LinuxSecretServiceStore(ISecretToolRunner runner, string application = "MeuEditorDeVideo", Func<DateTime>? clock = null) : ISecretStore
 {
+    // A interface pergunta "há chave?" a cada atualização, para cada provedor; cada pergunta abre um processo. Guarda a resposta por
+    // pouco tempo (e a descarta ao gravar ou apagar) para não abrir sete processos por atualização.
+    private static readonly TimeSpan ExistsTtl = TimeSpan.FromSeconds(20);
+    private readonly Dictionary<SecretKey, (bool Exists, DateTime At)> _exists = [];
+    private readonly Func<DateTime> _now = clock ?? (() => DateTime.UtcNow);
+
     public bool IsAvailable => runner.IsAvailable;
 
     public void Save(SecretKey key, string secret)
@@ -80,6 +86,7 @@ public sealed class LinuxSecretServiceStore(ISecretToolRunner runner, string app
         string[] args = ["store", $"--label={application} ({key.ProviderId})", .. Attributes(key)];
         var result = runner.Run(args, secret);
         if (result.ExitCode != 0) throw new InvalidOperationException("Não foi possível gravar a chave no cofre do sistema (Secret Service).");
+        lock (_exists) _exists.Remove(key);
     }
 
     public string? Get(SecretKey key)
@@ -89,12 +96,20 @@ public sealed class LinuxSecretServiceStore(ISecretToolRunner runner, string app
         return result.ExitCode == 0 && result.StandardOutput.Length > 0 ? result.StandardOutput : null;
     }
 
-    public bool Exists(SecretKey key) => Get(key) is not null;
+    public bool Exists(SecretKey key)
+    {
+        lock (_exists)
+            if (_exists.TryGetValue(key, out var cached) && _now() - cached.At < ExistsTtl) return cached.Exists;
+        var exists = Get(key) is not null;
+        lock (_exists) _exists[key] = (exists, _now());
+        return exists;
+    }
 
     public void Delete(SecretKey key)
     {
         Require();
         runner.Run(["clear", .. Attributes(key)], null);
+        lock (_exists) _exists.Remove(key);
     }
 
     private string[] Attributes(SecretKey key) => ["app", application, "provider", key.ProviderId, "account", key.Account];
