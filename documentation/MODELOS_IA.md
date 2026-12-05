@@ -8,7 +8,9 @@ Todos os recursos de inteligência artificial rodam **somente no computador do u
 - **Demais modelos:** são instalados a partir de **pacotes `.medmodel`** (RF170), distribuídos separadamente do
   instalador (decisão §8 nº 5). A ferramenta **Baixar modelos de IA** gera esses pacotes sem terminal (abaixo).
 
-**Rede:** a única parte do aplicativo que acessa a internet é o assembly `MeuEditorDeVideo.ModelDownloads`
+**IA local x IA na nuvem.** Este documento trata só dos modelos **locais** (ONNX), que rodam no seu computador, sem internet e sem enviar nada. A IA na nuvem (Central de IA, opcional e desligada por padrão) tem catálogo, credenciais e documentação próprios e não usa nem altera este catálogo: veja [NUVEM_ADAPTADORES.md](NUVEM_ADAPTADORES.md) e a seção "IA na nuvem" da documentação técnica.
+
+**Rede (modelos locais):** a única parte do aplicativo que acessa a internet para modelos é o assembly `MeuEditorDeVideo.ModelDownloads`
 (decisão de 10/11/2026), usado só quando o usuário clica em **Instalar** na ferramenta de download. O teste de arquitetura
 `PrivacyTests` garante que:
 - nenhum outro assembly do produto (inclusive o `AIEngine` e o próprio aplicativo) usa ou referencia APIs de rede;

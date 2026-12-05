@@ -1,6 +1,6 @@
 # Plano de implantação da Central de IA (Local + Nuvem)
 
-Documento de planejamento. Não representa implementação concluída.
+Documento de planejamento. **Estado em 05/12/2026:** as fases 0 a 8 foram implementadas no código e na documentação; o que ainda depende de contas reais de provedores, de teste em Linux e de revisão humana está em [CHECKLIST_CENTRAL_DE_IA.md](CHECKLIST_CENTRAL_DE_IA.md). Adaptadores e fontes: [NUVEM_ADAPTADORES.md](NUVEM_ADAPTADORES.md).
 
 - Base: `main` em `a9303a8`, versão 1.4.1, árvore limpa (conferir SHA e `Directory.Build.props` no início de cada fase).
 - Origem: diagnóstico, especificação e plano de execução da Central de IA, complemento v1.4 (catálogo unificado e capacidades por endpoint) e as quatro telas de referência. Onde os documentos divergem, vale o complemento v1.4 e este plano.

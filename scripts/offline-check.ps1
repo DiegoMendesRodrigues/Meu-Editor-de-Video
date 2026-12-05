@@ -15,8 +15,10 @@
   de desenvolvimento (src/MeuEditorDeVideo.Desktop/bin/Debug/net10.0/MeuEditorDeVideo, com .exe no Windows).
 
   Complementa os testes estáticos de privacidade (tests\MeuEditorDeVideo.UnitTests\Architecture\PrivacyTests.cs), que
-  garantem que só o assembly MeuEditorDeVideo.ModelDownloads usa rede — e somente quando o usuário clica em Instalar na
-  ferramenta "Baixar modelos de IA" (não exercitada por esta bateria).
+  garantem que só os assemblies MeuEditorDeVideo.ModelDownloads (somente quando o usuário clica em Instalar na ferramenta
+  "Baixar modelos de IA") e MeuEditorDeVideo.CloudAIEngine (IA na nuvem: desligada por padrão e só com consentimento a cada
+  envio) usam rede. Nenhum dos dois é exercitado por esta bateria: com a nuvem desligada (o padrão), qualquer conexão
+  externa que aparecer aqui é falha.
 
 .EXAMPLE
   pwsh -File scripts\offline-check.ps1 -Seconds 60

@@ -465,7 +465,7 @@ The effects are applied in the order in which they appear in the **Applied audio
 
 ![AI section of the library and the Artificial intelligence tab of the properties.](imagens/en/ia.jpg)
 
-The program's artificial intelligence features run only on your computer. No video, audio, image or text is sent to the internet.
+The artificial intelligence features described in this section run only on your computer. No video, audio, image or text is sent to the internet. Cloud AI is a separate, optional feature, turned off by default: see **AI Center (cloud AI)**, later in this section.
 
 The features are in the **AI** tab of the properties, when you select a clip on the timeline. The **AI** section of the library summarizes the features and has the **Manage AI models…** button, which opens the model manager.
 
@@ -556,6 +556,19 @@ Answers questions about the program and about video editing based on this manual
 - Without the model, the assistant shows the manual sections about the subject, with an excerpt of each and the **Open in the manual** button. The notice at the top of the panel installs the model (about 3.2 GB, downloaded once from the official sources) without leaving the editor; **Not now** hides the notice.
 - The model uses the graphics card when the **AI device** is **GPU (DirectML)** (in **Settings › Performance**), otherwise the processor. The first question takes a few seconds longer because the model is loaded; closing the panel frees it from memory.
 - **New conversation** clears the conversation. Answers may contain mistakes: check the section shown.
+
+### AI Center (cloud AI)
+
+The **AI Center** brings together, in one place, the AI that runs on your computer and the cloud AI. Open it from **Tools › AI Center**. Cloud AI is **optional and turned off**: as long as you do not turn it on, nothing leaves your computer, and the editor and all the AI features described above work normally, even without internet.
+
+- **What the cloud is.** Providers such as OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai and ElevenLabs offer models that generate images, video and voice or write text. To use them you need an API account **with the provider itself**, with separate billing: consumer app subscriptions (such as ChatGPT Plus or Claude Pro) do not give access to the APIs.
+- **Turning it on.** In **AI Settings**, turn on **Turn on cloud AI (global key)**. Then, in **Providers**, choose the provider, paste the API key and click **Save key**; enable the provider with **Enable this provider**. The key is stored in the operating system's credential vault (Credential Manager on Windows, Secret Service on Linux), never in a configuration or project file. If the system has no vault, cloud AI is unavailable; the rest of the program does not change. **Remove key** deletes the key from the vault.
+- **Catalog, comparator and simulator.** The **Model catalog** shows each model once, with the providers that offer it, the price of each provider and the capabilities of each access. An access that has not been validated yet appears as awaiting validation and cannot be used. The **Comparator** and the **Cost simulator** estimate the cost before you send; the values are estimates, and the charge comes from the provider.
+- **Consent for every send.** Before sending anything, the program shows a window with the provider and the destination address, the model, the files and text that will be sent, the purpose, the estimated cost and what is known about data retention. Only **Send** authorizes it, and the authorization applies only to that send: if the file, model or purpose changes, the program asks again. There is never automatic sending or silent switching from local AI to cloud AI.
+- **Budget.** In **AI Settings**, set cost limits per operation, per day and per month. The program blocks any send that would go over the limit and, by default, also a send with an unknown price (**Block sending when the price is unknown**). **Usage history** shows what was estimated and what the provider reported.
+- **Tasks.** Video and image generation usually takes minutes. In **Tasks** you follow the status and, if the provider allows it, cancel. When the provider does not offer cancellation, the program warns that only the monitoring was interrupted and that the provider may still complete and charge. If the connection drops during a send, the task is marked as uncertain and is **not sent again automatically**, so you do not pay twice: check the status before trying again. Providers keep results for a short time; bring the file as soon as the task finishes.
+- **Result.** For a finished task, **Import to library** downloads the file, checks its type and size and places it in the **AI (cloud)** category; the project records where the file came from (provider, model and task), but not the text of the request. **Insert on timeline** places the media at the playhead, on a free unlocked track (or on a new track), and **Undo** reverts it.
+- **Turning it off.** Turn off the global key to block everything, or disable a provider. Clearing the local history does not delete what the provider has stored: check its policy.
 
 ### Cancelling processing
 
@@ -749,11 +762,13 @@ These are the default shortcuts. You can change them in **Tools › Settings… 
 Meu Editor de Vídeo was made to work on your computer:
 
 - Your videos, photos, audio, texts and projects are processed only on your computer.
-- The artificial intelligence features also run on your computer. No content is sent to the internet.
+- The artificial intelligence features also run on your computer. No content is sent to the internet, unless you turn on cloud AI (see below).
 - The program does not collect usage data and does not send telemetry.
 - The program does not update itself: it only checks whether there is a new version, and you decide whether to install it.
 
-There are three exceptions. In **Help › Check for updates** (and every 30 days, if the option is on), the program queries its website, sending only the interface language and the operating system. When you click **Install** in the **Download AI models** tool, the program downloads the AI model files from their authors' official sites, which are huggingface.co and github.com. Only the chosen models are downloaded, and no data from your project is sent. Once installed, the models work without internet. You can also install already-downloaded model packages, with **Install package…**, without using the internet. When you open **Install a new language** in **Settings**, the program reads the list of languages from its website and downloads the package of the language you choose; none of your data or project data is sent.
+There are four exceptions. In **Help › Check for updates** (and every 30 days, if the option is on), the program queries its website, sending only the interface language and the operating system. When you click **Install** in the **Download AI models** tool, the program downloads the AI model files from their authors' official sites, which are huggingface.co and github.com. Only the chosen models are downloaded, and no data from your project is sent. Once installed, the models work without internet. You can also install already-downloaded model packages, with **Install package…**, without using the internet. When you open **Install a new language** in **Settings**, the program reads the list of languages from its website and downloads the package of the language you choose; none of your data or project data is sent.
+
+The fourth exception is **cloud AI** in the **AI Center**, which is optional and turned off. Only after you turn it on, add an API key for a provider and confirm the consent window does the program send the chosen provider exactly what that window showed (files, frames or text), directly to the provider's address, over a secure connection. The program does not use an intermediate server and does not store the key outside the operating system's credential vault. What the provider does with the data (retention, use) follows its terms and privacy policy, and the charge is made by the provider. You can turn cloud AI off at any time.
 
 To see the licenses and third-party components used, open **Help › About Meu Editor de Vídeo**. The full text of the licenses is in **Help › Third-party licenses**.
 

@@ -17,8 +17,9 @@
 # Meu Editor de Vídeo
 
 A non-linear video editor for **Windows 11 (64-bit)**, **Linux (64-bit)**, built from one code base, with
-its interface and manual in **six languages** and 100% local processing, artificial intelligence included. No video,
-audio, image or text ever leaves the computer.
+its interface and manual in **six languages** and local processing by default, artificial intelligence included: no video,
+audio, image or text leaves the computer. An **optional cloud AI** (AI Center, off by default) can send content to AI providers
+you choose, with your own API key, only after you confirm each upload (see the [privacy policy](POLITICA_DE_PRIVACIDADE.md)).
 
 Version **1.4.1**.
 

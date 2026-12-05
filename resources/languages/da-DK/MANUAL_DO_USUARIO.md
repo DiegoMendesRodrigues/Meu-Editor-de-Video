@@ -465,7 +465,7 @@ Effekterne anvendes i den rækkefølge, de vises i listen **Anvendte lydeffekter
 
 ![Sektionen AI i biblioteket og fanen Kunstig intelligens i egenskaberne.](imagens/en/ia.jpg)
 
-Programmets funktioner for kunstig intelligens kører kun på din computer. Ingen video, lyd, billede eller tekst sendes til internettet.
+Programmets funktioner for kunstig intelligens, der er beskrevet i denne sektion, kører kun på din computer. Ingen video, lyd, billede eller tekst sendes til internettet. AI i skyen er en valgfri tilføjelse, der er slået fra som standard: se **AI-central (AI i skyen)** længere nede i denne sektion.
 
 Funktionerne findes på fanen **AI** i egenskaberne, når du vælger et klip på tidslinjen. Sektionen **AI** i biblioteket viser en oversigt over funktionerne og har knappen **Administrer AI-modeller…**, som åbner modeladministrationen.
 
@@ -556,6 +556,19 @@ Besvarer spørgsmål om programmet og om videoredigering ud fra denne manual, p�
 - Uden modellen viser assistenten de manualafsnit, der handler om emnet, med et uddrag fra hvert, og knappen **Åbn i manualen**. Advarslen øverst i panelet installerer sprogmodellen (ca. 3,2 GB, hentet én gang fra de officielle kilder) uden at du forlader editoren; **Ikke nu** skjuler advarslen.
 - Modellen bruger grafikkortet, når **AI-enhed** er sat til **GPU (DirectML)** (under **Indstillinger › Ydeevne**), ellers processoren. Det første spørgsmål tager et par sekunder længere, fordi modellen indlæses. Når panelet lukkes, fjernes modellen fra hukommelsen.
 - **Ny samtale** sletter samtalen. Svarene kan indeholde fejl, så kontrollér dem i det angivne afsnit.
+
+### AI-central (AI i skyen)
+
+**AI-centralen** samler på ét sted den AI, der kører på din computer, og AI i skyen. Åbn den under **Værktøjer › AI-central**. AI i skyen er **valgfri og slået fra**: så længe du ikke slår den til, forlader intet din computer, og editoren og alle AI-funktionerne beskrevet ovenfor virker normalt, også uden internet.
+
+- **Hvad skyen er.** Udbydere som OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai og ElevenLabs tilbyder modeller, der genererer billeder, video og stemme eller skriver tekster. For at bruge dem skal du have en API-konto **hos udbyderen selv**, med separat betaling: abonnementer til forbrugerapps (som ChatGPT Plus eller Claude Pro) giver ikke adgang til API'erne.
+- **Slå til.** Under **AI-indstillinger** slår du **Slå AI i skyen til (generel nøgle)** til. Derefter vælger du udbyderen under **Udbydere**, indsætter API-nøglen og klikker på **Gem nøgle**; udbyderen aktiveres med **Aktivér denne udbyder**. Nøglen gemmes i systemets nøglesamling (Credential Manager på Windows, Secret Service på Linux), aldrig i en konfigurations- eller projektfil. Hvis systemet ikke har en nøglesamling, er AI i skyen utilgængelig; resten af programmet ændres ikke. **Fjern nøgle** sletter nøglen fra samlingen.
+- **Modelkatalog, sammenligner og omkostningssimulator.** **Modelkatalog** viser hver model én gang, med de udbydere, der tilbyder den, priserne hos hver af dem og funktionerne for hver adgang. En adgang, der endnu ikke er valideret, vises som afventer validering og kan ikke bruges. **Sammenligner** og **Omkostningssimulator** estimerer omkostningen, før du sender; værdierne er estimater, og det er udbyderen, der opkræver betaling.
+- **Samtykke ved hver afsendelse.** Før noget sendes, viser programmet et vindue med udbyderen og modtageradressen, modellen, filerne og teksten, der sendes, formålet, den anslåede omkostning og det, der vides om opbevaring af data. Kun **Send** giver tilladelse, og tilladelsen gælder kun for netop den afsendelse: ændres fil, model eller formål, spørger programmet igen. Der sker aldrig automatisk afsendelse, og den lokale AI skiftes aldrig lydløst ud med skyen.
+- **Budget.** Under **AI-indstillinger** sætter du omkostningsgrænser pr. handling, pr. dag og pr. måned. Programmet blokerer en afsendelse, der ville overskride grænsen, og som standard også en afsendelse med ukendt pris (**Bloker afsendelse, når prisen er ukendt**). **Forbrugshistorik** viser, hvad der blev estimeret, og hvad udbyderen har rapporteret.
+- **Opgaver.** Generering af video og billeder tager ofte flere minutter. Under **Opgaver** følger du status og annullerer, hvis udbyderen tillader det. Når udbyderen ikke tilbyder annullering, advarer programmet om, at kun opfølgningen er stoppet, og at udbyderen stadig kan fuldføre opgaven og opkræve betaling. Hvis forbindelsen brydes midt i en afsendelse, står opgaven som usikker og **sendes ikke igen af sig selv**, så du ikke betaler to gange: kontrollér status, før du prøver igen. Udbyderne gemmer resultaterne i kort tid; hent filen, så snart opgaven er afsluttet.
+- **Resultat.** For en afsluttet opgave henter **Importér til biblioteket** filen, kontrollerer type og størrelse og lægger den i kategorien **AI (sky)**; projektet husker, hvor filen kom fra (udbyder, model og opgave), men ikke prompt-teksten. **Indsæt på tidslinjen** placerer mediet ved markøren på et ledigt og ulåst spor (eller på et nyt spor), og **Fortryd** fortryder det.
+- **Slå fra.** Slå den generelle nøgle fra for at blokere alt, eller deaktivér en udbyder. Sletning af den lokale historik sletter ikke det, udbyderen eventuelt har gemt: se dennes politik.
 
 ### Annullér en behandling
 
@@ -749,11 +762,13 @@ Dette er standardgenvejene. Du kan ændre dem under **Værktøjer › Indstillin
 Meu Editor de Vídeos er lavet til at køre på din computer:
 
 - Dine videoer, fotos, lyd, tekster og projekter behandles kun på din computer.
-- AI-funktionerne kører også på din computer. Intet indhold sendes til internettet.
+- AI-funktionerne kører også på din computer. Intet indhold sendes til internettet, medmindre du slår AI i skyen til (se nedenfor).
 - Programmet indsamler ikke brugsdata og sender ingen telemetri.
 - Programmet opdaterer sig ikke selv: det kontrollerer kun, om der findes en ny version, og du beslutter, om den skal installeres.
 
-Der findes tre undtagelser. Under **Hjælp › Søg efter opdateringer** (og hver 30. dag, hvis indstillingen er slået til), kontrollerer programmet på sit websted og sender kun sproget i grænsefladen og operativsystemet. Når du klikker på **Installer** i værktøjet **Hent AI-modeller**, henter programmet filerne til AI-modellerne fra de officielle websteder hos deres udviklere, som er adresserne huggingface.co og github.com. Kun de valgte modeller hentes, og ingen data fra dit projekt sendes. Efter installationen virker modellerne uden internet. Du kan også installere modelpakker, der allerede er hentet, med **Installer pakke…**, uden at bruge internettet. Når du åbner **Installer et nyt sprog** under **Indstillinger**, læser programmet listen over sprog på sitet og henter pakken for det sprog, du vælger; ingen data fra dig eller dit projekt sendes.
+Der findes fire undtagelser. Under **Hjælp › Søg efter opdateringer** (og hver 30. dag, hvis indstillingen er slået til), kontrollerer programmet på sit websted og sender kun sproget i grænsefladen og operativsystemet. Når du klikker på **Installer** i værktøjet **Hent AI-modeller**, henter programmet filerne til AI-modellerne fra de officielle websteder hos deres udviklere, som er adresserne huggingface.co og github.com. Kun de valgte modeller hentes, og ingen data fra dit projekt sendes. Efter installationen virker modellerne uden internet. Du kan også installere modelpakker, der allerede er hentet, med **Installer pakke…**, uden at bruge internettet. Når du åbner **Installer et nyt sprog** under **Indstillinger**, læser programmet listen over sprog på sitet og henter pakken for det sprog, du vælger; ingen data fra dig eller dit projekt sendes.
+
+Den fjerde undtagelse er **AI i skyen** i **AI-central**, som er valgfri og slået fra. Først når du har slået den til, indsat en API-nøgle hos en udbyder og bekræftet samtykkevinduet, sender programmet til den valgte udbyder præcis det, vinduet viste (filer, billeder eller tekst), direkte til udbyderens adresse over en sikker forbindelse. Programmet bruger ingen mellemserver og gemmer ikke nøglen uden for systemets nøglesamling. Hvad udbyderen gør med data (opbevaring, brug) følger dennes vilkår og privatlivspolitik, og det er udbyderen, der opkræver betalingen. Du kan slå AI i skyen fra når som helst.
 
 Hvis du vil se licenserne og de tredjepartskomponenter, der bruges, skal du åbne **Hjælp › Om Meu Editor de Vídeos**. Den fulde tekst af licenserne findes under **Hjælp › Tredjepartslicenser**.
 

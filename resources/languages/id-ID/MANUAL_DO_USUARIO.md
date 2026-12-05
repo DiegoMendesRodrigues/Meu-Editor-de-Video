@@ -465,7 +465,7 @@ Efek diterapkan sesuai urutan yang ditampilkan di daftar **Efek audio diterapkan
 
 ![Bagian AI di pustaka dan tab Kecerdasan buatan pada properti.](imagens/en/ia.jpg)
 
-Fitur kecerdasan buatan pada aplikasi berjalan sepenuhnya di komputer Anda. Tidak ada video, audio, gambar, atau teks yang dikirim ke internet.
+Fitur kecerdasan buatan yang dijelaskan di bagian ini berjalan sepenuhnya di komputer Anda. Tidak ada video, audio, gambar, atau teks yang dikirim ke internet. AI di cloud adalah fitur terpisah, opsional, dan nonaktif secara default: lihat **Pusat AI (AI di cloud)**, lebih jauh di bagian ini.
 
 Fitur-fitur ini berada di tab **AI** pada properti, saat Anda memilih klip di linimasa. Bagian **AI** di pustaka merangkum fitur-fitur ini dan memiliki tombol **Kelola model AI…**, yang membuka pengelola model.
 
@@ -556,6 +556,19 @@ Menjawab pertanyaan tentang aplikasi dan pengeditan video berdasarkan manual ini
 - Tanpa model, asisten menampilkan bagian manual yang membahas topiknya, dengan cuplikan dari masing-masing dan tombol **Buka di manual**. Peringatan di bagian atas panel menginstal model (sekitar 3,2 GB, diunduh sekali saja dari sumber resmi) tanpa keluar dari editor; **Jangan sekarang** menyembunyikan peringatan.
 - Model menggunakan kartu grafis jika **Perangkat AI** diatur ke **GPU (DirectML)** (di **Pengaturan › Performa**) atau prosesor. Pertanyaan pertama membutuhkan beberapa detik tambahan, karena model perlu dimuat; saat panel ditutup, model dikeluarkan dari memori.
 - **Percakapan baru** menghapus percakapan. Jawaban dapat berisi kesalahan: periksa di bagian yang ditunjukkan.
+
+### Pusat AI (AI di cloud)
+
+**Pusat AI** mengumpulkan, di satu tempat, AI yang berjalan di komputer Anda dan AI di cloud. Buka di **Alat › Pusat AI**. AI di cloud bersifat **opsional dan dimatikan**: selama Anda tidak menyalakannya, tidak ada yang keluar dari komputer Anda, dan editor serta semua fitur AI yang dijelaskan di atas tetap berfungsi normal, bahkan tanpa internet.
+
+- **Apa itu cloud.** Penyedia seperti OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai, dan ElevenLabs menawarkan model yang menghasilkan gambar, video, dan suara, atau menulis teks. Untuk menggunakannya, Anda memerlukan akun API **milik penyedia itu sendiri**, dengan tagihan terpisah: langganan aplikasi konsumen (seperti ChatGPT Plus atau Claude Pro) tidak memberikan akses ke API.
+- **Menyalakan.** Di **Pengaturan AI**, nyalakan **Aktifkan AI di cloud (kunci umum)**. Lalu, di **Penyedia**, pilih penyedia, tempel kunci API, dan klik **Simpan kunci**; aktifkan penyedia dengan **Aktifkan penyedia ini**. Kunci disimpan di brankas kredensial sistem (Credential Manager di Windows, Secret Service di Linux), tidak pernah di berkas konfigurasi atau berkas proyek. Jika sistem tidak memiliki brankas, AI di cloud tidak tersedia; bagian lain program tidak berubah. **Hapus kunci** menghapus kunci dari brankas.
+- **Katalog, pembanding, dan simulator.** **Katalog model** menampilkan setiap model satu kali, dengan penyedia yang menawarkannya, harga masing-masing, dan kemampuan setiap akses. Akses yang belum divalidasi muncul sebagai menunggu validasi dan tidak dapat digunakan. **Pembanding** dan **Simulator biaya** memperkirakan biaya sebelum Anda mengirim; nilainya perkiraan, dan tagihan berasal dari penyedia.
+- **Persetujuan di setiap pengiriman.** Sebelum mengirim apa pun, program menampilkan jendela dengan penyedia dan alamat tujuan, model, berkas dan teks yang akan dikirim, tujuannya, perkiraan biaya, dan apa yang diketahui tentang retensi data. Hanya **Kirim** yang memberi izin, dan izin itu hanya berlaku untuk pengiriman tersebut: jika berkas, model, atau tujuannya berubah, program bertanya lagi. Tidak pernah ada pengiriman otomatis atau pergantian diam-diam dari AI lokal ke AI di cloud.
+- **Anggaran.** Di **Pengaturan AI**, tentukan batas biaya per operasi, per hari, dan per bulan. Program memblokir pengiriman yang melampaui batas dan, secara default, juga pengiriman dengan harga yang tidak diketahui (**Blokir pengiriman saat harga tidak diketahui**). **Riwayat konsumsi** menampilkan apa yang diperkirakan dan apa yang dilaporkan penyedia.
+- **Tugas.** Pembuatan video dan gambar biasanya memakan waktu beberapa menit. Di **Tugas** Anda dapat memantau statusnya dan, jika penyedia mengizinkan, membatalkan. Jika penyedia tidak menawarkan pembatalan, program memberi tahu bahwa hanya pemantauan yang dihentikan dan penyedia masih dapat menyelesaikan serta menagih. Jika koneksi terputus saat pengiriman, tugas ditandai sebagai tidak pasti dan **tidak dikirim ulang otomatis**, agar Anda tidak membayar dua kali: periksa statusnya sebelum mencoba lagi. Penyedia menyimpan hasil dalam waktu singkat; impor berkasnya segera setelah tugas selesai.
+- **Hasil.** Pada tugas yang selesai, **Impor ke pustaka** mengunduh berkas, memeriksa jenis dan ukurannya, dan menempatkannya di kategori **AI (cloud)**; proyek menyimpan asalnya (penyedia, model, dan tugas), tetapi tidak teks permintaannya. **Sisipkan ke linimasa** menaruh media di kursor, di trek bebas dan tidak terkunci (atau di trek baru), dan **Batalkan** membatalkannya.
+- **Mematikan.** Matikan kunci umum untuk memblokir semuanya, atau nonaktifkan satu penyedia. Menghapus riwayat lokal tidak menghapus apa pun yang mungkin disimpan penyedia: lihat kebijakan mereka.
 
 ### Batalkan pemrosesan
 
@@ -749,11 +762,13 @@ Ini adalah pintasan standar. Anda dapat mengubahnya di **Alat › Pengaturan… 
 Meu Editor de Vídeos dibuat untuk berjalan di komputer Anda:
 
 - Video, foto, audio, teks, dan proyek Anda hanya diproses di komputer Anda.
-- Fitur kecerdasan buatan (AI) juga berjalan di komputer Anda. Tidak ada konten yang dikirim ke internet.
+- Fitur kecerdasan buatan (AI) juga berjalan di komputer Anda. Tidak ada konten yang dikirim ke internet, kecuali jika Anda menyalakan AI di cloud (lihat di bawah).
 - Program ini tidak mengumpulkan data penggunaan dan tidak mengirim telemetri.
 - Program ini tidak memperbarui dirinya sendiri: ia hanya memeriksa apakah ada versi baru, dan Anda yang memutuskan apakah akan memasangnya.
 
-Ada tiga pengecualian. Di **Bantuan › Periksa pembaruan** (dan setiap 30 hari, jika opsinya diaktifkan), program menghubungi situsnya dengan hanya mengirimkan bahasa antarmuka dan sistem operasi. Saat Anda mengklik **Pasang** pada alat **Unduh model AI**, program mengunduh berkas model AI dari situs resmi penciptanya, yaitu alamat huggingface.co dan github.com. Hanya model yang Anda pilih yang diunduh, dan tidak ada data proyek Anda yang dikirim. Setelah terpasang, model berfungsi tanpa internet. Anda juga dapat memasang paket model yang sudah diunduh, dengan **Pasang paket…**, tanpa menggunakan internet. Saat Anda membuka **Pasang bahasa baru** di **Pengaturan**, program membaca daftar bahasa dari situsnya dan mengunduh paket bahasa yang Anda pilih; tidak ada data Anda atau data proyek Anda yang dikirim.
+Ada empat pengecualian. Di **Bantuan › Periksa pembaruan** (dan setiap 30 hari, jika opsinya diaktifkan), program menghubungi situsnya dengan hanya mengirimkan bahasa antarmuka dan sistem operasi. Saat Anda mengklik **Pasang** pada alat **Unduh model AI**, program mengunduh berkas model AI dari situs resmi penciptanya, yaitu alamat huggingface.co dan github.com. Hanya model yang Anda pilih yang diunduh, dan tidak ada data proyek Anda yang dikirim. Setelah terpasang, model berfungsi tanpa internet. Anda juga dapat memasang paket model yang sudah diunduh, dengan **Pasang paket…**, tanpa menggunakan internet. Saat Anda membuka **Pasang bahasa baru** di **Pengaturan**, program membaca daftar bahasa dari situsnya dan mengunduh paket bahasa yang Anda pilih; tidak ada data Anda atau data proyek Anda yang dikirim.
+
+Pengecualian keempat adalah **AI di cloud** di **Pusat AI**, yang bersifat opsional dan dimatikan. Hanya setelah Anda menyalakannya, menyimpan kunci API penyedia, dan mengonfirmasi jendela persetujuan, program mengirim ke penyedia yang dipilih tepat apa yang ditampilkan jendela itu (berkas, bingkai, atau teks), langsung ke alamat penyedia, melalui koneksi aman. Program tidak memakai server perantara dan tidak menyimpan kunci di luar brankas kredensial sistem. Apa yang dilakukan penyedia dengan data (retensi, penggunaan) mengikuti persyaratan dan kebijakan privasinya, dan penagihan dilakukan olehnya. Anda dapat mematikan AI di cloud kapan saja.
 
 Untuk melihat lisensi dan komponen pihak ketiga yang digunakan, buka **Bantuan › Tentang Meu Editor de Vídeos**. Teks lengkap lisensi ada di **Bantuan › Lisensi pihak ketiga**.
 

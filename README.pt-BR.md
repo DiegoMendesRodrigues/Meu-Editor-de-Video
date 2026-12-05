@@ -17,8 +17,10 @@
 # Meu Editor de Vídeo
 
 Editor de vídeo não linear para **Windows 11 (64 bits)**, **Linux (64 bits)**, feito a partir de uma única
-base de código, com interface e manual em **seis idiomas** e processamento 100% local, inclusive a inteligência
-artificial. Nenhum vídeo, áudio, imagem ou texto sai do computador.
+base de código, com interface e manual em **seis idiomas** e processamento local por padrão, inclusive a inteligência
+artificial: nenhum vídeo, áudio, imagem ou texto sai do computador. Uma **IA na nuvem opcional** (Central de IA, desligada por
+padrão) pode enviar conteúdo a provedores de IA que você escolher, com a sua própria chave de API, só depois de você confirmar
+cada envio (veja a [política de privacidade](POLITICA_DE_PRIVACIDADE.md)).
 
 Versão **1.4.1**.
 

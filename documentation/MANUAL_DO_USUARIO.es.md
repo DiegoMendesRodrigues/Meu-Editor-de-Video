@@ -465,7 +465,7 @@ Los efectos se aplican en el orden en que aparecen en la lista **Efectos de audi
 
 ![Sección IA de la biblioteca y la pestaña Inteligencia artificial de las propiedades.](imagens/es/ia.jpg)
 
-Las funciones de inteligencia artificial del programa se ejecutan solo en su equipo. Ningún vídeo, audio, imagen o texto se envía a internet.
+Las funciones de inteligencia artificial descritas en esta sección se ejecutan solo en su equipo. Ningún vídeo, audio, imagen o texto se envía a internet. La IA en la nube es una función aparte, opcional y desactivada de forma predeterminada: vea **Central de IA (IA en la nube)**, más adelante en esta sección.
 
 Las funciones están en la pestaña **IA** de las propiedades, cuando selecciona un clip en la línea de tiempo. La sección **IA** de la biblioteca resume las funciones y tiene el botón **Gestionar modelos de IA…**, que abre el gestor de modelos.
 
@@ -556,6 +556,19 @@ Resuelve dudas sobre el programa y sobre edición de vídeo según este manual, 
 - Sin el modelo, el asistente muestra las secciones del manual que tratan el tema, con un fragmento de cada una y el botón **Abrir en el manual**. El aviso en la parte superior del panel instala el modelo (unos 3,2 GB, descargados una sola vez de los orígenes oficiales) sin salir del editor; **Ahora no** oculta el aviso.
 - El modelo usa la tarjeta gráfica cuando el **Dispositivo de IA** es **GPU (DirectML)** (en **Configuración › Rendimiento**) o, si no, el procesador. La primera pregunta tarda unos segundos más porque se carga el modelo; al cerrar el panel, sale de la memoria.
 - **Nueva conversación** borra la conversación. Las respuestas pueden contener errores: compruébelo en la sección indicada.
+
+### Central de IA (IA en la nube)
+
+La **Central de IA** reúne, en un solo lugar, la IA que se ejecuta en su equipo y la IA en la nube. Ábrala en **Herramientas › Central de IA**. La IA en la nube es **opcional y viene desactivada**: mientras no la active, nada sale de su equipo, y el editor y todas las funciones de IA descritas arriba funcionan normalmente, incluso sin internet.
+
+- **Qué es la nube.** Proveedores como OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai y ElevenLabs ofrecen modelos que generan imagen, vídeo y voz o escriben textos. Para usarlos necesita una cuenta de API **del propio proveedor**, con cobro separado: las suscripciones de aplicaciones de consumo (como ChatGPT Plus o Claude Pro) no dan acceso a las API.
+- **Activar.** En **Configuración de IA**, active **Activar la IA en la nube (clave general)**. Después, en **Proveedores**, elija el proveedor, pegue la clave de API y haga clic en **Guardar clave**; habilite el proveedor con **Habilitar este proveedor**. La clave se guarda en el almacén de credenciales del sistema (Credential Manager en Windows, Secret Service en Linux), nunca en un archivo de configuración o de proyecto. Si el sistema no tiene almacén, la IA en la nube queda no disponible; el resto del programa no cambia. **Quitar clave** borra la clave del almacén.
+- **Catálogo, comparador y simulador.** El **Catálogo de modelos** muestra cada modelo una vez, con los proveedores que lo ofrecen, los precios de cada uno y las capacidades de cada acceso. Un acceso que aún no se ha validado aparece como pendiente de validación y no se puede usar. El **Comparador** y el **Simulador de costos** estiman el costo antes de enviar; los valores son estimaciones, y el cobro lo hace el proveedor.
+- **Consentimiento en cada envío.** Antes de enviar cualquier cosa, el programa muestra una ventana con el proveedor y la dirección de destino, el modelo, los archivos y el texto que se enviarán, la finalidad, el costo estimado y lo que se sabe sobre la retención de los datos. Solo **Enviar** autoriza, y la autorización vale únicamente para ese envío: si cambian el archivo, el modelo o la finalidad, el programa vuelve a preguntar. Nunca hay envío automático ni cambio silencioso de la IA local por la de la nube.
+- **Presupuesto.** En **Configuración de IA**, defina límites de costo por operación, por día y por mes. El programa bloquea el envío que superaría el límite y, por defecto, también el de precio desconocido (**Bloquear el envío cuando el precio sea desconocido**). El **Historial de consumo** muestra lo que se estimó y lo que informó el proveedor.
+- **Tareas.** La generación de vídeo e imagen suele tardar minutos. En **Tareas** sigue el estado y, si el proveedor lo permite, cancela. Cuando el proveedor no ofrece cancelación, el programa avisa de que solo se interrumpió el seguimiento y de que el proveedor aún puede terminar y cobrar. Si la conexión se corta durante el envío, la tarea queda como incierta y **no se reenvía sola**, para que no pague dos veces: revise el estado antes de intentarlo de nuevo. Los proveedores guardan los resultados por poco tiempo; importe el archivo en cuanto la tarea termine.
+- **Resultado.** En una tarea terminada, **Importar a la biblioteca** descarga el archivo, verifica el tipo y el tamaño, y lo coloca en la categoría **IA (nube)**; el proyecto guarda de dónde vino (proveedor, modelo y tarea), pero no el texto de la solicitud. **Insertar en la línea de tiempo** coloca el medio en el cursor, en una pista libre y desbloqueada (o en una pista nueva), y **Deshacer** lo deshace.
+- **Desactivar.** Desactive la clave general para bloquear todo, o deshabilite un proveedor. Borrar el historial local no borra lo que el proveedor haya guardado: consulte su política.
 
 ### Cancelar un procesamiento
 
@@ -749,11 +762,13 @@ Estos son los atajos predeterminados. Puede cambiarlos en **Herramientas › Con
 Meu Editor de Vídeo está hecho para funcionar en su equipo:
 
 - Sus vídeos, fotos, audios, textos y proyectos se procesan solo en su equipo.
-- Las funciones de inteligencia artificial también se ejecutan en su equipo. Ningún contenido se envía a internet.
+- Las funciones de inteligencia artificial también se ejecutan en su equipo. Ningún contenido se envía a internet, a menos que active la IA en la nube (vea abajo).
 - El programa no recopila datos de uso ni envía telemetría.
 - El programa no se actualiza solo: únicamente comprueba si hay una versión nueva, y usted decide si la instala.
 
-Hay tres excepciones. En **Ayuda › Buscar actualizaciones** (y cada 30 días, si la opción está activada), el programa consulta su sitio web enviando solo el idioma de la interfaz y el sistema operativo. Cuando hace clic en **Instalar** en la herramienta **Descargar modelos de IA**, el programa descarga los archivos de los modelos de IA de los sitios oficiales de sus autores, que son huggingface.co y github.com. Solo se descargan los modelos elegidos y no se envía ningún dato de su proyecto. Una vez instalados, los modelos funcionan sin internet. También puede instalar paquetes de modelos ya descargados, con **Instalar paquete…**, sin usar internet. Cuando abre **Instalar un nuevo idioma** en **Configuración**, el programa lee en su sitio la lista de idiomas y descarga el paquete del idioma que elija; no se envía ningún dato suyo ni de su proyecto.
+Hay cuatro excepciones. En **Ayuda › Buscar actualizaciones** (y cada 30 días, si la opción está activada), el programa consulta su sitio web enviando solo el idioma de la interfaz y el sistema operativo. Cuando hace clic en **Instalar** en la herramienta **Descargar modelos de IA**, el programa descarga los archivos de los modelos de IA de los sitios oficiales de sus autores, que son huggingface.co y github.com. Solo se descargan los modelos elegidos y no se envía ningún dato de su proyecto. Una vez instalados, los modelos funcionan sin internet. También puede instalar paquetes de modelos ya descargados, con **Instalar paquete…**, sin usar internet. Cuando abre **Instalar un nuevo idioma** en **Configuración**, el programa lee en su sitio la lista de idiomas y descarga el paquete del idioma que elija; no se envía ningún dato suyo ni de su proyecto.
+
+La cuarta excepción es la **IA en la nube** de la **Central de IA**, que es opcional y viene desactivada. Solo después de activarla, registrar la clave de API de un proveedor y confirmar la ventana de consentimiento, el programa envía al proveedor elegido exactamente lo que mostró esa ventana (archivos, fotogramas o texto), directamente a la dirección del proveedor, por una conexión segura. El programa no usa servidor intermediario ni guarda la clave fuera del almacén de credenciales del sistema. Lo que el proveedor haga con los datos (retención, uso) sigue sus términos y su política de privacidad, y el cobro lo hace él. Puede desactivar la IA en la nube en cualquier momento.
 
 Para ver las licencias y los componentes de terceros usados, abra **Ayuda › Acerca de Meu Editor de Vídeo**. El texto completo de las licencias está en **Ayuda › Licencias de terceros**.
 

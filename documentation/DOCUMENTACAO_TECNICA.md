@@ -32,7 +32,7 @@ Características fundamentais:
 | Plataforma alvo | Windows 11 x64 (`win-x64`) e Linux x64 (`linux-x64`, Debian 12+ e Ubuntu 22.04+; validado pelo CI): pacotes nativos escolhidos pela propriedade `MedPlataforma` (`Directory.Build.props`; ver `DEPENDENCIAS.md`) |
 | Processamento | 100% local. O único código com rede é o downloader de modelos e o verificador de atualizações (ver [Privacidade e segurança](#privacidade-e-segurança)) |
 
-Versão atual: `1.1.0` (`<Version>` em `Directory.Build.props`).
+Versão atual: `1.4.1` (`<Version>` em `Directory.Build.props`).
 
 ---
 
@@ -55,7 +55,8 @@ A solução (`MeuEditorDeVideo.sln`) tem 14 projetos em `src/`, 4 projetos de te
 | Motores | `AudioEngine` | Mixagem, DSP, análise de loudness e saída de áudio (WASAPI no Windows, SDL3 nos demais). |
 | Motores | `AIEngine` | Registro de modelos, pacotes `.medmodel`, sessões ONNX, segmentação, fala, cenas e melhoria de imagem. |
 | Motores | `RenderingEngine` | Compositor, pré-visualização e exportação (motor de renderização). |
-| Rede (isolado) | `ModelDownloads` | Único assembly com HTTP. Usado pela ferramenta "Baixar modelos de IA" e por Verificar atualizações. |
+| Rede (isolado) | `ModelDownloads` | Um dos dois assemblies com HTTP. Usado pela ferramenta "Baixar modelos de IA", pelos pacotes de idioma e por Verificar atualizações. |
+| Rede (isolado) | `CloudAIEngine` | O outro assembly com HTTP: adaptadores dos provedores de IA na nuvem, catálogo da nuvem e transferência de resultados. Só depende do `Core`. Ver [IA na nuvem](#ia-na-nuvem-central-de-ia). |
 | Apresentação | `Presentation` | View models, serviços de interface (`IDialogService`, `INavigationService`, atalhos, fluxos de projeto, tradução) e o despachante `UiThread`. `net10.0`, sem WPF nem Avalonia: roda e é testado em Windows e Linux. |
 | Apresentação | `Desktop` | Avalonia (assembly e executável `MeuEditorDeVideo`): janelas, controles, implementação dos diálogos, composição (DI) e tratamento global de exceções. `net10.0`, roda em Windows e Linux. |
 
@@ -122,6 +123,7 @@ Os testes em `tests/MeuEditorDeVideo.UnitTests/Architecture/` (NetArchTest.Rules
 - Nenhum assembly do produto usa `System.Net.Http`, `System.Net.Sockets`, `System.Net.WebSockets`, `System.Net.WebClient`, `System.Net.HttpWebRequest` ou `System.Net.Mail`.
 - Nenhum assembly do produto referencia `System.Net.Http`, `System.Net.Sockets` ou `System.Net.WebSockets.Client`.
 - `ModelDownloads` é a exceção documentada. Ele só pode referenciar `MeuEditorDeVideo.Core` entre os projetos do produto, e só pode usar HTTP (sem sockets, WebSockets, e-mail ou `WebClient`). O teste também garante que `ModelDownloads` não está na lista de assemblies "normais".
+- `CloudAIEngine` é a segunda exceção documentada (decisão de 05/12/2026), com as mesmas regras: só referencia `Core` entre os projetos do produto, só HTTP, fora da lista "normal". Os contratos da nuvem (`Core/AI/Cloud`) não podem usar rede.
 
 Para incluir um novo projeto de produto nas regras, adicione-o à lista `ProductAssemblies` e, se ele tiver regras de camada, a `LayeringTests`.
 
@@ -475,7 +477,7 @@ Arquivos: `src/MeuEditorDeVideo.AIEngine/`. Detalhes em [Inteligência artificia
 
 ### ModelDownloads
 
-Arquivos: `src/MeuEditorDeVideo.ModelDownloads/`. É o **único** assembly do produto com rede. Ver [Privacidade e segurança](#privacidade-e-segurança).
+Arquivos: `src/MeuEditorDeVideo.ModelDownloads/`. É um dos **dois** assemblies do produto com rede (o outro é o `CloudAIEngine`, [IA na nuvem](#ia-na-nuvem-central-de-ia)). Ver [Privacidade e segurança](#privacidade-e-segurança).
 
 - `HttpModelDownloader.cs` (`IModelDownloader`): download com HTTPS, retomada de `.part` com `Range`, verificação de tamanho e SHA-256 antes de entregar o arquivo, e `User-Agent` genérico (`MeuEditorDeVideo/1.0`).
 - `HttpUpdateChecker.cs` (`IUpdateChecker`, Core/Updates): GET em `https://meueditordevideos.aplicativoia.online/version?language=<código>&os=<sistema>` (`UpdateEndpoints.UrlFor`: idioma de, es, fr-FR, en, pt-BR, pt; `os` = `windows` ou `linux`, vindo de `OperatingSystem.Is*`, para o servidor responder com o link de download do sistema), só HTTPS, sem redirecionamentos nem cookies, resposta até 64 KB. Lê `version`, `languages`, `operatingSystem`, `author`, `microsoftStoreLink` e `installLink`; falhas viram `IOException`. No App, `Services/UpdateCheckService` compara `version` com `AppInfo.Version` (qualquer texto diferente, maior ou menor, conta como versão nova; `UpdateEndpoints.IsDifferentVersion`), mostra `Views/Dialogs/UpdateWindow` e, ao fechar, grava `LastUpdateCheck` (registro `LastCheck`). Roda por Ajuda › Verificar atualizações e, ao abrir, quando `CheckForNewVersions` está ligado e passaram mais de 30 dias de `LastCheck` (`UpdateEndpoints.IsDue`). Links só viram clicáveis se forem http/https. A janela mostra o link da Microsoft Store só no Windows (`UpdateEndpoints.ShowsMicrosoftStoreLink`); no Linux fica só o link do site.
@@ -710,6 +712,53 @@ No Desktop, `AssistantViewModel` (Presentation) e `Views/Panels/AssistantPanel.a
 
 ---
 
+## IA na nuvem (Central de IA)
+
+A Central de IA (Ferramentas › Central de IA) oferece IA de provedores externos **além** da IA local, que continua sendo o padrão e não depende dela. Plano de implantação e decisões: [PLANO_CENTRAL_DE_IA.md](PLANO_CENTRAL_DE_IA.md). Adaptadores e fontes: [NUVEM_ADAPTADORES.md](NUVEM_ADAPTADORES.md). Critérios de aceite e o que ainda falta validar: [CHECKLIST_CENTRAL_DE_IA.md](CHECKLIST_CENTRAL_DE_IA.md).
+
+**Princípios.** A nuvem vem desligada. Nada é enviado sem consentimento por envio. Não há fallback automático da IA local para a nuvem. O aplicativo abre, edita, renderiza e usa a IA local sem internet e sem catálogo remoto. Chave de API só no cofre do sistema.
+
+### Camadas
+
+| Camada | O que fica nela |
+|---|---|
+| `Core/AI/Cloud` | Contratos, sem HTTP: `CloudCatalog` (fabricante, modelo, provedor, acesso, endpoint, capacidade, preço), `CloudCatalogValidator`, `CloudEndpointValidator`, `ISecretStore`, `IAiConsentService`, `ICloudAiProvider`, `ICloudProviderRegistry`, `AiJobRecord`, `ICloudUsageStore`, `ICloudJobStore`, `IAiExecutionPlanner`, `CloudAiSettings`, `SecretRedactor`. Ids de provedor, fabricante, modelo, endpoint e capacidade são **texto**; acrescentar um deles não muda o núcleo. |
+| `Application/AI` | `CloudAiGate` (chave geral, provedor, cofre, credencial), `CloudConsentGuard` (consentimento só vale para aquele envio: impressão digital de provedor, modelo, destino, finalidade, arquivos), `ProviderConnectionService`, `CloudBudgetService` (limites por operação, dia e mês, com reserva para envios simultâneos; nunca mistura moedas), `AiJobManager`, `AiExecutionPlanner` (local-first), `GeneratedMediaValidator` e `GeneratedMediaImporter`. |
+| `Infrastructure` | `ISecretStore`: `WindowsCredentialSecretStore` (Credential Manager) e `LinuxSecretServiceStore` (`secret-tool`/libsecret; o segredo vai pela entrada padrão, nunca pelos argumentos); sem cofre, `UnavailableSecretStore` e a nuvem fica indisponível, nunca texto puro. `JsonlCloudUsageStore` (consumo, um arquivo JSON Lines por mês) e `JsonCloudJobStore` (tarefas, gravação atômica com `.bak`), em `nuvem/` dentro de `%LOCALAPPDATA%\MeuEditorDeVideo` (Linux: `~/.local/share`). |
+| `CloudAIEngine` | **Único assembly, além do `ModelDownloads`, com HTTP.** Depende só do `Core`. `CloudHttpClient` (timeouts, limite de resposta, redirecionamentos recusados, redação de segredos), `CloudCatalogService` (catálogo-base embutido, cache e atualização remota) e um adaptador por provedor. |
+| `Presentation/ViewModels/AI` | `CentralDeIaServico` (orquestra acesso, orçamento, consentimento, envio, tarefas e importação), páginas da Central de IA e `EditorTimelineAccessor` (referência fraca à linha do tempo do editor, para inserir mídia gerada). Nenhum ViewModel recebe a chave de API. |
+| `Domain` | `AiOrigin` e `MediaAsset.Origin` (origem da mídia gerada) e `PlaceGeneratedMediaCommand` (inserção reversível em uma única ação). |
+
+### Rede e destinos
+
+- O host de cada provedor é **fixo no adaptador**. O catálogo é dado: traz nomes, parâmetros e preços, e caminhos **relativos** (o `CloudCatalogValidator` recusa URL absoluta, `//`, `..`, `?` e `#`); links do catálogo precisam ser HTTPS. Um catálogo adulterado não consegue mudar para onde os dados ou a chave são enviados.
+- Cada adaptador valida, antes de ir à rede, o modelo e o caminho contra o endpoint do pedido, e aceita só os parâmetros que o seu código conhece (ignora, por exemplo, `webhook` ou destinos de upload vindos do catálogo). Downloads de resultado só de hosts permitidos do próprio adaptador, sem enviar a chave.
+- Um envio cobrado **nunca é repetido sozinho**: falha ambígua (timeout, queda, 5xx) sobe como `CloudCallFailedException` ambígua e a tarefa vira `Unknown`; o usuário confere antes de reenviar. Leituras (consulta de estado) repetem com recuo exponencial, jitter e `Retry-After`.
+- O cancelamento só vira `Cancelled` quando o provedor confirma. Sem cancelamento real, a tarefa fica `CancelRequested` com o código `tracking-stopped` e a tela diz que só o acompanhamento parou.
+- `PrivacyTests` tem um teste próprio para o `CloudAIEngine` (só depende do `Core`; só HTTP) e outro garantindo que os contratos de `Core/AI/Cloud` não usam rede. O `CloudAIEngine` não está em `ProductAssemblies`.
+
+### Catálogo da nuvem
+
+`CloudCatalog` (schema versionado) é separado de `resources/ai-models/modelos.json`, que descreve só os modelos locais. O catálogo-base (`CloudAIEngine/Catalog/catalogo-base.json`) vai em cada versão do programa e é o piso: funciona offline. A atualização remota é opcional e só a pedido: confere o hash do `index.json`, valida o schema, recusa versão anterior e catálogo vencido, aplica limites de sanidade (por exemplo, variação grande de preço vira alerta) e nunca executa nada. **O catálogo não é assinado nesta versão**; o campo `assinatura` está reservado (ECDSA P-256 com SHA-256 e chaves públicas embutidas é o plano, sem mudar o formato). Enquanto um endpoint não é validado contra a documentação oficial e uma conta real (`ValidatedAt` nulo), o acesso aparece como aguardando validação e não pode ser usado.
+
+### Dados e persistência
+
+Preferências não secretas em `settings.json` (`CloudAi`: chave geral, provedores habilitados, limites e moeda; nuvem desligada por padrão). Consumo e tarefas em `nuvem/`. Resultados baixados em `nuvem/resultados/<tarefa>`. Nada disso contém chave ou texto de pedido.
+
+### Mídia gerada e formato `.med` 1.5
+
+`GeneratedMediaValidator` trata o arquivo recebido como não confiável: precisa estar **dentro** da pasta de resultados (sem fuga por `..`, atalho ou pasta vizinha de mesmo prefixo), extensão permitida, tipo real conferido pelos bytes iniciais (PNG, JPEG, WebP, GIF, MP4/MOV, WebM, MP3, WAV, OGG, FLAC), tipo declarado coerente, tamanho dentro do limite e igual ao informado (download parcial é recusado). Passando, `GeneratedMediaImporter` usa o fluxo normal de importação (análise e miniaturas), grava a categoria "IA (nuvem)" e a origem na mídia. Só depois, por ação do usuário, `PlaceGeneratedMediaCommand` insere o clipe no cursor, numa trilha compatível, desbloqueada e livre (ou numa trilha nova); trilha escolhida e bloqueada rejeita a edição.
+
+O formato `.med` foi para **1.5**: `MediaAsset.Origin` (provedor, modelo, endpoint, tarefa, data e, só por escolha, o texto do pedido) é opcional; ausente = mídia do usuário. A migração 1.4 → 1.5 não altera o JSON. Fixtures: `v1.4.med` (migrado ao abrir) e `v1.5.med`.
+
+### Como acrescentar um provedor
+
+1. Ler a documentação **oficial** atual (autenticação, endpoints, parâmetros, erros, limites, cancelamento, idempotência, retenção e preços) e registrar fonte e data nos comentários do adaptador e em `NUVEM_ADAPTADORES.md`.
+2. Criar `Providers/<Nome>Provider.cs` (`internal sealed`, herdando de `CloudProviderBase`) com host fixo, lista de hosts de download, lista fixa de parâmetros aceitos e erros mapeados como em `OpenAiProvider`/`KieAiProvider`. Nunca registrar a chave em log ou mensagem; usar `RequireKey()` e `CloudRedaction`.
+3. Registrar em `AddCloudAiEngine` e acrescentar fabricante, modelos, acessos, endpoints (caminho relativo, `validatedAt` nulo até validar) e perfis de preço (com unidade, fonte e data) ao `catalogo-base.json`, subindo `version`.
+4. Testes com `HttpMessageHandler` falso (400/401/402/403/404/409/422/429 com `Retry-After`/5xx, timeout, esquema inesperado, host não permitido, chave ausente e chave que não vaza). Nunca chamar API real nem usar chave real no CI.
+5. Textos novos de interface seguem a regra de tradução de sempre (extrator, 5 idiomas embutidos e pacotes de idioma). Diagnósticos internos de `CloudAIEngine/Providers` e `Http` são excluídos do extrator, porque a interface só mostra mensagens fixas por código.
+
 ## Privacidade e segurança
 
 ### Sem telemetria
@@ -720,7 +769,7 @@ Logs (`%LOCALAPPDATA%\MeuEditorDeVideo\logs\`) ficam **somente no computador** e
 
 ### Rede: só o downloader de modelos
 
-O aplicativo não faz requisições de rede em nenhum fluxo normal de edição. A rede fica só em `MeuEditorDeVideo.ModelDownloads`, usado em dois casos: **Verificar atualizações** (Ajuda, ou ao abrir quando passaram mais de 30 dias da última verificação e a opção está ligada), que faz um GET no serviço de versões enviando só o idioma da interface e o sistema operacional (windows ou linux); e quando o usuário clica em **Instalar** (ou **Instalar todos**) na ferramenta "Baixar modelos de IA". O download:
+O aplicativo não faz requisições de rede em nenhum fluxo normal de edição. A rede fica só em `MeuEditorDeVideo.ModelDownloads` (e, com a IA na nuvem ligada e autorizada a cada envio, em `MeuEditorDeVideo.CloudAIEngine`: ver [IA na nuvem](#ia-na-nuvem-central-de-ia)). O `ModelDownloads` é usado em dois casos: **Verificar atualizações** (Ajuda, ou ao abrir quando passaram mais de 30 dias da última verificação e a opção está ligada), que faz um GET no serviço de versões enviando só o idioma da interface e o sistema operacional (windows ou linux); e quando o usuário clica em **Instalar** (ou **Instalar todos**) na ferramenta "Baixar modelos de IA". O download:
 
 - usa HTTPS;
 - aceita só os hosts de `ModelCatalog.AllowedHosts` (`huggingface.co`, `github.com`) **na URL inicial**, validada também ao carregar o catálogo;
@@ -752,7 +801,7 @@ Bibliotecas nativas e de terceiros também ficam sem rede quando leem arquivos q
 
 ### Como a regra é verificada
 
-1. **Testes estáticos** (`tests/MeuEditorDeVideo.UnitTests/Architecture/PrivacyTests.cs`): nenhum assembly do produto usa APIs de rede, exceto `ModelDownloads`, que só pode usar HTTP e só pode referenciar `Core` entre os projetos do produto. Rodam em todo `dotnet test`.
+1. **Testes estáticos** (`tests/MeuEditorDeVideo.UnitTests/Architecture/PrivacyTests.cs`): nenhum assembly do produto usa APIs de rede, exceto `ModelDownloads` e `CloudAIEngine`, que só podem usar HTTP e só podem referenciar `Core` entre os projetos do produto. Rodam em todo `dotnet test`.
 2. **Testes de camada** (`LayeringTests.cs`): impedem que um motor ou a `Application` passe a depender de outra camada e, com isso, ganhe acesso a rede por caminho indireto.
 3. **Testes de modelos e downloader** (`tests/MeuEditorDeVideo.UnitTests/AI/HttpModelDownloaderTests.cs`, `ModelCatalogTests.cs`): HTTPS, hosts, SHA-256, retomada e validação do catálogo.
 4. **Bateria em tempo de execução** (`scripts/offline-check.ps1`, F12/CA015/CA016): inicia o executável, amostra as conexões TCP e os endpoints UDP do processo durante um tempo configurável e falha se houver conexão fora do loopback. Pode rodar um roteiro de automação de interface ao mesmo tempo (`-FlowScript`). Não exercita a ferramenta de download de modelos, o que é esperado: essa ferramenta é a única com rede por desenho.
@@ -920,7 +969,7 @@ O CI não baixa modelos de IA, então os testes de IA que dependem de modelo sã
 
 ### Versionamento
 
-- Versão única em `Directory.Build.props` (`<Version>1.1.0</Version>`). Ela vira `AssemblyInformationalVersion` (`AppInfo.Version`, tela Sobre, cabeçalho do `.med` em `appVersion`) e a versão do MSI (`build-installer.ps1` lê o valor e passa para o WiX).
+- Versão única em `Directory.Build.props` (`<Version>1.4.1</Version>`). Ela vira `AssemblyInformationalVersion` (`AppInfo.Version`, tela Sobre, cabeçalho do `.med` em `appVersion`) e a versão do MSI (`build-installer.ps1` lê o valor e passa para o WiX).
 - Versões de pacotes NuGet ficam centralizadas em `Directory.Packages.props` (`ManagePackageVersionsCentrally`). Mudanças de versão devem ser registradas em [DEPENDENCIAS.md](DEPENDENCIAS.md).
 - Versão do formato `.med`: `MedMigrator.Current` (independente da versão do aplicativo).
 - O `User-Agent` do downloader de modelos é fixo (`MeuEditorDeVideo/1.0`) e não acompanha a versão do aplicativo.
@@ -1079,7 +1128,7 @@ Comparação com `ESPECIFICACAO_TECNICA_E_FUNCIONAL.md` e `documentation/PLANO_D
 | Visão computacional | OpenCV 4.x para estabilização, rastreamento, detecção de cenas e refino de bordas. | OpenCvSharp4 usado em rastreamento (CSRT/correspondência de modelo), estabilização e refino de bordas. Detecção de cenas com TransNetV2 ou histogramas. | Rastreamento "Tracker Nano/ViT" do plano não aparece no código. |
 | Modelos de IA | Segmentação: MediaPipe ou BiRefNet. Ruído: DeepFilterNet. Isolamento de voz: Demucs. Imagem: Real-ESRGAN. Silêncio: Silero VAD. Cenas: TransNetV2. | Catálogo: **MODNet** (segmentação, incluído), **GTCRN** (voz), **Silero VAD**, **TransNetV2**, **Swin2SR** (imagem) e **Whisper large-v3 turbo** (fala). | Não há DeepFilterNet, Demucs, Real-ESRGAN, MediaPipe nem BiRefNet. |
 | Fala | Whisper como "local", e a especificação diz que ONNX Runtime deve ser usado sempre que houver modelo compatível. | Whisper via **whisper.cpp** (GGML, Whisper.net), na CPU. Demais modelos em ONNX. | Diferença em relação à regra de ONNX da especificação. |
-| Rede | Especificação e plano: aplicativo sem rede (RNF003, RF169). | Há um downloader de modelos **explícito**, isolado em `ModelDownloads`, só ativo por ação do usuário. | Exceção documentada em `PrivacyTests.cs`. |
+| Rede | Especificação e plano: aplicativo sem rede (RNF003, RF169). | Há um downloader de modelos **explícito**, isolado em `ModelDownloads`, só ativo por ação do usuário. A IA na nuvem (`CloudAIEngine`) é opcional, vem desligada e exige consentimento a cada envio. | Exceções documentadas em `PrivacyTests.cs`. |
 | Formato .med | Contêiner com `thumbnails/`, `proxies/`, `subtitles/`, `effects/`, `transitions/`, `lut/`, `preview/` (spec. 9.1). | Só `manifest.json`, `project.json` e `media/` (com subpastas `videos`, `audios`, `images`, `graphics`). Miniaturas e proxies são cache local. | Manifesto e integridade seguem a especificação (9.2). |
 | Mídia de sequência | Não especificado no trecho de 9.1. | Sequências de imagens não podem ser empacotadas (`MedErrors.SequencePackagingUnsupported`). | Decisão de implementação. |
 | Layout 2,5D | Plano (F9): "camadas 2,5D" com perspectiva e câmera virtual. | Implementado no `CpuCompositor` (rotação X/Y, profundidade, câmera virtual em larguras do quadro). | Conforme o plano. |

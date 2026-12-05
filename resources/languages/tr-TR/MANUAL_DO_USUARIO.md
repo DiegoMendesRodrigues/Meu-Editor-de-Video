@@ -465,7 +465,7 @@ Efektler, **Uygulanan ses efektleri** listesinde göründükleri sırayla uygula
 
 ![Kitaplıktaki YZ bölümü ve özelliklerdeki Yapay zekâ sekmesi.](imagens/en/ia.jpg)
 
-Programın yapay zekâ özellikleri yalnızca bilgisayarınızda çalışır. Hiçbir video, ses, görüntü veya metin internete gönderilmez.
+Bu bölümde anlatılan yapay zekâ özellikleri yalnızca bilgisayarınızda çalışır. Hiçbir video, ses, görüntü veya metin internete gönderilmez. Bulut YZ ayrı, isteğe bağlı ve varsayılan olarak kapalı bir özelliktir: bu bölümde ileride **YZ Merkezi (Bulut YZ)** bölümüne bakın.
 
 Özellikler, zaman çizelgesinde bir klip seçtiğinizde **Özellikler** bölmesindeki **YZ** sekmesinde bulunur. Kitaplıktaki **YZ** bölümü özellikleri özetler ve model yöneticisini açan **YZ modellerini yönet…** düğmesini içerir.
 
@@ -556,6 +556,19 @@ Bu kılavuza dayanarak programla ve video düzenlemeyle ilgili soruları, progra
 - Model yüklü değilse asistan, konuyla ilgili kılavuz bölümlerini, her birinden bir parça ve **Kılavuzda aç** düğmesiyle gösterir. Panelin üstündeki uyarı, modeli düzenleyiciden ayrılmadan yükler (yaklaşık 3,2 GB; yalnızca bir kez resmi kaynaklardan indirilir). **Şimdi değil** uyarıyı gizler.
 - Model, **YZ aygıtı** **GPU (DirectML)** olduğunda (**Ayarlar › Performans** altında) ekran kartını, aksi halde işlemciyi kullanır. İlk soru, model yüklendiği için birkaç saniye daha uzun sürer; paneli kapattığınızda model bellekten çıkar.
 - **Yeni sohbet** konuşmayı siler. Yanıtlar hata içerebilir: belirtilen bölümde kontrol edin.
+
+### YZ Merkezi (Bulut YZ)
+
+**YZ Merkezi**, bilgisayarınızda çalışan YZ ile bulut YZ'sini tek bir yerde toplar. **Araçlar › YZ Merkezi** menüsünden açın. Bulut YZ isteğe bağlıdır ve kapalı gelir: siz açana kadar bilgisayarınızdan hiçbir şey çıkmaz; düzenleyici ve yukarıda anlatılan tüm YZ özellikleri, internet olmadan bile normal çalışır.
+
+- **Bulut nedir.** OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai ve ElevenLabs gibi sağlayıcılar görüntü, video ve ses üreten ya da metin yazan modeller sunar. Bunları kullanmak için **sağlayıcının kendisinin** API hesabı gerekir ve ücretlendirme ayrıdır: ChatGPT Plus veya Claude Pro gibi tüketici uygulaması abonelikleri API erişimi sağlamaz.
+- **Açma.** **YZ ayarları** bölümünde **Bulut YZ'yi aç (genel anahtar)** seçeneğini açın. Ardından **Sağlayıcılar** bölümünde sağlayıcıyı seçin, API anahtarını yapıştırın ve **Anahtarı sakla** düğmesine tıklayın; sağlayıcıyı **Bu sağlayıcıyı etkinleştir** seçeneğiyle etkinleştirin. Anahtar, sistemin kimlik bilgisi kasasında saklanır (Windows'ta Credential Manager, Linux'ta Secret Service); hiçbir zaman yapılandırma ya da proje dosyasına yazılmaz. Sistemde kasa yoksa bulut YZ kullanılamaz; programın geri kalanı değişmez. **Anahtarı kaldır** anahtarı kasadan siler.
+- **Model kataloğu, karşılaştırıcı ve maliyet simülatörü.** **Model kataloğu** her modeli bir kez gösterir; modelin sunulduğu sağlayıcıları, her birinin fiyatını ve her erişimin yeteneklerini içerir. Henüz doğrulanmamış bir erişim, doğrulama bekliyor olarak görünür ve kullanılamaz. **Karşılaştırıcı** ve **Maliyet simülatörü** gönderimden önce maliyeti tahmin eder; değerler tahmindir, ücretlendirmeyi sağlayıcı yapar.
+- **Her gönderimde onay.** Herhangi bir şey göndermeden önce program; sağlayıcıyı ve hedef adresini, modeli, gönderilecek dosyaları ve metni, amacı, tahmini maliyeti ve verilerin saklanması hakkında bilinenleri gösteren bir pencere açar. Yalnızca **Gönder** gönderimi onaylar ve onay yalnızca o gönderim için geçerlidir: dosya, model ya da amaç değişirse program yeniden sorar. Otomatik gönderim yoktur; yerel YZ'nin buluta sessizce değiştirilmesi de yoktur.
+- **Bütçe.** **YZ ayarları** bölümünde işlem, gün ve ay başına maliyet sınırlarını belirleyin. Program, sınırı aşacak gönderimi engeller; varsayılan olarak fiyatı bilinmeyen gönderimi de engeller (**Fiyat bilinmediğinde gönderimi engelle**). **Tüketim geçmişi** tahmin edilen ve sağlayıcının bildirdiği tutarları gösterir.
+- **Görevler.** Video ve görüntü üretimi genellikle dakikalar sürer. **Görevler** bölümünde durumu izlersiniz ve sağlayıcı izin veriyorsa iptal edersiniz. Sağlayıcı iptali desteklemiyorsa program yalnızca takibin durdurulduğunu bildirir; sağlayıcı işi yine tamamlayıp ücretlendirebilir. Gönderim sırasında bağlantı koparsa görev belirsiz olarak kalır ve **kendiliğinden yeniden gönderilmez**; böylece iki kez ödemezsiniz: denemeden önce durumu kontrol edin. Sağlayıcılar sonuçları kısa süre saklar; görev bitince dosyayı hemen alın.
+- **Sonuç.** Tamamlanmış bir görevde **Kitaplığa içe aktar** dosyayı indirir, türünü ve boyutunu denetler ve **YZ (bulut)** kategorisine koyar; proje dosyanın kaynağını (sağlayıcı, model ve görev) saklar, ama istek metnini saklamaz. **Zaman çizelgesine ekle** medyayı imlecin olduğu yerde, boş ve kilitsiz bir parçaya (ya da yeni bir parçaya) koyar; **Geri al** bunu geri alır.
+- **Kapatma.** Her şeyi engellemek için genel anahtarı kapatın ya da bir sağlayıcıyı devre dışı bırakın. Yerel tüketim geçmişini silmek, sağlayıcıda saklananları silmez: sağlayıcının politikasına bakın.
 
 ### Bir işlemi iptal et
 
@@ -749,11 +762,13 @@ Bunlar varsayılan kısayollardır. Ekran kaydına ait olanlar sabit olmak üzer
 Meu Editor de Vídeos, bilgisayarınızda çalışacak şekilde tasarlanmıştır:
 
 - Videolarınız, fotoğraflarınız, sesleriniz, metinleriniz ve projeleriniz yalnızca bilgisayarınızda işlenir.
-- Yapay zekâ (YZ) özellikleri de bilgisayarınızda çalışır. Hiçbir içerik internete gönderilmez.
+- Yapay zekâ (YZ) özellikleri de bilgisayarınızda çalışır. Bulut YZ'yi açmadığınız sürece hiçbir içerik internete gönderilmez (aşağıya bakın).
 - Program kullanım verisi toplamaz ve telemetri göndermez.
 - Program kendi kendini güncellemez: yalnızca yeni sürüm olup olmadığını denetler, yüklemeyi siz kararlaştırırsınız.
 
-Üç istisna vardır. **Yardım › Güncellemeleri denetle** (ve açıksa her 30 günde bir) seçeneğinde program, sitesini yalnızca arayüz dilini ve işletim sistemini göndererek sorgular. **YZ modellerini indir** aracında **Yükle**'ye tıkladığınızda program, YZ modellerinin dosyalarını yazarlarının resmî sitelerinden, yani huggingface.co ve github.com adreslerinden indirir. Yalnızca seçtiğiniz modeller indirilir ve projenizin hiçbir verisi gönderilmez. Kurulduktan sonra modeller internet olmadan çalışır. Ayrıca **Paketi yükle…** ile daha önce indirilmiş model paketlerini internet kullanmadan kurabilirsiniz. **Ayarlar** bölümünde **Yeni bir dil yükle** seçeneğini açtığınızda program, dil listesini sitesinden okur ve seçtiğiniz dilin paketini indirir; sizin ya da projenizin hiçbir verisi gönderilmez.
+Dört istisna vardır. **Yardım › Güncellemeleri denetle** (ve açıksa her 30 günde bir) seçeneğinde program, sitesini yalnızca arayüz dilini ve işletim sistemini göndererek sorgular. **YZ modellerini indir** aracında **Yükle**'ye tıkladığınızda program, YZ modellerinin dosyalarını yazarlarının resmî sitelerinden, yani huggingface.co ve github.com adreslerinden indirir. Yalnızca seçtiğiniz modeller indirilir ve projenizin hiçbir verisi gönderilmez. Kurulduktan sonra modeller internet olmadan çalışır. Ayrıca **Paketi yükle…** ile daha önce indirilmiş model paketlerini internet kullanmadan kurabilirsiniz. **Ayarlar** bölümünde **Yeni bir dil yükle** seçeneğini açtığınızda program, dil listesini sitesinden okur ve seçtiğiniz dilin paketini indirir; sizin ya da projenizin hiçbir verisi gönderilmez.
+
+Dördüncü istisna, **YZ Merkezi**'ndeki **Bulut YZ**'dir; isteğe bağlıdır ve kapalı gelir. Siz onu açıp bir sağlayıcının API anahtarını kaydettikten ve gönderim penceresini onayladıktan sonra, program sağlayıcıya yalnızca bu pencerede gösterilenleri (dosyalar, kareler ya da metin) doğrudan sağlayıcının adresine, güvenli bağlantıyla gönderir. Program ara sunucu kullanmaz ve anahtarı sistemin kimlik bilgisi kasası dışında tutmaz. Verileri sağlayıcının nasıl sakladığı ve kullandığı (saklama, kullanım) onun koşullarına ve gizlilik politikasına bağlıdır; ücretlendirmeyi de o yapar. Bulut YZ'yi istediğiniz zaman kapatabilirsiniz.
 
 Kullanılan lisansları ve üçüncü taraf bileşenleri görmek için **Yardım › Meu Editor de Vídeos hakkında** menüsünü açın. Lisansların tam metni **Yardım › Üçüncü taraf lisansları** bölümünde bulunur.
 
