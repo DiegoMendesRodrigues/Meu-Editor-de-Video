@@ -1249,11 +1249,7 @@ ebd3492a	A aguardar validação: ainda não pode ser utilizado.
 f5d2e6bd	Ainda não há adaptador validado para este fornecedor.
 744205e4	Anthropic
 f4d08e2c	Análise
-5ede56da	Análise de imagem
-d6ae8027	Análise de vídeo
 aa11c6c1	Ficheiros que serão enviados:
-a35acdfa	Subscrições de produtos como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs desses fabricantes.
-4236e3f5	Subscrições de produtos como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs desses fabricantes. Para usar a API de um fornecedor é necessária uma chave de API e a faturação própria da API do fornecedor.
 7b0f259d	Atualizar tarefas
 21522dac	Aviso de dados de teste
 29e63dcf	Aviso sobre subscrições e APIs
@@ -1306,7 +1302,6 @@ b2a19c89	Dados de teste: os modelos, fornecedores e preços deste ecrã são fic
 20324fbd	Desligado
 dc752353	Destino: {0}
 e784fee8	Introduza a chave de API.
-23ca55d4	Edição de imagem (inpainting)
 d6f77958	Em curso
 334646fd	Endpoint '{0}'
 bb575bda	Enviada ao fornecedor
@@ -1344,9 +1339,6 @@ b6a01fa0	Formulário do endpoint
 23139230	Gerar com {0}
 9b044ccf	Gerar voz para o vídeo
 c1909452	Geração de imagens a partir de texto (fictício).
-06182647	Geração de música
-4d8cc309	Geração de guiões
-0f11754f	Geração de texto
 0a680a67	Geração de vídeo curto a partir de texto ou imagem (fictício).
 82c52025	Guardar chave
 1186b532	Guardar chave de API
@@ -1360,9 +1352,6 @@ b466467a	Identificador de fornecedor inválido: '{0}'.
 350380cc	Identificador de {0} inválido: '{1}'.
 ba56c4ad	Identificador de {0} repetido: '{1}'.
 789c62cf	Imagem Teste 2
-5503992c	Imagem para imagem
-9acdf375	Imagem para vídeo
-a4ae1801	Informação importante sobre subscrições e APIs
 7b864750	Indisponível de momento
 2543ec57	Indique a chave de API.
 69609d8c	Indique um texto ou uma imagem.
@@ -1433,7 +1422,6 @@ c08e3f68	O tamanho do catálogo transferido difere do informado pelo site.
 1b8d52ae	Ordenar por
 a12a342d	Ordenar por:
 460dd15b	Orçamento mensal
-16cff640	Para usar a API de um fornecedor é necessária uma chave de API e a faturação própria da API do fornecedor.
 ab91f8c2	Parâmetros
 ff5cedbd	Perfil de preço '{0}' repete a métrica '{1}'.
 4eec18dc	Por dia (US$)
@@ -1463,7 +1451,6 @@ dd6378cf	Fornecedores
 917b54f0	Quantidade
 f214e93d	Quantidade de modelos
 d7dbc9c5	Rascunho
-4208112a	Recursos (capacidades)
 5b455ade	Remover chave
 9eba8e04	Remover chave de API
 0000ab42	Reportado
@@ -1486,9 +1473,6 @@ bd2d2d14	Apenas se comparam preços na mesma unidade de faturação (por segundo
 36c1ea90	Termos do fornecedor: {0}
 c8c226dd	Texto / Guião
 ed890a89	Texto Exemplo
-3374749d	Texto para imagem
-bbd0e2ac	Texto para voz (TTS)
-45ecc58a	Texto para vídeo
 1c3f0a05	Total do mês
 516dcb43	Total do mês:
 d3e7939b	Total por fornecedor
@@ -1502,9 +1486,7 @@ af572a43	A versão {0} é anterior à que já está em utilização ({1}).
 2c19e61b	Não autorizou o envio. Nada foi enviado ao fornecedor.
 2b05d616	Voltar ao editor
 e7e72659	Voz Teste
-c555d98e	Voz para texto
 94a3332a	Vídeo Exemplo 1
-faedeebd	Vídeo para vídeo
 e54b74eb	[REDACTED]
 08923978	a partir de {0}/{1}
 244767a2	acesso '{0}'
@@ -1582,3 +1564,24 @@ c9782bb0	O tipo declarado pelo fornecedor não corresponde ao ficheiro.
 fc50cf4e	no-local-equivalent;cloud-disabled
 4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Não foi possível validar a ligação ao fornecedor.
+ef10e99a	Animar uma imagem (transforma-a num vídeo)
+9073a0cf	As subscrições como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs.
+39ed93dc	As subscrições como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs. Para usar um fornecedor aqui, crie uma chave de API no site do fornecedor; a cobrança é separada da subscrição.
+ece924a1	Criar música
+a39455e2	Criar guiões e ideias de cena
+326917b9	Criar um vídeo a partir de uma descrição
+d76d6de0	Criar uma imagem a partir de uma descrição
+3fc4eaf4	Criar uma narração a partir de um texto
+d89ca70a	Editar partes de uma imagem
+7ff247a3	Perceber o que há num vídeo
+984a1342	Perceber o que há numa imagem
+9f93738a	Percebi
+1c36932f	Escrever textos (guiões, legendas, ideias)
+a60e02eb	O que o modelo faz
+0819265e	Para usar um fornecedor aqui, crie uma chave de API no site do fornecedor; a cobrança é separada da subscrição.
+c31e57c7	Textos e guiões
+ba629858	Tipo de conteúdo
+af7f5ef2	Transcrever uma fala em texto (legendas)
+a4bbe96e	Transformar um vídeo que já tem
+f67c92c8	Transformar uma imagem que já tem
+53f22a11	Voz e áudio

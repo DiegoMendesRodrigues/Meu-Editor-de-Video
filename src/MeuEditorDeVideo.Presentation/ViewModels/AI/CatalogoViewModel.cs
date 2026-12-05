@@ -38,7 +38,7 @@ public sealed class ModeloLinhaViewModel
 
     public string Manufacturer { get; }
 
-    public string Categories => string.Join(", ", Model.Categories);
+    public string Categories => string.Join(", ", Model.Categories.Select(CentralDeIaTexto.Category));
 
     public IReadOnlyList<AcessoViewModel> Accesses { get; }
 
@@ -106,7 +106,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         var all = servico.Accesses;
         _all = [.. all.GroupBy(a => a.Model.Id).Select(g => new ModeloLinhaViewModel(g.First().Model, [.. g], servico))];
         ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, p.Name, all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply))];
-        CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, c, all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         CapabilityFilters = [.. all.SelectMany(a => a.Capabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.Capabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         SortOptions = ["Nome", "Preço (menor)", "Preço (maior)"];
         SelectedSort = SortOptions[0];

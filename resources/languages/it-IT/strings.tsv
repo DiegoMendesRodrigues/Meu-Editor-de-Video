@@ -3155,11 +3155,7 @@ ebd3492a	In attesa di convalida: non può ancora essere usato.
 f5d2e6bd	Non esiste ancora un adattatore convalidato per questo provider.
 744205e4	Anthropic
 f4d08e2c	Analisi
-5ede56da	Analisi di immagini
-d6ae8027	Analisi di video
 aa11c6c1	File che verranno inviati:
-a35acdfa	Gli abbonamenti ai prodotti, come ChatGPT Plus/Pro e Claude Pro, non danno accesso alle API di questi produttori.
-4236e3f5	Gli abbonamenti ai prodotti, come ChatGPT Plus/Pro e Claude Pro, non danno accesso alle API di questi produttori. Per usare l'API di un provider servono una chiave API e la fatturazione API propria del provider.
 7b0f259d	Aggiorna attività
 21522dac	Avviso sui dati di prova
 29e63dcf	Avviso su abbonamenti e API
@@ -3212,7 +3208,6 @@ b2a19c89	Dati di prova: modelli, provider e prezzi di questa schermata sono fitt
 20324fbd	Disattivato
 dc752353	Destinazione: {0}
 e784fee8	Inserisci la chiave API.
-23ca55d4	Modifica immagine (inpainting)
 d6f77958	In corso
 334646fd	Endpoint '{0}'
 bb575bda	Inviato al provider
@@ -3250,9 +3245,6 @@ b6a01fa0	Modulo dell'endpoint
 23139230	Genera con {0}
 9b044ccf	Genera voce per il video
 c1909452	Generazione di immagini da testo (fittizia).
-06182647	Generazione di musica
-4d8cc309	Generazione di copioni
-0f11754f	Generazione di testo
 0a680a67	Generazione di video breve da testo o immagine (fittizia).
 82c52025	Salva chiave
 1186b532	Salva chiave API
@@ -3266,9 +3258,6 @@ b466467a	Identificativo di provider non valido: '{0}'.
 350380cc	Identificativo di {0} non valido: '{1}'.
 ba56c4ad	Identificativo di {0} ripetuto: '{1}'.
 789c62cf	Immagine di prova 2
-5503992c	Immagine a immagine
-9acdf375	Immagine a video
-a4ae1801	Importante su abbonamenti e API
 7b864750	Non disponibile per ora
 2543ec57	Inserisci la chiave API.
 69609d8c	Inserisci un testo o un'immagine.
@@ -3339,7 +3328,6 @@ c08e3f68	La dimensione del catalogo scaricato non corrisponde a quella indicata 
 1b8d52ae	Ordina per
 a12a342d	Ordina per:
 460dd15b	Budget mensile
-16cff640	Per usare l'API di un provider servono una chiave API e la fatturazione API propria del provider.
 ab91f8c2	Parametri
 ff5cedbd	Il profilo di prezzo '{0}' ripete la metrica '{1}'.
 4eec18dc	Al giorno (US$)
@@ -3369,7 +3357,6 @@ dd6378cf	Provider
 917b54f0	Quantità
 f214e93d	Numero di modelli
 d7dbc9c5	Bozza
-4208112a	Funzionalità (capacità)
 5b455ade	Rimuovi chiave
 9eba8e04	Rimuovi chiave API
 0000ab42	Segnalato
@@ -3392,9 +3379,6 @@ bd2d2d14	Si confrontano solo i prezzi nella stessa unità di fatturazione (al se
 36c1ea90	Termini del provider: {0}
 c8c226dd	Testo / Copione
 ed890a89	Testo esempio
-3374749d	Testo in immagine
-bbd0e2ac	Testo in voce (TTS)
-45ecc58a	Testo in video
 1c3f0a05	Totale del mese
 516dcb43	Totale del mese:
 d3e7939b	Totale per provider
@@ -3408,9 +3392,7 @@ af572a43	La versione {0} è precedente a quella già in uso ({1}).
 2c19e61b	Non hai autorizzato l'invio. Nulla è stato inviato al provider.
 2b05d616	Torna all'editor
 e7e72659	Voce di prova
-c555d98e	Voce in testo
 94a3332a	Video esempio 1
-faedeebd	Video in video
 e54b74eb	[REDACTED]
 08923978	a partire da {0}/{1}
 244767a2	accesso '{0}'
@@ -3488,3 +3470,24 @@ c9782bb0	Il tipo dichiarato dal provider non corrisponde al file.
 fc50cf4e	no-local-equivalent;cloud-disabled
 4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Impossibile convalidare la connessione con il provider.
+ef10e99a	Anima un'immagine (diventa un video)
+9073a0cf	Gli abbonamenti come ChatGPT Plus/Pro e Claude Pro non danno accesso alle API.
+39ed93dc	Gli abbonamenti come ChatGPT Plus/Pro e Claude Pro non danno accesso alle API. Per usare un provider qui, crea una chiave API sul suo sito; il pagamento è separato dall'abbonamento.
+ece924a1	Crea musica
+a39455e2	Crea copioni e idee per le scene
+326917b9	Crea un video a partire da una descrizione
+d76d6de0	Crea un'immagine a partire da una descrizione
+3fc4eaf4	Crea una narrazione a partire da un testo
+d89ca70a	Modifica parti di un'immagine
+7ff247a3	Capisce cosa c'è in un video
+984a1342	Capisce cosa c'è in un'immagine
+9f93738a	Ho capito
+1c36932f	Scrive testi (copioni, sottotitoli, idee)
+a60e02eb	Cosa fa il modello
+0819265e	Per usare un provider qui, crea una chiave API sul suo sito; il pagamento è separato dall'abbonamento.
+c31e57c7	Testi e copioni
+ba629858	Tipo di contenuto
+af7f5ef2	Trascrive il parlato in testo (sottotitoli)
+a4bbe96e	Trasforma un video che hai già
+f67c92c8	Trasforma un'immagine che hai già
+53f22a11	Voce e audio

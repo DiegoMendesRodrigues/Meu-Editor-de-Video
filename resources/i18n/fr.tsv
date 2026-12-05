@@ -2839,11 +2839,7 @@ ebd3492a	En attente de validation : ne peut pas encore être utilisé.
 f5d2e6bd	Il n'existe pas encore d'adaptateur validé pour ce fournisseur.
 744205e4	Anthropic
 f4d08e2c	Analyse
-5ede56da	Analyse d'image
-d6ae8027	Analyse de vidéo
 aa11c6c1	Fichiers qui seront envoyés :
-a35acdfa	Les abonnements de produits comme ChatGPT Plus/Pro et Claude Pro ne donnent pas accès aux API de ces fabricants.
-4236e3f5	Les abonnements de produits comme ChatGPT Plus/Pro et Claude Pro ne donnent pas accès aux API de ces fabricants. Pour utiliser l'API d'un fournisseur, il faut une clé API et la facturation propre à l'API de ce fournisseur.
 7b0f259d	Actualiser les tâches
 21522dac	Avis sur les données de test
 29e63dcf	Avis sur les abonnements et les API
@@ -2896,7 +2892,6 @@ b2a19c89	Données de test : les modèles, fournisseurs et prix de cet écran son
 20324fbd	Désactivé
 dc752353	Destination : {0}
 e784fee8	Saisissez la clé API.
-23ca55d4	Édition d'image (inpainting)
 d6f77958	En cours
 334646fd	Endpoint '{0}'
 bb575bda	Envoyée au fournisseur
@@ -2934,9 +2929,6 @@ b6a01fa0	Formulaire de l'endpoint
 23139230	Générer avec {0}
 9b044ccf	Générer la voix de la vidéo
 c1909452	Génération d'images à partir de texte (fictif).
-06182647	Génération de musique
-4d8cc309	Génération de scripts
-0f11754f	Génération de texte
 0a680a67	Génération de courte vidéo à partir de texte ou d'image (fictif).
 82c52025	Enregistrer la clé
 1186b532	Enregistrer la clé API
@@ -2950,9 +2942,6 @@ b466467a	Identifiant de fournisseur invalide : '{0}'.
 350380cc	Identifiant de {0} invalide : '{1}'.
 ba56c4ad	Identifiant de {0} répété : '{1}'.
 789c62cf	Image test 2
-5503992c	Image vers image
-9acdf375	Image vers vidéo
-a4ae1801	Point important sur les abonnements et les API
 7b864750	Indisponible pour le moment
 2543ec57	Saisissez la clé API.
 69609d8c	Saisissez un texte ou une image.
@@ -3023,7 +3012,6 @@ c08e3f68	La taille du catalogue téléchargé diffère de celle indiquée par le
 1b8d52ae	Trier par
 a12a342d	Trier par :
 460dd15b	Budget mensuel
-16cff640	Pour utiliser l'API d'un fournisseur, il faut une clé API et la facturation propre à l'API de ce fournisseur.
 ab91f8c2	Paramètres
 ff5cedbd	Le profil de prix '{0}' répète la métrique '{1}'.
 4eec18dc	Par jour (US$)
@@ -3053,7 +3041,6 @@ dd6378cf	Fournisseurs
 917b54f0	Quantité
 f214e93d	Nombre de modèles
 d7dbc9c5	Brouillon
-4208112a	Ressources (capacités)
 5b455ade	Supprimer la clé
 9eba8e04	Supprimer la clé API
 0000ab42	Signalé
@@ -3076,9 +3063,6 @@ bd2d2d14	Les prix ne se comparent que dans la même unité de facturation (par s
 36c1ea90	Conditions du fournisseur : {0}
 c8c226dd	Texte / script
 ed890a89	Texte exemple
-3374749d	Texte vers image
-bbd0e2ac	Texte vers voix (TTS)
-45ecc58a	Texte vers vidéo
 1c3f0a05	Total du mois
 516dcb43	Total du mois :
 d3e7939b	Total par fournisseur
@@ -3092,9 +3076,7 @@ af572a43	La version {0} est antérieure à celle déjà utilisée ({1}).
 2c19e61b	Vous n'avez pas autorisé l'envoi. Rien n'a été envoyé au fournisseur.
 2b05d616	Retour à l'éditeur
 e7e72659	Voix test
-c555d98e	Voix vers texte
 94a3332a	Vidéo exemple 1
-faedeebd	Vidéo vers vidéo
 e54b74eb	[REDACTED]
 08923978	à partir de {0}/{1}
 244767a2	accès '{0}'
@@ -3172,3 +3154,24 @@ c9782bb0	Le type déclaré par le fournisseur ne correspond pas au fichier.
 fc50cf4e	no-local-equivalent;cloud-disabled
 4b5d0f3f	quantity={0};unit={1};unit-price={2}
 2f7e5120	Impossible de valider la connexion avec le fournisseur.
+ef10e99a	Animer une image (elle devient une vidéo)
+9073a0cf	Les abonnements comme ChatGPT Plus/Pro et Claude Pro ne donnent pas accès aux API. 
+39ed93dc	Les abonnements comme ChatGPT Plus/Pro et Claude Pro ne donnent pas accès aux API. Pour utiliser un fournisseur ici, créez une clé d'API sur son site ; la facturation est séparée de l'abonnement.
+ece924a1	Créer de la musique
+a39455e2	Créer des scénarios et des idées de scène
+326917b9	Créer une vidéo à partir d'une description
+d76d6de0	Créer une image à partir d'une description
+3fc4eaf4	Créer une narration à partir d'un texte
+d89ca70a	Modifier des parties d'une image
+7ff247a3	Comprendre ce qu'il y a dans une vidéo
+984a1342	Comprendre ce qu'il y a dans une image
+9f93738a	J'ai compris
+1c36932f	Écrire des textes (scénarios, sous-titres, idées)
+a60e02eb	Ce que fait le modèle
+0819265e	Pour utiliser un fournisseur ici, créez une clé d'API sur son site ; la facturation est séparée de l'abonnement.
+c31e57c7	Textes et scénarios
+ba629858	Type de contenu
+af7f5ef2	Transcrire une parole en texte (sous-titres)
+a4bbe96e	Transformer une vidéo que vous avez déjà
+f67c92c8	Transformer une image que vous avez déjà
+53f22a11	Voix et audio

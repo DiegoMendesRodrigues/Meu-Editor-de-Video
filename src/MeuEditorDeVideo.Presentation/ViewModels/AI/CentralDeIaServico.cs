@@ -440,19 +440,29 @@ public static class CentralDeIaTexto
 
     public static string Capability(string id) => id switch
     {
-        CloudCapabilities.TextGeneration => "Geração de texto",
-        CloudCapabilities.ImageAnalysis => "Análise de imagem",
-        CloudCapabilities.VideoAnalysis => "Análise de vídeo",
-        CloudCapabilities.TextToImage => "Texto para imagem",
-        CloudCapabilities.ImageToImage => "Imagem para imagem",
-        CloudCapabilities.Inpainting => "Edição de imagem (inpainting)",
-        CloudCapabilities.TextToVideo => "Texto para vídeo",
-        CloudCapabilities.ImageToVideo => "Imagem para vídeo",
-        CloudCapabilities.VideoToVideo => "Vídeo para vídeo",
-        CloudCapabilities.SpeechToText => "Voz para texto",
-        CloudCapabilities.TextToSpeech => "Texto para voz (TTS)",
-        CloudCapabilities.MusicGeneration => "Geração de música",
-        CloudCapabilities.PromptGeneration => "Geração de roteiros",
+        CloudCapabilities.TextGeneration => "Escrever textos (roteiros, legendas, ideias)",
+        CloudCapabilities.ImageAnalysis => "Entender o que há em uma imagem",
+        CloudCapabilities.VideoAnalysis => "Entender o que há em um vídeo",
+        CloudCapabilities.TextToImage => "Criar uma imagem a partir de uma descrição",
+        CloudCapabilities.ImageToImage => "Transformar uma imagem que você já tem",
+        CloudCapabilities.Inpainting => "Editar partes de uma imagem",
+        CloudCapabilities.TextToVideo => "Criar um vídeo a partir de uma descrição",
+        CloudCapabilities.ImageToVideo => "Animar uma imagem (vira um vídeo)",
+        CloudCapabilities.VideoToVideo => "Transformar um vídeo que você já tem",
+        CloudCapabilities.SpeechToText => "Transcrever uma fala em texto (legendas)",
+        CloudCapabilities.TextToSpeech => "Criar uma narração a partir de um texto",
+        CloudCapabilities.MusicGeneration => "Criar música",
+        CloudCapabilities.PromptGeneration => "Criar roteiros e ideias de cena",
+        _ => id,
+    };
+
+    /// <summary>Nome da categoria do catálogo em linguagem comum (o catálogo guarda ids em inglês; texto livre passa como está).</summary>
+    public static string Category(string id) => id switch
+    {
+        "image" => "Imagens",
+        "video" => "Vídeos",
+        "audio" => "Voz e áudio",
+        "language" => "Textos e roteiros",
         _ => id,
     };
 

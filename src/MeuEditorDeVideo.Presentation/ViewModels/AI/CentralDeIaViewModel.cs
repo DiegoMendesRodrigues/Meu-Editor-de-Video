@@ -186,8 +186,8 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
 public static class CentralDeIaAvisos
 {
     public const string Subscriptions =
-        "Assinaturas de produtos como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs desses fabricantes. " +
-        "Para usar a API de um provedor é preciso uma chave de API e o faturamento próprio de API do provedor.";
+        "Assinaturas como ChatGPT Plus/Pro e Claude Pro não dão acesso às APIs. " +
+        "Para usar um provedor aqui, crie uma chave de API no site dele; a cobrança é separada da assinatura.";
 }
 
 // ================================================================== Provedores
@@ -265,6 +265,7 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
             KeyMessage = _servico.SecretStoreAvailable ? "Digite a chave de API." : "O cofre do sistema não está disponível: a chave não foi guardada.";
             return;
         }
+        HasKey = _servico.HasKey(Id);
         KeyMessage = "Chave guardada no cofre do sistema.";
     }
 
@@ -272,14 +273,22 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
     private void RemoveKey()
     {
         _servico.RemoveKey(Id);
+        HasKey = _servico.HasKey(Id);
         KeyMessage = "Chave removida.";
     }
 }
 
 public sealed partial class ProvedoresViewModel : SecaoCentralDeIaViewModel
 {
-    public ProvedoresViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : base(servico, page) =>
+    public ProvedoresViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : base(servico, page)
+    {
         Cards = [.. servico.Catalog.Providers.Select(p => new ProvedorCardViewModel(servico, p))];
+        foreach (var card in Cards)
+            card.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(ProvedorCardViewModel.HasKey)) OnPropertyChanged(nameof(ShowSubscriptionNotice));
+            };
+    }
 
     public override string Title => "Provedores";
 
@@ -287,8 +296,10 @@ public sealed partial class ProvedoresViewModel : SecaoCentralDeIaViewModel
 
     public string SubscriptionNotice => CentralDeIaAvisos.Subscriptions;
 
-    [ObservableProperty]
-    public partial bool ShowSubscriptionNotice { get; set; } = true;
+    private bool _noticeDismissed;
+
+    /// <summary>O aviso só faz sentido enquanto nenhuma chave foi guardada: depois disso o usuário já sabe que precisa de uma.</summary>
+    public bool ShowSubscriptionNotice => !_noticeDismissed && !Cards.Any(c => c.HasKey);
 
     public bool SecretStoreUnavailable => !Servico.SecretStoreAvailable;
 
@@ -298,8 +309,13 @@ public sealed partial class ProvedoresViewModel : SecaoCentralDeIaViewModel
     {
         foreach (var c in Cards) c.Refresh();
         OnPropertyChanged(nameof(SecretStoreUnavailable));
+        OnPropertyChanged(nameof(ShowSubscriptionNotice));
     }
 
     [RelayCommand]
-    private void DismissNotice() => ShowSubscriptionNotice = false;
+    private void DismissNotice()
+    {
+        _noticeDismissed = true;
+        OnPropertyChanged(nameof(ShowSubscriptionNotice));
+    }
 }
