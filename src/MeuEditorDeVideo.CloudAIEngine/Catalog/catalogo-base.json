@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 5,
+  "version": 6,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -1955,6 +1955,20 @@
       "pricingProfileId": "runware-seedance-2-0-mini",
       "availability": "underEvaluation",
       "documentationUrl": "https://runware.ai/docs/models/bytedance-seedance-2-0-mini",
+      "isEnabled": true
+    },
+    {
+      "id": "kie-ai-seedance-2-0-mini",
+      "modelId": "seedance-2-0-mini",
+      "providerId": "kie-ai",
+      "providerModelId": "bytedance/seedance-2-mini",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "kie-ai-create-task-seedance-2-0-mini"
+      ],
+      "pricingProfileId": "kie-ai-seedance-2-0-mini",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini",
       "isEnabled": true
     }
   ],
@@ -6321,6 +6335,91 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://runware.ai/docs/models/bytedance-seedance-2-0-mini"
+    },
+    {
+      "id": "kie-ai-create-task-seedance-2-0-mini",
+      "providerId": "kie-ai",
+      "modelId": "seedance-2-0-mini",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/jobs/createTask",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 20000
+        },
+        {
+          "name": "first_frame_url",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "last_frame_url",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "21:9",
+            "adaptive"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini"
     }
   ],
   "pricingProfiles": [
@@ -8399,6 +8498,31 @@
           "conditions": "Tarifa de texto ou imagem para vídeo publicada na página do modelo (com vídeo de entrada é maior: 0,043 e 0,106). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
           "effectiveAt": "2026-12-05T00:00:00Z",
           "sourceUrl": "https://runware.ai/docs/models/bytedance-seedance-2-0-mini",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "kie-ai-seedance-2-0-mini",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.019,
+          "currency": "USD",
+          "conditions": "Texto ou imagem para vídeo, sem vídeo de entrada: 480p 3,8 créditos e 720p 8,2 créditos por segundo, a US$ 0,005 por crédito (https://kie.ai/pricing). Com vídeo de entrada o preço é menor, mas o tempo do vídeo de referência também é cobrado. Usuários novos recebem créditos grátis.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.041,
+          "currency": "USD",
+          "conditions": "Texto ou imagem para vídeo, sem vídeo de entrada: 480p 3,8 créditos e 720p 8,2 créditos por segundo, a US$ 0,005 por crédito (https://kie.ai/pricing). Com vídeo de entrada o preço é menor, mas o tempo do vídeo de referência também é cobrado. Usuários novos recebem créditos grátis.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini",
           "verifiedAt": "2026-12-05T00:00:00Z"
         }
       ]

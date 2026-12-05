@@ -212,6 +212,37 @@ public sealed class KieAiProviderTests : IDisposable
         Assert.Equal("https://tempfile.redpandaai.co/x/foto.png", body.RootElement.GetProperty("input").GetProperty("image_urls")[0].GetString());
     }
 
+    [Fact]
+    public async Task Video_com_primeiro_quadro_envia_a_imagem_como_url_unica_e_os_tipos_certos()
+    {
+        var handler = new FakeHandler(r => r.Uri.Host == "kieai.redpandaai.co"
+            ? FakeHandler.Json(200, """{"success":true,"code":200,"data":{"downloadUrl":"https://tempfile.redpandaai.co/x/quadro.png"}}""")
+            : FakeHandler.Json(200, """{"code":200,"data":{"taskId":"task_v"}}"""));
+        var asset = new AiInputAsset("first_frame_url", "quadro.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
+        var result = await Provider(handler).SubmitAsync(Request(new Dictionary<string, string>
+        { ["prompt"] = "ondas na praia", ["resolution"] = "480p", ["duration"] = "6", ["generate_audio"] = "false" }, [asset],
+            "kie-ai-create-task-seedance-2-0-mini", "bytedance/seedance-2-mini"), default);
+
+        Assert.True(result.Accepted);
+        using var body = JsonDocument.Parse(handler.Requests[1].Body!);
+        Assert.Equal("bytedance/seedance-2-mini", body.RootElement.GetProperty("model").GetString());
+        var input = body.RootElement.GetProperty("input");
+        Assert.Equal("https://tempfile.redpandaai.co/x/quadro.png", input.GetProperty("first_frame_url").GetString());
+        Assert.Equal(6, input.GetProperty("duration").GetInt64());
+        Assert.Equal(JsonValueKind.False, input.GetProperty("generate_audio").ValueKind);
+        Assert.Equal("480p", input.GetProperty("resolution").GetString());
+    }
+
+    [Fact]
+    public async Task Video_recusa_resolucao_fora_do_catalogo_antes_da_rede()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"code":200,"data":{"taskId":"x"}}"""));
+        var result = await Provider(handler).SubmitAsync(Request(new Dictionary<string, string> { ["prompt"] = "p", ["resolution"] = "4k" }, null,
+            "kie-ai-create-task-seedance-2-0-mini", "bytedance/seedance-2-mini"), default);
+        Assert.False(result.Accepted);
+        Assert.Empty(handler.Requests);
+    }
+
     [Theory]
     [InlineData("video/mp4", 10)]
     [InlineData("image/png", 0)]
