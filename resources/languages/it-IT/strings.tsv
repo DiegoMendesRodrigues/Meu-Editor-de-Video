@@ -3119,3 +3119,399 @@ a59fbd11	◇ crea un keyframe nella posizione del cursore; con i keyframe, modif
 ddf40d55	⚠ File multimediale rimosso
 150487bd	⧉  Clip composta
 c3b4ed57	Attendi il completamento dell’installazione…
+92c895fc	'{0}' non accetta il valore '{1}'.
+df4075eb	'{0}' non può essere maggiore di {1}.
+ef32c108	'{0}' non può essere minore di {1}.
+232b2700	'{0}' supera {1} caratteri.
+ed984fe6	'{0}' deve essere true o false.
+495a3fac	'{0}' deve essere un numero intero.
+213e7a71	'{0}' deve essere un numero.
+6b14eddb	--label={0} ({1})
+a08bd7e3	/languages/{0}
+3930cb29	L'API ha risposto {0}
+0054430c	L'API ha risposto {0}{1}{2}
+e65ee222	L'IA nel cloud è disattivata. Attivala in Impostazioni IA.
+e2c3884d	L'IA nel cloud è disattivata per impostazione predefinita. Quando è attiva, bisogna comunque abilitare ogni provider e registrare la sua chiave API; ogni invio richiede il proprio consenso.
+bfee8651	L'autorizzazione non vale per questo invio (file, modello o finalità sono cambiati).
+883ef802	La chiave non ha il permesso per questa operazione.
+369e99a2	La chiave è più lunga di quanto accetti il vault di Windows.
+357bb766	La fatturazione è gestita dal provider, sul tuo account API.
+25853481	La query dell'attività è arrivata senza stato.
+4dd1ff24	Il conto del provider non ha saldo o credito sufficiente.
+70092b6b	La generazione non è ancora stata completata dal provider.
+816014bf	L'integrazione con questo provider non è ancora stata convalidata.
+92041397	L'elenco dei modelli è arrivato in un formato inatteso.
+cc94bcf2	L'elenco del sito non è un JSON valido.
+e2ac64d6	L'elenco del sito è troppo grande.
+3785fa3e	A partire da una descrizione
+5b7554a6	La risposta di creazione non contiene taskId.
+4f35b27e	La risposta del provider ha superato il limite consentito.
+11ef09cc	La risposta del provider è più grande del limite consentito.
+546bda47	La risposta dell'upload non contiene un URL HTTPS.
+dc553edb	La risposta non è un messaggio di Claude.
+4e43a94e	La risposta è arrivata senza testo.
+49debbfe	La versione del catalogo è diversa da quella indicata dal sito.
+f8e2a096	La versione del catalogo deve essere positiva.
+10c64477	L'accesso '{0}' fa riferimento all'endpoint inesistente '{1}'.
+9f286cc7	L'accesso '{0}' fa riferimento al modello inesistente '{1}'.
+d05353f9	L'accesso '{0}' fa riferimento al profilo di prezzo inesistente '{1}'.
+6c260a70	L'accesso '{0}' fa riferimento al provider inesistente '{1}'.
+157a4cf4	L'accesso '{0}' è disponibile senza alcun endpoint convalidato.
+42d0e202	L'accesso '{0}' non ha l'identificativo del modello presso il provider.
+f73285d9	L'accesso '{0}' usa l'endpoint '{1}' di un altro provider.
+059a7359	Accessi (provider)
+4a0bbf55	Accessi del modello
+3d6ade08	Monitoraggio interrotto: il provider potrebbe completare e addebitare questa attività.
+6dad2eba	In attesa di consenso
+e1094657	In attesa di convalida
+ebd3492a	In attesa di convalida: non può ancora essere usato.
+f5d2e6bd	Non esiste ancora un adattatore convalidato per questo provider.
+744205e4	Anthropic
+f4d08e2c	Analisi
+5ede56da	Analisi di immagini
+d6ae8027	Analisi di video
+c5f2eebb	File vuoto o più grande del limite di invio.
+aa11c6c1	File che verranno inviati:
+a35acdfa	Gli abbonamenti ai prodotti, come ChatGPT Plus/Pro e Claude Pro, non danno accesso alle API di questi produttori.
+4236e3f5	Gli abbonamenti ai prodotti, come ChatGPT Plus/Pro e Claude Pro, non danno accesso alle API di questi produttori. Per usare l'API di un provider servono una chiave API e la fatturazione API propria del provider.
+7b0f259d	Aggiorna attività
+ca5839e3	Authorization
+21522dac	Avviso sui dati di prova
+29e63dcf	Avviso su abbonamenti e API
+a85ff21e	Azioni rapide
+3b58808c	Download del risultato in corso
+35e5a963	Bearer
+fe2af2c9	Bearer {0}
+e35a4672	Bloccare l'invio quando il prezzo è sconosciuto
+19635ac3	Blocca quando il prezzo è sconosciuto
+1d06c306	Cerca modello
+bc97134d	Cerca modello, funzione o descrizione…
+d80e7a7f	Registra la chiave API di questo provider.
+d89265a0	Percorso rifiutato: la destinazione deve essere un percorso relativo all'host fisso del provider.
+ae7238f2	Annullamento richiesto
+b8d47818	Annulla attività
+c55d0e91	Capacità da confrontare
+fc083cb9	Catalogo cloud con formato non valido.
+e62354e8	Catalogo dei modelli
+129ff407	Catalogo vuoto.
+d06a14a8	Catalogo di base del cloud assente dall'applicazione.
+be8251dd	Catalogo di base del cloud non valido:
+b3ec9753	Catalogo di base del cloud non valido: {0}
+8c7887d5	Centrale IA
+d1d22656	Chiave API
+64b0388b	Chiave API (conservata solo nel vault di sistema)
+cd19d24d	Chiave conservata nel vault di sistema.
+095f835f	Chiave non valida
+46a9564a	Chiave rimossa.
+da78b104	Vault delle credenziali di sistema disponibile: le chiavi API vengono conservate solo lì.
+0ebf03f3	Vault delle credenziali di sistema non disponibile: il cloud non può essere usato.
+57740cbd	Vault delle credenziali non disponibile
+688d206d	Incolla la chiave API
+f1c3a91b	Combinazione di parametri non valida: {0}.
+ff35cce5	Confronto
+e1896953	Confronto dei prezzi
+7444e37e	Connesso
+62234598	Impostazioni IA
+0a582aa3	Impostazioni salvate.
+3ec384dd	Query rifiutata: caratteri non validi.
+26335d9d	Consumo
+31e47f4b	Account di prova
+45823eaa	Cookie
+bbe3fa7c	Correggi i campi evidenziati.
+013c25b2	Crea immagine
+83cd3e69	Crea copione
+f2cd503f	Crea video
+728f2d70	Costo stimato
+a5607583	Costo stimato: sconosciuto.
+53488bc6	Costo stimato: {0} (approssimativo).
+eae2dbbb	Costo stimato: {0} (fino a {1}). L'addebito è fatto dal provider.
+9fda0511	Costo simulato
+b2a19c89	Dati di prova: modelli, provider e prezzi di questa schermata sono fittizi, e il provider è simulato (nulla viene inviato via internet).
+8c858b9c	Entro il limite mensile.
+36ae4aac	Deprecato
+20324fbd	Disattivato
+dc752353	Destinazione: {0}
+e784fee8	Inserisci la chiave API.
+23ca55d4	Modifica immagine (inpainting)
+d6f77958	In corso
+334646fd	Endpoint '{0}'
+71cfe60d	Endpoint sconosciuto nel catalogo.
+bb575bda	Inviato al provider
+3814037e	Inviato al provider {0}
+79c61d3b	Inviato al provider {0}.
+e1d12d1a	Invia
+ab66405e	Invia al provider
+0ca1e5c6	Inviare al provider IA?
+0a3e09ab	Invio al provider…
+ff5fe895	Scegli un accesso da simulare.
+c9be602b	Scegli un modello dall'elenco per vedere i dettagli.
+5a4bb82f	Questa operazione supererebbe il limite mensile ({0}).
+db1a5370	Questa simulazione supererebbe il limite mensile.
+4b7fa1ed	Stato del cloud
+a1b58dc5	Stato dell'attività sconosciuto nella risposta.
+77d4565c	Stato del provider
+f8f6a8cd	Stato incerto
+a2f0f6e8	Questo accesso è ancora in attesa di convalida e non può essere usato.
+39407106	Questo provider è disattivato.
+ec0eda49	Stimato
+b7377ae8	Stimato: {0} (fino a {1})
+71e50677	Stima: l'addebito è del provider e può variare fino al 20%.
+352ceec0	Stima il costo prima di inviare. In questa schermata non viene inviato nulla.
+5398bd5b	Studio di prova
+a2cccb06	Esecuzioni
+3fe92941	Produttore esempio
+d46c6f8b	Errore di connessione con il provider:
+20a8be42	Errore di connessione con il provider: {0}
+f39dd9ba	Chiudi avviso
+bdf62909	Filtro di capacità
+c17460bf	Filtro di categoria
+c9888e36	Filtro di provider
+f7aa793b	Finalità: {0}
+a4cdd8f2	Formato di catalogo {0} non supportato (atteso {1}).
+b6a01fa0	Modulo dell'endpoint
+65c1b579	Speso nel mese: {0} di {1}.
+4580261f	Speso nel mese: {0} di {1}. {2}
+23139230	Genera con {0}
+9b044ccf	Genera voce per il video
+c1909452	Generazione di immagini da testo (fittizia).
+06182647	Generazione di musica
+4d8cc309	Generazione di copioni
+0f11754f	Generazione di testo
+0a680a67	Generazione di video breve da testo o immagine (fittizia).
+82c52025	Salva chiave
+1186b532	Salva chiave API
+f0c1a96c	Abilita questo provider
+9792f479	Abilita provider
+ab619655	Cronologia dei consumi
+cc924de1	Host non valido: indica solo il nome dell'host.
+e0e2f563	L'IA locale (rimozione dello sfondo, sottotitoli, tracciamento…) gira solo su questo computer e non invia nulla via internet.
+c1627a41	IA locale e IA nel cloud
+2fc9e92c	L'IA nel cloud invia testo, immagini o estratti scelti a un provider, solo dopo il tuo consenso per ogni operazione, ed è addebitata dal provider.
+b466467a	Identificativo di provider non valido: '{0}'.
+a7a9eae8	Identificativo di attività non valido.
+350380cc	Identificativo di {0} non valido: '{1}'.
+ba56c4ad	Identificativo di {0} ripetuto: '{1}'.
+789c62cf	Immagine di prova 2
+5503992c	Immagine a immagine
+9acdf375	Immagine a video
+a4ae1801	Importante su abbonamenti e API
+7b864750	Non disponibile per ora
+2543ec57	Inserisci la chiave API.
+69609d8c	Inserisci un testo o un'immagine.
+792b709d	Elemento cloudCatalog non valido.
+61e6ca5b	Attiva l'IA nel cloud
+cd793513	Attiva l'IA nel cloud (chiave generale)
+d75d7995	Attiva o disattiva il cloud
+84c61d17	Limitato
+a8752096	Limite di utilizzo del provider raggiunto. Riprova più tardi.
+49d40b0e	Limite al giorno
+98261186	Limite al mese
+8a70dba0	Limite per operazione
+4f22a253	Limiti di costo
+fade927f	Cancella filtri
+798a4a8f	Il link di {0} deve essere un HTTPS assoluto.
+e00c4aa9	Prezzo minore
+46805822	Messaggio delle impostazioni
+8084f1ec	Messaggio delle attività
+d2b35cf5	Il modello '{0}' fa riferimento al produttore inesistente '{1}'.
+e84e2ca1	Modello e provider
+ba0c2101	Modello: {0}
+8fccd1a9	Modelli
+224a9822	Valuta non valida in '{0}/{1}'.
+8b3ae17e	Mostrati {0} di {1} modelli
+175c955e	Motivo del blocco
+673b38c0	Narrazione (TTS)
+997b0da0	Narrazione da testo (fittizia).
+f1726671	Nessun accesso convalidato con prezzo per questa capacità.
+b21fb7de	Nessun consumo registrato. Nulla è stato inviato al cloud.
+bcdcea8d	Nessun testo verrà inviato.
+444e6983	Nessuna chiave configurata.
+23cf8a4b	Nessuna chiave API configurata per questo provider.
+0f14856a	Nessuna immagine, video o audio verrà inviato.
+c5862625	Nessuna attività nel cloud. Le operazioni locali non compaiono qui.
+18332342	Cloud disattivato
+c406ff7a	Cloud disattivato per impostazione predefinita
+bc376aac	Cloud disattivato.
+372ac3fd	Cloud attivo
+05a4ec64	Cloud attivato.
+f55447e3	Non connesso
+cba38156	Non inviare
+a1ec942f	Impossibile consultare il sito ({0}). Il catalogo attuale resta in uso.
+d1b4ea55	Impossibile scrivere la chiave nel vault di Windows.
+eaf1d75d	Impossibile scrivere la chiave nel vault di sistema (Secret Service).
+abbc43fd	Impossibile avviare secret-tool.
+00aec450	Impossibile leggere la chiave dal vault di Windows.
+09885132	Impossibile rimuovere la chiave dal vault di Windows.
+f762119b	Il catalogo è scaduto.
+41b4038a	Il vault delle credenziali di sistema non è disponibile su questo computer. Senza di esso non è possibile conservare le chiavi API e il cloud non è disponibile; il resto dell'editor funziona normalmente.
+39507500	Il vault delle credenziali di sistema non è disponibile: il cloud non è disponibile.
+5dbfedfa	Il vault delle credenziali di sistema non è disponibile; l'IA nel cloud non può essere usata su questo computer.
+78aeffea	Il vault di sistema (Secret Service) non è disponibile.
+717e4b39	Il vault di sistema non è disponibile: la chiave non è stata salvata.
+00b749fa	Il vault di sistema non è disponibile; l'IA nel cloud non può essere usata.
+ae79c77a	Il costo stimato ({0}) supera il limite per operazione ({1}).
+5c5bb95b	Il download del risultato si è bloccato ed è stato interrotto.
+37b2b1fd	Il download del risultato è stato interrotto.
+5af3d810	Il download del risultato ha risposto {0}.
+b3fc23da	Il download è terminato prima della fine del file.
+2f39f39e	L'indirizzo del risultato non è tra gli host consentiti dal provider.
+8a213c49	L'invio è stato annullato.
+93d2fcb3	L'invio non è stato autorizzato.
+2e2e11fb	L'hash del catalogo scaricato non corrisponde a quello del sito.
+0fd09142	L'elemento cloudCatalog del sito non è conforme allo standard.
+d25714d6	Il modello ha rifiutato la richiesta.
+1dc2be97	Il parametro '{0}' non esiste in questo endpoint.
+47d2c7fe	Il parametro '{0}' è obbligatorio.
+f6ec37c1	Il prezzo di questo accesso è sconosciuto e l'invio è bloccato nelle Impostazioni IA.
+69baac55	Il prompt è obbligatorio.
+f39e5fb9	Il provider '{0}' è uscito dal catalogo.
+d5470717	Il provider non è disponibile al momento.
+f1330135	Il provider fittizio non genera file.
+7d150dd9	Il provider non ha accettato la richiesta.
+747fc3e7	Il provider non ha completato l'attività.
+57031923	Il provider non è riuscito a eseguire l'operazione.
+180b7445	Il provider non ha risposto in tempo.
+c1f54b27	Il provider ha rifiutato la chiave API.
+af78359d	Il provider ha risposto in un formato inatteso.
+8a0dba72	Il provider ha risposto {0}
+93608478	Il provider ha risposto {0}{1}
+a5bf5a51	Il provider ha tentato un reindirizzamento della richiesta; rifiutato per sicurezza.
+8cda7679	Il risultato ha superato il limite consentito durante il download.
+d837372f	Il risultato è vuoto.
+f915b7ac	Il risultato è più grande del limite consentito.
+b9217561	secret-tool non ha risposto.
+c6e9fc3f	Il sito non ha ancora pubblicato un catalogo del cloud.
+c28c61c0	Il sito ha risposto {0} durante il download del catalogo.
+12abed8f	Il sito ha risposto {0}.
+c08e3f68	La dimensione del catalogo scaricato non corrisponde a quella indicata dal sito.
+121ff34e	L'upload è stato rifiutato dal provider.
+1b8d52ae	Ordina per
+a12a342d	Ordina per:
+460dd15b	Budget mensile
+16cff640	Per usare l'API di un provider servono una chiave API e la fatturazione API propria del provider.
+ab91f8c2	Parametri
+c1238389	I parametri non sono compatibili con l'endpoint.
+cb19bf9d	Richiesta di un altro provider.
+ff5cedbd	Il profilo di prezzo '{0}' ripete la metrica '{1}'.
+4eec18dc	Al giorno (US$)
+e2459212	Al mese (US$)
+3fb08f26	Per operazione (US$)
+968c386a	Per {0}
+915370b0	Il prezzo '{0}/{1}' è passato da {2} {3} a {4} {5}.
+c789a7a7	Prezzo (maggiore)
+435c0441	Prezzo (minore)
+33184b37	Prezzo sconosciuto
+d8545532	Prezzo sconosciuto per questo accesso.
+3a2c31c7	Prezzo sconosciuto: impossibile stimare.
+98819541	Prezzo negativo in '{0}/{1}'.
+548dd4ab	Prezzo senza unità in '{0}/{1}'.
+c7c8ae43	Prezzi per unità
+2f22343a	Privacy del provider: {0}
+0ad03e98	Elaborato localmente
+fb8da11a	Pronto per l'uso.
+07f24ce4	Provider
+ed477c70	Provider Alfa (fittizio)
+864a9fc6	Provider Beta (fittizio)
+0ade09ef	Provider Gamma (fittizio)
+24f734cc	Provider non valido.
+20b635eb	Provider ripetuto: '{0}'.
+dd6378cf	Provider
+622d10e8	Provider, modelli, prezzi e consumi. L'IA locale non invia nulla; il cloud solo con il tuo consenso.
+917b54f0	Quantità
+f214e93d	Numero di modelli
+d7dbc9c5	Bozza
+4208112a	Funzionalità (capacità)
+0568e96c	Reindirizzamento rifiutato nel download.
+5b455ade	Rimuovi chiave
+9eba8e04	Rimuovi chiave API
+0000ab42	Segnalato
+9efd4e52	La risposta del provider non è un JSON.
+a5175a8f	Risposta del provider senza il campo code.
+1c45d339	Risultato dell'invio
+dd53c5b0	Risultato non trovato (l'invio sincrono non sopravvive al riavvio).
+65c0b06b	Risultato non trovato.
+a07b55d1	Conservazione e uso per l'addestramento: sconosciuti. Consulta l'informativa sulla privacy del provider.
+f32babc7	Copioni e analisi di testo (fittizi).
+b80d38ac	Copioni e testi per la narrazione
+deeb347b	Salva impostazioni IA
+a863b400	Nessuna connessione internet.
+635ea02a	Nessuna connessione internet. Nulla è stato addebitato; l'editor continua a funzionare.
+b21ee87b	Nessun limite mensile definito (Impostazioni IA).
+67e232c2	Nessuna risposta dal provider. Verifica la connessione.
+ecd1fae1	Non supportato
+0201659b	Verrà inviato il testo che hai scritto (prompt).
+c1509b8b	Sezioni della Centrale IA
+3e9a275a	Simulatore di costi
+bd2d2d14	Si confrontano solo i prezzi nella stessa unità di fatturazione (al secondo, per immagine, per mille token…). I prezzi sono stime; l'addebito è del provider.
+5415931a	Attività annullata presso il provider.
+1d99c39f	Attività completata senza resultJson.
+4b2b8ace	Attività
+8a1bd5d3	Attività nel cloud
+36c1ea90	Termini del provider: {0}
+c8c226dd	Testo / Copione
+ed890a89	Testo esempio
+3374749d	Testo in immagine
+bbd0e2ac	Testo in voce (TTS)
+45ecc58a	Testo in video
+0667c53c	Tipo di file non accettato per l'invio.
+1c3f0a05	Totale del mese
+516dcb43	Totale del mese:
+d3e7939b	Totale per provider
+f367b281	US$
+4a28db30	Utilizzo del budget mensile
+ead4bc3b	Convalida in corso
+e9431da6	Valori stimati prima dell'invio e, quando il provider li comunica, riportati dopo. Non includono i tuoi contenuti.
+b18f38c9	Vedi provider
+af572a43	La versione {0} è precedente a quella già in uso ({1}).
+36664e82	Panoramica
+2c19e61b	Non hai autorizzato l'invio. Nulla è stato inviato al provider.
+2b05d616	Torna all'editor
+e7e72659	Voce di prova
+c555d98e	Voce in testo
+94a3332a	Video esempio 1
+faedeebd	Video in video
+e54b74eb	[REDACTED]
+2f69b4a7	[^A-Za-z0-9._-]
+08923978	a partire da {0}/{1}
+244767a2	accesso '{0}'
+f3396edd	fino a {0} caratteri
+e71bc15d	claude-{0}.txt
+9cc3f818	produttore '{0}'
+4eb93a96	fake-{0}-{1}
+6c4cfe82	http-{0}
+5a31c4cd	ID di un file del progetto ({0}), inviato solo dopo il consenso
+74a9dd4d	kie-{0}{1}
+1e160302	limit=1
+dcdc32f9	max_tokens fuori dall'intervallo consentito.
+20edc23d	migliaia di caratteri
+1c94a834	migliaia di token
+43253d5d	msg_{0}
+20f3d1c7	profilo di prezzo
+c052ba97	prezzo '{0}/{1}'
+3c90071b	provider '{0}'
+4d4e6838	resultJson senza resultUrls utilizzabili.
+78a9e5b7	taskId=
+67cf8de9	taskId={0}
+74df46b3	text/plain; charset=utf-8
+7aacdd69	{0} (stimato)
+b99cf319	{0} (riportato)
+84b7c07a	{0} (senza limite mensile)
+1dc3d84c	da {0} a {1}
+3cc3addf	{0} fa riferimento al modello inesistente '{1}'.
+2243ce0d	{0} fa riferimento al provider inesistente '{1}'.
+92f7da5a	{0} di {1}
+5f2300e9	{0} di {1} provider connessi · {2} accessi pronti
+8bac6246	{0} dichiara '{1}' disponibile senza essere convalidato.
+6d3f624f	{0} per {1}
+94a2d44b	{0} ripete la capacità '{1}'.
+2cfe167e	{0} ripete il parametro '{1}'.
+d75c989a	{0} ha un percorso non valido: usa un percorso relativo che inizi con '/', senza host, schema né '..'.
+09d1ee0f	{0} ha un codice di capacità non valido '{1}'.
+8994673a	{0} ha un metodo HTTP non valido '{1}'.
+35b81d78	{0} {1} × {2}.
+af744d2f	{0}.exemplo.invalid
+20a6c584	{0}: il parametro '{1}' ha un minimo maggiore del massimo.
+676c8468	{0}: il parametro '{1}' è una scelta senza opzioni.
+2fb27f82	{0}: un vincolo fa riferimento al parametro inesistente '{1}'.
+4050a37e	Audio / Voce
+80ae94cc	× esecuzioni:

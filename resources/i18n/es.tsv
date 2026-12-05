@@ -2580,3 +2580,399 @@ fefaf00d	{0} idioma(s) disponible(s) en el sitio.
 7986371f	{0} instalado.
 422de1b1	{0} quitado.
 c3b4ed57	Espere a que termine la instalación…
+92c895fc	'{0}' no acepta el valor '{1}'.
+df4075eb	'{0}' no puede ser mayor que {1}.
+ef32c108	'{0}' no puede ser menor que {1}.
+232b2700	'{0}' supera los {1} caracteres.
+ed984fe6	'{0}' debe ser true o false.
+495a3fac	'{0}' debe ser un número entero.
+213e7a71	'{0}' debe ser un número.
+6b14eddb	--label={0} ({1})
+a08bd7e3	/languages/{0}
+3930cb29	La API respondió {0}
+0054430c	La API respondió {0}{1}{2}
+e65ee222	La IA en la nube está desactivada. Actívela en Configuración de IA.
+e2c3884d	La IA en la nube viene desactivada. Una vez activada, aún hay que habilitar cada proveedor y registrar su clave de API; cada envío pide su consentimiento.
+bfee8651	La autorización no sirve para este envío (los archivos, el modelo o la finalidad cambiaron).
+883ef802	La clave no tiene permiso para esta operación.
+369e99a2	La clave es más grande de lo que admite el almacén de credenciales de Windows.
+357bb766	El cobro lo realiza el proveedor, en su cuenta de API.
+25853481	La consulta de la tarea llegó sin estado.
+4dd1ff24	La cuenta del proveedor no tiene saldo o crédito suficiente.
+70092b6b	La generación todavía no se completó en el proveedor.
+816014bf	La integración con este proveedor todavía no fue validada.
+92041397	La lista de modelos llegó en un formato inesperado.
+cc94bcf2	La lista del sitio no es un JSON válido.
+e2ac64d6	La lista del sitio es demasiado grande.
+3785fa3e	A partir de una descripción
+5b7554a6	La respuesta de creación no trajo taskId.
+4f35b27e	La respuesta del proveedor superó el límite permitido.
+11ef09cc	La respuesta del proveedor es mayor que el límite permitido.
+546bda47	La respuesta de la subida no trajo una URL HTTPS.
+dc553edb	La respuesta no es un mensaje de Claude.
+4e43a94e	La respuesta llegó sin texto.
+49debbfe	La versión del catálogo difiere de la informada por el sitio.
+f8e2a096	La versión del catálogo debe ser positiva.
+10c64477	El acceso '{0}' cita el endpoint inexistente '{1}'.
+9f286cc7	El acceso '{0}' cita el modelo inexistente '{1}'.
+d05353f9	El acceso '{0}' cita el perfil de precio inexistente '{1}'.
+6c260a70	El acceso '{0}' cita el proveedor inexistente '{1}'.
+157a4cf4	El acceso '{0}' está disponible sin ningún endpoint validado.
+42d0e202	El acceso '{0}' no tiene identificador del modelo en el proveedor.
+f73285d9	El acceso '{0}' usa el endpoint '{1}' de otro proveedor.
+059a7359	Accesos (proveedores)
+4a0bbf55	Accesos del modelo
+3d6ade08	Seguimiento interrumpido: el proveedor puede completar y cobrar esta tarea.
+6dad2eba	Esperando consentimiento
+e1094657	Esperando validación
+ebd3492a	Esperando validación: todavía no puede usarse.
+f5d2e6bd	Todavía no hay adaptador validado para este proveedor.
+744205e4	Anthropic
+f4d08e2c	Análisis
+5ede56da	Análisis de imagen
+d6ae8027	Análisis de video
+c5f2eebb	Archivo vacío o mayor que el límite de envío.
+aa11c6c1	Archivos que se enviarán:
+a35acdfa	Las suscripciones de productos como ChatGPT Plus/Pro y Claude Pro no dan acceso a las APIs de esos fabricantes.
+4236e3f5	Las suscripciones de productos como ChatGPT Plus/Pro y Claude Pro no dan acceso a las APIs de esos fabricantes. Para usar la API de un proveedor se necesita una clave de API y la facturación propia de API del proveedor.
+7b0f259d	Actualizar tareas
+ca5839e3	Authorization
+21522dac	Aviso de datos de prueba
+29e63dcf	Aviso sobre suscripciones y APIs
+a85ff21e	Acciones rápidas
+3b58808c	Descargando resultado
+35e5a963	Bearer
+fe2af2c9	Bearer {0}
+e35a4672	Bloquear el envío cuando el precio sea desconocido
+19635ac3	Bloquear cuando el precio sea desconocido
+1d06c306	Buscar modelo
+bc97134d	Buscar modelo, recurso o descripción…
+d80e7a7f	Registre la clave de API de este proveedor.
+d89265a0	Ruta rechazada: el destino debe ser una ruta relativa al host fijo del proveedor.
+ae7238f2	Cancelación solicitada
+b8d47818	Cancelar tarea
+c55d0e91	Capacidad a comparar
+fc083cb9	Catálogo de la nube con formato inválido.
+e62354e8	Catálogo de modelos
+129ff407	Catálogo vacío.
+d06a14a8	Catálogo base de la nube ausente en la aplicación.
+be8251dd	Catálogo base de la nube inválido:
+b3ec9753	Catálogo base de la nube inválido: {0}
+8c7887d5	Central de IA
+d1d22656	Clave de API
+64b0388b	Clave de API (guardada solo en el almacén del sistema)
+cd19d24d	Clave guardada en el almacén del sistema.
+095f835f	Clave inválida
+46a9564a	Clave eliminada.
+da78b104	Almacén de credenciales del sistema disponible: las claves de API se guardan solo allí.
+0ebf03f3	Almacén de credenciales del sistema no disponible: la nube no puede usarse.
+57740cbd	Almacén de credenciales no disponible
+688d206d	Pegue la clave de API
+f1c3a91b	Combinación inválida de parámetros: {0}.
+ff35cce5	Comparador
+e1896953	Comparador de precios
+7444e37e	Conectado
+62234598	Configuración de IA
+0a582aa3	Configuración guardada.
+3ec384dd	Consulta rechazada: caracteres inválidos.
+26335d9d	Consumo
+31e47f4b	Cuenta de prueba
+45823eaa	Cookie
+bbe3fa7c	Corrija los campos destacados.
+013c25b2	Crear imagen
+83cd3e69	Crear guion
+f2cd503f	Crear video
+728f2d70	Costo estimado
+a5607583	Costo estimado: desconocido.
+53488bc6	Costo estimado: {0} (aproximado).
+eae2dbbb	Costo estimado: {0} (hasta {1}). El cobro lo realiza el proveedor.
+9fda0511	Costo simulado
+b2a19c89	Datos de prueba: los modelos, proveedores y precios de esta pantalla son ficticios, y el proveedor es simulado (nada se envía por internet).
+8c858b9c	Dentro del límite mensual.
+36ae4aac	Descontinuado
+20324fbd	Desactivado
+dc752353	Destino: {0}
+e784fee8	Escriba la clave de API.
+23ca55d4	Edición de imagen (inpainting)
+d6f77958	En curso
+334646fd	Endpoint '{0}'
+71cfe60d	Endpoint desconocido en el catálogo.
+bb575bda	Enviada al proveedor
+3814037e	Enviado al proveedor {0}
+79c61d3b	Enviado al proveedor {0}.
+e1d12d1a	Enviar
+ab66405e	Enviar al proveedor
+0ca1e5c6	¿Enviar al proveedor de IA?
+0a3e09ab	Enviando al proveedor…
+ff5fe895	Elija un acceso para simular.
+c9be602b	Elija un modelo de la lista para ver los detalles.
+5a4bb82f	Esta operación superaría el límite mensual ({0}).
+db1a5370	Esta simulación superaría el límite mensual.
+4b7fa1ed	Estado de la nube
+a1b58dc5	Estado de tarea desconocido en la respuesta.
+77d4565c	Estado del proveedor
+f8f6a8cd	Estado incierto
+a2f0f6e8	Este acceso todavía está esperando validación y no puede usarse.
+39407106	Este proveedor está desactivado.
+ec0eda49	Estimado
+b7377ae8	Estimado: {0} (hasta {1})
+71e50677	Estimación: el cobro lo realiza el proveedor y puede variar hasta un 20%.
+352ceec0	Estime el costo antes de enviar. Nada se envía en esta pantalla.
+5398bd5b	Estudio de prueba
+a2cccb06	Ejecuciones
+3fe92941	Fabricante Ejemplo
+d46c6f8b	Falla de conexión con el proveedor:
+20a8be42	Falla de conexión con el proveedor: {0}
+f39dd9ba	Cerrar aviso
+bdf62909	Filtro de capacidad
+c17460bf	Filtro de categoría
+c9888e36	Filtro de proveedor
+f7aa793b	Finalidad: {0}
+a4cdd8f2	El formato de catálogo {0} no es compatible (se esperaba {1}).
+b6a01fa0	Formulario del endpoint
+65c1b579	Gasto del mes: {0} de {1}.
+4580261f	Gasto del mes: {0} de {1}. {2}
+23139230	Generar con {0}
+9b044ccf	Generar voz para el video
+c1909452	Generación de imágenes a partir de texto (ficticio).
+06182647	Generación de música
+4d8cc309	Generación de guiones
+0f11754f	Generación de texto
+0a680a67	Generación de video corto a partir de texto o imagen (ficticio).
+82c52025	Guardar clave
+1186b532	Guardar clave de API
+f0c1a96c	Habilitar este proveedor
+9792f479	Habilitar proveedor
+ab619655	Historial de consumo
+cc924de1	Host inválido: informe solo el nombre del host.
+e0e2f563	La IA local (quitar fondo, subtítulos, seguimiento…) funciona solo en este equipo y no envía nada por internet.
+c1627a41	IA local e IA en la nube
+2fc9e92c	La IA en la nube envía el texto, las imágenes o los fragmentos elegidos a un proveedor, solo después de su consentimiento en cada operación, y el cobro lo realiza el proveedor.
+b466467a	Id de proveedor inválido: '{0}'.
+a7a9eae8	Identificador de tarea inválido.
+350380cc	Identificador de {0} inválido: '{1}'.
+ba56c4ad	Identificador de {0} repetido: '{1}'.
+789c62cf	Imagen de prueba 2
+5503992c	Imagen a imagen
+9acdf375	Imagen a video
+a4ae1801	Importante sobre suscripciones y APIs
+7b864750	No disponible por ahora
+2543ec57	Informe la clave de API.
+69609d8c	Escriba un texto o cargue una imagen.
+792b709d	Elemento cloudCatalog inválido.
+61e6ca5b	Activar la IA en la nube
+cd793513	Activar la IA en la nube (clave general)
+d75d7995	Activar o desactivar la nube
+84c61d17	Limitado
+a8752096	Se alcanzó el límite de uso del proveedor. Intente de nuevo más tarde.
+49d40b0e	Límite por día
+98261186	Límite por mes
+8a70dba0	Límite por operación
+4f22a253	Límites de costo
+fade927f	Limpiar filtros
+798a4a8f	El enlace de {0} debe ser HTTPS absoluto.
+e00c4aa9	Menor precio
+46805822	Mensaje de la configuración
+8084f1ec	Mensaje de las tareas
+d2b35cf5	El modelo '{0}' cita el fabricante inexistente '{1}'.
+e84e2ca1	Modelo y proveedor
+ba0c2101	Modelo: {0}
+8fccd1a9	Modelos
+224a9822	Moneda inválida en '{0}/{1}'.
+8b3ae17e	Mostrando {0} de {1} modelos
+175c955e	Motivo del bloqueo
+673b38c0	Narración (TTS)
+997b0da0	Narración a partir de texto (ficticio).
+f1726671	Ningún acceso validado con precio para esta capacidad.
+b21fb7de	Ningún consumo registrado. Nada se envió a la nube.
+bcdcea8d	No se enviará ningún texto.
+444e6983	Ninguna clave configurada.
+23cf8a4b	Ninguna clave de API configurada para este proveedor.
+0f14856a	No se enviará ninguna imagen, video ni audio.
+c5862625	Ninguna tarea en la nube. Las operaciones locales no aparecen aquí.
+18332342	Nube desactivada
+c406ff7a	Nube desactivada por defecto
+bc376aac	Nube desactivada.
+372ac3fd	Nube activada
+05a4ec64	Nube activada.
+f55447e3	No conectado
+cba38156	No enviar
+a1ec942f	No fue posible consultar el sitio ({0}). El catálogo actual sigue en uso.
+d1b4ea55	No fue posible guardar la clave en el almacén de Windows.
+eaf1d75d	No fue posible guardar la clave en el almacén del sistema (Secret Service).
+abbc43fd	No fue posible iniciar secret-tool.
+00aec450	No fue posible leer la clave del almacén de Windows.
+09885132	No fue posible eliminar la clave del almacén de Windows.
+f762119b	El catálogo está vencido.
+41b4038a	El almacén de credenciales del sistema no está disponible en este equipo. Sin él no es posible guardar claves de API y la nube queda no disponible; el resto del editor funciona normalmente.
+39507500	El almacén de credenciales del sistema no está disponible: la nube queda no disponible.
+5dbfedfa	El almacén de credenciales del sistema no está disponible; la IA en la nube no puede usarse en este equipo.
+78aeffea	El almacén del sistema (Secret Service) no está disponible.
+717e4b39	El almacén del sistema no está disponible: la clave no fue guardada.
+00b749fa	El almacén del sistema no está disponible; la IA en la nube no puede usarse.
+ae79c77a	El costo estimado ({0}) supera el límite por operación ({1}).
+5c5bb95b	La descarga del resultado se detuvo y fue interrumpida.
+37b2b1fd	La descarga del resultado fue interrumpida.
+5af3d810	La descarga del resultado respondió {0}.
+b3fc23da	La descarga terminó antes del final del archivo.
+2f39f39e	La dirección del resultado no está entre los hosts permitidos del proveedor.
+8a213c49	El envío fue cancelado.
+93d2fcb3	El envío no fue autorizado.
+2e2e11fb	El hash del catálogo descargado no coincide con el del sitio.
+0fd09142	El elemento cloudCatalog del sitio está fuera del estándar.
+d25714d6	El modelo rechazó la solicitud.
+1dc2be97	El parámetro '{0}' no existe en este endpoint.
+47d2c7fe	El parámetro '{0}' es obligatorio.
+f6ec37c1	El precio de este acceso es desconocido y el envío está bloqueado en la Configuración de IA.
+69baac55	El prompt es obligatorio.
+f39e5fb9	El proveedor '{0}' salió del catálogo.
+d5470717	El proveedor no está disponible en este momento.
+f1330135	El proveedor falso no genera archivos.
+7d150dd9	El proveedor no aceptó la solicitud.
+747fc3e7	El proveedor no completó la tarea.
+57031923	El proveedor no pudo atender la operación.
+180b7445	El proveedor no respondió a tiempo.
+c1f54b27	El proveedor rechazó la clave de API.
+af78359d	El proveedor respondió en un formato inesperado.
+8a0dba72	El proveedor respondió {0}
+93608478	El proveedor respondió {0}{1}
+a5bf5a51	El proveedor intentó redirigir la solicitud; rechazado por seguridad.
+8cda7679	El resultado superó el límite permitido durante la descarga.
+d837372f	El resultado llegó vacío.
+f915b7ac	El resultado es mayor que el límite permitido.
+b9217561	secret-tool no respondió.
+c6e9fc3f	El sitio todavía no publicó catálogo de la nube.
+c28c61c0	El sitio respondió {0} al descargar el catálogo.
+12abed8f	El sitio respondió {0}.
+c08e3f68	El tamaño del catálogo descargado difiere del informado por el sitio.
+121ff34e	La subida fue rechazada por el proveedor.
+1b8d52ae	Ordenar por
+a12a342d	Ordenar por:
+460dd15b	Presupuesto mensual
+16cff640	Para usar la API de un proveedor se necesita una clave de API y la facturación propia de API del proveedor.
+ab91f8c2	Parámetros
+c1238389	Los parámetros no cumplen el endpoint.
+cb19bf9d	Pedido de otro proveedor.
+ff5cedbd	El perfil de precio '{0}' repite la métrica '{1}'.
+4eec18dc	Por día (US$)
+e2459212	Por mes (US$)
+3fb08f26	Por operación (US$)
+968c386a	Por {0}
+915370b0	El precio '{0}/{1}' cambió de {2} {3} a {4} {5}.
+c789a7a7	Precio (mayor)
+435c0441	Precio (menor)
+33184b37	Precio desconocido
+d8545532	Precio desconocido para este acceso.
+3a2c31c7	Precio desconocido: no es posible estimar.
+98819541	Precio negativo en '{0}/{1}'.
+548dd4ab	Precio sin unidad en '{0}/{1}'.
+c7c8ae43	Precios por unidad
+2f22343a	Privacidad del proveedor: {0}
+0ad03e98	Procesado localmente
+fb8da11a	Listo para usar.
+07f24ce4	Proveedor
+ed477c70	Proveedor Alfa (ficticio)
+864a9fc6	Proveedor Beta (ficticio)
+0ade09ef	Proveedor Gama (ficticio)
+24f734cc	Proveedor inválido.
+20b635eb	Proveedor repetido: '{0}'.
+dd6378cf	Proveedores
+622d10e8	Proveedores, modelos, precios y consumo. La IA local no envía nada; la nube solo con su consentimiento.
+917b54f0	Cantidad
+f214e93d	Cantidad de modelos
+d7dbc9c5	Borrador
+4208112a	Recursos (capacidades)
+0568e96c	Redirección rechazada en la descarga.
+5b455ade	Quitar clave
+9eba8e04	Quitar clave de API
+0000ab42	Reportado
+9efd4e52	La respuesta del proveedor no es JSON.
+a5175a8f	La respuesta del proveedor no tiene el campo code.
+1c45d339	Resultado del envío
+dd53c5b0	Resultado no encontrado (el envío sincrónico no sobrevive a un reinicio).
+65c0b06b	Resultado no encontrado.
+a07b55d1	Retención y uso para entrenamiento: desconocidos. Consulte la política de privacidad del proveedor.
+f32babc7	Guiones y análisis de texto (ficticio).
+b80d38ac	Guiones y textos para narración
+deeb347b	Guardar configuración de IA
+a863b400	Sin conexión a internet.
+635ea02a	Sin conexión a internet. Nada fue cobrado; el editor sigue funcionando.
+b21ee87b	Sin límite mensual definido (Configuración de IA).
+67e232c2	Sin respuesta del proveedor. Verifique la conexión.
+ecd1fae1	Sin soporte
+0201659b	Se enviará el texto que usted escribió (prompt).
+c1509b8b	Secciones de la Central de IA
+3e9a275a	Simulador de costos
+bd2d2d14	Solo se comparan precios en la misma unidad de cobro (por segundo, por imagen, por mil tokens…). Los precios son estimaciones; el cobro lo realiza el proveedor.
+5415931a	Tarea cancelada en el proveedor.
+1d99c39f	Tarea completada sin resultJson.
+4b2b8ace	Tareas
+8a1bd5d3	Tareas en la nube
+36c1ea90	Términos del proveedor: {0}
+c8c226dd	Texto / Guion
+ed890a89	Texto de ejemplo
+3374749d	Texto a imagen
+bbd0e2ac	Texto a voz (TTS)
+45ecc58a	Texto a video
+0667c53c	Tipo de archivo no admitido para el envío.
+1c3f0a05	Total del mes
+516dcb43	Total del mes:
+d3e7939b	Total por proveedor
+f367b281	US$
+4a28db30	Uso del presupuesto mensual
+ead4bc3b	Validando
+e9431da6	Valores estimados antes del envío y, cuando el proveedor lo informa, reportados después. No incluyen su contenido.
+b18f38c9	Ver proveedores
+af572a43	La versión {0} es anterior a la que ya está en uso ({1}).
+36664e82	Vista general
+2c19e61b	Usted no autorizó el envío. Nada fue enviado al proveedor.
+2b05d616	Volver al editor
+e7e72659	Voz de prueba
+c555d98e	Voz a texto
+94a3332a	Video de ejemplo 1
+faedeebd	Video a video
+e54b74eb	[REDACTED]
+2f69b4a7	[^A-Za-z0-9._-]
+08923978	a partir de {0}/{1}
+244767a2	acceso '{0}'
+f3396edd	hasta {0} caracteres
+e71bc15d	claude-{0}.txt
+9cc3f818	fabricante '{0}'
+4eb93a96	fake-{0}-{1}
+6c4cfe82	http-{0}
+5a31c4cd	id de un archivo del proyecto ({0}), enviado solo después del consentimiento
+74a9dd4d	kie-{0}{1}
+1e160302	limit=1
+dcdc32f9	max_tokens fuera del intervalo permitido.
+20edc23d	mil caracteres
+1c94a834	mil tokens
+43253d5d	msg_{0}
+20f3d1c7	perfil de precio
+c052ba97	precio '{0}/{1}'
+3c90071b	proveedor '{0}'
+4d4e6838	resultJson sin resultUrls utilizables.
+78a9e5b7	taskId=
+67cf8de9	taskId={0}
+74df46b3	text/plain; charset=utf-8
+7aacdd69	{0} (estimado)
+b99cf319	{0} (reportado)
+84b7c07a	{0} (sin límite mensual)
+1dc3d84c	{0} a {1}
+3cc3addf	{0} cita el modelo inexistente '{1}'.
+2243ce0d	{0} cita el proveedor inexistente '{1}'.
+92f7da5a	{0} de {1}
+5f2300e9	{0} de {1} proveedores conectados · {2} accesos listos
+8bac6246	{0} declara '{1}' disponible sin estar validado.
+6d3f624f	{0} por {1}
+94a2d44b	{0} repite la capacidad '{1}'.
+2cfe167e	{0} repite el parámetro '{1}'.
+d75c989a	{0} tiene una ruta inválida: use una ruta relativa que comience con '/', sin host, esquema ni '..'.
+09d1ee0f	{0} tiene código de capacidad inválido '{1}'.
+8994673a	{0} tiene método HTTP inválido '{1}'.
+35b81d78	{0} {1} × {2}.
+af744d2f	{0}.ejemplo.invalid
+20a6c584	{0}: el parámetro '{1}' tiene un mínimo mayor que el máximo.
+676c8468	{0}: el parámetro '{1}' es una elección sin opciones.
+2fb27f82	{0}: una restricción cita el parámetro inexistente '{1}'.
+4050a37e	Audio / Voz
+80ae94cc	× ejecuciones:

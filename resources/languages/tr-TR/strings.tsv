@@ -3121,3 +3121,399 @@ a59fbd11	◇ imleç anında bir anahtar kare oluşturur; anahtar karelerle değe
 65e573ea	☰ Ayarlama katmanı
 ddf40d55	⚠ Medya kaldırıldı
 150487bd	⧉  Bileşik klip
+92c895fc	'{0}' değeri '{1}' kabul etmiyor.
+df4075eb	'{0}' {1} değerinden büyük olamaz.
+ef32c108	'{0}' {1} değerinden küçük olamaz.
+232b2700	'{0}' {1} karakteri aşıyor.
+ed984fe6	'{0}' true veya false olmalıdır.
+495a3fac	'{0}' bir tam sayı olmalıdır.
+213e7a71	'{0}' bir sayı olmalıdır.
+6b14eddb	--label={0} ({1})
+a08bd7e3	/languages/{0}
+3930cb29	API {0} yanıtı verdi
+0054430c	API {0}{1}{2} yanıtı verdi
+e65ee222	Bulut YZ kapalı. Yapay zekâ ayarlarından açın.
+e2c3884d	Bulut YZ varsayılan olarak kapalı gelir. Açıldıktan sonra da her sağlayıcının etkinleştirilmesi ve API anahtarının kaydedilmesi gerekir; her gönderim kendi onayını ister.
+bfee8651	Bu yetki bu gönderim için geçerli değil (dosyalar, model veya amaç değişti).
+883ef802	Anahtarın bu işlem için yetkisi yok.
+369e99a2	Anahtar, Windows kasasının kabul ettiğinden büyük.
+357bb766	Ücretlendirme sağlayıcı tarafından, kendi API hesabınızda yapılır.
+25853481	Görevin sorgusu durum bilgisi olmadan geldi.
+4dd1ff24	Sağlayıcı hesabında yeterli bakiye veya kredi yok.
+70092b6b	Üretim henüz sağlayıcıda tamamlanmadı.
+816014bf	Bu sağlayıcıyla entegrasyon henüz doğrulanmadı.
+92041397	Model listesi beklenmeyen biçimde geldi.
+cc94bcf2	Sitedeki liste geçerli bir JSON değil.
+e2ac64d6	Sitedeki liste çok büyük.
+3785fa3e	Bir açıklamadan
+5b7554a6	Oluşturma yanıtında taskId yok.
+4f35b27e	Sağlayıcının yanıtı izin verilen sınırı aştı.
+11ef09cc	Sağlayıcının yanıtı izin verilen sınırdan büyük.
+546bda47	Yükleme yanıtında HTTPS adresi yok.
+dc553edb	Yanıt bir Claude mesajı değil.
+4e43a94e	Yanıt metin içermeden geldi.
+49debbfe	Katalog sürümü sitede bildirilenden farklı.
+f8e2a096	Katalog sürümü pozitif olmalıdır.
+10c64477	Erişim '{0}' var olmayan uç noktayı '{1}' belirtiyor.
+9f286cc7	Erişim '{0}' var olmayan modeli '{1}' belirtiyor.
+d05353f9	Erişim '{0}' var olmayan fiyat profilini '{1}' belirtiyor.
+6c260a70	Erişim '{0}' var olmayan sağlayıcıyı '{1}' belirtiyor.
+157a4cf4	Erişim '{0}' doğrulanmış bir uç nokta olmadan kullanılabilir durumda.
+42d0e202	Erişim '{0}' sağlayıcıda model tanımlayıcısı olmadan.
+f73285d9	Erişim '{0}' başka bir sağlayıcının uç noktasını ('{1}') kullanıyor.
+059a7359	Erişimler (sağlayıcılar)
+4a0bbf55	Model erişimleri
+3d6ade08	Takip kesildi: sağlayıcı bu görevi tamamlayıp ücretlendirebilir.
+6dad2eba	Onay bekleniyor
+e1094657	Doğrulama bekleniyor
+ebd3492a	Doğrulama bekleniyor: henüz kullanılamaz.
+f5d2e6bd	Bu sağlayıcı için henüz doğrulanmış bir bağdaştırıcı yok.
+744205e4	Anthropic
+f4d08e2c	Analiz
+5ede56da	Görüntü analizi
+d6ae8027	Video analizi
+c5f2eebb	Dosya boş veya gönderim sınırından büyük.
+aa11c6c1	Gönderilecek dosyalar:
+a35acdfa	ChatGPT Plus/Pro ve Claude Pro gibi ürün abonelikleri bu üreticilerin API'lerine erişim sağlamaz.
+4236e3f5	ChatGPT Plus/Pro ve Claude Pro gibi ürün abonelikleri bu üreticilerin API'lerine erişim sağlamaz. Bir sağlayıcının API'sini kullanmak için API anahtarı ve sağlayıcının kendi API faturalandırması gerekir.
+7b0f259d	Görevleri güncelle
+ca5839e3	Authorization
+21522dac	Test verisi uyarısı
+29e63dcf	Abonelikler ve API'ler hakkında uyarı
+a85ff21e	Hızlı eylemler
+3b58808c	Sonuç indiriliyor
+35e5a963	Bearer
+fe2af2c9	Bearer {0}
+e35a4672	Fiyat bilinmediğinde gönderimi engelle
+19635ac3	Fiyat bilinmediğinde engelle
+1d06c306	Model ara
+bc97134d	Model, kaynak veya açıklama ara…
+d80e7a7f	Bu sağlayıcının API anahtarını kaydedin.
+d89265a0	Yol reddedildi: hedef, sağlayıcının sabit sunucusuna göre göreli bir yol olmalıdır.
+ae7238f2	İptal istendi
+b8d47818	Görevi iptal et
+c55d0e91	Karşılaştırılacak yetenek
+fc083cb9	Bulut kataloğunun biçimi geçersiz.
+e62354e8	Model kataloğu
+129ff407	Katalog boş.
+d06a14a8	Bulut temel kataloğu uygulamada yok.
+be8251dd	Bulut temel kataloğu geçersiz:
+b3ec9753	Bulut temel kataloğu geçersiz: {0}
+8c7887d5	YZ Merkezi
+d1d22656	API anahtarı
+64b0388b	API anahtarı (yalnızca sistem kasasında saklanır)
+cd19d24d	Anahtar sistem kasasında saklandı.
+095f835f	Geçersiz anahtar
+46a9564a	Anahtar kaldırıldı.
+da78b104	Sistem kimlik bilgisi kasası kullanılabilir: API anahtarları yalnızca orada saklanır.
+0ebf03f3	Sistem kimlik bilgisi kasası kullanılamıyor: bulut kullanılamaz.
+57740cbd	Kimlik bilgisi kasası kullanılamıyor
+688d206d	API anahtarını yapıştırın
+f1c3a91b	Geçersiz parametre birleşimi: {0}.
+ff35cce5	Karşılaştırıcı
+e1896953	Fiyat karşılaştırıcısı
+7444e37e	Bağlandı
+62234598	YZ ayarları
+0a582aa3	Ayarlar kaydedildi.
+3ec384dd	Sorgu reddedildi: geçersiz karakterler.
+26335d9d	Tüketim
+31e47f4b	Test hesabı
+45823eaa	Çerez
+bbe3fa7c	Vurgulanan alanları düzeltin.
+013c25b2	Görüntü oluştur
+83cd3e69	Senaryo oluştur
+f2cd503f	Video oluştur
+728f2d70	Tahmini maliyet
+a5607583	Tahmini maliyet: bilinmiyor.
+53488bc6	Tahmini maliyet: {0} (yaklaşık).
+eae2dbbb	Tahmini maliyet: {0} (en fazla {1}). Ücretlendirme sağlayıcıdan gelir.
+9fda0511	Simüle edilen maliyet
+b2a19c89	Bu ekrandaki modeller, sağlayıcılar ve fiyatlar kurgusaldır; sağlayıcı simüle edilir (internete hiçbir şey gönderilmez).
+8c858b9c	Aylık sınır içinde.
+36ae4aac	Kullanımdan kaldırıldı
+20324fbd	Kapalı
+dc752353	Hedef: {0}
+e784fee8	API anahtarını yazın.
+23ca55d4	Görüntü düzenleme (inpainting)
+d6f77958	Devam ediyor
+334646fd	Uç nokta '{0}'
+71cfe60d	Katalogda bilinmeyen uç nokta.
+bb575bda	Sağlayıcıya gönderildi
+3814037e	{0} sağlayıcısına gönderildi
+79c61d3b	{0} sağlayıcısına gönderildi.
+e1d12d1a	Gönder
+ab66405e	Sağlayıcıya gönder
+0ca1e5c6	Yapay zekâ sağlayıcısına gönderilsin mi?
+0a3e09ab	Sağlayıcıya gönderiliyor…
+ff5fe895	Simüle etmek için bir erişim seçin.
+c9be602b	Ayrıntıları görmek için listeden bir model seçin.
+5a4bb82f	Bu işlem aylık sınırı aşar ({0}).
+db1a5370	Bu simülasyon aylık sınırı aşar.
+4b7fa1ed	Bulut durumu
+a1b58dc5	Yanıtta bilinmeyen görev durumu.
+77d4565c	Sağlayıcı durumu
+f8f6a8cd	Durum belirsiz
+a2f0f6e8	Bu erişim hâlâ doğrulama bekliyor ve kullanılamaz.
+39407106	Bu sağlayıcı kapalı.
+ec0eda49	Tahmini
+b7377ae8	Tahmini: {0} (en fazla {1})
+71e50677	Tahmin: ücretlendirme sağlayıcıdan gelir ve %20'ye kadar değişebilir.
+352ceec0	Göndermeden önce maliyeti tahmin edin. Bu ekranda hiçbir şey gönderilmez.
+5398bd5b	Test Stüdyosu
+a2cccb06	Çalıştırmalar
+3fe92941	Örnek Üretici
+d46c6f8b	Sağlayıcıyla bağlantı hatası:
+20a8be42	Sağlayıcıyla bağlantı hatası: {0}
+f39dd9ba	Uyarıyı kapat
+bdf62909	Yetenek filtresi
+c17460bf	Kategori filtresi
+c9888e36	Sağlayıcı filtresi
+f7aa793b	Amaç: {0}
+a4cdd8f2	Katalog biçimi {0} desteklenmiyor (beklenen: {1}).
+b6a01fa0	Uç nokta formu
+65c1b579	Ay içi harcama: {0} / {1}.
+4580261f	Ay içi harcama: {0} / {1}. {2}
+23139230	{0} ile oluştur
+9b044ccf	Video için ses üret
+c1909452	Metinden görüntü üretimi (kurgusal).
+06182647	Müzik üretimi
+4d8cc309	Senaryo üretimi
+0f11754f	Metin üretimi
+0a680a67	Metinden veya görüntüden kısa video üretimi (kurgusal).
+82c52025	Anahtarı sakla
+1186b532	API anahtarını sakla
+f0c1a96c	Bu sağlayıcıyı etkinleştir
+9792f479	Sağlayıcıyı etkinleştir
+ab619655	Tüketim geçmişi
+cc924de1	Geçersiz sunucu adı: yalnızca sunucu adını girin.
+e0e2f563	Yerel YZ (arka planı kaldırma, altyazılar, izleme…) yalnızca bu bilgisayarda çalışır ve internete hiçbir şey göndermez.
+c1627a41	Yerel YZ ve bulut YZ
+2fc9e92c	Bulut YZ, yalnızca her işlem için onayınız verildikten sonra seçilen metni, görüntüleri veya parçaları bir sağlayıcıya gönderir ve bu kullanım sağlayıcı tarafından ücretlendirilir.
+b466467a	Geçersiz sağlayıcı kimliği: '{0}'.
+a7a9eae8	Geçersiz görev tanımlayıcısı.
+350380cc	Geçersiz {0} tanımlayıcısı: '{1}'.
+ba56c4ad	Yinelenen {0} tanımlayıcısı: '{1}'.
+789c62cf	Görüntü Test 2
+5503992c	Görüntüden görüntüye
+9acdf375	Görüntüden videoya
+a4ae1801	Abonelikler ve API'ler hakkında önemli bilgi
+7b864750	Şimdilik kullanılamıyor
+2543ec57	API anahtarını girin.
+69609d8c	Bir metin veya bir görüntü girin.
+792b709d	Geçersiz cloudCatalog öğesi.
+61e6ca5b	Bulut YZ'yi aç
+cd793513	Bulut YZ'yi aç (genel anahtar)
+d75d7995	Bulutu aç veya kapat
+84c61d17	Sınırlı
+a8752096	Sağlayıcının kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin.
+49d40b0e	Günlük sınır
+98261186	Aylık sınır
+8a70dba0	İşlem başına sınır
+4f22a253	Maliyet sınırları
+fade927f	Filtreleri temizle
+798a4a8f	{0} bağlantısı mutlak bir HTTPS adresi olmalıdır.
+e00c4aa9	En düşük fiyat
+46805822	Ayarlar iletisi
+8084f1ec	Görev iletisi
+d2b35cf5	Model '{0}' var olmayan üreticiyi '{1}' belirtiyor.
+e84e2ca1	Model ve sağlayıcı
+ba0c2101	Model: {0}
+8fccd1a9	Modeller
+224a9822	'{0}/{1}' için geçersiz para birimi.
+8b3ae17e	{1} modelden {0} gösteriliyor
+175c955e	Engelleme nedeni
+673b38c0	Seslendirme (TTS)
+997b0da0	Metinden seslendirme (kurgusal).
+f1726671	Bu yetenek için fiyatı olan doğrulanmış erişim yok.
+b21fb7de	Kayıtlı tüketim yok. Buluta hiçbir şey gönderilmedi.
+bcdcea8d	Hiçbir metin gönderilmeyecek.
+444e6983	Yapılandırılmış anahtar yok.
+23cf8a4b	Bu sağlayıcı için yapılandırılmış API anahtarı yok.
+0f14856a	Hiçbir görüntü, video veya ses gönderilmeyecek.
+c5862625	Bulutta görev yok. Yerel işlemler burada görünmez.
+18332342	Bulut kapalı
+c406ff7a	Bulut varsayılan olarak kapalı
+bc376aac	Bulut kapalı.
+372ac3fd	Bulut açık
+05a4ec64	Bulut açıldı.
+f55447e3	Bağlı değil
+cba38156	Gönderme
+a1ec942f	Site sorgulanamadı ({0}). Mevcut katalog kullanılmaya devam ediyor.
+d1b4ea55	Anahtar Windows kasasına yazılamadı.
+eaf1d75d	Anahtar sistem kasasına (Secret Service) yazılamadı.
+abbc43fd	secret-tool başlatılamadı.
+00aec450	Windows kasasındaki anahtar okunamadı.
+09885132	Windows kasasındaki anahtar kaldırılamadı.
+f762119b	Katalogun süresi dolmuş.
+41b4038a	Bu bilgisayarda sistem kimlik bilgisi kasası kullanılamıyor. Bu kasa olmadan API anahtarları saklanamaz ve bulut kullanılamaz; düzenleyicinin geri kalanı normal çalışır.
+39507500	Sistem kimlik bilgisi kasası kullanılamıyor: bulut kullanılamaz.
+5dbfedfa	Sistem kimlik bilgisi kasası kullanılamıyor; bu bilgisayarda bulut YZ kullanılamaz.
+78aeffea	Sistem kasası (Secret Service) kullanılamıyor.
+717e4b39	Sistem kasası kullanılamıyor: anahtar kaydedilmedi.
+00b749fa	Sistem kasası kullanılamıyor; bulut YZ kullanılamaz.
+ae79c77a	Tahmini maliyet ({0}), işlem başına sınırı ({1}) aşıyor.
+5c5bb95b	Sonucun indirilmesi takıldı ve kesildi.
+37b2b1fd	Sonucun indirilmesi kesildi.
+5af3d810	Sonucu indirirken {0} yanıtı alındı.
+b3fc23da	İndirme, dosya bitmeden sona erdi.
+2f39f39e	Sonucun adresi, sağlayıcının izin verilen sunucuları arasında değil.
+8a213c49	Gönderim iptal edildi.
+93d2fcb3	Gönderim yetkilendirilmedi.
+2e2e11fb	İndirilen kataloğun hash değeri sitedekiyle eşleşmiyor.
+0fd09142	Sitedeki cloudCatalog öğesi standart dışı.
+d25714d6	Model isteği reddetti.
+1dc2be97	'{0}' parametresi bu uç noktada yok.
+47d2c7fe	'{0}' parametresi zorunludur.
+f6ec37c1	Bu erişimin fiyatı bilinmiyor ve gönderim YZ ayarlarında engellendi.
+69baac55	İstem zorunludur.
+f39e5fb9	Sağlayıcı '{0}' katalogdan çıktı.
+d5470717	Sağlayıcı şu anda kullanılamıyor.
+f1330135	Sahte sağlayıcı dosya üretmez.
+7d150dd9	Sağlayıcı isteği kabul etmedi.
+747fc3e7	Sağlayıcı görevi tamamlamadı.
+57031923	Sağlayıcı işlemi gerçekleştiremedi.
+180b7445	Sağlayıcı zamanında yanıt vermedi.
+c1f54b27	Sağlayıcı API anahtarını reddetti.
+af78359d	Sağlayıcı beklenmeyen bir biçimde yanıt verdi.
+8a0dba72	Sağlayıcı {0} yanıtı verdi
+93608478	Sağlayıcı {0}{1} yanıtı verdi
+a5bf5a51	Sağlayıcı isteği yönlendirmeye çalıştı; güvenlik nedeniyle reddedildi.
+8cda7679	İndirme sırasında sonuç izin verilen sınırı aştı.
+d837372f	Sonuç boş geldi.
+f915b7ac	Sonuç izin verilen sınırdan büyük.
+b9217561	secret-tool yanıt vermedi.
+c6e9fc3f	Site henüz bulut kataloğu yayımlamadı.
+c28c61c0	Site, kataloğu indirirken {0} yanıtı verdi.
+12abed8f	Site {0} yanıtı verdi.
+c08e3f68	İndirilen katalogun boyutu sitede bildirilenden farklı.
+121ff34e	Yükleme sağlayıcı tarafından reddedildi.
+1b8d52ae	Sırala
+a12a342d	Sırala:
+460dd15b	Aylık bütçe
+16cff640	Bir sağlayıcının API'sini kullanmak için API anahtarı ve sağlayıcının kendi API faturalandırması gerekir.
+ab91f8c2	Parametreler
+c1238389	Parametreler uç noktayla uyuşmuyor.
+cb19bf9d	Başka bir sağlayıcıya ait istek.
+ff5cedbd	Fiyat profili '{0}' '{1}' ölçütünü tekrarlıyor.
+4eec18dc	Günlük (US$)
+e2459212	Aylık (US$)
+3fb08f26	İşlem başına (US$)
+968c386a	Her {0} başına
+915370b0	'{0}/{1}' fiyatı {2} {3} değerinden {4} {5} değerine değişti.
+c789a7a7	Fiyat (yüksek)
+435c0441	Fiyat (düşük)
+33184b37	Bilinmeyen fiyat
+d8545532	Bu erişim için fiyat bilinmiyor.
+3a2c31c7	Fiyat bilinmiyor: tahmin yapılamaz.
+98819541	'{0}/{1}' için negatif fiyat.
+548dd4ab	'{0}/{1}' için birimsiz fiyat.
+c7c8ae43	Birim başına fiyatlar
+2f22343a	Sağlayıcı gizliliği: {0}
+0ad03e98	Yerelde işlendi
+fb8da11a	Kullanıma hazır.
+07f24ce4	Sağlayıcı
+ed477c70	Alfa Sağlayıcısı (kurgusal)
+864a9fc6	Beta Sağlayıcısı (kurgusal)
+0ade09ef	Gama Sağlayıcısı (kurgusal)
+24f734cc	Geçersiz sağlayıcı.
+20b635eb	Yinelenen sağlayıcı: '{0}'.
+dd6378cf	Sağlayıcılar
+622d10e8	Sağlayıcılar, modeller, fiyatlar ve tüketim. Yerel YZ hiçbir şey göndermez; bulut yalnızca sizin onayınızla çalışır.
+917b54f0	Miktar
+f214e93d	Model sayısı
+d7dbc9c5	Taslak
+4208112a	Yetenekler
+0568e96c	İndirmede yönlendirme reddedildi.
+5b455ade	Anahtarı kaldır
+9eba8e04	API anahtarını kaldır
+0000ab42	Bildirildi
+9efd4e52	Sağlayıcının yanıtı JSON değil.
+a5175a8f	Sağlayıcının yanıtında code alanı yok.
+1c45d339	Gönderim sonucu
+dd53c5b0	Sonuç bulunamadı (eşzamanlı gönderimler yeniden başlatmadan sonra korunmaz).
+65c0b06b	Sonuç bulunamadı.
+a07b55d1	Saklama ve eğitim kullanımı: bilinmiyor. Sağlayıcının gizlilik politikasına bakın.
+f32babc7	Senaryolar ve metin analizi (kurgusal).
+b80d38ac	Senaryolar ve seslendirme metinleri
+deeb347b	YZ ayarlarını kaydet
+a863b400	İnternet bağlantısı yok.
+635ea02a	İnternet bağlantısı yok. Hiçbir ücret alınmadı; düzenleyici çalışmaya devam eder.
+b21ee87b	Tanımlı aylık sınır yok (YZ ayarları).
+67e232c2	Sağlayıcıdan yanıt yok. Bağlantıyı kontrol edin.
+ecd1fae1	Destek yok
+0201659b	Yazdığınız metin (istem) gönderilecek.
+c1509b8b	YZ Merkezi bölümleri
+3e9a275a	Maliyet simülatörü
+bd2d2d14	Fiyatlar yalnızca aynı faturalandırma biriminde karşılaştırılabilir (saniye, görüntü, bin token başına…). Fiyatlar tahminidir; ücretlendirme sağlayıcıdan gelir.
+5415931a	Görev sağlayıcıda iptal edildi.
+1d99c39f	Görev resultJson olmadan tamamlandı.
+4b2b8ace	Görevler
+8a1bd5d3	Bulut görevleri
+36c1ea90	Sağlayıcı koşulları: {0}
+c8c226dd	Metin / Senaryo
+ed890a89	Örnek Metin
+3374749d	Metinden görüntü
+bbd0e2ac	Metinden ses (TTS)
+45ecc58a	Metinden video
+0667c53c	Gönderim için kabul edilmeyen dosya türü.
+1c3f0a05	Ay toplamı
+516dcb43	Ay toplamı:
+d3e7939b	Sağlayıcıya göre toplam
+f367b281	US$
+4a28db30	Aylık bütçe kullanımı
+ead4bc3b	Doğrulanıyor
+e9431da6	Gönderimden önce tahmini değerler gösterilir; sağlayıcı bildirdiğinde sonrasında bildirilen değerler de gösterilir. İçeriğiniz bu değerlere dahil edilmez.
+b18f38c9	Sağlayıcıları gör
+af572a43	{0} sürümü, zaten kullanımda olan sürümden ({1}) daha eski.
+36664e82	Genel bakış
+2c19e61b	Gönderime izin vermediniz. Sağlayıcıya hiçbir şey gönderilmedi.
+2b05d616	Düzenleyiciye dön
+e7e72659	Örnek Ses
+c555d98e	Sesten metne
+94a3332a	Örnek Video 1
+faedeebd	Videodan videoya
+e54b74eb	[REDACTED]
+2f69b4a7	[^A-Za-z0-9._-]
+08923978	{0}/{1} tarihinden itibaren
+244767a2	erişim '{0}'
+f3396edd	en fazla {0} karakter
+e71bc15d	claude-{0}.txt
+9cc3f818	üretici '{0}'
+4eb93a96	fake-{0}-{1}
+6c4cfe82	http-{0}
+5a31c4cd	proje dosyasının kimliği ({0}), yalnızca onaydan sonra gönderilir
+74a9dd4d	kie-{0}{1}
+1e160302	limit=1
+dcdc32f9	max_tokens izin verilen aralığın dışında.
+20edc23d	bin karakter
+1c94a834	bin token
+43253d5d	msg_{0}
+20f3d1c7	fiyat profili
+c052ba97	fiyat '{0}/{1}'
+3c90071b	sağlayıcı '{0}'
+4d4e6838	resultJson içinde kullanılabilir resultUrls yok.
+78a9e5b7	taskId=
+67cf8de9	taskId={0}
+74df46b3	text/plain; charset=utf-8
+7aacdd69	{0} (tahmini)
+b99cf319	{0} (bildirilen)
+84b7c07a	{0} (aylık sınır yok)
+1dc3d84c	{0} ile {1} arası
+3cc3addf	{0} var olmayan modeli '{1}' belirtiyor.
+2243ce0d	{0} var olmayan sağlayıcıyı '{1}' belirtiyor.
+92f7da5a	{1} içinde {0}
+5f2300e9	{0} sağlayıcı bağlı · {2} erişim hazır (toplam {1} sağlayıcıdan)
+8bac6246	{0}, '{1}' değerini doğrulanmadan kullanılabilir olarak bildiriyor.
+6d3f624f	{1} başına {0}
+94a2d44b	{0} '{1}' yeteneğini tekrarlıyor.
+2cfe167e	{0} '{1}' parametresini tekrarlıyor.
+d75c989a	{0} geçersiz yol içeriyor: '/' ile başlayan, sunucu, şema veya '..' içermeyen göreli bir yol kullanın.
+09d1ee0f	{0} geçersiz yetenek kodu '{1}' içeriyor.
+8994673a	{0} geçersiz HTTP yöntemi '{1}' içeriyor.
+35b81d78	{0} {1} × {2}.
+af744d2f	{0}.exemplo.invalid
+20a6c584	{0}: '{1}' parametresinin alt sınırı üst sınırdan büyük.
+676c8468	{0}: '{1}' parametresi seçenek olmayan bir seçim.
+2fb27f82	{0}: bir kısıtlama var olmayan '{1}' parametresini belirtiyor.
+4050a37e	Ses / Konuşma
+80ae94cc	× çalıştırma:

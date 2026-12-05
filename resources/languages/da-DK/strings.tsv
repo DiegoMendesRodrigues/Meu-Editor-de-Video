@@ -3121,3 +3121,399 @@ a59fbd11	◇ opretter et keyframe ved markørens position; med keyframes gemmes 
 65e573ea	☰ Justeringslag
 ddf40d55	⚠ Medie fjernet
 150487bd	⧉  Sammensat klip
+92c895fc	'{0}' accepterer ikke værdien '{1}'.
+df4075eb	'{0}' kan ikke være større end {1}.
+ef32c108	'{0}' kan ikke være mindre end {1}.
+232b2700	'{0}' overskrider {1} tegn.
+ed984fe6	'{0}' skal være true eller false.
+495a3fac	'{0}' skal være et heltal.
+213e7a71	'{0}' skal være et tal.
+6b14eddb	--label={0} ({1})
+a08bd7e3	/languages/{0}
+3930cb29	API-et svarede {0}
+0054430c	API-et svarede {0}{1}{2}
+e65ee222	AI i skyen er slået fra. Aktivér den under AI-indstillinger.
+e2c3884d	AI i skyen er slået fra som standard. Når den er slået til, skal du stadig aktivere hver udbyder og registrere dens API-nøgle; hver afsendelse beder om sit eget samtykke.
+bfee8651	Godkendelsen gælder ikke for denne afsendelse (filer, model eller formål er ændret).
+883ef802	Nøglen har ikke tilladelse til denne handling.
+369e99a2	Nøglen er større, end Windows-hvælvet accepterer.
+357bb766	Betalingen opkræves af udbyderen, på din API-konto.
+25853481	Forespørgslen om opgaven kom uden status.
+4dd1ff24	Udbyderkontoen har ikke nok saldo eller kredit.
+70092b6b	Genereringen er ikke afsluttet hos udbyderen endnu.
+816014bf	Integrationen med denne udbyder er ikke valideret endnu.
+92041397	Modellisten kom i et uventet format.
+cc94bcf2	Listen fra webstedet er ikke gyldig JSON.
+e2ac64d6	Listen fra webstedet er for stor.
+3785fa3e	Ud fra en beskrivelse
+5b7554a6	Oprettelsessvaret indeholdt ingen taskId.
+4f35b27e	Udbyderens svar overskred den tilladte grænse.
+11ef09cc	Udbyderens svar er større end den tilladte grænse.
+546bda47	Upload-svaret indeholdt ingen HTTPS-URL.
+dc553edb	Svaret er ikke en Claude-besked.
+4e43a94e	Svaret kom uden tekst.
+49debbfe	Katalogversionen er forskellig fra den, webstedet angav.
+f8e2a096	Katalogversionen skal være positiv.
+10c64477	Adgang '{0}' refererer til det ikke-eksisterende endpoint '{1}'.
+9f286cc7	Adgang '{0}' refererer til den ikke-eksisterende model '{1}'.
+d05353f9	Adgang '{0}' refererer til den ikke-eksisterende prisprofil '{1}'.
+6c260a70	Adgang '{0}' refererer til den ikke-eksisterende udbyder '{1}'.
+157a4cf4	Adgang '{0}' er tilgængelig uden noget valideret endpoint.
+42d0e202	Adgang '{0}' mangler modelidentifikator hos udbyderen.
+f73285d9	Adgang '{0}' bruger endpointet '{1}' fra en anden udbyder.
+059a7359	Adgange (udbydere)
+4a0bbf55	Modeladgange
+3d6ade08	Opfølgning afbrudt: udbyderen kan fuldføre og opkræve denne opgave.
+6dad2eba	Venter på samtykke
+e1094657	Venter på validering
+ebd3492a	Venter på validering: kan ikke bruges endnu.
+f5d2e6bd	Der findes endnu ingen valideret adapter til denne udbyder.
+744205e4	Anthropic
+f4d08e2c	Analyse
+5ede56da	Billedanalyse
+d6ae8027	Videoanalyse
+c5f2eebb	Tom fil eller større end grænsen for afsendelse.
+aa11c6c1	Filer, der sendes:
+a35acdfa	Abonnementer på produkter som ChatGPT Plus/Pro og Claude Pro giver ikke adgang til disse producenters API-er.
+4236e3f5	Abonnementer på produkter som ChatGPT Plus/Pro og Claude Pro giver ikke adgang til disse producenters API-er. For at bruge en udbyders API kræves en API-nøgle og udbyderens egen API-fakturering.
+7b0f259d	Opdater opgaver
+ca5839e3	Authorization
+21522dac	Advarsel om testdata
+29e63dcf	Oplysning om abonnementer og API-er
+a85ff21e	Hurtighandlinger
+3b58808c	Henter resultat
+35e5a963	Bearer
+fe2af2c9	Bearer {0}
+e35a4672	Bloker afsendelse, når prisen er ukendt
+19635ac3	Bloker, når prisen er ukendt
+1d06c306	Søg model
+bc97134d	Søg efter model, funktion eller beskrivelse…
+d80e7a7f	Registrer API-nøglen for denne udbyder.
+d89265a0	Sti afvist: målet skal være en sti relativ til udbyderens faste host.
+ae7238f2	Annullering anmodet
+b8d47818	Annullér opgave
+c55d0e91	Funktion der skal sammenlignes
+fc083cb9	Sky-katalog med ugyldigt format.
+e62354e8	Modelkatalog
+129ff407	Tomt katalog.
+d06a14a8	Basiskatalog for skyen mangler i programmet.
+be8251dd	Ugyldigt basiskatalog for skyen:
+b3ec9753	Ugyldigt basiskatalog for skyen: {0}
+8c7887d5	AI-central
+d1d22656	API-nøgle
+64b0388b	API-nøgle (gemmes kun i systemets hvælv)
+cd19d24d	Nøgle gemt i systemets hvælv.
+095f835f	Ugyldig nøgle
+46a9564a	Nøgle fjernet.
+da78b104	Systemets legitimationshvælv er tilgængeligt: API-nøgler gemmes kun der.
+0ebf03f3	Systemets legitimationshvælv er ikke tilgængeligt: skyen kan ikke bruges.
+57740cbd	Legitimationshvælv ikke tilgængeligt
+688d206d	Indsæt API-nøglen
+f1c3a91b	Ugyldig kombination af parametre: {0}.
+ff35cce5	Sammenligner
+e1896953	Prissammenligner
+7444e37e	Forbundet
+62234598	AI-indstillinger
+0a582aa3	Indstillinger gemt.
+3ec384dd	Forespørgsel afvist: ugyldige tegn.
+26335d9d	Forbrug
+31e47f4b	Testkonto
+45823eaa	Cookie
+bbe3fa7c	Ret de markerede felter.
+013c25b2	Opret billede
+83cd3e69	Opret manuskript
+f2cd503f	Opret video
+728f2d70	Anslået omkostning
+a5607583	Anslået omkostning: ukendt.
+53488bc6	Anslået omkostning: {0} (ca.).
+eae2dbbb	Anslået omkostning: {0} (op til {1}). Opkrævningen sker hos udbyderen.
+9fda0511	Simuleret omkostning
+b2a19c89	Testdata: modeller, udbydere og priser på denne skærm er fiktive, og udbyderen er simuleret (intet sendes via internettet).
+8c858b9c	Inden for den månedlige grænse.
+36ae4aac	Udfaset
+20324fbd	Slået fra
+dc752353	Mål: {0}
+e784fee8	Skriv API-nøglen.
+23ca55d4	Billedredigering (inpainting)
+d6f77958	I gang
+334646fd	Endpoint '{0}'
+71cfe60d	Ukendt endpoint i kataloget.
+bb575bda	Sendt til udbyderen
+3814037e	Sendt til udbyderen {0}
+79c61d3b	Sendt til udbyderen {0}.
+e1d12d1a	Send
+ab66405e	Send til udbyder
+0ca1e5c6	Send til AI-udbyderen?
+0a3e09ab	Sender til udbyder…
+ff5fe895	Vælg en adgang, der skal simuleres.
+c9be602b	Vælg en model i listen for at se detaljerne.
+5a4bb82f	Denne handling ville overskride den månedlige grænse ({0}).
+db1a5370	Denne simulering ville overskride den månedlige grænse.
+4b7fa1ed	Skyens status
+a1b58dc5	Ukendt opgavestatus i svaret.
+77d4565c	Udbyderens status
+f8f6a8cd	Usikker status
+a2f0f6e8	Denne adgang venter stadig på validering og kan ikke bruges.
+39407106	Denne udbyder er slået fra.
+ec0eda49	Anslået
+b7377ae8	Anslået: {0} (op til {1})
+71e50677	Estimat: opkrævningen sker hos udbyderen og kan variere op til 20 %.
+352ceec0	Beregn omkostningen før afsendelse. Intet sendes fra denne skærm.
+5398bd5b	Teststudie
+a2cccb06	Kørsler
+3fe92941	Eksempelproducent
+d46c6f8b	Forbindelsesfejl til udbyderen:
+20a8be42	Forbindelsesfejl til udbyderen: {0}
+f39dd9ba	Luk advarsel
+bdf62909	Funktionsfilter
+c17460bf	Kategorifilter
+c9888e36	Udbyderfilter
+f7aa793b	Formål: {0}
+a4cdd8f2	Katalogformat {0} understøttes ikke (forventet {1}).
+b6a01fa0	Endpoint-formular
+65c1b579	Forbrug i måneden: {0} af {1}.
+4580261f	Forbrug i måneden: {0} af {1}. {2}
+23139230	Generer med {0}
+9b044ccf	Generer stemme til videoen
+c1909452	Billedgenerering ud fra tekst (fiktiv).
+06182647	Musikgenerering
+4d8cc309	Manuskriptgenerering
+0f11754f	Tekstgenerering
+0a680a67	Generering af kort video ud fra tekst eller billede (fiktiv).
+82c52025	Gem nøgle
+1186b532	Gem API-nøgle
+f0c1a96c	Aktivér denne udbyder
+9792f479	Aktivér udbyder
+ab619655	Forbrugshistorik
+cc924de1	Ugyldig host: angiv kun værtsnavnet.
+e0e2f563	Lokal AI (fjern baggrund, undertekster, sporing…) kører kun på denne computer og sender intet via internettet.
+c1627a41	Lokal AI og AI i skyen
+2fc9e92c	AI i skyen sender den valgte tekst, billeder eller uddrag til en udbyder, kun efter dit samtykke for hver handling, og det opkræves af udbyderen.
+b466467a	Ugyldigt udbyder-id: '{0}'.
+a7a9eae8	Ugyldig opgaveidentifikator.
+350380cc	Ugyldig identifikator for {0}: '{1}'.
+ba56c4ad	Gentaget identifikator for {0}: '{1}'.
+789c62cf	Testbillede 2
+5503992c	Billede til billede
+9acdf375	Billede til video
+a4ae1801	Vigtigt om abonnementer og API-er
+7b864750	Utilgængelig foreløbig
+2543ec57	Angiv API-nøglen.
+69609d8c	Angiv en tekst eller et billede.
+792b709d	Ugyldigt cloudCatalog-element.
+61e6ca5b	Slå AI i skyen til
+cd793513	Slå AI i skyen til (generel nøgle)
+d75d7995	Slå skyen til eller fra
+84c61d17	Begrænset
+a8752096	Udbyderens brugsgrænse er nået. Prøv igen senere.
+49d40b0e	Grænse pr. dag
+98261186	Grænse pr. måned
+8a70dba0	Grænse pr. handling
+4f22a253	Omkostningsgrænser
+fade927f	Ryd filtre
+798a4a8f	Link til {0} skal være en absolut HTTPS-adresse.
+e00c4aa9	Laveste pris
+46805822	Meddelelse fra indstillingerne
+8084f1ec	Meddelelse fra opgaverne
+d2b35cf5	Model '{0}' refererer til den ikke-eksisterende producent '{1}'.
+e84e2ca1	Model og udbyder
+ba0c2101	Model: {0}
+8fccd1a9	Modeller
+224a9822	Ugyldig valuta i '{0}/{1}'.
+8b3ae17e	Viser {0} af {1} modeller
+175c955e	Årsag til blokering
+673b38c0	Voice-over (TTS)
+997b0da0	Voice-over ud fra tekst (fiktiv).
+f1726671	Ingen valideret adgang med pris for denne funktion.
+b21fb7de	Intet forbrug registreret. Intet er sendt til skyen.
+bcdcea8d	Ingen tekst sendes.
+444e6983	Ingen nøgle konfigureret.
+23cf8a4b	Ingen API-nøgle konfigureret for denne udbyder.
+0f14856a	Intet billede, ingen video eller lyd sendes.
+c5862625	Ingen opgaver i skyen. Lokale handlinger vises ikke her.
+18332342	Sky slået fra
+c406ff7a	Sky slået fra som standard
+bc376aac	Skyen er slået fra.
+372ac3fd	Sky slået til
+05a4ec64	Skyen er slået til.
+f55447e3	Ikke forbundet
+cba38156	Send ikke
+a1ec942f	Kunne ikke hente webstedet ({0}). Det nuværende katalog bruges stadig.
+d1b4ea55	Kunne ikke gemme nøglen i Windows-hvælvet.
+eaf1d75d	Kunne ikke gemme nøglen i systemets hvælv (Secret Service).
+abbc43fd	Kunne ikke starte secret-tool.
+00aec450	Kunne ikke læse nøglen fra Windows-hvælvet.
+09885132	Kunne ikke fjerne nøglen fra Windows-hvælvet.
+f762119b	Kataloget er udløbet.
+41b4038a	Systemets legitimationshvælv er ikke tilgængeligt på denne computer. Uden det kan API-nøgler ikke gemmes, og skyen er utilgængelig; resten af editoren virker normalt.
+39507500	Systemets legitimationshvælv er ikke tilgængeligt: skyen er utilgængelig.
+5dbfedfa	Systemets legitimationshvælv er ikke tilgængeligt; AI i skyen kan ikke bruges på denne computer.
+78aeffea	Systemets hvælv (Secret Service) er ikke tilgængeligt.
+717e4b39	Systemets hvælv er ikke tilgængeligt: nøglen blev ikke gemt.
+00b749fa	Systemets hvælv er ikke tilgængeligt; AI i skyen kan ikke bruges.
+ae79c77a	Den anslåede omkostning ({0}) overskrider grænsen pr. handling ({1}).
+5c5bb95b	Hentningen af resultatet stoppede og blev afbrudt.
+37b2b1fd	Hentningen af resultatet blev afbrudt.
+5af3d810	Hentningen af resultatet svarede {0}.
+b3fc23da	Hentningen sluttede, før filen var færdig.
+2f39f39e	Resultatets adresse er ikke blandt udbyderens tilladte hosts.
+8a213c49	Afsendelsen blev annulleret.
+93d2fcb3	Afsendelsen blev ikke godkendt.
+2e2e11fb	Katalogets hash stemmer ikke med webstedets.
+0fd09142	Webstedets cloudCatalog-element afviger fra standarden.
+d25714d6	Modellen afviste anmodningen.
+1dc2be97	Parameteren '{0}' findes ikke på dette endpoint.
+47d2c7fe	Parameteren '{0}' er påkrævet.
+f6ec37c1	Prisen for denne adgang er ukendt, og afsendelsen er blokeret i AI-indstillingerne.
+69baac55	Prompten er påkrævet.
+f39e5fb9	Udbyderen '{0}' er fjernet fra kataloget.
+d5470717	Udbyderen er midlertidigt utilgængelig.
+f1330135	Den falske udbyder genererer ikke filer.
+7d150dd9	Udbyderen accepterede ikke anmodningen.
+747fc3e7	Udbyderen fuldførte ikke opgaven.
+57031923	Udbyderen kunne ikke behandle handlingen.
+180b7445	Udbyderen svarede ikke i tide.
+c1f54b27	Udbyderen afviste API-nøglen.
+af78359d	Udbyderen svarede i et uventet format.
+8a0dba72	Udbyderen svarede {0}
+93608478	Udbyderen svarede {0}{1}
+a5bf5a51	Udbyderen forsøgte at omdirigere anmodningen; afvist af sikkerhedshensyn.
+8cda7679	Resultatet oversteg den tilladte grænse under hentningen.
+d837372f	Resultatet kom tomt.
+f915b7ac	Resultatet er større end den tilladte grænse.
+b9217561	secret-tool svarede ikke.
+c6e9fc3f	Webstedet har endnu ikke udgivet et sky-katalog.
+c28c61c0	Webstedet svarede {0} ved hentning af kataloget.
+12abed8f	Webstedet svarede {0}.
+c08e3f68	Størrelsen på det hentede katalog stemmer ikke med webstedets angivelse.
+121ff34e	Uploaden blev afvist af udbyderen.
+1b8d52ae	Sortér efter
+a12a342d	Sortér efter:
+460dd15b	Månedligt budget
+16cff640	For at bruge en udbyders API kræves en API-nøgle og udbyderens egen API-fakturering.
+ab91f8c2	Parametre
+c1238389	Parametrene opfylder ikke endpointet.
+cb19bf9d	Anmodning fra en anden udbyder.
+ff5cedbd	Prisprofilen '{0}' gentager måleenheden '{1}'.
+4eec18dc	Pr. dag (US$)
+e2459212	Pr. måned (US$)
+3fb08f26	Pr. handling (US$)
+968c386a	Pr. {0}
+915370b0	Prisen '{0}/{1}' er ændret fra {2} {3} til {4} {5}.
+c789a7a7	Pris (højeste)
+435c0441	Pris (laveste)
+33184b37	Ukendt pris
+d8545532	Ukendt pris for denne adgang.
+3a2c31c7	Ukendt pris: kan ikke estimeres.
+98819541	Negativ pris i '{0}/{1}'.
+548dd4ab	Pris uden enhed i '{0}/{1}'.
+c7c8ae43	Priser pr. enhed
+2f22343a	Udbyderens privatliv: {0}
+0ad03e98	Behandlet lokalt
+fb8da11a	Klar til brug.
+07f24ce4	Udbyder
+ed477c70	Udbyder Alfa (fiktiv)
+864a9fc6	Udbyder Beta (fiktiv)
+0ade09ef	Udbyder Gamma (fiktiv)
+24f734cc	Ugyldig udbyder.
+20b635eb	Gentaget udbyder: '{0}'.
+dd6378cf	Udbydere
+622d10e8	Udbydere, modeller, priser og forbrug. Lokal AI sender intet; skyen kun med dit samtykke.
+917b54f0	Antal
+f214e93d	Antal modeller
+d7dbc9c5	Kladde
+4208112a	Funktioner (kapaciteter)
+0568e96c	Omdirigering afvist ved hentning.
+5b455ade	Fjern nøgle
+9eba8e04	Fjern API-nøgle
+0000ab42	Rapporteret
+9efd4e52	Udbyderens svar er ikke JSON.
+a5175a8f	Udbyderens svar mangler feltet code.
+1c45d339	Resultat af afsendelsen
+dd53c5b0	Resultat ikke fundet (synkron afsendelse overlever ikke en genstart).
+65c0b06b	Resultat ikke fundet.
+a07b55d1	Opbevaring og brug til træning: ukendt. Se udbyderens privatlivspolitik.
+f32babc7	Manuskripter og tekstanalyse (fiktiv).
+b80d38ac	Manuskripter og tekster til voice-over
+deeb347b	Gem AI-indstillinger
+a863b400	Ingen internetforbindelse.
+635ea02a	Ingen internetforbindelse. Intet er opkrævet; editoren fortsætter med at virke.
+b21ee87b	Ingen månedlig grænse angivet (AI-indstillinger).
+67e232c2	Intet svar fra udbyderen. Kontrollér forbindelsen.
+ecd1fae1	Ikke understøttet
+0201659b	Den tekst, du har skrevet (prompt), sendes.
+c1509b8b	Sektioner i AI-centralen
+3e9a275a	Omkostningssimulator
+bd2d2d14	Priser kan kun sammenlignes i samme faktureringsenhed (pr. sekund, pr. billede, pr. 1.000 tokens…). Priser er estimater; opkrævningen sker hos udbyderen.
+5415931a	Opgaven blev annulleret hos udbyderen.
+1d99c39f	Opgaven fuldført uden resultJson.
+4b2b8ace	Opgaver
+8a1bd5d3	Opgaver i skyen
+36c1ea90	Udbyderens vilkår: {0}
+c8c226dd	Tekst / manuskript
+ed890a89	Eksempeltekst
+3374749d	Tekst til billede
+bbd0e2ac	Tekst til tale (TTS)
+45ecc58a	Tekst til video
+0667c53c	Filtype ikke tilladt til afsendelse.
+1c3f0a05	Total for måneden
+516dcb43	Total for måneden:
+d3e7939b	Total pr. udbyder
+f367b281	US$
+4a28db30	Forbrug af det månedlige budget
+ead4bc3b	Validerer
+e9431da6	Værdier estimeres før afsendelse og rapporteres bagefter, når udbyderen oplyser dem. De omfatter ikke dit indhold.
+b18f38c9	Se udbydere
+af572a43	Version {0} er ældre end den, der allerede er i brug ({1}).
+36664e82	Overblik
+2c19e61b	Du har ikke godkendt afsendelsen. Intet er sendt til udbyderen.
+2b05d616	Tilbage til editoren
+e7e72659	Teststemme
+c555d98e	Tale til tekst
+94a3332a	Eksempelvideo 1
+faedeebd	Video til video
+e54b74eb	[REDACTED]
+2f69b4a7	[^A-Za-z0-9._-]
+08923978	fra {0}/{1}
+244767a2	adgang '{0}'
+f3396edd	op til {0} tegn
+e71bc15d	claude-{0}.txt
+9cc3f818	producent '{0}'
+4eb93a96	fake-{0}-{1}
+6c4cfe82	http-{0}
+5a31c4cd	projektfil-id ({0}), sendes først efter samtykke
+74a9dd4d	kie-{0}{1}
+1e160302	limit=1
+dcdc32f9	max_tokens uden for det tilladte interval.
+20edc23d	tusind tegn
+1c94a834	tusind tokens
+43253d5d	msg_{0}
+20f3d1c7	prisprofil
+c052ba97	pris '{0}/{1}'
+3c90071b	udbyder '{0}'
+4d4e6838	resultJson uden brugbare resultUrls.
+78a9e5b7	taskId=
+67cf8de9	taskId={0}
+74df46b3	text/plain; charset=utf-8
+7aacdd69	{0} (anslået)
+b99cf319	{0} (rapporteret)
+84b7c07a	{0} (ingen månedlig grænse)
+1dc3d84c	{0} til {1}
+3cc3addf	{0} refererer til den ikke-eksisterende model '{1}'.
+2243ce0d	{0} refererer til den ikke-eksisterende udbyder '{1}'.
+92f7da5a	{0} af {1}
+5f2300e9	{0} af {1} udbydere forbundet · {2} adgange klar
+8bac6246	{0} angiver '{1}' som tilgængelig uden at være valideret.
+6d3f624f	{0} pr. {1}
+94a2d44b	{0} gentager funktionen '{1}'.
+2cfe167e	{0} gentager parameteren '{1}'.
+d75c989a	{0} har en ugyldig sti: brug en sti relativ, startende med '/', uden host, skema eller '..'.
+09d1ee0f	{0} har ugyldig funktionskode '{1}'.
+8994673a	{0} har ugyldig HTTP-metode '{1}'.
+35b81d78	{0} {1} × {2}.
+af744d2f	{0}.exemplo.invalid
+20a6c584	{0}: parameteren '{1}' har et minimum, der er større end maksimum.
+676c8468	{0}: parameteren '{1}' er et valg uden muligheder.
+2fb27f82	{0}: en begrænsning refererer til den ikke-eksisterende parameter '{1}'.
+4050a37e	Lyd / stemme
+80ae94cc	× kørsler:

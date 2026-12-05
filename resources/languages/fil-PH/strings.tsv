@@ -3121,3 +3121,399 @@ a59fbd11	◇ gumagawa ng keyframe sa playhead; kapag may keyframe na, ang pagbab
 65e573ea	☰ Adjustment layer
 ddf40d55	⚠ Naalis na media
 150487bd	⧉  Compound clip
+92c895fc	Hindi tumatanggap ng halagang '{1}' ang '{0}'.
+df4075eb	Hindi maaaring mas malaki sa {1} ang '{0}'.
+ef32c108	Hindi maaaring mas maliit sa {1} ang '{0}'.
+232b2700	Lumampas sa {1} na karakter ang '{0}'.
+ed984fe6	Dapat na true o false ang '{0}'.
+495a3fac	Dapat na buong numero ang '{0}'.
+213e7a71	Dapat na numero ang '{0}'.
+6b14eddb	--label={0} ({1})
+a08bd7e3	/languages/{0}
+3930cb29	Tumugon ang API ng {0}
+0054430c	Tumugon ang API ng {0}{1}{2}
+e65ee222	Naka-off ang cloud AI. I-on ito sa Mga Setting ng AI.
+e2c3884d	Naka-off ang cloud AI. Kapag naka-on na, kailangan pa ring paganahin ang bawat provider at ilagay ang API key nito; humihingi ng pahintulot ang bawat pagpapadala.
+bfee8651	Hindi bisa ang pahintulot para sa pagpapadalang ito (nagbago ang mga file, modelo o layunin).
+883ef802	Walang pahintulot ang key para sa operasyong ito.
+369e99a2	Mas malaki ang key kaysa sa tinatanggap ng Windows vault.
+357bb766	Sisingilin ng provider ang gastos sa iyong API account.
+25853481	Walang estado ang query ng gawain.
+4dd1ff24	Walang sapat na balanse o credit ang account ng provider.
+70092b6b	Hindi pa natatapos ang pagbuo sa provider.
+816014bf	Hindi pa bina-validate ang integrasyon sa provider na ito.
+92041397	Hindi inaasahan ang format ng listahan ng modelo.
+cc94bcf2	Hindi valid na JSON ang listahan mula sa site.
+e2ac64d6	Masyadong malaki ang listahan mula sa site.
+3785fa3e	Mula sa isang paglalarawan
+5b7554a6	Walang taskId ang tugon ng paglikha.
+4f35b27e	Lumampas sa pinapayagang limitasyon ang tugon ng provider.
+11ef09cc	Mas malaki sa pinapayagang limitasyon ang tugon ng provider.
+546bda47	Walang HTTPS URL ang tugon ng upload.
+dc553edb	Hindi mensahe ng Claude ang tugon.
+4e43a94e	Walang teksto ang tugon.
+49debbfe	Iba ang bersyon ng katalogo sa ibinigay ng site.
+f8e2a096	Dapat positibo ang bersyon ng katalogo.
+10c64477	Tinutukoy ng access '{0}' ang endpoint na '{1}' na hindi umiiral.
+9f286cc7	Tinutukoy ng access '{0}' ang modelong '{1}' na hindi umiiral.
+d05353f9	Tinutukoy ng access '{0}' ang profile ng presyo '{1}' na hindi umiiral.
+6c260a70	Tinutukoy ng access '{0}' ang provider '{1}' na hindi umiiral.
+157a4cf4	Available ang access '{0}' nang walang validated na endpoint.
+42d0e202	Walang identifier ng modelo sa provider ang access '{0}'.
+f73285d9	Gumagamit ang access '{0}' ng endpoint na '{1}' ng ibang provider.
+059a7359	Mga access (provider)
+4a0bbf55	Mga access ng modelo
+3d6ade08	Naputol ang pagsubaybay: maaaring matapos at singilin ng provider ang gawaing ito.
+6dad2eba	Naghihintay ng pahintulot
+e1094657	Naghihintay ng validation
+ebd3492a	Naghihintay ng validation: hindi pa ito magagamit.
+f5d2e6bd	Wala pang validated na adapter para sa provider na ito.
+744205e4	Anthropic
+f4d08e2c	Pagsusuri
+5ede56da	Pagsusuri ng larawan
+d6ae8027	Pagsusuri ng video
+c5f2eebb	Walang laman ang file o mas malaki sa limitasyon sa pagpapadala.
+aa11c6c1	Mga file na ipapadala:
+a35acdfa	Hindi nagbibigay ng access sa mga API ng mga tagagawang ito ang mga subscription ng produkto gaya ng ChatGPT Plus/Pro at Claude Pro.
+4236e3f5	Hindi nagbibigay ng access sa mga API ng mga tagagawang ito ang mga subscription ng produkto gaya ng ChatGPT Plus/Pro at Claude Pro. Para magamit ang API ng isang provider, kailangan ng API key at ng sarili nitong API billing.
+7b0f259d	I-refresh ang mga gawain
+ca5839e3	Authorization
+21522dac	Babala sa test data
+29e63dcf	Babala tungkol sa mga subscription at API
+a85ff21e	Mabilisang aksyon
+3b58808c	Dina-download ang resulta
+35e5a963	Bearer
+fe2af2c9	Bearer {0}
+e35a4672	Harangan ang pagpapadala kapag hindi alam ang presyo
+19635ac3	Harangan kapag hindi alam ang presyo
+1d06c306	Maghanap ng modelo
+bc97134d	Maghanap ng modelo, kakayahan o paglalarawan…
+d80e7a7f	Ilagay ang API key ng provider na ito.
+d89265a0	Tinanggihang path: ang destinasyon ay dapat relative path sa naayos na host ng provider.
+ae7238f2	Humiling ng pagkansela
+b8d47818	Kanselahin ang gawain
+c55d0e91	Kakayahang ikukumpara
+fc083cb9	Maling format ang katalogo ng cloud.
+e62354e8	Katalogo ng modelo
+129ff407	Walang laman ang katalogo.
+d06a14a8	Wala sa app ang base catalog ng cloud.
+be8251dd	Maling base catalog ng cloud:
+b3ec9753	Maling base catalog ng cloud: {0}
+8c7887d5	Sentro ng AI
+d1d22656	API key
+64b0388b	API key (nakaimbak lang sa system vault)
+cd19d24d	Nakaimbak ang key sa system vault.
+095f835f	Hindi valid ang key
+46a9564a	Tinanggal ang key.
+da78b104	Available ang system credential vault: nakaimbak lang doon ang mga API key.
+0ebf03f3	Hindi available ang system credential vault: hindi magagamit ang cloud.
+57740cbd	Hindi available ang vault
+688d206d	I-paste ang API key
+f1c3a91b	Hindi valid na kombinasyon ng parameter: {0}.
+ff35cce5	Pampaghambing
+e1896953	Pampaghambing ng presyo
+7444e37e	Nakakonekta
+62234598	Mga Setting ng AI
+0a582aa3	Na-save ang mga setting.
+3ec384dd	Tinanggihan ang query: may hindi valid na karakter.
+26335d9d	Pagkonsumo
+31e47f4b	Test account
+45823eaa	Cookie
+bbe3fa7c	Itama ang mga field na may marka.
+013c25b2	Gumawa ng larawan
+83cd3e69	Gumawa ng script
+f2cd503f	Gumawa ng video
+728f2d70	Tinatayang gastos
+a5607583	Tinatayang gastos: hindi alam.
+53488bc6	Tinatayang gastos: {0} (tinatayang).
+eae2dbbb	Tinatayang gastos: {0} (hanggang {1}). Sisingilin ng provider ang gastos.
+9fda0511	Simuladong gastos
+b2a19c89	Test data: ang mga modelo, provider at presyo sa screen na ito ay kathang-isip, at simulado ang provider (walang ipinapadala sa internet).
+8c858b9c	Nasa loob ng buwanang limitasyon.
+36ae4aac	Hindi na ginagamit
+20324fbd	Naka-off
+dc752353	Destinasyon: {0}
+e784fee8	I-type ang API key.
+23ca55d4	Pag-edit ng larawan (inpainting)
+d6f77958	Isinasagawa
+334646fd	Endpoint '{0}'
+71cfe60d	Hindi kilalang endpoint sa katalogo.
+bb575bda	Ipinadala sa provider
+3814037e	Ipinadala sa provider {0}
+79c61d3b	Ipinadala sa provider {0}.
+e1d12d1a	Ipadala
+ab66405e	Ipadala sa provider
+0ca1e5c6	Ipadala sa AI provider?
+0a3e09ab	Ipinapadala sa provider…
+ff5fe895	Pumili ng access na isisimulate.
+c9be602b	Pumili ng modelo sa listahan para makita ang mga detalye.
+5a4bb82f	Lalampas ang operasyong ito sa buwanang limitasyon ({0}).
+db1a5370	Lalampas ang simulasyong ito sa buwanang limitasyon.
+4b7fa1ed	Estado ng cloud
+a1b58dc5	Hindi kilala ang estado ng gawain sa tugon.
+77d4565c	Estado ng provider
+f8f6a8cd	Hindi tiyak ang estado
+a2f0f6e8	Naghihintay pa ng validation ang access na ito at hindi ito magagamit.
+39407106	Naka-off ang provider na ito.
+ec0eda49	Tinatayang
+b7377ae8	Tinatayang: {0} (hanggang {1})
+71e50677	Tantiya: sisingilin ng provider ang gastos at maaaring mag-iba ng hanggang 20%.
+352ceec0	Tantiyahin ang gastos bago ipadala. Walang ipinapadala sa screen na ito.
+5398bd5b	Test Studio
+a2cccb06	Mga pagpapatakbo
+3fe92941	Halimbawang Tagagawa
+d46c6f8b	Nabigo ang koneksyon sa provider:
+20a8be42	Nabigo ang koneksyon sa provider: {0}
+f39dd9ba	Isara ang babala
+bdf62909	Filter ng kakayahan
+c17460bf	Filter ng kategorya
+c9888e36	Filter ng provider
+f7aa793b	Layunin: {0}
+a4cdd8f2	Hindi suportado ang format ng katalogo na {0} (inaasahan ang {1}).
+b6a01fa0	Form ng endpoint
+65c1b579	Gastos ngayong buwan: {0} sa {1}.
+4580261f	Gastos ngayong buwan: {0} sa {1}. {2}
+23139230	Gumawa gamit ang {0}
+9b044ccf	Gumawa ng boses para sa video
+c1909452	Paggawa ng larawan mula sa teksto (kathang-isip).
+06182647	Paggawa ng musika
+4d8cc309	Paggawa ng script
+0f11754f	Paggawa ng teksto
+0a680a67	Paggawa ng maikling video mula sa teksto o larawan (kathang-isip).
+82c52025	I-save ang key
+1186b532	I-save ang API key
+f0c1a96c	Paganahin ang provider na ito
+9792f479	Paganahin ang provider
+ab619655	Kasaysayan ng pagkonsumo
+cc924de1	Hindi valid na host: ilagay lang ang pangalan ng host.
+e0e2f563	Ang lokal na AI (alisin ang background, subtitle, tracking…) ay tumatakbo lang sa computer na ito at walang ipinapadala sa internet.
+c1627a41	Lokal na AI at cloud AI
+2fc9e92c	Ipinapadala ng cloud AI ang tekstong, mga larawan o sipi na pinili sa isang provider, lamang pagkatapos ng iyong pahintulot sa bawat operasyon, at sinisingil ito ng provider.
+b466467a	Hindi valid na id ng provider: '{0}'.
+a7a9eae8	Hindi valid na identifier ng gawain.
+350380cc	Hindi valid na identifier ng {0}: '{1}'.
+ba56c4ad	Inulit na identifier ng {0}: '{1}'.
+789c62cf	Larawan Test 2
+5503992c	Larawan sa larawan
+9acdf375	Larawan sa video
+a4ae1801	Mahalagang impormasyon tungkol sa mga subscription at API
+7b864750	Hindi available sa ngayon
+2543ec57	Ilagay ang API key.
+69609d8c	Maglagay ng teksto o larawan.
+792b709d	Hindi valid na item na cloudCatalog.
+61e6ca5b	I-on ang cloud AI
+cd793513	I-on ang cloud AI (pangkalahatang key)
+d75d7995	I-on o i-off ang cloud
+84c61d17	Limitado
+a8752096	Naabot na ang limitasyon ng paggamit ng provider. Subukan ulit mamaya.
+49d40b0e	Limitasyon kada araw
+98261186	Limitasyon kada buwan
+8a70dba0	Limitasyon kada operasyon
+4f22a253	Mga limitasyon sa gastos
+fade927f	I-clear ang mga filter
+798a4a8f	Ang link ng {0} ay dapat absolute na HTTPS.
+e00c4aa9	Pinakamababang presyo
+46805822	Mensahe mula sa mga setting
+8084f1ec	Mensahe mula sa mga gawain
+d2b35cf5	Tinutukoy ng modelong '{0}' ang tagagawang '{1}' na hindi umiiral.
+e84e2ca1	Modelo at provider
+ba0c2101	Modelo: {0}
+8fccd1a9	Mga modelo
+224a9822	Hindi valid na currency sa '{0}/{1}'.
+8b3ae17e	Ipinapakita ang {0} sa {1} na modelo
+175c955e	Dahilan ng pagharang
+673b38c0	Narration (TTS)
+997b0da0	Narration mula sa teksto (kathang-isip).
+f1726671	Walang validated na access na may presyo para sa kakayahang ito.
+b21fb7de	Walang naitalang pagkonsumo. Walang ipinadala sa cloud.
+bcdcea8d	Walang teksto ang ipapadala.
+444e6983	Walang naka-configure na key.
+23cf8a4b	Walang naka-configure na API key para sa provider na ito.
+0f14856a	Walang larawan, video o audio ang ipapadala.
+c5862625	Walang gawain sa cloud. Hindi lumalabas dito ang mga lokal na operasyon.
+18332342	Naka-off ang cloud
+c406ff7a	Naka-off ang cloud bilang default
+bc376aac	Naka-off ang cloud.
+372ac3fd	Naka-on ang cloud
+05a4ec64	Naka-on ang cloud.
+f55447e3	Hindi nakakonekta
+cba38156	Huwag ipadala
+a1ec942f	Hindi nasuri ang site ({0}). Nagpapatuloy ang kasalukuyang katalogo.
+d1b4ea55	Hindi naisulat ang key sa Windows vault.
+eaf1d75d	Hindi naisulat ang key sa system vault (Secret Service).
+abbc43fd	Hindi masimulan ang secret-tool.
+00aec450	Hindi mabasa ang key mula sa Windows vault.
+09885132	Hindi maalis ang key sa Windows vault.
+f762119b	Expired na ang katalogo.
+41b4038a	Hindi available sa computer na ito ang system credential vault. Kung wala ito, hindi maiimbak ang mga API key at hindi magagamit ang cloud; gumagana pa rin nang normal ang iba pang bahagi ng editor.
+39507500	Hindi available ang system credential vault: hindi magagamit ang cloud.
+5dbfedfa	Hindi available ang system credential vault; hindi magagamit ang cloud AI sa computer na ito.
+78aeffea	Hindi available ang system vault (Secret Service).
+717e4b39	Hindi available ang system vault: hindi naisave ang key.
+00b749fa	Hindi available ang system vault; hindi magagamit ang cloud AI.
+ae79c77a	Lumalampas ang tinatayang gastos ({0}) sa limitasyon kada operasyon ({1}).
+5c5bb95b	Natigil ang download ng resulta at naputol.
+37b2b1fd	Naputol ang download ng resulta.
+5af3d810	Tumugon ang download ng resulta ng {0}.
+b3fc23da	Natapos ang download bago matapos ang file.
+2f39f39e	Wala sa mga pinapayagang host ng provider ang address ng resulta.
+8a213c49	Kinansela ang pagpapadala.
+93d2fcb3	Hindi awtorisado ang pagpapadala.
+2e2e11fb	Hindi tumutugma sa site ang hash ng na-download na katalogo.
+0fd09142	Hindi tumutugma sa pamantayan ang item na cloudCatalog ng site.
+d25714d6	Tinanggihan ng modelo ang hiling.
+1dc2be97	Hindi umiiral sa endpoint na ito ang parameter na '{0}'.
+47d2c7fe	Kinakailangan ang parameter na '{0}'.
+f6ec37c1	Hindi alam ang presyo ng access na ito at nakaharang ang pagpapadala sa Mga Setting ng AI.
+69baac55	Kinakailangan ang prompt.
+f39e5fb9	Wala na sa katalogo ang provider na '{0}'.
+d5470717	Kasalukuyang hindi available ang provider.
+f1330135	Hindi gumagawa ng file ang pekeng provider.
+7d150dd9	Hindi tinanggap ng provider ang hiling.
+747fc3e7	Hindi natapos ng provider ang gawain.
+57031923	Hindi nagawa ng provider ang operasyon.
+180b7445	Hindi tumugon sa oras ang provider.
+c1f54b27	Tinanggihan ng provider ang API key.
+af78359d	Hindi inaasahang format ang tugon ng provider.
+8a0dba72	Tumugon ang provider ng {0}
+93608478	Tumugon ang provider ng {0}{1}
+a5bf5a51	Sinubukan ng provider na i-redirect ang hiling; tinanggihan para sa seguridad.
+8cda7679	Lumampas sa pinapayagang limitasyon ang resulta habang nagda-download.
+d837372f	Walang laman ang resulta.
+f915b7ac	Mas malaki sa pinapayagang limitasyon ang resulta.
+b9217561	Hindi tumugon ang secret-tool.
+c6e9fc3f	Wala pang nailathalang katalogo ng cloud ang site.
+c28c61c0	Tumugon ang site ng {0} habang dina-download ang katalogo.
+12abed8f	Tumugon ang site ng {0}.
+c08e3f68	Hindi tumutugma sa laki na ibinigay ng site ang laki ng na-download na katalogo.
+121ff34e	Tinanggihan ng provider ang upload.
+1b8d52ae	Pag-uri-uriin ayon sa
+a12a342d	Pag-uri-uriin ayon sa:
+460dd15b	Buwanang badyet
+16cff640	Para magamit ang API ng isang provider, kailangan ng API key at ng sarili nitong API billing.
+ab91f8c2	Mga parameter
+c1238389	Hindi tumutugma sa endpoint ang mga parameter.
+cb19bf9d	Hiling mula sa ibang provider.
+ff5cedbd	Inuulit ng profile ng presyo na '{0}' ang sukatan na '{1}'.
+4eec18dc	Kada araw (US$)
+e2459212	Kada buwan (US$)
+3fb08f26	Kada operasyon (US$)
+968c386a	Kada {0}
+915370b0	Nagbago ang presyo na '{0}/{1}' mula {2} {3} patungong {4} {5}.
+c789a7a7	Presyo (pinakamataas)
+435c0441	Presyo (pinakamababa)
+33184b37	Hindi alam na presyo
+d8545532	Hindi alam ang presyo para sa access na ito.
+3a2c31c7	Hindi alam ang presyo: hindi matantiya.
+98819541	Negatibong presyo sa '{0}/{1}'.
+548dd4ab	Presyo na walang yunit sa '{0}/{1}'.
+c7c8ae43	Mga presyo kada yunit
+2f22343a	Privacy ng provider: {0}
+0ad03e98	Lokal na pinoproseso
+fb8da11a	Handa nang gamitin.
+07f24ce4	Provider
+ed477c70	Provider Alpha (kathang-isip)
+864a9fc6	Provider Beta (kathang-isip)
+0ade09ef	Provider Gamma (kathang-isip)
+24f734cc	Hindi valid na provider.
+20b635eb	Inulit na provider: '{0}'.
+dd6378cf	Mga provider
+622d10e8	Mga provider, modelo, presyo at pagkonsumo. Walang ipinapadala ang lokal na AI; ang cloud ay gamit lamang ang iyong pahintulot.
+917b54f0	Dami
+f214e93d	Bilang ng modelo
+d7dbc9c5	Draft
+4208112a	Mga kakayahan (capabilities)
+0568e96c	Tinanggihan ang redirect sa download.
+5b455ade	Alisin ang key
+9eba8e04	Alisin ang API key
+0000ab42	Iniulat
+9efd4e52	Hindi JSON ang tugon ng provider.
+a5175a8f	Walang field na code ang tugon ng provider.
+1c45d339	Resulta ng pagpapadala
+dd53c5b0	Hindi nakita ang resulta (hindi nabubuhay sa restart ang synchronous na pagpapadala).
+65c0b06b	Hindi nakita ang resulta.
+a07b55d1	Retention at paggamit sa training: hindi alam. Tingnan ang patakaran sa privacy ng provider.
+f32babc7	Mga script at pagsusuri ng teksto (kathang-isip).
+b80d38ac	Mga script at teksto para sa narration
+deeb347b	I-save ang mga setting ng AI
+a863b400	Walang koneksyon sa internet.
+635ea02a	Walang koneksyon sa internet. Walang sinisingil; gumagana pa rin ang editor.
+b21ee87b	Walang buwanang limitasyon (Mga Setting ng AI).
+67e232c2	Walang tugon mula sa provider. Tingnan ang koneksyon.
+ecd1fae1	Hindi suportado
+0201659b	Ipapadala ang tekstong isinulat mo (prompt).
+c1509b8b	Mga seksyon ng Sentro ng AI
+3e9a275a	Simulator ng gastos
+bd2d2d14	Maihahambing lang ang mga presyo sa parehong yunit ng singil (kada segundo, kada larawan, kada libong token…). Tantiya lang ang mga presyo; sisingilin ng provider ang aktuwal na gastos.
+5415931a	Kinansela ang gawain sa provider.
+1d99c39f	Natapos ang gawain nang walang resultJson.
+4b2b8ace	Mga gawain
+8a1bd5d3	Mga gawain sa cloud
+36c1ea90	Mga tuntunin ng provider: {0}
+c8c226dd	Teksto / Script
+ed890a89	Halimbawang Teksto
+3374749d	Teksto tungo sa larawan
+bbd0e2ac	Teksto tungo sa boses (TTS)
+45ecc58a	Teksto tungo sa video
+0667c53c	Hindi tinatanggap na uri ng file para sa pagpapadala.
+1c3f0a05	Kabuuan ng buwan
+516dcb43	Kabuuan ng buwan:
+d3e7939b	Kabuuan kada provider
+f367b281	US$
+4a28db30	Paggamit ng buwanang badyet
+ead4bc3b	Vinavalidate
+e9431da6	Mga tinatayang halaga bago ang pagpapadala at, kapag iniulat ng provider, ang iniulat pagkatapos. Hindi kasama rito ang iyong nilalaman.
+b18f38c9	Tingnan ang mga provider
+af572a43	Ang bersyon {0} ay mas luma sa kasalukuyang ginagamit ({1}).
+36664e82	Pangkalahatang-ideya
+2c19e61b	Hindi mo pinahintulutan ang pagpapadala. Walang ipinadala sa provider.
+2b05d616	Bumalik sa editor
+e7e72659	Test na Boses
+c555d98e	Boses tungo sa teksto
+94a3332a	Halimbawang Video 1
+faedeebd	Video tungo sa video
+e54b74eb	[REDACTED]
+2f69b4a7	[^A-Za-z0-9._-]
+08923978	mula sa {0}/{1}
+244767a2	access '{0}'
+f3396edd	hanggang {0} karakter
+e71bc15d	claude-{0}.txt
+9cc3f818	tagagawa '{0}'
+4eb93a96	fake-{0}-{1}
+6c4cfe82	http-{0}
+5a31c4cd	id ng file ng proyekto ({0}), ipinapadala lamang pagkatapos ng pahintulot
+74a9dd4d	kie-{0}{1}
+1e160302	limit=1
+dcdc32f9	Wala sa pinapayagang saklaw ang max_tokens.
+20edc23d	libong karakter
+1c94a834	libong token
+43253d5d	msg_{0}
+20f3d1c7	profile ng presyo
+c052ba97	presyo '{0}/{1}'
+3c90071b	provider '{0}'
+4d4e6838	Walang magagamit na resultUrls sa resultJson.
+78a9e5b7	taskId=
+67cf8de9	taskId={0}
+74df46b3	text/plain; charset=utf-8
+7aacdd69	{0} (tinatantiya)
+b99cf319	{0} (iniulat)
+84b7c07a	{0} (walang buwanang limitasyon)
+1dc3d84c	{0} hanggang {1}
+3cc3addf	{0} ay tumutukoy sa modelong '{1}' na hindi umiiral.
+2243ce0d	{0} ay tumutukoy sa provider na '{1}' na hindi umiiral.
+92f7da5a	{0} sa {1}
+5f2300e9	{0} sa {1} na provider ang nakakonekta · {2} access ang handa
+8bac6246	Idineklara ng {0} na available ang '{1}' nang hindi pa ito validated.
+6d3f624f	{0} kada {1}
+94a2d44b	Inuulit ng {0} ang kakayahang '{1}'.
+2cfe167e	Inuulit ng {0} ang parameter na '{1}'.
+d75c989a	May maling path ang {0}: gumamit ng relative path na nagsisimula sa '/', walang host, scheme o '..'.
+09d1ee0f	May maling code ng kakayahan ang {0} '{1}'.
+8994673a	May maling HTTP method ang {0} '{1}'.
+35b81d78	{0} {1} × {2}.
+af744d2f	{0}.exemplo.invalid
+20a6c584	{0}: ang parameter na '{1}' ay may minimum na mas malaki sa maximum.
+676c8468	{0}: ang parameter na '{1}' ay pagpipiliang walang opsyon.
+2fb27f82	{0}: may nire-reference ang isang restriksyon na parameter na '{1}' na hindi umiiral.
+4050a37e	Audio / Boses
+80ae94cc	× pagpapatakbo:

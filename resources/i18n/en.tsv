@@ -2802,3 +2802,399 @@ fefaf00d	{0} language(s) available on the website.
 7986371f	{0} installed.
 422de1b1	{0} removed.
 c3b4ed57	Please wait for the installation…
+92c895fc	'{0}' does not accept the value '{1}'.
+df4075eb	'{0}' cannot be greater than {1}.
+ef32c108	'{0}' cannot be less than {1}.
+232b2700	'{0}' exceeds {1} characters.
+ed984fe6	'{0}' must be true or false.
+495a3fac	'{0}' must be an integer.
+213e7a71	'{0}' must be a number.
+6b14eddb	--label={0} ({1})
+a08bd7e3	/languages/{0}
+3930cb29	The API responded {0}
+0054430c	The API responded {0}{1}{2}
+e65ee222	Cloud AI is turned off. Turn it on in AI Settings.
+e2c3884d	Cloud AI is off by default. Once it is on, each provider still needs to be enabled and have its API key registered; each submission asks for its consent.
+bfee8651	The authorization does not apply to this submission (files, model or purpose have changed).
+883ef802	The key does not have permission for this operation.
+369e99a2	The key is larger than the Windows vault accepts.
+357bb766	Billing is handled by the provider, in your API account.
+25853481	The task query came back without a state.
+4dd1ff24	The provider account has no balance or insufficient credit.
+70092b6b	Generation has not been completed by the provider yet.
+816014bf	The integration with this provider has not been validated yet.
+92041397	The model list came back in an unexpected format.
+cc94bcf2	The site list is not valid JSON.
+e2ac64d6	The site list is too large.
+3785fa3e	From a description
+5b7554a6	The creation response did not include a taskId.
+4f35b27e	The provider's response exceeded the allowed limit.
+11ef09cc	The provider's response is larger than the allowed limit.
+546bda47	The upload response did not include an HTTPS URL.
+dc553edb	The response is not a Claude message.
+4e43a94e	The response came back without text.
+49debbfe	The catalog version differs from the one informed by the site.
+f8e2a096	The catalog version must be positive.
+10c64477	Access '{0}' references the nonexistent endpoint '{1}'.
+9f286cc7	Access '{0}' references the nonexistent model '{1}'.
+d05353f9	Access '{0}' references the nonexistent price profile '{1}'.
+6c260a70	Access '{0}' references the nonexistent provider '{1}'.
+157a4cf4	Access '{0}' is available without any validated endpoint.
+42d0e202	Access '{0}' has no model identifier on the provider.
+f73285d9	Access '{0}' uses the endpoint '{1}' from another provider.
+059a7359	Accesses (providers)
+4a0bbf55	Model accesses
+3d6ade08	Monitoring interrupted: the provider may complete and charge for this task.
+6dad2eba	Waiting for consent
+e1094657	Waiting for validation
+ebd3492a	Waiting for validation: cannot be used yet.
+f5d2e6bd	There is no validated adapter for this provider yet.
+744205e4	Anthropic
+f4d08e2c	Analysis
+5ede56da	Image analysis
+d6ae8027	Video analysis
+c5f2eebb	Empty file or larger than the upload limit.
+aa11c6c1	Files to be sent:
+a35acdfa	Product subscriptions such as ChatGPT Plus/Pro and Claude Pro do not grant access to those vendors' APIs.
+4236e3f5	Product subscriptions such as ChatGPT Plus/Pro and Claude Pro do not grant access to those vendors' APIs. To use a provider's API you need an API key and that provider's own API billing.
+7b0f259d	Refresh tasks
+ca5839e3	Authorization
+21522dac	Test data notice
+29e63dcf	Notice about subscriptions and APIs
+a85ff21e	Quick actions
+3b58808c	Downloading result
+35e5a963	Bearer
+fe2af2c9	Bearer {0}
+e35a4672	Block sending when the price is unknown
+19635ac3	Block when the price is unknown
+1d06c306	Search model
+bc97134d	Search model, resource or description…
+d80e7a7f	Register this provider's API key.
+d89265a0	Path rejected: the destination must be a path relative to the provider's fixed host.
+ae7238f2	Cancellation requested
+b8d47818	Cancel task
+c55d0e91	Capability to compare
+fc083cb9	Cloud catalog with invalid format.
+e62354e8	Model catalog
+129ff407	Empty catalog.
+d06a14a8	Cloud base catalog missing from the application.
+be8251dd	Invalid cloud base catalog:
+b3ec9753	Invalid cloud base catalog: {0}
+8c7887d5	AI Center
+d1d22656	API key
+64b0388b	API key (stored only in the system vault)
+cd19d24d	Key stored in the system vault.
+095f835f	Invalid key
+46a9564a	Key removed.
+da78b104	System credential vault available: API keys are stored only there.
+0ebf03f3	System credential vault unavailable: cloud cannot be used.
+57740cbd	Vault unavailable
+688d206d	Paste the API key
+f1c3a91b	Invalid combination of parameters: {0}.
+ff35cce5	Comparator
+e1896953	Price comparator
+7444e37e	Connected
+62234598	AI Settings
+0a582aa3	Settings saved.
+3ec384dd	Query rejected: invalid characters.
+26335d9d	Usage
+31e47f4b	Test account
+45823eaa	Cookie
+bbe3fa7c	Fix the highlighted fields.
+013c25b2	Create image
+83cd3e69	Create script
+f2cd503f	Create video
+728f2d70	Estimated cost
+a5607583	Estimated cost: unknown.
+53488bc6	Estimated cost: {0} (approximate).
+eae2dbbb	Estimated cost: {0} (up to {1}). Billing comes from the provider.
+9fda0511	Simulated cost
+b2a19c89	Test data: models, providers and prices on this screen are fictitious, and the provider is simulated (nothing is sent over the internet).
+8c858b9c	Within the monthly limit.
+36ae4aac	Discontinued
+20324fbd	Off
+dc752353	Destination: {0}
+e784fee8	Type the API key.
+23ca55d4	Image editing (inpainting)
+d6f77958	In progress
+334646fd	Endpoint '{0}'
+71cfe60d	Unknown endpoint in the catalog.
+bb575bda	Sent to provider
+3814037e	Sent to provider {0}
+79c61d3b	Sent to provider {0}.
+e1d12d1a	Send
+ab66405e	Send to provider
+0ca1e5c6	Send to AI provider?
+0a3e09ab	Sending to provider…
+ff5fe895	Choose an access to simulate.
+c9be602b	Choose a model from the list to see the details.
+5a4bb82f	This operation would exceed the monthly limit ({0}).
+db1a5370	This simulation would exceed the monthly limit.
+4b7fa1ed	Cloud status
+a1b58dc5	Unknown task state in the response.
+77d4565c	Provider status
+f8f6a8cd	Uncertain status
+a2f0f6e8	This access is still awaiting validation and cannot be used.
+39407106	This provider is turned off.
+ec0eda49	Estimated
+b7377ae8	Estimated: {0} (up to {1})
+71e50677	Estimate: billing comes from the provider and may vary by up to 20%.
+352ceec0	Estimate the cost before sending. Nothing is sent from this screen.
+5398bd5b	Test Studio
+a2cccb06	Runs
+3fe92941	Example Manufacturer
+d46c6f8b	Connection failure with the provider:
+20a8be42	Connection failure with the provider: {0}
+f39dd9ba	Close notice
+bdf62909	Capability filter
+c17460bf	Category filter
+c9888e36	Provider filter
+f7aa793b	Purpose: {0}
+a4cdd8f2	Catalog format {0} is not supported (expected {1}).
+b6a01fa0	Endpoint form
+65c1b579	Spent this month: {0} of {1}.
+4580261f	Spent this month: {0} of {1}. {2}
+23139230	Generate with {0}
+9b044ccf	Generate voice for the video
+c1909452	Image generation from text (fictitious).
+06182647	Music generation
+4d8cc309	Script generation
+0f11754f	Text generation
+0a680a67	Short video generation from text or image (fictitious).
+82c52025	Save key
+1186b532	Save API key
+f0c1a96c	Enable this provider
+9792f479	Enable provider
+ab619655	Usage history
+cc924de1	Invalid host: enter only the host name.
+e0e2f563	Local AI (background removal, subtitles, tracking…) runs only on this computer and sends nothing over the internet.
+c1627a41	Local AI and cloud AI
+2fc9e92c	Cloud AI sends the text, images or excerpts you choose to a provider, only after your consent for each operation, and is billed by the provider.
+b466467a	Invalid provider id: '{0}'.
+a7a9eae8	Invalid task identifier.
+350380cc	Invalid {0} identifier: '{1}'.
+ba56c4ad	Repeated {0} identifier: '{1}'.
+789c62cf	Test Image 2
+5503992c	Image to image
+9acdf375	Image to video
+a4ae1801	Important about subscriptions and APIs
+7b864750	Unavailable for now
+2543ec57	Enter the API key.
+69609d8c	Enter a text or an image.
+792b709d	Invalid cloudCatalog item.
+61e6ca5b	Turn on cloud AI
+cd793513	Turn on cloud AI (global key)
+d75d7995	Turn cloud on or off
+84c61d17	Limited
+a8752096	Provider usage limit reached. Try again later.
+49d40b0e	Daily limit
+98261186	Monthly limit
+8a70dba0	Per-operation limit
+4f22a253	Cost limits
+fade927f	Clear filters
+798a4a8f	The {0} link must be an absolute HTTPS URL.
+e00c4aa9	Lowest price
+46805822	Settings message
+8084f1ec	Tasks message
+d2b35cf5	Model '{0}' references the nonexistent manufacturer '{1}'.
+e84e2ca1	Model and provider
+ba0c2101	Model: {0}
+8fccd1a9	Models
+224a9822	Invalid currency in '{0}/{1}'.
+8b3ae17e	Showing {0} of {1} models
+175c955e	Block reason
+673b38c0	Narration (TTS)
+997b0da0	Narration from text (fictitious).
+f1726671	No validated access with a price for this capability.
+b21fb7de	No usage recorded. Nothing was sent to the cloud.
+bcdcea8d	No text will be sent.
+444e6983	No key configured.
+23cf8a4b	No API key configured for this provider.
+0f14856a	No image, video or audio will be sent.
+c5862625	No cloud tasks. Local operations do not appear here.
+18332342	Cloud off
+c406ff7a	Cloud off by default
+bc376aac	Cloud off.
+372ac3fd	Cloud on
+05a4ec64	Cloud on.
+f55447e3	Not connected
+cba38156	Do not send
+a1ec942f	Could not query the site ({0}). The current catalog remains in use.
+d1b4ea55	Could not write the key to the Windows vault.
+eaf1d75d	Could not write the key to the system vault (Secret Service).
+abbc43fd	Could not start secret-tool.
+00aec450	Could not read the key from the Windows vault.
+09885132	Could not remove the key from the Windows vault.
+f762119b	The catalog has expired.
+41b4038a	The system credential vault is not available on this computer. Without it, API keys cannot be stored and cloud is unavailable; the rest of the editor works normally.
+39507500	The system credential vault is not available: cloud is unavailable.
+5dbfedfa	The system credential vault is not available; cloud AI cannot be used on this computer.
+78aeffea	The system vault (Secret Service) is not available.
+717e4b39	The system vault is not available: the key was not saved.
+00b749fa	The system vault is not available; cloud AI cannot be used.
+ae79c77a	The estimated cost ({0}) exceeds the per-operation limit ({1}).
+5c5bb95b	The result download stalled and was interrupted.
+37b2b1fd	The result download was interrupted.
+5af3d810	The result download responded {0}.
+b3fc23da	The download ended before the end of the file.
+2f39f39e	The result address is not among the provider's allowed hosts.
+8a213c49	Sending was canceled.
+93d2fcb3	Sending was not authorized.
+2e2e11fb	The hash of the downloaded catalog does not match the site's.
+0fd09142	The site's cloudCatalog item is out of the standard format.
+d25714d6	The model refused the request.
+1dc2be97	Parameter '{0}' does not exist on this endpoint.
+47d2c7fe	Parameter '{0}' is required.
+f6ec37c1	The price of this access is unknown and sending is blocked in AI Settings.
+69baac55	The prompt is required.
+f39e5fb9	Provider '{0}' has left the catalog.
+d5470717	The provider is unavailable at the moment.
+f1330135	The fake provider does not generate files.
+7d150dd9	The provider did not accept the request.
+747fc3e7	The provider did not complete the task.
+57031923	The provider could not fulfill the operation.
+180b7445	The provider did not respond in time.
+c1f54b27	The provider rejected the API key.
+af78359d	The provider responded in an unexpected format.
+8a0dba72	The provider responded {0}
+93608478	The provider responded {0}{1}
+a5bf5a51	The provider tried to redirect the request; refused for security.
+8cda7679	The result exceeded the allowed limit during download.
+d837372f	The result came back empty.
+f915b7ac	The result is larger than the allowed limit.
+b9217561	secret-tool did not respond.
+c6e9fc3f	The site has not published a cloud catalog yet.
+c28c61c0	The site responded {0} when downloading the catalog.
+12abed8f	The site responded {0}.
+c08e3f68	The size of the downloaded catalog differs from the one informed by the site.
+121ff34e	The upload was refused by the provider.
+1b8d52ae	Sort by
+a12a342d	Sort by:
+460dd15b	Monthly budget
+16cff640	To use a provider's API you need an API key and that provider's own API billing.
+ab91f8c2	Parameters
+c1238389	Parameters do not match the endpoint.
+cb19bf9d	Request from another provider.
+ff5cedbd	Price profile '{0}' repeats the metric '{1}'.
+4eec18dc	Per day (US$)
+e2459212	Per month (US$)
+3fb08f26	Per operation (US$)
+968c386a	Per {0}
+915370b0	Price '{0}/{1}' changed from {2} {3} to {4} {5}.
+c789a7a7	Price (highest)
+435c0441	Price (lowest)
+33184b37	Unknown price
+d8545532	Unknown price for this access.
+3a2c31c7	Unknown price: cannot estimate.
+98819541	Negative price in '{0}/{1}'.
+548dd4ab	Price without unit in '{0}/{1}'.
+c7c8ae43	Prices per unit
+2f22343a	Provider privacy: {0}
+0ad03e98	Processed locally
+fb8da11a	Ready to use.
+07f24ce4	Provider
+ed477c70	Alpha Provider (fictitious)
+864a9fc6	Beta Provider (fictitious)
+0ade09ef	Gamma Provider (fictitious)
+24f734cc	Invalid provider.
+20b635eb	Repeated provider: '{0}'.
+dd6378cf	Providers
+622d10e8	Providers, models, prices and usage. Local AI sends nothing; cloud only with your consent.
+917b54f0	Quantity
+f214e93d	Number of models
+d7dbc9c5	Draft
+4208112a	Resources (capabilities)
+0568e96c	Redirect refused on download.
+5b455ade	Remove key
+9eba8e04	Remove API key
+0000ab42	Reported
+9efd4e52	Provider response is not JSON.
+a5175a8f	Provider response without the code field.
+1c45d339	Send result
+dd53c5b0	Result not found (a synchronous send does not survive a restart).
+65c0b06b	Result not found.
+a07b55d1	Retention and use for training: unknown. See the provider's privacy policy.
+f32babc7	Scripts and text analysis (fictitious).
+b80d38ac	Scripts and texts for narration
+deeb347b	Save AI settings
+a863b400	No internet connection.
+635ea02a	No internet connection. Nothing was charged; the editor keeps working.
+b21ee87b	No monthly limit set (AI Settings).
+67e232c2	No response from the provider. Check the connection.
+ecd1fae1	Not supported
+0201659b	The text you wrote (prompt) will be sent.
+c1509b8b	AI Center sections
+3e9a275a	Cost simulator
+bd2d2d14	Prices can only be compared in the same billing unit (per second, per image, per thousand tokens…). Prices are estimates; billing comes from the provider.
+5415931a	Task canceled at the provider.
+1d99c39f	Task completed without resultJson.
+4b2b8ace	Tasks
+8a1bd5d3	Cloud tasks
+36c1ea90	Provider terms: {0}
+c8c226dd	Text / Script
+ed890a89	Example Text
+3374749d	Text to image
+bbd0e2ac	Text to speech (TTS)
+45ecc58a	Text to video
+0667c53c	File type not accepted for sending.
+1c3f0a05	Month total
+516dcb43	Month total:
+d3e7939b	Total by provider
+f367b281	US$
+4a28db30	Monthly budget usage
+ead4bc3b	Validating
+e9431da6	Values are estimated before sending and, when the provider reports them, reported afterward. They do not include your content.
+b18f38c9	See providers
+af572a43	Version {0} is older than the one already in use ({1}).
+36664e82	Overview
+2c19e61b	You did not authorize the sending. Nothing was sent to the provider.
+2b05d616	Back to editor
+e7e72659	Test Voice
+c555d98e	Speech to text
+94a3332a	Example Video 1
+faedeebd	Video to video
+e54b74eb	[REDACTED]
+2f69b4a7	[^A-Za-z0-9._-]
+08923978	from {0}/{1}
+244767a2	access '{0}'
+f3396edd	up to {0} characters
+e71bc15d	claude-{0}.txt
+9cc3f818	manufacturer '{0}'
+4eb93a96	fake-{0}-{1}
+6c4cfe82	http-{0}
+5a31c4cd	project file id ({0}), sent only after consent
+74a9dd4d	kie-{0}{1}
+1e160302	limit=1
+dcdc32f9	max_tokens outside the allowed range.
+20edc23d	thousand characters
+1c94a834	thousand tokens
+43253d5d	msg_{0}
+20f3d1c7	price profile
+c052ba97	price '{0}/{1}'
+3c90071b	provider '{0}'
+4d4e6838	resultJson without usable resultUrls.
+78a9e5b7	taskId=
+67cf8de9	taskId={0}
+74df46b3	text/plain; charset=utf-8
+7aacdd69	{0} (estimated)
+b99cf319	{0} (reported)
+84b7c07a	{0} (no monthly limit)
+1dc3d84c	{0} to {1}
+3cc3addf	{0} references the nonexistent model '{1}'.
+2243ce0d	{0} references the nonexistent provider '{1}'.
+92f7da5a	{0} of {1}
+5f2300e9	{0} of {1} connected providers · {2} accesses ready
+8bac6246	{0} declares '{1}' as available without being validated.
+6d3f624f	{0} per {1}
+94a2d44b	{0} repeats the capability '{1}'.
+2cfe167e	{0} repeats the parameter '{1}'.
+d75c989a	{0} has an invalid path: use a relative path starting with '/', without host, scheme or '..'.
+09d1ee0f	{0} has an invalid capability code '{1}'.
+8994673a	{0} has an invalid HTTP method '{1}'.
+35b81d78	{0} {1} × {2}.
+af744d2f	{0}.exemplo.invalid
+20a6c584	{0}: parameter '{1}' has a minimum greater than the maximum.
+676c8468	{0}: parameter '{1}' is a choice with no options.
+2fb27f82	{0}: a constraint references the nonexistent parameter '{1}'.
+4050a37e	Audio / Voice
+80ae94cc	× runs:

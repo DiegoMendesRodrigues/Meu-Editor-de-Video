@@ -3121,3 +3121,399 @@ a59fbd11	◇ membuat keyframe di posisi kursor; dengan keyframe, mengubah nilai 
 65e573ea	☰ Lapisan penyesuaian
 ddf40d55	⚠ Media dihapus
 150487bd	⧉  Klip gabungan
+92c895fc	'{0}' tidak menerima nilai '{1}'.
+df4075eb	'{0}' tidak boleh lebih besar dari {1}.
+ef32c108	'{0}' tidak boleh lebih kecil dari {1}.
+232b2700	'{0}' melebihi {1} karakter.
+ed984fe6	'{0}' harus berupa true atau false.
+495a3fac	'{0}' harus berupa bilangan bulat.
+213e7a71	'{0}' harus berupa angka.
+6b14eddb	--label={0} ({1})
+a08bd7e3	/languages/{0}
+3930cb29	API merespons {0}
+0054430c	API merespons {0}{1}{2}
+e65ee222	AI di cloud nonaktif. Aktifkan di Pengaturan AI.
+e2c3884d	AI di cloud dimulai dalam keadaan nonaktif. Setelah diaktifkan, setiap penyedia tetap harus diaktifkan dan kunci API-nya didaftarkan; setiap pengiriman meminta persetujuan Anda.
+bfee8651	Otorisasi tidak berlaku untuk pengiriman ini (file, model, atau tujuan telah berubah).
+883ef802	Kunci tidak memiliki izin untuk operasi ini.
+369e99a2	Kunci lebih besar dari yang diterima oleh Windows Credential Vault.
+357bb766	Penagihan dilakukan oleh penyedia, di akun API Anda.
+25853481	Kueri status tugas datang tanpa status.
+4dd1ff24	Akun penyedia tidak memiliki saldo atau kredit yang cukup.
+70092b6b	Pembuatan belum selesai di penyedia.
+816014bf	Integrasi dengan penyedia ini belum divalidasi.
+92041397	Daftar model datang dalam format yang tidak terduga.
+cc94bcf2	Daftar dari situs bukan JSON yang valid.
+e2ac64d6	Daftar dari situs terlalu besar.
+3785fa3e	Dari sebuah deskripsi
+5b7554a6	Respons pembuatan tidak menyertakan taskId.
+4f35b27e	Respons penyedia melewati batas yang diizinkan.
+11ef09cc	Respons penyedia lebih besar dari batas yang diizinkan.
+546bda47	Respons unggahan tidak menyertakan URL HTTPS.
+dc553edb	Respons bukan pesan dari Claude.
+4e43a94e	Respons datang tanpa teks.
+49debbfe	Versi katalog berbeda dari yang diinformasikan situs.
+f8e2a096	Versi katalog harus positif.
+10c64477	Akses '{0}' merujuk ke endpoint '{1}' yang tidak ada.
+9f286cc7	Akses '{0}' merujuk ke model '{1}' yang tidak ada.
+d05353f9	Akses '{0}' merujuk ke profil harga '{1}' yang tidak ada.
+6c260a70	Akses '{0}' merujuk ke penyedia '{1}' yang tidak ada.
+157a4cf4	Akses '{0}' tersedia tanpa endpoint yang tervalidasi.
+42d0e202	Akses '{0}' tidak memiliki ID model di penyedia.
+f73285d9	Akses '{0}' menggunakan endpoint '{1}' milik penyedia lain.
+059a7359	Akses (penyedia)
+4a0bbf55	Akses model
+3d6ade08	Pemantauan dihentikan: penyedia mungkin menyelesaikan dan menagih tugas ini.
+6dad2eba	Menunggu persetujuan
+e1094657	Menunggu validasi
+ebd3492a	Menunggu validasi: belum dapat digunakan.
+f5d2e6bd	Belum ada adaptor tervalidasi untuk penyedia ini.
+744205e4	Anthropic
+f4d08e2c	Analisis
+5ede56da	Analisis gambar
+d6ae8027	Analisis video
+c5f2eebb	File kosong atau lebih besar dari batas pengiriman.
+aa11c6c1	File yang akan dikirim:
+a35acdfa	Langganan produk seperti ChatGPT Plus/Pro dan Claude Pro tidak memberi akses ke API dari produsen tersebut.
+4236e3f5	Langganan produk seperti ChatGPT Plus/Pro dan Claude Pro tidak memberi akses ke API dari produsen tersebut. Untuk menggunakan API penyedia diperlukan kunci API dan penagihan API tersendiri dari penyedia.
+7b0f259d	Perbarui tugas
+ca5839e3	Authorization
+21522dac	Peringatan data uji
+29e63dcf	Peringatan tentang langganan dan API
+a85ff21e	Tindakan cepat
+3b58808c	Mengunduh hasil
+35e5a963	Bearer
+fe2af2c9	Bearer {0}
+e35a4672	Blokir pengiriman saat harga tidak diketahui
+19635ac3	Blokir saat harga tidak diketahui
+1d06c306	Cari model
+bc97134d	Cari model, kemampuan, atau deskripsi…
+d80e7a7f	Daftarkan kunci API penyedia ini.
+d89265a0	Jalur ditolak: tujuan harus berupa jalur relatif terhadap host tetap penyedia.
+ae7238f2	Pembatalan diminta
+b8d47818	Batalkan tugas
+c55d0e91	Kapasitas untuk dibandingkan
+fc083cb9	Katalog cloud memiliki format tidak valid.
+e62354e8	Katalog model
+129ff407	Katalog kosong.
+d06a14a8	Katalog dasar cloud tidak ada di aplikasi.
+be8251dd	Katalog dasar cloud tidak valid:
+b3ec9753	Katalog dasar cloud tidak valid: {0}
+8c7887d5	Pusat AI
+d1d22656	Kunci API
+64b0388b	Kunci API (disimpan hanya di vault sistem)
+cd19d24d	Kunci disimpan di vault sistem.
+095f835f	Kunci tidak valid
+46a9564a	Kunci dihapus.
+da78b104	Vault kredensial sistem tersedia: kunci API hanya disimpan di sana.
+0ebf03f3	Vault kredensial sistem tidak tersedia: cloud tidak dapat digunakan.
+57740cbd	Vault kredensial tidak tersedia
+688d206d	Tempel kunci API
+f1c3a91b	Kombinasi parameter tidak valid: {0}.
+ff35cce5	Pembanding
+e1896953	Pembanding harga
+7444e37e	Terhubung
+62234598	Pengaturan AI
+0a582aa3	Pengaturan disimpan.
+3ec384dd	Kueri ditolak: karakter tidak valid.
+26335d9d	Konsumsi
+31e47f4b	Akun uji
+45823eaa	Cookie
+bbe3fa7c	Perbaiki kolom yang disorot.
+013c25b2	Buat gambar
+83cd3e69	Buat naskah
+f2cd503f	Buat video
+728f2d70	Perkiraan biaya
+a5607583	Perkiraan biaya: tidak diketahui.
+53488bc6	Perkiraan biaya: {0} (perkiraan).
+eae2dbbb	Perkiraan biaya: {0} (hingga {1}). Penagihan dilakukan oleh penyedia.
+9fda0511	Biaya simulasi
+b2a19c89	Data uji: model, penyedia, dan harga di layar ini fiktif, dan penyedia disimulasikan (tidak ada yang dikirim lewat internet).
+8c858b9c	Dalam batas bulanan.
+36ae4aac	Tidak digunakan lagi
+20324fbd	Nonaktif
+dc752353	Tujuan: {0}
+e784fee8	Ketik kunci API.
+23ca55d4	Pengeditan gambar (inpainting)
+d6f77958	Sedang berjalan
+334646fd	Endpoint '{0}'
+71cfe60d	Endpoint tidak dikenal di katalog.
+bb575bda	Terkirim ke penyedia
+3814037e	Terkirim ke penyedia {0}
+79c61d3b	Terkirim ke penyedia {0}.
+e1d12d1a	Kirim
+ab66405e	Kirim ke penyedia
+0ca1e5c6	Kirim ke penyedia AI?
+0a3e09ab	Mengirim ke penyedia…
+ff5fe895	Pilih akses untuk disimulasikan.
+c9be602b	Pilih model dari daftar untuk melihat detailnya.
+5a4bb82f	Operasi ini akan melampaui batas bulanan ({0}).
+db1a5370	Simulasi ini akan melampaui batas bulanan.
+4b7fa1ed	Status cloud
+a1b58dc5	Status tugas tidak dikenal dalam respons.
+77d4565c	Status penyedia
+f8f6a8cd	Status tidak pasti
+a2f0f6e8	Akses ini masih menunggu validasi dan tidak dapat digunakan.
+39407106	Penyedia ini nonaktif.
+ec0eda49	Diperkirakan
+b7377ae8	Diperkirakan: {0} (hingga {1})
+71e50677	Perkiraan: penagihan dilakukan oleh penyedia dan dapat bervariasi hingga 20%.
+352ceec0	Perkirakan biaya sebelum mengirim. Tidak ada yang dikirim dari layar ini.
+5398bd5b	Studio Uji
+a2cccb06	Eksekusi
+3fe92941	Produsen Contoh
+d46c6f8b	Koneksi ke penyedia gagal:
+20a8be42	Koneksi ke penyedia gagal: {0}
+f39dd9ba	Tutup peringatan
+bdf62909	Filter kapasitas
+c17460bf	Filter kategori
+c9888e36	Filter penyedia
+f7aa793b	Tujuan: {0}
+a4cdd8f2	Format katalog {0} tidak didukung (diharapkan {1}).
+b6a01fa0	Formulir endpoint
+65c1b579	Pengeluaran bulan ini: {0} dari {1}.
+4580261f	Pengeluaran bulan ini: {0} dari {1}. {2}
+23139230	Hasilkan dengan {0}
+9b044ccf	Buat suara untuk video
+c1909452	Pembuatan gambar dari teks (fiktif).
+06182647	Pembuatan musik
+4d8cc309	Pembuatan naskah
+0f11754f	Pembuatan teks
+0a680a67	Pembuatan video pendek dari teks atau gambar (fiktif).
+82c52025	Simpan kunci
+1186b532	Simpan kunci API
+f0c1a96c	Aktifkan penyedia ini
+9792f479	Aktifkan penyedia
+ab619655	Riwayat konsumsi
+cc924de1	Host tidak valid: masukkan hanya nama host.
+e0e2f563	AI lokal (hapus latar belakang, subtitle, pelacakan…) hanya berjalan di komputer ini dan tidak mengirim apa pun lewat internet.
+c1627a41	AI lokal dan AI di cloud
+2fc9e92c	AI di cloud mengirim teks, gambar, atau cuplikan yang dipilih ke penyedia, hanya setelah persetujuan Anda untuk setiap operasi, dan ditagih oleh penyedia.
+b466467a	ID penyedia tidak valid: '{0}'.
+a7a9eae8	ID tugas tidak valid.
+350380cc	ID {0} tidak valid: '{1}'.
+ba56c4ad	ID {0} duplikat: '{1}'.
+789c62cf	Gambar Uji 2
+5503992c	Gambar ke gambar
+9acdf375	Gambar ke video
+a4ae1801	Penting tentang langganan dan API
+7b864750	Belum tersedia untuk saat ini
+2543ec57	Masukkan kunci API.
+69609d8c	Masukkan teks atau gambar.
+792b709d	Item cloudCatalog tidak valid.
+61e6ca5b	Aktifkan AI di cloud
+cd793513	Aktifkan AI di cloud (kunci umum)
+d75d7995	Aktifkan atau nonaktifkan cloud
+84c61d17	Terbatas
+a8752096	Batas penggunaan penyedia tercapai. Coba lagi nanti.
+49d40b0e	Batas per hari
+98261186	Batas per bulan
+8a70dba0	Batas per operasi
+4f22a253	Batas biaya
+fade927f	Hapus filter
+798a4a8f	Tautan {0} harus HTTPS absolut.
+e00c4aa9	Harga terendah
+46805822	Pesan dari pengaturan
+8084f1ec	Pesan dari tugas
+d2b35cf5	Model '{0}' merujuk ke produsen '{1}' yang tidak ada.
+e84e2ca1	Model dan penyedia
+ba0c2101	Model: {0}
+8fccd1a9	Model
+224a9822	Mata uang tidak valid di '{0}/{1}'.
+8b3ae17e	Menampilkan {0} dari {1} model
+175c955e	Alasan pemblokiran
+673b38c0	Narasi (TTS)
+997b0da0	Narasi dari teks (fiktif).
+f1726671	Tidak ada akses tervalidasi dengan harga untuk kapasitas ini.
+b21fb7de	Tidak ada konsumsi tercatat. Tidak ada yang dikirim ke cloud.
+bcdcea8d	Tidak ada teks yang akan dikirim.
+444e6983	Belum ada kunci yang dikonfigurasi.
+23cf8a4b	Belum ada kunci API yang dikonfigurasi untuk penyedia ini.
+0f14856a	Tidak ada gambar, video, atau audio yang akan dikirim.
+c5862625	Tidak ada tugas di cloud. Operasi lokal tidak muncul di sini.
+18332342	Cloud nonaktif
+c406ff7a	Cloud nonaktif secara default
+bc376aac	Cloud nonaktif.
+372ac3fd	Cloud aktif
+05a4ec64	Cloud aktif.
+f55447e3	Tidak terhubung
+cba38156	Jangan kirim
+a1ec942f	Tidak dapat mengakses situs ({0}). Katalog saat ini tetap digunakan.
+d1b4ea55	Tidak dapat menyimpan kunci ke Windows Credential Vault.
+eaf1d75d	Tidak dapat menyimpan kunci ke vault sistem (Secret Service).
+abbc43fd	Tidak dapat memulai secret-tool.
+00aec450	Tidak dapat membaca kunci dari Windows Credential Vault.
+09885132	Tidak dapat menghapus kunci dari Windows Credential Vault.
+f762119b	Katalog sudah kedaluwarsa.
+41b4038a	Vault kredensial sistem tidak tersedia di komputer ini. Tanpa itu kunci API tidak dapat disimpan dan cloud tidak tersedia; bagian lain editor tetap berfungsi normal.
+39507500	Vault kredensial sistem tidak tersedia: cloud tidak tersedia.
+5dbfedfa	Vault kredensial sistem tidak tersedia; AI di cloud tidak dapat digunakan di komputer ini.
+78aeffea	Vault sistem (Secret Service) tidak tersedia.
+717e4b39	Vault sistem tidak tersedia: kunci tidak disimpan.
+00b749fa	Vault sistem tidak tersedia; AI di cloud tidak dapat digunakan.
+ae79c77a	Perkiraan biaya ({0}) melewati batas per operasi ({1}).
+5c5bb95b	Unduhan hasil terhenti dan dibatalkan.
+37b2b1fd	Unduhan hasil dibatalkan.
+5af3d810	Unduhan hasil merespons {0}.
+b3fc23da	Unduhan selesai sebelum akhir file.
+2f39f39e	Alamat hasil tidak termasuk dalam host yang diizinkan untuk penyedia.
+8a213c49	Pengiriman dibatalkan.
+93d2fcb3	Pengiriman tidak diotorisasi.
+2e2e11fb	Hash katalog yang diunduh tidak cocok dengan yang ada di situs.
+0fd09142	Item cloudCatalog di situs tidak sesuai standar.
+d25714d6	Model menolak permintaan.
+1dc2be97	Parameter '{0}' tidak ada di endpoint ini.
+47d2c7fe	Parameter '{0}' wajib diisi.
+f6ec37c1	Harga akses ini tidak diketahui dan pengiriman diblokir di Pengaturan AI.
+69baac55	Prompt wajib diisi.
+f39e5fb9	Penyedia '{0}' sudah tidak ada di katalog.
+d5470717	Penyedia tidak tersedia saat ini.
+f1330135	Penyedia palsu tidak menghasilkan file.
+7d150dd9	Penyedia tidak menerima permintaan.
+747fc3e7	Penyedia tidak menyelesaikan tugas.
+57031923	Penyedia tidak dapat memenuhi operasi.
+180b7445	Penyedia tidak merespons tepat waktu.
+c1f54b27	Penyedia menolak kunci API.
+af78359d	Penyedia merespons dalam format yang tidak terduga.
+8a0dba72	Penyedia merespons {0}
+93608478	Penyedia merespons {0}{1}
+a5bf5a51	Penyedia mencoba mengalihkan permintaan; ditolak demi keamanan.
+8cda7679	Hasil melewati batas yang diizinkan selama unduhan.
+d837372f	Hasil datang kosong.
+f915b7ac	Hasil lebih besar dari batas yang diizinkan.
+b9217561	secret-tool tidak merespons.
+c6e9fc3f	Situs belum menerbitkan katalog cloud.
+c28c61c0	Situs merespons {0} saat mengunduh katalog.
+12abed8f	Situs merespons {0}.
+c08e3f68	Ukuran katalog yang diunduh berbeda dari yang diinformasikan situs.
+121ff34e	Unggahan ditolak oleh penyedia.
+1b8d52ae	Urutkan berdasarkan
+a12a342d	Urutkan berdasarkan:
+460dd15b	Anggaran bulanan
+16cff640	Untuk menggunakan API penyedia diperlukan kunci API dan penagihan API tersendiri dari penyedia.
+ab91f8c2	Parameter
+c1238389	Parameter tidak sesuai dengan endpoint.
+cb19bf9d	Permintaan dari penyedia lain.
+ff5cedbd	Profil harga '{0}' mengulang metrik '{1}'.
+4eec18dc	Per hari (US$)
+e2459212	Per bulan (US$)
+3fb08f26	Per operasi (US$)
+968c386a	Per {0}
+915370b0	Harga '{0}/{1}' berubah dari {2} {3} menjadi {4} {5}.
+c789a7a7	Harga (tertinggi)
+435c0441	Harga (terendah)
+33184b37	Harga tidak diketahui
+d8545532	Harga tidak diketahui untuk akses ini.
+3a2c31c7	Harga tidak diketahui: tidak dapat memperkirakan.
+98819541	Harga negatif di '{0}/{1}'.
+548dd4ab	Harga tanpa satuan di '{0}/{1}'.
+c7c8ae43	Harga per satuan
+2f22343a	Privasi penyedia: {0}
+0ad03e98	Diproses secara lokal
+fb8da11a	Siap digunakan.
+07f24ce4	Penyedia
+ed477c70	Penyedia Alfa (fiktif)
+864a9fc6	Penyedia Beta (fiktif)
+0ade09ef	Penyedia Gama (fiktif)
+24f734cc	Penyedia tidak valid.
+20b635eb	Penyedia duplikat: '{0}'.
+dd6378cf	Penyedia
+622d10e8	Penyedia, model, harga, dan konsumsi. AI lokal tidak mengirim apa pun; cloud hanya dengan persetujuan Anda.
+917b54f0	Jumlah
+f214e93d	Jumlah model
+d7dbc9c5	Draf
+4208112a	Kemampuan (capabilities)
+0568e96c	Pengalihan ditolak saat unduhan.
+5b455ade	Hapus kunci
+9eba8e04	Hapus kunci API
+0000ab42	Dilaporkan
+9efd4e52	Respons penyedia bukan JSON.
+a5175a8f	Respons penyedia tidak memiliki kolom code.
+1c45d339	Hasil pengiriman
+dd53c5b0	Hasil tidak ditemukan (pengiriman sinkron tidak bertahan setelah restart).
+65c0b06b	Hasil tidak ditemukan.
+a07b55d1	Retensi dan penggunaan untuk pelatihan: tidak diketahui. Lihat kebijakan privasi penyedia.
+f32babc7	Naskah dan analisis teks (fiktif).
+b80d38ac	Naskah dan teks untuk narasi
+deeb347b	Simpan pengaturan AI
+a863b400	Tidak ada koneksi internet.
+635ea02a	Tidak ada koneksi internet. Tidak ada yang ditagih; editor tetap berfungsi.
+b21ee87b	Belum ada batas bulanan (Pengaturan AI).
+67e232c2	Tidak ada respons dari penyedia. Periksa koneksi.
+ecd1fae1	Tidak didukung
+0201659b	Teks yang Anda tulis (prompt) akan dikirim.
+c1509b8b	Bagian Pusat AI
+3e9a275a	Simulator biaya
+bd2d2d14	Harga hanya dibandingkan dalam satuan penagihan yang sama (per detik, per gambar, per seribu token…). Harga adalah perkiraan; penagihan dilakukan oleh penyedia.
+5415931a	Tugas dibatalkan di penyedia.
+1d99c39f	Tugas selesai tanpa resultJson.
+4b2b8ace	Tugas
+8a1bd5d3	Tugas di cloud
+36c1ea90	Ketentuan penyedia: {0}
+c8c226dd	Teks / Naskah
+ed890a89	Teks Contoh
+3374749d	Teks ke gambar
+bbd0e2ac	Teks ke suara (TTS)
+45ecc58a	Teks ke video
+0667c53c	Jenis file tidak diterima untuk pengiriman.
+1c3f0a05	Total bulan ini
+516dcb43	Total bulan ini:
+d3e7939b	Total per penyedia
+f367b281	US$
+4a28db30	Penggunaan anggaran bulanan
+ead4bc3b	Memvalidasi
+e9431da6	Nilai perkiraan sebelum pengiriman dan, jika penyedia melaporkannya, nilai yang dilaporkan setelahnya. Tidak termasuk konten Anda.
+b18f38c9	Lihat penyedia
+af572a43	Versi {0} lebih lama dari yang sudah digunakan ({1}).
+36664e82	Ringkasan
+2c19e61b	Anda tidak mengotorisasi pengiriman. Tidak ada yang dikirim ke penyedia.
+2b05d616	Kembali ke editor
+e7e72659	Suara Uji
+c555d98e	Suara ke teks
+94a3332a	Video Contoh 1
+faedeebd	Video ke video
+e54b74eb	[REDACTED]
+2f69b4a7	[^A-Za-z0-9._-]
+08923978	dari {0}/{1}
+244767a2	akses '{0}'
+f3396edd	hingga {0} karakter
+e71bc15d	claude-{0}.txt
+9cc3f818	produsen '{0}'
+4eb93a96	fake-{0}-{1}
+6c4cfe82	http-{0}
+5a31c4cd	ID file proyek ({0}), dikirim hanya setelah persetujuan
+74a9dd4d	kie-{0}{1}
+1e160302	limit=1
+dcdc32f9	max_tokens di luar rentang yang diizinkan.
+20edc23d	ribu karakter
+1c94a834	ribu token
+43253d5d	msg_{0}
+20f3d1c7	profil harga
+c052ba97	harga '{0}/{1}'
+3c90071b	penyedia '{0}'
+4d4e6838	resultJson tanpa resultUrls yang dapat digunakan.
+78a9e5b7	taskId=
+67cf8de9	taskId={0}
+74df46b3	text/plain; charset=utf-8
+7aacdd69	{0} (diperkirakan)
+b99cf319	{0} (dilaporkan)
+84b7c07a	{0} (tanpa batas bulanan)
+1dc3d84c	{0} hingga {1}
+3cc3addf	{0} merujuk ke model '{1}' yang tidak ada.
+2243ce0d	{0} merujuk ke penyedia '{1}' yang tidak ada.
+92f7da5a	{0} dari {1}
+5f2300e9	{0} dari {1} penyedia terhubung · {2} akses siap
+8bac6246	{0} menyatakan '{1}' tersedia padahal belum divalidasi.
+6d3f624f	{0} per {1}
+94a2d44b	{0} mengulang kapasitas '{1}'.
+2cfe167e	{0} mengulang parameter '{1}'.
+d75c989a	{0} memiliki jalur tidak valid: gunakan jalur relatif yang diawali '/', tanpa host, skema, atau '..'.
+09d1ee0f	{0} memiliki kode kapasitas tidak valid '{1}'.
+8994673a	{0} memiliki metode HTTP tidak valid '{1}'.
+35b81d78	{0} {1} × {2}.
+af744d2f	{0}.exemplo.invalid
+20a6c584	{0}: parameter '{1}' memiliki minimum lebih besar dari maksimum.
+676c8468	{0}: parameter '{1}' adalah pilihan tanpa opsi.
+2fb27f82	{0}: sebuah batasan merujuk ke parameter '{1}' yang tidak ada.
+4050a37e	Audio / Suara
+80ae94cc	× eksekusi:
