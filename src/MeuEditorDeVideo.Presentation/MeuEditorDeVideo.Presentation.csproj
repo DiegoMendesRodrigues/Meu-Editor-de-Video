@@ -19,6 +19,7 @@
     <ProjectReference Include="..\MeuEditorDeVideo.AIEngine\MeuEditorDeVideo.AIEngine.csproj" />
     <ProjectReference Include="..\MeuEditorDeVideo.RenderingEngine\MeuEditorDeVideo.RenderingEngine.csproj" />
     <ProjectReference Include="..\MeuEditorDeVideo.ModelDownloads\MeuEditorDeVideo.ModelDownloads.csproj" />
+    <ProjectReference Include="..\MeuEditorDeVideo.CloudAIEngine\MeuEditorDeVideo.CloudAIEngine.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- Miniaturas reais de filtros/efeitos/cor, geradas pelo pipeline do app (teste GeradorDeMiniaturas); ver EffectPreviews. -->

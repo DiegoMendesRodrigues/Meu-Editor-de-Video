@@ -31,6 +31,8 @@ public static class EditorComposition
         // O site do programa também é origem permitida: pacotes de idioma (Configurações › Instalar um novo idioma).
         ModelDownloads.ModelDownloadsServiceCollectionExtensions.AddModelDownloads(services,
             [.. AIEngine.Models.ModelCatalog.AllowedHosts, Core.Languages.LanguageEndpoints.Host]);
+        // IA na nuvem (fase 1: só o registro de adaptadores, ainda vazio). Desligada por padrão; nada é enviado sem consentimento.
+        CloudAIEngine.CloudAiEngineServiceCollectionExtensions.AddCloudAiEngine(services);
         services.AddSingleton(sp => new AIEngine.Models.CatalogModelInstaller(
             AIEngine.Models.ModelCatalog.Load(), sp.GetRequiredService<Core.AI.IModelRegistry>(), sp.GetRequiredService<Core.AI.IModelDownloader>(),
             Path.Combine(sp.GetRequiredService<IAppPaths>().LocalData, "modelos-baixados"),

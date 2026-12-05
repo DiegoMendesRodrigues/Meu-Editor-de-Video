@@ -58,6 +58,35 @@ public class PrivacyTests
         Assert.DoesNotContain("MeuEditorDeVideo.ModelDownloads", ProductAssemblies().Cast<object[]>().Select(row => (string)row[0]));
     }
 
+    /// <summary>
+    /// Segunda exceção (decisão de 05/12/2026): <c>MeuEditorDeVideo.CloudAIEngine</c> fala com as APIs dos provedores de IA na
+    /// nuvem, só depois do consentimento do usuário. Como o ModelDownloads, depende apenas do Core — sem acesso a mídias,
+    /// projetos, linha do tempo nem motores — e só usa HTTP (sem sockets, WebSockets ou e-mail).
+    /// </summary>
+    [Fact]
+    public void IA_na_nuvem_e_excecao_isolada_e_so_depende_do_Core()
+    {
+        var assembly = Assembly.Load("MeuEditorDeVideo.CloudAIEngine");
+        var product = assembly.GetReferencedAssemblies().Select(a => a.Name!).Where(n => n.StartsWith("MeuEditorDeVideo", StringComparison.Ordinal));
+        Assert.Equal(["MeuEditorDeVideo.Core"], product);
+        var result = Types.InAssembly(assembly)
+            .ShouldNot().HaveDependencyOnAny("System.Net.Sockets", "System.Net.WebSockets", "System.Net.Mail", "System.Net.WebClient")
+            .GetResult();
+        Assert.True(result.IsSuccessful, "Uso de rede além de HTTP em: " + string.Join(", ", result.FailingTypeNames ?? []));
+        Assert.DoesNotContain("MeuEditorDeVideo.CloudAIEngine", ProductAssemblies().Cast<object[]>().Select(row => (string)row[0]));
+    }
+
+    /// <summary>O Core traz só contratos da IA na nuvem: nada de rede nem de bibliotecas do aplicativo.</summary>
+    [Fact]
+    public void Contratos_da_IA_na_nuvem_ficam_no_Core_sem_rede()
+    {
+        var result = Types.InAssembly(Assembly.Load("MeuEditorDeVideo.Core"))
+            .That().ResideInNamespace("MeuEditorDeVideo.Core.AI.Cloud")
+            .ShouldNot().HaveDependencyOnAny(NetworkNamespaces)
+            .GetResult();
+        Assert.True(result.IsSuccessful, "Rede nos contratos: " + string.Join(", ", result.FailingTypeNames ?? []));
+    }
+
     [Theory, MemberData(nameof(ProductAssemblies))]
     public void Nenhum_assembly_do_produto_referencia_bibliotecas_de_rede(string assemblyName)
     {
