@@ -3,6 +3,7 @@
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ai="using:MeuEditorDeVideo.Presentation.ViewModels.AI"
+             xmlns:v="using:MeuEditorDeVideo.Desktop.Views"
              x:DataType="ai:CentralDeIaViewModel"
              AutomationProperties.Name="Central de IA"
              Background="{DynamicResource Med.Background}"
@@ -462,7 +463,13 @@
     </UserControl.DataTemplates>
 
     <Grid RowDefinitions="Auto,Auto,*" Margin="16,12,16,12">
-        <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+        <!-- A terceira coluna reserva o espaço dos botões nativos da janela (ExtendClientArea, Windows), como no editor. -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="{x:Static v:MainWindow.CaptionButtonsWidth}" />
+            </Grid.ColumnDefinitions>
             <StackPanel>
                 <TextBlock Text="Central de IA" FontSize="24" FontWeight="SemiBold" />
                 <TextBlock Text="Provedores, modelos, preços e consumo. A IA local não envia nada; a nuvem só com o seu consentimento." Classes="med-muted ia-wrap" />
