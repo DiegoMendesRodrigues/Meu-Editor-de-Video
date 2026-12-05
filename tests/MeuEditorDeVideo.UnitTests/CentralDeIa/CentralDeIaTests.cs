@@ -284,7 +284,10 @@ public sealed class CentralDeIaTests
         var field = new CampoViewModel(parameter, null, () => library);
         Assert.False(field.HasLibraryItems); // sem projeto ou sem mídia: o botão fica escondido
 
-        library = [new ItemDaBiblioteca("praia.png", @"C:\midia\praia.png"), new ItemDaBiblioteca("casa.png", @"C:\midia\casa.png")];
+        // Caminhos montados pelo sistema: o separador de pasta muda entre Windows e Linux.
+        var praia = Path.Combine(Path.GetTempPath(), "midia", "praia.png");
+        var casa = Path.Combine(Path.GetTempPath(), "midia", "casa.png");
+        library = [new ItemDaBiblioteca("praia.png", praia), new ItemDaBiblioteca("casa.png", casa)];
         field.LoadLibraryCommand.Execute(null); // o botão recarrega a lista ao abrir
         Assert.True(field.HasLibraryItems);
         Assert.Equal(["praia.png", "casa.png"], field.LibraryItems.Select(i => i.Name));
@@ -292,7 +295,7 @@ public sealed class CentralDeIaTests
         field.AddFromLibraryCommand.Execute(field.LibraryItems[0]);
         field.AddFromLibraryCommand.Execute(field.LibraryItems[1]);
         field.AddFromLibraryCommand.Execute(field.LibraryItems[0]); // repetida: não entra de novo
-        Assert.Equal(@"C:\midia\praia.png" + "\n" + @"C:\midia\casa.png", field.Value);
+        Assert.Equal(praia + "\n" + casa, field.Value);
         Assert.Equal("praia.png, casa.png", field.FilesText); // só os nomes aparecem na tela
     }
 
