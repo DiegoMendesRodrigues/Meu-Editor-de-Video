@@ -269,18 +269,6 @@ public sealed class FalAiProviderTests : IDisposable
     }
 
     [Fact]
-    public async Task Arquivos_de_entrada_nao_sao_suportados_e_nao_saem_do_aparelho()
-    {
-        var handler = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
-        var asset = new AiInputAsset("image_url", "a.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
-        var result = await Provider(handler).SubmitAsync(Request(new Dictionary<string, string> { ["prompt"] = "x" }, [asset],
-            "fal-ai-submit-kling-2-6-pro-t2v", "fal-ai/kling-video/v2.6/pro/text-to-video"), default);
-        Assert.False(result.Accepted);
-        Assert.Equal("invalid-parameters", result.SafeErrorCode);
-        Assert.Empty(handler.Requests);
-    }
-
-    [Fact]
     public async Task Sem_chave_nada_e_enviado()
     {
         var handler = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
@@ -412,6 +400,62 @@ public sealed class FalAiProviderTests : IDisposable
     });
 
     private static HttpResponseMessage Bytes(params byte[] data) => new(HttpStatusCode.OK) { Content = new ByteArrayContent(data) };
+
+    [Fact]
+    public async Task Imagem_de_entrada_vai_como_data_uri_no_campo_do_endpoint_sem_outro_host()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, SubmitJson()));
+        var asset = new AiInputAsset("image_url", "quadro.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
+        var result = await Provider(handler).SubmitAsync(Request(new Dictionary<string, string> { ["prompt"] = "ondas", ["duration"] = "5" }, [asset],
+            "fal-ai-submit-kling-2-6-pro-t2v", "fal-ai/kling-video/v2.6/pro/text-to-video"), default);
+
+        Assert.True(result.Accepted);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("queue.fal.run", req.Uri.Host);
+        using var body = JsonDocument.Parse(req.Body!);
+        Assert.Equal("data:image/png;base64," + Convert.ToBase64String([1, 2, 3, 4]), body.RootElement.GetProperty("image_url").GetString());
+    }
+
+    [Fact]
+    public async Task Arquivo_em_campo_que_nao_e_de_arquivo_ou_repetido_nunca_chega_a_rede()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, SubmitJson()));
+        var provider = Provider(handler);
+        var other = new AiInputAsset("prompt", "a.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
+        var one = new AiInputAsset("image_url", "a.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
+        foreach (var inputs in new[] { new[] { other }, new[] { one, one } })
+        {
+            var result = await provider.SubmitAsync(Request(null, inputs, "fal-ai-submit-kling-2-6-pro-t2v", "fal-ai/kling-video/v2.6/pro/text-to-video"), default);
+            Assert.False(result.Accepted);
+        }
+        Assert.Empty(handler.Requests);
+    }
+
+    [Theory]
+    [InlineData("video/mp4", 4)]
+    [InlineData("image/svg+xml", 4)]
+    [InlineData("image/png", 0)]
+    [InlineData("image/png", 7 * 1024 * 1024)]
+    public async Task Imagem_de_entrada_recusa_tipo_e_tamanho_fora_do_limite(string mediaType, long size)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, SubmitJson()));
+        var asset = new AiInputAsset("image_url", "a.bin", mediaType, size, () => new MemoryStream([1]));
+        var result = await Provider(handler).SubmitAsync(Request(new Dictionary<string, string> { ["prompt"] = "p" }, [asset],
+            "fal-ai-submit-kling-2-6-pro-t2v", "fal-ai/kling-video/v2.6/pro/text-to-video"), default);
+        Assert.False(result.Accepted);
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact]
+    public async Task Imagem_de_entrada_com_tamanho_que_nao_confere_e_recusada()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, SubmitJson()));
+        var asset = new AiInputAsset("image_url", "a.png", "image/png", 10, () => new MemoryStream([1, 2, 3]));
+        var result = await Provider(handler).SubmitAsync(Request(new Dictionary<string, string> { ["prompt"] = "p" }, [asset],
+            "fal-ai-submit-kling-2-6-pro-t2v", "fal-ai/kling-video/v2.6/pro/text-to-video"), default);
+        Assert.False(result.Accepted);
+        Assert.Empty(handler.Requests);
+    }
 
     [Fact]
     public async Task Download_de_imagem_grava_o_arquivo_sem_enviar_a_chave_ao_cdn()

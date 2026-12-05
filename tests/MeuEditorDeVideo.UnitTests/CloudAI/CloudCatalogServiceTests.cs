@@ -165,7 +165,7 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Versao_do_arquivo_diferente_da_do_indice_e_recusada()
     {
-        var result = await Service(Site(Bytes(Next(9)), version: 8)).UpdateAsync();
+        var result = await Service(Site(Bytes(Next(Embedded.Version + 9)), version: Embedded.Version + 8)).UpdateAsync();
         Assert.Equal(CloudCatalogUpdateStatus.Rejected, result.Status);
     }
 

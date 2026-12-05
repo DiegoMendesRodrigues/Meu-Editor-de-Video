@@ -55,6 +55,9 @@ internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
 
     private const long MaxResultBytes = 1024L * 1024 * 1024;
 
+    /// <summary>Limite da imagem de entrada embutida em base64 (o corpo cresce cerca de um terço); sem limite documentado pela fal.</summary>
+    public const long MaxInlineImageBytes = 6L * 1024 * 1024;
+
     private readonly CloudHttpClient _queue;
     private readonly CloudHttpClient _platform;
     private readonly HttpMessageHandler? _handler;
@@ -118,14 +121,24 @@ internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
             // O destino vem do id do modelo (conferido) e nunca de uma URL: o caminho do catálogo precisa coincidir com ele.
             if (!string.Equals(endpoint.Path, "/" + request.ProviderModelId, StringComparison.Ordinal))
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O caminho do endpoint não corresponde ao modelo.");
-            if (request.Inputs.Count > 0)
-                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O envio de arquivos de entrada não é suportado por este adaptador.");
-            if (CloudEndpointValidator.Validate(endpoint, request.Parameters).Count > 0)
+            // Só os campos de arquivo declarados no endpoint recebem imagem, uma por campo.
+            var assetNames = endpoint.Parameters.Where(p => p.Type == CloudParameterType.Asset).Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+            if (request.Inputs.Any(i => !assetNames.Contains(i.ParameterName)) || request.Inputs.GroupBy(i => i.ParameterName).Any(g => g.Count() > 1))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Arquivo de entrada não aceito por este endpoint.");
+            var values = new Dictionary<string, string>(request.Parameters, StringComparer.Ordinal);
+            foreach (var asset in request.Inputs) values.TryAdd(asset.ParameterName, asset.FileName);
+            if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Parâmetros não atendem ao endpoint.");
 
             var input = new JsonObject();
             foreach (var p in endpoint.Parameters)
             {
+                if (p.Type == CloudParameterType.Asset)
+                {
+                    if (request.Inputs.FirstOrDefault(i => i.ParameterName == p.Name) is { } file)
+                        input[p.Name] = await ToDataUriAsync(file, cancellationToken).ConfigureAwait(false);
+                    continue;
+                }
                 if (!request.Parameters.TryGetValue(p.Name, out var raw) || string.IsNullOrWhiteSpace(raw)) continue;
                 input[p.Name] = p.Type switch
                 {
@@ -153,6 +166,25 @@ internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
         {
             return RejectOrThrow(ex);
         }
+    }
+
+    /// <summary>
+    /// Imagem de entrada como data URI (<c>data:image/png;base64,...</c>), valor aceito nos campos de URL dos modelos
+    /// (https://fal.ai/docs/documentation/model-apis/fal-cdn.md). Mantém o adaptador falando só com o host da fila: o fluxo de upload
+    /// ao armazenamento da fal (rest.fal.ai e o host da URL pré-assinada, não documentado) exigiria destinos novos. A documentação não dá
+    /// limite de corpo e desencoraja arquivos grandes em base64, por isso o limite aqui é conservador (<see cref="MaxInlineImageBytes"/>).
+    /// </summary>
+    private static async Task<string> ToDataUriAsync(AiInputAsset asset, CancellationToken ct)
+    {
+        if (asset.MediaType is not ("image/jpeg" or "image/png" or "image/webp"))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de imagem não aceito para envio.");
+        if (asset.SizeBytes is <= 0 or > MaxInlineImageBytes)
+            throw new CloudProviderException(CloudErrorCodes.TooLarge, "Imagem vazia ou maior que o limite de envio.");
+        await using var stream = asset.OpenRead();
+        using var buffer = new MemoryStream();
+        await stream.CopyToAsync(buffer, ct).ConfigureAwait(false);
+        if (buffer.Length != asset.SizeBytes) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O tamanho da imagem não confere.");
+        return $"data:{asset.MediaType};base64,{Convert.ToBase64String(buffer.GetBuffer(), 0, (int)buffer.Length)}";
     }
 
     // ---- consulta ------------------------------------------------------------------------------------------------------
