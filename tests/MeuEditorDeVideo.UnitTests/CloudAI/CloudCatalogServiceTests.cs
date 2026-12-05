@@ -304,12 +304,12 @@ public sealed class CloudCatalogServiceTests : IDisposable
     public void Cache_vencido_mas_com_ultimo_valido_usa_o_ultimo_valido()
     {
         Directory.CreateDirectory(Path.GetDirectoryName(CacheFile)!);
-        var expired = Next(9, c => c with { ValidUntil = Now.AddDays(-1) });
-        var good = Next(4);
+        var expired = Next(Embedded.Version + 20, c => c with { ValidUntil = Now.AddDays(-1) });
+        var good = Next(Embedded.Version + 10);
         File.WriteAllBytes(CacheFile, Encoding.UTF8.GetBytes(
             "{\"current\":" + Encoding.UTF8.GetString(Bytes(expired)) + ",\"lastValid\":" + Encoding.UTF8.GetString(Bytes(good)) + "}"));
         var service = Service();
-        Assert.Equal(4, service.Current.Version);
+        Assert.Equal(Embedded.Version + 10, service.Current.Version);
         Assert.Equal(CloudCatalogOrigin.LocalCache, service.Origin);
     }
 }

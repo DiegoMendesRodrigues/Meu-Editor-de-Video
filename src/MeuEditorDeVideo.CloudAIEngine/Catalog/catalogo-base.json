@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 3,
+  "version": 4,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -43,6 +43,30 @@
     {
       "id": "bytedance",
       "name": "ByteDance"
+    },
+    {
+      "id": "krea",
+      "name": "Krea",
+      "website": "https://www.krea.ai"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "website": "https://www.minimax.io"
+    },
+    {
+      "id": "lightricks",
+      "name": "Lightricks (LTX)",
+      "website": "https://www.lightricks.com"
+    },
+    {
+      "id": "pixverse",
+      "name": "PixVerse",
+      "website": "https://pixverse.ai"
+    },
+    {
+      "id": "meta",
+      "name": "Meta"
     }
   ],
   "providers": [
@@ -377,6 +401,310 @@
         "image"
       ],
       "version": "3.1"
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "manufacturerId": "openai",
+      "name": "GPT-6.2 Astra",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "manufacturerId": "openai",
+      "name": "GPT-6.1 Sol",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-6-sol",
+      "manufacturerId": "openai",
+      "name": "GPT-6 Sol",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-6-astra",
+      "manufacturerId": "openai",
+      "name": "GPT-6 Astra",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "manufacturerId": "openai",
+      "name": "GPT-5.6 Sol",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "manufacturerId": "openai",
+      "name": "GPT-5.6 Terra",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "manufacturerId": "openai",
+      "name": "GPT-5.6 Luna",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "gpt-image-2-6-sunburst",
+      "manufacturerId": "openai",
+      "name": "GPT Image 2.6 Sunburst",
+      "categories": [
+        "image"
+      ],
+      "version": "2.6"
+    },
+    {
+      "id": "gpt-image-2-5-sunburst",
+      "manufacturerId": "openai",
+      "name": "GPT Image 2.5 Sunburst",
+      "categories": [
+        "image"
+      ],
+      "version": "2.5"
+    },
+    {
+      "id": "gpt-image-2-5-flare",
+      "manufacturerId": "openai",
+      "name": "GPT Image 2.5 Flare",
+      "categories": [
+        "image"
+      ],
+      "version": "2.5"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "manufacturerId": "anthropic",
+      "name": "Claude Fable 5.2",
+      "version": "5.2",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "manufacturerId": "anthropic",
+      "name": "Claude Opus 5.5",
+      "version": "5.5",
+      "categories": [
+        "language"
+      ]
+    },
+    {
+      "id": "seedream-5-0-pro",
+      "manufacturerId": "bytedance",
+      "name": "Seedream 5.0 Pro",
+      "version": "5.0",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "seedream-5-0-lite",
+      "manufacturerId": "bytedance",
+      "name": "Seedream 5.0 Lite",
+      "version": "5.0",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "flux-3",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX 3 Image",
+      "version": "3",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "krea-3",
+      "manufacturerId": "krea",
+      "name": "Krea 3",
+      "version": "3",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "qwen-image-3",
+      "manufacturerId": "alibaba",
+      "name": "Qwen Image 3",
+      "version": "3",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "minimax-h3-max",
+      "manufacturerId": "minimax",
+      "name": "MiniMax H3 Max",
+      "version": "3",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "flux-3-max",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX 3 Max (vídeo)",
+      "version": "3",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "ltx-2-5-pro",
+      "manufacturerId": "lightricks",
+      "name": "LTX 2.5 Pro",
+      "version": "2.5",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "ltx-2-5-fast",
+      "manufacturerId": "lightricks",
+      "name": "LTX 2.5 Fast",
+      "version": "2.5",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "pixverse-v6",
+      "manufacturerId": "pixverse",
+      "name": "PixVerse v6",
+      "version": "6",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "kling-image-4-0",
+      "manufacturerId": "kuaishou",
+      "name": "Kling IMAGE 4.0",
+      "version": "4.0",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "gemini-omni-flash-1-2",
+      "manufacturerId": "google",
+      "name": "Gemini Omni Flash 1.2",
+      "version": "1.2",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "flux-3-video",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX 3 Video",
+      "version": "3",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "flux-3-image",
+      "manufacturerId": "black-forest-labs",
+      "name": "FLUX 3 Image",
+      "version": "3",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "minimax-h3",
+      "manufacturerId": "minimax",
+      "name": "MiniMax H3",
+      "version": "H3",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "minimax-h3-image",
+      "manufacturerId": "minimax",
+      "name": "MiniMax H3 Image",
+      "version": "H3",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "meta-muse-image",
+      "manufacturerId": "meta",
+      "name": "Meta Muse Image",
+      "version": "Image",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "elevenlabs-v4",
+      "manufacturerId": "elevenlabs",
+      "name": "Eleven v4",
+      "version": "4",
+      "categories": [
+        "audio"
+      ],
+      "description": "Texto para voz mais expressivo da ElevenLabs, 90+ idiomas, até 100.000 caracteres por requisição."
+    },
+    {
+      "id": "elevenlabs-v4-turbo",
+      "manufacturerId": "elevenlabs",
+      "name": "Eleven v4 Turbo",
+      "version": "4",
+      "categories": [
+        "audio"
+      ],
+      "description": "Texto para voz em tempo real (latência mediana de cerca de 100 ms), 90+ idiomas."
+    },
+    {
+      "id": "elevenlabs-v3-conversational",
+      "manufacturerId": "elevenlabs",
+      "name": "Eleven v3 Conversational",
+      "version": "3",
+      "categories": [
+        "audio"
+      ],
+      "description": "Texto para voz expressivo em tempo real (cerca de 165 ms), 70+ idiomas."
+    },
+    {
+      "id": "elevenlabs-flash-v2",
+      "manufacturerId": "elevenlabs",
+      "name": "Eleven Flash v2",
+      "version": "2",
+      "categories": [
+        "audio"
+      ],
+      "description": "Texto para voz rápido (cerca de 135 ms), somente inglês, até 30.000 caracteres por requisição."
+    },
+    {
+      "id": "elevenlabs-scribe-v3",
+      "manufacturerId": "elevenlabs",
+      "name": "Scribe v3",
+      "version": "3",
+      "categories": [
+        "audio"
+      ],
+      "description": "Voz para texto em lote, o mais preciso para áudio gravado, 90+ idiomas, separação de até 32 falantes."
     }
   ],
   "accesses": [
@@ -945,6 +1273,622 @@
       ],
       "availability": "underEvaluation",
       "documentationUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-6-2-astra",
+      "modelId": "gpt-6.2-astra",
+      "providerId": "openai",
+      "providerModelId": "gpt-6.2-astra",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-6-2-astra",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-6-1-sol",
+      "modelId": "gpt-6.1-sol",
+      "providerId": "openai",
+      "providerModelId": "gpt-6.1-sol",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-6-1-sol",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-6-sol",
+      "modelId": "gpt-6-sol",
+      "providerId": "openai",
+      "providerModelId": "gpt-6-sol",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-6-sol",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-6-astra",
+      "modelId": "gpt-6-astra",
+      "providerId": "openai",
+      "providerModelId": "gpt-6-astra",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-6-astra",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-5-6-sol",
+      "modelId": "gpt-5.6-sol",
+      "providerId": "openai",
+      "providerModelId": "gpt-5.6-sol",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-5-6-sol",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-5-6-terra",
+      "modelId": "gpt-5.6-terra",
+      "providerId": "openai",
+      "providerModelId": "gpt-5.6-terra",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-5-6-terra",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-5-6-luna",
+      "modelId": "gpt-5.6-luna",
+      "providerId": "openai",
+      "providerModelId": "gpt-5.6-luna",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-responses"
+      ],
+      "pricingProfileId": "openai-gpt-5-6-luna",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-image-2-6-sunburst",
+      "modelId": "gpt-image-2-6-sunburst",
+      "providerId": "openai",
+      "providerModelId": "gpt-image-2.6-sunburst",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-images-generations"
+      ],
+      "pricingProfileId": "openai-gpt-image-2-6-sunburst",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-image-2-6-flare",
+      "modelId": "gpt-image-2-6-flare",
+      "providerId": "openai",
+      "providerModelId": "gpt-image-2.6-flare",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-images-generations"
+      ],
+      "pricingProfileId": "openai-gpt-image-2-6-flare",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-image-2-5-sunburst",
+      "modelId": "gpt-image-2-5-sunburst",
+      "providerId": "openai",
+      "providerModelId": "gpt-image-2.5-sunburst",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-images-generations"
+      ],
+      "pricingProfileId": "openai-gpt-image-2-5-sunburst",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-image-2-5-flare",
+      "modelId": "gpt-image-2-5-flare",
+      "providerId": "openai",
+      "providerModelId": "gpt-image-2.5-flare",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-images-generations"
+      ],
+      "pricingProfileId": "openai-gpt-image-2-5-flare",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "isEnabled": true
+    },
+    {
+      "id": "anthropic-claude-fable-5-2",
+      "modelId": "claude-fable-5-2",
+      "providerId": "anthropic",
+      "providerModelId": "claude-fable-5-2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "anthropic-messages"
+      ],
+      "pricingProfileId": "anthropic-claude-fable-5-2",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.claude.com/docs/en/api/messages",
+      "isEnabled": true
+    },
+    {
+      "id": "anthropic-claude-opus-5-5",
+      "modelId": "claude-opus-5-5",
+      "providerId": "anthropic",
+      "providerModelId": "claude-opus-5-5",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "anthropic-messages"
+      ],
+      "pricingProfileId": "anthropic-claude-opus-5-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.claude.com/docs/en/api/messages",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-seedream-5-0-pro",
+      "modelId": "seedream-5-0-pro",
+      "providerId": "fal-ai",
+      "providerModelId": "bytedance/seedream/v5/pro/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-seedream-5-0-pro"
+      ],
+      "pricingProfileId": "fal-ai-seedream-5-0-pro",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-seedream-5-0-lite",
+      "modelId": "seedream-5-0-lite",
+      "providerId": "fal-ai",
+      "providerModelId": "fal-ai/bytedance/seedream/v5/lite/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-seedream-5-0-lite"
+      ],
+      "pricingProfileId": "fal-ai-seedream-5-0-lite",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/bytedance/seedream/v5/lite/text-to-image/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-gpt-image-2-6-flare",
+      "modelId": "gpt-image-2-6-flare",
+      "providerId": "fal-ai",
+      "providerModelId": "openai/gpt-image-2.6/flare/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-gpt-image-2-6-flare"
+      ],
+      "pricingProfileId": "fal-ai-gpt-image-2-6-flare",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-gpt-image-2-6-sunburst",
+      "modelId": "gpt-image-2-6-sunburst",
+      "providerId": "fal-ai",
+      "providerModelId": "openai/gpt-image-2.6/sunburst/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-gpt-image-2-6-sunburst"
+      ],
+      "pricingProfileId": "fal-ai-gpt-image-2-6-sunburst",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-flux-3",
+      "modelId": "flux-3",
+      "providerId": "fal-ai",
+      "providerModelId": "blackforestlabs/flux-3/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-flux-3"
+      ],
+      "pricingProfileId": "fal-ai-flux-3",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/blackforestlabs/flux-3/text-to-image/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-nano-banana-2-1",
+      "modelId": "nano-banana-2-1",
+      "providerId": "fal-ai",
+      "providerModelId": "google/nano-banana-2.1",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-nano-banana-2-1"
+      ],
+      "pricingProfileId": "fal-ai-nano-banana-2-1",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/google/nano-banana-2.1/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-krea-3",
+      "modelId": "krea-3",
+      "providerId": "fal-ai",
+      "providerModelId": "krea/v3/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-krea-3"
+      ],
+      "pricingProfileId": "fal-ai-krea-3",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/krea/v3/text-to-image/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-qwen-image-3",
+      "modelId": "qwen-image-3",
+      "providerId": "fal-ai",
+      "providerModelId": "alibaba/qwen-image-3/text-to-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-qwen-image-3"
+      ],
+      "pricingProfileId": "fal-ai-qwen-image-3",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/alibaba/qwen-image-3/text-to-image/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-seedance-2-5",
+      "modelId": "seedance-2-5",
+      "providerId": "fal-ai",
+      "providerModelId": "bytedance/seedance-2.5/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-seedance-2-5"
+      ],
+      "pricingProfileId": "fal-ai-seedance-2-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-minimax-h3-max",
+      "modelId": "minimax-h3-max",
+      "providerId": "fal-ai",
+      "providerModelId": "minimax/h3-max/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-minimax-h3-max"
+      ],
+      "pricingProfileId": "fal-ai-minimax-h3-max",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/minimax/h3-max/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-kling-4-0",
+      "modelId": "kling-4-0",
+      "providerId": "fal-ai",
+      "providerModelId": "kling/v4/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-kling-4-0"
+      ],
+      "pricingProfileId": "fal-ai-kling-4-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/kling/v4/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-flux-3-max",
+      "modelId": "flux-3-max",
+      "providerId": "fal-ai",
+      "providerModelId": "blackforestlabs/flux-3-max/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-flux-3-max"
+      ],
+      "pricingProfileId": "fal-ai-flux-3-max",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-wan-3-0",
+      "modelId": "wan-3-0",
+      "providerId": "fal-ai",
+      "providerModelId": "alibaba/wan-3.0/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-wan-3-0"
+      ],
+      "pricingProfileId": "fal-ai-wan-3-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/alibaba/wan-3.0/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-ltx-2-5-pro",
+      "modelId": "ltx-2-5-pro",
+      "providerId": "fal-ai",
+      "providerModelId": "lightricks/ltx-2.5/text-to-video/pro",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-ltx-2-5-pro"
+      ],
+      "pricingProfileId": "fal-ai-ltx-2-5-pro",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/pro/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-ltx-2-5-fast",
+      "modelId": "ltx-2-5-fast",
+      "providerId": "fal-ai",
+      "providerModelId": "lightricks/ltx-2.5/text-to-video/fast",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-ltx-2-5-fast"
+      ],
+      "pricingProfileId": "fal-ai-ltx-2-5-fast",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast/api",
+      "isEnabled": true
+    },
+    {
+      "id": "fal-ai-pixverse-v6",
+      "modelId": "pixverse-v6",
+      "providerId": "fal-ai",
+      "providerModelId": "fal-ai/pixverse/v6/text-to-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "fal-ai-submit-pixverse-v6"
+      ],
+      "pricingProfileId": "fal-ai-pixverse-v6",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-kling-4-0",
+      "modelId": "kling-4-0",
+      "providerId": "runware",
+      "providerModelId": "klingai:kling-video@4.0",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-kling-4-0"
+      ],
+      "pricingProfileId": "runware-kling-4-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/klingai-video-4-0.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-kling-image-4-0",
+      "modelId": "kling-image-4-0",
+      "providerId": "runware",
+      "providerModelId": "klingai:kling-image@4.0",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-kling-image-4-0"
+      ],
+      "pricingProfileId": "runware-kling-image-4-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/klingai-image-4-0.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-krea-3",
+      "modelId": "krea-3",
+      "providerId": "runware",
+      "providerModelId": "krea:krea@3",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-krea-3"
+      ],
+      "pricingProfileId": "runware-krea-3",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/krea-3.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-seedance-2-5",
+      "modelId": "seedance-2-5",
+      "providerId": "runware",
+      "providerModelId": "bytedance:seedance@2.5",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-seedance-2-5"
+      ],
+      "pricingProfileId": "runware-seedance-2-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bytedance-seedance-2-5.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-gemini-omni-flash-1-2",
+      "modelId": "gemini-omni-flash-1-2",
+      "providerId": "runware",
+      "providerModelId": "google:gemini@omni-flash-1.2",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-gemini-omni-flash-1-2"
+      ],
+      "pricingProfileId": "runware-gemini-omni-flash-1-2",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/google-gemini-omni-flash-1-2.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-flux-3-video",
+      "modelId": "flux-3-video",
+      "providerId": "runware",
+      "providerModelId": "bfl:flux@3-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-flux-3-video"
+      ],
+      "pricingProfileId": "runware-flux-3-video",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-video.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-flux-3-image",
+      "modelId": "flux-3-image",
+      "providerId": "runware",
+      "providerModelId": "bfl:flux@3-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-flux-3-image"
+      ],
+      "pricingProfileId": "runware-flux-3-image",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-image.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-minimax-h3",
+      "modelId": "minimax-h3",
+      "providerId": "runware",
+      "providerModelId": "minimax:h3@0",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-minimax-h3"
+      ],
+      "pricingProfileId": "runware-minimax-h3",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/minimax-h3.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-minimax-h3-image",
+      "modelId": "minimax-h3-image",
+      "providerId": "runware",
+      "providerModelId": "minimax:h3@image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-minimax-h3-image"
+      ],
+      "pricingProfileId": "runware-minimax-h3-image",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/minimax-h3-image.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-meta-muse-image",
+      "modelId": "meta-muse-image",
+      "providerId": "runware",
+      "providerModelId": "meta:muse@image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-meta-muse-image"
+      ],
+      "pricingProfileId": "runware-meta-muse-image",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/meta-muse-image.md",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-v4",
+      "modelId": "elevenlabs-v4",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_v4",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-text-to-speech"
+      ],
+      "pricingProfileId": "elevenlabs-tts-v4",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-v4-turbo",
+      "modelId": "elevenlabs-v4-turbo",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_v4_turbo",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-text-to-speech"
+      ],
+      "pricingProfileId": "elevenlabs-tts-v4-turbo",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-v3-conversational",
+      "modelId": "elevenlabs-v3-conversational",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_v3_conversational",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-text-to-speech"
+      ],
+      "pricingProfileId": "elevenlabs-tts-v3-conversational",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-flash-v2",
+      "modelId": "elevenlabs-flash-v2",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_flash_v2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-text-to-speech"
+      ],
+      "pricingProfileId": "elevenlabs-tts-flash",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-speech/convert",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-scribe-v3",
+      "modelId": "elevenlabs-scribe-v3",
+      "providerId": "elevenlabs",
+      "providerModelId": "scribe_v3",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-speech-to-text"
+      ],
+      "pricingProfileId": "elevenlabs-stt-scribe",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
       "isEnabled": true
     }
   ],
@@ -2861,6 +3805,2136 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://wavespeed.ai/models/black-forest-labs/flux-3.1-image/text-to-image"
+    },
+    {
+      "id": "fal-ai-submit-seedream-5-0-pro",
+      "providerId": "fal-ai",
+      "modelId": "seedream-5-0-pro",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/bytedance/seedream/v5/pro/text-to-image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "image_size",
+          "type": "choice",
+          "choices": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9",
+            "auto_1K",
+            "auto_1.5K",
+            "auto_2K"
+          ],
+          "default": "auto_2K"
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "min": 1,
+          "max": 6,
+          "default": "1"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png"
+          ],
+          "default": "jpeg"
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "enhance_prompt_mode",
+          "type": "choice",
+          "choices": [
+            "standard",
+            "fast"
+          ],
+          "default": "standard"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image/api"
+    },
+    {
+      "id": "fal-ai-submit-seedream-5-0-lite",
+      "providerId": "fal-ai",
+      "modelId": "seedream-5-0-lite",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/fal-ai/bytedance/seedream/v5/lite/text-to-image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "min": 1,
+          "max": 6,
+          "default": "1"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png"
+          ],
+          "default": "jpeg"
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/bytedance/seedream/v5/lite/text-to-image/api"
+    },
+    {
+      "id": "fal-ai-submit-gpt-image-2-6-flare",
+      "providerId": "fal-ai",
+      "modelId": "gpt-image-2-6-flare",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/openai/gpt-image-2.6/flare/text-to-image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "token",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 32000
+        },
+        {
+          "name": "image_size",
+          "type": "choice",
+          "choices": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9",
+            "auto"
+          ],
+          "default": "landscape_4_3"
+        },
+        {
+          "name": "background",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "quality",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "high"
+        },
+        {
+          "name": "reasoning_effort",
+          "type": "choice",
+          "choices": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "high"
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "1"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "png"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image/api"
+    },
+    {
+      "id": "fal-ai-submit-gpt-image-2-6-sunburst",
+      "providerId": "fal-ai",
+      "modelId": "gpt-image-2-6-sunburst",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/openai/gpt-image-2.6/sunburst/text-to-image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "token",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 32000
+        },
+        {
+          "name": "image_size",
+          "type": "choice",
+          "choices": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9",
+            "auto"
+          ],
+          "default": "landscape_4_3"
+        },
+        {
+          "name": "background",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "quality",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "high"
+        },
+        {
+          "name": "reasoning_effort",
+          "type": "choice",
+          "choices": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "high"
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "1"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "png"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image/api"
+    },
+    {
+      "id": "fal-ai-submit-flux-3",
+      "providerId": "fal-ai",
+      "modelId": "flux-3",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/blackforestlabs/flux-3/text-to-image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "21:9",
+            "2:1",
+            "16:9",
+            "3:2",
+            "7:5",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "5:7",
+            "2:3",
+            "9:16",
+            "1:2"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "768sq",
+            "1k",
+            "1.5k",
+            "2k",
+            "4k"
+          ],
+          "default": "1k"
+        },
+        {
+          "name": "enable_prompt_expansion",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "safety_tolerance",
+          "type": "integer",
+          "min": 0,
+          "max": 4,
+          "default": "2"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png"
+          ],
+          "default": "jpeg"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/blackforestlabs/flux-3/text-to-image/api"
+    },
+    {
+      "id": "fal-ai-submit-nano-banana-2-1",
+      "providerId": "fal-ai",
+      "modelId": "nano-banana-2-1",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/google/nano-banana-2.1",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "token",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "min": 1,
+          "max": 4,
+          "default": "1"
+        },
+        {
+          "name": "seed",
+          "type": "integer"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "21:9",
+            "16:9",
+            "3:2",
+            "4:3",
+            "5:4",
+            "1:1",
+            "4:5",
+            "3:4",
+            "2:3",
+            "9:16",
+            "4:1",
+            "1:4",
+            "8:1",
+            "1:8"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "png"
+        },
+        {
+          "name": "safety_tolerance",
+          "type": "choice",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "default": "4"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "1K"
+        },
+        {
+          "name": "thinking_level",
+          "type": "choice",
+          "choices": [
+            "minimal",
+            "medium",
+            "high"
+          ],
+          "default": "medium"
+        },
+        {
+          "name": "enable_web_search",
+          "type": "boolean",
+          "default": "false"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/google/nano-banana-2.1/api"
+    },
+    {
+      "id": "fal-ai-submit-krea-3",
+      "providerId": "fal-ai",
+      "modelId": "krea-3",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/krea/v3/text-to-image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "megapixel",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "image_size",
+          "type": "choice",
+          "choices": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9",
+            "auto"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "reasoning_level",
+          "type": "choice",
+          "choices": [
+            "medium",
+            "high"
+          ],
+          "default": "medium"
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 1024
+        },
+        {
+          "name": "seed",
+          "type": "integer"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "png",
+            "jpeg"
+          ],
+          "default": "png"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/krea/v3/text-to-image/api"
+    },
+    {
+      "id": "fal-ai-submit-qwen-image-3",
+      "providerId": "fal-ai",
+      "modelId": "qwen-image-3",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/alibaba/qwen-image-3/text-to-image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 500
+        },
+        {
+          "name": "image_size",
+          "type": "choice",
+          "choices": [
+            "square_hd",
+            "square",
+            "portrait_4_3",
+            "portrait_16_9",
+            "landscape_4_3",
+            "landscape_16_9"
+          ],
+          "default": "square_hd"
+        },
+        {
+          "name": "enable_prompt_expansion",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647
+        },
+        {
+          "name": "num_images",
+          "type": "integer",
+          "min": 1,
+          "max": 6,
+          "default": "1"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "jpeg",
+            "png",
+            "webp"
+          ],
+          "default": "png"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/alibaba/qwen-image-3/text-to-image/api"
+    },
+    {
+      "id": "fal-ai-submit-seedance-2-5",
+      "providerId": "fal-ai",
+      "modelId": "seedance-2-5",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/bytedance/seedance-2.5/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "draft",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "duration",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "bitrate_mode",
+          "type": "choice",
+          "choices": [
+            "standard",
+            "high"
+          ],
+          "default": "standard"
+        },
+        {
+          "name": "codec",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "H264",
+            "H265"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "mp4",
+            "mov"
+          ],
+          "default": "mp4"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video/api"
+    },
+    {
+      "id": "fal-ai-submit-minimax-h3-max",
+      "providerId": "fal-ai",
+      "modelId": "minimax-h3-max",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/minimax/h3-max/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "prompt_expansion_mode",
+          "type": "choice",
+          "choices": [
+            "disabled",
+            "balanced",
+            "quality"
+          ],
+          "required": true,
+          "default": "balanced"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "min": 0.92,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480P",
+            "768P",
+            "1080P"
+          ],
+          "default": "768P"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "seed",
+          "type": "integer"
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/minimax/h3-max/text-to-video/api"
+    },
+    {
+      "id": "fal-ai-submit-kling-4-0",
+      "providerId": "fal-ai",
+      "modelId": "kling-4-0",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/kling/v4/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 3,
+          "max": 30,
+          "default": "5"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "1080p"
+        },
+        {
+          "name": "hdr",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4",
+            "21:9"
+          ],
+          "default": "16:9"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/kling/v4/text-to-video/api"
+    },
+    {
+      "id": "fal-ai-submit-flux-3-max",
+      "providerId": "fal-ai",
+      "modelId": "flux-3-max",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/blackforestlabs/flux-3-max/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 20,
+          "default": "5"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p",
+            "2K",
+            "4K"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "reasoning_level",
+          "type": "choice",
+          "choices": [
+            "low",
+            "high"
+          ],
+          "default": "high"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "21:9",
+            "2:1",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "auto"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "seed",
+          "type": "integer"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video/api"
+    },
+    {
+      "id": "fal-ai-submit-wan-3-0",
+      "providerId": "fal-ai",
+      "modelId": "wan-3-0",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/alibaba/wan-3.0/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 30,
+          "default": "5"
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "enable_prompt_expansion",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "enable_thinking",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/alibaba/wan-3.0/text-to-video/api"
+    },
+    {
+      "id": "fal-ai-submit-ltx-2-5-pro",
+      "providerId": "fal-ai",
+      "modelId": "ltx-2-5-pro",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/lightricks/ltx-2.5/text-to-video/pro",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "fps",
+          "type": "integer",
+          "min": 24,
+          "max": 50,
+          "default": "25"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "camera_motion",
+          "type": "choice",
+          "choices": [
+            "dolly_in",
+            "dolly_out",
+            "dolly_left",
+            "dolly_right",
+            "jib_up",
+            "jib_down",
+            "static",
+            "focus_shift"
+          ]
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/pro/api"
+    },
+    {
+      "id": "fal-ai-submit-ltx-2-5-fast",
+      "providerId": "fal-ai",
+      "modelId": "ltx-2-5-fast",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/lightricks/ltx-2.5/text-to-video/fast",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p",
+            "1440p",
+            "2160p"
+          ],
+          "default": "1080p"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "fps",
+          "type": "integer",
+          "min": 24,
+          "max": 50,
+          "default": "25"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "camera_motion",
+          "type": "choice",
+          "choices": [
+            "dolly_in",
+            "dolly_out",
+            "dolly_left",
+            "dolly_right",
+            "jib_up",
+            "jib_down",
+            "static",
+            "focus_shift"
+          ]
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast/api"
+    },
+    {
+      "id": "fal-ai-submit-pixverse-v6",
+      "providerId": "fal-ai",
+      "modelId": "pixverse-v6",
+      "operation": "queueSubmit",
+      "httpMethod": "POST",
+      "path": "/fal-ai/pixverse/v6/text-to-video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": true,
+      "supportsTaskQuery": true,
+      "billingUnit": "second",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "2:3",
+            "3:2",
+            "21:9"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "360p",
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text"
+        },
+        {
+          "name": "style",
+          "type": "choice",
+          "choices": [
+            "anime",
+            "3d_animation",
+            "clay",
+            "comic",
+            "cyberpunk"
+          ]
+        },
+        {
+          "name": "seed",
+          "type": "integer"
+        },
+        {
+          "name": "generate_audio_switch",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "generate_multi_clip_switch",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "thinking_type",
+          "type": "choice",
+          "choices": [
+            "enabled",
+            "disabled",
+            "auto"
+          ]
+        },
+        {
+          "name": "enable_safety_checker",
+          "type": "boolean",
+          "default": "true"
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video/api"
+    },
+    {
+      "id": "runware-video-kling-4-0",
+      "providerId": "runware",
+      "modelId": "kling-4-0",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 26000
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "min": 624,
+          "max": 4396
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "min": 624,
+          "max": 4396
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p",
+            "4k"
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 3,
+          "max": 30,
+          "default": "10"
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4"
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution (só com imagem de entrada) ou width/height, não os dois."
+        },
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "positivePrompt",
+            "frameImages"
+          ],
+          "message": "Informe um texto ou uma imagem de entrada."
+        },
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "width",
+            "frameImages"
+          ],
+          "message": "Sem imagem de entrada, informe width e height (pares aceitos: 1280x720, 720x1280, 940x940, 1460x624, 1920x1080, 1080x1920, 1440x1440, 2200x940, 3840x2160, 2160x3840, 2880x2880, 4396x1884)."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/klingai-video-4-0.md"
+    },
+    {
+      "id": "runware-image-kling-image-4-0",
+      "providerId": "runware",
+      "modelId": "kling-image-4-0",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 166000,
+          "required": true
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG"
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/klingai-image-4-0.md"
+    },
+    {
+      "id": "runware-image-krea-3",
+      "providerId": "runware",
+      "modelId": "krea-3",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "megapixel de saída",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 10000,
+          "required": true
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 9223372036854775807
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG"
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/krea-3.md"
+    },
+    {
+      "id": "runware-video-seedance-2-5",
+      "providerId": "runware",
+      "modelId": "seedance-2-5",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 50000
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 4,
+          "max": 30,
+          "default": "5"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4"
+        },
+        {
+          "name": "settings.audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "positivePrompt",
+            "frameImages"
+          ],
+          "message": "Informe um texto ou uma imagem de entrada."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bytedance-seedance-2-5.md"
+    },
+    {
+      "id": "runware-video-gemini-omni-flash-1-2",
+      "providerId": "runware",
+      "modelId": "gemini-omni-flash-1-2",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 40000
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "360p",
+            "720p",
+            "1080p",
+            "4K"
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 3,
+          "max": 15,
+          "default": "6"
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4"
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "positivePrompt",
+            "frameImages"
+          ],
+          "message": "Informe um texto ou uma imagem de entrada."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/google-gemini-omni-flash-1-2.md"
+    },
+    {
+      "id": "runware-video-flux-3-video",
+      "providerId": "runware",
+      "modelId": "flux-3-video",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 32000
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p",
+            "2k",
+            "4k"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 20
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4"
+        },
+        {
+          "name": "settings.audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "positivePrompt",
+            "frameImages"
+          ],
+          "message": "Informe um texto ou uma imagem de entrada."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-video.md"
+    },
+    {
+      "id": "runware-image-flux-3-image",
+      "providerId": "runware",
+      "modelId": "flux-3-image",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 32000,
+          "required": true
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG"
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-image.md"
+    },
+    {
+      "id": "runware-video-minimax-h3",
+      "providerId": "runware",
+      "modelId": "minimax-h3",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 7000
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "min": 768,
+          "max": 2944
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "min": 768,
+          "max": 2944
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "768p",
+            "1440p"
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 4,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 4294967295
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4"
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution (só com imagem de entrada) ou width/height, não os dois."
+        },
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "positivePrompt",
+            "frameImages"
+          ],
+          "message": "Informe um texto ou uma imagem de entrada."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/minimax-h3.md"
+    },
+    {
+      "id": "runware-image-minimax-h3-image",
+      "providerId": "runware",
+      "modelId": "minimax-h3-image",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "token (entrada e saída)",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 32000,
+          "required": true
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG"
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/minimax-h3-image.md"
+    },
+    {
+      "id": "runware-image-meta-muse-image",
+      "providerId": "runware",
+      "modelId": "meta-muse-image",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 200000,
+          "required": true
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG"
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/meta-muse-image.md"
     }
   ],
   "pricingProfiles": [
@@ -3428,6 +6502,1422 @@
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
           "effectiveAt": "2026-12-05T00:00:00Z",
           "sourceUrl": "https://wavespeed.ai/models",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-2-astra",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 8,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,4.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 40,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-1-sol",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 2,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,1.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 10,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-sol",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 2,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,2.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 10,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-6-astra",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 10,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 1.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 50,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-5-6-sol",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 5,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,5.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 30,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-5-6-terra",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 2,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,2.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 12,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-5-6-luna",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 0.2,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto (até 272K tokens). Entrada em cache: US$ 0,02.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 1.2,
+          "currency": "USD",
+          "conditions": "Camada Standard, contexto curto. Tokens de raciocínio contam como saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-image-2-6-sunburst",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "1M tokens de texto de entrada",
+          "unitPrice": 5,
+          "currency": "USD",
+          "conditions": "Camada Standard. A página de preços não traz valor por imagem: o custo por imagem depende dos tokens de saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "1M tokens de imagem de entrada",
+          "unitPrice": 8,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "1M tokens de imagem de saída",
+          "unitPrice": 30,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-image-2-6-flare",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "1M tokens de texto de entrada",
+          "unitPrice": 5,
+          "currency": "USD",
+          "conditions": "Camada Standard. A página de preços não traz valor por imagem: o custo por imagem depende dos tokens de saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "1M tokens de imagem de entrada",
+          "unitPrice": 8,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "1M tokens de imagem de saída",
+          "unitPrice": 30,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-image-2-5-sunburst",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "1M tokens de texto de entrada",
+          "unitPrice": 5,
+          "currency": "USD",
+          "conditions": "Camada Standard. A página de preços não traz valor por imagem: o custo por imagem depende dos tokens de saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "1M tokens de imagem de entrada",
+          "unitPrice": 8,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "1M tokens de imagem de saída",
+          "unitPrice": 30,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-image-2-5-flare",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "1M tokens de texto de entrada",
+          "unitPrice": 5,
+          "currency": "USD",
+          "conditions": "Camada Standard. A página de preços não traz valor por imagem: o custo por imagem depende dos tokens de saída.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "1M tokens de imagem de entrada",
+          "unitPrice": 8,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "1M tokens de imagem de saída",
+          "unitPrice": 30,
+          "currency": "USD",
+          "conditions": "Camada Standard.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-claude-fable-5-2",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 8,
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 40,
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-claude-opus-5-5",
+      "metrics": [
+        {
+          "metricId": "input-mtok",
+          "unit": "1M tokens de entrada",
+          "unitPrice": 4,
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-mtok",
+          "unit": "1M tokens de saída",
+          "unitPrice": 20,
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-seedream-5-0-pro",
+      "metrics": [
+        {
+          "metricId": "image-up-to-1536",
+          "unit": "imagem até 1536x1536",
+          "unitPrice": 0.0675,
+          "currency": "USD",
+          "conditions": "PREÇO PROVISÓRIO segundo a página ('Tentative pricing'; 'Final pricing is not yet confirmed'). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-up-to-2048",
+          "unit": "imagem acima de 1536x1536 até 2048x2048",
+          "unitPrice": 0.135,
+          "currency": "USD",
+          "conditions": "PREÇO PROVISÓRIO segundo a página. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedream/v5/pro/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-seedream-5-0-lite",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "Página do modelo: '$0.035 per images'. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/bytedance/seedream/v5/lite/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-gpt-image-2-6-flare",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "milhão de tokens de texto (entrada)",
+          "unitPrice": 5.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "text-cached-input-mtok",
+          "unit": "milhão de tokens de texto (entrada em cache)",
+          "unitPrice": 1.25,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "text-output-mtok",
+          "unit": "milhão de tokens de texto (saída)",
+          "unitPrice": 10.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "milhão de tokens de imagem (entrada)",
+          "unitPrice": 8.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-cached-input-mtok",
+          "unit": "milhão de tokens de imagem (entrada em cache)",
+          "unitPrice": 2.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "milhão de tokens de imagem (saída)",
+          "unitPrice": 30.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/flare/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-gpt-image-2-6-sunburst",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "milhão de tokens de texto (entrada)",
+          "unitPrice": 5.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "text-cached-input-mtok",
+          "unit": "milhão de tokens de texto (entrada em cache)",
+          "unitPrice": 1.25,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "text-output-mtok",
+          "unit": "milhão de tokens de texto (saída)",
+          "unitPrice": 10.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "milhão de tokens de imagem (entrada)",
+          "unitPrice": 8.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-cached-input-mtok",
+          "unit": "milhão de tokens de imagem (entrada em cache)",
+          "unitPrice": 2.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "milhão de tokens de imagem (saída)",
+          "unitPrice": 30.0,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o custo por imagem depende de quality e do tamanho (a página remete a uma tabela de tamanhos canônicos que não foi lida). Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/openai/gpt-image-2.6/sunburst/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-flux-3",
+      "metrics": [
+        {
+          "metricId": "image-768sq",
+          "unit": "imagem 768x768",
+          "unitPrice": 0.041,
+          "currency": "USD",
+          "conditions": "Só a resolução altera o preço. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-1k",
+          "unit": "imagem 1K",
+          "unitPrice": 0.048,
+          "currency": "USD",
+          "conditions": "Só a resolução altera o preço. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-1-5k",
+          "unit": "imagem 1.5K",
+          "unitPrice": 0.07,
+          "currency": "USD",
+          "conditions": "Só a resolução altera o preço. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem 2K",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Só a resolução altera o preço. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k",
+          "unit": "imagem 4K",
+          "unitPrice": 0.607,
+          "currency": "USD",
+          "conditions": "Só a resolução altera o preço. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-nano-banana-2-1",
+      "metrics": [
+        {
+          "metricId": "text-input-mtok",
+          "unit": "milhão de tokens de texto/raciocínio (entrada)",
+          "unitPrice": 1.764,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o parâmetro resolution altera bastante o custo. Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/google/nano-banana-2.1",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "text-output-mtok",
+          "unit": "milhão de tokens de texto/raciocínio (saída)",
+          "unitPrice": 8.823,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o parâmetro resolution altera bastante o custo. Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/google/nano-banana-2.1",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-input-mtok",
+          "unit": "milhão de tokens de imagem (entrada)",
+          "unitPrice": 1.764,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o parâmetro resolution altera bastante o custo. Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/google/nano-banana-2.1",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-output-mtok",
+          "unit": "milhão de tokens de imagem (saída)",
+          "unitPrice": 35.294,
+          "currency": "USD",
+          "conditions": "Cobrança por token; o parâmetro resolution altera bastante o custo. Moeda presumida USD.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/google/nano-banana-2.1",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-krea-3",
+      "metrics": [
+        {
+          "metricId": "megapixel",
+          "unit": "megapixel (1 MP = 1024x1024)",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "Página: '$0.025/MP'; a imagem de saída e cada imagem de referência contam. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/krea/v3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-qwen-image-3",
+      "metrics": [
+        {
+          "metricId": "image-1k",
+          "unit": "imagem 1K",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/alibaba/qwen-image-3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem 2K",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/alibaba/qwen-image-3/text-to-image",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-seedance-2-5",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.2205,
+          "currency": "USD",
+          "conditions": "Página diz 'roughly'. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.473,
+          "currency": "USD",
+          "conditions": "Página diz 'roughly'. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 1.164,
+          "currency": "USD",
+          "conditions": "Página diz 'roughly'. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 1.84,
+          "currency": "USD",
+          "conditions": "Página diz 'roughly'. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/bytedance/seedance-2.5/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-minimax-h3-max",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "Preço padrão em vigor desde 16/11/2026 (antes havia promoção). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/minimax/h3-max/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-768p",
+          "unit": "segundo de vídeo 768p",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "Preço padrão em vigor desde 16/11/2026 (antes havia promoção). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/minimax/h3-max/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.16,
+          "currency": "USD",
+          "conditions": "Preço padrão em vigor desde 16/11/2026 (antes havia promoção). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/minimax/h3-max/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-kling-4-0",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.157,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/kling/v4/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.235,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/kling/v4/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.549,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/kling/v4/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-hdr-1080p",
+          "unit": "adicional por segundo com HDR (1080p)",
+          "unitPrice": 0.047,
+          "currency": "USD",
+          "conditions": "Soma-se ao preço do segundo de 1080p. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/kling/v4/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-hdr-4k",
+          "unit": "adicional por segundo com HDR (4K)",
+          "unitPrice": 0.078,
+          "currency": "USD",
+          "conditions": "Soma-se ao preço do segundo de 4K. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/kling/v4/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-flux-3-max",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.17,
+          "currency": "USD",
+          "conditions": "Preço regular a partir de 08/12/2026 00:00 UTC; de 23/11 a 07/12/2026 vale promoção (US$ 0,1105/0,1885/0,26/0,52). A página fal.ai/pricing lista US$ 0,085/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.29,
+          "currency": "USD",
+          "conditions": "Preço regular a partir de 08/12/2026 00:00 UTC; de 23/11 a 07/12/2026 vale promoção (US$ 0,1105/0,1885/0,26/0,52). A página fal.ai/pricing lista US$ 0,085/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-2k",
+          "unit": "segundo de vídeo 2K",
+          "unitPrice": 0.4,
+          "currency": "USD",
+          "conditions": "Preço regular a partir de 08/12/2026 00:00 UTC; de 23/11 a 07/12/2026 vale promoção (US$ 0,1105/0,1885/0,26/0,52). A página fal.ai/pricing lista US$ 0,085/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.8,
+          "currency": "USD",
+          "conditions": "Preço regular a partir de 08/12/2026 00:00 UTC; de 23/11 a 07/12/2026 vale promoção (US$ 0,1105/0,1885/0,26/0,52). A página fal.ai/pricing lista US$ 0,085/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/blackforestlabs/flux-3-max/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-wan-3-0",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "'Pricing is subject to change.' A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/alibaba/wan-3.0/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/alibaba/wan-3.0/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.2,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/alibaba/wan-3.0/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-ltx-2-5-pro",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/pro",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.17,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/pro",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-ltx-2-5-fast",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.09,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.13,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1440p",
+          "unit": "segundo de vídeo 1440p",
+          "unitPrice": 0.19,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-2160p",
+          "unit": "segundo de vídeo 2160p (4K)",
+          "unitPrice": 0.3,
+          "currency": "USD",
+          "conditions": "A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/lightricks/ltx-2.5/text-to-video/fast",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "fal-ai-pixverse-v6",
+      "metrics": [
+        {
+          "metricId": "second-360p-audio-off",
+          "unit": "segundo de vídeo 360p (sem áudio)",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = false. A página fal.ai/pricing lista US$ 0,005/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-360p-audio-on",
+          "unit": "segundo de vídeo 360p (com áudio)",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = true. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-540p-audio-off",
+          "unit": "segundo de vídeo 540p (sem áudio)",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = false. A página fal.ai/pricing lista US$ 0,005/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-540p-audio-on",
+          "unit": "segundo de vídeo 540p (com áudio)",
+          "unitPrice": 0.045,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = true. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p-audio-off",
+          "unit": "segundo de vídeo 720p (sem áudio)",
+          "unitPrice": 0.045,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = false. A página fal.ai/pricing lista US$ 0,005/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p-audio-on",
+          "unit": "segundo de vídeo 720p (com áudio)",
+          "unitPrice": 0.06,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = true. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p-audio-off",
+          "unit": "segundo de vídeo 1080p (sem áudio)",
+          "unitPrice": 0.09,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = false. A página fal.ai/pricing lista US$ 0,005/s, divergente da página do modelo (usada aqui). A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p-audio-on",
+          "unit": "segundo de vídeo 1080p (com áudio)",
+          "unitPrice": 0.115,
+          "currency": "USD",
+          "conditions": "generate_audio_switch = true. A moeda não é nomeada na página (só o símbolo $); USD é presumido.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://fal.ai/models/fal-ai/pixverse/v6/text-to-video",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-kling-4-0",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.157,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/klingai-video-4-0/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa sem vídeo de entrada (com vídeo de entrada e HDR é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/klingai-video-4-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.235,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/klingai-video-4-0/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa sem vídeo de entrada (com vídeo de entrada e HDR é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/klingai-video-4-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.549,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/klingai-video-4-0/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa sem vídeo de entrada (com vídeo de entrada e HDR é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/klingai-video-4-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-kling-image-4-0",
+      "metrics": [
+        {
+          "metricId": "image-2k",
+          "unit": "imagem 2K",
+          "unitPrice": 0.063,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/klingai-image-4-0/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). O schema não traz tarifa para 1K comum (só 2K, 4K, 8K e modos de página/e-commerce).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/klingai-image-4-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k",
+          "unit": "imagem 4K",
+          "unitPrice": 0.094,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/klingai-image-4-0/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). O schema não traz tarifa para 1K comum (só 2K, 4K, 8K e modos de página/e-commerce).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/klingai-image-4-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-8k",
+          "unit": "imagem 8K",
+          "unitPrice": 0.157,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/klingai-image-4-0/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). O schema não traz tarifa para 1K comum (só 2K, 4K, 8K e modos de página/e-commerce).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/klingai-image-4-0.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-krea-3",
+      "metrics": [
+        {
+          "metricId": "output-megapixel",
+          "unit": "megapixel de saída",
+          "unitPrice": 0.025,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/krea-3/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Cada imagem de referência também custa US$ 0,025 por megapixel de saída (o adaptador ainda não envia referências).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/krea-3.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-seedance-2-5",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.10366,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bytedance-seedance-2-5/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (com vídeo de entrada é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bytedance-seedance-2-5.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.23305,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bytedance-seedance-2-5/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (com vídeo de entrada é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bytedance-seedance-2-5.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.61354,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bytedance-seedance-2-5/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (com vídeo de entrada é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bytedance-seedance-2-5.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.92129,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bytedance-seedance-2-5/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (com vídeo de entrada é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bytedance-seedance-2-5.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-gemini-omni-flash-1-2",
+      "metrics": [
+        {
+          "metricId": "second-360p",
+          "unit": "segundo de vídeo 360p",
+          "unitPrice": 0.02,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/google-gemini-omni-flash-1-2/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-omni-flash-1-2.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.07,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/google-gemini-omni-flash-1-2/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-omni-flash-1-2.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.1,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/google-gemini-omni-flash-1-2/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-omni-flash-1-2.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.21,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/google-gemini-omni-flash-1-2/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-omni-flash-1-2.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-flux-3-video",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.15,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bfl-flux-3-video/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (V2V é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-video.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.24,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bfl-flux-3-video/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (V2V é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-video.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-2k",
+          "unit": "segundo de vídeo 2K",
+          "unitPrice": 0.28,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bfl-flux-3-video/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (V2V é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-video.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.41,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bfl-flux-3-video/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Tarifa de texto/imagem para vídeo (V2V é maior).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-video.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-flux-3-image",
+      "metrics": [
+        {
+          "metricId": "image-1k",
+          "unit": "imagem 1K",
+          "unitPrice": 0.048,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bfl-flux-3-image/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-image.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem 2K",
+          "unitPrice": 0.1,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bfl-flux-3-image/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-image.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k",
+          "unit": "imagem 4K",
+          "unitPrice": 0.607,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/bfl-flux-3-image/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-image.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-minimax-h3",
+      "metrics": [
+        {
+          "metricId": "second-768p",
+          "unit": "segundo de vídeo 768p",
+          "unitPrice": 0.08,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/minimax-h3/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). O schema chama a faixa de 1440p de 2K.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/minimax-h3.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "second-2k",
+          "unit": "segundo de vídeo 2K (1440p)",
+          "unitPrice": 0.13,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/minimax-h3/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). O schema chama a faixa de 1440p de 2K.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/minimax-h3.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-minimax-h3-image",
+      "metrics": [
+        {
+          "metricId": "input-text-mtok",
+          "unit": "1M tokens de entrada (texto)",
+          "unitPrice": 2.3,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/minimax-h3-image/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Cobrança por token, sem preço fixo por imagem.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/minimax-h3-image.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "input-image-mtok",
+          "unit": "1M tokens de entrada (imagem)",
+          "unitPrice": 1.5,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/minimax-h3-image/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Cobrança por token, sem preço fixo por imagem.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/minimax-h3-image.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        },
+        {
+          "metricId": "output-image-mtok",
+          "unit": "1M tokens de saída (imagem)",
+          "unitPrice": 3.8,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/minimax-h3-image/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md). Cobrança por token, sem preço fixo por imagem.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/minimax-h3-image.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-meta-muse-image",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem",
+          "unitPrice": 0.01,
+          "conditions": "Valor do campo x-pricing do schema oficial (https://runware.ai/docs/models/meta-muse-image/schema.json). Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/meta-muse-image.md",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-tts-v4",
+      "metrics": [
+        {
+          "metricId": "tts-per-1k-characters",
+          "unit": "1000 caracteres",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "Mesma ressalva do Multilingual v2: a página não informa data de vigência nem plano.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-tts-v4-turbo",
+      "metrics": [
+        {
+          "metricId": "tts-per-1k-characters",
+          "unit": "1000 caracteres",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Mesma ressalva do Multilingual v2.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-05T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-tts-v3-conversational",
+      "metrics": [
+        {
+          "metricId": "tts-per-1k-characters",
+          "unit": "1000 caracteres",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Mesma ressalva do Multilingual v2.",
+          "effectiveAt": "2026-12-05T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
           "verifiedAt": "2026-12-05T00:00:00Z"
         }
       ]
