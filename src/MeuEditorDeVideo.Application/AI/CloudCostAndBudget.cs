@@ -20,6 +20,117 @@ public static class CloudCostCalculator
             [string.Create(CultureInfo.InvariantCulture, $"quantity={quantity};unit={price.Unit};unit-price={price.UnitPrice}")], now);
     }
 
+    /// <summary>
+    /// Estimativa de uma operação a partir de TODAS as métricas do acesso e dos valores do formulário. A métrica certa depende do
+    /// que foi pedido (resolução, com ou sem áudio) e a quantidade, da unidade de cobrança real do provedor (segundos do vídeo, número
+    /// de imagens, tokens estimados pelo texto, caracteres). Sem informação suficiente (créditos de um agregador, imagens cobradas por
+    /// token, horas de áudio) o resultado é <b>desconhecido</b>, nunca um número inventado. Na dúvida entre métricas, usa a mais cara,
+    /// para o limite do orçamento nunca subestimar.
+    /// </summary>
+    public static CloudCostEstimate EstimateFor(CloudEndpoint? endpoint, IReadOnlyList<CloudPriceMetric> metrics, IReadOnlyDictionary<string, string> values, DateTimeOffset now)
+    {
+        var priced = metrics.Where(m => !IsAdditive(m)).ToList();
+        if (priced.Count == 0) return Estimate(null, 0, now);
+        var billing = Normalize(endpoint?.BillingUnit);
+
+        // Unidades do catálogo de teste (uma só métrica por acesso).
+        if (billing is "1k-tokens" or "1k-characters") return Estimate(priced[0], QuantityOf(endpoint?.BillingUnit, values), now);
+
+        if (billing.Contains("second", StringComparison.Ordinal) || billing.Contains("segundo", StringComparison.Ordinal))
+        {
+            var metric = Pick(priced, values);
+            var seconds = Seconds(endpoint, values);
+            return Estimate(metric, metric.MetricId.EndsWith("-5s", StringComparison.Ordinal) ? seconds / 5m : seconds, now);
+        }
+        if (billing.StartsWith("image", StringComparison.Ordinal))
+        {
+            var count = Math.Max(1, Number(values, "num_images", "quantidade", "quantity", "n") ?? 1);
+            return Estimate(Pick(priced, values), count, now);
+        }
+        if (billing.StartsWith("token", StringComparison.Ordinal))
+        {
+            // Texto: entrada pelo tamanho do pedido (cerca de 4 caracteres por token) e saída pelo limite pedido (ou 1.024 tokens).
+            var input = priced.FirstOrDefault(m => Has(m, "input") && !Has(m, "cached") && !Has(m, "image"));
+            var output = priced.FirstOrDefault(m => Has(m, "output") && !Has(m, "image"));
+            if (input is null || output is null || !string.Equals(input.Currency, output.Currency, StringComparison.Ordinal)) return Estimate(null, 0, now);
+            var characters = (values.GetValueOrDefault("prompt")?.Length ?? 0) + (values.GetValueOrDefault("system")?.Length ?? 0);
+            var inputTokens = Math.Max(1m, characters / 4m);
+            var outputTokens = Number(values, "max_tokens", "max_output_tokens") ?? 1024m;
+            var expected = (inputTokens * input.UnitPrice + outputTokens * output.UnitPrice) / 1_000_000m;
+            return new CloudCostEstimate(expected, expected, Math.Round(expected * MaxFactor, 4), input.Currency, true,
+                [string.Create(CultureInfo.InvariantCulture, $"input-tokens={inputTokens};output-tokens={outputTokens}")], now);
+        }
+        if (billing.StartsWith("character", StringComparison.Ordinal))
+        {
+            var metric = priced.FirstOrDefault(m => Normalize(m.MetricId + " " + m.Unit).Contains("caracter", StringComparison.Ordinal) || Has(m, "characters"));
+            return metric is null ? Estimate(null, 0, now) : Estimate(metric, Math.Max(0.001m, (values.GetValueOrDefault("text")?.Length ?? values.GetValueOrDefault("texto")?.Length ?? 0) / 1000m), now);
+        }
+        return Estimate(null, 0, now);
+    }
+
+    /// <summary>Métrica mostrada na lista do catálogo ("a partir de"): a mais barata das métricas básicas (sem adicionais nem entrada em cache).</summary>
+    public static CloudPriceMetric? DisplayMetric(IReadOnlyList<CloudPriceMetric> metrics) =>
+        metrics.Where(m => !IsAdditive(m) && !Has(m, "cached")).OrderBy(m => m.UnitPrice).FirstOrDefault() ?? metrics.FirstOrDefault();
+
+    /// <summary>Escolhe a métrica pelo que foi pedido (resolução, tamanho, qualidade, áudio); na dúvida, a mais cara.</summary>
+    private static CloudPriceMetric Pick(IReadOnlyList<CloudPriceMetric> priced, IReadOnlyDictionary<string, string> values)
+    {
+        IReadOnlyList<CloudPriceMetric> pool = priced;
+        var wanted = new[] { "resolution", "resolucao", "size", "quality" }
+            .Select(n => values.GetValueOrDefault(n)).Where(v => !string.IsNullOrWhiteSpace(v)).Select(v => Normalize(v)).ToList();
+        var byRequest = priced.Where(m => wanted.Any(w => Normalize(m.MetricId + " " + m.Unit).Contains(w, StringComparison.Ordinal))).ToList();
+        if (byRequest.Count > 0) pool = byRequest;
+
+        // Preço com e sem áudio: o padrão dos modelos é gerar com áudio.
+        var withoutAudio = new[] { "generate_audio", "audio", "settings.audio" }.Any(n => values.GetValueOrDefault(n) == "false");
+        if (pool.Any(m => AudioVariant(m) == true) && pool.Any(m => AudioVariant(m) == false))
+            pool = [.. pool.Where(m => AudioVariant(m) is null || AudioVariant(m) == !withoutAudio)];
+        return pool.MaxBy(m => m.UnitPrice)!;
+    }
+
+    /// <summary><c>true</c> = preço com áudio, <c>false</c> = sem áudio, <c>null</c> = a métrica não distingue.</summary>
+    private static bool? AudioVariant(CloudPriceMetric m)
+    {
+        var text = Normalize(m.MetricId + " " + m.Unit);
+        if (text.Contains("audio-on", StringComparison.Ordinal) || text.Contains("com audio", StringComparison.Ordinal)) return true;
+        if (text.Contains("audio-off", StringComparison.Ordinal) || text.Contains("sem audio", StringComparison.Ordinal)) return false;
+        return null;
+    }
+
+    private static bool IsAdditive(CloudPriceMetric m) => Normalize(m.Unit).StartsWith("adicional", StringComparison.Ordinal) || Has(m, "hdr");
+
+    private static bool Has(CloudPriceMetric m, string word) => Normalize(m.MetricId + " " + m.Unit).Contains(word, StringComparison.Ordinal);
+
+    /// <summary>Segundos do vídeo pedido; duração "auto" ou ausente usa o padrão numérico ou, na dúvida, o maior valor aceito.</summary>
+    private static decimal Seconds(CloudEndpoint? endpoint, IReadOnlyDictionary<string, string> values)
+    {
+        string[] names = ["duracao", "duration", "duration_secs", "seconds"];
+        if (Number(values, names) is { } given && given > 0) return given;
+        var parameter = endpoint?.Parameters.FirstOrDefault(p => names.Contains(p.Name));
+        if (decimal.TryParse(parameter?.Default, NumberStyles.Number, CultureInfo.InvariantCulture, out var standard) && standard > 0) return standard;
+        var choices = parameter?.Choices.Select(c => decimal.TryParse(c, NumberStyles.Number, CultureInfo.InvariantCulture, out var n) ? n : 0m).Where(n => n > 0).ToList();
+        if (choices is { Count: > 0 }) return choices.Max();
+        return parameter?.Max ?? 5m;
+    }
+
+    private static decimal? Number(IReadOnlyDictionary<string, string> values, params string[] names)
+    {
+        foreach (var name in names)
+            if (values.TryGetValue(name, out var raw) && decimal.TryParse(raw, NumberStyles.Number, CultureInfo.InvariantCulture, out var n)) return n;
+        return null;
+    }
+
+    /// <summary>Minúsculas e sem acentos, para comparar unidades e ids escritos em português ou inglês.</summary>
+    private static string Normalize(string? text)
+    {
+        if (string.IsNullOrEmpty(text)) return "";
+        var decomposed = text.Normalize(System.Text.NormalizationForm.FormD);
+        var builder = new System.Text.StringBuilder(decomposed.Length);
+        foreach (var c in decomposed)
+            if (System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark) builder.Append(char.ToLowerInvariant(c));
+        return builder.ToString();
+    }
+
     /// <summary>Quantidade cobrada de uma operação, conforme a unidade de cobrança do endpoint e os valores do formulário.</summary>
     public static decimal QuantityOf(string? unit, IReadOnlyDictionary<string, string> values)
     {

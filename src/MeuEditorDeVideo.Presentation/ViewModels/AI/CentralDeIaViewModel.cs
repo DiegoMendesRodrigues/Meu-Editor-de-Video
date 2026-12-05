@@ -146,6 +146,10 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
 
     public string SubscriptionNotice => CentralDeIaAvisos.Subscriptions;
 
+    /// <summary>Mesma regra da tela Provedores: o aviso só aparece enquanto nenhuma chave de API foi guardada.</summary>
+    [ObservableProperty]
+    public partial bool ShowSubscriptionNotice { get; set; } = true;
+
     public IReadOnlyList<AcaoRapida> QuickActions { get; } =
     [
         new("Criar vídeo", "A partir de uma descrição", Core.AI.Cloud.CloudCapabilities.TextToVideo),
@@ -163,6 +167,7 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
     public override void Refresh()
     {
         CloudEnabled = Servico.Cloud.Enabled;
+        ShowSubscriptionNotice = !Servico.Catalog.Providers.Any(p => Servico.HasKey(p.Id));
         var providers = Servico.Catalog.Providers.Count(p => Servico.Access(p.Id) == Core.AI.Cloud.CloudAiAccess.Allowed && Servico.HasAdapter(p.Id));
         var usable = Servico.Accesses.Count(a => a.IsUsable && Servico.HasAdapter(a.Provider.Id));
         Summary = $"{providers} de {Servico.Catalog.Providers.Count} provedores conectados · {usable} acessos prontos";

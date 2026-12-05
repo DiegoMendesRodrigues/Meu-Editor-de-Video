@@ -14,8 +14,12 @@ namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
 
 /// <summary>Um modelo visto por um provedor de acesso: junta catálogo, endpoint e preço para a interface.</summary>
 public sealed record AcessoInfo(
-    CloudModel Model, CloudManufacturer? Manufacturer, CloudProvider Provider, CloudModelAccess Access, CloudEndpoint? Endpoint, CloudPriceMetric? Price)
+    CloudModel Model, CloudManufacturer? Manufacturer, CloudProvider Provider, CloudModelAccess Access, CloudEndpoint? Endpoint, CloudPriceMetric? Price,
+    IReadOnlyList<CloudPriceMetric>? PriceMetrics = null)
 {
+    /// <summary>Todas as métricas de preço do acesso (resolução, entrada e saída de tokens…): a estimativa escolhe a que vale para o pedido.</summary>
+    public IReadOnlyList<CloudPriceMetric> Metrics => PriceMetrics ?? (Price is null ? [] : [Price]);
+
     /// <summary>Só se usa um acesso disponível, habilitado e com endpoint validado (capacidade pertence ao endpoint).</summary>
     public bool IsUsable => Access.IsEnabled && Access.Availability == CloudAvailability.Available && Endpoint is { ValidatedAt: not null };
 
@@ -172,7 +176,7 @@ public sealed class CentralDeIaServico
 
     /// <summary>Estimativa de uma operação a partir dos valores do formulário. Sem preço, os valores ficam nulos (desconhecido).</summary>
     public static CloudCostEstimate EstimateFor(AcessoInfo info, IReadOnlyDictionary<string, string> values) =>
-        EstimateFor(info.Price, QuantityOf(info.Endpoint?.BillingUnit, values));
+        CloudCostCalculator.EstimateFor(info.Endpoint, info.Metrics, values, DateTimeOffset.Now);
 
     public static CloudCostEstimate EstimateFor(CloudPriceMetric? price, decimal quantity)
     {
@@ -184,7 +188,19 @@ public sealed class CentralDeIaServico
                 "Estimativa: a cobrança vem do provedor e pode variar até 20%."], DateTimeOffset.Now);
     }
 
-    private static decimal QuantityOf(string? unit, IReadOnlyDictionary<string, string> values) => CloudCostCalculator.QuantityOf(unit, values);
+    /// <summary>
+    /// Capacidade registrada no histórico e usada pelo planejador: com vídeo anexado, "vídeo para…"; com imagem, "imagem para…"; sem
+    /// arquivo, "texto para…". Um mesmo acesso pode ter várias (texto para vídeo e imagem para vídeo): a primeira da lista não serve.
+    /// </summary>
+    public static string ChooseCapability(IReadOnlyList<string> capabilities, IReadOnlyList<AiInputAsset> files)
+    {
+        if (capabilities.Count == 0) return CloudCapabilities.TextGeneration;
+        string? pick = null;
+        if (files.Any(f => f.MediaType.StartsWith("video/", StringComparison.Ordinal))) pick = capabilities.FirstOrDefault(c => c.StartsWith("video-to-", StringComparison.Ordinal));
+        if (pick is null && files.Any(f => f.MediaType.StartsWith("image/", StringComparison.Ordinal))) pick = capabilities.FirstOrDefault(c => c.StartsWith("image-to-", StringComparison.Ordinal));
+        pick ??= capabilities.FirstOrDefault(c => c.StartsWith("text-to-", StringComparison.Ordinal));
+        return pick ?? capabilities[0];
+    }
 
     public decimal MonthSpent(DateTimeOffset now)
     {
@@ -228,7 +244,7 @@ public sealed class CentralDeIaServico
         if (!decision.Granted)
             return new EnvioResposta(EnvioResultado.ConsentimentoNegado, "Você não autorizou o envio. Nada foi enviado ao provedor.");
 
-        var capability = info.Capabilities.FirstOrDefault() ?? CloudCapabilities.TextGeneration;
+        var capability = ChooseCapability(info.Capabilities, files);
         var request = new AiJobRequest
         {
             JobId = Guid.NewGuid(), ProviderId = info.Provider.Id, EndpointId = endpoint.Id, ProviderModelId = info.Access.ProviderModelId,
@@ -407,8 +423,9 @@ public sealed class CentralDeIaServico
             var provider = catalog.Providers.FirstOrDefault(p => p.Id == a.ProviderId);
             if (model is null || provider is null) continue;
             var endpoint = a.EndpointIds.Select(id => catalog.Endpoints.FirstOrDefault(e => e.Id == id)).FirstOrDefault(e => e is not null);
-            var price = catalog.PricingProfiles.FirstOrDefault(p => p.Id == a.PricingProfileId)?.Metrics.FirstOrDefault();
-            list.Add(new AcessoInfo(model, catalog.Manufacturers.FirstOrDefault(m => m.Id == model.ManufacturerId), provider, a, endpoint, price));
+            var metrics = catalog.PricingProfiles.FirstOrDefault(p => p.Id == a.PricingProfileId)?.Metrics ?? [];
+            list.Add(new AcessoInfo(model, catalog.Manufacturers.FirstOrDefault(m => m.Id == model.ManufacturerId), provider, a, endpoint,
+                CloudCostCalculator.DisplayMetric(metrics), metrics));
         }
         return list;
     }
