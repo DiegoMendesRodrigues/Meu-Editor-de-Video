@@ -124,12 +124,57 @@ jobs:
           IMAGEM: ubuntu:24.04
         run: ./scripts/ci/testar-deb-conteiner.sh
 
+      # Fedora (.rpm) e Arch Linux, Manjaro e EndeavourOS (.pkg.tar.zst): a mesma publicação do .deb, empacotada de outro
+      # jeito (scripts/build-rpm.ps1 e scripts/build-arch.ps1), testada em contêineres limpos da própria distribuição.
+      - name: Gerar o pacote .rpm (Fedora)
+        id: rpm
+        if: ${{ !cancelled() && steps.deb.outcome == 'success' }}
+        shell: pwsh
+        env:
+          MED_DEB_MAINTAINER: ${{ vars.MED_DEB_MAINTAINER || 'Teste do CI <ci@localhost>' }}
+        run: |
+          sudo apt-get install -y rpm
+          ./scripts/build-rpm.ps1 -Rid ${{ matrix.rid }} -SkipPublish
+
+      - name: Gerar o pacote do Arch Linux (.pkg.tar.zst)
+        id: arch
+        if: ${{ !cancelled() && steps.deb.outcome == 'success' }}
+        shell: pwsh
+        env:
+          MED_DEB_MAINTAINER: ${{ vars.MED_DEB_MAINTAINER || 'Teste do CI <ci@localhost>' }}
+        run: ./scripts/build-arch.ps1 -Rid ${{ matrix.rid }} -SkipPublish
+
+      - name: Testar o .rpm (Fedora)
+        if: ${{ !cancelled() && steps.rpm.outcome == 'success' }}
+        timeout-minutes: 25
+        env:
+          TIPO: rpm
+          IMAGEM: fedora:latest
+        run: ./scripts/ci/testar-pacote-conteiner.sh
+
+      - name: Testar o pacote do Arch Linux
+        if: ${{ !cancelled() && steps.arch.outcome == 'success' }}
+        timeout-minutes: 25
+        env:
+          TIPO: arch
+          IMAGEM: archlinux:latest
+        run: ./scripts/ci/testar-pacote-conteiner.sh
+
       - uses: actions/upload-artifact@v7
         if: github.event_name == 'push' && runner.os == 'Linux' && vars.MED_DEB_MAINTAINER != ''
         with:
           name: pacote-deb-${{ matrix.rid }}
           path: |
             artifacts/linux/*.deb
+            artifacts/linux/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v7
+        if: github.event_name == 'push' && runner.os == 'Linux' && vars.MED_DEB_MAINTAINER != ''
+        with:
+          name: pacotes-rpm-arch-${{ matrix.rid }}
+          path: |
+            artifacts/linux/*.rpm
+            artifacts/linux/*.pkg.tar.zst
             artifacts/linux/SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v7
