@@ -13,7 +13,8 @@ using Microsoft.Extensions.Logging;
 namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 
 /// <summary>
-/// Adaptador da ElevenLabs (API própria): texto para voz e voz para texto, ambos síncronos. FONTES (documentação oficial,
+/// Adaptador da ElevenLabs (API própria): texto para voz e voz para texto, ambos síncronos, e vídeo (assíncrono: POST
+/// /v1/flows/video, GET /v1/flows/video/{id}, https://elevenlabs.io/docs/api-reference/flows/video/create; ver <see cref="SubmitVideoAsync"/>). FONTES (documentação oficial,
 /// consultada em 05/12/2026): https://elevenlabs.io/docs/api-reference/text-to-speech/convert (POST /v1/text-to-speech/{voice_id},
 /// corpo JSON, resposta = arquivo de áudio, <c>output_format</c> na query, 400/404/422),
 /// https://elevenlabs.io/docs/api-reference/speech-to-text/convert (POST /v1/speech-to-text, multipart, <c>model_id</c>
@@ -36,8 +37,22 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
     public const string ApiHost = "api.elevenlabs.io";
     public const string TextToSpeechEndpointId = "elevenlabs-text-to-speech";
     public const string SpeechToTextEndpointId = "elevenlabs-speech-to-text";
+    public const string VideoEndpointId = "elevenlabs-video-flows";
+
+    /// <summary>Prefixo do id de tarefa de vídeo: distingue a tarefa assíncrona (consultada no provedor) dos resultados síncronos em memória.</summary>
+    private const string VideoTaskPrefix = "video-";
+
+    /// <summary>
+    /// Hosts de onde o vídeo pronto pode ser baixado. A documentação lida (05/12/2026) só diz que <c>content_url</c> é uma URL
+    /// assinada que expira em cerca de 1 h; o host NÃO está documentado. Até a validação com uma conta real, só o host da API é
+    /// aceito: qualquer outro destino é recusado (acrescentar aqui o host visto na validação).
+    /// </summary>
+    public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ApiHost };
 
     public const long MaxAudioResultBytes = 64L * 1024 * 1024;
+    public const long MaxVideoResultBytes = 1024L * 1024 * 1024;
+    /// <summary>A documentação diz "até 25 MB" para mídia embutida (base64); o arquivo original fica abaixo disso para o texto caber.</summary>
+    public const long MaxInlineImageBytes = 18L * 1024 * 1024;
     public const long MaxUploadBytes = 512L * 1024 * 1024;
     private const int MaxStoredResults = 16;
     private const int MaxWords = 200_000;
@@ -65,13 +80,17 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
     private sealed record StoredResult(byte[] Data, string Extension, string MediaType, DateTimeOffset At);
 
     private readonly CloudHttpClient _api;
+    private readonly HttpMessageHandler? _handler;
+    private readonly CloudHttpOptions _options;
     private readonly ConcurrentDictionary<string, StoredResult> _results = new(StringComparer.Ordinal);
 
     public ElevenLabsProvider(ISecretStore? secrets, HttpMessageHandler? handler = null, CloudHttpOptions? options = null,
         ILogger? logger = null, Func<DateTimeOffset>? clock = null)
         : base(secrets, logger, clock)
     {
-        _api = new CloudHttpClient(ApiHost, options ?? new CloudHttpOptions { RequestTimeout = TimeSpan.FromMinutes(5), MaxResponseBytes = MaxAudioResultBytes }, handler, logger);
+        _handler = handler;
+        _options = options ?? new CloudHttpOptions { RequestTimeout = TimeSpan.FromMinutes(5), MaxResponseBytes = MaxAudioResultBytes };
+        _api = new CloudHttpClient(ApiHost, _options, handler is null ? null : new NonDisposingHandler(handler), logger);
     }
 
     public override string ProviderId => Id;
@@ -113,6 +132,7 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
             {
                 TextToSpeechEndpointId => await SubmitSpeechAsync(request, key, cancellationToken).ConfigureAwait(false),
                 SpeechToTextEndpointId => await SubmitTranscriptionAsync(request, key, cancellationToken).ConfigureAwait(false),
+                VideoEndpointId => await SubmitVideoAsync(request, key, cancellationToken).ConfigureAwait(false),
                 _ => throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Endpoint desconhecido para este provedor."),
             };
         }
@@ -238,6 +258,103 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
         return new ProviderSubmitResult(true, Store("stt-", data, ".json", "application/json", providerId));
     }
 
+    // ---- vídeo (assíncrono) ----------------------------------------------------------------------------------------------
+
+    private static readonly HashSet<string> VideoAspectRatios = new(StringComparer.Ordinal) { "auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16" };
+
+    private static readonly Dictionary<string, string> InlineImageTypes = new(StringComparer.Ordinal)
+    {
+        ["image/jpeg"] = "image/jpeg", ["image/png"] = "image/png", ["image/webp"] = "image/webp", ["image/heic"] = "image/heic", ["image/heif"] = "image/heif",
+    };
+
+    /// <summary>Motivos de falha documentados; só estes entram no código de erro (o texto do provedor nunca vai à interface).</summary>
+    private static readonly HashSet<string> FailureReasons = new(StringComparer.Ordinal)
+    {
+        "timeout", "model_error", "moderated", "invalid_parameters", "dependency_failed", "charging_failed", "internal_error",
+    };
+
+    /// <summary>
+    /// POST /v1/flows/video (https://elevenlabs.io/docs/api-reference/flows/video/create): 200 devolve <c>{id, status:"pending"}</c>.
+    /// Só texto, quadro inicial e final (imagem embutida em base64, até 25 MB): <c>images</c>/<c>videos</c>/<c>audios</c>, <c>webhook</c>
+    /// e mídia por URL nunca são enviados. Modelos ByteDance exigem plano Pro ou superior e aprovação na conta.
+    /// </summary>
+    private async Task<ProviderSubmitResult> SubmitVideoAsync(AiJobRequest request, string key, CancellationToken ct)
+    {
+        var p = request.Parameters;
+        Allow(p, "prompt", "aspect_ratio", "duration_secs", "resolution", "generate_audio", "seed");
+        var prompt = Required(p, "prompt");
+        var body = new JsonObject { ["model_id"] = request.ProviderModelId, ["prompt"] = prompt };
+        if (Optional(p, "aspect_ratio") is { } ratio)
+        {
+            if (!VideoAspectRatios.Contains(ratio)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Proporção de vídeo não aceita.");
+            body["aspect_ratio"] = ratio;
+        }
+        if (Optional(p, "resolution") is { } resolution)
+        {
+            if (resolution is not ("480p" or "720p")) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Resolução não aceita.");
+            body["resolution"] = resolution;
+        }
+        if (Optional(p, "duration_secs") is { } secs)
+        {
+            if (!int.TryParse(secs, NumberStyles.None, CultureInfo.InvariantCulture, out var n) || n is < 1 or > 30)
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Duração fora do intervalo.");
+            body["duration_secs"] = n;
+        }
+        if (Optional(p, "generate_audio") is { } audio)
+        {
+            if (audio is not ("true" or "false")) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "generate_audio precisa ser true ou false.");
+            body["generate_audio"] = audio == "true";
+        }
+        if (Optional(p, "seed") is { } seed)
+        {
+            if (!long.TryParse(seed, NumberStyles.None, CultureInfo.InvariantCulture, out var n) || n > 4294967295) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "seed fora do intervalo.");
+            body["seed"] = n;
+        }
+
+        foreach (var input in request.Inputs)
+        {
+            if (input.ParameterName is not ("start_frame" or "end_frame") || body.ContainsKey(input.ParameterName))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Arquivo de entrada não aceito por este endpoint.");
+            if (!InlineImageTypes.TryGetValue(input.MediaType, out var mime))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de imagem não aceito para envio.");
+            if (input.SizeBytes is <= 0 or > MaxInlineImageBytes)
+                throw new CloudProviderException(CloudErrorCodes.TooLarge, "Imagem vazia ou maior que o limite de envio.");
+            await using var stream = input.OpenRead();
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer, ct).ConfigureAwait(false);
+            if (buffer.Length != input.SizeBytes) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O tamanho da imagem não confere.");
+            body[input.ParameterName] = new JsonObject { ["type"] = "inline_base64", ["content_base64"] = Convert.ToBase64String(buffer.GetBuffer(), 0, (int)buffer.Length), ["mime_type"] = mime };
+        }
+
+        using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+        var response = await SendBilledAsync(HttpMethod.Post, "/v1/flows/video", null, content, Headers(key), key, ct).ConfigureAwait(false);
+        EnsureOk(response, key);
+        using var doc = ParseJson(response, ambiguous: true);
+        if (Str(doc.RootElement, "id") is not { } id || !RemoteVideoIdPattern().IsMatch(id))
+            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação não trouxe um id de geração utilizável.", ambiguous: true);
+        return new ProviderSubmitResult(true, VideoTaskPrefix + id);
+    }
+
+    private static bool IsVideoTask(string providerTaskId, out string remoteId)
+    {
+        remoteId = providerTaskId.StartsWith(VideoTaskPrefix, StringComparison.Ordinal) ? providerTaskId[VideoTaskPrefix.Length..] : "";
+        return remoteId.Length > 0 && RemoteVideoIdPattern().IsMatch(remoteId);
+    }
+
+    /// <summary>GET /v1/flows/video/{id}: status pending|generating|completed|failed (completed traz <c>content_url</c> assinada, válida por ~1 h).</summary>
+    private async Task<JsonDocument> FetchVideoAsync(string remoteId, string key, CancellationToken ct)
+    {
+        var response = await _api.SendAsync(HttpMethod.Get, "/v1/flows/video/" + remoteId, null, null, Headers(key), key, ct).ConfigureAwait(false);
+        if (response.Status != 200) throw FromResponse(response, key, ambiguousOnFailure: false);
+        var doc = ParseJson(response, ambiguous: false);
+        if (doc.RootElement.ValueKind != JsonValueKind.Object || Str(doc.RootElement, "status") is null)
+        {
+            doc.Dispose();
+            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A consulta da geração veio sem estado.");
+        }
+        return doc;
+    }
+
     /// <summary>
     /// Envio cobrado: excesso de tamanho na resposta ou corpo ilegível significam que o provedor já processou, então o erro é
     /// sempre ambíguo (nunca "não aceito"), para não haver reenvio automático.
@@ -269,21 +386,68 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
 
     // ---- consulta, cancelamento, download -------------------------------------------------------------------------------
 
-    public override Task<ProviderJobSnapshot> GetJobAsync(string providerTaskId, CancellationToken cancellationToken)
+    public override async Task<ProviderJobSnapshot> GetJobAsync(string providerTaskId, CancellationToken cancellationToken)
     {
         RequireTaskId(providerTaskId);
+        if (IsVideoTask(providerTaskId, out var remoteId))
+        {
+            using var doc = await FetchVideoAsync(remoteId, RequireKey(), cancellationToken).ConfigureAwait(false);
+            switch (Str(doc.RootElement, "status"))
+            {
+                case "pending": return new ProviderJobSnapshot(AiJobStatus.Queued, null, null, null);
+                case "generating": return new ProviderJobSnapshot(AiJobStatus.Running, null, null, null);
+                case "completed": return new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null);
+                case "failed":
+                    var reason = Str(doc.RootElement, "failure_reason");
+                    var safe = reason is not null && FailureReasons.Contains(reason) ? $"{CloudErrorCodes.GenerationFailed}-{reason}" : CloudErrorCodes.GenerationFailed;
+                    Logger?.LogInformation("ElevenLabs: geração de vídeo falhou ({Code}).", safe);
+                    // A documentação diz que falha não é cobrada.
+                    return new ProviderJobSnapshot(AiJobStatus.Failed, null, 0m, safe);
+                default:
+                    throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "Estado de geração desconhecido na resposta.");
+            }
+        }
         if (!_results.ContainsKey(providerTaskId))
             throw new CloudProviderException(CloudErrorCodes.NotFound, "Resultado não encontrado (envio síncrono não sobrevive a reinício).");
-        return Task.FromResult(new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+        return new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null);
     }
 
-    /// <summary>Sem cancelamento na documentação lida (a resposta já foi entregue): nada a confirmar.</summary>
+    /// <summary>Sem endpoint de cancelamento na documentação lida (só criar, consultar e listar): nada a confirmar.</summary>
     public override Task<ProviderCancelResult> CancelAsync(string providerTaskId, CancellationToken cancellationToken) =>
         Task.FromResult(new ProviderCancelResult(false));
+
+    private static readonly Dictionary<string, (string Extension, string MediaType)> VideoTypes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["video/mp4"] = (".mp4", "video/mp4"), ["video/quicktime"] = (".mov", "video/quicktime"), ["video/webm"] = (".webm", "video/webm"),
+    };
+
+    private async Task<ProviderResult> DownloadVideoAsync(string providerTaskId, string remoteId, string destinationDirectory, CancellationToken ct)
+    {
+        Uri url;
+        string extension, mediaType;
+        using (var doc = await FetchVideoAsync(remoteId, RequireKey(), ct).ConfigureAwait(false))
+        {
+            if (Str(doc.RootElement, "status") != "completed") throw new CloudProviderException(CloudErrorCodes.NotReady, "A geração ainda não foi concluída no provedor.");
+            if (Str(doc.RootElement, "content_url") is not { } raw || !Uri.TryCreate(raw, UriKind.Absolute, out var parsed))
+                throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "Geração concluída sem content_url utilizável.");
+            url = parsed;
+            // O tipo vem do campo documentado e é conferido de novo pelo validador de mídia gerada (bytes), nunca só por ele.
+            if (Str(doc.RootElement, "content_mime_type") is not { } mime || !VideoTypes.TryGetValue(mime, out var known))
+                throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "Tipo de vídeo não reconhecido na resposta.");
+            (extension, mediaType) = known;
+        }
+        Directory.CreateDirectory(destinationDirectory);
+        var destination = Path.Combine(destinationDirectory, "elevenlabs-" + SafeFileStem(providerTaskId) + extension);
+        // Sem credencial: a URL é assinada e a chave só vai ao host fixo da API.
+        var size = await CloudHttpClient.DownloadAsync(_handler is null ? null : new NonDisposingHandler(_handler), url, AllowedDownloadHosts, destination, MaxVideoResultBytes, _options, ct).ConfigureAwait(false);
+        return new ProviderResult(destination, mediaType, size);
+    }
 
     public override async Task<ProviderResult> DownloadResultAsync(string providerTaskId, string destinationDirectory, CancellationToken cancellationToken)
     {
         RequireTaskId(providerTaskId);
+        if (IsVideoTask(providerTaskId, out var remoteId))
+            return await DownloadVideoAsync(providerTaskId, remoteId, destinationDirectory, cancellationToken).ConfigureAwait(false);
         if (!_results.TryGetValue(providerTaskId, out var stored))
             throw new CloudProviderException(CloudErrorCodes.NotFound, "Resultado não encontrado.");
         if (stored.Data.Length == 0 || stored.Data.Length > MaxAudioResultBytes)
@@ -383,5 +547,14 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
     [GeneratedRegex(@"^[a-z_]{1,48}$")]
     private static partial Regex SafeCodePattern();
 
+    [GeneratedRegex(@"^[A-Za-z0-9_-]{1,100}$")]
+    private static partial Regex RemoteVideoIdPattern();
+
     public void Dispose() => _api.Dispose();
+
+    /// <summary>Permite compartilhar um mesmo handler (testes) entre clientes sem que o primeiro Dispose o feche.</summary>
+    private sealed class NonDisposingHandler(HttpMessageHandler inner) : DelegatingHandler(inner)
+    {
+        protected override void Dispose(bool disposing) => base.Dispose(false);
+    }
 }

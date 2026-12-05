@@ -467,4 +467,146 @@ public sealed class ElevenLabsProviderTests : IDisposable
     {
         Assert.Equal(extension, ElevenLabsProvider.SniffAudio(bytes)?.Extension);
     }
+
+    // ---- vídeo (assíncrono) ----------------------------------------------------------------------------------------------
+
+    private static AiJobRequest VideoRequest(Dictionary<string, string>? parameters = null, IReadOnlyList<AiInputAsset>? inputs = null) => new()
+    {
+        JobId = Guid.NewGuid(),
+        ProviderId = "elevenlabs",
+        EndpointId = "elevenlabs-video-flows",
+        ProviderModelId = "bytedance-seedance-v2-mini",
+        CapabilityId = "text-to-video",
+        Parameters = parameters ?? new Dictionary<string, string> { ["prompt"] = "ondas na praia ao entardecer" },
+        Inputs = inputs ?? [],
+    };
+
+    [Fact]
+    public async Task Video_cria_a_geracao_com_quadro_inicial_embutido_e_devolve_so_o_id()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"id":"gen_123","status":"pending"}"""));
+        var frame = new AiInputAsset("start_frame", "quadro.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
+        var result = await Provider(handler).SubmitAsync(VideoRequest(new Dictionary<string, string>
+        { ["prompt"] = "ondas", ["resolution"] = "480p", ["duration_secs"] = "6", ["generate_audio"] = "false", ["aspect_ratio"] = "16:9" }, [frame]), default);
+
+        Assert.True(result.Accepted);
+        Assert.Equal("video-gen_123", result.ProviderTaskId);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("api.elevenlabs.io", req.Uri.Host);
+        Assert.Equal("/v1/flows/video", req.Uri.AbsolutePath);
+        Assert.Equal(Key, req.Header("xi-api-key"));
+        using var body = JsonDocument.Parse(req.Body!);
+        var root = body.RootElement;
+        Assert.Equal("bytedance-seedance-v2-mini", root.GetProperty("model_id").GetString());
+        Assert.Equal(6, root.GetProperty("duration_secs").GetInt32());
+        Assert.Equal(JsonValueKind.False, root.GetProperty("generate_audio").ValueKind);
+        var start = root.GetProperty("start_frame");
+        Assert.Equal("inline_base64", start.GetProperty("type").GetString());
+        Assert.Equal("image/png", start.GetProperty("mime_type").GetString());
+        Assert.Equal(Convert.ToBase64String([1, 2, 3, 4]), start.GetProperty("content_base64").GetString());
+        Assert.False(root.TryGetProperty("webhook", out _));
+        Assert.False(root.TryGetProperty("images", out _));
+    }
+
+    [Theory]
+    [InlineData("webhook")]
+    [InlineData("images")]
+    [InlineData("model_id")]
+    public async Task Video_recusa_parametros_fora_da_lista_antes_da_rede(string name)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"id":"x","status":"pending"}"""));
+        var result = await Provider(handler).SubmitAsync(VideoRequest(new Dictionary<string, string> { ["prompt"] = "p", [name] = "https://exemplo.test/x" }), default);
+        Assert.False(result.Accepted);
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact]
+    public async Task Video_recusa_arquivo_que_nao_e_quadro_e_imagem_de_tipo_ou_tamanho_invalido()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"id":"x","status":"pending"}"""));
+        var provider = Provider(handler);
+        var wrongName = new AiInputAsset("images", "a.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
+        var wrongType = new AiInputAsset("start_frame", "a.mp4", "video/mp4", 4, () => new MemoryStream([1, 2, 3, 4]));
+        var tooBig = new AiInputAsset("start_frame", "a.png", "image/png", 19L * 1024 * 1024, () => new MemoryStream([1]));
+        foreach (var asset in new[] { wrongName, wrongType, tooBig })
+        {
+            var result = await provider.SubmitAsync(VideoRequest(null, [asset]), default);
+            Assert.False(result.Accepted);
+        }
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact]
+    public async Task Video_com_resposta_sem_id_e_ambigua_para_nao_haver_reenvio()
+    {
+        var provider = Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"status":"pending"}""")));
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => provider.SubmitAsync(VideoRequest(), default));
+        Assert.True(ex.Ambiguous);
+    }
+
+    [Theory]
+    [InlineData("pending", AiJobStatus.Queued)]
+    [InlineData("generating", AiJobStatus.Running)]
+    [InlineData("completed", AiJobStatus.Completed)]
+    public async Task Video_estados_da_geracao_sao_mapeados(string status, AiJobStatus expected)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, $$"""{"id":"gen_1","status":"{{status}}"}"""));
+        var snapshot = await Provider(handler).GetJobAsync("video-gen_1", default);
+        Assert.Equal(expected, snapshot.Status);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal(HttpMethod.Get, req.Method);
+        Assert.Equal("/v1/flows/video/gen_1", req.Uri.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task Video_que_falhou_traz_so_o_motivo_documentado_e_nao_e_cobrado()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"id":"gen_1","status":"failed","failure_reason":"moderated","error_message":"texto livre do provedor"}"""));
+        var snapshot = await Provider(handler).GetJobAsync("video-gen_1", default);
+        Assert.Equal(AiJobStatus.Failed, snapshot.Status);
+        Assert.Equal(0m, snapshot.ReportedCost);
+        Assert.EndsWith("-moderated", snapshot.SafeErrorCode);
+        Assert.DoesNotContain("texto livre", snapshot.SafeErrorCode);
+    }
+
+    [Fact]
+    public async Task Video_download_grava_o_arquivo_sem_enviar_a_chave_e_so_do_host_da_api()
+    {
+        var handler = new FakeHandler(r => r.Uri.AbsolutePath.StartsWith("/v1/flows/video/", StringComparison.Ordinal)
+            ? FakeHandler.Json(200, """{"id":"gen_1","status":"completed","content_mime_type":"video/mp4","content_url":"https://api.elevenlabs.io/assinado/v.mp4?sig=abc"}""")
+            : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70]) });
+        var result = await Provider(handler).DownloadResultAsync("video-gen_1", Path.Combine(_paths.Root, "saida"), default);
+
+        Assert.Equal("video/mp4", result.DeclaredMediaType);
+        Assert.EndsWith("elevenlabs-video-gen_1.mp4", result.LocalPath);
+        Assert.Equal(8, result.SizeBytes);
+        var download = handler.Requests.Single(r => !r.Uri.AbsolutePath.StartsWith("/v1/flows/video/", StringComparison.Ordinal));
+        Assert.Null(download.Header("xi-api-key"));
+    }
+
+    [Theory]
+    [InlineData("https://exemplo.test/v.mp4", "video/mp4")]
+    [InlineData("http://api.elevenlabs.io/v.mp4", "video/mp4")]
+    [InlineData("https://api.elevenlabs.io/v.mp4", "application/x-msdownload")]
+    public async Task Video_download_recusa_host_fora_da_lista_http_e_tipo_desconhecido(string url, string mime)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, $$"""{"id":"gen_1","status":"completed","content_mime_type":"{{mime}}","content_url":"{{url}}"}"""));
+        await Assert.ThrowsAsync<CloudProviderException>(() => Provider(handler).DownloadResultAsync("video-gen_1", _paths.Root, default));
+        Assert.DoesNotContain(handler.Requests, r => r.Uri.Host == "exemplo.test");
+    }
+
+    [Fact]
+    public async Task Video_download_antes_de_concluir_diz_que_nao_esta_pronto()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"id":"gen_1","status":"generating"}"""));
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => Provider(handler).DownloadResultAsync("video-gen_1", _paths.Root, default));
+        Assert.Equal(CloudErrorCodes.NotReady, ex.Code);
+    }
+
+    [Fact]
+    public async Task Video_cancelamento_nao_e_confirmado_porque_nao_ha_endpoint()
+    {
+        var result = await Provider(new FakeHandler(_ => FakeHandler.Json(200, "{}"))).CancelAsync("video-gen_1", default);
+        Assert.False(result.Confirmed);
+    }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 6,
+  "version": 7,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -1969,6 +1969,19 @@
       "pricingProfileId": "kie-ai-seedance-2-0-mini",
       "availability": "underEvaluation",
       "documentationUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini",
+      "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-seedance-2-0-mini",
+      "modelId": "seedance-2-0-mini",
+      "providerId": "elevenlabs",
+      "providerModelId": "bytedance-seedance-v2-mini",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-video-flows"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/flows/video/create",
       "isEnabled": true
     }
   ],
@@ -6420,6 +6433,98 @@
       ],
       "status": "underEvaluation",
       "documentationUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini"
+    },
+    {
+      "id": "elevenlabs-video-flows",
+      "providerId": "elevenlabs",
+      "modelId": "seedance-2-0-mini",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/v1/flows/video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "crédito",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000
+        },
+        {
+          "name": "start_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "end_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ]
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p"
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "16:9"
+        },
+        {
+          "name": "duration_secs",
+          "type": "integer",
+          "min": 4,
+          "max": 15,
+          "default": "5"
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 4294967295
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/flows/video/create"
     }
   ],
   "pricingProfiles": [

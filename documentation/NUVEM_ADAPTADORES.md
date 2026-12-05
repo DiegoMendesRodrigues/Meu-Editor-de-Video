@@ -16,13 +16,13 @@ Referência dos adaptadores de provedor do `CloudAIEngine` (Central de IA). Arqu
 
 | Provedor | `ProviderId` | Host da API | Hosts de download permitidos | Operações | Cancelamento |
 |---|---|---|---|---|---|
-| Kie.ai (agregador) | `kie-ai` | `api.kie.ai` (upload: `kieai.redpandaai.co`) | `tempfile.aiquickdraw.com`, `tempfile.redpandaai.co` | Imagem por tarefa assíncrona (`createTask`, consulta, resultado), upload de arquivos, saldo | Não confirmado pela API |
+| Kie.ai (agregador) | `kie-ai` | `api.kie.ai` (upload: `kieai.redpandaai.co`) | `tempfile.aiquickdraw.com`, `tempfile.redpandaai.co` | Imagem e vídeo por tarefa assíncrona (`createTask`, consulta, resultado), upload de imagens, saldo | Não confirmado pela API |
 | Anthropic | `anthropic` | `api.anthropic.com` | — (resposta síncrona de texto) | Texto (Messages API) | Não se aplica (síncrono) |
 | OpenAI | `openai` | `api.openai.com` | — (imagem vem em base64; URL de resultado é recusada) | Texto (Responses API, `store:false`) e imagem (Images API) | Não se aplica (síncrono) |
 | fal.ai | `fal-ai` | `queue.fal.run` (teste de chave: `api.fal.ai`) | `v3.fal.media`, `v3b.fal.media` | Fila genérica por endpoint do modelo (texto/imagem para vídeo e imagem) | `PUT .../cancel`: só o 200 confirma |
 | Runware | `runware` | `api.runware.ai` (caminho `/v1`) | `im.runware.ai`, `vm.runware.ai` | Imagem e vídeo por tarefa assíncrona (`getResponse`); só HTTP, sem WebSocket | Não documentado |
 | WaveSpeedAI | `wavespeed` | `api.wavespeed.ai` | `cdn.wavespeed.ai` | Imagem e vídeo por previsão assíncrona, upload (legado), saldo | Não existe |
-| ElevenLabs | `elevenlabs` | `api.elevenlabs.io` | — (áudio na própria resposta) | Texto para fala e fala para texto | Não documentado |
+| ElevenLabs | `elevenlabs` | `api.elevenlabs.io` | — (áudio na própria resposta) | Texto para fala e fala para texto (síncronos) e vídeo (`/v1/flows/video`, assíncrono; quadro inicial e final embutidos em base64) | Não documentado |
 
 Kling e Seedance **não têm adaptador próprio**: são modelos, não provedores. Só entram no catálogo como modelos acessados por um provedor (por exemplo Kie.ai, fal.ai, Runware ou WaveSpeedAI) depois que o canal, quem cobra e quem recebe os dados forem confirmados na documentação oficial desse provedor.
 
@@ -54,17 +54,17 @@ Kling e Seedance **não têm adaptador próprio**: são modelos, não provedores
 - **Sem model_id na documentação (não incluídos):** Nano Banana 2.1, Krea 2, Recraft V4.x, Veo 3.1 Lite, Kling 3.0, O3 e O1, MiniMax H3, LTX 2 Fast, Wan 2.6 e 2.5 e FLUX 3 como modelos da ElevenLabs.
 - **Planos ChatGPT Plus/Pro e Claude Pro:** são assinaturas de consumidor, sem acesso à API; o aplicativo usa chave de API, então não há o que integrar.
 
-**Seedance 2.0 Mini (catálogo-base versão 5).** Conferido em 05/12/2026 na documentação oficial: existe em cinco provedores, mas só entrou onde o adaptador consegue executá-lo.
+**Seedance 2.0 Mini (catálogo-base versões 5 a 7).** Conferido em 05/12/2026 na documentação oficial: existe em cinco provedores e entrou nos cinco. Na fal.ai só texto para vídeo, porque o adaptador dela recusa arquivos de entrada.
 
 | Provedor | Id | Estado no app | Preço por segundo (USD) |
 |---|---|---|---|
 | WaveSpeedAI | `bytedance/seedance-2.0-mini/text-to-video` e `/image-to-video` | Entrou (texto e imagem para vídeo; 480p a 4k) | 480p 0,048; 720p 0,096; 1080p 0,24; 4k 0,48 (já com 20% de desconto vigente) |
 | Runware | AIR `bytedance:seedance@2.0-mini` | Entrou (texto e imagem para vídeo; 480p e 720p) | 480p 0,038; 720p 0,0817 |
 | fal.ai | `bytedance/seedance-2.0/mini/text-to-video` | Entrou só texto para vídeo (o adaptador recusa arquivos de entrada) | 480p ≈ 0,0721; 720p ≈ 0,1547 (cobrança real por token) |
-| Kie.ai | `bytedance/seedance-2-mini` (`/api/v1/jobs/createTask`) | Fora: o adaptador da Kie.ai só executa imagem | 480p ≈ 0,019; 720p ≈ 0,041 (créditos) |
-| ElevenLabs | `bytedance-seedance-v2-mini` (`/v1/flows/video`) | Fora: o adaptador só executa voz | não informado |
+| Kie.ai | `bytedance/seedance-2-mini` (`/api/v1/jobs/createTask`) | Entrou (texto e imagem para vídeo; 480p e 720p) | 480p ≈ 0,019; 720p ≈ 0,041 (créditos) |
+| ElevenLabs | `bytedance-seedance-v2-mini` (`/v1/flows/video`) | Entrou (texto e imagem para vídeo, 480p e 720p), sem preço: a cobrança é em créditos e a documentação não informa o valor | não informado |
 
-OpenAI e Anthropic não oferecem o modelo. Os nomes e tipos dos parâmetros diferem entre provedores (por exemplo `duration` é texto na fal.ai e inteiro nos demais), por isso cada acesso tem o seu próprio conjunto. Na WaveSpeedAI o vídeo de referência soma tempo cobrado.
+OpenAI e Anthropic não oferecem o modelo. **Pontos em aberto do vídeo da ElevenLabs** (`/v1/flows/video`): exige plano Pro ou superior e a aprovação dos modelos ByteDance na conta; o host da `content_url` assinada (válida por cerca de 1 h) não está documentado, por isso o download só aceita o host da API até a validação com uma conta real (acrescentar o host visto em `AllowedDownloadHosts`); o valor em créditos, os códigos 401, 402, 404 e 429, os limites de taxa e a faixa de `duration_secs` não foram confirmados; não há cancelamento. O vídeo da Kie.ai usa o mesmo adaptador genérico das imagens (a Kie só aceita imagens no upload; vídeo e áudio de referência não são enviados); os hosts de download de vídeo vêm da lista fixa de imagens e podem precisar de ajuste. Os nomes e tipos dos parâmetros diferem entre provedores (por exemplo `duration` é texto na fal.ai e inteiro nos demais), por isso cada acesso tem o seu próprio conjunto. Na WaveSpeedAI o vídeo de referência soma tempo cobrado.
 
 ## Validar um acesso (antes de habilitar)
 
