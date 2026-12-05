@@ -173,6 +173,120 @@ public sealed class CentralDeIaTests
         Assert.Contains(f.Service.Usage, u => u.Reported is not null);
     }
 
+    private static string TempFile(string name, byte[] content)
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "med-teste-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var path = Path.Combine(dir, name);
+        File.WriteAllBytes(path, content);
+        return path;
+    }
+
+    private static readonly byte[] PngBytes = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 1, 2, 3, 4, 5, 6, 7, 8];
+
+    [Fact]
+    public async Task Arquivo_escolhido_vai_ao_provedor_e_o_consentimento_mostra_nome_tipo_e_tamanho_sem_a_pasta()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        var path = TempFile("foto da praia.png", PngBytes);
+        try
+        {
+            var values = new Dictionary<string, string>(Fixture.Video()) { ["imagem"] = path };
+
+            var r = await f.Service.SendAsync(f.VideoAlfa, values, "Animar imagem");
+
+            Assert.Equal(EnvioResultado.Enviado, r.Resultado);
+            var shown = Assert.Single(f.Dialogs.Shown);
+            var input = Assert.Single(shown.Inputs);
+            Assert.Contains("foto da praia.png", input.Description);
+            Assert.DoesNotContain(Path.GetDirectoryName(path)!, input.Description);
+            Assert.Equal("image/png", input.MediaType);
+            Assert.Equal(PngBytes.Length, input.SizeBytes);
+            var request = f.Fonte.FakeProvider.LastRequest!;
+            var sent = Assert.Single(request.Inputs);
+            Assert.Equal("imagem", sent.ParameterName);
+            Assert.Equal("foto da praia.png", sent.FileName);
+            Assert.Equal(PngBytes.Length, sent.SizeBytes);
+            Assert.False(request.Parameters.ContainsKey("imagem")); // o caminho local não vai no pedido
+            Assert.Equal(PngBytes, ReadAll(sent));
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(path)!, true);
+        }
+    }
+
+    private static byte[] ReadAll(AiInputAsset asset)
+    {
+        using var stream = asset.OpenRead();
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+        return memory.ToArray();
+    }
+
+    [Fact]
+    public async Task Arquivo_renomeado_ausente_ou_de_tipo_errado_e_recusado_antes_do_consentimento()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        var fake = TempFile("falso.png", "isto nao e uma imagem"u8.ToArray());
+        var video = TempFile("clipe.mp4", [0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70, 1, 2, 3, 4]);
+        var unknown = TempFile("dados.xyz", [1, 2, 3]);
+        var empty = TempFile("vazia.png", []);
+        try
+        {
+            foreach (var path in new[] { fake, video, unknown, empty, Path.Combine(Path.GetDirectoryName(fake)!, "nao-existe.png") })
+            {
+                var values = new Dictionary<string, string>(Fixture.Video()) { ["imagem"] = path };
+                var r = await f.Service.SendAsync(f.VideoAlfa, values, "Animar imagem");
+                Assert.Equal(EnvioResultado.Invalido, r.Resultado);
+            }
+            Assert.Empty(f.Dialogs.Shown);
+            Assert.Equal(0, f.Fonte.FakeProvider.Submissions);
+        }
+        finally
+        {
+            foreach (var p in new[] { fake, video, unknown, empty }) Directory.Delete(Path.GetDirectoryName(p)!, true);
+        }
+    }
+
+    [Fact]
+    public void Campo_de_arquivo_respeita_o_limite_de_itens_e_escolhe_pelo_seletor()
+    {
+        var parameter = new CloudEndpointParameter { Name = "refs", Type = CloudParameterType.Asset, AssetKinds = ["image"], MaxItems = 2 };
+        var endpoint = new CloudEndpoint
+        {
+            Id = "e", ProviderId = "p", ModelId = "m", Operation = "o", Path = "/x", Parameters = [parameter],
+        };
+        Assert.Empty(CloudEndpointValidator.Validate(endpoint, new Dictionary<string, string> { ["refs"] = "a.png\nb.png" }));
+        Assert.Single(CloudEndpointValidator.Validate(endpoint, new Dictionary<string, string> { ["refs"] = "a.png\nb.png\nc.png" }));
+
+        var single = parameter with { MaxItems = 1 };
+        Assert.Single(CloudEndpointValidator.Validate(endpoint with { Parameters = [single] }, new Dictionary<string, string> { ["refs"] = "a.png\nb.png" }));
+
+        var picks = new Queue<IReadOnlyList<string>>([["x.png", "y.png"], ["y.png", "z.png"]]);
+        var field = new CampoViewModel(parameter, () => picks.Dequeue());
+        field.PickFilesCommand.Execute(null);
+        Assert.Equal("x.png\ny.png", field.Value);
+        Assert.False(field.CanPickMore);
+        field.PickFilesCommand.Execute(null); // já cheio: o excedente é ignorado e o campo avisa
+        Assert.Equal("x.png\ny.png", field.Value);
+        Assert.NotEmpty(field.Error);
+        field.ClearFilesCommand.Execute(null);
+        Assert.False(field.HasFiles);
+        Assert.Equal("Nenhum arquivo escolhido", field.FilesText);
+    }
+
+    [Theory]
+    [InlineData("image/png", new byte[] { 0x89, 0x50, 0x4E, 0x47, 0, 0, 0, 0 }, true)]
+    [InlineData("image/png", new byte[] { 0xFF, 0xD8, 0xFF, 0xE0, 0, 0, 0, 0 }, false)]
+    [InlineData("video/mp4", new byte[] { 0, 0, 0, 24, 0x66, 0x74, 0x79, 0x70 }, true)]
+    [InlineData("audio/mpeg", new byte[] { 0x49, 0x44, 0x33, 4, 0, 0, 0, 0 }, true)]
+    [InlineData("audio/wav", new byte[] { 0x52, 0x49, 0x46, 0x46, 1, 0, 0, 0, 0x57, 0x41, 0x56, 0x45 }, true)]
+    [InlineData("audio/wav", new byte[] { 0x52, 0x49, 0x46, 0x46, 1, 0, 0, 0, 0x41, 0x56, 0x49, 0x20 }, false)]
+    [InlineData("video/webm", new byte[] { 0x1A, 0x45, 0xDF, 0xA3 }, true)]
+    public void Conteudo_do_arquivo_precisa_corresponder_ao_tipo(string mime, byte[] header, bool expected) =>
+        Assert.Equal(expected, EntradasDeArquivo.MatchesContent(mime, header));
+
     [Fact]
     public async Task Offline_falha_sem_cobranca_e_sem_travar()
     {

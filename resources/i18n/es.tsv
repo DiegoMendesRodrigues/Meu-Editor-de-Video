@@ -2860,7 +2860,6 @@ e54b74eb	[REDACTED]
 f3396edd	hasta {0} caracteres
 9cc3f818	fabricante '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	id de un archivo del proyecto ({0}), enviado solo después del consentimiento
 20edc23d	mil caracteres
 1c94a834	mil tokens
 20f3d1c7	perfil de precio
@@ -2952,3 +2951,19 @@ af7f5ef2	Transcribir un discurso a texto (subtítulos)
 a4bbe96e	Transformar un video que ya tienes
 f67c92c8	Transformar una imagen que ya tienes
 53f22a11	Voz y audio
+cb49d25a	'{0}' acepta como máximo {1} archivo(s).
+3ca8c967	Archivos elegidos
+5091e779	Hasta {0} archivos de {1} de tu computadora. Solo se envían después de tu consentimiento.
+96ba4f64	Elegir archivo
+aca4aafc	Elegir archivo…
+f9ffaf95	Elegir {0}
+5585ca45	Limpiar
+48f9bc2c	Limpiar archivos
+d5154a54	No se pudo leer el archivo "{0}".
+6f66a4f9	El archivo "{0}" está vacío.
+5a8f8885	No se encontró el archivo "{0}".
+db0542c4	El campo "{0}" solo acepta {1}; "{2}" no lo es.
+d1444c1b	El contenido de "{0}" no coincide con el tipo indicado por su extensión.
+9592317e	El tipo de archivo "{0}" no se acepta para enviar.
+9f81f219	Solo caben {0} archivos en este campo; los demás se ignoraron.
+80abde3f	Un archivo de {0} de tu computadora. Solo se envía después de tu consentimiento.

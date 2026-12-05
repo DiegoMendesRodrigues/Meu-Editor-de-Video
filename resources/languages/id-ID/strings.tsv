@@ -3401,7 +3401,6 @@ e54b74eb	[REDACTED]
 f3396edd	hingga {0} karakter
 9cc3f818	produsen '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	ID file proyek ({0}), dikirim hanya setelah persetujuan
 20edc23d	ribu karakter
 1c94a834	ribu token
 20f3d1c7	profil harga
@@ -3493,3 +3492,19 @@ af7f5ef2	Ubah ucapan menjadi teks (subtitle)
 a4bbe96e	Ubah video yang sudah Anda miliki
 f67c92c8	Ubah gambar yang sudah Anda miliki
 53f22a11	Suara dan audio
+cb49d25a	'{0}' menerima maksimal {1} berkas.
+3ca8c967	Berkas yang dipilih
+5091e779	Hingga {0} berkas {1} dari komputer. Berkas hanya dikirim setelah Anda menyetujuinya.
+96ba4f64	Pilih berkas
+aca4aafc	Pilih berkas…
+f9ffaf95	Pilih {0}
+5585ca45	Bersihkan
+48f9bc2c	Bersihkan berkas
+d5154a54	Tidak dapat membaca berkas "{0}".
+6f66a4f9	Berkas "{0}" kosong.
+5a8f8885	Berkas "{0}" tidak ditemukan.
+db0542c4	Kolom "{0}" hanya menerima {1}; "{2}" tidak termasuk.
+d1444c1b	Isi "{0}" tidak sesuai dengan jenis yang ditunjukkan oleh ekstensinya.
+9592317e	Jenis berkas "{0}" tidak diterima untuk dikirim.
+9f81f219	Hanya {0} berkas yang muat di kolom ini; sisanya diabaikan.
+80abde3f	Satu berkas {0} dari komputer. Berkas hanya dikirim setelah Anda menyetujuinya.

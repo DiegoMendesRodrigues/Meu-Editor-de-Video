@@ -3082,7 +3082,6 @@ e54b74eb	[REDACTED]
 f3396edd	up to {0} characters
 9cc3f818	manufacturer '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	project file id ({0}), sent only after consent
 20edc23d	thousand characters
 1c94a834	thousand tokens
 20f3d1c7	price profile
@@ -3174,3 +3173,19 @@ af7f5ef2	Transcribe speech into text (captions)
 a4bbe96e	Transform a video you already have
 f67c92c8	Transform an image you already have
 53f22a11	Voice and audio
+cb49d25a	'{0}' accepts at most {1} file(s).
+3ca8c967	Selected files
+5091e779	Up to {0} files of {1} from your computer. They are sent only after you give consent.
+96ba4f64	Choose file
+aca4aafc	Choose file…
+f9ffaf95	Choose {0}
+5585ca45	Clear
+48f9bc2c	Clear files
+d5154a54	Could not read the file "{0}".
+6f66a4f9	The file "{0}" is empty.
+5a8f8885	The file "{0}" was not found.
+db0542c4	The "{0}" field only accepts {1}; "{2}" is not accepted.
+d1444c1b	The content of "{0}" does not match the type indicated by its extension.
+9592317e	The file type of "{0}" is not accepted for upload.
+9f81f219	Only {0} files fit in this field; the others were ignored.
+80abde3f	One {0} file from your computer. It is sent only after you give consent.

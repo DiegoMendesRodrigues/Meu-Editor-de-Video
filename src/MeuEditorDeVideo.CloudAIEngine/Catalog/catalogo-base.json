@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 8,
+  "version": 9,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -6148,6 +6148,30 @@
           "name": "generate_audio",
           "type": "boolean",
           "default": "true"
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "maxItems": 9
+        },
+        {
+          "name": "reference_videos",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "maxItems": 3
+        },
+        {
+          "name": "reference_audios",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "maxItems": 3
         }
       ],
       "validatedAt": null,
@@ -6388,7 +6412,32 @@
           "type": "asset",
           "assetKinds": [
             "image"
-          ]
+          ],
+          "maxItems": 2
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "maxItems": 9
+        },
+        {
+          "name": "referenceVideos",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "maxItems": 3
+        },
+        {
+          "name": "referenceAudios",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "maxItems": 3
         }
       ],
       "constraints": [
@@ -6399,6 +6448,22 @@
             "frameImages"
           ],
           "message": "Informe um texto ou uma imagem de entrada."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "frameImages",
+            "referenceImages"
+          ],
+          "message": "Quadros iniciais ou finais não combinam com imagens ou vídeos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "frameImages",
+            "referenceVideos"
+          ],
+          "message": "Quadros iniciais ou finais não combinam com imagens ou vídeos de referência."
         }
       ],
       "validatedAt": null,
@@ -6485,10 +6550,84 @@
           "name": "generate_audio",
           "type": "boolean",
           "default": "true"
+        },
+        {
+          "name": "reference_image_urls",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "maxItems": 9
+        },
+        {
+          "name": "reference_video_urls",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "maxItems": 3
+        },
+        {
+          "name": "reference_audio_urls",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "maxItems": 3
         }
       ],
       "status": "underEvaluation",
-      "documentationUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini"
+      "documentationUrl": "https://docs.kie.ai/market/bytedance/seedance-2-mini",
+      "constraints": [
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame_url",
+            "reference_image_urls"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame_url",
+            "reference_video_urls"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame_url",
+            "reference_audio_urls"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "last_frame_url",
+            "reference_image_urls"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "last_frame_url",
+            "reference_video_urls"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "last_frame_url",
+            "reference_audio_urls"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        }
+      ]
     },
     {
       "id": "elevenlabs-video-flows",
@@ -6576,11 +6715,85 @@
           "type": "integer",
           "min": 0,
           "max": 4294967295
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "maxItems": 9
+        },
+        {
+          "name": "videos",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "maxItems": 3
+        },
+        {
+          "name": "audios",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "maxItems": 3
         }
       ],
       "validatedAt": null,
       "status": "underEvaluation",
-      "documentationUrl": "https://elevenlabs.io/docs/api-reference/flows/video/create"
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/flows/video/create",
+      "constraints": [
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "start_frame",
+            "images"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "start_frame",
+            "videos"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "start_frame",
+            "audios"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "end_frame",
+            "images"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "end_frame",
+            "videos"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "end_frame",
+            "audios"
+          ],
+          "message": "Quadro inicial ou final não combina com arquivos de referência."
+        }
+      ]
     },
     {
       "id": "fal-ai-submit-seedance-2-0-mini-i2v",
@@ -6867,6 +7080,14 @@
           "name": "hdr",
           "type": "boolean",
           "default": "false"
+        },
+        {
+          "name": "middle_image_urls",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "maxItems": 8
         }
       ],
       "validatedAt": null,

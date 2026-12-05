@@ -74,6 +74,9 @@ public sealed class FakeCloudAiProvider(string providerId) : ICloudAiProvider
 
     public int Submissions { get; private set; }
 
+    /// <summary>Último pedido aceito: os testes conferem o que seria enviado (parâmetros e arquivos).</summary>
+    public AiJobRequest? LastRequest { get; private set; }
+
     public Task<ProviderConnection> ValidateConnectionAsync(CancellationToken cancellationToken) =>
         Task.FromResult(Offline
             ? new ProviderConnection(ProviderId, ProviderConnectionStatus.Unavailable, ErrorCode: "offline", SafeErrorMessage: "Sem conexão com a internet.")
@@ -83,6 +86,7 @@ public sealed class FakeCloudAiProvider(string providerId) : ICloudAiProvider
     {
         if (Offline) return Task.FromResult(new ProviderSubmitResult(false, null, "offline"));
         Submissions++;
+        LastRequest = request;
         var id = $"fake-{ProviderId}-{++_counter}";
         _polls[id] = 0;
         return Task.FromResult(new ProviderSubmitResult(true, id));

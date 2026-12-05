@@ -3399,7 +3399,6 @@ e54b74eb	[REDACTED]
 f3396edd	fino a {0} caratteri
 9cc3f818	produttore '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	ID di un file del progetto ({0}), inviato solo dopo il consenso
 20edc23d	migliaia di caratteri
 1c94a834	migliaia di token
 20f3d1c7	profilo di prezzo
@@ -3491,3 +3490,19 @@ af7f5ef2	Trascrive il parlato in testo (sottotitoli)
 a4bbe96e	Trasforma un video che hai già
 f67c92c8	Trasforma un'immagine che hai già
 53f22a11	Voce e audio
+cb49d25a	'{0}' accetta al massimo {1} file.
+3ca8c967	File selezionati
+5091e779	Fino a {0} file di {1} dal computer. Vengono inviati solo dopo il tuo consenso.
+96ba4f64	Scegli file
+aca4aafc	Scegli file…
+f9ffaf95	Scegli {0}
+5585ca45	Svuota
+48f9bc2c	Svuota file
+d5154a54	Impossibile leggere il file "{0}".
+6f66a4f9	Il file "{0}" è vuoto.
+5a8f8885	Il file "{0}" non è stato trovato.
+db0542c4	Il campo "{0}" accetta solo {1}; "{2}" non lo è.
+d1444c1b	Il contenuto di "{0}" non corrisponde al tipo indicato dall'estensione.
+9592317e	Il tipo di file "{0}" non è accettato per l'invio.
+9f81f219	In questo campo ci stanno solo {0} file; gli altri sono stati ignorati.
+80abde3f	Un file di {0} dal computer. Viene inviato solo dopo il tuo consenso.

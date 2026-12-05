@@ -193,6 +193,12 @@ public sealed record CloudEndpointParameter
     /// <summary>Tipos de mídia aceitos de um <see cref="CloudParameterType.Asset"/> (<c>image</c>, <c>video</c>, <c>audio</c>).</summary>
     public IReadOnlyList<string> AssetKinds { get; init; } = [];
 
+    /// <summary>
+    /// Asset: quantos arquivos o campo aceita (1 = um só; listas como imagens de referência têm um número maior). O valor de um
+    /// campo de arquivo no formulário guarda um caminho por linha.
+    /// </summary>
+    public int MaxItems { get; init; } = 1;
+
     public string? Default { get; init; }
 }
 

@@ -3083,7 +3083,6 @@ e54b74eb	[REDACTED]
 f3396edd	jusqu'à {0} caractères
 9cc3f818	fabricant '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	identifiant d'un fichier du projet ({0}), envoyé seulement après le consentement
 20edc23d	mille caractères
 1c94a834	mille tokens
 20f3d1c7	profil de prix
@@ -3175,3 +3174,19 @@ af7f5ef2	Transcrire une parole en texte (sous-titres)
 a4bbe96e	Transformer une vidéo que vous avez déjà
 f67c92c8	Transformer une image que vous avez déjà
 53f22a11	Voix et audio
+cb49d25a	'{0}' accepte au maximum {1} fichier(s).
+3ca8c967	Fichiers choisis
+5091e779	Jusqu'à {0} fichiers de {1} de votre ordinateur. Ils ne sont envoyés qu'après votre consentement.
+96ba4f64	Choisir un fichier
+aca4aafc	Choisir un fichier…
+f9ffaf95	Choisir {0}
+5585ca45	Effacer
+48f9bc2c	Effacer les fichiers
+d5154a54	Impossible de lire le fichier "{0}".
+6f66a4f9	Le fichier "{0}" est vide.
+5a8f8885	Le fichier "{0}" est introuvable.
+db0542c4	Le champ "{0}" accepte seulement {1} ; "{2}" ne correspond pas.
+d1444c1b	Le contenu de "{0}" ne correspond pas au type indiqué par l'extension.
+9592317e	Le type du fichier "{0}" n'est pas accepté pour l'envoi.
+9f81f219	Seuls {0} fichiers tiennent dans ce champ ; les autres ont été ignorés.
+80abde3f	Un fichier de {0} de votre ordinateur. Il n'est envoyé qu'après votre consentement.

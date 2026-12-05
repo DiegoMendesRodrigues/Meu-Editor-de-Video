@@ -45,6 +45,9 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
     };
 
     private const long MaxUploadBytes = 30L * 1024 * 1024;
+
+    /// <summary>Teto do upload legado para vídeo e áudio (documentação: 100 MB).</summary>
+    private const long MaxMediaUploadBytes = 100L * 1024 * 1024;
     private const long MaxResultBytes = 1024L * 1024 * 1024;
 
     private readonly CloudHttpClient _api;
@@ -108,6 +111,7 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
             if (endpoint.Path != PathPrefix + request.ProviderModelId || endpoint.HttpMethod != "POST")
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint do catálogo não corresponde ao modelo do pedido.");
 
+            CheckInputs(endpoint, request.Inputs);
             var values = new Dictionary<string, string>(request.Parameters, StringComparer.Ordinal);
             foreach (var input in request.Inputs) values.TryAdd(input.ParameterName, input.FileName);
             if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
@@ -118,9 +122,13 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
             {
                 if (p.Type == CloudParameterType.Asset)
                 {
-                    var asset = request.Inputs.FirstOrDefault(i => i.ParameterName == p.Name);
-                    if (asset is null) continue;
-                    body[p.Name] = await UploadAsync(asset, key, cancellationToken).ConfigureAwait(false);
+                    var assets = request.Inputs.Where(i => i.ParameterName == p.Name).ToList();
+                    if (assets.Count == 0) continue;
+                    var urls = new List<string>();
+                    foreach (var asset in assets) urls.Add(await UploadAsync(asset, key, cancellationToken).ConfigureAwait(false));
+                    // Campos de lista (reference_images, reference_videos, reference_audios) levam um array de URLs; os demais, uma URL.
+                    if (p.MaxItems > 1) body[p.Name] = new JsonArray(urls.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
+                    else body[p.Name] = urls[0];
                 }
                 else if (request.Parameters.TryGetValue(p.Name, out var raw) && !string.IsNullOrWhiteSpace(raw))
                 {
@@ -156,9 +164,15 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
     /// <summary>Upload legado ao host fixo da API (multipart "file"; arquivo mantido 7 dias) e devolve a URL a usar na tarefa.</summary>
     private async Task<string> UploadAsync(AiInputAsset asset, string key, CancellationToken ct)
     {
-        if (asset.MediaType is not ("image/jpeg" or "image/png" or "image/webp"))
-            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio.");
-        if (asset.SizeBytes is <= 0 or > MaxUploadBytes)
+        // Tipos do upload legado (https://wavespeed.ai/docs/upload-files-api): imagem, vídeo e áudio; até 100 MB. O limite de 30 MB
+        // continua valendo para imagem; vídeo e áudio têm o teto do upload.
+        var limit = asset.MediaType switch
+        {
+            "image/jpeg" or "image/png" or "image/webp" or "image/gif" => MaxUploadBytes,
+            "video/mp4" or "video/quicktime" or "video/webm" or "audio/mpeg" or "audio/wav" => MaxMediaUploadBytes,
+            _ => throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio."),
+        };
+        if (asset.SizeBytes is <= 0 || asset.SizeBytes > limit)
             throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
         var name = SafeFileStem(Path.GetFileName(asset.FileName));
         await using var stream = asset.OpenRead();

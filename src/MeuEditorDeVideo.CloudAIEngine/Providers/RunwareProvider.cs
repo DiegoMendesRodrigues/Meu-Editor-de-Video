@@ -60,6 +60,7 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
         ["videoInference"] = new(StringComparer.Ordinal)
         {
             "positivePrompt", "width", "height", "resolution", "duration", "seed", "outputFormat", "settings.audio", "frameImages",
+            "referenceImages", "referenceVideos", "referenceAudios",
         },
     };
 
@@ -68,7 +69,14 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
     {
         ["seedImage"] = false,
         ["frameImages"] = true,
+        ["referenceImages"] = true,
+        ["referenceVideos"] = true,
+        ["referenceAudios"] = true,
     };
+
+    /// <summary>Limites dos arquivos de vídeo e áudio enviados ao armazenamento da Runware (do schema dos modelos Seedance; o armazenamento não declara limite).</summary>
+    private const long MaxVideoUploadBytes = 50L * 1024 * 1024;
+    private const long MaxAudioUploadBytes = 15L * 1024 * 1024;
 
     private readonly CloudHttpClient _api;
     private readonly HttpMessageHandler? _handler;
@@ -139,6 +147,7 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
             if (endpoint.Parameters.Any(p => !allowed.Contains(p.Name)))
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint declara parâmetros que o adaptador não aceita.");
 
+            CheckInputs(endpoint, request.Inputs);
             var values = new Dictionary<string, string>(request.Parameters, StringComparer.Ordinal);
             foreach (var input in request.Inputs) values.TryAdd(input.ParameterName, input.FileName);
             if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
@@ -162,7 +171,10 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
                 {
                     var assets = request.Inputs.Where(i => i.ParameterName == p.Name).ToList();
                     if (assets.Count == 0) continue;
-                    var uris = assets.Select(ToDataUri).ToList();
+                    // Imagem vai embutida (Data URI). Vídeo e áudio não: sobem antes ao armazenamento da Runware e a tarefa recebe o mediaUUID.
+                    var uris = new List<string>();
+                    foreach (var asset in assets)
+                        uris.Add(asset.MediaType.StartsWith("image/", StringComparison.Ordinal) ? ToDataUri(asset) : await UploadMediaAsync(asset, key, cancellationToken).ConfigureAwait(false));
                     if (AssetParameters[p.Name]) inputsObject[p.Name] = new JsonArray(uris.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
                     else inputsObject[p.Name] = uris[0];
                 }
@@ -196,6 +208,46 @@ internal sealed partial class RunwareProvider : CloudProviderBase, IDisposable
         {
             return RejectOrThrow(ex);
         }
+    }
+
+    /// <summary>
+    /// Envia um vídeo (mp4, mov) ou áudio (mp3, wav) ao armazenamento da Runware (<c>mediaStorage</c>, operação <c>upload</c>,
+    /// https://runware.ai/docs/models-api/media-storage.md) e devolve o <c>mediaUUID</c>. O envio não é cobrado: uma falha aqui é uma
+    /// recusa simples, não um envio ambíguo. A URL devolvida (<c>mediaURL</c>) nunca é seguida; o arquivo permanece no armazenamento
+    /// da conta até ser apagado (a documentação lida não diz por quanto tempo).
+    /// </summary>
+    private async Task<string> UploadMediaAsync(AiInputAsset asset, string key, CancellationToken ct)
+    {
+        var limit = asset.MediaType switch
+        {
+            "video/mp4" or "video/quicktime" => MaxVideoUploadBytes,
+            "audio/mpeg" or "audio/wav" => MaxAudioUploadBytes,
+            _ => throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio."),
+        };
+        if (asset.SizeBytes is <= 0 || asset.SizeBytes > limit)
+            throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
+        byte[] bytes;
+        await using (var stream = asset.OpenRead())
+        {
+            using var buffer = new MemoryStream();
+            await stream.CopyToAsync(buffer, ct).ConfigureAwait(false);
+            if (buffer.Length != asset.SizeBytes) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O tamanho do arquivo não confere.");
+            bytes = buffer.ToArray();
+        }
+        var task = new JsonObject
+        {
+            ["taskType"] = "mediaStorage",
+            ["taskUUID"] = Guid.NewGuid().ToString("D"),
+            ["operation"] = "upload",
+            ["media"] = $"data:{asset.MediaType};base64,{Convert.ToBase64String(bytes)}",
+        };
+        var response = await PostAsync(task, key, ct).ConfigureAwait(false);
+        using var env = Envelope.Parse(response, ambiguousOnFailure: false);
+        env.Throw(key, ambiguousOnFailure: false);
+        if (!env.Root.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0
+            || Text(data[0], "mediaUUID") is not { } uuid || !Guid.TryParse(uuid, out _))
+            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta do envio não trouxe um mediaUUID.");
+        return uuid;
     }
 
     /// <summary>Imagem de entrada embutida como Data URI (a API aceita Data URI). Só imagens, até 20 MB (limite do modelo).</summary>

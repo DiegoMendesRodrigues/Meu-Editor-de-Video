@@ -3401,7 +3401,6 @@ e54b74eb	[REDACTED]
 f3396edd	hanggang {0} karakter
 9cc3f818	tagagawa '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	id ng file ng proyekto ({0}), ipinapadala lamang pagkatapos ng pahintulot
 20edc23d	libong karakter
 1c94a834	libong token
 20f3d1c7	profile ng presyo
@@ -3493,3 +3492,19 @@ af7f5ef2	I-transcribe ang sinasalita sa teksto (subtitle)
 a4bbe96e	Baguhin ang video na mayroon ka na
 f67c92c8	Baguhin ang larawan na mayroon ka na
 53f22a11	Boses at audio
+cb49d25a	Hanggang {1} file lang ang tinatanggap ng '{0}'.
+3ca8c967	Mga napiling file
+5091e779	Hanggang {0} file ng {1} mula sa computer. Ipapadala lamang ang mga ito pagkatapos ng iyong pahintulot.
+96ba4f64	Pumili ng file
+aca4aafc	Pumili ng file…
+f9ffaf95	Pumili ng {0}
+5585ca45	Burahin
+48f9bc2c	Burahin ang mga file
+d5154a54	Hindi mabasa ang file na "{0}".
+6f66a4f9	Walang laman ang file na "{0}".
+5a8f8885	Hindi nahanap ang file na "{0}".
+db0542c4	Ang field na "{0}" ay tumatanggap lang ng {1}; hindi tinatanggap ang "{2}".
+d1444c1b	Hindi tugma ang laman ng "{0}" sa uri ng file batay sa extension nito.
+9592317e	Hindi tinatanggap sa pagpapadala ang uri ng file na "{0}".
+9f81f219	{0} file lang ang kasya sa field na ito; ang iba ay hindi isinama.
+80abde3f	Isang file ng {0} mula sa computer. Ipapadala lamang ito pagkatapos ng iyong pahintulot.

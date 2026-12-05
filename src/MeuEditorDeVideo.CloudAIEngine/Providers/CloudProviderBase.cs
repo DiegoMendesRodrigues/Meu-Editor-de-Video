@@ -21,6 +21,29 @@ internal abstract partial class CloudProviderBase(ISecretStore? secrets, ILogger
     public abstract Task<ProviderCancelResult> CancelAsync(string providerTaskId, CancellationToken cancellationToken);
     public abstract Task<ProviderResult> DownloadResultAsync(string providerTaskId, string destinationDirectory, CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Confere os arquivos de entrada contra o endpoint: cada arquivo vai a um campo de arquivo declarado, nunca mais que
+    /// <see cref="CloudEndpointParameter.MaxItems"/> por campo, e do tipo de mídia (imagem, vídeo, áudio) que o campo aceita.
+    /// </summary>
+    protected static void CheckInputs(CloudEndpoint endpoint, IReadOnlyList<AiInputAsset> inputs)
+    {
+        foreach (var group in inputs.GroupBy(i => i.ParameterName, StringComparer.Ordinal))
+        {
+            var parameter = endpoint.Parameters.FirstOrDefault(p => p.Type == CloudParameterType.Asset && p.Name == group.Key)
+                ?? throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Arquivo de entrada não aceito por este endpoint.");
+            if (group.Count() > Math.Max(1, parameter.MaxItems))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Há arquivos demais neste campo.");
+            foreach (var input in group)
+            {
+                var kind = input.MediaType.StartsWith("image/", StringComparison.Ordinal) ? "image"
+                    : input.MediaType.StartsWith("video/", StringComparison.Ordinal) ? "video"
+                    : input.MediaType.StartsWith("audio/", StringComparison.Ordinal) ? "audio" : "";
+                if (kind.Length == 0 || (parameter.AssetKinds.Count > 0 && !parameter.AssetKinds.Contains(kind)))
+                    throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito por este campo.");
+            }
+        }
+    }
+
     /// <summary>A chave só existe aqui dentro, na memória, durante a chamada. Sem cofre ou sem chave: nada é enviado.</summary>
     protected string RequireKey()
     {

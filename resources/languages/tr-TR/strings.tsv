@@ -3401,7 +3401,6 @@ e54b74eb	[REDACTED]
 f3396edd	en fazla {0} karakter
 9cc3f818	üretici '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	proje dosyasının kimliği ({0}), yalnızca onaydan sonra gönderilir
 20edc23d	bin karakter
 1c94a834	bin token
 20f3d1c7	fiyat profili
@@ -3493,3 +3492,19 @@ af7f5ef2	Konuşmayı metne dök (altyazı)
 a4bbe96e	Elinizde olan bir videoyu dönüştür
 f67c92c8	Elinizde olan bir resmi dönüştür
 53f22a11	Ses ve konuşma
+cb49d25a	'{0}' en fazla {1} dosya kabul eder.
+3ca8c967	Seçilen dosyalar
+5091e779	Bilgisayarınızdan {1} türünde en fazla {0} dosya. Yalnızca onay verdikten sonra gönderilir.
+96ba4f64	Dosya seç
+aca4aafc	Dosya seç…
+f9ffaf95	{0} seç
+5585ca45	Temizle
+48f9bc2c	Dosyaları temizle
+d5154a54	"{0}" dosyası okunamadı.
+6f66a4f9	"{0}" dosyası boş.
+5a8f8885	"{0}" dosyası bulunamadı.
+db0542c4	"{0}" alanı yalnızca {1} kabul eder; "{2}" kabul edilmez.
+d1444c1b	"{0}" dosyasının içeriği, uzantısının belirttiği türle eşleşmiyor.
+9592317e	"{0}" dosyasının türü gönderim için kabul edilmiyor.
+9f81f219	Bu alana yalnızca {0} dosya sığar; fazlası yok sayıldı.
+80abde3f	Bilgisayarınızdan {0} türünde bir dosya. Yalnızca onay verdikten sonra gönderilir.

@@ -95,6 +95,7 @@ internal sealed class KieAiProvider : CloudProviderBase, IDisposable
             var endpoint = _catalog?.Current.Endpoints.FirstOrDefault(e => e.Id == request.EndpointId && e.ProviderId == Id)
                 ?? throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Endpoint desconhecido no catálogo.");
 
+            CheckInputs(endpoint, request.Inputs);
             var values = new Dictionary<string, string>(request.Parameters, StringComparer.Ordinal);
             foreach (var input in request.Inputs) values.TryAdd(input.ParameterName, input.FileName);
             if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
@@ -144,9 +145,17 @@ internal sealed class KieAiProvider : CloudProviderBase, IDisposable
     /// <summary>Envia o arquivo ao host de upload da Kie (gratuito; apagado em 24 h) e devolve a URL a usar na tarefa.</summary>
     private async Task<string> UploadAsync(AiInputAsset asset, string key, CancellationToken ct)
     {
-        if (asset.MediaType is not ("image/jpeg" or "image/png" or "image/webp"))
-            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio.");
-        if (asset.SizeBytes is <= 0 or > MaxUploadBytes)
+        // Limites dos campos de referência do Seedance 2 Mini (https://docs.kie.ai/market/bytedance/seedance-2-mini): imagem jpeg, png, webp
+        // ou gif até 30 MB; vídeo mp4 ou mov até 50 MB; áudio wav ou mp3 até 15 MB. O upload (stream) diz aceitar "imagens, vídeos...";
+        // áudio não está citado: se o provedor recusar, o envio falha sem custo.
+        var limit = asset.MediaType switch
+        {
+            "image/jpeg" or "image/png" or "image/webp" or "image/gif" => MaxUploadBytes,
+            "video/mp4" or "video/quicktime" => 50L * 1024 * 1024,
+            "audio/mpeg" or "audio/wav" => 15L * 1024 * 1024,
+            _ => throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio."),
+        };
+        if (asset.SizeBytes is <= 0 || asset.SizeBytes > limit)
             throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
         var name = SafeFileStem(Path.GetFileName(asset.FileName));
         await using var stream = asset.OpenRead();

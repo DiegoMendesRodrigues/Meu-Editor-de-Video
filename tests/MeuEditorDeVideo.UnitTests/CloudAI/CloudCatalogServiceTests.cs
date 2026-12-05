@@ -195,10 +195,11 @@ public sealed class CloudCatalogServiceTests : IDisposable
     [Fact]
     public async Task Json_malformado_ou_com_enum_desconhecido_e_recusado_sem_executar_nada()
     {
-        foreach (var json in new[] { "{ nao e json", """{"schemaVersion":1,"version":9,"updatedAt":"2026-12-06T00:00:00Z","providers":[{"id":"x"}]}""" })
+        var next = Embedded.Version + 20;
+        foreach (var json in new[] { "{ nao e json", $$"""{"schemaVersion":1,"version":{{next}},"updatedAt":"2026-12-06T00:00:00Z","providers":[{"id":"x"}]}""" })
         {
             var file = Encoding.UTF8.GetBytes(json);
-            var index = $$$"""{"cloudCatalog":{"version":9,"file":"c.json","size":{{{file.Length}}},"sha256":"{{{Sha(file)}}}"}}""";
+            var index = $$$"""{"cloudCatalog":{"version":{{{next}}},"file":"c.json","size":{{{file.Length}}},"sha256":"{{{Sha(file)}}}"}}""";
             var handler = new FakeHandler(r => r.Uri.AbsolutePath.EndsWith("index.json", StringComparison.Ordinal)
                 ? FakeHandler.Json(200, index) : new HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new ByteArrayContent(file) });
             var result = await Service(handler).UpdateAsync();

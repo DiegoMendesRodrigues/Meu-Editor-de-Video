@@ -58,6 +58,9 @@ internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
     /// <summary>Limite da imagem de entrada embutida em base64 (o corpo cresce cerca de um terço); sem limite documentado pela fal.</summary>
     public const long MaxInlineImageBytes = 6L * 1024 * 1024;
 
+    /// <summary>Soma das imagens embutidas em um mesmo pedido (listas de referência); sem limite de corpo documentado pela fal.</summary>
+    public const long MaxInlineTotalBytes = 18L * 1024 * 1024;
+
     private readonly CloudHttpClient _queue;
     private readonly CloudHttpClient _platform;
     private readonly HttpMessageHandler? _handler;
@@ -121,10 +124,10 @@ internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
             // O destino vem do id do modelo (conferido) e nunca de uma URL: o caminho do catálogo precisa coincidir com ele.
             if (!string.Equals(endpoint.Path, "/" + request.ProviderModelId, StringComparison.Ordinal))
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O caminho do endpoint não corresponde ao modelo.");
-            // Só os campos de arquivo declarados no endpoint recebem imagem, uma por campo.
-            var assetNames = endpoint.Parameters.Where(p => p.Type == CloudParameterType.Asset).Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
-            if (request.Inputs.Any(i => !assetNames.Contains(i.ParameterName)) || request.Inputs.GroupBy(i => i.ParameterName).Any(g => g.Count() > 1))
-                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Arquivo de entrada não aceito por este endpoint.");
+            // Só os campos de arquivo declarados no endpoint recebem imagem, até o limite de itens de cada campo.
+            CheckInputs(endpoint, request.Inputs);
+            if (request.Inputs.Sum(i => i.SizeBytes) > MaxInlineTotalBytes)
+                throw new CloudProviderException(CloudErrorCodes.TooLarge, "As imagens juntas passam do limite de envio.");
             var values = new Dictionary<string, string>(request.Parameters, StringComparer.Ordinal);
             foreach (var asset in request.Inputs) values.TryAdd(asset.ParameterName, asset.FileName);
             if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
@@ -135,8 +138,13 @@ internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
             {
                 if (p.Type == CloudParameterType.Asset)
                 {
-                    if (request.Inputs.FirstOrDefault(i => i.ParameterName == p.Name) is { } file)
-                        input[p.Name] = await ToDataUriAsync(file, cancellationToken).ConfigureAwait(false);
+                    var files = request.Inputs.Where(i => i.ParameterName == p.Name).ToList();
+                    if (files.Count == 0) continue;
+                    var uris = new List<string>();
+                    foreach (var file in files) uris.Add(await ToDataUriAsync(file, cancellationToken).ConfigureAwait(false));
+                    // Campos de lista (por exemplo middle_image_urls) levam um array; os demais, uma só URL.
+                    if (p.MaxItems > 1) input[p.Name] = new JsonArray(uris.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
+                    else input[p.Name] = uris[0];
                     continue;
                 }
                 if (!request.Parameters.TryGetValue(p.Name, out var raw) || string.IsNullOrWhiteSpace(raw)) continue;

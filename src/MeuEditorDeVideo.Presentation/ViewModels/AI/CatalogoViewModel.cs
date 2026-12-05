@@ -237,9 +237,12 @@ public sealed partial class ModeloDetalheViewModel : ObservableObject
 /// <summary>Campo do formulário, montado a partir de um <see cref="CloudEndpointParameter"/>.</summary>
 public sealed partial class CampoViewModel : ObservableObject
 {
-    public CampoViewModel(CloudEndpointParameter parameter)
+    private readonly Func<IReadOnlyList<string>>? _picker;
+
+    public CampoViewModel(CloudEndpointParameter parameter, Func<IReadOnlyList<string>>? picker = null)
     {
         Parameter = parameter;
+        _picker = picker;
         Value = parameter.Default ?? "";
     }
 
@@ -255,7 +258,43 @@ public sealed partial class CampoViewModel : ObservableObject
 
     public bool IsAsset => Parameter.Type == CloudParameterType.Asset;
 
-    public bool IsTextLike => Parameter.Type is CloudParameterType.Text or CloudParameterType.Integer or CloudParameterType.Number or CloudParameterType.Asset;
+    public bool IsTextLike => Parameter.Type is CloudParameterType.Text or CloudParameterType.Integer or CloudParameterType.Number;
+
+    /// <summary>Nomes (sem a pasta) dos arquivos escolhidos neste campo, ou o aviso de que não há nenhum.</summary>
+    public string FilesText => string.IsNullOrWhiteSpace(Value)
+        ? "Nenhum arquivo escolhido"
+        : string.Join(", ", EntradasDeArquivo.Paths(Value).Select(Path.GetFileName));
+
+    public bool HasFiles => !string.IsNullOrWhiteSpace(Value);
+
+    public bool CanPickMore => !HasFiles || EntradasDeArquivo.Paths(Value).Count < Math.Max(1, Parameter.MaxItems);
+
+    [RelayCommand]
+    private void PickFiles()
+    {
+        if (_picker is null) return;
+        var chosen = _picker();
+        if (chosen.Count == 0) return;
+        var max = Math.Max(1, Parameter.MaxItems);
+        // Campo de um arquivo só: a nova escolha substitui a anterior. Campo de lista: acrescenta, sem repetir, até o limite.
+        var all = max == 1 ? chosen.Take(1).ToList() : EntradasDeArquivo.Paths(Value).Concat(chosen).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        Value = string.Join('\n', all.Take(max));
+        Error = all.Count > max ? $"Só cabem {max} arquivos neste campo; os demais foram ignorados." : "";
+    }
+
+    [RelayCommand]
+    private void ClearFiles()
+    {
+        Value = "";
+        Error = "";
+    }
+
+    partial void OnValueChanged(string value)
+    {
+        OnPropertyChanged(nameof(FilesText));
+        OnPropertyChanged(nameof(HasFiles));
+        OnPropertyChanged(nameof(CanPickMore));
+    }
 
     public IReadOnlyList<string> Choices => Parameter.Choices;
 
@@ -264,7 +303,9 @@ public sealed partial class CampoViewModel : ObservableObject
         CloudParameterType.Integer or CloudParameterType.Number when Parameter.Min is not null || Parameter.Max is not null =>
             $"{Parameter.Min?.ToString(CultureInfo.InvariantCulture) ?? "…"} a {Parameter.Max?.ToString(CultureInfo.InvariantCulture) ?? "…"}",
         CloudParameterType.Text when Parameter.MaxLength is { } m => $"até {m} caracteres",
-        CloudParameterType.Asset => $"id de um arquivo do projeto ({string.Join(", ", Parameter.AssetKinds)}), enviado só após o consentimento",
+        CloudParameterType.Asset => Parameter.MaxItems > 1
+            ? $"Até {Parameter.MaxItems} arquivos de {EntradasDeArquivo.Describe(Parameter.AssetKinds)} do computador. Só são enviados depois do seu consentimento."
+            : $"Um arquivo de {EntradasDeArquivo.Describe(Parameter.AssetKinds)} do computador. Só é enviado depois do seu consentimento.",
         _ => "",
     };
 
@@ -298,7 +339,7 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
     {
         _access = access;
         _servico = servico;
-        Fields = [.. access.Info.Endpoint!.Parameters.Select(p => new CampoViewModel(p))];
+        Fields = [.. access.Info.Endpoint!.Parameters.Select(p => new CampoViewModel(p, p.Type == CloudParameterType.Asset ? () => servico.PickAssetFiles(p) : null))];
         foreach (var f in Fields) f.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(CampoViewModel.Value)) UpdateEstimate(); };
         UpdateEstimate();
         access.PropertyChanged += (_, _) =>

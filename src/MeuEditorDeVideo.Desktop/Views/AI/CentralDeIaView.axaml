@@ -269,6 +269,15 @@
                             <StackPanel Margin="0,0,0,6">
                                 <TextBlock Text="{Binding Label}" FontSize="11" />
                                 <TextBox Text="{Binding Value}" IsVisible="{Binding IsTextLike}" AcceptsReturn="False" AutomationProperties.Name="{Binding Name}" />
+                                <StackPanel IsVisible="{Binding IsAsset}" Spacing="4">
+                                    <TextBlock Text="{Binding FilesText}" Classes="ia-wrap" FontSize="11" AutomationProperties.Name="Arquivos escolhidos" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Button Content="Escolher arquivo…" Command="{Binding PickFilesCommand}" Padding="8,2" FontSize="11"
+                                                AutomationProperties.Name="Escolher arquivo" />
+                                        <Button Content="Limpar" Command="{Binding ClearFilesCommand}" IsEnabled="{Binding HasFiles}" Padding="8,2" FontSize="11"
+                                                AutomationProperties.Name="Limpar arquivos" />
+                                    </StackPanel>
+                                </StackPanel>
                                 <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Value}" IsVisible="{Binding IsChoice}" MinWidth="160"
                                           AutomationProperties.Name="{Binding Name}" />
                                 <CheckBox IsChecked="{Binding BoolValue}" Content="Sim" IsVisible="{Binding IsBoolean}" AutomationProperties.Name="{Binding Name}" />

@@ -216,12 +216,14 @@ public sealed class CentralDeIaServico
 
         var errors = CloudEndpointValidator.Validate(endpoint, values);
         if (errors.Count > 0) return new EnvioResposta(EnvioResultado.Invalido, string.Join(Environment.NewLine, errors));
+        var (files, fileError) = EntradasDeArquivo.Resolve(endpoint, values);
+        if (fileError is not null) return new EnvioResposta(EnvioResultado.Invalido, fileError);
 
         var estimate = EstimateFor(info, values);
         var blocked = BudgetText(_budget.Check(estimate));
         if (blocked is not null) return new EnvioResposta(EnvioResultado.OrcamentoBloqueado, blocked);
 
-        var disclosure = BuildDisclosure(info, adapter, values, purpose, estimate);
+        var disclosure = BuildDisclosure(info, adapter, values, files, purpose, estimate);
         var decision = _dialogs.AskAiConsent(disclosure);
         if (!decision.Granted)
             return new EnvioResposta(EnvioResultado.ConsentimentoNegado, "Você não autorizou o envio. Nada foi enviado ao provedor.");
@@ -230,7 +232,10 @@ public sealed class CentralDeIaServico
         var request = new AiJobRequest
         {
             JobId = Guid.NewGuid(), ProviderId = info.Provider.Id, EndpointId = endpoint.Id, ProviderModelId = info.Access.ProviderModelId,
-            CapabilityId = capability, Parameters = values,
+            // Os caminhos dos arquivos ficam no aplicativo: o pedido leva só os parâmetros de texto e os arquivos já conferidos.
+            CapabilityId = capability, Parameters = values.Where(v => endpoint.Parameters.All(p => p.Name != v.Key || p.Type != CloudParameterType.Asset))
+                .ToDictionary(v => v.Key, v => v.Value, StringComparer.Ordinal),
+            Inputs = files,
         };
         var (job, budget) = await _manager.SubmitAsync(request, capability, estimate, info.Model.Id, ct);
         Sync();
@@ -244,6 +249,10 @@ public sealed class CentralDeIaServico
             _ => new EnvioResposta(EnvioResultado.Falhou, "O provedor não aceitou o pedido.", job),
         };
     }
+
+    /// <summary>Abre o seletor de arquivos do sistema com o filtro dos tipos que o campo aceita (imagem, vídeo, áudio).</summary>
+    public IReadOnlyList<string> PickAssetFiles(CloudEndpointParameter parameter) =>
+        _dialogs.PickFiles($"Escolher {EntradasDeArquivo.Describe(parameter.AssetKinds)}", EntradasDeArquivo.FileFilter(parameter.AssetKinds), null);
 
     private string? BudgetText(BudgetDecision d)
     {
@@ -259,12 +268,11 @@ public sealed class CentralDeIaServico
         };
     }
 
-    private static AiDataDisclosure BuildDisclosure(AcessoInfo info, ICloudAiProvider adapter, IReadOnlyDictionary<string, string> values, string purpose, CloudCostEstimate estimate)
+    private static AiDataDisclosure BuildDisclosure(AcessoInfo info, ICloudAiProvider adapter, IReadOnlyDictionary<string, string> values,
+        IReadOnlyList<AiInputAsset> files, string purpose, CloudCostEstimate estimate)
     {
-        var inputs = info.Endpoint!.Parameters
-            .Where(p => p.Type == CloudParameterType.Asset && values.TryGetValue(p.Name, out var v) && !string.IsNullOrWhiteSpace(v))
-            .Select(p => new AiInputDisclosure($"{p.Name}: {values[p.Name]}", p.AssetKinds.FirstOrDefault() ?? "arquivo", 0))
-            .ToList();
+        // Só o nome do arquivo, o tipo e o tamanho real: é o que o usuário vê e autoriza (e entra na impressão digital do consentimento).
+        var inputs = files.Select(f => new AiInputDisclosure($"{f.ParameterName}: {f.FileName}", f.MediaType, f.SizeBytes)).ToList();
         return new AiDataDisclosure
         {
             ProviderId = info.Provider.Id, ProviderName = info.Provider.Name, ModelName = info.Model.Name, DestinationHost = adapter.Host,

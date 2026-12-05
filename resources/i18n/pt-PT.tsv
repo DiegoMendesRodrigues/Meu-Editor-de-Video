@@ -1493,7 +1493,6 @@ e54b74eb	[REDACTED]
 f3396edd	até {0} caracteres
 9cc3f818	fabricante '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	id de um ficheiro do projeto ({0}), enviado apenas após o consentimento
 20edc23d	mil caracteres
 1c94a834	mil tokens
 20f3d1c7	perfil de preço
@@ -1585,3 +1584,19 @@ af7f5ef2	Transcrever uma fala em texto (legendas)
 a4bbe96e	Transformar um vídeo que já tem
 f67c92c8	Transformar uma imagem que já tem
 53f22a11	Voz e áudio
+cb49d25a	'{0}' aceita no máximo {1} ficheiro(s).
+3ca8c967	Ficheiros escolhidos
+5091e779	Até {0} ficheiros de {1} do computador. Só são enviados depois do seu consentimento.
+96ba4f64	Escolher ficheiro
+aca4aafc	Escolher ficheiro…
+f9ffaf95	Escolher {0}
+5585ca45	Limpar
+48f9bc2c	Limpar ficheiros
+d5154a54	Não foi possível ler o ficheiro "{0}".
+6f66a4f9	O ficheiro "{0}" está vazio.
+5a8f8885	O ficheiro "{0}" não foi encontrado.
+db0542c4	O campo "{0}" aceita apenas {1}; "{2}" não é.
+d1444c1b	O conteúdo de "{0}" não corresponde ao tipo indicado pela extensão.
+9592317e	O tipo do ficheiro "{0}" não é aceite para envio.
+9f81f219	Só cabem {0} ficheiros neste campo; os restantes foram ignorados.
+80abde3f	Um ficheiro de {0} do computador. Só é enviado depois do seu consentimento.

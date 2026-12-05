@@ -311,10 +311,22 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
             body["seed"] = n;
         }
 
-        foreach (var input in request.Inputs)
+        // Regras da API: quadro inicial/final (embutidos) não combinam com imagens/vídeos/áudios de referência (enviados como assets);
+        // áudio de referência exige ao menos uma imagem ou um vídeo; no máximo 9 imagens, 3 vídeos, 3 áudios e 12 arquivos de referência.
+        var frames = request.Inputs.Where(i => i.ParameterName is "start_frame" or "end_frame").ToList();
+        var references = request.Inputs.Where(i => i.ParameterName is "images" or "videos" or "audios").ToList();
+        if (frames.Count + references.Count != request.Inputs.Count || frames.GroupBy(f => f.ParameterName).Any(g => g.Count() > 1))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Arquivo de entrada não aceito por este endpoint.");
+        if (frames.Count > 0 && references.Count > 0)
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Quadro inicial ou final não combina com arquivos de referência.");
+        int Count(string name) => references.Count(r => r.ParameterName == name);
+        if (Count("images") > 9 || Count("videos") > 3 || Count("audios") > 3 || references.Count > 12)
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Há arquivos de referência demais.");
+        if (Count("audios") > 0 && Count("images") + Count("videos") == 0)
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O áudio de referência exige ao menos uma imagem ou um vídeo.");
+
+        foreach (var input in frames)
         {
-            if (input.ParameterName is not ("start_frame" or "end_frame") || body.ContainsKey(input.ParameterName))
-                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Arquivo de entrada não aceito por este endpoint.");
             if (!InlineImageTypes.TryGetValue(input.MediaType, out var mime))
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de imagem não aceito para envio.");
             if (input.SizeBytes is <= 0 or > MaxInlineImageBytes)
@@ -325,6 +337,12 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
             if (buffer.Length != input.SizeBytes) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O tamanho da imagem não confere.");
             body[input.ParameterName] = new JsonObject { ["type"] = "inline_base64", ["content_base64"] = Convert.ToBase64String(buffer.GetBuffer(), 0, (int)buffer.Length), ["mime_type"] = mime };
         }
+        foreach (var group in references.GroupBy(r => r.ParameterName))
+        {
+            var list = new JsonArray();
+            foreach (var input in group) list.Add(new JsonObject { ["type"] = "asset", ["asset_id"] = await UploadAssetAsync(input, key, ct).ConfigureAwait(false) });
+            body[group.Key] = list;
+        }
 
         using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
         var response = await SendBilledAsync(HttpMethod.Post, "/v1/flows/video", null, content, Headers(key), key, ct).ConfigureAwait(false);
@@ -333,6 +351,38 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, IDisposabl
         if (Str(doc.RootElement, "id") is not { } id || !RemoteVideoIdPattern().IsMatch(id))
             throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação não trouxe um id de geração utilizável.", ambiguous: true);
         return new ProviderSubmitResult(true, VideoTaskPrefix + id);
+    }
+
+    /// <summary>
+    /// <c>POST /v1/assets</c> (multipart <c>asset</c> + <c>name</c>, https://elevenlabs.io/docs/api-reference/assets/create.md) para imagens,
+    /// vídeos e áudios de referência; devolve o <c>asset_id</c> que o corpo do vídeo cita como <c>{type:"asset", asset_id}</c>.
+    /// O envio não é cobrado, mas o asset FICA na biblioteca da conta (cota por plano) até ser apagado; a API de assets exige plano Pro
+    /// ou superior. A documentação não lista tipos nem tamanho máximo do upload: os limites aqui são os dos campos do modelo.
+    /// </summary>
+    private async Task<string> UploadAssetAsync(AiInputAsset asset, string key, CancellationToken ct)
+    {
+        var limit = asset.MediaType switch
+        {
+            "image/jpeg" or "image/png" or "image/webp" or "image/heic" or "image/heif" => 25L * 1024 * 1024,
+            "video/mp4" or "video/quicktime" or "video/webm" => 50L * 1024 * 1024,
+            "audio/mpeg" or "audio/wav" => 15L * 1024 * 1024,
+            _ => throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio."),
+        };
+        if (asset.SizeBytes is <= 0 || asset.SizeBytes > limit)
+            throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
+        var name = SafeFileStem(Path.GetFileName(asset.FileName));
+        await using var stream = asset.OpenRead();
+        using var form = new MultipartFormDataContent();
+        var file = new StreamContent(stream);
+        file.Headers.ContentType = new MediaTypeHeaderValue(asset.MediaType);
+        form.Add(file, "asset", name);
+        form.Add(new StringContent(name), "name");
+        var response = await _api.SendAsync(HttpMethod.Post, "/v1/assets", null, form, Headers(key), key, ct).ConfigureAwait(false);
+        if (response.Status != 200) throw FromResponse(response, key, ambiguousOnFailure: false);
+        using var doc = ParseJson(response, ambiguous: false);
+        if (Str(doc.RootElement, "asset_id") is not { } id || !RemoteVideoIdPattern().IsMatch(id))
+            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta do upload não trouxe um asset_id utilizável.");
+        return id;
     }
 
     private static bool IsVideoTask(string providerTaskId, out string remoteId)

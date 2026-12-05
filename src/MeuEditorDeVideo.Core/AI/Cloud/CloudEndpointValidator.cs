@@ -70,7 +70,10 @@ public static class CloudEndpointValidator
                 if (!p.Choices.Contains(raw, StringComparer.Ordinal)) errors.Add($"'{p.Name}' não aceita o valor '{raw}'.");
                 break;
             case CloudParameterType.Asset:
-                break; // o tipo do arquivo é conferido na hora do envio, com o consentimento
+                // O tipo e o conteúdo do arquivo são conferidos na hora do envio, com o consentimento; aqui só a quantidade.
+                var count = raw.Split((char)10, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Length;
+                if (count > Math.Max(1, p.MaxItems)) errors.Add($"'{p.Name}' aceita no máximo {Math.Max(1, p.MaxItems)} arquivo(s).");
+                break;
         }
     }
 

@@ -3096,7 +3096,6 @@ e54b74eb	[REDACTED]
 f3396edd	bis {0} Zeichen
 9cc3f818	Hersteller '{0}'
 4eb93a96	fake-{0}-{1}
-5a31c4cd	Kennung einer Datei des Projekts ({0}), erst nach der Einwilligung gesendet
 20edc23d	Tausend Zeichen
 1c94a834	Tausend Token
 20f3d1c7	Preisprofil
@@ -3188,3 +3187,19 @@ af7f5ef2	Gesprochenes in Text umwandeln (Untertitel)
 a4bbe96e	Ein vorhandenes Video umgestalten
 f67c92c8	Ein vorhandenes Bild umgestalten
 53f22a11	Stimme und Audio
+cb49d25a	'{0}' akzeptiert höchstens {1} Datei(en).
+3ca8c967	Ausgewählte Dateien
+5091e779	Bis zu {0} Dateien von {1} vom Computer. Sie werden erst nach Ihrer Zustimmung gesendet.
+96ba4f64	Datei auswählen
+aca4aafc	Datei auswählen…
+f9ffaf95	{0} auswählen
+5585ca45	Leeren
+48f9bc2c	Dateien entfernen
+d5154a54	Die Datei "{0}" konnte nicht gelesen werden.
+6f66a4f9	Die Datei "{0}" ist leer.
+5a8f8885	Die Datei "{0}" wurde nicht gefunden.
+db0542c4	Das Feld "{0}" akzeptiert nur {1}; "{2}" ist nicht zulässig.
+d1444c1b	Der Inhalt von "{0}" passt nicht zum Dateityp, der durch die Dateiendung angegeben wird.
+9592317e	Der Dateityp von "{0}" kann nicht gesendet werden.
+9f81f219	In diesem Feld passen nur {0} Dateien; die übrigen wurden ignoriert.
+80abde3f	Eine Datei von {0} vom Computer. Sie wird erst nach Ihrer Zustimmung gesendet.

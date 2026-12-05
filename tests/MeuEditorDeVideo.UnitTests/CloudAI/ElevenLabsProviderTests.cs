@@ -525,7 +525,7 @@ public sealed class ElevenLabsProviderTests : IDisposable
     {
         var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"id":"x","status":"pending"}"""));
         var provider = Provider(handler);
-        var wrongName = new AiInputAsset("images", "a.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
+        var wrongName = new AiInputAsset("documents", "a.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
         var wrongType = new AiInputAsset("start_frame", "a.mp4", "video/mp4", 4, () => new MemoryStream([1, 2, 3, 4]));
         var tooBig = new AiInputAsset("start_frame", "a.png", "image/png", 19L * 1024 * 1024, () => new MemoryStream([1]));
         foreach (var asset in new[] { wrongName, wrongType, tooBig })
