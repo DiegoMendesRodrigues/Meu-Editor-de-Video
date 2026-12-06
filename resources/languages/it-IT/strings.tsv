@@ -3593,7 +3593,6 @@ e8955f19	Apri il centro IA remote e nel cloud
 dddd23cd	Clip selezionata
 2ee7dcbd	Clip selezionata: {0}
 3e9083ba	Input
-450d2f6c	Inviato. L'avanzamento compare anche in Attività, nel centro IA remote e nel cloud.
 d04cd5f7	Questo modello non accetta questo tipo di file come input.
 addc8368	Esecuzioni dell'IA remota
 db0d854c	IA remota
@@ -3622,3 +3621,5 @@ c711479f	Usa il contenuto selezionato nella libreria
 bc3a6f07	Usa la clip selezionata come input
 17e53e30	Usa i modelli dei provider abilitati. L'invio chiede il tuo consenso e compare anche nel centro IA remote e nel cloud.
 1e8ad9a6	Torna alla timeline
+cb8593a6	Inviato. Al termine dell'attività, il risultato verrà aggiunto alla libreria del progetto e alla timeline. L'avanzamento compare anche in Attività, nel Centro delle IA remote e nel cloud.
+e4d06aca	Impossibile aggiungere il risultato alla timeline: 

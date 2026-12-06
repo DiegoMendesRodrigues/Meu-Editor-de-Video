@@ -3276,7 +3276,6 @@ e8955f19	Open the Remote and Cloud AI Center
 dddd23cd	Selected clip
 2ee7dcbd	Selected clip: {0}
 3e9083ba	Inputs
-450d2f6c	Sent. Progress also appears in Tasks, in the Remote and Cloud AI Center.
 d04cd5f7	This model does not accept this type of file as input.
 addc8368	Remote AI runs
 db0d854c	Remote AI
@@ -3305,3 +3304,5 @@ c711479f	Use the media selected in the Library
 bc3a6f07	Use the selected clip as input
 17e53e30	Use the models of the enabled providers. Sending asks for your consent and also appears in the Remote and Cloud AI Center.
 1e8ad9a6	Back to timeline
+cb8593a6	Sent. When the task finishes, the result will be added to the project library and to the timeline. Progress also appears in Tasks, in the Remote and Cloud AI Hub.
+e4d06aca	Could not add the result to the timeline: 

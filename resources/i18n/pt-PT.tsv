@@ -1690,7 +1690,6 @@ e8955f19	Abrir o Centro de IAs Remotas e na Nuvem
 dddd23cd	Clipe selecionado
 2ee7dcbd	Clipe selecionado: {0}
 3e9083ba	Entradas
-450d2f6c	Enviado. O andamento também aparece em Tarefas, no Centro de IAs Remotas e na Nuvem.
 d04cd5f7	Este modelo não aceita este tipo de ficheiro como entrada.
 addc8368	Execuções da IA remota
 db0d854c	IA remota
@@ -1719,3 +1718,5 @@ c711479f	Usar o conteúdo multimédia selecionado na Biblioteca
 bc3a6f07	Usar o clipe selecionado como entrada
 17e53e30	Use os modelos dos fornecedores ativados. O envio pede o seu consentimento e também aparece no Centro de IAs Remotas e na Nuvem.
 1e8ad9a6	Voltar à linha de tempo
+cb8593a6	Enviado. Quando a tarefa terminar, o resultado será adicionado à biblioteca do projeto e à linha de tempo. O progresso também aparece em Tarefas, na Central de IA remotas e na nuvem.
+e4d06aca	Não foi possível adicionar o resultado à linha de tempo: 

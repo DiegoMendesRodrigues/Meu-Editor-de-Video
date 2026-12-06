@@ -3595,7 +3595,6 @@ e8955f19	Buksan ang Sentro ng Malayo at Cloud na AI
 dddd23cd	Napiling clip
 2ee7dcbd	Napiling clip: {0}
 3e9083ba	Mga input
-450d2f6c	Naipadala. Lumalabas din ang progreso sa Mga Gawain, sa Sentro ng Malayo at Cloud na AI.
 d04cd5f7	Hindi tinatanggap ng modelong ito ang ganitong uri ng file bilang input.
 addc8368	Mga takbo ng malayong AI
 db0d854c	Malayong AI
@@ -3624,3 +3623,5 @@ c711479f	Gamitin ang napiling midya sa Aklatan
 bc3a6f07	Gamitin ang napiling clip bilang input
 17e53e30	Gamitin ang mga modelo ng mga naka-enable na provider. Humihingi ng pahintulot mo ang pagpapadala at lumalabas din ito sa Sentro ng Malayo at Cloud na AI.
 1e8ad9a6	Bumalik sa timeline
+cb8593a6	Naipadala. Kapag natapos ang gawain, idadagdag ang resulta sa aklatan ng proyekto at sa timeline. Lumalabas din ang progreso sa Mga Gawain, sa Sentro ng Remote at Cloud AI.
+e4d06aca	Hindi maidagdag ang resulta sa timeline: 

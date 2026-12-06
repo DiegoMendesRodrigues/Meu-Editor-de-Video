@@ -3277,7 +3277,6 @@ e8955f19	Ouvrir le centre des IA distantes et dans le cloud
 dddd23cd	Clip sélectionné
 2ee7dcbd	Clip sélectionné : {0}
 3e9083ba	Entrées
-450d2f6c	Envoyé. La progression apparaît aussi dans Tâches, dans le centre des IA distantes et dans le cloud.
 d04cd5f7	Ce modèle n'accepte pas ce type de fichier en entrée.
 addc8368	Exécutions de l'IA distante
 db0d854c	IA distante
@@ -3306,3 +3305,5 @@ c711479f	Utiliser le média sélectionné dans la bibliothèque
 bc3a6f07	Utiliser le clip sélectionné comme entrée
 17e53e30	Utilisez les modèles des fournisseurs activés. L’envoi demande votre consentement et apparaît aussi dans le centre des IA distantes et dans le cloud.
 1e8ad9a6	Retour à la timeline
+cb8593a6	Envoyé. Quand la tâche sera terminée, le résultat sera ajouté à la bibliothèque du projet et à la timeline. La progression apparaît aussi dans Tâches, dans le Centre d'IA distantes et dans le cloud.
+e4d06aca	Impossible d'ajouter le résultat à la timeline : 

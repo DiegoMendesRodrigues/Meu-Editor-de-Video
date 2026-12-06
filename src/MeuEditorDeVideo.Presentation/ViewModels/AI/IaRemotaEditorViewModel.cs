@@ -29,6 +29,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
     private readonly INavigationService _navigation;
     private readonly IServiceProvider _services;
     private readonly HashSet<Guid> _sent = [];
+    private readonly HashSet<Guid> _autoInserted = [];
     private bool _refreshing;
 
     public IaRemotaEditorViewModel(CentralDeIaServico servico, TimelineViewModel timeline, MediaLibraryViewModel library, INavigationService navigation, IServiceProvider services)
@@ -105,7 +106,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
     {
         if (e.PropertyName != nameof(FormularioEndpointViewModel.LastJob) || Form?.LastJob is not { } job) return;
         _sent.Add(job.Id);
-        Message = Translator.T("Enviado. O andamento também aparece em Tarefas, na Central de IAs Remotas e na Nuvem.");
+        Message = Translator.T("Enviado. Quando a tarefa terminar, o resultado será adicionado à biblioteca do projeto e à linha do tempo. O andamento também aparece em Tarefas, na Central de IAs Remotas e na Nuvem.");
         RebuildRuns();
     }
 
@@ -165,6 +166,29 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
         Runs.Clear();
         foreach (var job in _servico.Jobs.Where(j => _sent.Contains(j.Id)).OrderByDescending(j => j.CreatedAt)) Runs.Add(new TarefaViewModel(job, _servico));
         OnPropertyChanged(nameof(HasRuns));
+        InsertCompletedRuns();
+    }
+
+    /// <summary>
+    /// Tarefa enviada por esta aba que acabou de ser concluída: o resultado entra sozinho na biblioteca do projeto e no fim da linha do
+    /// tempo (uma vez por tarefa; Desfazer volta atrás). O arquivo também fica na Biblioteca de resultados das IAs.
+    /// </summary>
+    private void InsertCompletedRuns()
+    {
+        foreach (var run in Runs.Where(r => r.Job.Status == AiJobStatus.Completed && _autoInserted.Add(r.Job.Id)).ToList())
+            _ = InsertCompletedAsync(run.Job.Id);
+    }
+
+    private async Task InsertCompletedAsync(Guid jobId)
+    {
+        try
+        {
+            Message = await _servico.ImportAndInsertResultAsync(jobId);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            Message = Translator.T("Não foi possível adicionar o resultado à linha do tempo: ") + ex.Message;
+        }
     }
 
     // ------------------------------------------------------------ entradas

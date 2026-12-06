@@ -3595,7 +3595,6 @@ e8955f19	Åbn centret for fjern- og sky-AI
 dddd23cd	Valgt klip
 2ee7dcbd	Valgt klip: {0}
 3e9083ba	Input
-450d2f6c	Sendt. Fremdriften vises også under Opgaver i centret for fjern- og sky-AI.
 d04cd5f7	Denne model accepterer ikke denne filtype som input.
 addc8368	Kørsler af fjern-AI
 db0d854c	Fjern-AI
@@ -3624,3 +3623,5 @@ c711479f	Brug mediet valgt i biblioteket
 bc3a6f07	Brug det valgte klip som input
 17e53e30	Brug modellerne fra de aktiverede udbydere. Afsendelsen beder om dit samtykke og vises også i centret for fjern- og sky-AI.
 1e8ad9a6	Tilbage til tidslinjen
+cb8593a6	Sendt. Når opgaven er færdig, tilføjes resultatet til projektbiblioteket og tidslinjen. Fremskridt vises også under Opgaver i Centret for eksterne og sky-AI.
+e4d06aca	Kunne ikke tilføje resultatet til tidslinjen: 

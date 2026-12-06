@@ -3595,7 +3595,6 @@ e8955f19	Uzak ve Bulut Yapay Zekâ Merkezini aç
 dddd23cd	Seçili klip
 2ee7dcbd	Seçili klip: {0}
 3e9083ba	Girdiler
-450d2f6c	Gönderildi. İlerleme, Uzak ve Bulut Yapay Zekâ Merkezindeki Görevler bölümünde de görünür.
 d04cd5f7	Bu model bu dosya türünü girdi olarak kabul etmiyor.
 addc8368	Uzak yapay zekâ çalıştırmaları
 db0d854c	Uzak yapay zekâ
@@ -3624,3 +3623,5 @@ c711479f	Kütüphanede seçili medyayı kullan
 bc3a6f07	Seçili klibi girdi olarak kullan
 17e53e30	Etkin sağlayıcıların modellerini kullanın. Gönderim onayınızı ister ve Uzak ve Bulut Yapay Zekâ Merkezinde de görünür.
 1e8ad9a6	Zaman çizelgesine dön
+cb8593a6	Gönderildi. Görev bittiğinde sonuç proje kütüphanesine ve zaman çizelgesine eklenecek. İlerleme, Uzak ve Bulut Yapay Zekâ Merkezi'ndeki Görevler'de de görünür.
+e4d06aca	Sonuç zaman çizelgesine eklenemedi: 

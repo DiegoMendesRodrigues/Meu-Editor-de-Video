@@ -591,7 +591,30 @@ public sealed class CentralDeIaServico
     /// Baixa o resultado de uma tarefa concluída (só de hosts permitidos pelo adaptador) e valida o arquivo. Se já foi baixado e
     /// continua na pasta de resultados, reaproveita. Grava o nome e o tipo do arquivo na tarefa. Lança as exceções de download e de validação.
     /// </summary>
-    private async Task<(string Path, string Folder)> EnsureResultFileAsync(AiJobRecord job, CancellationToken ct)
+    private readonly Dictionary<Guid, Task<(string Path, string Folder)>> _downloading = [];
+
+    /// <summary>Um download por tarefa: o automático (ao concluir) e o pedido pelo usuário esperam o mesmo, em vez de baixar duas vezes.</summary>
+    private Task<(string Path, string Folder)> EnsureResultFileAsync(AiJobRecord job, CancellationToken ct)
+    {
+        if (_downloading.TryGetValue(job.Id, out var running)) return running;
+        var task = RunDownloadAsync(job, ct);
+        _downloading[job.Id] = task;
+        return task;
+    }
+
+    private async Task<(string Path, string Folder)> RunDownloadAsync(AiJobRecord job, CancellationToken ct)
+    {
+        try
+        {
+            return await EnsureResultFileCoreAsync(job, ct);
+        }
+        finally
+        {
+            _downloading.Remove(job.Id);
+        }
+    }
+
+    private async Task<(string Path, string Folder)> EnsureResultFileCoreAsync(AiJobRecord job, CancellationToken ct)
     {
         var providerName = Catalog.Providers.FirstOrDefault(p => p.Id == job.ProviderId)?.Name ?? job.ProviderId ?? "";
         // 1) já está guardado: na biblioteca (pasta do provedor) ou, nas tarefas antigas, na pasta de resultados

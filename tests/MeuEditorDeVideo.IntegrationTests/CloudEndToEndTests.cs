@@ -61,7 +61,7 @@ public sealed class CloudEndToEndTests : IDisposable
         var service = new CentralDeIaServico(
             fonte, _app.Get<ISettingsService>(), dialogs.Proxy, secrets, _app.Get<ICloudUsageStore>(), _app.Get<ICloudJobStore>(), clock: null,
             importer: new GeneratedMediaImporter(_app.Get<IMediaImportService>()), timeline: null,
-            resultsRoot: Path.Combine(_app.Paths.LocalData, "nuvem", "resultados"), library: library);
+            resultsRoot: Path.Combine(_app.Paths.LocalData, "nuvem", "resultados"), projects: Projects, library: library);
         return (service, server, dialogs);
     }
 
@@ -107,6 +107,12 @@ public sealed class CloudEndToEndTests : IDisposable
         var message = await service.ImportResultAsync(job.Id);
         Assert.Contains("foi importado para a biblioteca", message);
         Assert.Single(library.Entries());
+
+        // o que o editor faz sozinho ao concluir: importa para a biblioteca do projeto e coloca no fim da linha do tempo, sem baixar de novo
+        Assert.Contains("Mídia inserida na linha do tempo", await service.ImportAndInsertResultAsync(job.Id));
+        Assert.Single(library.Entries());
+        Assert.Single(Projects.Current!.Project.Media);
+        Assert.Single(Projects.Current.Project.MainSequence.Tracks.SelectMany(t => t.Clips));
     }
 
     [FFmpegFact]

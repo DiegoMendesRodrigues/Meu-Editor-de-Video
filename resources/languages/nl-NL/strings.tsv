@@ -3595,7 +3595,6 @@ e8955f19	Centrum voor AI op afstand en in de cloud openen
 dddd23cd	Geselecteerde clip
 2ee7dcbd	Geselecteerde clip: {0}
 3e9083ba	Invoer
-450d2f6c	Verzonden. De voortgang staat ook bij Taken, in het centrum voor AI op afstand en in de cloud.
 d04cd5f7	Dit model accepteert dit bestandstype niet als invoer.
 addc8368	Uitvoeringen van AI op afstand
 db0d854c	AI op afstand
@@ -3624,3 +3623,5 @@ c711479f	De in de bibliotheek geselecteerde media gebruiken
 bc3a6f07	De geselecteerde clip als invoer gebruiken
 17e53e30	Gebruik de modellen van de ingeschakelde aanbieders. Verzenden vraagt om uw toestemming en staat ook in het centrum voor AI op afstand en in de cloud.
 1e8ad9a6	Terug naar de tijdlijn
+cb8593a6	Verzonden. Als de taak klaar is, wordt het resultaat toegevoegd aan de projectbibliotheek en aan de tijdlijn. De voortgang staat ook bij Taken, in het Centrum voor externe en cloud-AI.
+e4d06aca	Kon het resultaat niet aan de tijdlijn toevoegen: 

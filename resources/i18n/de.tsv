@@ -3290,7 +3290,6 @@ e8955f19	Zentrale für Remote- und Cloud-KI öffnen
 dddd23cd	Ausgewählter Clip
 2ee7dcbd	Ausgewählter Clip: {0}
 3e9083ba	Eingaben
-450d2f6c	Gesendet. Der Fortschritt erscheint auch unter Aufgaben in der Zentrale für Remote- und Cloud-KI.
 d04cd5f7	Dieses Modell akzeptiert diesen Dateityp nicht als Eingabe.
 addc8368	Läufe der Remote-KI
 db0d854c	Remote-KI
@@ -3319,3 +3318,5 @@ c711479f	In der Bibliothek ausgewähltes Medium verwenden
 bc3a6f07	Ausgewählten Clip als Eingabe verwenden
 17e53e30	Nutzen Sie die Modelle der aktivierten Anbieter. Das Senden erfordert Ihre Zustimmung und erscheint auch in der Zentrale für Remote- und Cloud-KI.
 1e8ad9a6	Zurück zur Zeitleiste
+cb8593a6	Gesendet. Wenn die Aufgabe fertig ist, wird das Ergebnis der Projektbibliothek und der Zeitleiste hinzugefügt. Der Fortschritt erscheint auch unter Aufgaben in der Zentrale für Remote- und Cloud-KI.
+e4d06aca	Das Ergebnis konnte nicht zur Zeitleiste hinzugefügt werden: 
