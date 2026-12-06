@@ -30,7 +30,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// <c>getTaskDetails</c> de um UUID aleatório (sem custo; espera-se <c>taskNotFound</c> com chave válida). Detalhes e lacunas em
 /// documentation/NUVEM_ADAPTADORES.md.
 /// </summary>
-internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteFileCleanup, IDisposable
+internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteFileCleanup, ICloudBalanceProvider, IDisposable
 {
     public const string Id = "runware";
     public const string ApiHost = "api.runware.ai";
@@ -127,6 +127,31 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
         catch (CloudProviderException ex)
         {
             return ToConnection(ex);
+        }
+    }
+
+    /// <summary>
+    /// Saldo da conta (<c>accountManagement</c> / <c>getDetails</c>, campo <c>balance</c>). A documentação não diz a unidade; os créditos
+    /// da Runware são comprados em dólares, então o valor é tratado como US$. Só o saldo é lido: a resposta também traz equipe e chaves
+    /// mascaradas, que são descartadas.
+    /// </summary>
+    public async Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var key = RequireKey();
+            var response = await PostAsync(new JsonObject { ["taskType"] = "accountManagement", ["taskUUID"] = Guid.NewGuid().ToString("D"), ["operation"] = "getDetails" }, key, cancellationToken).ConfigureAwait(false);
+            using var env = Envelope.Parse(response, ambiguousOnFailure: false);
+            if (response.Status != 200 || env.Errors.Count > 0) return null;
+            if (env.Root.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Array)
+                foreach (var item in data.EnumerateArray())
+                    if (item.ValueKind == JsonValueKind.Object && item.TryGetProperty("balance", out var b) && b.ValueKind == JsonValueKind.Number && b.TryGetDecimal(out var amount) && amount >= 0)
+                        return new ProviderBalance(amount, "USD");
+            return null;
+        }
+        catch (CloudProviderException)
+        {
+            return null;
         }
     }
 

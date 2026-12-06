@@ -499,9 +499,15 @@
                                     <Border Classes="ia-card" Margin="0,0,0,6" Padding="10">
                                         <Grid ColumnDefinitions="*,Auto">
                                             <StackPanel Spacing="0" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
-                                                <ContentControl Content="{Binding Badge}" />
                                                 <StackPanel Orientation="Horizontal" Spacing="8">
+                                                    <TextBlock Text="{Binding Model}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                                    <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Accent}" BorderThickness="1"
+                                                            CornerRadius="{DynamicResource ControlCornerRadius}" Padding="8,1" VerticalAlignment="Center"
+                                                            AutomationProperties.Name="Provedor">
+                                                        <TextBlock Text="{Binding Provider}" FontSize="11" VerticalAlignment="Center" />
+                                                    </Border>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,5,0,0">
                                                     <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="14" Height="14" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
                                                           Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
                                                           AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
@@ -512,7 +518,7 @@
                                                     <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
                                                     <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="11" VerticalAlignment="Center" />
                                                 </StackPanel>
-                                                <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="11" TextWrapping="Wrap"
+                                                <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="11" TextWrapping="Wrap" Margin="0,5,0,0"
                                                            AutomationProperties.Name="Tipo e nome do arquivo gerado" />
                                                 <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
                                             </StackPanel>
@@ -584,8 +590,10 @@
                                             </Button>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Button Classes="med-toolbar tt-controle" Margin="0,0,10,0" Command="{Binding Timeline.DeleteCommand}" Padding="10,4"
-                                                    Content="Excluir seleção (Delete)" AutomationProperties.Name="Excluir seleção da linha de tarefas" />
+                                            <Button Classes="med-toolbar tt-controle" Margin="0,0,10,0" Command="{Binding Timeline.DeleteCommand}"
+                                                    AutomationProperties.Name="Excluir seleção da linha de tarefas" ToolTip.Tip="Excluir seleção (Delete)">
+                                                <TextBlock Classes="med-icon tt-icone" Text="&#xE74D;" />
+                                            </Button>
                                             <TextBlock Classes="med-icon" Text="&#xE767;" FontSize="14" Margin="0,0,6,0" />
                                             <Slider Width="80" Minimum="0" Maximum="100" Value="{Binding Preview.Volume}" VerticalAlignment="Center" AutomationProperties.Name="Volume do visualizador" />
                                         </StackPanel>

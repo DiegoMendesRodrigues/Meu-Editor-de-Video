@@ -497,6 +497,14 @@ public sealed class RunwareProviderTests : IDisposable
     }
 
     [Fact]
+    public async Task Saldo_vem_de_account_management_e_falha_vira_nulo()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"data":[{"taskType":"accountManagement","operation":"getDetails","balance":12.5,"team":[{"email":"a@b.c"}]}]}"""));
+        Assert.Equal(new ProviderBalance(12.5m, "USD"), await Provider(handler).GetBalanceAsync(default));
+        Assert.Null(await Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"errors":[{"code":"unauthorized","message":"x"}]}"""))).GetBalanceAsync(default));
+    }
+
+    [Fact]
     public async Task A_chave_nunca_aparece_em_logs_nem_em_mensagens_de_erro()
     {
         var echo = $"{{\"errors\":[{{\"code\":\"invalidApiKey\",\"message\":\"chave {Key} invalida; Authorization: Bearer {Key}\"}}]}}";
