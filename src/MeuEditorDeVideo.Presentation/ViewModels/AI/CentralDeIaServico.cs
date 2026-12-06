@@ -310,7 +310,7 @@ public sealed class CentralDeIaServico
 
     /// <summary>Abre o seletor de arquivos do sistema com o filtro dos tipos que o campo aceita (imagem, vídeo, áudio).</summary>
     public IReadOnlyList<string> PickAssetFiles(CloudEndpointParameter parameter) =>
-        _dialogs.PickFiles($"Escolher {EntradasDeArquivo.Describe(parameter.AssetKinds)}", EntradasDeArquivo.FileFilter(parameter.AssetKinds), null);
+        _dialogs.PickFiles($"Escolher {EntradasDeArquivo.Describe(parameter.AssetKinds)}", EntradasDeArquivo.FileFilter(parameter), null);
 
     /// <summary>
     /// Mídias do projeto aberto (vídeo, áudio, imagem) que o campo aceita, só as que o arquivo original ainda existe no disco. Sem projeto
@@ -322,7 +322,7 @@ public sealed class CentralDeIaServico
         if (media is null) return [];
         static string? KindOf(MediaKind kind) => kind switch { MediaKind.Video => "video", MediaKind.Audio => "audio", MediaKind.Image => "image", _ => null };
         return [.. media
-            .Where(m => KindOf(m.Kind) is { } k && (parameter.AssetKinds.Count == 0 || parameter.AssetKinds.Contains(k)) && IsLocalPath(m.OriginalPath) && File.Exists(m.OriginalPath))
+            .Where(m => KindOf(m.Kind) is { } k && (parameter.AssetKinds.Count == 0 || parameter.AssetKinds.Contains(k)) && IsLocalPath(m.OriginalPath) && EntradasDeArquivo.Accepts(parameter, m.OriginalPath) && File.Exists(m.OriginalPath))
             .Select(m => new ItemDaBiblioteca(m.Name, m.OriginalPath))];
     }
 

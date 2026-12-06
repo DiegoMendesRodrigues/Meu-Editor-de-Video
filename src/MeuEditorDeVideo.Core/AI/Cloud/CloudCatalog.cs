@@ -194,6 +194,13 @@ public sealed record CloudEndpointParameter
     public IReadOnlyList<string> AssetKinds { get; init; } = [];
 
     /// <summary>
+    /// Asset: tipos de arquivo (MIME, como <c>image/png</c>) que o adaptador do provedor realmente envia neste campo. Vazio = qualquer
+    /// tipo de <see cref="AssetKinds"/>. O seletor e a conferência do aplicativo usam esta lista, para o usuário não escolher (nem
+    /// consentir com) um arquivo que o provedor recusaria depois.
+    /// </summary>
+    public IReadOnlyList<string> MediaTypes { get; init; } = [];
+
+    /// <summary>
     /// Asset: quantos arquivos o campo aceita (1 = um só; listas como imagens de referência têm um número maior). O valor de um
     /// campo de arquivo no formulário guarda um caminho por linha.
     /// </summary>

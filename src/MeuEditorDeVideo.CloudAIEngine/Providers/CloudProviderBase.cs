@@ -40,6 +40,8 @@ internal abstract partial class CloudProviderBase(ISecretStore? secrets, ILogger
                     : input.MediaType.StartsWith("audio/", StringComparison.Ordinal) ? "audio" : "";
                 if (kind.Length == 0 || (parameter.AssetKinds.Count > 0 && !parameter.AssetKinds.Contains(kind)))
                     throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito por este campo.");
+                if (parameter.MediaTypes.Count > 0 && !parameter.MediaTypes.Contains(input.MediaType, StringComparer.Ordinal))
+                    throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito por este campo.");
             }
         }
     }

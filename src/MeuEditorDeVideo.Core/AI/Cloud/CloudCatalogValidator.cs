@@ -80,6 +80,10 @@ public static class CloudCatalogValidator
         {
             if (!names.Add(p.Name)) errors.Add($"{who} repete o parâmetro '{p.Name}'.");
             if (p.Type == CloudParameterType.Choice && p.Choices.Count == 0) errors.Add($"{who}: o parâmetro '{p.Name}' é uma escolha sem opções.");
+            foreach (var mt in p.MediaTypes)
+                if (p.Type != CloudParameterType.Asset || mt.Length == 0 || mt != mt.ToLowerInvariant() || mt.Count(ch => ch == '/') != 1
+                    || (p.AssetKinds.Count > 0 && !p.AssetKinds.Contains(mt[..mt.IndexOf('/')])))
+                    errors.Add($"{who}: o parâmetro '{p.Name}' tem o tipo de arquivo inválido '{mt}'.");
             if (p.Min is { } lo && p.Max is { } hi && lo > hi) errors.Add($"{who}: o parâmetro '{p.Name}' tem mínimo maior que o máximo.");
         }
         foreach (var c in e.Constraints)

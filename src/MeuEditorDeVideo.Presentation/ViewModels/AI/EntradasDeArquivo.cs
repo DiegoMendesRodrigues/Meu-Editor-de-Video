@@ -28,6 +28,23 @@ public static class EntradasDeArquivo
         return $"{Describe(wanted)} ({pattern})|{pattern}";
     }
 
+    /// <summary>Filtro do seletor para um campo: só as extensões dos tipos que o provedor aceita (quando o catálogo os declara).</summary>
+    public static string FileFilter(CloudEndpointParameter parameter)
+    {
+        if (parameter.MediaTypes.Count == 0) return FileFilter(parameter.AssetKinds);
+        var extensions = MimeByExtension.Where(e => parameter.MediaTypes.Contains(e.Value)).Select(e => "*" + e.Key).ToList();
+        var pattern = string.Join(';', extensions);
+        return $"{Describe(parameter.AssetKinds)} ({pattern})|{pattern}";
+    }
+
+    /// <summary>O campo aceita este caminho? Confere a extensão contra os tipos declarados no catálogo (sem declaração, aceita todos os do tipo).</summary>
+    public static bool Accepts(CloudEndpointParameter parameter, string path)
+    {
+        if (!MimeByExtension.TryGetValue(Path.GetExtension(path), out var mime)) return false;
+        if (parameter.AssetKinds.Count > 0 && !parameter.AssetKinds.Contains(KindOf(mime))) return false;
+        return parameter.MediaTypes.Count == 0 || parameter.MediaTypes.Contains(mime);
+    }
+
     /// <summary>Nome dos tipos aceitos em linguagem comum, para o seletor e para a dica do campo.</summary>
     public static string Describe(IReadOnlyList<string> kinds)
     {
@@ -56,6 +73,8 @@ public static class EntradasDeArquivo
                     return ([], $"O tipo do arquivo \"{name}\" não é aceito para envio.");
                 if (parameter.AssetKinds.Count > 0 && !parameter.AssetKinds.Contains(KindOf(mime)))
                     return ([], $"O campo \"{parameter.Name}\" aceita só {Describe(parameter.AssetKinds)}; \"{name}\" não é.");
+                if (parameter.MediaTypes.Count > 0 && !parameter.MediaTypes.Contains(mime))
+                    return ([], $"O campo \"{parameter.Name}\" não aceita arquivos {Path.GetExtension(path).ToUpperInvariant()}; aceita: {string.Join(", ", AcceptedExtensions(parameter))}.");
                 long size;
                 byte[] header;
                 string? hash = null;
@@ -91,6 +110,9 @@ public static class EntradasDeArquivo
     }
 
     private static string KindOf(string mime) => mime.Split('/')[0];
+
+    private static IEnumerable<string> AcceptedExtensions(CloudEndpointParameter parameter) =>
+        MimeByExtension.Where(e => parameter.MediaTypes.Contains(e.Value)).Select(e => e.Key.TrimStart('.').ToUpperInvariant()).Distinct();
 
     /// <summary>
     /// Lê o arquivo e, ao chegar ao fim, confere o hash do que foi lido com o do que o usuário autorizou. Se o arquivo mudou no meio do

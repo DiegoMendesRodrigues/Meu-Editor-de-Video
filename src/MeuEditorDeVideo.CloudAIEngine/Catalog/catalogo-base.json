@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 9,
+  "version": 10,
   "updatedAt": "2026-12-05T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -2209,6 +2209,12 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         }
       ],
@@ -2559,6 +2565,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         }
       ],
@@ -2661,6 +2672,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         }
       ],
@@ -2864,6 +2880,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -2876,6 +2898,12 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -3105,6 +3133,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -3189,6 +3223,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -3273,6 +3313,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -3357,6 +3403,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -3441,6 +3493,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -3563,6 +3621,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -5449,6 +5513,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         }
       ],
@@ -5659,6 +5728,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         }
       ],
@@ -5739,6 +5813,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         }
       ],
@@ -5824,6 +5903,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         }
       ],
@@ -5964,6 +6048,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         }
       ],
@@ -6155,6 +6244,12 @@
           "assetKinds": [
             "image"
           ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
+          ],
           "maxItems": 9
         },
         {
@@ -6163,6 +6258,11 @@
           "assetKinds": [
             "video"
           ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime",
+            "video/webm"
+          ],
           "maxItems": 3
         },
         {
@@ -6170,6 +6270,10 @@
           "type": "asset",
           "assetKinds": [
             "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
           ],
           "maxItems": 3
         }
@@ -6212,6 +6316,12 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -6413,6 +6523,11 @@
           "assetKinds": [
             "image"
           ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
           "maxItems": 2
         },
         {
@@ -6420,6 +6535,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ],
           "maxItems": 9
         },
@@ -6429,6 +6549,10 @@
           "assetKinds": [
             "video"
           ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
           "maxItems": 3
         },
         {
@@ -6436,6 +6560,10 @@
           "type": "asset",
           "assetKinds": [
             "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
           ],
           "maxItems": 3
         }
@@ -6507,6 +6635,12 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -6514,6 +6648,12 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
           ]
         },
         {
@@ -6557,6 +6697,12 @@
           "assetKinds": [
             "image"
           ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/gif"
+          ],
           "maxItems": 9
         },
         {
@@ -6565,6 +6711,10 @@
           "assetKinds": [
             "video"
           ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
           "maxItems": 3
         },
         {
@@ -6572,6 +6722,10 @@
           "type": "asset",
           "assetKinds": [
             "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
           ],
           "maxItems": 3
         }
@@ -6666,6 +6820,13 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/heic",
+            "image/heif"
           ]
         },
         {
@@ -6673,6 +6834,13 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/heic",
+            "image/heif"
           ]
         },
         {
@@ -6722,6 +6890,13 @@
           "assetKinds": [
             "image"
           ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/heic",
+            "image/heif"
+          ],
           "maxItems": 9
         },
         {
@@ -6730,6 +6905,11 @@
           "assetKinds": [
             "video"
           ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime",
+            "video/webm"
+          ],
           "maxItems": 3
         },
         {
@@ -6737,6 +6917,10 @@
           "type": "asset",
           "assetKinds": [
             "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
           ],
           "maxItems": 3
         }
@@ -6828,6 +7012,11 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         },
         {
@@ -6835,6 +7024,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         },
         {
@@ -6933,6 +7127,11 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         },
         {
@@ -7057,6 +7256,11 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         },
         {
@@ -7086,6 +7290,11 @@
           "type": "asset",
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ],
           "maxItems": 8
         }
@@ -7127,6 +7336,11 @@
           "required": true,
           "assetKinds": [
             "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
           ]
         },
         {
