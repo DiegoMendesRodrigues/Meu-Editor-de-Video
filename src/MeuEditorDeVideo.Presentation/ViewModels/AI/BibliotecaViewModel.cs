@@ -8,9 +8,10 @@ using MeuEditorDeVideo.Presentation.Localization;
 namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
 
 /// <summary>Opção do filtro de tipo de resultado da biblioteca; <paramref name="Kind"/> nulo = todos.</summary>
-public sealed record FiltroTipo(string? Kind, string Name)
+public sealed record FiltroTipo(string? Kind, string Name, int Count = 0)
 {
-    public override string ToString() => Name;
+    /// <summary>"quantidade nome": a quantidade fica à esquerda de cada tipo.</summary>
+    public override string ToString() => $"{Count}  {Name}";
 }
 
 /// <summary>Linha da biblioteca: data e hora, "modelo - provedor - tipo - nome do arquivo recebido".</summary>
@@ -108,17 +109,21 @@ public sealed partial class BibliotecaViewModel : SecaoCentralDeIaViewModel
                 foreach (var p in Servico.Catalog.Providers.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)) ProviderOptions.Add(new FiltroProvedor(p.Id, p.Name));
                 SelectedProvider = ProviderOptions.FirstOrDefault(o => o.Id == keep) ?? ProviderOptions[0];
             }
-            if (KindOptions.Count == 0)
-            {
-                KindOptions.Add(new FiltroTipo(null, Translator.T("Todos os tipos")));
-                foreach (var kind in new[] { nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Image), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif) }) KindOptions.Add(new FiltroTipo(kind, CentralDeIaServico.FileKindName(kind)));
-                SelectedKind = KindOptions[0];
-            }
             var from = DateFrom ?? DateTime.MinValue.AddYears(1);
             var to = (DateTo ?? DateTime.MaxValue.AddYears(-1).Date).Date.AddDays(1);
             if (to <= from) to = from.Date.AddDays(1);
             var offset = DateTimeOffset.Now.Offset;
-            var entries = Servico.LibraryEntries(new DateTimeOffset(from.Date, offset), new DateTimeOffset(to, offset), SelectedProvider?.Id, SelectedKind?.Kind);
+            var fromOffset = new DateTimeOffset(from.Date, offset);
+            var toOffset = new DateTimeOffset(to, offset);
+            // Quantidades por tipo: dentro das datas e do provedor escolhidos (o filtro de tipo não entra na própria conta).
+            var inRange = Servico.LibraryEntries(fromOffset, toOffset, SelectedProvider?.Id, null);
+            var keepKind = SelectedKind?.Kind;
+            KindOptions.Clear();
+            KindOptions.Add(new FiltroTipo(null, Translator.T("Todos os tipos"), inRange.Count));
+            foreach (var kind in new[] { nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Image), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif) })
+                KindOptions.Add(new FiltroTipo(kind, CentralDeIaServico.FileKindName(kind), inRange.Count(e => e.Kind == kind)));
+            SelectedKind = KindOptions.FirstOrDefault(o => o.Kind == keepKind) ?? KindOptions[0];
+            var entries = Servico.LibraryEntries(fromOffset, toOffset, SelectedProvider?.Id, SelectedKind.Kind);
             Items.Clear();
             foreach (var e in entries)
             {
