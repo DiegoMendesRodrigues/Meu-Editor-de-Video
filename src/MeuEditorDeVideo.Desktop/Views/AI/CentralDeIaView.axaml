@@ -468,7 +468,7 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="ai:TotalPorProvedor">
                                     <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Accent}" BorderThickness="1"
-                                            CornerRadius="{DynamicResource ControlCornerRadius}" Padding="8,1" Margin="0,0,20,0" VerticalAlignment="Center">
+                                            CornerRadius="{DynamicResource ControlCornerRadius}" Padding="8,1" Margin="0,0,10,0" VerticalAlignment="Center">
                                         <TextBlock FontSize="11" VerticalAlignment="Center">
                                             <Run Text="{Binding Provider}" /> — <Run Text="{Binding Total}" />
                                         </TextBlock>
