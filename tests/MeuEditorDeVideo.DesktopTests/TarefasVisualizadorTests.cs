@@ -100,11 +100,10 @@ public class TarefasVisualizadorTests
                 Dispatcher.UIThread.RunJobs();
                 try
                 {
-                    Assert.Equal(["Visão geral", "Provedores", "Catálogo de modelos", "Comparador", "Simulador de custos", "Histórico de consumo", "Tarefas", "Biblioteca", "Configurações de IA"],
+                    Assert.Equal(["Visão geral", "Biblioteca", "Provedores", "Catálogo de modelos", "Comparador", "Simulador de custos", "Histórico de consumo", "Tarefas", "Configurações de IA"],
                         page.Sections.Select(s => s.Title));
                     var texts = window.GetVisualDescendants().OfType<TextBlock>().Where(x => x.IsEffectivelyVisible).Select(x => x.Text).ToList();
                     Assert.Contains("Biblioteca de resultados das IAs", texts);
-                    Assert.Contains("Histórico de geração", texts);
                     Assert.Contains("Vídeo Exemplo 1 - Provedor Alfa (fictício) - Vídeo - runware-6a7768eb.mp4", texts);
                     Assert.Contains("Visualizador de testes", texts);
                     ButtonNamed(window, "Excluir da biblioteca");

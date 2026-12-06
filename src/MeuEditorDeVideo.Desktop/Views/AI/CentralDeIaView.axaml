@@ -673,7 +673,6 @@
                 <Grid Grid.Column="0" RowDefinitions="Auto,Auto,Auto,*" Margin="0,12,12,12">
                     <TextBlock Grid.Row="0" Text="Biblioteca de resultados das IAs" Classes="ia-title" />
                     <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="10" Margin="0,10,0,5">
-                        <TextBlock Text="Histórico de geração" FontWeight="SemiBold" VerticalAlignment="Center" />
                         <TextBlock Text="De" VerticalAlignment="Center" />
                         <CalendarDatePicker SelectedDate="{Binding DateFrom}" AutomationProperties.Name="Data inicial da biblioteca" />
                         <TextBlock Text="Até" VerticalAlignment="Center" />

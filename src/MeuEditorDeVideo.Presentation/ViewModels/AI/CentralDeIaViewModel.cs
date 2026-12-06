@@ -68,7 +68,7 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
         Jobs = new TarefasViewModel(servico, this);
         Library = new BibliotecaViewModel(servico, this);
         Settings = new ConfiguracoesIaViewModel(servico, this);
-        Sections = [Overview, Providers, Catalog, Comparer, Simulator, History, Jobs, Library, Settings];
+        Sections = [Overview, Library, Providers, Catalog, Comparer, Simulator, History, Jobs, Settings];
         SelectedSection = Overview;
         Refresh();
     }
