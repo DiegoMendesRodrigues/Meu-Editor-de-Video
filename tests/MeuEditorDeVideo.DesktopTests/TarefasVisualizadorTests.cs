@@ -106,7 +106,13 @@ public class TarefasVisualizadorTests
                     Assert.Contains("Biblioteca de resultados das IAs", texts);
                     Assert.Contains("Vídeo Exemplo 1 - Provedor Alfa (fictício) - Vídeo - runware-6a7768eb.mp4", texts);
                     Assert.Contains("Visualizador de testes", texts);
-                    Assert.Equal(["1  Todos os tipos", "1  Vídeo", "0  Áudio", "0  Imagem", "0  GIF animado"], page.Library.KindOptions.Select(o => o.ToString()));
+                    Assert.Equal(["(1) Todos os tipos", "(1) Vídeo", "(0) Áudio", "(0) Imagem", "(0) GIF animado"], page.Library.KindOptions.Select(o => o.ToString()));
+                    // "(quantidade)": 2 pt menor que o nome e azul escuro
+                    var combo = window.GetVisualDescendants().OfType<ComboBox>().First(c => AutomationProperties.GetName(c) == "Filtrar a biblioteca por tipo");
+                    var count = combo.GetVisualDescendants().OfType<TextBlock>().First(x => x.Text == "(1)");
+                    var name = combo.GetVisualDescendants().OfType<TextBlock>().First(x => x.Text == "Todos os tipos");
+                    Assert.Equal(name.FontSize - 2, count.FontSize);
+                    Assert.NotNull(count.Foreground);
                     ButtonNamed(window, "Excluir da biblioteca");
                     Assert.True(ButtonNamed(window, "Inserir o resultado na linha da biblioteca").IsEnabled);
                     Assert.True(ButtonNamed(window, "Inserir o resultado na linha do tempo").IsEnabled);

@@ -10,8 +10,11 @@ namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
 /// <summary>Opção do filtro de tipo de resultado da biblioteca; <paramref name="Kind"/> nulo = todos.</summary>
 public sealed record FiltroTipo(string? Kind, string Name, int Count = 0)
 {
-    /// <summary>"quantidade nome": a quantidade fica à esquerda de cada tipo.</summary>
-    public override string ToString() => $"{Count}  {Name}";
+    /// <summary>"(quantidade)": mostrada à esquerda do nome, menor e em azul escuro.</summary>
+    public string CountText => $"({Count})";
+
+    /// <summary>Texto lido por leitores de tela: "(quantidade) nome".</summary>
+    public override string ToString() => $"{CountText} {Name}";
 }
 
 /// <summary>Linha da biblioteca: data e hora, "modelo - provedor - tipo - nome do arquivo recebido".</summary>

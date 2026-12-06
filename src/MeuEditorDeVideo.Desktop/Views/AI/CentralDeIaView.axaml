@@ -12,6 +12,20 @@
              AutomationProperties.Name="Central de IAs Remotas e na Nuvem"
              Background="{DynamicResource Med.Background}"
              Foreground="{DynamicResource Med.Text}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <Color x:Key="Med.CountBlueColor">#1B4F9C</Color>
+                    <SolidColorBrush x:Key="Med.CountBlue" Color="#1B4F9C" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <Color x:Key="Med.CountBlueColor">#6FA8FF</Color>
+                    <SolidColorBrush x:Key="Med.CountBlue" Color="#6FA8FF" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
     <UserControl.Styles>
         <Style Selector="Border.ia-card">
             <Setter Property="Background" Value="{DynamicResource Med.Panel}" />
@@ -624,7 +638,17 @@
                         <TextBlock Text="Provedor" VerticalAlignment="Center" Margin="8,0,0,0" />
                         <ComboBox ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider}" MinWidth="170" AutomationProperties.Name="Filtrar a biblioteca por provedor" />
                         <TextBlock Text="Tipo" VerticalAlignment="Center" Margin="8,0,0,0" />
-                        <ComboBox ItemsSource="{Binding KindOptions}" SelectedItem="{Binding SelectedKind}" MinWidth="140" AutomationProperties.Name="Filtrar a biblioteca por tipo" />
+                        <ComboBox ItemsSource="{Binding KindOptions}" SelectedItem="{Binding SelectedKind}" MinWidth="160" AutomationProperties.Name="Filtrar a biblioteca por tipo">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="ai:FiltroTipo">
+                                    <StackPanel Orientation="Horizontal" Spacing="5">
+                                        <TextBlock Text="{Binding CountText}" FontSize="{Binding $parent[ComboBox].FontSize, Converter={x:Static conv:FontSizeMinus.Two}}"
+                                                   Foreground="{DynamicResource Med.CountBlue}" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                     </StackPanel>
                     <StackPanel Grid.Row="2" Spacing="5">
                         <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" IsVisible="{Binding Empty, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
