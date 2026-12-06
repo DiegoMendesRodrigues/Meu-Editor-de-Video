@@ -491,8 +491,8 @@
                                 <Button Content="Atualizar" Command="{Binding RefreshJobsCommand}" Padding="10,3" AutomationProperties.Name="Atualizar tarefas" />
                             </StackPanel>
                         </Grid>
-                        <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
-                        <TextBlock Text="{Binding Message}" Classes="ia-wrap" AutomationProperties.Name="Mensagem das tarefas" />
+                        <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" IsVisible="{Binding Empty, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <TextBlock Text="{Binding Message}" Classes="ia-wrap" AutomationProperties.Name="Mensagem das tarefas" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                         <ItemsControl ItemsSource="{Binding Items}" AutomationProperties.Name="Tarefas">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="ai:TarefaViewModel">
