@@ -6,6 +6,7 @@
              xmlns:v="using:MeuEditorDeVideo.Desktop.Views"
              xmlns:vai="using:MeuEditorDeVideo.Desktop.Views.AI"
              xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
+             xmlns:conv="using:MeuEditorDeVideo.Desktop.Converters"
              xmlns:tl="using:MeuEditorDeVideo.Presentation.ViewModels.Timeline"
              x:DataType="ai:CentralDeIaViewModel"
              AutomationProperties.Name="Central de IAs Remotas e na Nuvem"
@@ -635,12 +636,20 @@
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="ai:BibliotecaItemViewModel">
                                     <Border Classes="ia-card" Margin="0,0,0,6" Padding="10">
-                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
-                                            <StackPanel VerticalAlignment="Center" Spacing="2">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+                                            <Border Width="96" Height="72" CornerRadius="4" ClipToBounds="True" VerticalAlignment="Center" Background="{DynamicResource Med.MonitorBackground}"
+                                                    AutomationProperties.Name="Miniatura do resultado">
+                                                <Grid>
+                                                    <Image Source="{Binding Thumbnail, Converter={x:Static conv:BgraBitmaps.Instance}}" Stretch="UniformToFill" IsVisible="{Binding HasThumbnail}" />
+                                                    <TextBlock Classes="med-icon" Text="{Binding FallbackGlyph}" FontSize="26" Foreground="{DynamicResource Med.TextMuted}"
+                                                               HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasThumbnail}" />
+                                                </Grid>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
                                                 <TextBlock Text="{Binding WhenText}" Classes="med-muted" FontSize="11" AutomationProperties.Name="Data e hora do resultado" />
                                                 <TextBlock Text="{Binding LeftText}" TextWrapping="Wrap" />
                                             </StackPanel>
-                                            <StackPanel Grid.Column="1" Spacing="3" Width="220" VerticalAlignment="Center">
+                                            <StackPanel Grid.Column="2" Spacing="3" Width="220" VerticalAlignment="Center">
                                                 <Button Content="Excluir" Padding="10,1" MinHeight="26" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                                         Command="{Binding $parent[ItemsControl].((ai:BibliotecaViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}"
                                                         AutomationProperties.Name="Excluir da biblioteca" />

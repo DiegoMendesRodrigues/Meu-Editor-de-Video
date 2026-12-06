@@ -109,6 +109,7 @@ public sealed class CentralDeIaServico
     private readonly EditorTimelineAccessor? _timeline;
     private readonly MeuEditorDeVideo.Application.Projects.IProjectService? _projects;
     private readonly ResultLibrary? _library;
+    private readonly MeuEditorDeVideo.Core.Media.IThumbnailProvider? _thumbnails;
     private readonly HashSet<Guid> _autoTried = [];
     private readonly string? _resultsRoot;
     private readonly TimeSpan _pollInterval;
@@ -118,8 +119,10 @@ public sealed class CentralDeIaServico
         ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null,
         ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null,
         GeneratedMediaImporter? importer = null, EditorTimelineAccessor? timeline = null, string? resultsRoot = null, TimeSpan? pollInterval = null,
-        MeuEditorDeVideo.Application.Projects.IProjectService? projects = null, ResultLibrary? library = null)
+        MeuEditorDeVideo.Application.Projects.IProjectService? projects = null, ResultLibrary? library = null,
+        MeuEditorDeVideo.Core.Media.IThumbnailProvider? thumbnails = null)
     {
+        _thumbnails = thumbnails;
         _projects = projects;
         _library = library;
         _pollInterval = pollInterval ?? TimeSpan.FromSeconds(10);
@@ -767,6 +770,26 @@ public sealed class CentralDeIaServico
     /// <summary>Resultados da biblioteca no intervalo (inclusive), do provedor e do tipo escolhidos (nulos = todos).</summary>
     public IReadOnlyList<LibraryEntry> LibraryEntries(DateTimeOffset from, DateTimeOffset to, string? providerId, string? kind) =>
         _library is null ? [] : [.. _library.Entries().Where(e => e.At >= from && e.At < to && (providerId is null || e.ProviderId == providerId) && (kind is null || e.Kind == kind))];
+
+    /// <summary>
+    /// Miniatura do resultado (primeiro quadro do vídeo ou a própria imagem), com cache em disco. Áudio e arquivo que não abre ficam sem miniatura (nulo).
+    /// </summary>
+    public async Task<MeuEditorDeVideo.Core.Media.BgraImage?> LibraryThumbnailAsync(LibraryEntry entry, int maxWidth, CancellationToken ct = default)
+    {
+        if (_library is null || _thumbnails is null || !Enum.TryParse<MediaKind>(entry.Kind, out var kind) || kind == MediaKind.Audio) return null;
+        try
+        {
+            var path = _library.FullPath(entry);
+            var info = new FileInfo(path);
+            if (!info.Exists) return null;
+            var asset = new MediaAsset { Id = entry.Id, Kind = kind, Name = entry.ApiName, OriginalPath = path, FileSize = info.Length, LastWriteUtc = info.LastWriteTimeUtc };
+            return await _thumbnails.GetThumbnailAsync(asset, path, MediaTime.Zero, maxWidth, ct);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or MeuEditorDeVideo.Core.Errors.MedException)
+        {
+            return null;
+        }
+    }
 
     /// <summary>Exclui o resultado da biblioteca (o arquivo é apagado do disco), depois de confirmar.</summary>
     public string RemoveLibraryEntry(Guid id)

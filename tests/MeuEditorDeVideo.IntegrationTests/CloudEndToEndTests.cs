@@ -10,6 +10,7 @@ using MeuEditorDeVideo.CloudAIEngine.Catalog;
 using MeuEditorDeVideo.CloudAIEngine.Providers;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Domain.Editing;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
@@ -61,7 +62,7 @@ public sealed class CloudEndToEndTests : IDisposable
         var service = new CentralDeIaServico(
             fonte, _app.Get<ISettingsService>(), dialogs.Proxy, secrets, _app.Get<ICloudUsageStore>(), _app.Get<ICloudJobStore>(), clock: null,
             importer: new GeneratedMediaImporter(_app.Get<IMediaImportService>()), timeline: null,
-            resultsRoot: Path.Combine(_app.Paths.LocalData, "nuvem", "resultados"), projects: Projects, library: library);
+            resultsRoot: Path.Combine(_app.Paths.LocalData, "nuvem", "resultados"), projects: Projects, library: library, thumbnails: _app.Get<IThumbnailProvider>());
         return (service, server, dialogs);
     }
 
@@ -113,6 +114,11 @@ public sealed class CloudEndToEndTests : IDisposable
         Assert.Single(library.Entries());
         Assert.Single(Projects.Current!.Project.Media);
         Assert.Single(Projects.Current.Project.MainSequence.Tracks.SelectMany(t => t.Clips));
+
+        // miniatura da lista da Biblioteca: o próprio quadro da imagem (ffmpeg de verdade), com a largura pedida no máximo
+        var thumb = await service.LibraryThumbnailAsync(entry, 160);
+        Assert.NotNull(thumb);
+        Assert.InRange(thumb!.Width, 1, 160);
 
         // um único download e um único arquivo no disco (o projeto aponta para o arquivo da biblioteca, não faz cópia)
         Assert.Equal(1, server.Requests.Count(r => r.Host == "tempfile.aiquickdraw.com"));

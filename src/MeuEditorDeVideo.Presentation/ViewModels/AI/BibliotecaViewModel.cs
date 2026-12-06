@@ -14,9 +14,28 @@ public sealed record FiltroTipo(string? Kind, string Name)
 }
 
 /// <summary>Linha da biblioteca: data e hora, "modelo - provedor - tipo - nome do arquivo recebido".</summary>
-public sealed class BibliotecaItemViewModel(LibraryEntry entry)
+public sealed partial class BibliotecaItemViewModel(LibraryEntry entry) : ObservableObject
 {
     public LibraryEntry Entry { get; } = entry;
+
+    /// <summary>Miniatura do que está guardado (vazia para áudio e até a leitura terminar).</summary>
+    [ObservableProperty]
+    public partial MeuEditorDeVideo.Core.Media.BgraImage? Thumbnail { get; set; }
+
+    /// <summary>Áudio não tem imagem: a lista mostra um ícone no lugar.</summary>
+    public bool IsAudio => Entry.Kind == nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio);
+
+    public bool HasThumbnail => Thumbnail is not null;
+
+    /// <summary>Ícone mostrado enquanto não há miniatura: nota musical (áudio), câmera (vídeo e GIF animado) ou imagem.</summary>
+    public string FallbackGlyph => Entry.Kind switch
+    {
+        nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio) => "",
+        nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video) or nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif) => "",
+        _ => "",
+    };
+
+    partial void OnThumbnailChanged(MeuEditorDeVideo.Core.Media.BgraImage? value) => OnPropertyChanged(nameof(HasThumbnail));
 
     public string WhenText => Entry.At.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
 
@@ -101,7 +120,12 @@ public sealed partial class BibliotecaViewModel : SecaoCentralDeIaViewModel
             var offset = DateTimeOffset.Now.Offset;
             var entries = Servico.LibraryEntries(new DateTimeOffset(from.Date, offset), new DateTimeOffset(to, offset), SelectedProvider?.Id, SelectedKind?.Kind);
             Items.Clear();
-            foreach (var e in entries) Items.Add(new BibliotecaItemViewModel(e));
+            foreach (var e in entries)
+            {
+                var item = new BibliotecaItemViewModel(e);
+                Items.Add(item);
+                _ = LoadThumbnailAsync(item);
+            }
             Empty = Items.Count == 0 ? Translator.T("Nenhum resultado na biblioteca neste período.") : "";
         }
         finally
@@ -109,6 +133,18 @@ public sealed partial class BibliotecaViewModel : SecaoCentralDeIaViewModel
             _loading = false;
         }
         OnPropertyChanged(nameof(CanInsert));
+    }
+
+    private async Task LoadThumbnailAsync(BibliotecaItemViewModel item)
+    {
+        try
+        {
+            item.Thumbnail = await Servico.LibraryThumbnailAsync(item.Entry, 160);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            // sem miniatura: o ícone do tipo continua no lugar
+        }
     }
 
     [RelayCommand]
