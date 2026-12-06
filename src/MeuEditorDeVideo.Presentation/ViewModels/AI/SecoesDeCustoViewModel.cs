@@ -172,8 +172,6 @@ public sealed partial class HistoricoViewModel : SecaoCentralDeIaViewModel
     [ObservableProperty]
     public partial string Empty { get; set; } = "";
 
-    public string Note => "Valores estimados antes do envio e, quando o provedor informa, reportados depois. Não incluem o seu conteúdo.";
-
     public override void Refresh()
     {
         if (_loading) return;

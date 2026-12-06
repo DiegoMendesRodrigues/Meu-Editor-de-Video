@@ -445,7 +445,7 @@
         <!-- ============ Histórico de consumo ============ -->
         <DataTemplate DataType="ai:HistoricoViewModel">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:HistoricoViewModel">
+                <StackPanel Spacing="5" Margin="0,12,12,12" x:DataType="ai:HistoricoViewModel">
                     <TextBlock Text="Histórico de consumo" Classes="ia-title" />
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <TextBlock Text="De" VerticalAlignment="Center" />
@@ -458,8 +458,7 @@
                     <TextBlock Classes="ia-wrap" AutomationProperties.Name="Total do período">
                         <Run Text="Total do período:" FontWeight="SemiBold" /> <Run Text="{Binding MonthTotal}" />
                     </TextBlock>
-                    <TextBlock Text="{Binding Note}" Classes="ia-wrap med-muted" FontSize="11" />
-                    <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
+                    <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" IsVisible="{Binding Empty, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                     <ItemsControl ItemsSource="{Binding Totals}" AutomationProperties.Name="Total por provedor">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:TotalPorProvedor">
