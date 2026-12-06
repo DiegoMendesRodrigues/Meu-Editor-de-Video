@@ -42,9 +42,13 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
     public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "cdn.wavespeed.ai",
-        // Distribuição CloudFront em que a WaveSpeedAI entregou um vídeo gerado (visto numa tarefa real do Seedance 2.0 Mini).
-        "d2h7xmz5gqybh9.cloudfront.net",
     };
+
+    /// <summary>
+    /// A WaveSpeedAI entrega os arquivos por distribuições CloudFront cujo nome muda (decisão do usuário: liberar o domínio
+    /// <c>cloudfront.net</c> inteiro, só HTTPS na porta padrão, sem a chave de API). Qualquer conta da Amazon cria um endereço desses.
+    /// </summary>
+    private const string ResultCdnSuffix = ".cloudfront.net";
 
     private const long MaxUploadBytes = 30L * 1024 * 1024;
 
@@ -268,9 +272,12 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
         Directory.CreateDirectory(destinationDirectory);
         var destination = Path.Combine(destinationDirectory, "wavespeed-" + SafeFileStem(providerTaskId) + extension);
         // Sem credencial: a chave só vai ao host fixo da API.
+        var hosts = url.Host.EndsWith(ResultCdnSuffix, StringComparison.OrdinalIgnoreCase) && url.Host.Length > ResultCdnSuffix.Length
+            ? new HashSet<string>(AllowedDownloadHosts, StringComparer.OrdinalIgnoreCase) { url.Host }
+            : AllowedDownloadHosts;
         try
         {
-            var size = await CloudHttpClient.DownloadAsync(_handler is null ? null : new NonDisposingHandler(_handler), url, AllowedDownloadHosts, destination, MaxResultBytes, _options, cancellationToken).ConfigureAwait(false);
+            var size = await CloudHttpClient.DownloadAsync(_handler is null ? null : new NonDisposingHandler(_handler), url, hosts, destination, MaxResultBytes, _options, cancellationToken).ConfigureAwait(false);
             return new ProviderResult(destination, mediaType, size);
         }
         catch (CloudProviderException ex) when (ex.Code == CloudErrorCodes.HostNotAllowed)

@@ -455,10 +455,25 @@ public sealed class WaveSpeedProviderTests : IDisposable
         Assert.Null(download.Header("Authorization"));
     }
 
+    [Fact]
+    public async Task Download_aceita_qualquer_distribuicao_cloudfront_sem_enviar_a_chave()
+    {
+        var handler = new FakeHandler(r => r.Uri.Host == "api.wavespeed.ai"
+            ? FakeHandler.Json(200, Done("""["https://d2h7xmz5gqybh9.cloudfront.net/outputs/video.mp4"]"""))
+            : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([0, 0, 0, 24]) });
+        var result = await Provider(handler).DownloadResultAsync("pred_2", Path.Combine(_paths.Root, "saida"), default);
+
+        Assert.Equal("video/mp4", result.DeclaredMediaType);
+        Assert.Null(handler.Requests.Single(r => r.Uri.Host == "d2h7xmz5gqybh9.cloudfront.net").Header("Authorization"));
+    }
+
     [Theory]
     [InlineData("""["https://evil.example/r/img.png"]""")]
     [InlineData("""["http://cdn.wavespeed.ai/outputs/img.png"]""")]
     [InlineData("""["https://cdn.wavespeed.ai.evil.example/img.png"]""")]
+    [InlineData("""["https://cloudfront.net.evil.example/img.png"]""")]
+    [InlineData("""["https://cloudfront.net/img.png"]""")]
+    [InlineData("""["http://d2h7xmz5gqybh9.cloudfront.net/img.png"]""")]
     [InlineData("""["https://cdn.wavespeed.ai:8443/img.png"]""")]
     [InlineData("""["https://api.wavespeed.ai/api/v3/balance"]""")]
     public async Task Download_de_host_fora_da_lista_fixa_e_recusado(string outputs)
