@@ -124,4 +124,48 @@ public class TarefasVisualizadorTests
             if (Directory.Exists(root)) Directory.Delete(root, true);
         }
     }
+
+    [Fact]
+    public void Tarefas_e_Biblioteca_mostram_a_mesma_linha_de_tarefas()
+    {
+        using var fixture = new TimelineFixture();
+        Ui.Run(() =>
+        {
+            var settings = new DialogsFakes.MemorySettings(new AppSettings());
+            var servico = new CentralDeIaServico(new CentralDeIaFonteDeTeste(), settings, new FakeDialogService(), projects: fixture.Projects);
+            var page = new CentralDeIaViewModel(servico, new NoNavigation(), fixture.Services);
+            var window = new Window { Width = 1600, Height = 950, Content = new CentralDeIaView { DataContext = page } };
+            page.OnNavigatedTo();
+            var viewer = page.Jobs.Viewer!;
+            Assert.Same(viewer, page.Library.Viewer);
+            window.Show();
+            page.Show(page.Library);
+            Dispatcher.UIThread.RunJobs();
+            var id = Guid.NewGuid();
+            viewer.Timeline.Execute(new MeuEditorDeVideo.Domain.Editing.AddMediaAssetsCommand([new MeuEditorDeVideo.Domain.Model.MediaAsset
+            {
+                Id = id, Kind = MeuEditorDeVideo.Domain.Model.MediaKind.Video, Name = "gerado.mp4", OriginalPath = "C:/Videos/gerado.mp4",
+                Duration = MeuEditorDeVideo.Domain.Time.MediaTime.FromSeconds(6), Width = 1280, Height = 720, FrameRate = MeuEditorDeVideo.Domain.Time.FrameRate.Fps30,
+            }]));
+            var seq = viewer.Timeline.Sequence!;
+            var video = seq.Tracks.First(x => x.Kind == MeuEditorDeVideo.Domain.Model.TrackKind.Video);
+            viewer.Timeline.Execute(new MeuEditorDeVideo.Domain.Editing.AddMediaToTimelineCommand(seq.Id, id, video.Id, null, MeuEditorDeVideo.Domain.Time.MediaTime.Zero, MeuEditorDeVideo.Domain.Time.MediaTime.FromSeconds(6)));
+            Dispatcher.UIThread.RunJobs();
+            try
+            {
+                Ui.Capture(window, "linha-tarefas-na-aba-biblioteca-antes");
+                page.Show(page.Jobs);
+                Dispatcher.UIThread.RunJobs();
+                Ui.Capture(window, "linha-tarefas-na-aba-tarefas");
+                page.Show(page.Library);
+                Dispatcher.UIThread.RunJobs();
+                Ui.Capture(window, "linha-tarefas-na-aba-biblioteca");
+            }
+            finally
+            {
+                page.OnNavigatedFrom();
+                window.Close();
+            }
+        });
+    }
 }
