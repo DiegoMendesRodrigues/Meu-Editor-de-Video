@@ -81,7 +81,7 @@ public sealed class CloudEndToEndTests : IDisposable
         Directory.CreateDirectory(_app.ProjectsDir);
         await Projects.CreateAsync(new NewProjectRequest("Biblioteca", _app.ProjectsDir, new ProjectSettings { Width = 640, Height = 360, FrameRate = FrameRate.Fps25 }, StorageMode.Linked));
         var library = new ResultLibrary(() => Path.Combine(_app.Root, "projetos-biblioteca"));
-        var (service, _, _) = Build(library: library);
+        var (service, server, _) = Build(library: library);
         service.EnsureLibraryFolders();
         Assert.True(Directory.Exists(Path.Combine(library.Root, "Kie ai")));
         await EnableAsync(service);
@@ -113,6 +113,11 @@ public sealed class CloudEndToEndTests : IDisposable
         Assert.Single(library.Entries());
         Assert.Single(Projects.Current!.Project.Media);
         Assert.Single(Projects.Current.Project.MainSequence.Tracks.SelectMany(t => t.Clips));
+
+        // um único download e um único arquivo no disco (o projeto aponta para o arquivo da biblioteca, não faz cópia)
+        Assert.Equal(1, server.Requests.Count(r => r.Host == "tempfile.aiquickdraw.com"));
+        Assert.Single(Directory.EnumerateFiles(library.Root, "*.png", SearchOption.AllDirectories));
+        Assert.Equal(library.FullPath(entry), Projects.Current.Project.Media[0].OriginalPath);
     }
 
     [FFmpegFact]

@@ -616,6 +616,7 @@ public sealed class CentralDeIaServico
 
     private async Task<(string Path, string Folder)> EnsureResultFileCoreAsync(AiJobRecord job, CancellationToken ct)
     {
+        job = _manager.Jobs.FirstOrDefault(j => j.Id == job.Id) ?? job; // o registro mais novo: o arquivo pode ter sido baixado enquanto este pedido esperava
         var providerName = Catalog.Providers.FirstOrDefault(p => p.Id == job.ProviderId)?.Name ?? job.ProviderId ?? "";
         // 1) já está guardado: na biblioteca (pasta do provedor) ou, nas tarefas antigas, na pasta de resultados
         if (job.ResultFileName is { Length: > 0 } known && Path.GetFileName(known) == known)
