@@ -56,6 +56,9 @@ public sealed record UsoRegistro(DateTimeOffset At, string ProviderName, string 
 
     public string Kind => Reported is not null ? "Reportado" : "Estimado";
 
+    /// <summary>Data e hora (locais) em que a tarefa foi realizada, no formato do idioma do sistema.</summary>
+    public string WhenText => At.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
+
     /// <summary>Lado esquerdo da linha: "modelo - provedor - tipo do resultado - nome do arquivo" (sem as partes que não existem).</summary>
     public string LeftText => string.Join(" - ", new[] { ModelName, ProviderName, ResultType, FileName }.Where(s => !string.IsNullOrWhiteSpace(s)));
 
