@@ -74,7 +74,7 @@ public sealed class VisualizadorDeTestesTests(IntegrationMedia media) : IDisposa
         Assert.False(viewer.Preview.HasContent);
 
         var first = await viewer.AddAsync(job, file, folder);
-        Assert.Contains("resultado.mp4", first);
+        Assert.Equal("", first);
         Assert.True(viewer.Preview.HasContent);
         Assert.NotEmpty(viewer.Timeline.Tracks);
         var clips = viewer.Timeline.Sequence!.Tracks.SelectMany(t => t.Clips).ToList();

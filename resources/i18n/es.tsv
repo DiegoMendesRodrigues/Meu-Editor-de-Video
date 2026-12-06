@@ -2998,7 +2998,6 @@ a4c77554	Limpiar tareas completadas
 db93ac5e	Limpiar con fallos
 641cd98f	Limpiar tareas con fallos
 05af6c40	¿Quitar del historial todas las tareas que fallaron? El registro de consumo se conserva.
-c033127d	"{0}" se colocó en la línea de tareas. Use los controles del visor para ver y escuchar.
 3fdc940f	Avanzar un fotograma
 6b7f0da9	Imagen del visor
 9c2bb905	Insertar en la línea de tareas
@@ -3019,3 +3018,4 @@ c70b13d1	No se pudo colocar en la línea de tareas.
 c8ad3f99	Visor de pruebas
 dbf68a3a	Retroceder un fotograma
 d9bbe092	Volumen del visor
+08db3ed3	Medio insertado en la línea de tiempo, al final de la secuencia. Use Deshacer en el editor para revertirlo.

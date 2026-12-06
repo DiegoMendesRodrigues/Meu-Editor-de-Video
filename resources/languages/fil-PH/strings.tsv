@@ -3538,7 +3538,6 @@ a4c77554	Linisin ang mga natapos na gawain
 db93ac5e	Linisin ang pumalya
 641cd98f	Linisin ang mga gawaing pumalya
 05af6c40	Alisin sa kasaysayan ang lahat ng gawaing pumalya? Itatago ang talaan ng konsumo.
-c033127d	Nailagay ang "{0}" sa linya ng mga gawain. Gamitin ang mga kontrol ng viewer para manood at making.
 3fdc940f	Isulong nang isang frame
 6b7f0da9	Larawan ng viewer
 9c2bb905	Ipasok sa linya ng mga gawain
@@ -3559,3 +3558,4 @@ c70b13d1	Hindi mailagay sa linya ng mga gawain.
 c8ad3f99	Viewer ng pagsubok
 dbf68a3a	Umatras nang isang frame
 d9bbe092	Lakas ng tunog ng viewer
+08db3ed3	Naipasok ang midya sa timeline, sa dulo ng sequence. Gamitin ang Undo sa editor para ibalik.

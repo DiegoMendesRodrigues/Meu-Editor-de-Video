@@ -3233,7 +3233,6 @@ a4c77554	Abgeschlossene Aufgaben entfernen
 db93ac5e	Fehlgeschlagene entfernen
 641cd98f	Fehlgeschlagene Aufgaben entfernen
 05af6c40	Alle fehlgeschlagenen Aufgaben aus dem Verlauf entfernen? Das Verbrauchsprotokoll bleibt erhalten.
-c033127d	"{0}" wurde in die Aufgabenzeile gelegt. Nutzen Sie die Steuerung des Viewers zum Ansehen und Anhören.
 3fdc940f	Ein Bild vorwärts
 6b7f0da9	Viewer-Bild
 9c2bb905	In Aufgabenzeile einfügen
@@ -3254,3 +3253,4 @@ c70b13d1	Konnte nicht in die Aufgabenzeile gelegt werden.
 c8ad3f99	Test-Viewer
 dbf68a3a	Ein Bild zurück
 d9bbe092	Lautstärke des Viewers
+08db3ed3	Medium am Ende der Sequenz in die Zeitleiste eingefügt. Mit „Rückgängig“ im Editor lässt es sich zurücknehmen.

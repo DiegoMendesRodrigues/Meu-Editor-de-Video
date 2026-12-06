@@ -40,7 +40,7 @@ public class TarefasVisualizadorTests
                 CreatedAt = now, UpdatedAt = now, ProviderTaskId = "t1", EstimatedCost = 0.0026m, ResultFileName = "farol-ao-amanhecer.mp4", ResultMediaKind = "Video",
             }]);
             var settings = new DialogsFakes.MemorySettings(new AppSettings { CloudAi = new CloudAiSettings { Enabled = true, EnabledProviders = ["prov-alfa"] } });
-            var servico = new CentralDeIaServico(new CentralDeIaFonteDeTeste(), settings, new FakeDialogService(), jobs: jobs);
+            var servico = new CentralDeIaServico(new CentralDeIaFonteDeTeste(), settings, new FakeDialogService(), jobs: jobs, projects: fixture.Projects);
             var page = new CentralDeIaViewModel(servico, new NoNavigation(), fixture.Services);
             var window = new Window { Width = 1600, Height = 950, Content = new CentralDeIaView { DataContext = page } };
             page.OnNavigatedTo();
@@ -65,7 +65,7 @@ public class TarefasVisualizadorTests
                 var yTempo = tempo.TranslatePoint(new Point(0, 0), window)!.Value.Y;
                 Assert.True(yExcluir < yTarefas && yTarefas < yTempo); // ordem de cima para baixo
                 Assert.True(tarefas.IsEnabled);
-                Assert.False(tempo.IsEnabled); // com o projeto do editor fora da página, não há onde inserir
+                Assert.True(tempo.IsEnabled);
                 Ui.Capture(window, "tarefas-visualizador");
             }
             finally

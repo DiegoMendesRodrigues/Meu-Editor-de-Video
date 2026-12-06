@@ -97,6 +97,7 @@ public sealed class CentralDeIaServico
     private bool _resumed;
     private readonly GeneratedMediaImporter? _importer;
     private readonly EditorTimelineAccessor? _timeline;
+    private readonly MeuEditorDeVideo.Application.Projects.IProjectService? _projects;
     private readonly string? _resultsRoot;
     private readonly TimeSpan _pollInterval;
     private bool _polling;
@@ -104,8 +105,10 @@ public sealed class CentralDeIaServico
     public CentralDeIaServico(
         ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null,
         ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null,
-        GeneratedMediaImporter? importer = null, EditorTimelineAccessor? timeline = null, string? resultsRoot = null, TimeSpan? pollInterval = null)
+        GeneratedMediaImporter? importer = null, EditorTimelineAccessor? timeline = null, string? resultsRoot = null, TimeSpan? pollInterval = null,
+        MeuEditorDeVideo.Application.Projects.IProjectService? projects = null)
     {
+        _projects = projects;
         _pollInterval = pollInterval ?? TimeSpan.FromSeconds(10);
         _importer = importer;
         _timeline = timeline;
@@ -338,7 +341,7 @@ public sealed class CentralDeIaServico
     /// </summary>
     public IReadOnlyList<ItemDaBiblioteca> ProjectMediaFor(CloudEndpointParameter parameter)
     {
-        var media = _timeline?.Current?.Project?.Media;
+        var media = (_projects?.Current?.Project ?? _timeline?.Current?.Project)?.Media;
         if (media is null) return [];
         static string? KindOf(MediaKind kind) => kind switch { MediaKind.Video => "video", MediaKind.Audio => "audio", MediaKind.Image => "image", _ => null };
         return [.. media
@@ -513,7 +516,7 @@ public sealed class CentralDeIaServico
     // ------------------------------------------------------------ resultado: biblioteca e linha do tempo
 
     /// <summary>Há uma linha do tempo aberta para receber a mídia gerada?</summary>
-    public bool CanInsert => _timeline?.Current is not null;
+    public bool CanInsert => _projects?.Current is not null || _timeline?.Current is not null;
 
     /// <summary>Pasta onde ficam os arquivos baixados de uma tarefa.</summary>
     private string ResultFolder(AiJobRecord job) => Path.Combine(_resultsRoot!, job.Id.ToString("N"));
@@ -584,7 +587,7 @@ public sealed class CentralDeIaServico
     {
         var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
         if (job is null) return "A tarefa ainda não foi concluída.";
-        if (_timeline?.Current is null) return "Abra um projeto no editor para inserir na linha do tempo.";
+        if (!CanInsert) return "Abra um projeto no editor para inserir na linha do tempo.";
         if (job.ResultAssetId is null)
         {
             var imported = await ImportResultAsync(jobId, ct);
@@ -618,6 +621,21 @@ public sealed class CentralDeIaServico
     {
         var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
         if (job?.ResultAssetId is null || !Guid.TryParse(job.ResultAssetId, out var assetId)) return "Importe o resultado para a biblioteca antes de inserir.";
+        if (_projects?.Current is { } session)
+        {
+            // Fora do editor não há cursor: a mídia entra no fim da sequência, por uma ação que o editor pode desfazer.
+            var sequence = session.Project.MainSequence;
+            var end = sequence.Tracks.SelectMany(t => t.Clips).Select(c => c.End).DefaultIfEmpty(MediaTime.Zero).Max();
+            try
+            {
+                _projects.Execute(new PlaceGeneratedMediaCommand(sequence.Id, assetId, end, MediaTime.FromSeconds(5)));
+                return "Mídia inserida na linha do tempo, no fim da sequência. Use Desfazer no editor para voltar atrás.";
+            }
+            catch (MeuEditorDeVideo.Domain.Editing.EditRejectedException)
+            {
+                return "Não foi possível inserir: confira se a trilha não está bloqueada.";
+            }
+        }
         if (_timeline?.Current is not { } timeline) return "Abra um projeto no editor para inserir na linha do tempo.";
         return timeline.Execute(new PlaceGeneratedMediaCommand(timeline.SequenceId, assetId, timeline.Playhead, MediaTime.FromSeconds(5)))
             ? "Mídia inserida na linha do tempo. Use Desfazer para voltar atrás."

@@ -3538,7 +3538,6 @@ a4c77554	Voltooide taken wissen
 db93ac5e	Mislukte wissen
 641cd98f	Mislukte taken wissen
 05af6c40	Alle mislukte taken uit de geschiedenis verwijderen? Het verbruiksregister blijft bewaard.
-c033127d	"{0}" is op de takenlijn geplaatst. Gebruik de bediening van de viewer om te kijken en te luisteren.
 3fdc940f	Een frame vooruit
 6b7f0da9	Beeld van de viewer
 9c2bb905	Invoegen in takenlijn
@@ -3559,3 +3558,4 @@ c70b13d1	Kon niet op de takenlijn worden geplaatst.
 c8ad3f99	Testviewer
 dbf68a3a	Een frame terug
 d9bbe092	Volume van de viewer
+08db3ed3	Media ingevoegd in de tijdlijn, aan het einde van de reeks. Gebruik Ongedaan maken in de editor om terug te draaien.

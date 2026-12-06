@@ -496,9 +496,9 @@
                         <ItemsControl ItemsSource="{Binding Items}" AutomationProperties.Name="Tarefas">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate x:DataType="ai:TarefaViewModel">
-                                    <Border Classes="ia-card" Margin="0,0,0,6">
+                                    <Border Classes="ia-card" Margin="0,0,0,6" Padding="10">
                                         <Grid ColumnDefinitions="*,Auto">
-                                            <StackPanel Spacing="2">
+                                            <StackPanel Spacing="0" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
                                                 <ContentControl Content="{Binding Badge}" />
                                                 <StackPanel Orientation="Horizontal" Spacing="6">
@@ -516,7 +516,7 @@
                                                            AutomationProperties.Name="Tipo e nome do arquivo gerado" />
                                                 <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
                                             </StackPanel>
-                                            <StackPanel Grid.Column="1" Spacing="4" Width="220" HorizontalAlignment="Right">
+                                            <StackPanel Grid.Column="1" Spacing="4" Width="220" HorizontalAlignment="Right" VerticalAlignment="Center">
                                                 <Grid ColumnDefinitions="*,*">
                                                     <Button Grid.Column="0" Content="Cancelar" IsEnabled="{Binding CanCancel}" Padding="10,3" Margin="0,0,2,0"
                                                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"

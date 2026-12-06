@@ -3538,7 +3538,6 @@ a4c77554	Bersihkan tugas selesai
 db93ac5e	Bersihkan yang gagal
 641cd98f	Bersihkan tugas yang gagal
 05af6c40	Hapus semua tugas yang gagal dari riwayat? Catatan penggunaan tetap disimpan.
-c033127d	"{0}" telah ditempatkan di garis tugas. Gunakan kontrol penampil untuk menonton dan mendengarkan.
 3fdc940f	Maju satu bingkai
 6b7f0da9	Gambar penampil
 9c2bb905	Sisipkan ke garis tugas
@@ -3559,3 +3558,4 @@ c70b13d1	Tidak dapat menempatkannya di garis tugas.
 c8ad3f99	Penampil uji
 dbf68a3a	Mundur satu bingkai
 d9bbe092	Volume penampil
+08db3ed3	Media disisipkan ke lini masa, di akhir urutan. Gunakan Urungkan di editor untuk membatalkan.

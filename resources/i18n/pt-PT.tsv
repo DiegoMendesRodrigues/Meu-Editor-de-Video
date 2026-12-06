@@ -1632,7 +1632,6 @@ a4c77554	Limpar tarefas concluídas
 db93ac5e	Limpar com falhas
 641cd98f	Limpar tarefas com falha
 05af6c40	Remover do histórico todas as tarefas que falharam? O registo de consumo é mantido.
-c033127d	"{0}" foi colocado na linha de tarefas. Use os controlos do visualizador para ver e ouvir.
 3fdc940f	Avançar um fotograma
 6b7f0da9	Imagem do visualizador
 9c2bb905	Inserir na linha de tarefas
@@ -1653,3 +1652,4 @@ c70b13d1	Não foi possível colocar na linha de tarefas.
 c8ad3f99	Visualizador de testes
 dbf68a3a	Recuar um fotograma
 d9bbe092	Volume do visualizador
+08db3ed3	Conteúdo multimédia inserido na linha de tempo, no fim da sequência. Use Anular no editor para reverter.

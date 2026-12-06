@@ -3536,7 +3536,6 @@ a4c77554	Cancella attività completate
 db93ac5e	Cancella con errori
 641cd98f	Cancella attività con errori
 05af6c40	Rimuovere dalla cronologia tutte le attività non riuscite? Il registro dei consumi viene mantenuto.
-c033127d	"{0}" è stato inserito nella linea delle attività. Usa i controlli del visualizzatore per guardare e ascoltare.
 3fdc940f	Avanti di un fotogramma
 6b7f0da9	Immagine del visualizzatore
 9c2bb905	Inserisci nella linea delle attività
@@ -3557,3 +3556,4 @@ c70b13d1	Impossibile inserirlo nella linea delle attività.
 c8ad3f99	Visualizzatore di test
 dbf68a3a	Indietro di un fotogramma
 d9bbe092	Volume del visualizzatore
+08db3ed3	Contenuto inserito nella timeline, alla fine della sequenza. Usa Annulla nell'editor per ripristinare.

@@ -3219,7 +3219,6 @@ a4c77554	Clear finished tasks
 db93ac5e	Clear failed
 641cd98f	Clear failed tasks
 05af6c40	Remove all failed tasks from the history? The usage record is kept.
-c033127d	"{0}" was placed on the task line. Use the viewer controls to watch and listen.
 3fdc940f	Step forward one frame
 6b7f0da9	Viewer image
 9c2bb905	Insert into task line
@@ -3240,3 +3239,4 @@ c70b13d1	Could not place it on the task line.
 c8ad3f99	Test viewer
 dbf68a3a	Step back one frame
 d9bbe092	Viewer volume
+08db3ed3	Media inserted into the timeline, at the end of the sequence. Use Undo in the editor to revert.

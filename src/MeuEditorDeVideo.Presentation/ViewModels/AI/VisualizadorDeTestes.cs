@@ -40,7 +40,7 @@ public sealed class VisualizadorDeTestes : IDisposable
 
     public PreviewViewModel Preview { get; }
 
-    /// <summary>Coloca o arquivo (já baixado e validado, dentro de <paramref name="folder"/>) no fim da linha de tarefas.</summary>
+    /// <summary>Coloca o arquivo (já baixado e validado, dentro de <paramref name="folder"/>) no fim da linha de tarefas. Devolve vazio quando deu certo.</summary>
     public async Task<string> AddAsync(AiJobRecord job, string path, string folder, CancellationToken ct = default)
     {
         var session = _projects.Current;
@@ -52,7 +52,7 @@ public sealed class VisualizadorDeTestes : IDisposable
         if (!Timeline.Execute(new PlaceGeneratedMediaCommand(Timeline.SequenceId, asset.Id, at, MediaTime.FromSeconds(5))))
             return "Não foi possível colocar na linha de tarefas.";
         Timeline.Playhead = at;
-        return Translator.F("\"{0}\" foi colocado na linha de tarefas. Use os controles do visualizador para ver e ouvir.", asset.Name);
+        return ""; // sem mensagem: o arquivo aparece no visualizador
     }
 
     public void Dispose()

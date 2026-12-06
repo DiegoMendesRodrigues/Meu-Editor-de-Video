@@ -3538,7 +3538,6 @@ a4c77554	Ryd afsluttede opgaver
 db93ac5e	Ryd mislykkede
 641cd98f	Ryd mislykkede opgaver
 05af6c40	Vil du fjerne alle mislykkede opgaver fra historikken? Forbrugsloggen beholdes.
-c033127d	"{0}" blev placeret på opgavelinjen. Brug seerens kontroller til at se og lytte.
 3fdc940f	Et billede frem
 6b7f0da9	Seerens billede
 9c2bb905	Indsæt på opgavelinjen
@@ -3559,3 +3558,4 @@ c70b13d1	Kunne ikke placeres på opgavelinjen.
 c8ad3f99	Testseer
 dbf68a3a	Et billede tilbage
 d9bbe092	Seerens lydstyrke
+08db3ed3	Medie indsat på tidslinjen, i slutningen af sekvensen. Brug Fortryd i editoren for at fortryde.

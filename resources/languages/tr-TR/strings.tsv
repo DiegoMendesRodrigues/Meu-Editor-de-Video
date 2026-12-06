@@ -3538,7 +3538,6 @@ a4c77554	Tamamlanan görevleri temizle
 db93ac5e	Başarısızları temizle
 641cd98f	Başarısız görevleri temizle
 05af6c40	Başarısız olan tüm görevler geçmişten kaldırılsın mı? Tüketim kaydı korunur.
-c033127d	"{0}" görev satırına yerleştirildi. İzlemek ve dinlemek için görüntüleyici denetimlerini kullanın.
 3fdc940f	Bir kare ileri
 6b7f0da9	Görüntüleyici görüntüsü
 9c2bb905	Görev satırına ekle
@@ -3559,3 +3558,4 @@ c70b13d1	Görev satırına yerleştirilemedi.
 c8ad3f99	Test görüntüleyicisi
 dbf68a3a	Bir kare geri
 d9bbe092	Görüntüleyici ses düzeyi
+08db3ed3	Medya, dizinin sonunda zaman çizelgesine eklendi. Geri almak için düzenleyicide Geri Al'ı kullanın.
