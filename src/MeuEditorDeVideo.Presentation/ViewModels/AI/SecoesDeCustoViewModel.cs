@@ -170,6 +170,9 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
 
     public string StatusText => CentralDeIaTexto.JobStatus(Job.Status);
 
+    /// <summary>Tarefa em execução: mostra o ícone girando ao lado do estado.</summary>
+    public bool IsRunning => Job.Status is AiJobStatus.Queued or AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Downloading or AiJobStatus.CancelRequested;
+
     public OrigemSelo Badge => OrigemSelo.Cloud(Provider);
 
     public string CostText => Job.ActualCost is { } a ? $"{CentralDeIaTexto.Money(a, Job.Currency)} (reportado)"

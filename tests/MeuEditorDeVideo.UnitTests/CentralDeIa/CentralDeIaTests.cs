@@ -73,7 +73,7 @@ public sealed class CentralDeIaTests
         public CentralDeIaServico Service { get; }
         public IDialogService DialogService { get; }
 
-        public Fixture(bool cloud = false, bool providerEnabled = false, bool key = false, bool secretStore = true, bool consent = true)
+        public Fixture(bool cloud = false, bool providerEnabled = false, bool key = false, bool secretStore = true, bool consent = true, TimeSpan? poll = null)
         {
             var cloudSettings = new CloudAiSettings { Enabled = cloud, EnabledProviders = providerEnabled ? ["prov-alfa", "prov-beta"] : [] };
             Settings = new MemorySettings(new AppSettings { CloudAi = cloudSettings });
@@ -82,7 +82,7 @@ public sealed class CentralDeIaTests
             DialogService = DispatchProxy.Create<IDialogService, DialogsProxy>();
             Dialogs = (DialogsProxy)(object)DialogService;
             Dialogs.Answer = consent;
-            Service = new CentralDeIaServico(Fonte, Settings, DialogService, Secrets);
+            Service = new CentralDeIaServico(Fonte, Settings, DialogService, Secrets, pollInterval: poll);
         }
 
         public AcessoInfo VideoAlfa => Service.Accesses.First(a => a.Access.Id == "acc-video-alfa");
@@ -158,6 +158,30 @@ public sealed class CentralDeIaTests
         Assert.Equal(f.Fonte.FakeProvider.Host, shown.DestinationHost);
         Assert.True(shown.SendsPrompt);
         Assert.NotNull(shown.Estimate?.Expected);
+    }
+
+    [Fact]
+    public async Task Com_tarefa_em_execucao_o_aplicativo_atualiza_sozinho_ate_ela_terminar()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true, poll: TimeSpan.FromMilliseconds(40));
+        var r = await f.Service.SendAsync(f.VideoAlfa, Fixture.Video(), "Gerar vídeo");
+        Assert.Equal(EnvioResultado.Enviado, r.Resultado);
+        Assert.True(f.Service.HasRunningJobs);
+
+        // ninguém chama "Atualizar": a consulta periódica leva a tarefa a "Concluída" e para sozinha
+        for (var i = 0; i < 100 && f.Service.HasRunningJobs; i++) await Task.Delay(40);
+
+        Assert.False(f.Service.HasRunningJobs);
+        Assert.Equal(AiJobStatus.Completed, Assert.Single(f.Service.Jobs).Status);
+    }
+
+    [Fact]
+    public void Tarefa_em_andamento_mostra_o_icone_de_execucao_e_a_concluida_nao()
+    {
+        var running = new TarefaViewModel(new AiJobRecord { Id = Guid.NewGuid(), ProviderId = "p", EndpointId = "e", ModelId = "m", CapabilityId = "c", Status = AiJobStatus.Running, CreatedAt = DateTimeOffset.Now, UpdatedAt = DateTimeOffset.Now }, new Fixture().Service);
+        var done = new TarefaViewModel(running.Job with { Status = AiJobStatus.Completed }, new Fixture().Service);
+        Assert.True(running.IsRunning);
+        Assert.False(done.IsRunning);
     }
 
     [Fact]

@@ -49,6 +49,16 @@
         <Style Selector="TextBlock.ia-wrap">
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
+        <!-- Ícone de tarefa em execução: um arco que gira. -->
+        <Style Selector="Path.ia-spin">
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Style.Animations>
+                <Animation Duration="0:0:1" IterationCount="INFINITE">
+                    <KeyFrame Cue="0%"><Setter Property="RotateTransform.Angle" Value="0" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="RotateTransform.Angle" Value="360" /></KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
     </UserControl.Styles>
 
     <UserControl.DataTemplates>
@@ -457,7 +467,16 @@
                                         <StackPanel Spacing="2">
                                             <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
                                             <ContentControl Content="{Binding Badge}" />
-                                            <TextBlock Text="{Binding StatusText}" />
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="14" Height="14" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
+                                                      Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
+                                                      AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
+                                                    <Path.RenderTransform>
+                                                        <RotateTransform />
+                                                    </Path.RenderTransform>
+                                                </Path>
+                                                <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+                                            </StackPanel>
                                             <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="11" />
                                             <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
                                         </StackPanel>

@@ -98,12 +98,15 @@ public sealed class CentralDeIaServico
     private readonly GeneratedMediaImporter? _importer;
     private readonly EditorTimelineAccessor? _timeline;
     private readonly string? _resultsRoot;
+    private readonly TimeSpan _pollInterval;
+    private bool _polling;
 
     public CentralDeIaServico(
         ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null,
         ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null,
-        GeneratedMediaImporter? importer = null, EditorTimelineAccessor? timeline = null, string? resultsRoot = null)
+        GeneratedMediaImporter? importer = null, EditorTimelineAccessor? timeline = null, string? resultsRoot = null, TimeSpan? pollInterval = null)
     {
+        _pollInterval = pollInterval ?? TimeSpan.FromSeconds(10);
         _importer = importer;
         _timeline = timeline;
         _resultsRoot = resultsRoot;
@@ -313,6 +316,7 @@ public sealed class CentralDeIaServico
         };
         var (job, budget) = await _manager.SubmitAsync(request, capability, estimate, info.Model.Id, ct);
         Sync();
+        EnsurePolling();
         if (!budget.Allowed) return new EnvioResposta(EnvioResultado.OrcamentoBloqueado, BudgetText(budget) ?? "Orçamento esgotado.");
         return job.Status switch
         {
@@ -398,6 +402,45 @@ public sealed class CentralDeIaServico
         _resumed = true;
         await _manager.ResumeAsync(ct);
         Sync();
+        EnsurePolling();
+    }
+
+    /// <summary>Há tarefa em execução no provedor (com id para consultar)? Enquanto houver, o aplicativo atualiza sozinho.</summary>
+    public bool HasRunningJobs => _manager.Jobs.Any(j => j.ProviderTaskId is not null && !AiJobManager.IsFinal(j.Status)
+        && !(j.Status == AiJobStatus.CancelRequested && j.SafeErrorCode == AiJobManager.TrackingStoppedCode));
+
+    /// <summary>
+    /// Enquanto existirem tarefas em execução, consulta o provedor a cada 10 segundos e atualiza a tela; para sozinho quando todas
+    /// terminarem. Deve ser chamado na thread da interface (as continuações voltam a ela).
+    /// </summary>
+    private void EnsurePolling()
+    {
+        if (_polling || !HasRunningJobs) return;
+        _polling = true;
+        _ = PollAsync();
+    }
+
+    private async Task PollAsync()
+    {
+        try
+        {
+            while (HasRunningJobs)
+            {
+                await Task.Delay(_pollInterval);
+                try
+                {
+                    await RefreshJobsAsync();
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    // uma consulta que falha não derruba o acompanhamento: tenta de novo na próxima rodada
+                }
+            }
+        }
+        finally
+        {
+            _polling = false;
+        }
     }
 
     /// <summary>Consulta no provedor as tarefas ainda abertas e atualiza estado e custo reportado.</summary>
