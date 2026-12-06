@@ -3397,11 +3397,9 @@ c052ba97	pris '{0}/{1}'
 3c90071b	udbyder '{0}'
 7aacdd69	{0} (anslået)
 b99cf319	{0} (rapporteret)
-84b7c07a	{0} (ingen månedlig grænse)
 1dc3d84c	{0} til {1}
 3cc3addf	{0} refererer til den ikke-eksisterende model '{1}'.
 2243ce0d	{0} refererer til den ikke-eksisterende udbyder '{1}'.
-92f7da5a	{0} af {1}
 5f2300e9	{0} af {1} udbydere forbundet · {2} adgange klar
 8bac6246	{0} angiver '{1}' som tilgængelig uden at være valideret.
 6d3f624f	{0} pr. {1}
@@ -3625,3 +3623,6 @@ bc3a6f07	Brug det valgte klip som input
 1e8ad9a6	Tilbage til tidslinjen
 cb8593a6	Sendt. Når opgaven er færdig, tilføjes resultatet til projektbiblioteket og tidslinjen. Fremskridt vises også under Opgaver i Centret for eksterne og sky-AI.
 e4d06aca	Kunne ikke tilføje resultatet til tidslinjen: 
+facd3cce	Miniature af resultatet
+7e6defa5	{0} / {1} (grænse {2})
+5f685f8f	{0} / {1} (ingen månedlig grænse)

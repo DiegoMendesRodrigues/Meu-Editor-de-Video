@@ -3397,11 +3397,9 @@ c052ba97	harga '{0}/{1}'
 3c90071b	penyedia '{0}'
 7aacdd69	{0} (diperkirakan)
 b99cf319	{0} (dilaporkan)
-84b7c07a	{0} (tanpa batas bulanan)
 1dc3d84c	{0} hingga {1}
 3cc3addf	{0} merujuk ke model '{1}' yang tidak ada.
 2243ce0d	{0} merujuk ke penyedia '{1}' yang tidak ada.
-92f7da5a	{0} dari {1}
 5f2300e9	{0} dari {1} penyedia terhubung · {2} akses siap
 8bac6246	{0} menyatakan '{1}' tersedia padahal belum divalidasi.
 6d3f624f	{0} per {1}
@@ -3625,3 +3623,6 @@ bc3a6f07	Gunakan klip terpilih sebagai masukan
 1e8ad9a6	Kembali ke lini masa
 cb8593a6	Terkirim. Setelah tugas selesai, hasilnya akan ditambahkan ke pustaka proyek dan lini masa. Kemajuan juga muncul di Tugas, di Pusat AI Jarak Jauh dan Cloud.
 e4d06aca	Tidak dapat menambahkan hasil ke lini masa: 
+facd3cce	Gambar mini hasil
+7e6defa5	{0} / {1} (batas {2})
+5f685f8f	{0} / {1} (tanpa batas bulanan)

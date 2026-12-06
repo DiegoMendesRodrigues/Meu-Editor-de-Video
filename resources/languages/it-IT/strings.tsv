@@ -3395,11 +3395,9 @@ c052ba97	prezzo '{0}/{1}'
 3c90071b	provider '{0}'
 7aacdd69	{0} (stimato)
 b99cf319	{0} (riportato)
-84b7c07a	{0} (senza limite mensile)
 1dc3d84c	da {0} a {1}
 3cc3addf	{0} fa riferimento al modello inesistente '{1}'.
 2243ce0d	{0} fa riferimento al provider inesistente '{1}'.
-92f7da5a	{0} di {1}
 5f2300e9	{0} di {1} provider connessi · {2} accessi pronti
 8bac6246	{0} dichiara '{1}' disponibile senza essere convalidato.
 6d3f624f	{0} per {1}
@@ -3623,3 +3621,6 @@ bc3a6f07	Usa la clip selezionata come input
 1e8ad9a6	Torna alla timeline
 cb8593a6	Inviato. Al termine dell'attività, il risultato verrà aggiunto alla libreria del progetto e alla timeline. L'avanzamento compare anche in Attività, nel Centro delle IA remote e nel cloud.
 e4d06aca	Impossibile aggiungere il risultato alla timeline: 
+facd3cce	Miniatura del risultato
+7e6defa5	{0} / {1} (limite {2})
+5f685f8f	{0} / {1} (nessun limite mensile)

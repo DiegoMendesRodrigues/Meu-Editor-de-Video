@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Presentation.Localization;
 using MeuEditorDeVideo.Presentation.Services;
 
 namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
@@ -153,9 +154,11 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
         CloudStatus = cloud.Enabled ? "Nuvem ligada" : "Nuvem desligada";
         var spent = _servico.MonthSpent(DateTimeOffset.Now);
         var currency = cloud.BudgetCurrency;
+        // "valor / mês (…)": o gasto do mês corrente, com o nome do mês no idioma da interface.
+        var month = DateTime.Now.ToString("MMMM", System.Globalization.CultureInfo.CurrentUICulture);
         BudgetText = cloud.MonthlyLimit is { } limit
-            ? $"{CentralDeIaTexto.Money(spent, currency)} de {CentralDeIaTexto.Money(limit, currency)}"
-            : $"{CentralDeIaTexto.Money(spent, currency)} (sem limite mensal)";
+            ? Translator.F("{0} / {1} (limite {2})", CentralDeIaTexto.Money(spent, currency), month, CentralDeIaTexto.Money(limit, currency))
+            : Translator.F("{0} / {1} (sem limite mensal)", CentralDeIaTexto.Money(spent, currency), month);
         BudgetPercent = cloud.MonthlyLimit is { } l and > 0 ? Math.Min(100, (double)(spent / l * 100)) : 0;
         foreach (var section in Sections)
         {

@@ -3079,11 +3079,9 @@ c052ba97	prix '{0}/{1}'
 3c90071b	fournisseur '{0}'
 7aacdd69	{0} (estimé)
 b99cf319	{0} (déclaré)
-84b7c07a	{0} (sans limite mensuelle)
 1dc3d84c	{0} à {1}
 3cc3addf	{0} cite le modèle inexistant '{1}'.
 2243ce0d	{0} cite le fournisseur inexistant '{1}'.
-92f7da5a	{0} sur {1}
 5f2300e9	{0} sur {1} fournisseurs connectés · {2} accès prêts
 8bac6246	{0} déclare '{1}' disponible sans être validé.
 6d3f624f	{0} par {1}
@@ -3307,3 +3305,6 @@ bc3a6f07	Utiliser le clip sélectionné comme entrée
 1e8ad9a6	Retour à la timeline
 cb8593a6	Envoyé. Quand la tâche sera terminée, le résultat sera ajouté à la bibliothèque du projet et à la timeline. La progression apparaît aussi dans Tâches, dans le Centre d'IA distantes et dans le cloud.
 e4d06aca	Impossible d'ajouter le résultat à la timeline : 
+facd3cce	Miniature du résultat
+7e6defa5	{0} / {1} (limite {2})
+5f685f8f	{0} / {1} (sans limite mensuelle)

@@ -3397,11 +3397,9 @@ c052ba97	fiyat '{0}/{1}'
 3c90071b	sağlayıcı '{0}'
 7aacdd69	{0} (tahmini)
 b99cf319	{0} (bildirilen)
-84b7c07a	{0} (aylık sınır yok)
 1dc3d84c	{0} ile {1} arası
 3cc3addf	{0} var olmayan modeli '{1}' belirtiyor.
 2243ce0d	{0} var olmayan sağlayıcıyı '{1}' belirtiyor.
-92f7da5a	{1} içinde {0}
 5f2300e9	{0} sağlayıcı bağlı · {2} erişim hazır (toplam {1} sağlayıcıdan)
 8bac6246	{0}, '{1}' değerini doğrulanmadan kullanılabilir olarak bildiriyor.
 6d3f624f	{1} başına {0}
@@ -3625,3 +3623,6 @@ bc3a6f07	Seçili klibi girdi olarak kullan
 1e8ad9a6	Zaman çizelgesine dön
 cb8593a6	Gönderildi. Görev bittiğinde sonuç proje kütüphanesine ve zaman çizelgesine eklenecek. İlerleme, Uzak ve Bulut Yapay Zekâ Merkezi'ndeki Görevler'de de görünür.
 e4d06aca	Sonuç zaman çizelgesine eklenemedi: 
+facd3cce	Sonuç küçük resmi
+7e6defa5	{0} / {1} (sınır {2})
+5f685f8f	{0} / {1} (aylık sınır yok)

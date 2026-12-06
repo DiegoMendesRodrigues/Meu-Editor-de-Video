@@ -3397,11 +3397,9 @@ c052ba97	presyo '{0}/{1}'
 3c90071b	provider '{0}'
 7aacdd69	{0} (tinatantiya)
 b99cf319	{0} (iniulat)
-84b7c07a	{0} (walang buwanang limitasyon)
 1dc3d84c	{0} hanggang {1}
 3cc3addf	{0} ay tumutukoy sa modelong '{1}' na hindi umiiral.
 2243ce0d	{0} ay tumutukoy sa provider na '{1}' na hindi umiiral.
-92f7da5a	{0} sa {1}
 5f2300e9	{0} sa {1} na provider ang nakakonekta · {2} access ang handa
 8bac6246	Idineklara ng {0} na available ang '{1}' nang hindi pa ito validated.
 6d3f624f	{0} kada {1}
@@ -3625,3 +3623,6 @@ bc3a6f07	Gamitin ang napiling clip bilang input
 1e8ad9a6	Bumalik sa timeline
 cb8593a6	Naipadala. Kapag natapos ang gawain, idadagdag ang resulta sa aklatan ng proyekto at sa timeline. Lumalabas din ang progreso sa Mga Gawain, sa Sentro ng Remote at Cloud AI.
 e4d06aca	Hindi maidagdag ang resulta sa timeline: 
+facd3cce	Thumbnail ng resulta
+7e6defa5	{0} / {1} (limitasyon {2})
+5f685f8f	{0} / {1} (walang buwanang limitasyon)
