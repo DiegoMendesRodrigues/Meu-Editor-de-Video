@@ -520,7 +520,7 @@
                                                 </StackPanel>
                                                 <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="11" TextWrapping="Wrap" Margin="0,5,0,0"
                                                            AutomationProperties.Name="Tipo e nome do arquivo gerado" />
-                                                <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
+                                                <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                                             </StackPanel>
                                             <StackPanel Grid.Column="1" Spacing="3" Width="220" HorizontalAlignment="Right" VerticalAlignment="Center">
                                                 <Grid ColumnDefinitions="*,*">
