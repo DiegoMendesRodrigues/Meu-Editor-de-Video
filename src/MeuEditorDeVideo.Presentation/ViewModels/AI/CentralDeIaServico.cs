@@ -266,7 +266,7 @@ public sealed class CentralDeIaServico
 
         var errors = CloudEndpointValidator.Validate(endpoint, values);
         if (errors.Count > 0) return new EnvioResposta(EnvioResultado.Invalido, string.Join(Environment.NewLine, errors));
-        var (files, fileError) = EntradasDeArquivo.Resolve(endpoint, values);
+        var (files, fileError) = EntradasDeArquivo.Resolve(endpoint, values, hashContent: true);
         if (fileError is not null) return new EnvioResposta(EnvioResultado.Invalido, fileError);
 
         var estimate = EstimateFor(info, values);
@@ -281,8 +281,9 @@ public sealed class CentralDeIaServico
         // (nome, tipo e tamanho) não podem ter mudado entre o diálogo e o envio.
         if (!string.Equals(decision.DisclosureFingerprint, Fingerprint(disclosure), StringComparison.Ordinal))
             return new EnvioResposta(EnvioResultado.ConsentimentoNegado, "A autorização não vale para este envio. Nada foi enviado ao provedor.");
-        var (filesNow, changedError) = EntradasDeArquivo.Resolve(endpoint, values);
-        if (changedError is not null || !string.Equals(Fingerprint(BuildDisclosure(info, adapter, values, filesNow, purpose, estimate)), decision.DisclosureFingerprint, StringComparison.Ordinal))
+        var (filesNow, changedError) = EntradasDeArquivo.Resolve(endpoint, values, hashContent: true);
+        if (changedError is not null || !files.Select(f => f.Sha256).SequenceEqual(filesNow.Select(f => f.Sha256))
+            || !string.Equals(Fingerprint(BuildDisclosure(info, adapter, values, filesNow, purpose, estimate)), decision.DisclosureFingerprint, StringComparison.Ordinal))
             return new EnvioResposta(EnvioResultado.Invalido, "Um dos arquivos mudou depois da sua autorização. Nada foi enviado ao provedor; confira os arquivos e tente de novo.");
 
         var capability = ChooseCapability(info.Capabilities, files);
@@ -292,7 +293,7 @@ public sealed class CentralDeIaServico
             // Os caminhos dos arquivos ficam no aplicativo: o pedido leva só os parâmetros de texto e os arquivos já conferidos.
             CapabilityId = capability, Parameters = values.Where(v => endpoint.Parameters.All(p => p.Name != v.Key || p.Type != CloudParameterType.Asset))
                 .ToDictionary(v => v.Key, v => v.Value, StringComparer.Ordinal),
-            Inputs = files,
+            Inputs = filesNow,
         };
         var (job, budget) = await _manager.SubmitAsync(request, capability, estimate, info.Model.Id, ct);
         Sync();

@@ -42,7 +42,7 @@ public static class EntradasDeArquivo
     /// Resolve os campos de arquivo preenchidos em <paramref name="values"/>. Devolve os arquivos prontos para o envio ou a mensagem
     /// do primeiro problema (arquivo ausente, vazio, de tipo que o campo não aceita ou cujo conteúdo não confere com a extensão).
     /// </summary>
-    public static (IReadOnlyList<AiInputAsset> Assets, string? Error) Resolve(CloudEndpoint endpoint, IReadOnlyDictionary<string, string> values)
+    public static (IReadOnlyList<AiInputAsset> Assets, string? Error) Resolve(CloudEndpoint endpoint, IReadOnlyDictionary<string, string> values, bool hashContent = false)
     {
         var assets = new List<AiInputAsset>();
         foreach (var parameter in endpoint.Parameters.Where(p => p.Type == CloudParameterType.Asset))
@@ -58,12 +58,19 @@ public static class EntradasDeArquivo
                     return ([], $"O campo \"{parameter.Name}\" aceita só {Describe(parameter.AssetKinds)}; \"{name}\" não é.");
                 long size;
                 byte[] header;
+                string? hash = null;
                 try
                 {
                     size = new FileInfo(path).Length;
                     using var stream = File.OpenRead(path);
                     header = new byte[16];
                     header = header[..stream.Read(header, 0, header.Length)];
+                    // Com o hash do conteúdo, uma troca do arquivo por outro de mesmo tamanho depois da autorização é percebida.
+                    if (hashContent)
+                    {
+                        stream.Position = 0;
+                        hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream));
+                    }
                 }
                 catch (IOException)
                 {
@@ -76,13 +83,69 @@ public static class EntradasDeArquivo
                 if (size <= 0) return ([], $"O arquivo \"{name}\" está vazio.");
                 if (!MatchesContent(mime, header)) return ([], $"O conteúdo de \"{name}\" não corresponde ao tipo indicado pela extensão.");
                 var captured = path;
-                assets.Add(new AiInputAsset(parameter.Name, name, mime, size, () => File.OpenRead(captured)));
+                assets.Add(new AiInputAsset(parameter.Name, name, mime, size,
+                    hash is null ? () => File.OpenRead(captured) : () => new VerifiedReadStream(File.OpenRead(captured), hash), hash));
             }
         }
         return (assets, null);
     }
 
     private static string KindOf(string mime) => mime.Split('/')[0];
+
+    /// <summary>
+    /// Lê o arquivo e, ao chegar ao fim, confere o hash do que foi lido com o do que o usuário autorizou. Se o arquivo mudou no meio do
+    /// caminho, a leitura termina com erro e o adaptador interrompe o envio (e apaga o que já tinha subido).
+    /// </summary>
+    private sealed class VerifiedReadStream(Stream inner, string expectedHash) : Stream
+    {
+        private readonly System.Security.Cryptography.IncrementalHash _hash = System.Security.Cryptography.IncrementalHash.CreateHash(System.Security.Cryptography.HashAlgorithmName.SHA256);
+        private bool _verified;
+
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => inner.Length;
+        public override long Position { get => inner.Position; set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+        public override int Read(byte[] buffer, int offset, int count) => Read(buffer.AsSpan(offset, count));
+
+        public override int Read(Span<byte> buffer) => Seen(buffer, inner.Read(buffer));
+
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            var read = await inner.ReadAsync(buffer, cancellationToken).ConfigureAwait(false);
+            return Seen(buffer.Span, read);
+        }
+
+        public override Task<int> ReadAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken) =>
+            ReadAsync(buffer.AsMemory(offset, count), cancellationToken).AsTask();
+
+        private int Seen(Span<byte> buffer, int read)
+        {
+            if (read > 0) _hash.AppendData(buffer[..read]);
+            else if (!_verified)
+            {
+                _verified = true;
+                if (!string.Equals(Convert.ToHexString(_hash.GetHashAndReset()), expectedHash, StringComparison.OrdinalIgnoreCase))
+                    throw new IOException("O arquivo mudou depois da autorização do envio.");
+            }
+            return read;
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                inner.Dispose();
+                _hash.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+    }
 
     /// <summary>Assinatura dos primeiros bytes: o tipo declarado pela extensão precisa ser o conteúdo real.</summary>
     public static bool MatchesContent(string mime, ReadOnlySpan<byte> b)

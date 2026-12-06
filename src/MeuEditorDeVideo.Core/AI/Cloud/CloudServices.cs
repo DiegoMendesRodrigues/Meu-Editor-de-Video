@@ -138,7 +138,7 @@ public sealed record AiJobRecord
 }
 
 /// <summary>Arquivo que será enviado. O adaptador lê pelo <see cref="OpenRead"/>; não conhece caminhos do projeto.</summary>
-public sealed record AiInputAsset(string ParameterName, string FileName, string MediaType, long SizeBytes, Func<Stream> OpenRead);
+public sealed record AiInputAsset(string ParameterName, string FileName, string MediaType, long SizeBytes, Func<Stream> OpenRead, string? Sha256 = null);
 
 /// <summary>Pedido de um job a um provedor, já validado e consentido.</summary>
 public sealed record AiJobRequest

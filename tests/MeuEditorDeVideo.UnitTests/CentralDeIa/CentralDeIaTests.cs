@@ -46,6 +46,9 @@ public sealed class CentralDeIaTests
     {
         public bool Answer { get; set; }
 
+        /// <summary>Executado quando o diálogo de consentimento está aberto (simula outro processo mexendo nos arquivos).</summary>
+        public Action? WhileAsking { get; set; }
+
         /// <summary>Simula um diálogo que concede, mas com a impressão digital de outro conteúdo.</summary>
         public bool WrongFingerprint { get; set; }
 
@@ -56,6 +59,7 @@ public sealed class CentralDeIaTests
             if (targetMethod?.Name != nameof(IDialogService.AskAiConsent)) return null;
             var disclosure = (AiDataDisclosure)args![0]!;
             Shown.Add(disclosure);
+            WhileAsking?.Invoke();
             return new ConsentDecision(Answer, DateTimeOffset.Now, WrongFingerprint ? "de-outro-envio" : AiDisclosureFingerprint.Compute(disclosure));
         }
     }
@@ -226,6 +230,51 @@ public sealed class CentralDeIaTests
             Assert.Equal(PngBytes.Length, sent.SizeBytes);
             Assert.False(request.Parameters.ContainsKey("imagem")); // o caminho local não vai no pedido
             Assert.Equal(PngBytes, ReadAll(sent));
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(path)!, true);
+        }
+    }
+
+    [Fact]
+    public async Task Arquivo_trocado_por_outro_do_mesmo_tamanho_durante_o_consentimento_nao_e_enviado()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        var path = TempFile("foto.png", PngBytes);
+        try
+        {
+            var other = (byte[])PngBytes.Clone();
+            other[^1] ^= 0xFF; // mesmo tamanho e mesmo cabeçalho, conteúdo diferente
+            f.Dialogs.WhileAsking = () => File.WriteAllBytes(path, other);
+
+            var r = await f.Service.SendAsync(f.VideoAlfa, new Dictionary<string, string>(Fixture.Video()) { ["imagem"] = path }, "Animar imagem");
+
+            Assert.Equal(EnvioResultado.Invalido, r.Resultado);
+            Assert.Equal(0, f.Fonte.FakeProvider.Submissions);
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(path)!, true);
+        }
+    }
+
+    [Fact]
+    public async Task Arquivo_trocado_depois_da_conferencia_interrompe_a_leitura_do_adaptador()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        var path = TempFile("foto.png", PngBytes);
+        try
+        {
+            var r = await f.Service.SendAsync(f.VideoAlfa, new Dictionary<string, string>(Fixture.Video()) { ["imagem"] = path }, "Animar imagem");
+            Assert.Equal(EnvioResultado.Enviado, r.Resultado);
+            var sent = Assert.Single(f.Fonte.FakeProvider.LastRequest!.Inputs);
+            Assert.Equal(PngBytes, ReadAll(sent)); // sem mudança, a leitura verificada entrega o conteúdo
+
+            var other = (byte[])PngBytes.Clone();
+            other[^1] ^= 0xFF;
+            File.WriteAllBytes(path, other); // trocado entre a conferência e a leitura do adaptador
+            Assert.Throws<IOException>(() => ReadAll(sent));
         }
         finally
         {

@@ -59,6 +59,10 @@ public static class GeneratedMediaValidator
         var comparison = OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         if (!full.StartsWith(root, comparison)) throw new GeneratedMediaRejectedException("O arquivo recebido está fora da pasta de resultados e foi recusado.");
         if (new FileInfo(full).LinkTarget is not null) throw new GeneratedMediaRejectedException("O arquivo recebido é um atalho e foi recusado.");
+        // As pastas entre a raiz de resultados e o arquivo também não podem ser atalhos ou junções: o caminho "dentro da pasta" apontaria para fora.
+        for (var dir = new DirectoryInfo(Path.GetDirectoryName(full)!); dir is not null && dir.FullName.Length + 1 > root.Length; dir = dir.Parent)
+            if (dir.LinkTarget is not null || dir.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                throw new GeneratedMediaRejectedException("O arquivo recebido está dentro de um atalho de pasta e foi recusado.");
         if (!File.Exists(full)) throw new GeneratedMediaRejectedException("O arquivo recebido não foi encontrado.");
 
         var extension = Path.GetExtension(full);

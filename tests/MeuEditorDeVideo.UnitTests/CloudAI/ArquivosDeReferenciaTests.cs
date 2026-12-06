@@ -152,6 +152,39 @@ public sealed class ArquivosDeReferenciaTests : IDisposable
         Assert.Equal(media.ToString(), inputs.GetProperty("referenceAudios")[0].GetString());
     }
 
+    [Fact]
+    public async Task Runware_upload_grande_vai_em_fluxo_com_o_mesmo_corpo_em_base64()
+    {
+        var bytes = new byte[5 * 1024 * 1024 + 7]; // não múltiplo de 3 nem do bloco de leitura
+        new Random(42).NextBytes(bytes);
+        var media = Guid.NewGuid();
+        var handler = RunwareHandler(media, _ => null);
+        using var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), handler, null, _log);
+        var big = new AiInputAsset("referenceVideos", "grande.mp4", "video/mp4", bytes.Length, () => new MemoryStream(bytes));
+
+        var result = await provider.SubmitAsync(Request("runware", RunwareEndpoint, RunwareModel, [big],
+            new Dictionary<string, string> { ["positivePrompt"] = "ondas" }), default);
+
+        Assert.True(result.Accepted);
+        var upload = handler.Requests.First(r => TaskType(r) == "mediaStorage" && Operation(r) == "upload");
+        var media64 = JsonDocument.Parse(upload.Body!).RootElement[0].GetProperty("media").GetString()!;
+        Assert.StartsWith("data:video/mp4;base64,", media64);
+        Assert.Equal(bytes, Convert.FromBase64String(media64["data:video/mp4;base64,".Length..]));
+    }
+
+    [Fact]
+    public async Task Runware_upload_de_arquivo_com_tamanho_diferente_do_anunciado_falha_sem_criar_a_tarefa()
+    {
+        var handler = RunwareHandler(Guid.NewGuid(), _ => null);
+        using var provider = new RunwareProvider(new FakeSecrets(Key), Catalog(), handler, null, _log);
+        var lying = new AiInputAsset("referenceVideos", "mentiroso.mp4", "video/mp4", 10, () => new MemoryStream([1, 2, 3, 4, 5]));
+
+        await Assert.ThrowsAnyAsync<Exception>(() => provider.SubmitAsync(Request("runware", RunwareEndpoint, RunwareModel, [lying],
+            new Dictionary<string, string> { ["positivePrompt"] = "ondas" }), default));
+
+        Assert.DoesNotContain(handler.Requests, r => TaskType(r) == "videoInference");
+    }
+
     private static string TaskType(RecordedRequest r) => JsonDocument.Parse(r.Body!).RootElement[0].GetProperty("taskType").GetString()!;
 
     private static string Operation(RecordedRequest r) => JsonDocument.Parse(r.Body!).RootElement[0].TryGetProperty("operation", out var o) ? o.GetString()! : "";

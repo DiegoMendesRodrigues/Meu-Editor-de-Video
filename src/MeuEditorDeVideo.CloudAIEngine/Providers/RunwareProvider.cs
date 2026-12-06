@@ -104,7 +104,7 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
         return SendDisposingAsync(content, key, ct);
     }
 
-    private async Task<CloudHttpResponse> SendDisposingAsync(StringContent content, string key, CancellationToken ct)
+    private async Task<CloudHttpResponse> SendDisposingAsync(HttpContent content, string key, CancellationToken ct)
     {
         using (content) return await _api.SendAsync(HttpMethod.Post, ApiPath, null, content, AuthHeaders(key), key, ct).ConfigureAwait(false);
     }
@@ -296,28 +296,79 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
         };
         if (asset.SizeBytes is <= 0 || asset.SizeBytes > limit)
             throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
-        byte[] bytes;
-        await using (var stream = asset.OpenRead())
-        {
-            using var buffer = new MemoryStream();
-            await stream.CopyToAsync(buffer, ct).ConfigureAwait(false);
-            if (buffer.Length != asset.SizeBytes) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O tamanho do arquivo não confere.");
-            bytes = buffer.ToArray();
-        }
-        var task = new JsonObject
-        {
-            ["taskType"] = "mediaStorage",
-            ["taskUUID"] = Guid.NewGuid().ToString("D"),
-            ["operation"] = "upload",
-            ["media"] = $"data:{asset.MediaType};base64,{Convert.ToBase64String(bytes)}",
-        };
-        var response = await PostAsync(task, key, ct).ConfigureAwait(false);
+        // O corpo (JSON com o arquivo em base64) é escrito em pedaços direto do arquivo: não há cópia do arquivo nem do texto base64 na memória.
+        var response = await SendDisposingAsync(new MediaUploadContent(asset, Guid.NewGuid().ToString("D")), key, ct).ConfigureAwait(false);
         using var env = Envelope.Parse(response, ambiguousOnFailure: false);
         env.Throw(key, ambiguousOnFailure: false);
         if (!env.Root.TryGetProperty("data", out var data) || data.ValueKind != JsonValueKind.Array || data.GetArrayLength() == 0
             || Text(data[0], "mediaUUID") is not { } uuid || !Guid.TryParse(uuid, out _))
             throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta do envio não trouxe um mediaUUID.");
         return uuid;
+    }
+
+    /// <summary>
+    /// Corpo do upload do <c>mediaStorage</c>: <c>[{"taskType":"mediaStorage",...,"media":"data:tipo;base64,...."}]</c> com o base64 gerado
+    /// em blocos de 48 KB lidos do arquivo. O tamanho exato é conhecido (base64 = 4 por 3 bytes), e se o arquivo não tiver o tamanho
+    /// anunciado a escrita falha em vez de enviar um corpo truncado.
+    /// </summary>
+    private sealed class MediaUploadContent : HttpContent
+    {
+        private const int Chunk = 48 * 1024; // múltiplo de 3: os blocos de base64 se concatenam sem preenchimento no meio
+        private readonly AiInputAsset _asset;
+        private readonly byte[] _prefix;
+        private readonly byte[] _suffix;
+
+        public MediaUploadContent(AiInputAsset asset, string taskUuid)
+        {
+            _asset = asset;
+            const string marker = "@@B64@@";
+            var json = new JsonArray(new JsonObject
+            {
+                ["taskType"] = "mediaStorage", ["taskUUID"] = taskUuid, ["operation"] = "upload", ["media"] = $"data:{asset.MediaType};base64,{marker}",
+            }).ToJsonString();
+            var at = json.IndexOf(marker, StringComparison.Ordinal);
+            _prefix = System.Text.Encoding.UTF8.GetBytes(json[..at]);
+            _suffix = System.Text.Encoding.UTF8.GetBytes(json[(at + marker.Length)..]);
+            Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json") { CharSet = "utf-8" };
+        }
+
+        protected override bool TryComputeLength(out long length)
+        {
+            length = _prefix.Length + (_asset.SizeBytes + 2) / 3 * 4 + _suffix.Length;
+            return true;
+        }
+
+        protected override async Task SerializeToStreamAsync(Stream stream, System.Net.TransportContext? context) => await WriteAsync(stream, default).ConfigureAwait(false);
+
+        protected override async Task SerializeToStreamAsync(Stream stream, System.Net.TransportContext? context, CancellationToken cancellationToken) =>
+            await WriteAsync(stream, cancellationToken).ConfigureAwait(false);
+
+        private async Task WriteAsync(Stream output, CancellationToken ct)
+        {
+            await output.WriteAsync(_prefix, ct).ConfigureAwait(false);
+            await using var input = _asset.OpenRead();
+            var read = new byte[Chunk];
+            var text = new byte[Chunk / 3 * 4];
+            long total = 0;
+            while (true)
+            {
+                var filled = 0;
+                while (filled < Chunk) // blocos cheios (múltiplos de 3), exceto o último
+                {
+                    var n = await input.ReadAsync(read.AsMemory(filled, Chunk - filled), ct).ConfigureAwait(false);
+                    if (n == 0) break;
+                    filled += n;
+                }
+                if (filled == 0) break;
+                total += filled;
+                if (total > _asset.SizeBytes) throw new IOException("O arquivo é maior do que o tamanho anunciado.");
+                System.Buffers.Text.Base64.EncodeToUtf8(read.AsSpan(0, filled), text, out _, out var written);
+                await output.WriteAsync(text.AsMemory(0, written), ct).ConfigureAwait(false);
+                if (filled < Chunk) break;
+            }
+            if (total != _asset.SizeBytes) throw new IOException("O tamanho do arquivo não confere.");
+            await output.WriteAsync(_suffix, ct).ConfigureAwait(false);
+        }
     }
 
     /// <summary>Imagem de entrada embutida como Data URI (a API aceita Data URI). Só imagens, até 20 MB (limite do modelo).</summary>

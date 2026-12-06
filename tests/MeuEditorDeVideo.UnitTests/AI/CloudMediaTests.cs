@@ -71,6 +71,41 @@ public sealed class CloudMediaTests : IDisposable
         finally { Directory.Delete(sibling, recursive: true); }
     }
 
+    [Fact]
+    public void Pasta_do_caminho_que_e_atalho_ou_juncao_e_recusada()
+    {
+        var outside = _root + "-fora";
+        Directory.CreateDirectory(outside);
+        File.WriteAllBytes(Path.Combine(outside, "a.png"), Png);
+        Directory.CreateDirectory(_root);
+        var link = Path.Combine(_root, "job");
+        try
+        {
+            try
+            {
+                Directory.CreateSymbolicLink(link, outside);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or PlatformNotSupportedException)
+            {
+                if (!OperatingSystem.IsWindows()) throw;
+                // Windows sem privilégio de link simbólico: a junção não precisa dele.
+                var psi = new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{outside}\"") { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true };
+                using var p = System.Diagnostics.Process.Start(psi)!;
+                p.WaitForExit();
+            }
+            Assert.True(Directory.Exists(link), "não foi possível criar o atalho de pasta para o teste");
+
+            var path = Path.Combine(link, "a.png"); // o caminho começa com a raiz, mas a pasta aponta para fora
+            var ex2 = Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.Validate(new ProviderResult(path, null, 0), _root));
+            Assert.Contains("atalho", ex2.Message);
+        }
+        finally
+        {
+            if (Directory.Exists(link)) Directory.Delete(link); // remove só o atalho, nunca o conteúdo de destino
+            Directory.Delete(outside, recursive: true);
+        }
+    }
+
     [Theory]
     [InlineData("script.exe")]
     [InlineData("pagina.html")]
