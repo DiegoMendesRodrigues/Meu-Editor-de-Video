@@ -455,19 +455,28 @@
                         <TextBlock Text="Provedor" VerticalAlignment="Center" Margin="8,0,0,0" />
                         <ComboBox ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider}" MinWidth="200" AutomationProperties.Name="Filtrar por provedor" />
                     </StackPanel>
-                    <TextBlock Classes="ia-wrap" AutomationProperties.Name="Total do período">
-                        <Run Text="Total do período:" FontWeight="SemiBold" /> <Run Text="{Binding MonthTotal}" />
-                    </TextBlock>
-                    <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" IsVisible="{Binding Empty, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                    <ItemsControl ItemsSource="{Binding Totals}" AutomationProperties.Name="Total por provedor">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="ai:TotalPorProvedor">
-                                <TextBlock>
-                                    <Run Text="{Binding Provider}" /> — <Run Text="{Binding Total}" />
-                                </TextBlock>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,5" AutomationProperties.Name="Total do período">
+                        <TextBlock Classes="ia-wrap" VerticalAlignment="Center">
+                            <Run Text="Total do período:" FontWeight="SemiBold" /> <Run Text="{Binding MonthTotal}" />
+                        </TextBlock>
+                        <ItemsControl ItemsSource="{Binding Totals}" Margin="20,0,0,0" AutomationProperties.Name="Total por provedor">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="ai:TotalPorProvedor">
+                                    <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Accent}" BorderThickness="1"
+                                            CornerRadius="{DynamicResource ControlCornerRadius}" Padding="8,1" Margin="0,0,20,0" VerticalAlignment="Center">
+                                        <TextBlock FontSize="11" VerticalAlignment="Center">
+                                            <Run Text="{Binding Provider}" /> — <Run Text="{Binding Total}" />
+                                        </TextBlock>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                     <ItemsControl ItemsSource="{Binding Entries}" AutomationProperties.Name="Consumo">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:UsoRegistro">

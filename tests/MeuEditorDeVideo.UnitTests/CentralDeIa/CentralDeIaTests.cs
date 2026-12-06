@@ -233,7 +233,7 @@ public sealed class CentralDeIaTests
         Assert.StartsWith(entry.ModelName + " - " + entry.ProviderName, entry.LeftText);
         Assert.EndsWith(" - Estimado", entry.RightText);
         Assert.Contains("US$ 0,8", entry.RightText);
-        Assert.All(history.Totals, t => Assert.StartsWith("• ", t.Provider));
+        Assert.All(history.Totals, t => Assert.DoesNotContain("•", t.Provider));
 
         // outro provedor: sem linhas; de volta a todos: volta a linha
         history.SelectedProvider = history.ProviderOptions.First(o => o.Id is not null && o.Id != entry.ProviderId);

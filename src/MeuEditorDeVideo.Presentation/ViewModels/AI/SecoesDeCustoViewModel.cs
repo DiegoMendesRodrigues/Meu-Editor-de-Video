@@ -198,7 +198,7 @@ public sealed partial class HistoricoViewModel : SecaoCentralDeIaViewModel
             foreach (var e in entries) Entries.Add(e);
             Totals.Clear();
             foreach (var g in entries.Where(u => u.Amount is not null).GroupBy(u => (u.ProviderName, u.Currency)))
-                Totals.Add(new TotalPorProvedor("• " + g.Key.ProviderName, CentralDeIaTexto.Money(g.Sum(u => u.Amount!.Value), g.Key.Currency)));
+                Totals.Add(new TotalPorProvedor(g.Key.ProviderName, CentralDeIaTexto.Money(g.Sum(u => u.Amount!.Value), g.Key.Currency)));
             MonthTotal = string.Join(" + ", entries.Where(u => u.Amount is not null).GroupBy(u => u.Currency)
                 .Select(g => CentralDeIaTexto.Money(g.Sum(u => u.Amount!.Value), g.Key)).DefaultIfEmpty(CentralDeIaTexto.Money(0, Servico.Cloud.BudgetCurrency)));
             Empty = entries.Count == 0 ? "Nenhum consumo registrado neste período. Nada foi enviado à nuvem." : "";
