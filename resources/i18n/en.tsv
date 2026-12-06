@@ -3256,3 +3256,22 @@ ac39c7f3	Show
 8a17f3e7	Not enabled
 34311e58	All models
 10732f63	Task date and time
+c9169c12	Library
+2c0eb343	Library of AI results
+cb432a79	Result date and time
+e7b94f49	Library end date
+80965b11	Library start date
+74d9a304	Delete from library
+5c4f8904	Delete this result from the library? The file will be erased from the computer and cannot be recovered.
+c865776d	Filter the library by provider
+fc2d7331	Filter the library by type
+a030e49b	Generation history
+eb019806	Insert into library line
+3be2cf46	Insert the result into the library line
+e8521a31	Library message
+ceed1afb	No results in the library for this period.
+fadfccd9	Could not open the library file: 
+dd33dd17	Could not delete the library file.
+e5325120	Result deleted from the library.
+15fb754d	Library results
+88bfb93e	All types

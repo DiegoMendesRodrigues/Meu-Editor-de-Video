@@ -21,7 +21,7 @@ public static class CentralDeIaComposition
         services.TryAddSingleton(sp => new CentralDeIaServico(
             sp.GetRequiredService<ICentralDeIaFonte>(), sp.GetRequiredService<ISettingsService>(), sp.GetRequiredService<IDialogService>(),
             sp.GetService<ISecretStore>(), sp.GetService<ICloudUsageStore>(), sp.GetService<ICloudJobStore>(), clock: null,
-            importer: sp.GetService<Application.AI.GeneratedMediaImporter>(), timeline: sp.GetService<EditorTimelineAccessor>(), projects: sp.GetService<Application.Projects.IProjectService>(),
+            importer: sp.GetService<Application.AI.GeneratedMediaImporter>(), timeline: sp.GetService<EditorTimelineAccessor>(), projects: sp.GetService<Application.Projects.IProjectService>(), library: sp.GetService<Application.AI.ResultLibrary>(),
             resultsRoot: sp.GetService<IAppPaths>() is { } paths ? Path.Combine(paths.LocalData, "nuvem", "resultados") : null));
         services.TryAddSingleton<EditorTimelineAccessor>();
         services.AddTransient<CentralDeIaViewModel>();

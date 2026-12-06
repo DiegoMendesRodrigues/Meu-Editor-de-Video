@@ -283,7 +283,8 @@ public sealed partial class TarefasViewModel : SecaoCentralDeIaViewModel
     public override void Refresh()
     {
         Items.Clear();
-        foreach (var j in Servico.Jobs) Items.Add(new TarefaViewModel(j, Servico));
+        var limit = DateTimeOffset.Now - CentralDeIaServico.JobRetention;
+        foreach (var j in Servico.Jobs.Where(j => !MeuEditorDeVideo.Application.AI.AiJobManager.IsFinal(j.Status) || j.CreatedAt >= limit)) Items.Add(new TarefaViewModel(j, Servico));
         Empty = Items.Count == 0 ? "Nenhuma tarefa na nuvem. As operações locais não aparecem aqui." : "";
     }
 

@@ -110,12 +110,43 @@ public static class EditorStartup
         services.GetRequiredService<AutosaveScheduler>().Start();
         await services.GetRequiredService<IRenderQueueService>().InitializeAsync();
         StartBackgroundMaintenance(services, logger);
+        PrepareResultLibrary(services, logger);
         if (StartupArguments.ProjectPath(args.ToArray()) is { } project)
             await OpenProjectAsync(services, project, logger);
         else if (!await OfferRecoveryAsync(services))
             await OpenLastProjectAsync(services, logger);
         // Verificação mensal de atualizações (registro CheckForNewVersions e LastCheck).
         await services.GetRequiredService<UpdateCheckService>().CheckOnStartupAsync();
+    }
+
+    /// <summary>
+    /// Biblioteca de resultados das IAs: cria a pasta Library (dentro da pasta de projetos) e a de cada provedor, se ainda não existirem,
+    /// e retoma as tarefas abertas para que o que terminou seja baixado para ela.
+    /// </summary>
+    private static void PrepareResultLibrary(IServiceProvider services, ILogger logger)
+    {
+        try
+        {
+            if (services.GetService<ViewModels.AI.CentralDeIaServico>() is not { } service) return;
+            service.EnsureLibraryFolders();
+            _ = ResumeResultsAsync(service, logger);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Não foi possível preparar a biblioteca de resultados das IAs.");
+        }
+    }
+
+    private static async Task ResumeResultsAsync(ViewModels.AI.CentralDeIaServico service, ILogger logger)
+    {
+        try
+        {
+            await service.ResumeAsync();
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Não foi possível retomar as tarefas das IAs.");
+        }
     }
 
     /// <summary>Fecha o projeto e o salvamento automático ao sair.</summary>

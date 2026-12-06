@@ -65,8 +65,9 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
         Simulator = new SimuladorViewModel(servico, this);
         History = new HistoricoViewModel(servico, this);
         Jobs = new TarefasViewModel(servico, this);
+        Library = new BibliotecaViewModel(servico, this);
         Settings = new ConfiguracoesIaViewModel(servico, this);
-        Sections = [Overview, Providers, Catalog, Comparer, Simulator, History, Jobs, Settings];
+        Sections = [Overview, Providers, Catalog, Comparer, Simulator, History, Jobs, Library, Settings];
         SelectedSection = Overview;
         Refresh();
     }
@@ -84,6 +85,8 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
     public HistoricoViewModel History { get; }
 
     public TarefasViewModel Jobs { get; }
+
+    public BibliotecaViewModel Library { get; }
 
     public ConfiguracoesIaViewModel Settings { get; }
 
@@ -115,6 +118,7 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
         {
             _viewer = new VisualizadorDeTestes(_services);
             Jobs.Viewer = _viewer;
+            Library.Viewer = _viewer;
         }
         Refresh();
         // Depois de reiniciar, volta a acompanhar as tarefas que ficaram abertas (uma vez por sessão).
@@ -131,6 +135,7 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
     public void Dispose()
     {
         Jobs.Viewer = null;
+        Library.Viewer = null;
         _viewer?.Dispose();
         _viewer = null;
     }

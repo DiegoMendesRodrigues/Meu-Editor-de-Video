@@ -48,7 +48,7 @@ public sealed class CloudEndToEndTests : IDisposable
 
     private IProjectService Projects => _app.Get<IProjectService>();
 
-    private (CentralDeIaServico Service, FakeKieServer Server, RecordingDialogs Dialogs) Build(bool withKey = true)
+    private (CentralDeIaServico Service, FakeKieServer Server, RecordingDialogs Dialogs) Build(bool withKey = true, ResultLibrary? library = null)
     {
         var server = new FakeKieServer(File.ReadAllBytes(_media.Image));
         var secrets = new MemorySecrets(withKey ? Key : null);
@@ -61,7 +61,7 @@ public sealed class CloudEndToEndTests : IDisposable
         var service = new CentralDeIaServico(
             fonte, _app.Get<ISettingsService>(), dialogs.Proxy, secrets, _app.Get<ICloudUsageStore>(), _app.Get<ICloudJobStore>(), clock: null,
             importer: new GeneratedMediaImporter(_app.Get<IMediaImportService>()), timeline: null,
-            resultsRoot: Path.Combine(_app.Paths.LocalData, "nuvem", "resultados"));
+            resultsRoot: Path.Combine(_app.Paths.LocalData, "nuvem", "resultados"), library: library);
         return (service, server, dialogs);
     }
 
@@ -74,6 +74,40 @@ public sealed class CloudEndToEndTests : IDisposable
     }
 
     private static Dictionary<string, string> Values() => new() { ["prompt"] = "um farol ao amanhecer", ["aspect_ratio"] = "16:9", ["resolution"] = "1K" };
+
+    [FFmpegFact]
+    public async Task Tarefa_concluida_e_baixada_sozinha_para_a_biblioteca_com_o_nome_combinado()
+    {
+        Directory.CreateDirectory(_app.ProjectsDir);
+        await Projects.CreateAsync(new NewProjectRequest("Biblioteca", _app.ProjectsDir, new ProjectSettings { Width = 640, Height = 360, FrameRate = FrameRate.Fps25 }, StorageMode.Linked));
+        var library = new ResultLibrary(() => Path.Combine(_app.Root, "projetos-biblioteca"));
+        var (service, _, _) = Build(library: library);
+        service.EnsureLibraryFolders();
+        Assert.True(Directory.Exists(Path.Combine(library.Root, "Kie ai")));
+        await EnableAsync(service);
+        var info = service.Accesses.First(a => a.Provider.Id == "kie-ai" && a.Endpoint?.Id == AccessEndpoint);
+        await service.SendAsync(info, Values(), "Imagem de capa do vídeo");
+
+        await service.RefreshJobsAsync(); // em andamento
+        Assert.Empty(library.Entries());
+        await service.RefreshJobsAsync(); // concluída: o download é automático
+
+        var entry = Assert.Single(library.Entries());
+        var job = Assert.Single(service.Jobs);
+        Assert.Equal(AiJobStatus.Completed, job.Status);
+        Assert.Equal(job.Id, entry.JobId);
+        Assert.Equal("Image", entry.Kind);
+        var path = library.FullPath(entry);
+        Assert.True(File.Exists(path));
+        Assert.Equal("Kie ai", Path.GetFileName(Path.GetDirectoryName(path)));
+        Assert.Matches(@"^\d{2}-\d{2}-\d{4} \d{2}-\d{2}-\d{2} .+ Image .+\.png$", Path.GetFileName(path));
+        Assert.Equal(Path.GetFileName(path), job.ResultFileName);
+
+        // o botão da tarefa reaproveita o arquivo da biblioteca (sem baixar de novo)
+        var message = await service.ImportResultAsync(job.Id);
+        Assert.Contains("foi importado para a biblioteca", message);
+        Assert.Single(library.Entries());
+    }
 
     [FFmpegFact]
     public async Task Enviar_acompanhar_baixar_importar_e_inserir_na_linha_do_tempo()

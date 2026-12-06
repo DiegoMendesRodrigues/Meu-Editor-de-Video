@@ -19,6 +19,12 @@ public static class ApplicationServiceCollectionExtensions
         services.AddSingleton<Languages.LanguagePackInstaller>();
         services.AddSingleton<AI.ProviderConnectionService>();
         services.AddSingleton<AI.GeneratedMediaImporter>();
+        services.AddSingleton(sp =>
+        {
+            var settings = sp.GetRequiredService<Core.Abstractions.ISettingsService>();
+            return new AI.ResultLibrary(() => settings.Current.DefaultProjectsDirectory
+                ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos, Environment.SpecialFolderOption.DoNotVerify), "Meu Editor de Vídeo"));
+        });
         services.AddSingleton<Core.AI.Cloud.IAiExecutionPlanner, AI.AiExecutionPlanner>();
         return services;
     }

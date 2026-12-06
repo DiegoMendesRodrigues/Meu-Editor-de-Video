@@ -108,6 +108,8 @@ public sealed class CentralDeIaServico
     private readonly GeneratedMediaImporter? _importer;
     private readonly EditorTimelineAccessor? _timeline;
     private readonly MeuEditorDeVideo.Application.Projects.IProjectService? _projects;
+    private readonly ResultLibrary? _library;
+    private readonly HashSet<Guid> _autoTried = [];
     private readonly string? _resultsRoot;
     private readonly TimeSpan _pollInterval;
     private bool _polling;
@@ -116,9 +118,10 @@ public sealed class CentralDeIaServico
         ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null,
         ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null,
         GeneratedMediaImporter? importer = null, EditorTimelineAccessor? timeline = null, string? resultsRoot = null, TimeSpan? pollInterval = null,
-        MeuEditorDeVideo.Application.Projects.IProjectService? projects = null)
+        MeuEditorDeVideo.Application.Projects.IProjectService? projects = null, ResultLibrary? library = null)
     {
         _projects = projects;
+        _library = library;
         _pollInterval = pollInterval ?? TimeSpan.FromSeconds(10);
         _importer = importer;
         _timeline = timeline;
@@ -463,8 +466,10 @@ public sealed class CentralDeIaServico
         if (_resumed) return;
         _resumed = true;
         await _manager.ResumeAsync(ct);
+        await PurgeOldJobsAsync(ct);
         Sync();
         EnsurePolling();
+        await DownloadCompletedAsync(ct);
     }
 
     /// <summary>Há tarefa em execução no provedor (com id para consultar)? Enquanto houver, o aplicativo atualiza sozinho.</summary>
@@ -511,7 +516,9 @@ public sealed class CentralDeIaServico
         // Também as terminadas que ainda deixaram arquivos no provedor: a limpeza é repetida a cada rodada.
         foreach (var job in _manager.Jobs.Where(j => !AiJobManager.IsFinal(j.Status) || j.RemoteFileIds.Count > 0))
             await _manager.RefreshAsync(job.Id, ct);
+        await PurgeOldJobsAsync(ct);
         Sync();
+        await DownloadCompletedAsync(ct);
     }
 
     /// <summary>Pede o cancelamento. Sem cancelamento real no provedor, só o acompanhamento é interrompido (e a tela diz isso).</summary>
@@ -586,23 +593,73 @@ public sealed class CentralDeIaServico
     /// </summary>
     private async Task<(string Path, string Folder)> EnsureResultFileAsync(AiJobRecord job, CancellationToken ct)
     {
-        var folder = ResultFolder(job);
+        var providerName = Catalog.Providers.FirstOrDefault(p => p.Id == job.ProviderId)?.Name ?? job.ProviderId ?? "";
+        // 1) já está guardado: na biblioteca (pasta do provedor) ou, nas tarefas antigas, na pasta de resultados
         if (job.ResultFileName is { Length: > 0 } known && Path.GetFileName(known) == known)
         {
-            var existing = Path.Combine(folder, known);
-            if (File.Exists(existing))
+            var folders = new List<string>();
+            if (_library is not null) folders.Add(_library.ProviderFolder(providerName));
+            if (_resultsRoot is not null) folders.Add(ResultFolder(job));
+            foreach (var folder in folders)
             {
+                var existing = Path.Combine(folder, known);
+                if (!File.Exists(existing)) continue;
                 GeneratedMediaValidator.Validate(new ProviderResult(existing, null, 0), folder);
                 return (existing, folder);
             }
         }
+        // 2) baixa para a pasta de resultados e valida; com biblioteca, o arquivo vai para a pasta do provedor
+        var temp = ResultFolder(job);
         if (_fonte.Providers.Find(job.ProviderId!) is not { } adapter) throw new InvalidOperationException("Este provedor ainda não pode entregar resultados.");
-        Directory.CreateDirectory(folder);
-        var result = await adapter.DownloadResultAsync(job.ProviderTaskId!, folder, ct);
-        var (full, kind) = GeneratedMediaValidator.Validate(result, folder);
-        _manager.SetResultFile(job.Id, Path.GetFileName(full), kind.ToString());
+        Directory.CreateDirectory(temp);
+        var result = await adapter.DownloadResultAsync(job.ProviderTaskId!, temp, ct);
+        var (full, kind) = GeneratedMediaValidator.Validate(result, temp);
+        if (_library is null)
+        {
+            _manager.SetResultFile(job.Id, Path.GetFileName(full), kind.ToString());
+            Sync();
+            return (full, temp);
+        }
+        var model = Catalog.Models.FirstOrDefault(m => m.Id == job.ModelId)?.Name ?? job.ModelId;
+        var entry = _library.Add(full, kind.ToString(), DateTimeOffset.Now, job.ProviderId ?? "", providerName, job.ModelId, model, job.Id, job.CapabilityId, job.EndpointId);
+        try { if (Directory.Exists(temp) && !Directory.EnumerateFileSystemEntries(temp).Any()) Directory.Delete(temp); }
+        catch (IOException) { /* pasta vazia sobrando: inofensiva */ }
+        var path = _library.FullPath(entry);
+        _manager.SetResultFile(job.Id, Path.GetFileName(path), kind.ToString());
         Sync();
-        return (full, folder);
+        return (path, Path.GetDirectoryName(path)!);
+    }
+
+    /// <summary>
+    /// Baixa para a biblioteca, sozinho, o resultado de cada tarefa que acabou de ser concluída (uma tentativa por tarefa e por
+    /// sessão; quem quiser tentar de novo usa o botão da tarefa). Falha de download não derruba nada.
+    /// </summary>
+    public async Task DownloadCompletedAsync(CancellationToken ct = default)
+    {
+        if (_library is null || _resultsRoot is null) return;
+        foreach (var job in _manager.Jobs.Where(j => j.Status == AiJobStatus.Completed && j.ResultFileName is null && j.ProviderTaskId is not null && j.ProviderId is not null).ToList())
+        {
+            if (!_autoTried.Add(job.Id)) continue;
+            try
+            {
+                await EnsureResultFileAsync(job, ct);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException && (IsResultError(ex) || ex is NotSupportedException))
+            {
+                // sem arquivo na biblioteca: o botão da tarefa mostra o motivo ao tentar de novo
+            }
+        }
+    }
+
+    /// <summary>Tarefas terminadas há mais de 48 horas saem do histórico (as que ainda deixaram arquivos no provedor ficam até a limpeza dar certo).</summary>
+    public static readonly TimeSpan JobRetention = TimeSpan.FromHours(48);
+
+    public async Task PurgeOldJobsAsync(CancellationToken ct = default)
+    {
+        var limit = DateTimeOffset.Now - JobRetention;
+        if (!_manager.Jobs.Any(j => AiJobManager.IsFinal(j.Status) && j.CreatedAt < limit)) return;
+        await _manager.RemoveFinishedAsync(j => j.CreatedAt < limit, ct);
+        Sync();
     }
 
     private static string ExplainResultError(Exception ex) => ex switch
@@ -676,26 +733,91 @@ public sealed class CentralDeIaServico
         }
     }
 
+    // ------------------------------------------------------------ biblioteca de resultados
+
+    public bool HasLibrary => _library is not null;
+
+    /// <summary>Cria a pasta Library e a de cada provedor (na abertura do aplicativo), se ainda não existirem.</summary>
+    public void EnsureLibraryFolders() => _library?.EnsureFolders(Catalog.Providers.Select(p => p.Name));
+
+    /// <summary>Resultados da biblioteca no intervalo (inclusive), do provedor e do tipo escolhidos (nulos = todos).</summary>
+    public IReadOnlyList<LibraryEntry> LibraryEntries(DateTimeOffset from, DateTimeOffset to, string? providerId, string? kind) =>
+        _library is null ? [] : [.. _library.Entries().Where(e => e.At >= from && e.At < to && (providerId is null || e.ProviderId == providerId) && (kind is null || e.Kind == kind))];
+
+    /// <summary>Exclui o resultado da biblioteca (o arquivo é apagado do disco), depois de confirmar.</summary>
+    public string RemoveLibraryEntry(Guid id)
+    {
+        if (_library is null) return "";
+        if (!_dialogs.Confirm(Translator.T("Excluir da biblioteca"),
+                Translator.T("Excluir este resultado da biblioteca? O arquivo será apagado do computador e não poderá ser recuperado.")))
+            return "";
+        var removed = _library.Remove(id);
+        Raise();
+        return removed ? Translator.T("Resultado excluído da biblioteca.") : Translator.T("Não foi possível excluir o arquivo da biblioteca.");
+    }
+
+    private AiJobRecord JobOf(LibraryEntry e) => new()
+    {
+        Id = e.JobId, ProviderId = e.ProviderId, EndpointId = e.EndpointId, ModelId = e.ModelId, CapabilityId = e.CapabilityId,
+        CreatedAt = e.At, UpdatedAt = e.At, Status = AiJobStatus.Completed,
+    };
+
+    /// <summary>Coloca o resultado da biblioteca na linha do visualizador (não toca no projeto do editor).</summary>
+    public async Task<string> AddLibraryEntryToViewerAsync(LibraryEntry entry, VisualizadorDeTestes? viewer, CancellationToken ct = default)
+    {
+        if (viewer is null || _library is null) return "O visualizador não está disponível neste momento.";
+        try
+        {
+            var path = _library.FullPath(entry);
+            return await viewer.AddAsync(JobOf(entry), path, Path.GetDirectoryName(path)!, ct);
+        }
+        catch (Exception ex) when (ex is GeneratedMediaRejectedException or IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return ex is GeneratedMediaRejectedException ? ex.Message : Translator.T("Não foi possível abrir o arquivo da biblioteca: ") + ex.Message;
+        }
+    }
+
+    /// <summary>Importa o resultado da biblioteca para o projeto aberto (se ainda não estiver) e o insere no fim da sequência.</summary>
+    public async Task<string> InsertLibraryEntryAsync(LibraryEntry entry, CancellationToken ct = default)
+    {
+        if (_projects?.Current is not { } session || _importer is null || _library is null) return "Abra um projeto no editor para inserir na linha do tempo.";
+        try
+        {
+            var path = _library.FullPath(entry);
+            var folder = Path.GetDirectoryName(path)!;
+            var asset = session.Project.Media.FirstOrDefault(m => string.Equals(m.OriginalPath, path, StringComparison.OrdinalIgnoreCase))
+                ?? await _importer.ImportAsync(JobOf(entry), new ProviderResult(path, null, new FileInfo(path).Length), folder, prompt: null, ct);
+            return PlaceAtEnd(asset.Id);
+        }
+        catch (Exception ex) when (ex is GeneratedMediaRejectedException or IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return ex is GeneratedMediaRejectedException ? ex.Message : Translator.T("Não foi possível importar o resultado: ") + ex.Message;
+        }
+    }
+
+    /// <summary>Fora do editor não há cursor: a mídia entra no fim da sequência, por uma ação que o editor pode desfazer.</summary>
+    private string PlaceAtEnd(Guid assetId)
+    {
+        var session = _projects!.Current!;
+        var sequence = session.Project.MainSequence;
+        var end = sequence.Tracks.SelectMany(t => t.Clips).Select(c => c.End).DefaultIfEmpty(MediaTime.Zero).Max();
+        try
+        {
+            _projects.Execute(new PlaceGeneratedMediaCommand(sequence.Id, assetId, end, MediaTime.FromSeconds(5)));
+            return "Mídia inserida na linha do tempo, no fim da sequência. Use Desfazer no editor para voltar atrás.";
+        }
+        catch (MeuEditorDeVideo.Domain.Editing.EditRejectedException)
+        {
+            return "Não foi possível inserir: confira se a trilha não está bloqueada.";
+        }
+    }
+
     /// <summary>Insere a mídia já importada na linha do tempo, no cursor, por uma ação que pode ser desfeita.</summary>
     public string InsertResult(Guid jobId)
     {
         var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
         if (job?.ResultAssetId is null || !Guid.TryParse(job.ResultAssetId, out var assetId)) return "Importe o resultado para a biblioteca antes de inserir.";
-        if (_projects?.Current is { } session)
-        {
-            // Fora do editor não há cursor: a mídia entra no fim da sequência, por uma ação que o editor pode desfazer.
-            var sequence = session.Project.MainSequence;
-            var end = sequence.Tracks.SelectMany(t => t.Clips).Select(c => c.End).DefaultIfEmpty(MediaTime.Zero).Max();
-            try
-            {
-                _projects.Execute(new PlaceGeneratedMediaCommand(sequence.Id, assetId, end, MediaTime.FromSeconds(5)));
-                return "Mídia inserida na linha do tempo, no fim da sequência. Use Desfazer no editor para voltar atrás.";
-            }
-            catch (MeuEditorDeVideo.Domain.Editing.EditRejectedException)
-            {
-                return "Não foi possível inserir: confira se a trilha não está bloqueada.";
-            }
-        }
+        if (_projects?.Current is not null) return PlaceAtEnd(assetId);
         if (_timeline?.Current is not { } timeline) return "Abra um projeto no editor para inserir na linha do tempo.";
         return timeline.Execute(new PlaceGeneratedMediaCommand(timeline.SequenceId, assetId, timeline.Playhead, MediaTime.FromSeconds(5)))
             ? "Mídia inserida na linha do tempo. Use Desfazer para voltar atrás."

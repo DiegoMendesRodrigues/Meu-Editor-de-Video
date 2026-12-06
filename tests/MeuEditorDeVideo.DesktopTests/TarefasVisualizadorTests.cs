@@ -75,4 +75,53 @@ public class TarefasVisualizadorTests
             }
         });
     }
+
+    [Fact]
+    public void Biblioteca_lista_os_resultados_com_botoes_e_mostra_o_visualizador()
+    {
+        using var fixture = new TimelineFixture();
+        var root = Path.Combine(Path.GetTempPath(), "biblioteca-tela " + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            Directory.CreateDirectory(root);
+            var library = new ResultLibrary(() => root);
+            var file = Path.Combine(root, "runware-6a7768eb.mp4");
+            File.WriteAllBytes(file, [1, 2, 3]);
+            library.Add(file, "Video", DateTimeOffset.Now, "prov-alfa", "Provedor Alfa (fictício)", "modelo-video", "Vídeo Exemplo 1", Guid.NewGuid(), "text-to-video", null);
+            Ui.Run(() =>
+            {
+                var settings = new DialogsFakes.MemorySettings(new AppSettings());
+                var servico = new CentralDeIaServico(new CentralDeIaFonteDeTeste(), settings, new FakeDialogService(), projects: fixture.Projects, library: library);
+                var page = new CentralDeIaViewModel(servico, new NoNavigation(), fixture.Services);
+                var window = new Window { Width = 1600, Height = 950, Content = new CentralDeIaView { DataContext = page } };
+                page.OnNavigatedTo();
+                page.Show(page.Library);
+                window.Show();
+                Dispatcher.UIThread.RunJobs();
+                try
+                {
+                    Assert.Equal(["Visão geral", "Provedores", "Catálogo de modelos", "Comparador", "Simulador de custos", "Histórico de consumo", "Tarefas", "Biblioteca", "Configurações de IA"],
+                        page.Sections.Select(s => s.Title));
+                    var texts = window.GetVisualDescendants().OfType<TextBlock>().Where(x => x.IsEffectivelyVisible).Select(x => x.Text).ToList();
+                    Assert.Contains("Biblioteca de resultados das IAs", texts);
+                    Assert.Contains("Histórico de geração", texts);
+                    Assert.Contains("Vídeo Exemplo 1 - Provedor Alfa (fictício) - Vídeo - runware-6a7768eb.mp4", texts);
+                    Assert.Contains("Visualizador de testes", texts);
+                    ButtonNamed(window, "Excluir da biblioteca");
+                    Assert.True(ButtonNamed(window, "Inserir o resultado na linha da biblioteca").IsEnabled);
+                    Assert.True(ButtonNamed(window, "Inserir o resultado na linha do tempo").IsEnabled);
+                    Ui.Capture(window, "biblioteca-de-resultados");
+                }
+                finally
+                {
+                    page.OnNavigatedFrom();
+                    window.Close();
+                }
+            });
+        }
+        finally
+        {
+            if (Directory.Exists(root)) Directory.Delete(root, true);
+        }
+    }
 }

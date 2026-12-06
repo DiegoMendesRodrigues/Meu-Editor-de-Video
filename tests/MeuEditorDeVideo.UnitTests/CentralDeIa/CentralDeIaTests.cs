@@ -247,6 +247,29 @@ public sealed class CentralDeIaTests
         Assert.Empty(history.Entries);
     }
 
+    [Fact]
+    public async Task Tarefas_terminadas_ha_mais_de_48_horas_saem_do_historico_e_as_recentes_ficam()
+    {
+        var fonte = new CentralDeIaFonteDeTeste();
+        var now = DateTimeOffset.Now;
+        AiJobRecord Job(TimeSpan age, AiJobStatus status) => new()
+        {
+            Id = Guid.NewGuid(), ProviderId = "prov-alfa", ModelId = "modelo-video", CapabilityId = "text-to-video", Status = status, CreatedAt = now - age, UpdatedAt = now - age,
+        };
+        var store = new InMemoryCloudJobStore();
+        var velha = Job(TimeSpan.FromHours(49), AiJobStatus.Completed);
+        var recente = Job(TimeSpan.FromHours(47), AiJobStatus.Completed);
+        var falhou = Job(TimeSpan.FromHours(60), AiJobStatus.Failed);
+        store.Save([velha, recente, falhou]);
+        var settings = new MemorySettings(new AppSettings());
+        var service = new CentralDeIaServico(fonte, settings, DispatchProxy.Create<IDialogService, DialogsProxy>(), jobs: store);
+
+        await service.PurgeOldJobsAsync();
+
+        Assert.Equal([recente.Id], service.Jobs.Select(j => j.Id));
+        Assert.Equal([recente.Id], store.Load().Select(j => j.Id));
+    }
+
     private sealed class SemNavegacao : INavigationService
     {
         public void NavigateTo<TViewModel>() where TViewModel : PageViewModel { }
