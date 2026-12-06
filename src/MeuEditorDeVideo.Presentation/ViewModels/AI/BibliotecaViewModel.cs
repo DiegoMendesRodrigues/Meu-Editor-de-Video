@@ -7,9 +7,17 @@ using MeuEditorDeVideo.Presentation.Localization;
 
 namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
 
-/// <summary>Opção do filtro de tipo de resultado da biblioteca; <paramref name="Kind"/> nulo = todos.</summary>
-public sealed record FiltroTipo(string? Kind, string Name, int Count = 0)
+/// <summary>Opção do filtro de tipo de resultado da biblioteca; <paramref name="Kind"/> nulo = todos. A quantidade é atualizada no próprio item (a seleção não se perde).</summary>
+public sealed partial class FiltroTipo(string? kind, string name) : ObservableObject
 {
+    public string? Kind { get; } = kind;
+
+    public string Name { get; } = name;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CountText))]
+    public partial int Count { get; set; }
+
     /// <summary>"(quantidade)": mostrada à esquerda do nome, menor e em azul escuro.</summary>
     public string CountText => $"({Count})";
 
@@ -120,13 +128,15 @@ public sealed partial class BibliotecaViewModel : SecaoCentralDeIaViewModel
             var toOffset = new DateTimeOffset(to, offset);
             // Quantidades por tipo: dentro das datas e do provedor escolhidos (o filtro de tipo não entra na própria conta).
             var inRange = Servico.LibraryEntries(fromOffset, toOffset, SelectedProvider?.Id, null);
-            var keepKind = SelectedKind?.Kind;
-            KindOptions.Clear();
-            KindOptions.Add(new FiltroTipo(null, Translator.T("Todos os tipos"), inRange.Count));
-            foreach (var kind in new[] { nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Image), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif) })
-                KindOptions.Add(new FiltroTipo(kind, CentralDeIaServico.FileKindName(kind), inRange.Count(e => e.Kind == kind)));
-            SelectedKind = KindOptions.FirstOrDefault(o => o.Kind == keepKind) ?? KindOptions[0];
-            var entries = Servico.LibraryEntries(fromOffset, toOffset, SelectedProvider?.Id, SelectedKind.Kind);
+            if (KindOptions.Count == 0)
+            {
+                KindOptions.Add(new FiltroTipo(null, Translator.T("Todos os tipos")));
+                foreach (var kind in new[] { nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Image), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif) })
+                    KindOptions.Add(new FiltroTipo(kind, CentralDeIaServico.FileKindName(kind)));
+                SelectedKind = KindOptions[0];
+            }
+            foreach (var option in KindOptions) option.Count = option.Kind is null ? inRange.Count : inRange.Count(e => e.Kind == option.Kind);
+            var entries = Servico.LibraryEntries(fromOffset, toOffset, SelectedProvider?.Id, SelectedKind?.Kind);
             Items.Clear();
             foreach (var e in entries)
             {

@@ -113,6 +113,22 @@ public class TarefasVisualizadorTests
                     var name = combo.GetVisualDescendants().OfType<TextBlock>().First(x => x.Text == "Todos os tipos");
                     Assert.Equal(name.FontSize - 2, count.FontSize);
                     Assert.NotNull(count.Foreground);
+
+                    // escolher um tipo mantém a escolha visível na caixa (a lista de opções não é refeita)
+                    var video = page.Library.KindOptions[1];
+                    combo.SelectedItem = video;
+                    Dispatcher.UIThread.RunJobs();
+                    Assert.Same(video, page.Library.SelectedKind);
+                    Assert.Same(video, combo.SelectedItem);
+                    Assert.Contains(combo.GetVisualDescendants().OfType<TextBlock>(), x => x.Text == "Vídeo" && x.IsEffectivelyVisible);
+                    Assert.Single(page.Library.Items);
+                    var audio = page.Library.KindOptions[2];
+                    combo.SelectedItem = audio;
+                    Dispatcher.UIThread.RunJobs();
+                    Assert.Same(audio, combo.SelectedItem);
+                    Assert.Empty(page.Library.Items);
+                    combo.SelectedItem = page.Library.KindOptions[0];
+                    Dispatcher.UIThread.RunJobs();
                     ButtonNamed(window, "Excluir da biblioteca");
                     Assert.True(ButtonNamed(window, "Inserir o resultado na linha da biblioteca").IsEnabled);
                     Assert.True(ButtonNamed(window, "Inserir o resultado na linha do tempo").IsEnabled);
