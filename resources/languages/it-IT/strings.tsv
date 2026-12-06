@@ -3527,3 +3527,11 @@ bfa8ef48	Mostra o nascondi la guida di questo campo
 2258da69	Pagamento rifiutato: controlla il piano e i crediti del tuo account presso il provider.
 3f71e9ec	Motivo indicato dal provider: {0}
 6cd301bc	Attività in esecuzione
+aaec979f	Elimina attività
+d809c608	Eliminare questa attività dalla cronologia? I contenuti multimediali già importati restano nella libreria del progetto e il registro dei consumi viene mantenuto.
+3a6207f2	Rimuovere dalla cronologia tutte le attività terminate? I contenuti multimediali già importati restano nella libreria del progetto e il registro dei consumi viene mantenuto.
+7579c918	Attività eliminata dalla cronologia.
+3c4544af	I file lasciati dall'attività presso il fornitore non sono ancora stati cancellati (nessuna connessione o chiave rifiutata). Resta nella cronologia finché la pulizia non riesce.
+2ee8296b	Attività rimosse dalla cronologia: {0}. Mantenute fino alla cancellazione dei file presso il fornitore: {1}.
+e5ab56ab	Elimina attività dalla cronologia
+a4c77554	Cancella attività completate

@@ -3529,3 +3529,11 @@ bfa8ef48	Tampilkan atau sembunyikan bantuan kolom ini
 2258da69	Pembayaran ditolak: periksa paket dan kredit akun Anda di penyedia.
 3f71e9ec	Alasan dari penyedia: {0}
 6cd301bc	Tugas sedang berjalan
+aaec979f	Hapus tugas
+d809c608	Hapus tugas ini dari riwayat? Media yang sudah diimpor tetap ada di pustaka proyek, dan catatan penggunaan tetap disimpan.
+3a6207f2	Hapus semua tugas yang sudah selesai dari riwayat? Media yang sudah diimpor tetap ada di pustaka proyek, dan catatan penggunaan tetap disimpan.
+7579c918	Tugas dihapus dari riwayat.
+3c4544af	File yang ditinggalkan tugas di penyedia belum dihapus (tidak ada koneksi atau kunci ditolak). Tugas tetap ada di riwayat sampai pembersihan berhasil.
+2ee8296b	Tugas dihapus dari riwayat: {0}. Dipertahankan sampai file di penyedia dihapus: {1}.
+e5ab56ab	Hapus tugas dari riwayat
+a4c77554	Bersihkan tugas selesai

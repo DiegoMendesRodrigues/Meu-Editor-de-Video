@@ -3529,3 +3529,11 @@ bfa8ef48	Vis eller skjul hjælp til dette felt
 2258da69	Betaling afvist: tjek abonnementet og kreditterne på din konto hos udbyderen.
 3f71e9ec	Årsag oplyst af udbyderen: {0}
 6cd301bc	Opgave kører
+aaec979f	Slet opgave
+d809c608	Vil du slette denne opgave fra historikken? Medier, der allerede er importeret, bliver i projektbiblioteket, og forbrugsloggen beholdes.
+3a6207f2	Vil du fjerne alle afsluttede opgaver fra historikken? Medier, der allerede er importeret, bliver i projektbiblioteket, og forbrugsloggen beholdes.
+7579c918	Opgaven er slettet fra historikken.
+3c4544af	De filer, opgaven efterlod hos udbyderen, er endnu ikke slettet (ingen forbindelse eller nøgle afvist). Den bliver i historikken, indtil oprydningen lykkes.
+2ee8296b	Opgaver fjernet fra historikken: {0}. Beholdt, indtil filerne hos udbyderen er slettet: {1}.
+e5ab56ab	Slet opgave fra historikken
+a4c77554	Ryd afsluttede opgaver

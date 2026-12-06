@@ -1623,3 +1623,11 @@ bfa8ef48	Mostrar ou esconder a ajuda deste campo
 2258da69	Cobrança recusada: verifique o plano e os créditos da sua conta no fornecedor.
 3f71e9ec	Motivo indicado pelo fornecedor: {0}
 6cd301bc	Tarefa em execução
+aaec979f	Eliminar tarefa
+d809c608	Eliminar esta tarefa do histórico? Os conteúdos multimédia já importados continuam na biblioteca do projeto e o registo de consumo é mantido.
+3a6207f2	Remover do histórico todas as tarefas terminadas? Os conteúdos multimédia já importados continuam na biblioteca do projeto e o registo de consumo é mantido.
+7579c918	Tarefa eliminada do histórico.
+3c4544af	Os ficheiros que a tarefa deixou no fornecedor ainda não foram apagados (sem ligação ou chave recusada). Fica no histórico até a limpeza ter sucesso.
+2ee8296b	Tarefas removidas do histórico: {0}. Mantidas até apagar os ficheiros no fornecedor: {1}.
+e5ab56ab	Eliminar tarefa do histórico
+a4c77554	Limpar tarefas concluídas

@@ -3224,3 +3224,11 @@ bfa8ef48	Hilfe zu diesem Feld ein- oder ausblenden
 2258da69	Zahlung abgelehnt: Prüfen Sie den Tarif und das Guthaben Ihres Kontos beim Anbieter.
 3f71e9ec	Vom Anbieter genannter Grund: {0}
 6cd301bc	Aufgabe läuft
+aaec979f	Aufgabe löschen
+d809c608	Diese Aufgabe aus dem Verlauf löschen? Bereits importierte Medien bleiben in der Projektbibliothek, und das Verbrauchsprotokoll bleibt erhalten.
+3a6207f2	Alle abgeschlossenen Aufgaben aus dem Verlauf entfernen? Bereits importierte Medien bleiben in der Projektbibliothek, und das Verbrauchsprotokoll bleibt erhalten.
+7579c918	Aufgabe aus dem Verlauf gelöscht.
+3c4544af	Die Dateien, die die Aufgabe beim Anbieter hinterlassen hat, wurden noch nicht gelöscht (keine Verbindung oder Schlüssel abgelehnt). Die Aufgabe bleibt im Verlauf, bis die Bereinigung gelingt.
+2ee8296b	Aus dem Verlauf entfernte Aufgaben: {0}. Beibehalten, bis die Dateien beim Anbieter gelöscht sind: {1}.
+e5ab56ab	Aufgabe aus dem Verlauf löschen
+a4c77554	Abgeschlossene Aufgaben entfernen

@@ -3210,3 +3210,11 @@ bfa8ef48	Show or hide help for this field
 2258da69	Payment refused: check the plan and credits of your account with the provider.
 3f71e9ec	Reason given by the provider: {0}
 6cd301bc	Task running
+aaec979f	Delete task
+d809c608	Delete this task from the history? Media already imported stays in the project library, and the usage record is kept.
+3a6207f2	Remove all finished tasks from the history? Media already imported stays in the project library, and the usage record is kept.
+7579c918	Task deleted from the history.
+3c4544af	The files this task left with the provider have not been deleted yet (no connection or key rejected). It stays in the history until the cleanup succeeds.
+2ee8296b	Tasks removed from the history: {0}. Kept until the files at the provider are deleted: {1}.
+e5ab56ab	Delete task from history
+a4c77554	Clear finished tasks

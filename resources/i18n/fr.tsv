@@ -3211,3 +3211,11 @@ bfa8ef48	Afficher ou masquer l'aide de ce champ
 2258da69	Paiement refusé : vérifiez l'offre et les crédits de votre compte chez le fournisseur.
 3f71e9ec	Motif indiqué par le fournisseur : {0}
 6cd301bc	Tâche en cours
+aaec979f	Supprimer la tâche
+d809c608	Supprimer cette tâche de l'historique ? Les médias déjà importés restent dans la bibliothèque du projet, et le journal de consommation est conservé.
+3a6207f2	Retirer de l'historique toutes les tâches terminées ? Les médias déjà importés restent dans la bibliothèque du projet, et le journal de consommation est conservé.
+7579c918	Tâche supprimée de l'historique.
+3c4544af	Les fichiers que la tâche a laissés chez le fournisseur n'ont pas encore été effacés (pas de connexion ou clé refusée). Elle reste dans l'historique jusqu'à la réussite du nettoyage.
+2ee8296b	Tâches retirées de l'historique : {0}. Conservées jusqu'à l'effacement des fichiers chez le fournisseur : {1}.
+e5ab56ab	Supprimer la tâche de l'historique
+a4c77554	Effacer les tâches terminées

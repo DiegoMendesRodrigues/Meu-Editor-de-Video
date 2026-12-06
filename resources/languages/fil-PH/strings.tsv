@@ -3529,3 +3529,11 @@ bfa8ef48	Ipakita o itago ang tulong para sa field na ito
 2258da69	Tinanggihan ang bayad: suriin ang plano at mga credit ng iyong account sa provider.
 3f71e9ec	Dahilang ibinigay ng provider: {0}
 6cd301bc	Tumatakbo ang gawain
+aaec979f	Burahin ang gawain
+d809c608	Buruhin ang gawaing ito sa kasaysayan? Mananatili sa aklatan ng proyekto ang mga midyang na-import na, at itatago ang talaan ng konsumo.
+3a6207f2	Alisin sa kasaysayan ang lahat ng natapos na gawain? Mananatili sa aklatan ng proyekto ang mga midyang na-import na, at itatago ang talaan ng konsumo.
+7579c918	Nabura na ang gawain sa kasaysayan.
+3c4544af	Hindi pa nabubura ang mga file na iniwan ng gawain sa provider (walang koneksyon o tinanggihang susi). Mananatili ito sa kasaysayan hanggang magtagumpay ang paglilinis.
+2ee8296b	Mga gawaing inalis sa kasaysayan: {0}. Itinabi hanggang mabura ang mga file sa provider: {1}.
+e5ab56ab	Burahin ang gawain sa kasaysayan
+a4c77554	Linisin ang mga natapos na gawain

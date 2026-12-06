@@ -430,6 +430,64 @@ public class CloudJobsTests
     }
 
     [Fact]
+    public async Task Excluir_tarefa_terminada_tira_do_historico_gravado_e_so_ela()
+    {
+        var rig = new Rig();
+        var (done, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.2m), "m");
+        var (other, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.2m), "m");
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+        await rig.Manager.RefreshAsync(done.Id);
+
+        Assert.Equal(AiJobManager.RemoveOutcome.Removed, await rig.Manager.RemoveAsync(done.Id));
+
+        Assert.Equal(other.Id, Assert.Single(rig.Manager.Jobs).Id);
+        Assert.Equal(other.Id, Assert.Single(rig.Jobs.Load()).Id); // e o arquivo de histórico também
+        Assert.Equal(AiJobManager.RemoveOutcome.NotFound, await rig.Manager.RemoveAsync(done.Id));
+    }
+
+    [Fact]
+    public async Task Tarefa_em_execucao_nao_pode_ser_excluida()
+    {
+        var rig = new Rig();
+        var (job, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.2m), "m");
+
+        Assert.Equal(AiJobManager.RemoveOutcome.StillRunning, await rig.Manager.RemoveAsync(job.Id));
+        Assert.Single(rig.Manager.Jobs);
+    }
+
+    [Fact]
+    public async Task Excluir_tarefa_com_arquivos_no_provedor_apaga_antes_e_se_nao_der_ela_fica()
+    {
+        var (rig, job) = await SubmittedWithFiles();
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+        rig.Provider.CleanupUnavailable = true; // sem conexão no fim da tarefa
+        await rig.Manager.RefreshAsync(job.Id);
+
+        Assert.Equal(AiJobManager.RemoveOutcome.RemoteFilesPending, await rig.Manager.RemoveAsync(job.Id));
+        Assert.Single(rig.Manager.Jobs); // os ids não se perdem
+
+        rig.Provider.CleanupUnavailable = false; // voltou a conexão
+        Assert.Equal(AiJobManager.RemoveOutcome.Removed, await rig.Manager.RemoveAsync(job.Id));
+        Assert.Equal(RemoteFiles, rig.Provider.Deleted);
+        Assert.Empty(rig.Manager.Jobs);
+    }
+
+    [Fact]
+    public async Task Limpar_concluidas_remove_as_terminadas_e_mantem_as_abertas_e_as_com_arquivos_pendentes()
+    {
+        var rig = new Rig();
+        var (finished, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.2m), "m");
+        await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.2m), "m"); // segue aberta
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+        await rig.Manager.RefreshAsync(finished.Id);
+
+        var (removed, kept) = await rig.Manager.RemoveFinishedAsync();
+
+        Assert.Equal((1, 0), (removed, kept));
+        Assert.Single(rig.Manager.Jobs); // só a aberta
+    }
+
+    [Fact]
     public async Task Ids_dos_arquivos_no_provedor_ficam_gravados_com_a_tarefa_e_nada_e_apagado_enquanto_ela_roda()
     {
         var (rig, job) = await SubmittedWithFiles();

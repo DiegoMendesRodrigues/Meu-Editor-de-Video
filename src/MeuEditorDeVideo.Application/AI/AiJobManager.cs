@@ -246,6 +246,51 @@ public sealed class AiJobManager
         return job is null ? null : Upsert(job with { ResultAssetId = assetId.ToString(), UpdatedAt = _clock() });
     }
 
+    /// <summary>Resultado de excluir uma tarefa do histórico.</summary>
+    public enum RemoveOutcome
+    {
+        Removed,
+        NotFound,
+
+        /// <summary>A tarefa ainda está em execução: cancele antes de excluir.</summary>
+        StillRunning,
+
+        /// <summary>A tarefa deixou arquivos no provedor e a limpeza não deu certo: fica no histórico até apagar, para os ids não se perderem.</summary>
+        RemoteFilesPending,
+    }
+
+    /// <summary>
+    /// Exclui uma tarefa terminada do histórico. Se ela deixou arquivos no provedor, tenta apagá-los antes; se não conseguir, a tarefa
+    /// fica (senão os arquivos ficariam na conta sem registro). O histórico de consumo e a mídia importada não são tocados.
+    /// </summary>
+    public async Task<RemoveOutcome> RemoveAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        var job = Find(id);
+        if (job is null) return RemoveOutcome.NotFound;
+        if (!IsFinal(job.Status)) return RemoveOutcome.StillRunning;
+        if (job.RemoteFileIds.Count > 0)
+        {
+            job = await CleanUpRemoteFilesAsync(job, cancellationToken).ConfigureAwait(false);
+            if (job.RemoteFileIds.Count > 0) return RemoveOutcome.RemoteFilesPending;
+        }
+        lock (_gate) _jobs.RemoveAll(j => j.Id == id);
+        Persist();
+        Changed?.Invoke(this, EventArgs.Empty);
+        return RemoveOutcome.Removed;
+    }
+
+    /// <summary>Exclui todas as tarefas terminadas (tentando antes apagar os arquivos que deixaram no provedor). Devolve quantas saíram e quantas ficaram.</summary>
+    public async Task<(int Removed, int Kept)> RemoveFinishedAsync(CancellationToken cancellationToken = default)
+    {
+        int removed = 0, kept = 0;
+        foreach (var job in Jobs.Where(j => IsFinal(j.Status)))
+        {
+            if (await RemoveAsync(job.Id, cancellationToken).ConfigureAwait(false) == RemoveOutcome.Removed) removed++;
+            else kept++;
+        }
+        return (removed, kept);
+    }
+
     /// <summary>Remove da lista as tarefas terminadas (o histórico de consumo permanece).</summary>
     public void ClearFinished()
     {

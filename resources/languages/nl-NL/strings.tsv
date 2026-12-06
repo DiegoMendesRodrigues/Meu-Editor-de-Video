@@ -3529,3 +3529,11 @@ bfa8ef48	Hulp bij dit veld tonen of verbergen
 2258da69	Betaling geweigerd: controleer het abonnement en het tegoed van uw account bij de aanbieder.
 3f71e9ec	Reden opgegeven door de aanbieder: {0}
 6cd301bc	Taak wordt uitgevoerd
+aaec979f	Taak verwijderen
+d809c608	Deze taak uit de geschiedenis verwijderen? Al geïmporteerde media blijven in de projectbibliotheek en het verbruiksregister blijft bewaard.
+3a6207f2	Alle voltooide taken uit de geschiedenis verwijderen? Al geïmporteerde media blijven in de projectbibliotheek en het verbruiksregister blijft bewaard.
+7579c918	Taak uit de geschiedenis verwijderd.
+3c4544af	De bestanden die de taak bij de aanbieder heeft achtergelaten, zijn nog niet gewist (geen verbinding of sleutel geweigerd). De taak blijft in de geschiedenis staan tot het opruimen lukt.
+2ee8296b	Uit de geschiedenis verwijderde taken: {0}. Bewaard tot de bestanden bij de aanbieder zijn gewist: {1}.
+e5ab56ab	Taak uit geschiedenis verwijderen
+a4c77554	Voltooide taken wissen

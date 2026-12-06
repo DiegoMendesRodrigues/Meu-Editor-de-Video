@@ -468,6 +468,36 @@ public sealed class CentralDeIaServico
         };
     }
 
+    // ------------------------------------------------------------ excluir do histórico
+
+    /// <summary>Exclui uma tarefa terminada do histórico, depois de confirmar. Devolve o texto para mostrar ao usuário.</summary>
+    public async Task<string> RemoveJobAsync(Guid id, CancellationToken ct = default)
+    {
+        if (!_dialogs.Confirm(Translator.T("Excluir tarefa"),
+                Translator.T("Excluir esta tarefa do histórico? A mídia já importada continua na biblioteca do projeto, e o registro de consumo é mantido.")))
+            return "";
+        var outcome = await _manager.RemoveAsync(id, ct);
+        Sync();
+        return outcome switch
+        {
+            AiJobManager.RemoveOutcome.Removed => Translator.T("Tarefa excluída do histórico."),
+            AiJobManager.RemoveOutcome.RemoteFilesPending => Translator.T("Os arquivos que a tarefa deixou no provedor ainda não foram apagados (sem conexão ou chave recusada). Ela fica no histórico até a limpeza dar certo."),
+            _ => "",
+        };
+    }
+
+    /// <summary>Exclui todas as tarefas terminadas do histórico, depois de confirmar.</summary>
+    public async Task<string> RemoveFinishedJobsAsync(CancellationToken ct = default)
+    {
+        if (!_manager.Jobs.Any(j => AiJobManager.IsFinal(j.Status))) return "";
+        if (!_dialogs.Confirm(Translator.T("Limpar concluídas"),
+                Translator.T("Remover do histórico todas as tarefas terminadas? A mídia já importada continua na biblioteca do projeto, e o registro de consumo é mantido.")))
+            return "";
+        var (removed, kept) = await _manager.RemoveFinishedAsync(ct);
+        Sync();
+        return Translator.F("Tarefas removidas do histórico: {0}. Mantidas até apagar os arquivos no provedor: {1}.", removed, kept);
+    }
+
     // ------------------------------------------------------------ resultado: biblioteca e linha do tempo
 
     /// <summary>Há uma linha do tempo aberta para receber a mídia gerada?</summary>

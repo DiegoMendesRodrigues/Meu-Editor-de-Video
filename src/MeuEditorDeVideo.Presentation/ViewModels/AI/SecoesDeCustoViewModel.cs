@@ -184,6 +184,9 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     /// <summary>Já está na biblioteca: oferece inserir na linha do tempo (com o editor aberto).</summary>
     public bool CanInsert => Job.ResultAssetId is not null && servico.CanInsert;
 
+    /// <summary>Tarefa terminada (concluída, falha ou cancelada): pode ser excluída do histórico.</summary>
+    public bool CanDelete => MeuEditorDeVideo.Application.AI.AiJobManager.IsFinal(Job.Status);
+
     public bool CanCancel => Job.Status is AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Queued or AiJobStatus.Unknown;
 
     public string ErrorText => Job.SafeErrorCode switch
@@ -217,6 +220,20 @@ public sealed partial class TarefasViewModel : SecaoCentralDeIaViewModel
 
     [RelayCommand]
     private async Task RefreshJobsAsync() => await Servico.RefreshJobsAsync();
+
+    [RelayCommand]
+    private async Task DeleteAsync(TarefaViewModel item)
+    {
+        var message = await Servico.RemoveJobAsync(item.Job.Id);
+        if (message.Length > 0) Message = message;
+    }
+
+    [RelayCommand]
+    private async Task ClearFinishedAsync()
+    {
+        var message = await Servico.RemoveFinishedJobsAsync();
+        if (message.Length > 0) Message = message;
+    }
 
     [RelayCommand]
     private async Task CancelAsync(TarefaViewModel item) => Message = await Servico.CancelJobAsync(item.Job.Id);

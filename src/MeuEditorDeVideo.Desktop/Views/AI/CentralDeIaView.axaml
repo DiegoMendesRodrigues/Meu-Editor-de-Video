@@ -455,7 +455,10 @@
                 <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:TarefasViewModel">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Text="Tarefas na nuvem" Classes="ia-title" />
-                        <Button Grid.Column="1" Content="Atualizar" Command="{Binding RefreshJobsCommand}" Padding="10,3" AutomationProperties.Name="Atualizar tarefas" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                            <Button Content="Limpar concluídas" Command="{Binding ClearFinishedCommand}" Padding="10,3" AutomationProperties.Name="Limpar tarefas concluídas" />
+                            <Button Content="Atualizar" Command="{Binding RefreshJobsCommand}" Padding="10,3" AutomationProperties.Name="Atualizar tarefas" />
+                        </StackPanel>
                     </Grid>
                     <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
                     <TextBlock Text="{Binding Message}" Classes="ia-wrap" AutomationProperties.Name="Mensagem das tarefas" />
@@ -487,6 +490,9 @@
                                             <Button Content="Inserir na linha do tempo" IsVisible="{Binding CanInsert}" Padding="10,3"
                                                     Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).InsertResultCommand}" CommandParameter="{Binding}"
                                                     AutomationProperties.Name="Inserir o resultado na linha do tempo" />
+                                            <Button Content="Excluir" IsVisible="{Binding CanDelete}" Padding="10,3"
+                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="Excluir tarefa do histórico" />
                                             <Button Content="Cancelar" IsEnabled="{Binding CanCancel}" Padding="10,3"
                                                     Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
                                                     AutomationProperties.Name="Cancelar tarefa" />

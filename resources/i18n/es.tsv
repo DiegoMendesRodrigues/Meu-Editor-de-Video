@@ -2989,3 +2989,11 @@ bfa8ef48	Mostrar u ocultar la ayuda de este campo
 2258da69	Cobro rechazado: revise el plan y los créditos de su cuenta en el proveedor.
 3f71e9ec	Motivo indicado por el proveedor: {0}
 6cd301bc	Tarea en ejecución
+aaec979f	Eliminar tarea
+d809c608	¿Eliminar esta tarea del historial? Los medios ya importados permanecen en la biblioteca del proyecto y el registro de consumo se conserva.
+3a6207f2	¿Quitar del historial todas las tareas terminadas? Los medios ya importados permanecen en la biblioteca del proyecto y el registro de consumo se conserva.
+7579c918	Tarea eliminada del historial.
+3c4544af	Los archivos que la tarea dejó en el proveedor aún no se han borrado (sin conexión o clave rechazada). Permanece en el historial hasta que la limpieza se complete.
+2ee8296b	Tareas quitadas del historial: {0}. Conservadas hasta borrar los archivos en el proveedor: {1}.
+e5ab56ab	Eliminar tarea del historial
+a4c77554	Limpiar tareas completadas

@@ -3529,3 +3529,11 @@ bfa8ef48	Bu alanın yardımını göster veya gizle
 2258da69	Ödeme reddedildi: sağlayıcıdaki hesabınızın planını ve kredilerini kontrol edin.
 3f71e9ec	Sağlayıcının bildirdiği neden: {0}
 6cd301bc	Görev çalışıyor
+aaec979f	Görevi sil
+d809c608	Bu görev geçmişten silinsin mi? Daha önce içe aktarılan medya proje kitaplığında kalır ve tüketim kaydı korunur.
+3a6207f2	Tamamlanan tüm görevler geçmişten kaldırılsın mı? Daha önce içe aktarılan medya proje kitaplığında kalır ve tüketim kaydı korunur.
+7579c918	Görev geçmişten silindi.
+3c4544af	Görevin sağlayıcıda bıraktığı dosyalar henüz silinmedi (bağlantı yok veya anahtar reddedildi). Temizlik başarılı olana kadar geçmişte kalır.
+2ee8296b	Geçmişten kaldırılan görevler: {0}. Sağlayıcıdaki dosyalar silinene kadar tutulanlar: {1}.
+e5ab56ab	Görevi geçmişten sil
+a4c77554	Tamamlanan görevleri temizle
