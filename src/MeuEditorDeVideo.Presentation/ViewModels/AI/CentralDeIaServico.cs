@@ -203,7 +203,6 @@ public sealed class CentralDeIaServico
     private static string BalanceText(ProviderBalance b) => b.Unit switch
     {
         ProviderBalance.Credits => Translator.F("{0} créditos", CentralDeIaTexto.Quantity(b.Amount)),
-        ProviderBalance.Characters => Translator.F("{0} caracteres restantes", b.Amount.ToString("N0", CultureInfo.GetCultureInfo("pt-BR"))),
         _ => CentralDeIaTexto.Money(b.Amount, b.Unit),
     };
 

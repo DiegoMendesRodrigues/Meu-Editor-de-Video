@@ -282,10 +282,10 @@ public sealed class ElevenLabsProviderTests : IDisposable
     }
 
     [Fact]
-    public async Task Saldo_e_o_que_resta_de_caracteres_e_falha_vira_nulo()
+    public async Task Saldo_e_o_que_resta_de_creditos_e_falha_vira_nulo()
     {
         var ok = Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"character_count":1200,"character_limit":10000,"tier":"starter"}""")));
-        Assert.Equal(new ProviderBalance(8800, ProviderBalance.Characters), await ok.GetBalanceAsync(default));
+        Assert.Equal(new ProviderBalance(8800, ProviderBalance.Credits), await ok.GetBalanceAsync(default));
         Assert.Null(await Provider(new FakeHandler(_ => FakeHandler.Json(401, """{"detail":"x"}"""))).GetBalanceAsync(default));
         Assert.Null(await Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"tier":"free"}"""))).GetBalanceAsync(default));
     }

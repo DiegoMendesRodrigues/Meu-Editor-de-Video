@@ -120,7 +120,7 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         }
     }
 
-    /// <summary>Caracteres que ainda restam no período (<c>character_limit</c> − <c>character_count</c> de <c>/v1/user/subscription</c>).</summary>
+    /// <summary>Créditos que ainda restam no período (<c>character_limit</c> − <c>character_count</c> de <c>/v1/user/subscription</c>; a ElevenLabs chama esse limite de créditos).</summary>
     public async Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken)
     {
         try
@@ -133,7 +133,7 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
             if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("character_limit", out var limit) || !root.TryGetProperty("character_count", out var used)
                 || limit.ValueKind != JsonValueKind.Number || used.ValueKind != JsonValueKind.Number || !limit.TryGetInt64(out var max) || !used.TryGetInt64(out var spent))
                 return null;
-            return new ProviderBalance(Math.Max(0, max - spent), ProviderBalance.Characters);
+            return new ProviderBalance(Math.Max(0, max - spent), ProviderBalance.Credits);
         }
         catch (CloudProviderException)
         {
