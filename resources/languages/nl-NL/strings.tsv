@@ -3561,5 +3561,8 @@ d9bbe092	Volume van de viewer
 08db3ed3	Media ingevoegd in de tijdlijn, aan het einde van de reeks. Gebruik Ongedaan maken in de editor om terug te draaien.
 1ad0f77f	Het adres van het gegenereerde bestand staat niet bij de toegestane hosts van de aanbieder ({0}). De download is om veiligheidsredenen geblokkeerd.
 abc96bd9	Klaar voor gebruik met {0}
-cf899fa1	Klaar voor gebruik (geen bestedingslimiet ingesteld)
 1f7e8876	Selectie uit de takenlijn verwijderen
+52ba6d0a	Klaar voor gebruik (deze aanbieder geeft het saldo niet door)
+b9c673f5	Klaar voor gebruik (saldo nog niet opgevraagd)
+c7ed78ff	{0} credits
+12d51d8b	{0} tekens over

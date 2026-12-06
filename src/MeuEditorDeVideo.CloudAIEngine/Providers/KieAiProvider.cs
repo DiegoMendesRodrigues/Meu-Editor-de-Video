@@ -25,7 +25,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// NÃO há cancelamento nem chave de idempotência na documentação lida: o cancelamento devolve "não confirmado" e um envio
 /// com resposta ambígua exige consulta antes de reenviar.
 /// </summary>
-internal sealed class KieAiProvider : CloudProviderBase, IDisposable
+internal sealed class KieAiProvider : CloudProviderBase, ICloudBalanceProvider, IDisposable
 {
     public const string Id = "kie-ai";
     public const string ApiHost = "api.kie.ai";
@@ -80,6 +80,23 @@ internal sealed class KieAiProvider : CloudProviderBase, IDisposable
         catch (CloudProviderException ex)
         {
             return ToConnection(ex);
+        }
+    }
+
+    /// <summary>Créditos restantes (<c>data</c> é um número solto; a Kie.ai não informa o valor em dinheiro).</summary>
+    public async Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var key = RequireKey();
+            var response = await _api.SendAsync(HttpMethod.Get, "/api/v1/chat/credit", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            using var doc = ParseEnvelope(response, key, out var data);
+            return data.ValueKind == JsonValueKind.Number && data.TryGetDecimal(out var amount) && amount >= 0
+                ? new ProviderBalance(amount, ProviderBalance.Credits) : null;
+        }
+        catch (CloudProviderException)
+        {
+            return null;
         }
     }
 

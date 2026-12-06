@@ -31,7 +31,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// fica em memória (limitado) até o <see cref="DownloadResultAsync"/> gravá-lo. Nenhuma URL vem do usuário nem do catálogo:
 /// <c>source_url</c>/<c>cloud_storage_url</c> e <c>webhook</c> nunca são enviados. NÃO foi validado com chave real nesta fase.
 /// </summary>
-internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemoteFileCleanup, IDisposable
+internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemoteFileCleanup, ICloudBalanceProvider, IDisposable
 {
     public const string Id = "elevenlabs";
     public const string ApiHost = "api.elevenlabs.io";
@@ -117,6 +117,27 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         catch (CloudProviderException ex)
         {
             return ToConnection(ex);
+        }
+    }
+
+    /// <summary>Caracteres que ainda restam no período (<c>character_limit</c> − <c>character_count</c> de <c>/v1/user/subscription</c>).</summary>
+    public async Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var key = RequireKey();
+            var response = await _api.SendAsync(HttpMethod.Get, "/v1/user/subscription", null, null, Headers(key), key, cancellationToken).ConfigureAwait(false);
+            if (response.Status != 200) return null;
+            using var doc = ParseJson(response, ambiguous: false);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("character_limit", out var limit) || !root.TryGetProperty("character_count", out var used)
+                || limit.ValueKind != JsonValueKind.Number || used.ValueKind != JsonValueKind.Number || !limit.TryGetInt64(out var max) || !used.TryGetInt64(out var spent))
+                return null;
+            return new ProviderBalance(Math.Max(0, max - spent), ProviderBalance.Characters);
+        }
+        catch (CloudProviderException)
+        {
+            return null;
         }
     }
 

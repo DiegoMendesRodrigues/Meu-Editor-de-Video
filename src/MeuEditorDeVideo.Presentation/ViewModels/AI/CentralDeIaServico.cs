@@ -159,28 +159,53 @@ public sealed class CentralDeIaServico
         return HasKey(providerId) ? CloudAiAccess.Allowed : CloudAiAccess.NoCredential;
     }
 
+    private readonly Dictionary<string, ProviderBalance?> _balances = new(StringComparer.Ordinal);
+    private bool _refreshingBalances;
+
     /// <summary>
-    /// Quanto ainda cabe nos limites de gasto definidos em Configurações de IA (o menor entre o que resta no mês e no dia); nulo sem limite.
-    /// Os provedores não informam saldo da conta: este é o orçamento do aplicativo.
+    /// Consulta o saldo da conta nos provedores ligados, com chave e que informam saldo (só leitura, host fixo do adaptador, nada do
+    /// projeto). O resultado vale até a próxima consulta; falha vira "saldo não consultado".
     /// </summary>
-    public decimal? AvailableToSpend(DateTimeOffset now)
+    public async Task RefreshBalancesAsync(CancellationToken ct = default)
     {
-        var c = Cloud;
-        decimal? best = null;
-        if (c.MonthlyLimit is { } month) best = Math.Max(0, month - MonthSpent(now));
-        if (c.DailyLimit is { } day)
+        if (_refreshingBalances) return;
+        _refreshingBalances = true;
+        try
         {
-            var start = new DateTimeOffset(now.Year, now.Month, now.Day, 0, 0, 0, now.Offset);
-            var left = Math.Max(0, day - _budget.Spent(start, start.AddDays(1), c.BudgetCurrency));
-            best = best is null ? left : Math.Min(best.Value, left);
+            foreach (var id in Cloud.EnabledProviders.ToList())
+            {
+                if (Access(id) != CloudAiAccess.Allowed || _fonte.Providers.Find(id) is not ICloudBalanceProvider provider) continue;
+                try
+                {
+                    _balances[id] = await provider.GetBalanceAsync(ct);
+                }
+                catch (CloudCallFailedException)
+                {
+                    _balances[id] = null;
+                }
+            }
+            Raise();
         }
-        return best;
+        finally
+        {
+            _refreshingBalances = false;
+        }
     }
 
-    /// <summary>Texto "Pronto para o uso com {valor}" (moeda do orçamento), ou sem limite quando nenhum foi definido.</summary>
-    public string ReadyText() => AvailableToSpend(DateTimeOffset.Now) is { } v
-        ? Translator.F("Pronto para o uso com {0}", CentralDeIaTexto.Money(v, Cloud.BudgetCurrency))
-        : Translator.T("Pronto para o uso (sem limite de gasto definido)");
+    /// <summary>Texto "Pronto para o uso com {saldo}" da conta do provedor; explica quando o provedor não informa saldo ou ele não foi consultado.</summary>
+    public string ReadyText(string providerId)
+    {
+        if (_fonte.Providers.Find(providerId) is not ICloudBalanceProvider) return Translator.T("Pronto para o uso (este provedor não informa o saldo)");
+        if (!_balances.TryGetValue(providerId, out var balance) || balance is null) return Translator.T("Pronto para o uso (saldo ainda não consultado)");
+        return Translator.F("Pronto para o uso com {0}", BalanceText(balance));
+    }
+
+    private static string BalanceText(ProviderBalance b) => b.Unit switch
+    {
+        ProviderBalance.Credits => Translator.F("{0} créditos", CentralDeIaTexto.Quantity(b.Amount)),
+        ProviderBalance.Characters => Translator.F("{0} caracteres restantes", b.Amount.ToString("N0", CultureInfo.GetCultureInfo("pt-BR"))),
+        _ => CentralDeIaTexto.Money(b.Amount, b.Unit),
+    };
 
     public static string AccessText(CloudAiAccess access) => access switch
     {
@@ -246,6 +271,7 @@ public sealed class CentralDeIaServico
         }
         _connections[providerId] = status;
         Raise();
+        if (status == ProviderConnectionStatus.Connected) _ = RefreshBalancesAsync(CancellationToken.None);
         return status;
     }
 
@@ -343,6 +369,7 @@ public sealed class CentralDeIaServico
         var (job, budget) = await _manager.SubmitAsync(request, capability, estimate, info.Model.Id, ct);
         Sync();
         EnsurePolling();
+        if (budget.Allowed) _ = RefreshBalancesAsync(CancellationToken.None); // o saldo baixou com o envio
         if (!budget.Allowed) return new EnvioResposta(EnvioResultado.OrcamentoBloqueado, BudgetText(budget) ?? "Orçamento esgotado.");
         return job.Status switch
         {

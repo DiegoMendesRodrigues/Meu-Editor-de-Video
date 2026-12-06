@@ -3561,5 +3561,8 @@ d9bbe092	Lakas ng tunog ng viewer
 08db3ed3	Naipasok ang midya sa timeline, sa dulo ng sequence. Gamitin ang Undo sa editor para ibalik.
 1ad0f77f	Wala sa mga pinapayagang host ng provider ang address ng nabuong file ({0}). Hinarang ang pag-download para sa seguridad.
 abc96bd9	Handa nang gamitin na may {0}
-cf899fa1	Handa nang gamitin (walang itinakdang limitasyon sa gastos)
 1f7e8876	Burahin ang napili sa linya ng mga gawain
+52ba6d0a	Handa nang gamitin (hindi nag-uulat ng balanse ang provider na ito)
+b9c673f5	Handa nang gamitin (hindi pa nasusuri ang balanse)
+c7ed78ff	{0} credit
+12d51d8b	{0} karakter ang natitira

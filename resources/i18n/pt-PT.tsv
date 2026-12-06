@@ -1655,5 +1655,8 @@ d9bbe092	Volume do visualizador
 08db3ed3	Conteúdo multimédia inserido na linha de tempo, no fim da sequência. Use Anular no editor para reverter.
 1ad0f77f	O endereço do ficheiro gerado não está entre os anfitriões permitidos do fornecedor ({0}). A transferência foi bloqueada por segurança.
 abc96bd9	Pronto a usar com {0}
-cf899fa1	Pronto a usar (sem limite de gastos definido)
 1f7e8876	Eliminar a seleção da linha de tarefas
+52ba6d0a	Pronto a usar (este fornecedor não informa o saldo)
+b9c673f5	Pronto a usar (saldo ainda não consultado)
+c7ed78ff	{0} créditos
+12d51d8b	{0} carateres restantes

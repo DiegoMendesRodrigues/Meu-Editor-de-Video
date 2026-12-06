@@ -201,6 +201,25 @@ public interface ICloudRemoteFileCleanup
     Task DeleteRemoteFilesAsync(IReadOnlyList<string> remoteFileIds, CancellationToken cancellationToken);
 }
 
+/// <summary>
+/// Saldo que a conta do provedor ainda tem. <paramref name="Unit"/> é um código de moeda ("USD") ou <see cref="Credits"/> /
+/// <see cref="Characters"/> quando o provedor informa o saldo nessa unidade (sem conversão para dinheiro).
+/// </summary>
+public sealed record ProviderBalance(decimal Amount, string Unit)
+{
+    public const string Credits = "credits";
+    public const string Characters = "characters";
+}
+
+/// <summary>
+/// Opcional: adaptadores de provedores que informam o saldo da conta. A consulta é só de leitura, vai ao host fixo do adaptador e
+/// devolve <c>null</c> quando o provedor não responde com um saldo utilizável (chave sem permissão, formato novo, sem conexão).
+/// </summary>
+public interface ICloudBalanceProvider
+{
+    Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken);
+}
+
 /// <summary>Localiza o adaptador de um provedor.</summary>
 public interface ICloudProviderRegistry
 {

@@ -563,6 +563,15 @@ public sealed class FalAiProviderTests : IDisposable
     }
 
     [Fact]
+    public async Task Saldo_vem_dos_creditos_da_conta_e_chave_sem_permissao_vira_nulo()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"username":"u","credits":{"current_balance":24.5,"currency":"USD"}}"""));
+        Assert.Equal(new ProviderBalance(24.5m, "USD"), await Provider(handler).GetBalanceAsync(default));
+        Assert.Equal("/v1/account/billing", handler.Requests[0].Uri.AbsolutePath);
+        Assert.Null(await Provider(new FakeHandler(_ => FakeHandler.Json(403, """{"error":{"type":"forbidden","message":"x"}}"""))).GetBalanceAsync(default));
+    }
+
+    [Fact]
     public async Task A_chave_nunca_aparece_em_logs_nem_em_mensagens_de_erro()
     {
         var echo = $"{{\"detail\":\"chave {Key} invalida; Authorization: Key {Key}\",\"error_type\":\"bad_request\"}}";

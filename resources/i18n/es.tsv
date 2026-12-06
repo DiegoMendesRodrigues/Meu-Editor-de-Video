@@ -3021,5 +3021,8 @@ d9bbe092	Volumen del visor
 08db3ed3	Medio insertado en la línea de tiempo, al final de la secuencia. Use Deshacer en el editor para revertirlo.
 1ad0f77f	La dirección del archivo generado no está entre los hosts permitidos del proveedor ({0}). La descarga se bloqueó por seguridad.
 abc96bd9	Listo para usar con {0}
-cf899fa1	Listo para usar (sin límite de gasto definido)
 1f7e8876	Eliminar la selección de la línea de tareas
+52ba6d0a	Listo para usar (este proveedor no informa el saldo)
+b9c673f5	Listo para usar (saldo aún no consultado)
+c7ed78ff	{0} créditos
+12d51d8b	{0} caracteres restantes

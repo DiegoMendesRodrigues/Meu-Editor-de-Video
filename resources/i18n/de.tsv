@@ -3256,5 +3256,8 @@ d9bbe092	Lautstärke des Viewers
 08db3ed3	Medium am Ende der Sequenz in die Zeitleiste eingefügt. Mit „Rückgängig“ im Editor lässt es sich zurücknehmen.
 1ad0f77f	Die Adresse der erzeugten Datei gehört nicht zu den erlaubten Hosts des Anbieters ({0}). Der Download wurde aus Sicherheitsgründen blockiert.
 abc96bd9	Einsatzbereit mit {0}
-cf899fa1	Einsatzbereit (kein Ausgabenlimit festgelegt)
 1f7e8876	Auswahl aus der Aufgabenzeile löschen
+52ba6d0a	Einsatzbereit (dieser Anbieter meldet kein Guthaben)
+b9c673f5	Einsatzbereit (Guthaben noch nicht abgefragt)
+c7ed78ff	{0} Credits
+12d51d8b	{0} verbleibende Zeichen

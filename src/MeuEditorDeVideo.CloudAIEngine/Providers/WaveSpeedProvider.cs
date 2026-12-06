@@ -32,7 +32,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// INCERTO: a documentação não informa o host das URLs de saída (<c>outputs</c>); <c>cdn.wavespeed.ai</c> foi visto só em
 /// resumo de busca e precisa ser confirmado com uma chamada real. Se for outro, o download é recusado (falha segura).
 /// </summary>
-internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
+internal sealed partial class WaveSpeedProvider : CloudProviderBase, ICloudBalanceProvider, IDisposable
 {
     public const string Id = "wavespeed";
     public const string ApiHost = "api.wavespeed.ai";
@@ -97,6 +97,25 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
         catch (CloudProviderException ex)
         {
             return ToConnection(ex);
+        }
+    }
+
+    /// <summary>Saldo em dólares (<c>data.balance</c>, "Account balance in USD").</summary>
+    public async Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var key = RequireKey();
+            var response = await _api.SendAsync(HttpMethod.Get, PathPrefix + "balance", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            using var doc = ParseBody(response, key, false);
+            CheckCode(doc.RootElement, key, required: true, ambiguousOnFailure: false);
+            return doc.RootElement.TryGetProperty("data", out var data) && data.ValueKind == JsonValueKind.Object
+                && data.TryGetProperty("balance", out var balance) && balance.ValueKind == JsonValueKind.Number && balance.TryGetDecimal(out var amount) && amount >= 0
+                ? new ProviderBalance(amount, "USD") : null;
+        }
+        catch (CloudProviderException)
+        {
+            return null;
         }
     }
 

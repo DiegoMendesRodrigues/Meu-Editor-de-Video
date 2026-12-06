@@ -3561,5 +3561,8 @@ d9bbe092	Volume penampil
 08db3ed3	Media disisipkan ke lini masa, di akhir urutan. Gunakan Urungkan di editor untuk membatalkan.
 1ad0f77f	Alamat file yang dihasilkan tidak termasuk host yang diizinkan penyedia ({0}). Unduhan diblokir demi keamanan.
 abc96bd9	Siap digunakan dengan {0}
-cf899fa1	Siap digunakan (tanpa batas pengeluaran)
 1f7e8876	Hapus pilihan dari garis tugas
+52ba6d0a	Siap digunakan (penyedia ini tidak melaporkan saldo)
+b9c673f5	Siap digunakan (saldo belum diperiksa)
+c7ed78ff	{0} kredit
+12d51d8b	{0} karakter tersisa

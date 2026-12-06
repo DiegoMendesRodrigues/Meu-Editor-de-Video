@@ -109,6 +109,7 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
     public override void OnNavigatedTo()
     {
         _servico.Changed += OnServiceChanged;
+        _ = _servico.RefreshBalancesAsync();
         // O visualizador de testes é um projeto à parte, só da página: criado aqui e descartado ao sair (libera vídeo e áudio).
         if (_viewer is null && _services is not null)
         {
@@ -309,7 +310,7 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
                 ? CentralDeIaTexto.Connection(tested.Value)
             : !_servico.Cloud.Enabled || !Enabled ? "Desligado" : "Não conectado";
         Hint = !HasAdapter ? "Ainda não há adaptador validado para este provedor."
-            : access == Core.AI.Cloud.CloudAiAccess.Allowed ? _servico.ReadyText() : CentralDeIaServico.AccessText(access);
+            : access == Core.AI.Cloud.CloudAiAccess.Allowed ? _servico.ReadyText(Id) : CentralDeIaServico.AccessText(access);
         OnPropertyChanged(nameof(CanSaveKey));
     }
 

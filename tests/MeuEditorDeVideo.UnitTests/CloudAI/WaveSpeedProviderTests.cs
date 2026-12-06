@@ -549,6 +549,15 @@ public sealed class WaveSpeedProviderTests : IDisposable
     }
 
     [Fact]
+    public async Task Saldo_vem_em_dolares_e_falha_vira_nulo()
+    {
+        var ok = Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"code":200,"message":"success","data":{"balance":50.25}}""")));
+        Assert.Equal(new ProviderBalance(50.25m, "USD"), await ok.GetBalanceAsync(default));
+        Assert.Null(await Provider(new FakeHandler(_ => FakeHandler.Json(401, """{"code":401,"message":"x"}"""))).GetBalanceAsync(default));
+        Assert.Null(await Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"code":200,"data":{"balance":"muito"}}"""))).GetBalanceAsync(default));
+    }
+
+    [Fact]
     public async Task A_chave_nunca_aparece_em_logs_nem_em_mensagens_de_erro()
     {
         var echo = $"{{\"code\":401,\"message\":\"chave {Key} inválida; Authorization: Bearer {Key}\"}}";

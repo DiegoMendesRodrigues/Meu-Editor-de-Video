@@ -3242,5 +3242,8 @@ d9bbe092	Viewer volume
 08db3ed3	Media inserted into the timeline, at the end of the sequence. Use Undo in the editor to revert.
 1ad0f77f	The generated file's address is not among the provider's allowed hosts ({0}). The download was blocked for security.
 abc96bd9	Ready to use with {0}
-cf899fa1	Ready to use (no spending limit set)
 1f7e8876	Delete selection from the task line
+52ba6d0a	Ready to use (this provider does not report the balance)
+b9c673f5	Ready to use (balance not queried yet)
+c7ed78ff	{0} credits
+12d51d8b	{0} characters left

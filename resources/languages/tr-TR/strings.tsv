@@ -3561,5 +3561,8 @@ d9bbe092	Görüntüleyici ses düzeyi
 08db3ed3	Medya, dizinin sonunda zaman çizelgesine eklendi. Geri almak için düzenleyicide Geri Al'ı kullanın.
 1ad0f77f	Oluşturulan dosyanın adresi sağlayıcının izin verilen ana bilgisayarları arasında değil ({0}). İndirme güvenlik nedeniyle engellendi.
 abc96bd9	{0} ile kullanıma hazır
-cf899fa1	Kullanıma hazır (harcama sınırı belirlenmedi)
 1f7e8876	Seçimi görev satırından sil
+52ba6d0a	Kullanıma hazır (bu sağlayıcı bakiyeyi bildirmiyor)
+b9c673f5	Kullanıma hazır (bakiye henüz sorgulanmadı)
+c7ed78ff	{0} kredi
+12d51d8b	{0} karakter kaldı

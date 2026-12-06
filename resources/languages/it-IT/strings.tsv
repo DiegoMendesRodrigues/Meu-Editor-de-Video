@@ -3559,5 +3559,8 @@ d9bbe092	Volume del visualizzatore
 08db3ed3	Contenuto inserito nella timeline, alla fine della sequenza. Usa Annulla nell'editor per ripristinare.
 1ad0f77f	L'indirizzo del file generato non è tra gli host consentiti del provider ({0}). Il download è stato bloccato per sicurezza.
 abc96bd9	Pronto all'uso con {0}
-cf899fa1	Pronto all'uso (nessun limite di spesa impostato)
 1f7e8876	Elimina la selezione dalla linea delle attività
+52ba6d0a	Pronto all'uso (questo provider non indica il saldo)
+b9c673f5	Pronto all'uso (saldo non ancora consultato)
+c7ed78ff	{0} crediti
+12d51d8b	{0} caratteri rimanenti

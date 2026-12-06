@@ -33,7 +33,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// Privacidade: os hosts são fixos aqui; as URLs devolvidas pela API (status_url, response_url, cancel_url, arquivos) nunca são
 /// seguidas — as URLs da fila são montadas por este adaptador e o download só aceita os hosts do CDN listados.
 /// </summary>
-internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
+internal sealed partial class FalAiProvider : CloudProviderBase, ICloudBalanceProvider, IDisposable
 {
     public const string Id = "fal-ai";
     public const string QueueHost = "queue.fal.run";
@@ -106,6 +106,27 @@ internal sealed partial class FalAiProvider : CloudProviderBase, IDisposable
         catch (CloudProviderException ex)
         {
             return ToConnection(ex);
+        }
+    }
+
+    /// <summary>Saldo de créditos da conta (<c>credits.current_balance</c>); a chave precisa da permissão de leitura de cobrança, senão fica sem saldo.</summary>
+    public async Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var key = RequireKey();
+            var response = await _platform.SendAsync(HttpMethod.Get, "/v1/account/billing", "expand=credits", null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            if (response.Status != 200) return null;
+            using var doc = ParseJson(response, false);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("credits", out var credits) || credits.ValueKind != JsonValueKind.Object
+                || !credits.TryGetProperty("current_balance", out var balance) || balance.ValueKind != JsonValueKind.Number || !balance.TryGetDecimal(out var amount) || amount < 0)
+                return null;
+            var currency = credits.TryGetProperty("currency", out var c) && c.ValueKind == JsonValueKind.String ? c.GetString() : null;
+            return new ProviderBalance(amount, currency is { Length: 3 } && currency.All(char.IsAsciiLetter) ? currency.ToUpperInvariant() : "USD");
+        }
+        catch (CloudProviderException)
+        {
+            return null;
         }
     }
 

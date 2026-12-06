@@ -3561,5 +3561,8 @@ d9bbe092	Seerens lydstyrke
 08db3ed3	Medie indsat på tidslinjen, i slutningen af sekvensen. Brug Fortryd i editoren for at fortryde.
 1ad0f77f	Adressen på den genererede fil er ikke blandt udbyderens tilladte værter ({0}). Overførslen blev blokeret af sikkerhedshensyn.
 abc96bd9	Klar til brug med {0}
-cf899fa1	Klar til brug (ingen udgiftsgrænse angivet)
 1f7e8876	Slet markering fra opgavelinjen
+52ba6d0a	Klar til brug (denne udbyder oplyser ikke saldoen)
+b9c673f5	Klar til brug (saldo endnu ikke hentet)
+c7ed78ff	{0} kreditter
+12d51d8b	{0} tegn tilbage

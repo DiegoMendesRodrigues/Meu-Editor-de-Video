@@ -397,6 +397,14 @@ public sealed class KieAiProviderTests : IDisposable
     }
 
     [Fact]
+    public async Task Saldo_vem_em_creditos_e_falha_vira_nulo()
+    {
+        var ok = Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"code":200,"msg":"success","data":100.5}""")));
+        Assert.Equal(new ProviderBalance(100.5m, ProviderBalance.Credits), await ok.GetBalanceAsync(default));
+        Assert.Null(await Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"code":401,"msg":"x","data":null}"""))).GetBalanceAsync(default));
+    }
+
+    [Fact]
     public async Task A_chave_nunca_aparece_em_logs_nem_em_mensagens_de_erro()
     {
         var echo = $"{{\"code\":401,\"msg\":\"chave {Key} inválida; Authorization: Bearer {Key}\"}}";
