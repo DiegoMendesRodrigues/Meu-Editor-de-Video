@@ -3206,3 +3206,6 @@ de9e90ba	The file received is inside a folder shortcut and was refused.
 2c5c9a1d	Field help
 bfa8ef48	Show or hide help for this field
 58012479	Field help text
+988e0765	The provider refused the API key.
+2258da69	Payment refused: check the plan and credits of your account with the provider.
+3f71e9ec	Reason given by the provider: {0}

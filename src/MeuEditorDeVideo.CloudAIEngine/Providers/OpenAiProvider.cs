@@ -305,9 +305,9 @@ internal sealed class OpenAiProvider : CloudProviderBase, IDisposable
         var text = $"A API respondeu {response.Status}" + (label is null ? "" : $" ({CloudRedaction.Snippet(label, 40, key)})")
             + (message is null ? "." : ": " + CloudRedaction.Snippet(message, 160, key));
         if (response.Status == 429 && (code is not null && BillingCodes.Contains(code) || type == "insufficient_quota"))
-            return new CloudProviderException(CloudErrorCodes.Billing, text, ambiguous: false, retryAfter: null, httpStatus: null);
+            return new CloudProviderException(CloudErrorCodes.Billing, text, ambiguous: false, retryAfter: null, httpStatus: null).WithProviderMessage(message, key);
         var ambiguous = ambiguousOnFailure && (response.Status >= 500 || response.Status == 408);
-        return new CloudProviderException(CloudErrorCodes.FromStatus(response.Status), text, ambiguous, response.RetryAfter, response.Status);
+        return new CloudProviderException(CloudErrorCodes.FromStatus(response.Status), text, ambiguous, response.RetryAfter, response.Status).WithProviderMessage(message, key);
     }
 
     private static string? Str(JsonElement element, string name) =>

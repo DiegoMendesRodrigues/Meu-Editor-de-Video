@@ -2985,3 +2985,6 @@ de9e90ba	El archivo recibido está dentro de un acceso directo a una carpeta y f
 2c5c9a1d	Ayuda del campo
 bfa8ef48	Mostrar u ocultar la ayuda de este campo
 58012479	Texto de ayuda del campo
+988e0765	El proveedor rechazó la clave de API.
+2258da69	Cobro rechazado: revise el plan y los créditos de su cuenta en el proveedor.
+3f71e9ec	Motivo indicado por el proveedor: {0}

@@ -1619,3 +1619,6 @@ de9e90ba	O ficheiro recebido está dentro de um atalho de pasta e foi recusado.
 2c5c9a1d	Ajuda do campo
 bfa8ef48	Mostrar ou esconder a ajuda deste campo
 58012479	Texto de ajuda do campo
+988e0765	O fornecedor recusou a chave de API.
+2258da69	Cobrança recusada: verifique o plano e os créditos da sua conta no fornecedor.
+3f71e9ec	Motivo indicado pelo fornecedor: {0}

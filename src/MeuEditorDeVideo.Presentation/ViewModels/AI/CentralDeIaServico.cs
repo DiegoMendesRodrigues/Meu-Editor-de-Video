@@ -8,6 +8,7 @@ using MeuEditorDeVideo.Domain.Editing;
 using MeuEditorDeVideo.Domain.Time;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Presentation.Localization;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Presentation.Services;
 
@@ -319,7 +320,7 @@ public sealed class CentralDeIaServico
             AiJobStatus.Unknown => new EnvioResposta(EnvioResultado.Incerto,
                 "Não foi possível confirmar se o provedor recebeu o pedido. Ele não será reenviado sozinho: confira em Tarefas antes de tentar de novo.", job),
             _ when job.SafeErrorCode == "offline" => new EnvioResposta(EnvioResultado.Offline, "Sem conexão com a internet. Nada foi cobrado; o editor continua funcionando.", job),
-            _ => new EnvioResposta(EnvioResultado.Falhou, "O provedor não aceitou o pedido.", job),
+            _ => new EnvioResposta(EnvioResultado.Falhou, Translator.T("O provedor não aceitou o pedido.") + CentralDeIaTexto.ReasonSuffix(job), job),
         };
     }
 
@@ -512,6 +513,24 @@ public sealed class CentralDeIaServico
 /// <summary>Textos e formatos da Central de IA (pt-BR é a origem da tradução).</summary>
 public static class CentralDeIaTexto
 {
+    /// <summary>Dica em linguagem comum para os códigos de recusa mais comuns (vazio quando não há o que dizer além do motivo do provedor).</summary>
+    public static string ErrorHint(string? code) => code switch
+    {
+        "billing" => Translator.T("Cobrança recusada: confira o plano e os créditos da sua conta no provedor."),
+        "unauthorized" => Translator.T("A chave de API foi recusada pelo provedor."),
+        _ => "",
+    };
+
+    /// <summary>Texto para mostrar depois de "o provedor não aceitou": a dica do código e o motivo que o provedor informou (texto simples, curto).</summary>
+    public static string ReasonSuffix(AiJobRecord? job)
+    {
+        if (job is null) return "";
+        var parts = new List<string>();
+        if (ErrorHint(job.SafeErrorCode) is { Length: > 0 } hint) parts.Add(hint);
+        if (!string.IsNullOrWhiteSpace(job.ProviderMessage)) parts.Add(Translator.F("Motivo informado pelo provedor: {0}", job.ProviderMessage));
+        return parts.Count == 0 ? "" : Environment.NewLine + string.Join(Environment.NewLine, parts);
+    }
+
     public static string Money(decimal value, string currency)
     {
         var symbol = currency == "USD" ? "US$" : currency;

@@ -3525,3 +3525,6 @@ de9e90ba	Het ontvangen bestand staat in een mapsnelkoppeling en is geweigerd.
 2c5c9a1d	Veldhulp
 bfa8ef48	Hulp bij dit veld tonen of verbergen
 58012479	Hulptekst van het veld
+988e0765	De aanbieder heeft de API-sleutel geweigerd.
+2258da69	Betaling geweigerd: controleer het abonnement en het tegoed van uw account bij de aanbieder.
+3f71e9ec	Reden opgegeven door de aanbieder: {0}

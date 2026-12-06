@@ -3207,3 +3207,6 @@ de9e90ba	Le fichier reçu se trouve dans un raccourci de dossier et a été refu
 2c5c9a1d	Aide du champ
 bfa8ef48	Afficher ou masquer l'aide de ce champ
 58012479	Texte d'aide du champ
+988e0765	Le fournisseur a refusé la clé d'API.
+2258da69	Paiement refusé : vérifiez l'offre et les crédits de votre compte chez le fournisseur.
+3f71e9ec	Motif indiqué par le fournisseur : {0}

@@ -338,7 +338,7 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
         var text = $"O provedor respondeu {status}" + (message is null ? "." : ": " + CloudRedaction.Snippet(message, 160, key));
         // 5xx/408: a tarefa pode ter sido criada e cobrada. 4xx (e 429): rejeitada antes de criar.
         var ambiguous = ambiguousOnFailure && (status >= 500 || status == 408);
-        return new CloudProviderException(code, text, ambiguous, response.RetryAfter, status);
+        return new CloudProviderException(code, text, ambiguous, response.RetryAfter, status).WithProviderMessage(message, key);
     }
 
     private static string? Text(JsonElement element, string name) =>

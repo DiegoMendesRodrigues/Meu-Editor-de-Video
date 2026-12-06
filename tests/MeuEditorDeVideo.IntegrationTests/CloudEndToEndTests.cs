@@ -170,6 +170,27 @@ public sealed class CloudEndToEndTests : IDisposable
     }
 
     [Fact]
+    public async Task Recusa_por_cobranca_mostra_a_dica_e_o_motivo_do_provedor_sem_a_chave()
+    {
+        var (service, server, _) = Build();
+        server.CreateResponse = $$"""{"code":402,"msg":"Credits insufficient for {{Key}}. Please top up your plan."}""";
+        await EnableAsync(service);
+        var info = service.Accesses.First(a => a.Provider.Id == "kie-ai" && a.Endpoint?.Id == AccessEndpoint);
+
+        var result = await service.SendAsync(info, Values(), "teste");
+
+        Assert.Equal(EnvioResultado.Falhou, result.Resultado);
+        Assert.Contains("Cobrança recusada", result.Mensagem);
+        Assert.Contains("Motivo informado pelo provedor: Credits insufficient", result.Mensagem);
+        Assert.DoesNotContain(Key, result.Mensagem); // a chave nunca aparece na tela
+        var job = Assert.Single(service.Jobs);
+        Assert.Equal("billing", job.SafeErrorCode);
+        Assert.Contains("Credits insufficient", job.ProviderMessage);
+        Assert.DoesNotContain(Key, job.ProviderMessage);
+        Assert.DoesNotContain(Key, File.ReadAllText(Path.Combine(_app.Paths.LocalData, "nuvem", "jobs.json"))); // nem no histórico gravado
+    }
+
+    [Fact]
     public async Task Sem_consentimento_nada_e_enviado()
     {
         var (service, server, dialogs) = Build();
@@ -211,6 +232,9 @@ public sealed class CloudEndToEndTests : IDisposable
     {
         private int _polls;
 
+        /// <summary>Resposta de criação da tarefa (padrão: sucesso). Os testes de recusa trocam por um erro do provedor.</summary>
+        public string CreateResponse { get; set; } = """{"code":200,"msg":"success","data":{"taskId":"task_e2e"}}""";
+
         public List<Seen> Requests { get; } = [];
 
         public int Count(string method, string host, string path) => Requests.Count(r => r.Method == method && r.Host == host && r.Path == path);
@@ -220,7 +244,7 @@ public sealed class CloudEndToEndTests : IDisposable
             var uri = request.RequestUri!;
             Requests.Add(new Seen(request.Method.Method, uri.Host, uri.AbsolutePath, request.Headers.Authorization?.ToString()));
             if (uri.Host == "api.kie.ai" && uri.AbsolutePath == "/api/v1/jobs/createTask")
-                return Task.FromResult(Json("""{"code":200,"msg":"success","data":{"taskId":"task_e2e"}}"""));
+                return Task.FromResult(Json(CreateResponse));
             if (uri.Host == "api.kie.ai" && uri.AbsolutePath == "/api/v1/jobs/recordInfo")
             {
                 var done = Interlocked.Increment(ref _polls) >= 2;

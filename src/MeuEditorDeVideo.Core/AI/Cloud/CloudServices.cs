@@ -129,6 +129,9 @@ public sealed record AiJobRecord
     public string? ResultAssetId { get; init; }
     public string? SafeErrorCode { get; init; }
 
+    /// <summary>Motivo informado pelo provedor numa recusa (sem a chave, curto, texto simples); vazio quando ele não disse nada.</summary>
+    public string? ProviderMessage { get; init; }
+
     /// <summary>
     /// Ids dos arquivos que este job deixou no armazenamento da conta do provedor (por exemplo vídeos e áudios de referência). Ficam
     /// gravados com a tarefa para que a limpeza aconteça mesmo depois de reiniciar o aplicativo; esvaziam quando são apagados.
@@ -153,7 +156,7 @@ public sealed record AiJobRequest
 }
 
 /// <summary>Resposta ao envio. Sucesso HTTP na criação da tarefa NÃO significa geração concluída.</summary>
-public sealed record ProviderSubmitResult(bool Accepted, string? ProviderTaskId, string? SafeErrorCode = null, IReadOnlyList<string>? RemoteFileIds = null);
+public sealed record ProviderSubmitResult(bool Accepted, string? ProviderTaskId, string? SafeErrorCode = null, IReadOnlyList<string>? RemoteFileIds = null, string? ProviderMessage = null);
 
 /// <summary>Estado de uma tarefa consultada no provedor.</summary>
 public sealed record ProviderJobSnapshot(AiJobStatus Status, double? Progress, decimal? ReportedCost, string? SafeErrorCode);

@@ -93,12 +93,12 @@ public sealed class AiJobManager
         }
         catch (CloudCallFailedException ex) when (ex.Ambiguous)
         {
-            return (Upsert(job with { Status = AiJobStatus.Unknown, SafeErrorCode = ex.Code, UpdatedAt = _clock(), RemoteFileIds = ex.RemoteFileIds }), decision);
+            return (Upsert(job with { Status = AiJobStatus.Unknown, SafeErrorCode = ex.Code, UpdatedAt = _clock(), RemoteFileIds = ex.RemoteFileIds, ProviderMessage = ex.ProviderMessage }), decision);
         }
         catch (CloudCallFailedException ex)
         {
             _budget.Release(job.Id);
-            return (Upsert(job with { Status = AiJobStatus.Failed, SafeErrorCode = ex.Code, UpdatedAt = _clock(), RemoteFileIds = ex.RemoteFileIds }), decision);
+            return (Upsert(job with { Status = AiJobStatus.Failed, SafeErrorCode = ex.Code, UpdatedAt = _clock(), RemoteFileIds = ex.RemoteFileIds, ProviderMessage = ex.ProviderMessage }), decision);
         }
         catch (OperationCanceledException)
         {
@@ -114,7 +114,7 @@ public sealed class AiJobManager
         if (!result.Accepted)
         {
             _budget.Release(job.Id);
-            return (Upsert(job with { Status = AiJobStatus.Failed, SafeErrorCode = result.SafeErrorCode ?? "rejected", UpdatedAt = _clock() }), decision);
+            return (Upsert(job with { Status = AiJobStatus.Failed, SafeErrorCode = result.SafeErrorCode ?? "rejected", UpdatedAt = _clock(), ProviderMessage = result.ProviderMessage }), decision);
         }
 
         _usage.Append(new CloudUsageEntry(job.Id, _clock(), request.ProviderId, modelId, estimate.Expected, null, estimate.Currency));

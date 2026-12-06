@@ -81,7 +81,7 @@ internal abstract partial class CloudProviderBase(ISecretStore? secrets, ILogger
     {
         if (ex.Ambiguous || ex.Retryable) throw ex;
         Logger?.LogInformation("{Provider}: envio rejeitado ({Code}).", ProviderId, ex.Code);
-        return new ProviderSubmitResult(false, null, ex.Code);
+        return new ProviderSubmitResult(false, null, ex.Code, null, ex.ProviderMessage);
     }
 
     protected ProviderConnection ToConnection(CloudProviderException ex)

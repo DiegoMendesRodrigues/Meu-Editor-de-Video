@@ -440,6 +440,20 @@ public sealed class ArquivosDeReferenciaTests : IDisposable
     // ---- achados da revisão: arquivos órfãos, DELETE que falha e upload não cobrado ----------------------------------------
 
     [Fact]
+    public async Task ElevenLabs_recusa_402_leva_o_motivo_do_provedor_sem_a_chave()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(402, $$$"""{"detail":{"status":"payment_required","code":"payment_required","message":"Your plan does not include video. Key {{{Key}}} upgrade needed."}}"""));
+        using var provider = new ElevenLabsProvider(new FakeSecrets(Key), handler, null, _log);
+
+        var result = await provider.SubmitAsync(ElevenRequest([]), default);
+
+        Assert.False(result.Accepted);
+        Assert.Equal("billing", result.SafeErrorCode);
+        Assert.Contains("Your plan does not include video", result.ProviderMessage);
+        Assert.DoesNotContain(Key, result.ProviderMessage);
+    }
+
+    [Fact]
     public async Task ElevenLabs_pedido_ambiguo_leva_os_ids_dos_assets_na_excecao_para_o_gerenciador_gravar()
     {
         var handler = ElevenAssets(r => r.Method == HttpMethod.Post ? throw new HttpRequestException("caiu") : new HttpResponseMessage(System.Net.HttpStatusCode.NoContent));

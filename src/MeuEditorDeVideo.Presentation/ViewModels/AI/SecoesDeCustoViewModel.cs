@@ -3,6 +3,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Presentation.Localization;
 
 namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
 
@@ -186,7 +187,7 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     {
         null => "",
         "offline" => "Sem conexão com a internet.",
-        _ => "O provedor não concluiu a tarefa.",
+        _ => Translator.T("O provedor não concluiu a tarefa.") + CentralDeIaTexto.ReasonSuffix(Job),
     };
 }
 

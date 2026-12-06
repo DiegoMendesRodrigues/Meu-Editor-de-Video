@@ -20,6 +20,12 @@ public class CloudCallFailedException(string code, string message, bool ambiguou
     /// tarefa para a limpeza posterior (a tarefa pode existir e usá-los, então não se apaga na hora).
     /// </summary>
     public IReadOnlyList<string> RemoteFileIds { get; set; } = [];
+
+    /// <summary>
+    /// Motivo que o provedor informou, já sem a chave de API e curto (até ~160 caracteres). É texto de terceiros: a interface o mostra
+    /// como texto simples, nunca como marcação, e o usa só para o usuário entender a recusa (plano, créditos, parâmetro inválido).
+    /// </summary>
+    public string? ProviderMessage { get; set; }
 }
 
 /// <summary>Uma linha do histórico de consumo: estimativa gravada ao enviar e custo reportado pelo provedor ao concluir.</summary>

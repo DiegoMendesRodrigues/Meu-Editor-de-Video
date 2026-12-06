@@ -70,6 +70,13 @@ internal sealed class CloudProviderException : CloudCallFailedException
     }
 
     public int? HttpStatus { get; }
+
+    /// <summary>Anexa o motivo informado pelo provedor, redigido (sem a chave) e curto.</summary>
+    public CloudProviderException WithProviderMessage(string? message, string? secret = null)
+    {
+        ProviderMessage = string.IsNullOrWhiteSpace(message) ? null : CloudRedaction.Snippet(message, 160, secret);
+        return this;
+    }
 }
 
 /// <summary>Redação de segredos para logs e mensagens: a chave de API nunca aparece em texto.</summary>

@@ -3220,3 +3220,6 @@ de9e90ba	Die empfangene Datei liegt in einer Ordnerverknüpfung und wurde abgele
 2c5c9a1d	Feldhilfe
 bfa8ef48	Hilfe zu diesem Feld ein- oder ausblenden
 58012479	Hilfetext zum Feld
+988e0765	Der Anbieter hat den API-Schlüssel abgelehnt.
+2258da69	Zahlung abgelehnt: Prüfen Sie den Tarif und das Guthaben Ihres Kontos beim Anbieter.
+3f71e9ec	Vom Anbieter genannter Grund: {0}

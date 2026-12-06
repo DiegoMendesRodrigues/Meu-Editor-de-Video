@@ -172,7 +172,7 @@ internal sealed class AnthropicProvider : CloudProviderBase, IDisposable
         var text = $"A API respondeu {response.Status}" + (type is null ? "" : $" ({CloudRedaction.Snippet(type, 40, key)})")
             + (message is null ? "." : ": " + CloudRedaction.Snippet(message, 160, key));
         var ambiguous = ambiguousOnFailure && (response.Status >= 500 || response.Status == 408);
-        return new CloudProviderException(code, text, ambiguous, response.RetryAfter, response.Status);
+        return new CloudProviderException(code, text, ambiguous, response.RetryAfter, response.Status).WithProviderMessage(message, key);
     }
 
     private static string? Str(JsonElement element, string name) =>

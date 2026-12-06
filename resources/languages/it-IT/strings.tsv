@@ -3523,3 +3523,6 @@ de9e90ba	Il file ricevuto si trova in un collegamento a una cartella ed è stato
 2c5c9a1d	Guida del campo
 bfa8ef48	Mostra o nascondi la guida di questo campo
 58012479	Testo della guida del campo
+988e0765	Il provider ha rifiutato la chiave API.
+2258da69	Pagamento rifiutato: controlla il piano e i crediti del tuo account presso il provider.
+3f71e9ec	Motivo indicato dal provider: {0}

@@ -653,7 +653,7 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         var text = $"A API respondeu {response.Status}" + (code is null ? "" : $" ({code})")
             + (message is null ? "." : ": " + CloudRedaction.Snippet(message, 160, key));
         var ambiguous = ambiguousOnFailure && (response.Status >= 500 || response.Status == 408);
-        return new CloudProviderException(CloudErrorCodes.FromStatus(response.Status), text, ambiguous, response.RetryAfter, response.Status);
+        return new CloudProviderException(CloudErrorCodes.FromStatus(response.Status), text, ambiguous, response.RetryAfter, response.Status).WithProviderMessage(message, key);
     }
 
     private static string? Str(JsonElement element, string name) =>
