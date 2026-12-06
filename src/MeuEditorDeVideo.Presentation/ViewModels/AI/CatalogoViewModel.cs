@@ -44,7 +44,7 @@ public sealed class ModeloLinhaViewModel
 
     public string ProvidersText => string.Join(", ", Accesses.Select(a => a.Info.Provider.Name));
 
-    public IReadOnlyList<string> CapabilityIds => [.. Accesses.SelectMany(a => a.Info.Capabilities).Distinct()];
+    public IReadOnlyList<string> CapabilityIds => [.. Accesses.SelectMany(a => a.Info.DeclaredCapabilities).Distinct()];
 
     public string CapabilitiesText => string.Join(" · ", CapabilityIds.Select(CentralDeIaTexto.Capability));
 
@@ -77,7 +77,7 @@ public sealed class AcessoViewModel(AcessoInfo info, CentralDeIaServico servico)
 
     public OrigemSelo Badge => OrigemSelo.Cloud(Info.Provider.Name);
 
-    public string CapabilitiesText => string.Join(", ", Info.Capabilities.Select(CentralDeIaTexto.Capability));
+    public string CapabilitiesText => string.Join(", ", Info.DeclaredCapabilities.Select(CentralDeIaTexto.Capability));
 
     /// <summary>Por que este acesso não pode ser usado agora (vazio = pode).</summary>
     public string BlockedReason
@@ -107,7 +107,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         _all = [.. all.GroupBy(a => a.Model.Id).Select(g => new ModeloLinhaViewModel(g.First().Model, [.. g], servico))];
         ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, p.Name, all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
-        CapabilityFilters = [.. all.SelectMany(a => a.Capabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.Capabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        CapabilityFilters = [.. all.SelectMany(a => a.DeclaredCapabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.DeclaredCapabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         SortOptions = ["Nome", "Preço (menor)", "Preço (maior)"];
         SelectedSort = SortOptions[0];
         _loading = false;

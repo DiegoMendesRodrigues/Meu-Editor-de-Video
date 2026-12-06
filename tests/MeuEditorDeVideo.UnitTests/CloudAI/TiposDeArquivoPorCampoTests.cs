@@ -120,4 +120,17 @@ public sealed class TiposDeArquivoPorCampoTests : IDisposable
 
         Assert.Contains(errors, e => e.Contains("tipo de arquivo inválido 'video/mp4'") && e.Contains(parameter.Name));
     }
+
+    [Fact]
+    public void Modelo_aguardando_validacao_mostra_o_que_faz_mas_nao_pode_ser_enviado()
+    {
+        var access = Catalog.Accesses.First(a => a.EndpointIds.Count > 0);
+        var endpoint = Catalog.Endpoints.First(e => e.Id == access.EndpointIds[0]);
+        Assert.Null(endpoint.ValidatedAt); // o catálogo embutido ainda não foi validado com chaves reais
+        var info = new AcessoInfo(Catalog.Models.First(m => m.Id == access.ModelId), null, Catalog.Providers.First(p => p.Id == access.ProviderId), access, endpoint, null);
+
+        Assert.NotEmpty(info.DeclaredCapabilities); // aparece no filtro "O que o modelo faz"
+        Assert.Empty(info.Capabilities);            // mas o envio exige endpoint validado
+        Assert.False(info.IsUsable);
+    }
 }

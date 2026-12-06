@@ -24,9 +24,17 @@ public sealed record AcessoInfo(
     /// <summary>Só se usa um acesso disponível, habilitado e com endpoint validado (capacidade pertence ao endpoint).</summary>
     public bool IsUsable => Access.IsEnabled && Access.Availability == CloudAvailability.Available && Endpoint is { ValidatedAt: not null };
 
-    /// <summary>Capacidades realmente habilitadas: declaradas como disponíveis num endpoint validado.</summary>
+    /// <summary>Capacidades realmente habilitadas: declaradas num endpoint validado.</summary>
     public IReadOnlyList<string> Capabilities => Endpoint is { ValidatedAt: not null } e
         ? [.. e.Capabilities.Where(c => c.Availability == CloudAvailability.Available).Select(c => c.CapabilityId)]
+        : [];
+
+    /// <summary>
+    /// O que o modelo faz segundo o catálogo, validado ou não (disponível ou ainda em avaliação; descontinuado e sem suporte ficam de fora). Serve só para mostrar e filtrar (o usuário vê o que o modelo promete e
+    /// que ainda aguarda validação); o envio usa <see cref="Capabilities"/>, que exige endpoint validado.
+    /// </summary>
+    public IReadOnlyList<string> DeclaredCapabilities => Endpoint is { } e
+        ? [.. e.Capabilities.Where(c => c.Availability is CloudAvailability.Available or CloudAvailability.UnderEvaluation).Select(c => c.CapabilityId)]
         : [];
 
     public string PriceText => Price is null ? "Preço desconhecido" : $"{CentralDeIaTexto.Money(Price.UnitPrice, Price.Currency)} por {CentralDeIaTexto.Unit(Price.Unit)}";
