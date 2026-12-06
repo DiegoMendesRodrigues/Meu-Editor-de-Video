@@ -246,6 +246,13 @@ public sealed class AiJobManager
         return job is null ? null : Upsert(job with { ResultAssetId = assetId.ToString(), UpdatedAt = _clock() });
     }
 
+    /// <summary>Grava o nome e o tipo do arquivo baixado (o histórico guarda só o nome, nunca a pasta).</summary>
+    public AiJobRecord? SetResultFile(Guid id, string fileName, string mediaKind)
+    {
+        var job = Find(id);
+        return job is null ? null : Upsert(job with { ResultFileName = fileName, ResultMediaKind = mediaKind, UpdatedAt = _clock() });
+    }
+
     /// <summary>Resultado de excluir uma tarefa do histórico.</summary>
     public enum RemoveOutcome
     {

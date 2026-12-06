@@ -515,37 +515,101 @@ public sealed class CentralDeIaServico
     /// <summary>Há uma linha do tempo aberta para receber a mídia gerada?</summary>
     public bool CanInsert => _timeline?.Current is not null;
 
+    /// <summary>Pasta onde ficam os arquivos baixados de uma tarefa.</summary>
+    private string ResultFolder(AiJobRecord job) => Path.Combine(_resultsRoot!, job.Id.ToString("N"));
+
     /// <summary>
-    /// Baixa o resultado de uma tarefa concluída (só de hosts permitidos pelo adaptador), valida o arquivo e o importa para a
-    /// biblioteca do projeto com a origem gravada. Não insere na linha do tempo.
+    /// Baixa o resultado de uma tarefa concluída (só de hosts permitidos pelo adaptador) e valida o arquivo. Se já foi baixado e
+    /// continua na pasta de resultados, reaproveita. Grava o nome e o tipo do arquivo na tarefa. Lança as exceções de download e de validação.
+    /// </summary>
+    private async Task<(string Path, string Folder)> EnsureResultFileAsync(AiJobRecord job, CancellationToken ct)
+    {
+        var folder = ResultFolder(job);
+        if (job.ResultFileName is { Length: > 0 } known && Path.GetFileName(known) == known)
+        {
+            var existing = Path.Combine(folder, known);
+            if (File.Exists(existing))
+            {
+                GeneratedMediaValidator.Validate(new ProviderResult(existing, null, 0), folder);
+                return (existing, folder);
+            }
+        }
+        if (_fonte.Providers.Find(job.ProviderId!) is not { } adapter) throw new InvalidOperationException("Este provedor ainda não pode entregar resultados.");
+        Directory.CreateDirectory(folder);
+        var result = await adapter.DownloadResultAsync(job.ProviderTaskId!, folder, ct);
+        var (full, kind) = GeneratedMediaValidator.Validate(result, folder);
+        _manager.SetResultFile(job.Id, Path.GetFileName(full), kind.ToString());
+        Sync();
+        return (full, folder);
+    }
+
+    private static string ExplainResultError(Exception ex) => ex switch
+    {
+        GeneratedMediaRejectedException => ex.Message,
+        CloudCallFailedException => "Não foi possível baixar o resultado agora. Tente de novo mais tarde: os provedores guardam os arquivos só por um tempo.",
+        InvalidOperationException when ex.Message == "Este provedor ainda não pode entregar resultados." => ex.Message,
+        _ => "Não foi possível importar o resultado: " + ex.Message,
+    };
+
+    private static bool IsResultError(Exception ex) =>
+        ex is GeneratedMediaRejectedException or CloudCallFailedException or IOException or UnauthorizedAccessException or InvalidOperationException;
+
+    private AiJobRecord? CompletedJob(Guid jobId) =>
+        _manager.Jobs.FirstOrDefault(j => j.Id == jobId) is { Status: AiJobStatus.Completed, ProviderTaskId: not null, ProviderId: not null } job ? job : null;
+
+    /// <summary>
+    /// Baixa o resultado de uma tarefa concluída, valida o arquivo e o importa para a biblioteca do projeto com a origem gravada.
+    /// Não insere na linha do tempo.
     /// </summary>
     public async Task<string> ImportResultAsync(Guid jobId, CancellationToken ct = default)
     {
-        var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
-        if (job is null || job.Status != AiJobStatus.Completed || job.ProviderTaskId is null || job.ProviderId is null) return "A tarefa ainda não foi concluída.";
+        if (CompletedJob(jobId) is not { } job) return "A tarefa ainda não foi concluída.";
         if (_importer is null || _resultsRoot is null) return "A importação não está disponível neste momento.";
-        if (_fonte.Providers.Find(job.ProviderId) is not { } adapter) return "Este provedor ainda não pode entregar resultados.";
-        var folder = Path.Combine(_resultsRoot, job.Id.ToString("N"));
         try
         {
-            Directory.CreateDirectory(folder);
-            var result = await adapter.DownloadResultAsync(job.ProviderTaskId, folder, ct);
-            var asset = await _importer.ImportAsync(job, result, folder, prompt: null, ct);
+            var (path, folder) = await EnsureResultFileAsync(job, ct);
+            var asset = await _importer.ImportAsync(job, new ProviderResult(path, null, new FileInfo(path).Length), folder, prompt: null, ct);
             _manager.SetResult(job.Id, asset.Id);
             Sync();
             return $"\"{asset.Name}\" foi importado para a biblioteca (categoria \"{GeneratedMediaImporter.Category}\"). Ainda não está na linha do tempo.";
         }
-        catch (GeneratedMediaRejectedException ex)
+        catch (Exception ex) when (IsResultError(ex))
         {
-            return ex.Message;
+            return ExplainResultError(ex);
         }
-        catch (CloudCallFailedException)
+    }
+
+    /// <summary>Importa (se preciso) e insere o resultado na linha do tempo do editor, no cursor, por uma ação que pode ser desfeita.</summary>
+    public async Task<string> ImportAndInsertResultAsync(Guid jobId, CancellationToken ct = default)
+    {
+        var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
+        if (job is null) return "A tarefa ainda não foi concluída.";
+        if (_timeline?.Current is null) return "Abra um projeto no editor para inserir na linha do tempo.";
+        if (job.ResultAssetId is null)
         {
-            return "Não foi possível baixar o resultado agora. Tente de novo mais tarde: os provedores guardam os arquivos só por um tempo.";
+            var imported = await ImportResultAsync(jobId, ct);
+            if (_manager.Jobs.FirstOrDefault(j => j.Id == jobId)?.ResultAssetId is null) return imported;
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        return InsertResult(jobId);
+    }
+
+    /// <summary>
+    /// Baixa o resultado (se preciso) e o coloca na linha de tarefas do visualizador de testes, depois do que já está lá. Não toca
+    /// no projeto aberto no editor: serve para o usuário ver e ouvir o que a IA gerou antes de decidir usar.
+    /// </summary>
+    public async Task<string> AddToTestLineAsync(Guid jobId, VisualizadorDeTestes? viewer, CancellationToken ct = default)
+    {
+        if (viewer is null) return "O visualizador não está disponível neste momento.";
+        if (CompletedJob(jobId) is not { } job) return "A tarefa ainda não foi concluída.";
+        if (_resultsRoot is null) return "A importação não está disponível neste momento.";
+        try
         {
-            return "Não foi possível importar o resultado: " + ex.Message;
+            var (path, folder) = await EnsureResultFileAsync(job, ct);
+            return await viewer.AddAsync(job, path, folder, ct);
+        }
+        catch (Exception ex) when (IsResultError(ex))
+        {
+            return ExplainResultError(ex);
         }
     }
 

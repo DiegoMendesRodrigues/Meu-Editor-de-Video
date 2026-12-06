@@ -1529,8 +1529,6 @@ c679ffe1	Este ficheiro multimédia não foi gerado pela IA na nuvem.
 952e41c8	Esta operação ultrapassaria o limite diário ({0}).
 bd9104ea	Este fornecedor ainda não pode entregar resultados.
 c6a83ba4	IA (nuvem)
-b8e0097c	Importar o resultado para a biblioteca
-6105c45b	Importar para a biblioteca
 881d5e1c	Importe o resultado para a biblioteca antes de inserir.
 a83f83f9	Inserir multimédia gerada pela IA
 708a78eb	Inserir na linha do tempo
@@ -1634,3 +1632,24 @@ a4c77554	Limpar tarefas concluídas
 db93ac5e	Limpar com falhas
 641cd98f	Limpar tarefas com falha
 05af6c40	Remover do histórico todas as tarefas que falharam? O registo de consumo é mantido.
+c033127d	"{0}" foi colocado na linha de tarefas. Use os controlos do visualizador para ver e ouvir.
+3fdc940f	Avançar um fotograma
+6b7f0da9	Imagem do visualizador
+9c2bb905	Inserir na linha de tarefas
+1dd7253c	Inserir o resultado na linha de tarefas do visualizador
+1b195dee	Insira um ficheiro na linha de tarefas para ver e ouvir
+7339403b	Ir para o fim
+8e691905	Ir para o início
+491fe1b7	Linha de tarefas
+c70b13d1	Não foi possível colocar na linha de tarefas.
+9c4798f4	O visualizador não está disponível neste momento.
+1ce103a5	Posição do visualizador
+807d1e6f	Reproduzir ou pausar
+19a4df0c	Deslocação da linha de tarefas
+760e0bf6	Régua da linha de tarefas
+8f4d2a84	Teste de IA
+1fbe3d29	Tipo e nome do ficheiro gerado
+88ae590e	Pistas da linha de tarefas
+c8ad3f99	Visualizador de testes
+dbf68a3a	Recuar um fotograma
+d9bbe092	Volume do visualizador

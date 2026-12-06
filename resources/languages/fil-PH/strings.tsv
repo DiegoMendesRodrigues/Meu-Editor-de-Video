@@ -3436,8 +3436,6 @@ c679ffe1	Hindi ginawa ng cloud AI ang media na ito.
 952e41c8	Lalampas ang operasyong ito sa daily limit ({0}).
 bd9104ea	Hindi pa kayang magbigay ng resulta ng provider na ito.
 c6a83ba4	AI (cloud)
-b8e0097c	I-import ang resulta sa library
-6105c45b	I-import sa library
 881d5e1c	I-import muna ang resulta sa library bago ipasok.
 a83f83f9	Ipasok ang media na ginawa ng AI
 708a78eb	Ipasok sa timeline
@@ -3540,3 +3538,24 @@ a4c77554	Linisin ang mga natapos na gawain
 db93ac5e	Linisin ang pumalya
 641cd98f	Linisin ang mga gawaing pumalya
 05af6c40	Alisin sa kasaysayan ang lahat ng gawaing pumalya? Itatago ang talaan ng konsumo.
+c033127d	Nailagay ang "{0}" sa linya ng mga gawain. Gamitin ang mga kontrol ng viewer para manood at making.
+3fdc940f	Isulong nang isang frame
+6b7f0da9	Larawan ng viewer
+9c2bb905	Ipasok sa linya ng mga gawain
+1dd7253c	Ipasok ang resulta sa linya ng mga gawain ng viewer
+1b195dee	Maglagay ng file sa linya ng mga gawain para mapanood at mapakinggan
+7339403b	Pumunta sa dulo
+8e691905	Pumunta sa simula
+491fe1b7	Linya ng mga gawain
+c70b13d1	Hindi mailagay sa linya ng mga gawain.
+9c4798f4	Hindi available ang viewer sa ngayon.
+1ce103a5	Posisyon ng viewer
+807d1e6f	I-play o i-pause
+19a4df0c	Pag-scroll ng linya ng mga gawain
+760e0bf6	Ruler ng linya ng mga gawain
+8f4d2a84	Pagsubok ng AI
+1fbe3d29	Uri at pangalan ng nabuong file
+88ae590e	Mga track ng linya ng mga gawain
+c8ad3f99	Viewer ng pagsubok
+dbf68a3a	Umatras nang isang frame
+d9bbe092	Lakas ng tunog ng viewer

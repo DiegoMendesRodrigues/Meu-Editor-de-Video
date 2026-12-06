@@ -127,6 +127,12 @@ public sealed record AiJobRecord
     public decimal? ActualCost { get; init; }
     public string Currency { get; init; } = "USD";
     public string? ResultAssetId { get; init; }
+
+    /// <summary>Nome do arquivo gerado (só o nome, sem pasta), gravado quando o resultado é baixado.</summary>
+    public string? ResultFileName { get; init; }
+
+    /// <summary>Tipo do arquivo gerado: Video, Audio, Image ou AnimatedGif (nome do <c>MediaKind</c>).</summary>
+    public string? ResultMediaKind { get; init; }
     public string? SafeErrorCode { get; init; }
 
     /// <summary>Motivo informado pelo provedor numa recusa (sem a chave, curto, texto simples); vazio quando ele não disse nada.</summary>

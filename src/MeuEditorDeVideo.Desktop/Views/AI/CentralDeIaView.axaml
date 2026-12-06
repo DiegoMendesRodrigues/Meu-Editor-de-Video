@@ -4,6 +4,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ai="using:MeuEditorDeVideo.Presentation.ViewModels.AI"
              xmlns:v="using:MeuEditorDeVideo.Desktop.Views"
+             xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
+             xmlns:tl="using:MeuEditorDeVideo.Presentation.ViewModels.Timeline"
              x:DataType="ai:CentralDeIaViewModel"
              AutomationProperties.Name="Central de IAs Remotas e na Nuvem"
              Background="{DynamicResource Med.Background}"
@@ -48,6 +50,33 @@
         </Style>
         <Style Selector="TextBlock.ia-wrap">
             <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <!-- Visualizador de testes (página Tarefas): botões de transporte e de trilha, como no editor. -->
+        <Style Selector="Button.tt-controle">
+            <Setter Property="Padding" Value="7,4" />
+            <Setter Property="Margin" Value="1,0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="ToolTip.ShowOnDisabled" Value="True" />
+        </Style>
+        <Style Selector="TextBlock.tt-icone">
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style Selector="Button.tt-trilha-botao">
+            <Setter Property="Foreground" Value="{DynamicResource Med.TextMuted}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="22" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.tt-trilha-botao:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Med.PanelHover}" />
+            <Setter Property="Foreground" Value="{DynamicResource Med.Text}" />
         </Style>
         <!-- Ícone de tarefa em execução: um arco que gira. -->
         <Style Selector="Path.ia-spin">
@@ -451,60 +480,164 @@
 
         <!-- ============ Tarefas ============ -->
         <DataTemplate DataType="ai:TarefasViewModel">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:TarefasViewModel">
-                    <Grid ColumnDefinitions="*,Auto">
-                        <TextBlock Text="Tarefas na nuvem" Classes="ia-title" />
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
-                            <Button Content="Limpar com falhas" Command="{Binding ClearFailedCommand}" Padding="10,3" AutomationProperties.Name="Limpar tarefas com falha" />
-                            <Button Content="Limpar concluídas" Command="{Binding ClearFinishedCommand}" Padding="10,3" AutomationProperties.Name="Limpar tarefas concluídas" />
-                            <Button Content="Atualizar" Command="{Binding RefreshJobsCommand}" Padding="10,3" AutomationProperties.Name="Atualizar tarefas" />
-                        </StackPanel>
-                    </Grid>
-                    <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
-                    <TextBlock Text="{Binding Message}" Classes="ia-wrap" AutomationProperties.Name="Mensagem das tarefas" />
-                    <ItemsControl ItemsSource="{Binding Items}" AutomationProperties.Name="Tarefas">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="ai:TarefaViewModel">
-                                <Border Classes="ia-card" Margin="0,0,0,6">
-                                    <Grid ColumnDefinitions="*,Auto">
-                                        <StackPanel Spacing="2">
-                                            <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
-                                            <ContentControl Content="{Binding Badge}" />
-                                            <StackPanel Orientation="Horizontal" Spacing="6">
-                                                <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="14" Height="14" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
-                                                      Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
-                                                      AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
-                                                    <Path.RenderTransform>
-                                                        <RotateTransform />
-                                                    </Path.RenderTransform>
-                                                </Path>
-                                                <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+            <Grid ColumnDefinitions="3*,2*" x:DataType="ai:TarefasViewModel">
+                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="10" Margin="0,12,12,12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Text="Tarefas na nuvem" Classes="ia-title" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                <Button Content="Limpar com falhas" Command="{Binding ClearFailedCommand}" Padding="10,3" AutomationProperties.Name="Limpar tarefas com falha" />
+                                <Button Content="Limpar concluídas" Command="{Binding ClearFinishedCommand}" Padding="10,3" AutomationProperties.Name="Limpar tarefas concluídas" />
+                                <Button Content="Atualizar" Command="{Binding RefreshJobsCommand}" Padding="10,3" AutomationProperties.Name="Atualizar tarefas" />
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
+                        <TextBlock Text="{Binding Message}" Classes="ia-wrap" AutomationProperties.Name="Mensagem das tarefas" />
+                        <ItemsControl ItemsSource="{Binding Items}" AutomationProperties.Name="Tarefas">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="ai:TarefaViewModel">
+                                    <Border Classes="ia-card" Margin="0,0,0,6">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <StackPanel Spacing="2">
+                                                <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
+                                                <ContentControl Content="{Binding Badge}" />
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="14" Height="14" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
+                                                          Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
+                                                          AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
+                                                        <Path.RenderTransform>
+                                                            <RotateTransform />
+                                                        </Path.RenderTransform>
+                                                    </Path>
+                                                    <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                                <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="11" />
+                                                <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="11" TextWrapping="Wrap"
+                                                           AutomationProperties.Name="Tipo e nome do arquivo gerado" />
+                                                <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
                                             </StackPanel>
-                                            <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="11" />
-                                            <TextBlock Text="{Binding ErrorText}" Classes="ia-error" FontSize="11" />
+                                            <StackPanel Grid.Column="1" Spacing="4" Width="220" HorizontalAlignment="Right">
+                                                <Grid ColumnDefinitions="*,*">
+                                                    <Button Grid.Column="0" Content="Cancelar" IsEnabled="{Binding CanCancel}" Padding="10,3" Margin="0,0,2,0"
+                                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                            Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="Cancelar tarefa" />
+                                                    <Button Grid.Column="1" Content="Excluir" IsEnabled="{Binding CanDelete}" Padding="10,3" Margin="2,0,0,0"
+                                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                            Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}"
+                                                            AutomationProperties.Name="Excluir tarefa do histórico" />
+                                                </Grid>
+                                                <Button Content="Inserir na linha de tarefas" IsEnabled="{Binding CanTest}" Padding="10,3"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                        Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).AddToTestLineCommand}" CommandParameter="{Binding}"
+                                                        AutomationProperties.Name="Inserir o resultado na linha de tarefas do visualizador" />
+                                                <Button Content="Inserir na linha do tempo" IsEnabled="{Binding CanInsert}" Padding="10,3"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                        Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).InsertResultCommand}" CommandParameter="{Binding}"
+                                                        AutomationProperties.Name="Inserir o resultado na linha do tempo" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Visualizador de testes: monitor e linha de tarefas de um projeto temporário (não mexe no projeto do editor) -->
+                <ContentControl Grid.Column="1" Content="{Binding Viewer}" Margin="0,12,0,12">
+                    <ContentControl.ContentTemplate>
+                        <DataTemplate x:DataType="ai:VisualizadorDeTestes">
+                            <Border Classes="ia-card" Padding="8" VerticalAlignment="Top">
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" x:Name="Visualizador">
+                                    <TextBlock Grid.Row="0" Text="Visualizador de testes" FontWeight="SemiBold" Margin="2,0,0,6" />
+                                    <Border Grid.Row="1" Background="{DynamicResource Med.MonitorBackground}" CornerRadius="4" ClipToBounds="True" Height="230">
+                                        <Grid>
+                                            <ctl:FrameImage Frame="{Binding Preview.Image}" AutomationProperties.Name="Imagem do visualizador" />
+                                            <TextBlock Text="Insira um arquivo na linha de tarefas para ver e ouvir" Classes="med-muted" TextWrapping="Wrap" TextAlignment="Center"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12" IsHitTestVisible="False"
+                                                       IsVisible="{Binding !Preview.HasContent}" />
+                                        </Grid>
+                                    </Border>
+                                    <Grid Grid.Row="2" Margin="0,6,0,0" ColumnDefinitions="*,Auto">
+                                        <Slider Grid.Column="0" Minimum="0" Maximum="{Binding Timeline.DurationSeconds}" Value="{Binding Timeline.PlayheadSeconds}"
+                                                VerticalAlignment="Center" Focusable="False" AutomationProperties.Name="Posição do visualizador" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Timeline.TimeDisplay}" FontFamily="Consolas, Menlo, DejaVu Sans Mono, monospace" FontSize="12"
+                                                   VerticalAlignment="Center" Margin="12,0,0,0" />
+                                    </Grid>
+                                    <Grid Grid.Row="3" Margin="0,2,0,6" ColumnDefinitions="*,Auto">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Classes="med-toolbar tt-controle" Command="{Binding Timeline.GoToStartCommand}" AutomationProperties.Name="Ir ao início" ToolTip.Tip="Ir ao início">
+                                                <TextBlock Classes="med-icon tt-icone" Text="&#xE892;" />
+                                            </Button>
+                                            <Button Classes="med-toolbar tt-controle" Command="{Binding Timeline.StepBackCommand}" AutomationProperties.Name="Voltar um quadro" ToolTip.Tip="Voltar um quadro">
+                                                <TextBlock Classes="med-icon tt-icone" Text="&#xEB9E;" />
+                                            </Button>
+                                            <Button Classes="med-toolbar tt-controle" Command="{Binding Preview.PlayPauseCommand}" AutomationProperties.Name="Reproduzir ou pausar" ToolTip.Tip="{Binding Preview.PlayToolTip}">
+                                                <TextBlock Classes="med-icon tt-icone" Text="{Binding Preview.PlayGlyph, FallbackValue=&#xE768;}" />
+                                            </Button>
+                                            <Button Classes="med-toolbar tt-controle" Command="{Binding Timeline.StepForwardCommand}" AutomationProperties.Name="Avançar um quadro" ToolTip.Tip="Avançar um quadro">
+                                                <TextBlock Classes="med-icon tt-icone" Text="&#xEB9D;" />
+                                            </Button>
+                                            <Button Classes="med-toolbar tt-controle" Command="{Binding Timeline.GoToEndCommand}" AutomationProperties.Name="Ir ao fim" ToolTip.Tip="Ir ao fim">
+                                                <TextBlock Classes="med-icon tt-icone" Text="&#xE893;" />
+                                            </Button>
                                         </StackPanel>
-                                        <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
-                                            <Button Content="Importar para a biblioteca" IsVisible="{Binding CanImport}" Padding="10,3"
-                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).ImportResultCommand}" CommandParameter="{Binding}"
-                                                    AutomationProperties.Name="Importar o resultado para a biblioteca" />
-                                            <Button Content="Inserir na linha do tempo" IsVisible="{Binding CanInsert}" Padding="10,3"
-                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).InsertResultCommand}" CommandParameter="{Binding}"
-                                                    AutomationProperties.Name="Inserir o resultado na linha do tempo" />
-                                            <Button Content="Excluir" IsVisible="{Binding CanDelete}" Padding="10,3"
-                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}"
-                                                    AutomationProperties.Name="Excluir tarefa do histórico" />
-                                            <Button Content="Cancelar" IsEnabled="{Binding CanCancel}" Padding="10,3"
-                                                    Command="{Binding $parent[ItemsControl].((ai:TarefasViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
-                                                    AutomationProperties.Name="Cancelar tarefa" />
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Classes="med-icon" Text="&#xE767;" FontSize="14" Margin="0,0,6,0" />
+                                            <Slider Width="80" Minimum="0" Maximum="100" Value="{Binding Preview.Volume}" VerticalAlignment="Center" AutomationProperties.Name="Volume do visualizador" />
                                         </StackPanel>
                                     </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                </StackPanel>
-            </ScrollViewer>
+                                    <!-- Linha de tarefas: a mesma linha do tempo do editor, sobre o projeto temporário -->
+                                    <Border Grid.Row="4" Background="{DynamicResource Med.Panel}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" ClipToBounds="True">
+                                        <Grid ColumnDefinitions="140,*" RowDefinitions="28,Auto,Auto">
+                                            <Border Grid.Row="0" Grid.Column="0" BorderBrush="{DynamicResource Med.Border}" BorderThickness="0,0,1,1">
+                                                <TextBlock Text="Linha de tarefas" FontSize="11" Foreground="{DynamicResource Med.TextMuted}" VerticalAlignment="Center" Margin="8,0" />
+                                            </Border>
+                                            <ctl:TimelineRuler Grid.Row="0" Grid.Column="1" ViewModel="{Binding Timeline}" AutomationProperties.Name="Régua da linha de tarefas" />
+                                            <ScrollViewer Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" MaxHeight="170" VerticalScrollBarVisibility="Auto"
+                                                          HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                                                <Grid ColumnDefinitions="140,*">
+                                                    <ItemsControl Grid.Column="0" ItemsSource="{Binding Timeline.Tracks}" Focusable="False" AutomationProperties.Name="Trilhas da linha de tarefas">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate x:DataType="tl:TrackHeaderViewModel">
+                                                                <Border Height="{Binding Height}" Background="{DynamicResource Med.Panel}" BorderBrush="{DynamicResource Med.Border}"
+                                                                        BorderThickness="0,0,1,1" AutomationProperties.Name="{Binding Name}">
+                                                                    <Grid Margin="6,0,2,0" ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                                                                        <TextBlock Classes="med-icon" Text="{Binding KindGlyph}" FontSize="12" Foreground="{DynamicResource Med.TextMuted}" VerticalAlignment="Center" />
+                                                                        <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="12" Margin="6,0,2,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                                        <Button Grid.Column="2" Classes="tt-trilha-botao" Command="{Binding ToggleHiddenCommand}" IsVisible="{Binding CanHide}"
+                                                                                AutomationProperties.Name="{Binding HideToolTip}" ToolTip.Tip="{Binding HideToolTip}">
+                                                                            <TextBlock Classes="med-icon" Text="{Binding HideGlyph}" FontSize="12" />
+                                                                        </Button>
+                                                                        <Button Grid.Column="3" Classes="tt-trilha-botao" Command="{Binding ToggleMutedCommand}" IsVisible="{Binding CanMute}"
+                                                                                AutomationProperties.Name="{Binding MuteToolTip}" ToolTip.Tip="{Binding MuteToolTip}">
+                                                                            <TextBlock Classes="med-icon" Text="{Binding MuteGlyph}" FontSize="12" />
+                                                                        </Button>
+                                                                        <Button Grid.Column="4" Classes="tt-trilha-botao" Command="{Binding ToggleLockCommand}"
+                                                                                AutomationProperties.Name="{Binding LockToolTip}" ToolTip.Tip="{Binding LockToolTip}">
+                                                                            <TextBlock Classes="med-icon" Text="{Binding LockGlyph}" FontSize="12" />
+                                                                        </Button>
+                                                                    </Grid>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                    <ctl:TimelineControl Grid.Column="1" ViewModel="{Binding Timeline}" Height="{Binding Timeline.TracksHeight}" VerticalAlignment="Top"
+                                                                         AutomationProperties.Name="Linha de tarefas" />
+                                                </Grid>
+                                            </ScrollViewer>
+                                            <ScrollBar Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Minimum="0" Maximum="{Binding Timeline.MaxHorizontalOffset, Mode=OneWay}"
+                                                       ViewportSize="{Binding Timeline.ViewportWidth, Mode=OneWay}" LargeChange="{Binding Timeline.ViewportWidth, Mode=OneWay}"
+                                                       SmallChange="40" Value="{Binding Timeline.HorizontalOffset}" AutomationProperties.Name="Rolagem da linha de tarefas" />
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ContentControl.ContentTemplate>
+                </ContentControl>
+            </Grid>
         </DataTemplate>
 
         <!-- ============ Configurações de IA ============ -->

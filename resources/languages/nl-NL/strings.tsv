@@ -3436,8 +3436,6 @@ c679ffe1	Deze media is niet door AI in de cloud gegenereerd.
 952e41c8	Deze bewerking zou de dagelijkse limiet ({0}) overschrijden.
 bd9104ea	Deze aanbieder kan nog geen resultaten leveren.
 c6a83ba4	AI (cloud)
-b8e0097c	Het resultaat importeren in de bibliotheek
-6105c45b	Importeren in de bibliotheek
 881d5e1c	Importeer het resultaat in de bibliotheek voordat u het invoegt.
 a83f83f9	AI-gegenereerde media invoegen
 708a78eb	Invoegen op de tijdlijn
@@ -3540,3 +3538,24 @@ a4c77554	Voltooide taken wissen
 db93ac5e	Mislukte wissen
 641cd98f	Mislukte taken wissen
 05af6c40	Alle mislukte taken uit de geschiedenis verwijderen? Het verbruiksregister blijft bewaard.
+c033127d	"{0}" is op de takenlijn geplaatst. Gebruik de bediening van de viewer om te kijken en te luisteren.
+3fdc940f	Een frame vooruit
+6b7f0da9	Beeld van de viewer
+9c2bb905	Invoegen in takenlijn
+1dd7253c	Resultaat invoegen in de takenlijn van de viewer
+1b195dee	Voeg een bestand toe aan de takenlijn om te kijken en te luisteren
+7339403b	Naar het einde
+8e691905	Naar het begin
+491fe1b7	Takenlijn
+c70b13d1	Kon niet op de takenlijn worden geplaatst.
+9c4798f4	De viewer is op dit moment niet beschikbaar.
+1ce103a5	Positie van de viewer
+807d1e6f	Afspelen of pauzeren
+19a4df0c	Scrollen van de takenlijn
+760e0bf6	Liniaal van de takenlijn
+8f4d2a84	AI-test
+1fbe3d29	Type en naam van het gegenereerde bestand
+88ae590e	Sporen van de takenlijn
+c8ad3f99	Testviewer
+dbf68a3a	Een frame terug
+d9bbe092	Volume van de viewer

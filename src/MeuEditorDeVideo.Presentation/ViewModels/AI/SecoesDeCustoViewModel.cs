@@ -178,11 +178,28 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     public string CostText => Job.ActualCost is { } a ? $"{CentralDeIaTexto.Money(a, Job.Currency)} (reportado)"
         : Job.EstimatedCost is { } e ? $"{CentralDeIaTexto.Money(e, Job.Currency)} (estimado)" : "";
 
-    /// <summary>Concluída e ainda não importada: oferece trazer o arquivo para a biblioteca.</summary>
-    public bool CanImport => Job.Status == AiJobStatus.Completed && Job.ResultAssetId is null;
+    /// <summary>Tipo e nome do arquivo gerado (vazios até o resultado ser baixado).</summary>
+    public string FileKindText => Enum.TryParse<MeuEditorDeVideo.Domain.Model.MediaKind>(Job.ResultMediaKind, out var kind)
+        ? kind switch
+        {
+            MeuEditorDeVideo.Domain.Model.MediaKind.Video => Translator.T("Vídeo"),
+            MeuEditorDeVideo.Domain.Model.MediaKind.Audio => Translator.T("Áudio"),
+            MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif => Translator.T("GIF animado"),
+            _ => Translator.T("Imagem"),
+        }
+        : "";
 
-    /// <summary>Já está na biblioteca: oferece inserir na linha do tempo (com o editor aberto).</summary>
-    public bool CanInsert => Job.ResultAssetId is not null && servico.CanInsert;
+    public string FileText => Job.ResultFileName is { Length: > 0 } name
+        ? (FileKindText.Length > 0 ? FileKindText + " · " : "") + name
+        : "";
+
+    public bool HasFile => FileText.Length > 0;
+
+    /// <summary>Concluída: o arquivo pode ir para a linha de tarefas (visualizador de testes).</summary>
+    public bool CanTest => Job.Status == AiJobStatus.Completed;
+
+    /// <summary>Concluída e com o editor aberto: importa para a biblioteca, se preciso, e insere na linha do tempo.</summary>
+    public bool CanInsert => Job.Status == AiJobStatus.Completed && servico.CanInsert;
 
     /// <summary>Tarefa terminada (concluída, falha ou cancelada): pode ser excluída do histórico.</summary>
     public bool CanDelete => MeuEditorDeVideo.Application.AI.AiJobManager.IsFinal(Job.Status);
@@ -245,11 +262,15 @@ public sealed partial class TarefasViewModel : SecaoCentralDeIaViewModel
     [RelayCommand]
     private async Task CancelAsync(TarefaViewModel item) => Message = await Servico.CancelJobAsync(item.Job.Id);
 
-    [RelayCommand]
-    private async Task ImportResultAsync(TarefaViewModel item) => Message = await Servico.ImportResultAsync(item.Job.Id);
+    /// <summary>Visualizador de testes (monitor e linha de tarefas) da página; nulo quando a página não o criou.</summary>
+    [ObservableProperty]
+    public partial VisualizadorDeTestes? Viewer { get; set; }
 
     [RelayCommand]
-    private void InsertResult(TarefaViewModel item) => Message = Servico.InsertResult(item.Job.Id);
+    private async Task AddToTestLineAsync(TarefaViewModel item) => Message = await Servico.AddToTestLineAsync(item.Job.Id, Viewer);
+
+    [RelayCommand]
+    private async Task InsertResultAsync(TarefaViewModel item) => Message = await Servico.ImportAndInsertResultAsync(item.Job.Id);
 }
 
 // ================================================================== Configurações de IA

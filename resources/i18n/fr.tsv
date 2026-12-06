@@ -3118,8 +3118,6 @@ c679ffe1	Ce média n'a pas été généré par l'IA dans le cloud.
 952e41c8	Cette opération dépasserait la limite quotidienne ({0}).
 bd9104ea	Ce fournisseur ne peut pas encore livrer de résultats.
 c6a83ba4	IA (cloud)
-b8e0097c	Importer le résultat dans la bibliothèque
-6105c45b	Importer dans la bibliothèque
 881d5e1c	Importez le résultat dans la bibliothèque avant de l'insérer.
 a83f83f9	Insérer le média généré par l'IA
 708a78eb	Insérer dans la timeline
@@ -3222,3 +3220,24 @@ a4c77554	Effacer les tâches terminées
 db93ac5e	Effacer les échecs
 641cd98f	Effacer les tâches en échec
 05af6c40	Retirer de l'historique toutes les tâches en échec ? Le journal de consommation est conservé.
+c033127d	« {0} » a été placé sur la ligne de tâches. Utilisez les commandes du visualiseur pour regarder et écouter.
+3fdc940f	Avancer d'une image
+6b7f0da9	Image du visualiseur
+9c2bb905	Insérer dans la ligne de tâches
+1dd7253c	Insérer le résultat dans la ligne de tâches du visualiseur
+1b195dee	Insérez un fichier dans la ligne de tâches pour le regarder et l'écouter
+7339403b	Aller à la fin
+8e691905	Aller au début
+491fe1b7	Ligne de tâches
+c70b13d1	Impossible de le placer sur la ligne de tâches.
+9c4798f4	Le visualiseur n'est pas disponible pour le moment.
+1ce103a5	Position du visualiseur
+807d1e6f	Lire ou mettre en pause
+19a4df0c	Défilement de la ligne de tâches
+760e0bf6	Règle de la ligne de tâches
+8f4d2a84	Test d'IA
+1fbe3d29	Type et nom du fichier généré
+88ae590e	Pistes de la ligne de tâches
+c8ad3f99	Visualiseur de tests
+dbf68a3a	Reculer d'une image
+d9bbe092	Volume du visualiseur

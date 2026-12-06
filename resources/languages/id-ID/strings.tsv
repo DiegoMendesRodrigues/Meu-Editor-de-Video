@@ -3436,8 +3436,6 @@ c679ffe1	Media ini tidak dibuat oleh AI di cloud.
 952e41c8	Operasi ini akan melewati batas harian ({0}).
 bd9104ea	Penyedia ini belum dapat mengirim hasil.
 c6a83ba4	AI (cloud)
-b8e0097c	Impor hasil ke pustaka
-6105c45b	Impor ke pustaka
 881d5e1c	Impor hasilnya ke pustaka sebelum menyisipkan.
 a83f83f9	Sisipkan media yang dibuat AI
 708a78eb	Sisipkan ke lini masa
@@ -3540,3 +3538,24 @@ a4c77554	Bersihkan tugas selesai
 db93ac5e	Bersihkan yang gagal
 641cd98f	Bersihkan tugas yang gagal
 05af6c40	Hapus semua tugas yang gagal dari riwayat? Catatan penggunaan tetap disimpan.
+c033127d	"{0}" telah ditempatkan di garis tugas. Gunakan kontrol penampil untuk menonton dan mendengarkan.
+3fdc940f	Maju satu bingkai
+6b7f0da9	Gambar penampil
+9c2bb905	Sisipkan ke garis tugas
+1dd7253c	Sisipkan hasil ke garis tugas penampil
+1b195dee	Sisipkan file ke garis tugas untuk menonton dan mendengarkan
+7339403b	Ke akhir
+8e691905	Ke awal
+491fe1b7	Garis tugas
+c70b13d1	Tidak dapat menempatkannya di garis tugas.
+9c4798f4	Penampil tidak tersedia saat ini.
+1ce103a5	Posisi penampil
+807d1e6f	Putar atau jeda
+19a4df0c	Gulir garis tugas
+760e0bf6	Penggaris garis tugas
+8f4d2a84	Uji AI
+1fbe3d29	Jenis dan nama file yang dihasilkan
+88ae590e	Trek garis tugas
+c8ad3f99	Penampil uji
+dbf68a3a	Mundur satu bingkai
+d9bbe092	Volume penampil

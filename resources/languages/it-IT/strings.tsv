@@ -3434,8 +3434,6 @@ c679ffe1	Questo contenuto non è stato generato dall'IA nel cloud.
 952e41c8	Questa operazione supererebbe il limite giornaliero ({0}).
 bd9104ea	Questo provider non può ancora consegnare risultati.
 c6a83ba4	IA (cloud)
-b8e0097c	Importa il risultato nella libreria
-6105c45b	Importa nella libreria
 881d5e1c	Importa il risultato nella libreria prima di inserirlo.
 a83f83f9	Inserisci contenuto generato dall'IA
 708a78eb	Inserisci nella timeline
@@ -3538,3 +3536,24 @@ a4c77554	Cancella attività completate
 db93ac5e	Cancella con errori
 641cd98f	Cancella attività con errori
 05af6c40	Rimuovere dalla cronologia tutte le attività non riuscite? Il registro dei consumi viene mantenuto.
+c033127d	"{0}" è stato inserito nella linea delle attività. Usa i controlli del visualizzatore per guardare e ascoltare.
+3fdc940f	Avanti di un fotogramma
+6b7f0da9	Immagine del visualizzatore
+9c2bb905	Inserisci nella linea delle attività
+1dd7253c	Inserisci il risultato nella linea delle attività del visualizzatore
+1b195dee	Inserisci un file nella linea delle attività per guardarlo e ascoltarlo
+7339403b	Vai alla fine
+8e691905	Vai all'inizio
+491fe1b7	Linea delle attività
+c70b13d1	Impossibile inserirlo nella linea delle attività.
+9c4798f4	Il visualizzatore non è disponibile al momento.
+1ce103a5	Posizione del visualizzatore
+807d1e6f	Riproduci o metti in pausa
+19a4df0c	Scorrimento della linea delle attività
+760e0bf6	Righello della linea delle attività
+8f4d2a84	Test IA
+1fbe3d29	Tipo e nome del file generato
+88ae590e	Tracce della linea delle attività
+c8ad3f99	Visualizzatore di test
+dbf68a3a	Indietro di un fotogramma
+d9bbe092	Volume del visualizzatore

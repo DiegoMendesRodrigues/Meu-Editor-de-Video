@@ -2896,8 +2896,6 @@ c679ffe1	Este medio no fue generado por la IA en la nube.
 952e41c8	Esta operación superaría el límite diario ({0}).
 bd9104ea	Este proveedor todavía no puede entregar resultados.
 c6a83ba4	IA (nube)
-b8e0097c	Importar el resultado a la biblioteca
-6105c45b	Importar a la biblioteca
 881d5e1c	Importe el resultado a la biblioteca antes de insertar.
 a83f83f9	Insertar medio generado por IA
 708a78eb	Insertar en la línea de tiempo
@@ -3000,3 +2998,24 @@ a4c77554	Limpiar tareas completadas
 db93ac5e	Limpiar con fallos
 641cd98f	Limpiar tareas con fallos
 05af6c40	¿Quitar del historial todas las tareas que fallaron? El registro de consumo se conserva.
+c033127d	"{0}" se colocó en la línea de tareas. Use los controles del visor para ver y escuchar.
+3fdc940f	Avanzar un fotograma
+6b7f0da9	Imagen del visor
+9c2bb905	Insertar en la línea de tareas
+1dd7253c	Insertar el resultado en la línea de tareas del visor
+1b195dee	Inserte un archivo en la línea de tareas para verlo y escucharlo
+7339403b	Ir al final
+8e691905	Ir al inicio
+491fe1b7	Línea de tareas
+c70b13d1	No se pudo colocar en la línea de tareas.
+9c4798f4	El visor no está disponible en este momento.
+1ce103a5	Posición del visor
+807d1e6f	Reproducir o pausar
+19a4df0c	Desplazamiento de la línea de tareas
+760e0bf6	Regla de la línea de tareas
+8f4d2a84	Prueba de IA
+1fbe3d29	Tipo y nombre del archivo generado
+88ae590e	Pistas de la línea de tareas
+c8ad3f99	Visor de pruebas
+dbf68a3a	Retroceder un fotograma
+d9bbe092	Volumen del visor

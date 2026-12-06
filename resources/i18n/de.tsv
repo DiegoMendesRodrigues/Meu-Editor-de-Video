@@ -3131,8 +3131,6 @@ c679ffe1	Dieses Medium wurde nicht von der KI in der Cloud erzeugt.
 952e41c8	Dieser Vorgang würde das Tageslimit ({0}) überschreiten.
 bd9104ea	Dieser Anbieter kann noch keine Ergebnisse liefern.
 c6a83ba4	KI (Cloud)
-b8e0097c	Ergebnis in die Bibliothek importieren
-6105c45b	In die Bibliothek importieren
 881d5e1c	Importieren Sie das Ergebnis in die Bibliothek, bevor Sie es einfügen.
 a83f83f9	Von der KI erzeugtes Medium einfügen
 708a78eb	Auf der Zeitleiste einfügen
@@ -3235,3 +3233,24 @@ a4c77554	Abgeschlossene Aufgaben entfernen
 db93ac5e	Fehlgeschlagene entfernen
 641cd98f	Fehlgeschlagene Aufgaben entfernen
 05af6c40	Alle fehlgeschlagenen Aufgaben aus dem Verlauf entfernen? Das Verbrauchsprotokoll bleibt erhalten.
+c033127d	"{0}" wurde in die Aufgabenzeile gelegt. Nutzen Sie die Steuerung des Viewers zum Ansehen und Anhören.
+3fdc940f	Ein Bild vorwärts
+6b7f0da9	Viewer-Bild
+9c2bb905	In Aufgabenzeile einfügen
+1dd7253c	Ergebnis in die Aufgabenzeile des Viewers einfügen
+1b195dee	Fügen Sie eine Datei in die Aufgabenzeile ein, um sie anzusehen und anzuhören
+7339403b	Zum Ende
+8e691905	Zum Anfang
+491fe1b7	Aufgabenzeile
+c70b13d1	Konnte nicht in die Aufgabenzeile gelegt werden.
+9c4798f4	Der Viewer ist derzeit nicht verfügbar.
+1ce103a5	Position im Viewer
+807d1e6f	Wiedergabe oder Pause
+19a4df0c	Bildlauf der Aufgabenzeile
+760e0bf6	Lineal der Aufgabenzeile
+8f4d2a84	KI-Test
+1fbe3d29	Typ und Name der erzeugten Datei
+88ae590e	Spuren der Aufgabenzeile
+c8ad3f99	Test-Viewer
+dbf68a3a	Ein Bild zurück
+d9bbe092	Lautstärke des Viewers

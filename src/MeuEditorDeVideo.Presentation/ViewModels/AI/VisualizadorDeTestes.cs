@@ -1,0 +1,64 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using MeuEditorDeVideo.Application.AI;
+using MeuEditorDeVideo.Application.Media;
+using MeuEditorDeVideo.Application.Projects;
+using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Domain.Editing;
+using MeuEditorDeVideo.Domain.Time;
+using MeuEditorDeVideo.Presentation.Localization;
+using MeuEditorDeVideo.Presentation.ViewModels.Media;
+using MeuEditorDeVideo.Presentation.ViewModels.Preview;
+using MeuEditorDeVideo.Presentation.ViewModels.Timeline;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
+
+/// <summary>
+/// Visualizador da página Tarefas: um monitor e uma linha do tempo (a "linha de tarefas") sobre um projeto temporário, só dele.
+/// O usuário testa aqui os arquivos gerados pelas IAs sem tocar no projeto do editor. Nada é salvo; ao sair da página tudo é descartado.
+/// </summary>
+public sealed class VisualizadorDeTestes : IDisposable
+{
+    private readonly ProjectService _projects;
+    private readonly GeneratedMediaImporter _importer;
+
+    public VisualizadorDeTestes(IServiceProvider services)
+    {
+        // Como o editor: criados fora do contêiner (ele guardaria uma referência a cada visita), com o projeto temporário em vez do aberto.
+        _projects = ActivatorUtilities.CreateInstance<ProjectService>(services);
+        _projects.CreateUntitled(Translator.T("Teste de IA"));
+        var import = ActivatorUtilities.CreateInstance<MediaImportService>(services, _projects);
+        _importer = new GeneratedMediaImporter(import);
+        Library = ActivatorUtilities.CreateInstance<MediaLibraryViewModel>(services, _projects, import);
+        Timeline = ActivatorUtilities.CreateInstance<TimelineViewModel>(services, _projects, Library);
+        Preview = ActivatorUtilities.CreateInstance<PreviewViewModel>(services, _projects, Timeline);
+    }
+
+    public MediaLibraryViewModel Library { get; }
+
+    public TimelineViewModel Timeline { get; }
+
+    public PreviewViewModel Preview { get; }
+
+    /// <summary>Coloca o arquivo (já baixado e validado, dentro de <paramref name="folder"/>) no fim da linha de tarefas.</summary>
+    public async Task<string> AddAsync(AiJobRecord job, string path, string folder, CancellationToken ct = default)
+    {
+        var session = _projects.Current;
+        if (session is null) return "O visualizador não está disponível neste momento.";
+        var full = Path.GetFullPath(path);
+        var asset = session.Project.Media.FirstOrDefault(m => string.Equals(m.OriginalPath, full, StringComparison.OrdinalIgnoreCase))
+            ?? await _importer.ImportAsync(job, new ProviderResult(full, null, new FileInfo(full).Length), folder, prompt: null, ct);
+        var at = Timeline.Duration;
+        if (!Timeline.Execute(new PlaceGeneratedMediaCommand(Timeline.SequenceId, asset.Id, at, MediaTime.FromSeconds(5))))
+            return "Não foi possível colocar na linha de tarefas.";
+        Timeline.Playhead = at;
+        return Translator.F("\"{0}\" foi colocado na linha de tarefas. Use os controles do visualizador para ver e ouvir.", asset.Name);
+    }
+
+    public void Dispose()
+    {
+        Preview.Dispose();
+        Timeline.Dispose();
+        Library.Dispose();
+    }
+}

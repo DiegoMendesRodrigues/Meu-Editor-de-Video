@@ -45,15 +45,19 @@ public abstract class SecaoCentralDeIaViewModel(CentralDeIaServico servico, Cent
 /// Central de IA: página aberta por Ferramentas › Central de IA. Reúne local e nuvem, mas separa os dois: a nuvem vem
 /// desligada e nada é enviado sem consentimento. Os dados vêm de <see cref="ICentralDeIaFonte"/> (na fase 3, fictícios).
 /// </summary>
-public sealed partial class CentralDeIaViewModel : PageViewModel
+public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
 {
     private readonly CentralDeIaServico _servico;
     private readonly INavigationService _navigation;
 
-    public CentralDeIaViewModel(CentralDeIaServico servico, INavigationService navigation)
+    private readonly IServiceProvider? _services;
+    private VisualizadorDeTestes? _viewer;
+
+    public CentralDeIaViewModel(CentralDeIaServico servico, INavigationService navigation, IServiceProvider? services = null)
     {
         _servico = servico;
         _navigation = navigation;
+        _services = services;
         Overview = new VisaoGeralViewModel(servico, this);
         Providers = new ProvedoresViewModel(servico, this);
         Catalog = new CatalogoViewModel(servico, this);
@@ -105,12 +109,30 @@ public sealed partial class CentralDeIaViewModel : PageViewModel
     public override void OnNavigatedTo()
     {
         _servico.Changed += OnServiceChanged;
+        // O visualizador de testes é um projeto à parte, só da página: criado aqui e descartado ao sair (libera vídeo e áudio).
+        if (_viewer is null && _services is not null)
+        {
+            _viewer = new VisualizadorDeTestes(_services);
+            Jobs.Viewer = _viewer;
+        }
         Refresh();
         // Depois de reiniciar, volta a acompanhar as tarefas que ficaram abertas (uma vez por sessão).
         _ = _servico.ResumeAsync();
     }
 
-    public override void OnNavigatedFrom() => _servico.Changed -= OnServiceChanged;
+    public override void OnNavigatedFrom()
+    {
+        _servico.Changed -= OnServiceChanged;
+        Dispose();
+    }
+
+    /// <summary>Descarta o visualizador de testes (libera vídeo e áudio).</summary>
+    public void Dispose()
+    {
+        Jobs.Viewer = null;
+        _viewer?.Dispose();
+        _viewer = null;
+    }
 
     private void OnServiceChanged(object? sender, EventArgs e) => Refresh();
 

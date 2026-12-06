@@ -3436,8 +3436,6 @@ c679ffe1	Bu medya bulut YZ tarafından üretilmedi.
 952e41c8	Bu işlem günlük sınırı ({0}) aşar.
 bd9104ea	Bu sağlayıcı henüz sonuç teslim edemiyor.
 c6a83ba4	YZ (bulut)
-b8e0097c	Sonucu kitaplığa içe aktar
-6105c45b	Kitaplığa içe aktar
 881d5e1c	Eklemeden önce sonucu kitaplığa içe aktarın.
 a83f83f9	YZ tarafından üretilen medyayı ekle
 708a78eb	Zaman çizelgesine ekle
@@ -3540,3 +3538,24 @@ a4c77554	Tamamlanan görevleri temizle
 db93ac5e	Başarısızları temizle
 641cd98f	Başarısız görevleri temizle
 05af6c40	Başarısız olan tüm görevler geçmişten kaldırılsın mı? Tüketim kaydı korunur.
+c033127d	"{0}" görev satırına yerleştirildi. İzlemek ve dinlemek için görüntüleyici denetimlerini kullanın.
+3fdc940f	Bir kare ileri
+6b7f0da9	Görüntüleyici görüntüsü
+9c2bb905	Görev satırına ekle
+1dd7253c	Sonucu görüntüleyicinin görev satırına ekle
+1b195dee	İzlemek ve dinlemek için görev satırına bir dosya ekleyin
+7339403b	Sona git
+8e691905	Başa git
+491fe1b7	Görev satırı
+c70b13d1	Görev satırına yerleştirilemedi.
+9c4798f4	Görüntüleyici şu anda kullanılamıyor.
+1ce103a5	Görüntüleyici konumu
+807d1e6f	Oynat veya duraklat
+19a4df0c	Görev satırı kaydırma
+760e0bf6	Görev satırı cetveli
+8f4d2a84	Yapay zekâ testi
+1fbe3d29	Oluşturulan dosyanın türü ve adı
+88ae590e	Görev satırı izleri
+c8ad3f99	Test görüntüleyicisi
+dbf68a3a	Bir kare geri
+d9bbe092	Görüntüleyici ses düzeyi

@@ -3436,8 +3436,6 @@ c679ffe1	Denne medie blev ikke genereret af AI i skyen.
 952e41c8	Denne handling ville overskride den daglige grænse ({0}).
 bd9104ea	Denne udbyder kan endnu ikke levere resultater.
 c6a83ba4	AI (sky)
-b8e0097c	Importér resultatet til biblioteket
-6105c45b	Importér til biblioteket
 881d5e1c	Importér resultatet til biblioteket, før du indsætter.
 a83f83f9	Indsæt AI-genereret medie
 708a78eb	Indsæt på tidslinjen
@@ -3540,3 +3538,24 @@ a4c77554	Ryd afsluttede opgaver
 db93ac5e	Ryd mislykkede
 641cd98f	Ryd mislykkede opgaver
 05af6c40	Vil du fjerne alle mislykkede opgaver fra historikken? Forbrugsloggen beholdes.
+c033127d	"{0}" blev placeret på opgavelinjen. Brug seerens kontroller til at se og lytte.
+3fdc940f	Et billede frem
+6b7f0da9	Seerens billede
+9c2bb905	Indsæt på opgavelinjen
+1dd7253c	Indsæt resultatet på seerens opgavelinje
+1b195dee	Indsæt en fil på opgavelinjen for at se og lytte
+7339403b	Gå til slutningen
+8e691905	Gå til starten
+491fe1b7	Opgavelinje
+c70b13d1	Kunne ikke placeres på opgavelinjen.
+9c4798f4	Seeren er ikke tilgængelig lige nu.
+1ce103a5	Seerens position
+807d1e6f	Afspil eller pause
+19a4df0c	Rulning af opgavelinjen
+760e0bf6	Lineal for opgavelinjen
+8f4d2a84	AI-test
+1fbe3d29	Type og navn på den genererede fil
+88ae590e	Spor på opgavelinjen
+c8ad3f99	Testseer
+dbf68a3a	Et billede tilbage
+d9bbe092	Seerens lydstyrke
