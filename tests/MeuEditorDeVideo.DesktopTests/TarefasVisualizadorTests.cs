@@ -126,7 +126,7 @@ public class TarefasVisualizadorTests
     }
 
     [Fact]
-    public void Tarefas_e_Biblioteca_mostram_a_mesma_linha_de_tarefas()
+    public void Tarefas_e_Biblioteca_tem_cada_uma_a_sua_linha_de_tarefas()
     {
         using var fixture = new TimelineFixture();
         Ui.Run(() =>
@@ -137,7 +137,8 @@ public class TarefasVisualizadorTests
             var window = new Window { Width = 1600, Height = 950, Content = new CentralDeIaView { DataContext = page } };
             page.OnNavigatedTo();
             var viewer = page.Jobs.Viewer!;
-            Assert.Same(viewer, page.Library.Viewer);
+            Assert.NotSame(viewer, page.Library.Viewer);
+            Assert.NotSame(viewer.Timeline, page.Library.Viewer!.Timeline);
             window.Show();
             page.Show(page.Library);
             Dispatcher.UIThread.RunJobs();
@@ -151,6 +152,9 @@ public class TarefasVisualizadorTests
             var video = seq.Tracks.First(x => x.Kind == MeuEditorDeVideo.Domain.Model.TrackKind.Video);
             viewer.Timeline.Execute(new MeuEditorDeVideo.Domain.Editing.AddMediaToTimelineCommand(seq.Id, id, video.Id, null, MeuEditorDeVideo.Domain.Time.MediaTime.Zero, MeuEditorDeVideo.Domain.Time.MediaTime.FromSeconds(6)));
             Dispatcher.UIThread.RunJobs();
+            // o clipe entrou só na linha da aba Tarefas; a da Biblioteca continua vazia
+            Assert.Single(viewer.Timeline.Sequence!.Tracks.SelectMany(x => x.Clips));
+            Assert.Empty(page.Library.Viewer!.Timeline.Sequence!.Tracks.SelectMany(x => x.Clips));
             try
             {
                 Ui.Capture(window, "linha-tarefas-na-aba-biblioteca-antes");

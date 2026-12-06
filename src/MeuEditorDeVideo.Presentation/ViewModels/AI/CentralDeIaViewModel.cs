@@ -52,6 +52,7 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
 
     private readonly IServiceProvider? _services;
     private VisualizadorDeTestes? _viewer;
+    private VisualizadorDeTestes? _libraryViewer;
 
     public CentralDeIaViewModel(CentralDeIaServico servico, INavigationService navigation, IServiceProvider? services = null)
     {
@@ -118,7 +119,9 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
         {
             _viewer = new VisualizadorDeTestes(_services);
             Jobs.Viewer = _viewer;
-            Library.Viewer = _viewer;
+            // Cada aba tem a sua linha de tarefas: o que se insere numa não aparece na outra.
+            _libraryViewer = new VisualizadorDeTestes(_services);
+            Library.Viewer = _libraryViewer;
         }
         Refresh();
         // Depois de reiniciar, volta a acompanhar as tarefas que ficaram abertas (uma vez por sessão).
@@ -138,6 +141,8 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
         Library.Viewer = null;
         _viewer?.Dispose();
         _viewer = null;
+        _libraryViewer?.Dispose();
+        _libraryViewer = null;
     }
 
     private void OnServiceChanged(object? sender, EventArgs e) => Refresh();

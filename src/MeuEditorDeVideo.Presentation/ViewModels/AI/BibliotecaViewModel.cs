@@ -61,7 +61,7 @@ public sealed partial class BibliotecaViewModel : SecaoCentralDeIaViewModel
     [ObservableProperty]
     public partial string Empty { get; set; } = "";
 
-    /// <summary>Visualizador compartilhado com a página Tarefas (o mesmo monitor e a mesma linha); nulo fora da página.</summary>
+    /// <summary>Visualizador próprio da Biblioteca (monitor e linha de tarefas separados dos da aba Tarefas); nulo fora da página.</summary>
     [ObservableProperty]
     public partial VisualizadorDeTestes? Viewer { get; set; }
 
