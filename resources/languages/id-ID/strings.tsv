@@ -3537,3 +3537,6 @@ d809c608	Hapus tugas ini dari riwayat? Media yang sudah diimpor tetap ada di pus
 2ee8296b	Tugas dihapus dari riwayat: {0}. Dipertahankan sampai file di penyedia dihapus: {1}.
 e5ab56ab	Hapus tugas dari riwayat
 a4c77554	Bersihkan tugas selesai
+db93ac5e	Bersihkan yang gagal
+641cd98f	Bersihkan tugas yang gagal
+05af6c40	Hapus semua tugas yang gagal dari riwayat? Catatan penggunaan tetap disimpan.

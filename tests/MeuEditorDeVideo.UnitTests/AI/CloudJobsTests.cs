@@ -473,6 +473,23 @@ public class CloudJobsTests
     }
 
     [Fact]
+    public async Task Limpar_com_falhas_remove_so_as_que_falharam()
+    {
+        var rig = new Rig();
+        var (ok, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.2m), "m");
+        var (bad, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.2m), "m");
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null));
+        await rig.Manager.RefreshAsync(ok.Id);
+        rig.Provider.Snapshots.Enqueue(() => new ProviderJobSnapshot(AiJobStatus.Failed, 1.0, null, "generation-failed"));
+        await rig.Manager.RefreshAsync(bad.Id);
+
+        var (removed, kept) = await rig.Manager.RemoveFinishedAsync(j => j.Status == AiJobStatus.Failed);
+
+        Assert.Equal((1, 0), (removed, kept));
+        Assert.Equal(AiJobStatus.Completed, Assert.Single(rig.Manager.Jobs).Status); // a concluída continua
+    }
+
+    [Fact]
     public async Task Limpar_concluidas_remove_as_terminadas_e_mantem_as_abertas_e_as_com_arquivos_pendentes()
     {
         var rig = new Rig();

@@ -1631,3 +1631,6 @@ d809c608	Eliminar esta tarefa do histórico? Os conteúdos multimédia já impor
 2ee8296b	Tarefas removidas do histórico: {0}. Mantidas até apagar os ficheiros no fornecedor: {1}.
 e5ab56ab	Eliminar tarefa do histórico
 a4c77554	Limpar tarefas concluídas
+db93ac5e	Limpar com falhas
+641cd98f	Limpar tarefas com falha
+05af6c40	Remover do histórico todas as tarefas que falharam? O registo de consumo é mantido.

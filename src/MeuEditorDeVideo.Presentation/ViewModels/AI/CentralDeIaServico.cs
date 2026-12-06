@@ -498,6 +498,18 @@ public sealed class CentralDeIaServico
         return Translator.F("Tarefas removidas do histórico: {0}. Mantidas até apagar os arquivos no provedor: {1}.", removed, kept);
     }
 
+    /// <summary>Exclui do histórico só as tarefas que falharam, depois de confirmar.</summary>
+    public async Task<string> RemoveFailedJobsAsync(CancellationToken ct = default)
+    {
+        if (!_manager.Jobs.Any(j => j.Status == AiJobStatus.Failed)) return "";
+        if (!_dialogs.Confirm(Translator.T("Limpar com falhas"),
+                Translator.T("Remover do histórico todas as tarefas que falharam? O registro de consumo é mantido.")))
+            return "";
+        var (removed, kept) = await _manager.RemoveFinishedAsync(j => j.Status == AiJobStatus.Failed, ct);
+        Sync();
+        return Translator.F("Tarefas removidas do histórico: {0}. Mantidas até apagar os arquivos no provedor: {1}.", removed, kept);
+    }
+
     // ------------------------------------------------------------ resultado: biblioteca e linha do tempo
 
     /// <summary>Há uma linha do tempo aberta para receber a mídia gerada?</summary>

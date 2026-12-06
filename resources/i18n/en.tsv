@@ -3218,3 +3218,6 @@ d809c608	Delete this task from the history? Media already imported stays in the 
 2ee8296b	Tasks removed from the history: {0}. Kept until the files at the provider are deleted: {1}.
 e5ab56ab	Delete task from history
 a4c77554	Clear finished tasks
+db93ac5e	Clear failed
+641cd98f	Clear failed tasks
+05af6c40	Remove all failed tasks from the history? The usage record is kept.

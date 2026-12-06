@@ -2997,3 +2997,6 @@ d809c608	¿Eliminar esta tarea del historial? Los medios ya importados permanece
 2ee8296b	Tareas quitadas del historial: {0}. Conservadas hasta borrar los archivos en el proveedor: {1}.
 e5ab56ab	Eliminar tarea del historial
 a4c77554	Limpiar tareas completadas
+db93ac5e	Limpiar con fallos
+641cd98f	Limpiar tareas con fallos
+05af6c40	¿Quitar del historial todas las tareas que fallaron? El registro de consumo se conserva.

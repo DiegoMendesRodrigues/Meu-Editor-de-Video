@@ -280,10 +280,14 @@ public sealed class AiJobManager
     }
 
     /// <summary>Exclui todas as tarefas terminadas (tentando antes apagar os arquivos que deixaram no provedor). Devolve quantas saíram e quantas ficaram.</summary>
-    public async Task<(int Removed, int Kept)> RemoveFinishedAsync(CancellationToken cancellationToken = default)
+    public async Task<(int Removed, int Kept)> RemoveFinishedAsync(CancellationToken cancellationToken = default) =>
+        await RemoveFinishedAsync(_ => true, cancellationToken).ConfigureAwait(false);
+
+    /// <summary>Exclui as tarefas terminadas que atendem ao filtro (por exemplo, só as que falharam).</summary>
+    public async Task<(int Removed, int Kept)> RemoveFinishedAsync(Func<AiJobRecord, bool> filter, CancellationToken cancellationToken = default)
     {
         int removed = 0, kept = 0;
-        foreach (var job in Jobs.Where(j => IsFinal(j.Status)))
+        foreach (var job in Jobs.Where(j => IsFinal(j.Status) && filter(j)))
         {
             if (await RemoveAsync(job.Id, cancellationToken).ConfigureAwait(false) == RemoveOutcome.Removed) removed++;
             else kept++;

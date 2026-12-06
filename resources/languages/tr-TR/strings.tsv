@@ -3537,3 +3537,6 @@ d809c608	Bu görev geçmişten silinsin mi? Daha önce içe aktarılan medya pro
 2ee8296b	Geçmişten kaldırılan görevler: {0}. Sağlayıcıdaki dosyalar silinene kadar tutulanlar: {1}.
 e5ab56ab	Görevi geçmişten sil
 a4c77554	Tamamlanan görevleri temizle
+db93ac5e	Başarısızları temizle
+641cd98f	Başarısız görevleri temizle
+05af6c40	Başarısız olan tüm görevler geçmişten kaldırılsın mı? Tüketim kaydı korunur.

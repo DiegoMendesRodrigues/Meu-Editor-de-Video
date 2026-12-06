@@ -3219,3 +3219,6 @@ d809c608	Supprimer cette tâche de l'historique ? Les médias déjà importés r
 2ee8296b	Tâches retirées de l'historique : {0}. Conservées jusqu'à l'effacement des fichiers chez le fournisseur : {1}.
 e5ab56ab	Supprimer la tâche de l'historique
 a4c77554	Effacer les tâches terminées
+db93ac5e	Effacer les échecs
+641cd98f	Effacer les tâches en échec
+05af6c40	Retirer de l'historique toutes les tâches en échec ? Le journal de consommation est conservé.

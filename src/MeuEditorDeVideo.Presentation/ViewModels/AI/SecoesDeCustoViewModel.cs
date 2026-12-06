@@ -236,6 +236,13 @@ public sealed partial class TarefasViewModel : SecaoCentralDeIaViewModel
     }
 
     [RelayCommand]
+    private async Task ClearFailedAsync()
+    {
+        var message = await Servico.RemoveFailedJobsAsync();
+        if (message.Length > 0) Message = message;
+    }
+
+    [RelayCommand]
     private async Task CancelAsync(TarefaViewModel item) => Message = await Servico.CancelJobAsync(item.Job.Id);
 
     [RelayCommand]

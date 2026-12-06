@@ -456,6 +456,7 @@
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Text="Tarefas na nuvem" Classes="ia-title" />
                         <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                            <Button Content="Limpar com falhas" Command="{Binding ClearFailedCommand}" Padding="10,3" AutomationProperties.Name="Limpar tarefas com falha" />
                             <Button Content="Limpar concluídas" Command="{Binding ClearFinishedCommand}" Padding="10,3" AutomationProperties.Name="Limpar tarefas concluídas" />
                             <Button Content="Atualizar" Command="{Binding RefreshJobsCommand}" Padding="10,3" AutomationProperties.Name="Atualizar tarefas" />
                         </StackPanel>
