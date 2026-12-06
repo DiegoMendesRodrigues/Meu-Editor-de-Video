@@ -968,75 +968,75 @@ public static class CentralDeIaTexto
 
     public static string Unit(string unit) => unit switch
     {
-        "second" => "segundo",
-        "image" => "imagem",
-        "1k-tokens" => "mil tokens",
-        "1k-characters" => "mil caracteres",
-        "job" => "tarefa",
+        "second" => Translator.T("segundo"),
+        "image" => Translator.T("imagem"),
+        "1k-tokens" => Translator.T("mil tokens"),
+        "1k-characters" => Translator.T("mil caracteres"),
+        "job" => Translator.T("tarefa"),
         _ => unit,
     };
 
     public static string Availability(CloudAvailability a) => a switch
     {
-        CloudAvailability.Available => "Disponível",
-        CloudAvailability.UnderEvaluation => "Aguardando validação",
-        CloudAvailability.Unavailable => "Indisponível",
-        CloudAvailability.Discontinued => "Descontinuado",
-        CloudAvailability.TemporarilyUnavailable => "Indisponível por enquanto",
-        _ => "Sem suporte",
+        CloudAvailability.Available => Translator.T("Disponível"),
+        CloudAvailability.UnderEvaluation => Translator.T("Aguardando validação"),
+        CloudAvailability.Unavailable => Translator.T("Indisponível"),
+        CloudAvailability.Discontinued => Translator.T("Descontinuado"),
+        CloudAvailability.TemporarilyUnavailable => Translator.T("Indisponível por enquanto"),
+        _ => Translator.T("Sem suporte"),
     };
 
     public static string Capability(string id) => id switch
     {
-        CloudCapabilities.TextGeneration => "Escrever textos (roteiros, legendas, ideias)",
-        CloudCapabilities.ImageAnalysis => "Entender o que há em uma imagem",
-        CloudCapabilities.VideoAnalysis => "Entender o que há em um vídeo",
-        CloudCapabilities.TextToImage => "Criar uma imagem a partir de uma descrição",
-        CloudCapabilities.ImageToImage => "Transformar uma imagem que você já tem",
-        CloudCapabilities.Inpainting => "Editar partes de uma imagem",
-        CloudCapabilities.TextToVideo => "Criar um vídeo a partir de uma descrição",
-        CloudCapabilities.ImageToVideo => "Animar uma imagem (vira um vídeo)",
-        CloudCapabilities.VideoToVideo => "Transformar um vídeo que você já tem",
-        CloudCapabilities.SpeechToText => "Transcrever uma fala em texto (legendas)",
-        CloudCapabilities.TextToSpeech => "Criar uma narração a partir de um texto",
-        CloudCapabilities.MusicGeneration => "Criar música",
-        CloudCapabilities.PromptGeneration => "Criar roteiros e ideias de cena",
+        CloudCapabilities.TextGeneration => Translator.T("Escrever textos (roteiros, legendas, ideias)"),
+        CloudCapabilities.ImageAnalysis => Translator.T("Entender o que há em uma imagem"),
+        CloudCapabilities.VideoAnalysis => Translator.T("Entender o que há em um vídeo"),
+        CloudCapabilities.TextToImage => Translator.T("Criar uma imagem a partir de uma descrição"),
+        CloudCapabilities.ImageToImage => Translator.T("Transformar uma imagem que você já tem"),
+        CloudCapabilities.Inpainting => Translator.T("Editar partes de uma imagem"),
+        CloudCapabilities.TextToVideo => Translator.T("Criar um vídeo a partir de uma descrição"),
+        CloudCapabilities.ImageToVideo => Translator.T("Animar uma imagem (vira um vídeo)"),
+        CloudCapabilities.VideoToVideo => Translator.T("Transformar um vídeo que você já tem"),
+        CloudCapabilities.SpeechToText => Translator.T("Transcrever uma fala em texto (legendas)"),
+        CloudCapabilities.TextToSpeech => Translator.T("Criar uma narração a partir de um texto"),
+        CloudCapabilities.MusicGeneration => Translator.T("Criar música"),
+        CloudCapabilities.PromptGeneration => Translator.T("Criar roteiros e ideias de cena"),
         _ => id,
     };
 
     /// <summary>Nome da categoria do catálogo em linguagem comum (o catálogo guarda ids em inglês; texto livre passa como está).</summary>
     public static string Category(string id) => id switch
     {
-        "image" => "Imagens",
-        "video" => "Vídeos",
-        "audio" => "Voz e áudio",
-        "language" => "Textos e roteiros",
+        "image" => Translator.T("Imagens"),
+        "video" => Translator.T("Vídeos"),
+        "audio" => Translator.T("Voz e áudio"),
+        "language" => Translator.T("Textos e roteiros"),
         _ => id,
     };
 
     public static string JobStatus(AiJobStatus s) => s switch
     {
-        AiJobStatus.Draft => "Rascunho",
-        AiJobStatus.AwaitingConsent => "Aguardando consentimento",
-        AiJobStatus.Queued => "Na fila",
-        AiJobStatus.Submitted => "Enviada ao provedor",
-        AiJobStatus.Running => "Em andamento",
-        AiJobStatus.Downloading => "Baixando resultado",
-        AiJobStatus.Completed => "Concluída",
-        AiJobStatus.Failed => "Falhou",
-        AiJobStatus.CancelRequested => "Cancelamento pedido",
-        AiJobStatus.Cancelled => "Cancelada",
-        _ => "Estado incerto",
+        AiJobStatus.Draft => Translator.T("Rascunho"),
+        AiJobStatus.AwaitingConsent => Translator.T("Aguardando consentimento"),
+        AiJobStatus.Queued => Translator.T("Na fila"),
+        AiJobStatus.Submitted => Translator.T("Enviada ao provedor"),
+        AiJobStatus.Running => Translator.T("Em andamento"),
+        AiJobStatus.Downloading => Translator.T("Baixando resultado"),
+        AiJobStatus.Completed => Translator.T("Concluída"),
+        AiJobStatus.Failed => Translator.T("Falhou"),
+        AiJobStatus.CancelRequested => Translator.T("Cancelamento pedido"),
+        AiJobStatus.Cancelled => Translator.T("Cancelada"),
+        _ => Translator.T("Estado incerto"),
     };
 
     public static string Connection(ProviderConnectionStatus s) => s switch
     {
-        ProviderConnectionStatus.NotConfigured => "Não conectado",
-        ProviderConnectionStatus.Validating => "Validando",
-        ProviderConnectionStatus.Connected => "Conectado",
-        ProviderConnectionStatus.InvalidCredential => "Chave inválida",
-        ProviderConnectionStatus.Limited => "Limitado",
-        ProviderConnectionStatus.Unavailable => "Indisponível",
-        _ => "Desligado",
+        ProviderConnectionStatus.NotConfigured => Translator.T("Não conectado"),
+        ProviderConnectionStatus.Validating => Translator.T("Validando"),
+        ProviderConnectionStatus.Connected => Translator.T("Conectado"),
+        ProviderConnectionStatus.InvalidCredential => Translator.T("Chave inválida"),
+        ProviderConnectionStatus.Limited => Translator.T("Limitado"),
+        ProviderConnectionStatus.Unavailable => Translator.T("Indisponível"),
+        _ => Translator.T("Desligado"),
     };
 }
