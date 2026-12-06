@@ -586,6 +586,18 @@ public sealed class CentralDeIaTests
         Assert.Contains("prov-alfa", f.Service.Cloud.EnabledProviders);
         Assert.Contains(page.Catalog.Rows, r => r.EnabledText == "Habilitado"); // modelos do provedor com chave
         Assert.Contains(page.Catalog.Rows, r => r.EnabledText == "Não habilitado"); // modelos só de provedores sem chave
+
+        // filtro "Exibir:"
+        Assert.Equal(["Todos os modelos", "Habilitados", "Não habilitados"], page.Catalog.ShowOptions);
+        var all = page.Catalog.Rows.Count;
+        page.Catalog.SelectedShow = "Habilitados";
+        Assert.NotEmpty(page.Catalog.Rows);
+        Assert.All(page.Catalog.Rows, r => Assert.True(r.IsEnabled));
+        page.Catalog.SelectedShow = "Não habilitados";
+        Assert.NotEmpty(page.Catalog.Rows);
+        Assert.All(page.Catalog.Rows, r => Assert.False(r.IsEnabled));
+        page.Catalog.SelectedShow = "Todos os modelos";
+        Assert.Equal(all, page.Catalog.Rows.Count);
     }
 
     [Fact]

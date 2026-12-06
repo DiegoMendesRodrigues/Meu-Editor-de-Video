@@ -247,10 +247,12 @@
                 </Border>
 
                 <DockPanel Grid.Column="2">
-                    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,8">
+                    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto,Auto" Margin="0,0,0,8">
                         <TextBox Text="{Binding Search}" PlaceholderText="Buscar modelo, recurso ou descrição…" AutomationProperties.Name="Buscar modelo" />
-                        <TextBlock Grid.Column="1" Text="Ordenar por:" VerticalAlignment="Center" Margin="12,0,6,0" />
-                        <ComboBox Grid.Column="2" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" MinWidth="150" AutomationProperties.Name="Ordenar por" />
+                        <TextBlock Grid.Column="1" Text="Exibir:" VerticalAlignment="Center" Margin="12,0,6,0" />
+                        <ComboBox Grid.Column="2" ItemsSource="{Binding ShowOptions}" SelectedItem="{Binding SelectedShow}" MinWidth="170" AutomationProperties.Name="Exibir" />
+                        <TextBlock Grid.Column="3" Text="Ordenar por:" VerticalAlignment="Center" Margin="12,0,6,0" />
+                        <ComboBox Grid.Column="4" ItemsSource="{Binding SortOptions}" SelectedItem="{Binding SelectedSort}" MinWidth="150" AutomationProperties.Name="Ordenar por" />
                     </Grid>
                     <TextBlock DockPanel.Dock="Bottom" Text="{Binding CountText}" Classes="med-muted" Margin="0,6,0,0" AutomationProperties.Name="Quantidade de modelos" />
                     <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" AutomationProperties.Name="Modelos">

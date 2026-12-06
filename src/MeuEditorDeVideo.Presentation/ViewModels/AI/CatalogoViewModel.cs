@@ -123,6 +123,8 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, p.Name, all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         CapabilityFilters = [.. all.SelectMany(a => a.DeclaredCapabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.DeclaredCapabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        ShowOptions = ["Todos os modelos", "Habilitados", "Não habilitados"];
+        SelectedShow = ShowOptions[0];
         SortOptions = ["Nome", "Preço (menor)", "Preço (maior)"];
         SelectedSort = SortOptions[0];
         _loading = false;
@@ -137,12 +139,18 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
 
     public ObservableCollection<FiltroItem> CapabilityFilters { get; }
 
+    /// <summary>Opções de "Exibir:": todos, só os habilitados (algum acesso pronto para uso) ou só os não habilitados.</summary>
+    public IReadOnlyList<string> ShowOptions { get; }
+
     public IReadOnlyList<string> SortOptions { get; }
 
     public ObservableCollection<ModeloLinhaViewModel> Rows { get; } = [];
 
     [ObservableProperty]
     public partial string Search { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string SelectedShow { get; set; } = "";
 
     [ObservableProperty]
     public partial string SelectedSort { get; set; } = "";
@@ -160,11 +168,15 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
 
     partial void OnSelectedSortChanged(string value) => Apply();
 
+    partial void OnSelectedShowChanged(string value) => Apply();
+
     partial void OnSelectedRowChanged(ModeloLinhaViewModel? value) => Detail = value is null ? null : new ModeloDetalheViewModel(value, Servico);
 
     public override void Refresh()
     {
         foreach (var r in _all) r.Refresh();
+        // Habilitar ou desabilitar um provedor muda quem aparece em "Habilitados" e em "Não habilitados".
+        if (SelectedShow != ShowOptions[0]) Apply();
     }
 
     /// <summary>Filtros: sem nenhum item marcado num grupo, o grupo não filtra; marcados, o modelo precisa casar com algum.</summary>
@@ -181,6 +193,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
             (providers.Count == 0 || r.Accesses.Any(a => providers.Contains(a.Info.Provider.Id)))
             && (categories.Count == 0 || r.Model.Categories.Any(categories.Contains))
             && (capabilities.Count == 0 || r.CapabilityIds.Any(capabilities.Contains))
+            && (SelectedShow == ShowOptions[1] ? r.IsEnabled : SelectedShow != ShowOptions[2] || !r.IsEnabled)
             && (text.Length == 0 || Matches(r, text)));
         filtered = SelectedSort switch
         {
@@ -205,6 +218,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         _loading = true;
         foreach (var f in ProviderFilters.Concat(CategoryFilters).Concat(CapabilityFilters)) f.IsChecked = false;
         Search = "";
+        SelectedShow = ShowOptions[0];
         _loading = false;
         Apply();
     }
