@@ -584,6 +584,8 @@
                                             </Button>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Classes="med-toolbar tt-controle" Margin="0,0,10,0" Command="{Binding Timeline.DeleteCommand}" Padding="10,4"
+                                                    Content="Excluir seleção (Delete)" AutomationProperties.Name="Excluir seleção da linha de tarefas" />
                                             <TextBlock Classes="med-icon" Text="&#xE767;" FontSize="14" Margin="0,0,6,0" />
                                             <Slider Width="80" Minimum="0" Maximum="100" Value="{Binding Preview.Volume}" VerticalAlignment="Center" AutomationProperties.Name="Volume do visualizador" />
                                         </StackPanel>

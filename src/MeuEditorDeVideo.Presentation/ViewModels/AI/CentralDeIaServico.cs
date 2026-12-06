@@ -159,6 +159,29 @@ public sealed class CentralDeIaServico
         return HasKey(providerId) ? CloudAiAccess.Allowed : CloudAiAccess.NoCredential;
     }
 
+    /// <summary>
+    /// Quanto ainda cabe nos limites de gasto definidos em Configurações de IA (o menor entre o que resta no mês e no dia); nulo sem limite.
+    /// Os provedores não informam saldo da conta: este é o orçamento do aplicativo.
+    /// </summary>
+    public decimal? AvailableToSpend(DateTimeOffset now)
+    {
+        var c = Cloud;
+        decimal? best = null;
+        if (c.MonthlyLimit is { } month) best = Math.Max(0, month - MonthSpent(now));
+        if (c.DailyLimit is { } day)
+        {
+            var start = new DateTimeOffset(now.Year, now.Month, now.Day, 0, 0, 0, now.Offset);
+            var left = Math.Max(0, day - _budget.Spent(start, start.AddDays(1), c.BudgetCurrency));
+            best = best is null ? left : Math.Min(best.Value, left);
+        }
+        return best;
+    }
+
+    /// <summary>Texto "Pronto para o uso com {valor}" (moeda do orçamento), ou sem limite quando nenhum foi definido.</summary>
+    public string ReadyText() => AvailableToSpend(DateTimeOffset.Now) is { } v
+        ? Translator.F("Pronto para o uso com {0}", CentralDeIaTexto.Money(v, Cloud.BudgetCurrency))
+        : Translator.T("Pronto para o uso (sem limite de gasto definido)");
+
     public static string AccessText(CloudAiAccess access) => access switch
     {
         CloudAiAccess.Allowed => "Pronto para uso.",
@@ -701,7 +724,7 @@ public static class CentralDeIaTexto
 
     public static string Money(decimal value, string currency)
     {
-        var symbol = currency == "USD" ? "US$" : currency;
+        var symbol = currency switch { "USD" => "US$", "BRL" => "R$", _ => currency };
         var digits = value is > 0 and < 1 ? "0.####" : "0.00";
         return $"{symbol} {value.ToString(digits, CultureInfo.GetCultureInfo("pt-BR"))}";
     }

@@ -1654,3 +1654,6 @@ dbf68a3a	Recuar um fotograma
 d9bbe092	Volume do visualizador
 08db3ed3	Conteúdo multimédia inserido na linha de tempo, no fim da sequência. Use Anular no editor para reverter.
 1ad0f77f	O endereço do ficheiro gerado não está entre os anfitriões permitidos do fornecedor ({0}). A transferência foi bloqueada por segurança.
+abc96bd9	Pronto a usar com {0}
+cf899fa1	Pronto a usar (sem limite de gastos definido)
+1f7e8876	Eliminar a seleção da linha de tarefas

@@ -3242,3 +3242,6 @@ dbf68a3a	Reculer d'une image
 d9bbe092	Volume du visualiseur
 08db3ed3	Média inséré dans la timeline, à la fin de la séquence. Utilisez Annuler dans l'éditeur pour revenir en arrière.
 1ad0f77f	L'adresse du fichier généré ne figure pas parmi les hôtes autorisés du fournisseur ({0}). Le téléchargement a été bloqué par sécurité.
+abc96bd9	Prêt à l'emploi avec {0}
+cf899fa1	Prêt à l'emploi (aucune limite de dépense définie)
+1f7e8876	Supprimer la sélection de la ligne de tâches

@@ -308,7 +308,8 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
             : tested is Core.AI.Cloud.ProviderConnectionStatus.InvalidCredential or Core.AI.Cloud.ProviderConnectionStatus.Limited or Core.AI.Cloud.ProviderConnectionStatus.Unavailable && HasKey
                 ? CentralDeIaTexto.Connection(tested.Value)
             : !_servico.Cloud.Enabled || !Enabled ? "Desligado" : "Não conectado";
-        Hint = !HasAdapter ? "Ainda não há adaptador validado para este provedor." : CentralDeIaServico.AccessText(access);
+        Hint = !HasAdapter ? "Ainda não há adaptador validado para este provedor."
+            : access == Core.AI.Cloud.CloudAiAccess.Allowed ? _servico.ReadyText() : CentralDeIaServico.AccessText(access);
         OnPropertyChanged(nameof(CanSaveKey));
     }
 

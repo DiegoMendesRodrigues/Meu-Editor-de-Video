@@ -3558,3 +3558,6 @@ dbf68a3a	Indietro di un fotogramma
 d9bbe092	Volume del visualizzatore
 08db3ed3	Contenuto inserito nella timeline, alla fine della sequenza. Usa Annulla nell'editor per ripristinare.
 1ad0f77f	L'indirizzo del file generato non è tra gli host consentiti del provider ({0}). Il download è stato bloccato per sicurezza.
+abc96bd9	Pronto all'uso con {0}
+cf899fa1	Pronto all'uso (nessun limite di spesa impostato)
+1f7e8876	Elimina la selezione dalla linea delle attività
