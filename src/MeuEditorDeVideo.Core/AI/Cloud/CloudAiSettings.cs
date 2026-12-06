@@ -22,6 +22,9 @@ public sealed record CloudAiSettings
     public decimal? MonthlyLimit { get; init; }
     public string BudgetCurrency { get; init; } = "USD";
 
+    /// <summary>O usuário fechou a caixa "Informação do uso das IAs Remotas" da Visão geral: ela não volta a aparecer.</summary>
+    public bool InfoNoticeDismissed { get; init; }
+
     /// <summary>Preço desconhecido bloqueia o envio (padrão) ou exige confirmação reforçada.</summary>
     public bool BlockWhenPriceUnknown { get; init; } = true;
 

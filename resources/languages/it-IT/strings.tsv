@@ -1532,7 +1532,6 @@ b2b3f797	Modello di schermo diviso sconosciuto.
 f9154968	Modelli di IA
 92776122	Modelli di IA:
 51f5a88c	Modelli di IA: nessuno installato
-350724c7	Modelli di IA…
 9507d266	Modelli di esportazione
 01108940	Modelli di testo
 608b33b7	Modelli disponibili
@@ -3175,7 +3174,6 @@ e62354e8	Catalogo dei modelli
 d06a14a8	Catalogo di base del cloud assente dall'applicazione.
 be8251dd	Catalogo di base del cloud non valido:
 b3ec9753	Catalogo di base del cloud non valido: {0}
-8c7887d5	Centrale IA
 d1d22656	Chiave API
 64b0388b	Chiave API (conservata solo nel vault di sistema)
 cd19d24d	Chiave conservata nel vault di sistema.
@@ -3252,7 +3250,6 @@ f0c1a96c	Abilita questo provider
 9792f479	Abilita provider
 ab619655	Cronologia dei consumi
 e0e2f563	L'IA locale (rimozione dello sfondo, sottotitoli, tracciamento…) gira solo su questo computer e non invia nulla via internet.
-c1627a41	IA locale e IA nel cloud
 2fc9e92c	L'IA nel cloud invia testo, immagini o estratti scelti a un provider, solo dopo il tuo consenso per ogni operazione, ed è addebitata dal provider.
 b466467a	Identificativo di provider non valido: '{0}'.
 350380cc	Identificativo di {0} non valido: '{1}'.
@@ -3507,3 +3504,19 @@ d1444c1b	Il contenuto di "{0}" non corrisponde al tipo indicato dall'estensione.
 80abde3f	Un file di {0} dal computer. Viene inviato solo dopo il tuo consenso.
 0aebccd1	Dalla libreria
 791bc512	Scegli dalla libreria del progetto
+18ccd6ed	Centro delle IA remote e nel cloud
+f0468661	Modelli di IA locali
+5d5e4918	Informazioni sull'uso delle IA remote
+81115a77	Le IA remote e nel cloud funzionano nel cloud, inviando e ricevendo testi, immagini, video o estratti scelti a un provider. Dopo il tuo consenso, ogni operazione viene eseguita e poi addebitata dal provider.
+833f58c0	Per usare le IA locali, che funzionano sul tuo computer senza provider nel cloud, accedi a esse dal menu Strumenti e poi dalla voce Modelli di IA locali.
+efb17158	Nessun provider abilitato
+ba5f3324	Abilitato
+6f32e791	Non abilitato
+91886fbf	L'autorizzazione non vale per questo invio. Non è stato inviato nulla al provider.
+28051c1b	Riquadro informativo
+4c6e6529	Stato del modello
+60917cd0	Chiudi informazione
+0526f423	Il file è cambiato dopo l'autorizzazione dell'invio.
+de9e90ba	Il file ricevuto si trova in un collegamento a una cartella ed è stato rifiutato.
+4f9f9769	Il campo "{0}" non accetta file {1}; accetta: {2}.
+03f598bf	Uno dei file è cambiato dopo la tua autorizzazione. Non è stato inviato nulla al provider; controlla i file e riprova.

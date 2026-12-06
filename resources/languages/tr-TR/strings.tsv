@@ -1534,7 +1534,6 @@ b2b3f797	Bilinmeyen bölünmüş ekran şablonu.
 f9154968	YZ modelleri
 92776122	YZ modelleri:
 51f5a88c	YZ modelleri: yüklü değil
-350724c7	YZ modelleri…
 9507d266	Dışa aktarma şablonları
 01108940	Metin şablonları
 608b33b7	Kullanılabilir modeller
@@ -3177,7 +3176,6 @@ e62354e8	Model kataloğu
 d06a14a8	Bulut temel kataloğu uygulamada yok.
 be8251dd	Bulut temel kataloğu geçersiz:
 b3ec9753	Bulut temel kataloğu geçersiz: {0}
-8c7887d5	YZ Merkezi
 d1d22656	API anahtarı
 64b0388b	API anahtarı (yalnızca sistem kasasında saklanır)
 cd19d24d	Anahtar sistem kasasında saklandı.
@@ -3254,7 +3252,6 @@ f0c1a96c	Bu sağlayıcıyı etkinleştir
 9792f479	Sağlayıcıyı etkinleştir
 ab619655	Tüketim geçmişi
 e0e2f563	Yerel YZ (arka planı kaldırma, altyazılar, izleme…) yalnızca bu bilgisayarda çalışır ve internete hiçbir şey göndermez.
-c1627a41	Yerel YZ ve bulut YZ
 2fc9e92c	Bulut YZ, yalnızca her işlem için onayınız verildikten sonra seçilen metni, görüntüleri veya parçaları bir sağlayıcıya gönderir ve bu kullanım sağlayıcı tarafından ücretlendirilir.
 b466467a	Geçersiz sağlayıcı kimliği: '{0}'.
 350380cc	Geçersiz {0} tanımlayıcısı: '{1}'.
@@ -3509,3 +3506,19 @@ d1444c1b	"{0}" dosyasının içeriği, uzantısının belirttiği türle eşleş
 80abde3f	Bilgisayarınızdan {0} türünde bir dosya. Yalnızca onay verdikten sonra gönderilir.
 0aebccd1	Kitaplıktan
 791bc512	Proje kitaplığından seç
+18ccd6ed	Uzak ve Bulut Yapay Zeka Merkezi
+f0468661	Yerel Yapay Zeka Modelleri
+5d5e4918	Uzak Yapay Zeka Kullanım Bilgisi
+81115a77	Uzak ve Bulut Yapay Zekalar bulutta çalışır; metinleri, görüntüleri, videoları veya seçilen bölümleri bir sağlayıcıya gönderir ve ondan alır. Onayınızdan sonra her işlem gerçekleştirilir ve ardından sağlayıcı tarafından ücretlendirilir.
+833f58c0	Bilgisayarınızda çalışan, bulut sağlayıcı kullanmayan yerel yapay zekaları kullanmak için Araçlar menüsünden, ardından Yerel Yapay Zeka Modelleri öğesinden erişin.
+efb17158	Etkinleştirilmiş sağlayıcı yok
+ba5f3324	Etkin
+6f32e791	Etkin değil
+91886fbf	Yetki bu gönderim için geçerli değil. Sağlayıcıya hiçbir şey gönderilmedi.
+28051c1b	Bilgi kutusu
+4c6e6529	Model durumu
+60917cd0	Bilgiyi kapat
+0526f423	Dosya, gönderim yetkisi verildikten sonra değişti.
+de9e90ba	Alınan dosya bir klasör kısayolunun içinde olduğu için reddedildi.
+4f9f9769	"{0}" alanı {1} dosyalarını kabul etmiyor; kabul ettikleri: {2}.
+03f598bf	Dosyalardan biri yetki verdikten sonra değişti. Sağlayıcıya hiçbir şey gönderilmedi; dosyaları kontrol edip tekrar deneyin.

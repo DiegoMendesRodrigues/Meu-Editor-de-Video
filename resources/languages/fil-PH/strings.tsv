@@ -1534,7 +1534,6 @@ b2b3f797	Hindi kilalang split-screen template.
 f9154968	Mga AI model
 92776122	Mga AI model:
 51f5a88c	Mga AI model: walang naka-install
-350724c7	Mga AI model…
 9507d266	Mga export template
 01108940	Mga text template
 608b33b7	Mga available na modelo
@@ -3177,7 +3176,6 @@ e62354e8	Katalogo ng modelo
 d06a14a8	Wala sa app ang base catalog ng cloud.
 be8251dd	Maling base catalog ng cloud:
 b3ec9753	Maling base catalog ng cloud: {0}
-8c7887d5	Sentro ng AI
 d1d22656	API key
 64b0388b	API key (nakaimbak lang sa system vault)
 cd19d24d	Nakaimbak ang key sa system vault.
@@ -3254,7 +3252,6 @@ f0c1a96c	Paganahin ang provider na ito
 9792f479	Paganahin ang provider
 ab619655	Kasaysayan ng pagkonsumo
 e0e2f563	Ang lokal na AI (alisin ang background, subtitle, tracking…) ay tumatakbo lang sa computer na ito at walang ipinapadala sa internet.
-c1627a41	Lokal na AI at cloud AI
 2fc9e92c	Ipinapadala ng cloud AI ang tekstong, mga larawan o sipi na pinili sa isang provider, lamang pagkatapos ng iyong pahintulot sa bawat operasyon, at sinisingil ito ng provider.
 b466467a	Hindi valid na id ng provider: '{0}'.
 350380cc	Hindi valid na identifier ng {0}: '{1}'.
@@ -3509,3 +3506,19 @@ d1444c1b	Hindi tugma ang laman ng "{0}" sa uri ng file batay sa extension nito.
 80abde3f	Isang file ng {0} mula sa computer. Ipapadala lamang ito pagkatapos ng iyong pahintulot.
 0aebccd1	Mula sa library
 791bc512	Pumili mula sa library ng proyekto
+18ccd6ed	Sentro ng Remote at Cloud AI
+f0468661	Mga Lokal na Modelo ng AI
+5d5e4918	Impormasyon sa Paggamit ng Remote AI
+81115a77	Gumagana sa cloud ang Remote at Cloud AI, at nagpapadala at tumatanggap ito ng mga teksto, larawan, video, o napiling bahagi sa isang provider. Kapag pumayag ka, isasagawa ang bawat operasyon at saka ito sisingilin ng provider.
+833f58c0	Para magamit ang mga lokal na AI, na tumatakbo sa iyong computer nang walang cloud provider, buksan ang mga ito sa menu na Tools, at pagkatapos ay sa item na Mga Lokal na Modelo ng AI.
+efb17158	Walang naka-enable na provider
+ba5f3324	Naka-enable
+6f32e791	Hindi naka-enable
+91886fbf	Hindi balido ang pahintulot para sa pagpapadala na ito. Walang naipadala sa provider.
+28051c1b	Kahon ng impormasyon
+4c6e6529	Katayuan ng modelo
+60917cd0	Isara ang impormasyon
+0526f423	Nagbago ang file matapos ibigay ang pahintulot sa pagpapadala.
+de9e90ba	Ang natanggap na file ay nasa loob ng shortcut ng folder at tinanggihan.
+4f9f9769	Hindi tumatanggap ng {1} na file ang field na "{0}"; tumatanggap ito ng: {2}.
+03f598bf	Nagbago ang isa sa mga file matapos mo itong pahintulutan. Walang naipadala sa provider; suriin ang mga file at subukan muli.

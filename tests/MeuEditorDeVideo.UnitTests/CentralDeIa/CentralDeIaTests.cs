@@ -494,6 +494,61 @@ public sealed class CentralDeIaTests
     }
 
     [Fact]
+    public void Sem_chave_de_API_acoes_comparador_e_simulador_ficam_desativados_com_a_dica()
+    {
+        var f = new Fixture(cloud: false, providerEnabled: false, key: false);
+        var page = new CentralDeIaViewModel(f.Service, Nav());
+        page.OnNavigatedTo();
+
+        Assert.False(page.Overview.HasAnyKey);
+        Assert.False(page.Comparer.HasAnyKey);
+        Assert.False(page.Simulator.HasAnyKey);
+        Assert.Equal("Nenhum provedor habilitado", page.Overview.NoProviderTip);
+        Assert.Equal("Nenhum provedor habilitado", page.Comparer.NoProviderTip);
+        Assert.Equal("Nenhum provedor habilitado", page.Simulator.NoProviderTip);
+        Assert.All(page.Catalog.Rows, r => Assert.Equal("Não habilitado", r.EnabledText));
+    }
+
+    [Fact]
+    public async Task Informar_a_chave_liga_a_nuvem_e_o_provedor_e_libera_as_telas()
+    {
+        var f = new Fixture(cloud: false, providerEnabled: false, key: false);
+        var page = new CentralDeIaViewModel(f.Service, Nav());
+        page.OnNavigatedTo();
+        Assert.False(page.Comparer.HasAnyKey);
+
+        var card = page.Providers.Cards.Single(c => c.Id == "prov-alfa");
+        card.NewKey = "chave-de-teste-1234567890";
+        await card.SaveKeyCommand.ExecuteAsync(null);
+
+        Assert.True(page.Overview.HasAnyKey);
+        Assert.True(page.Comparer.HasAnyKey);
+        Assert.True(page.Simulator.HasAnyKey);
+        Assert.Null(page.Overview.NoProviderTip);
+        Assert.True(f.Service.Cloud.Enabled);
+        Assert.Contains("prov-alfa", f.Service.Cloud.EnabledProviders);
+        Assert.Contains(page.Catalog.Rows, r => r.EnabledText == "Habilitado"); // modelos do provedor com chave
+        Assert.Contains(page.Catalog.Rows, r => r.EnabledText == "Não habilitado"); // modelos só de provedores sem chave
+    }
+
+    [Fact]
+    public async Task Fechar_a_caixa_de_informacao_grava_a_escolha_e_ela_nao_volta()
+    {
+        var f = new Fixture(cloud: false, providerEnabled: false, key: false);
+        var page = new CentralDeIaViewModel(f.Service, Nav());
+        page.OnNavigatedTo();
+        Assert.True(page.Overview.ShowInfoNotice);
+
+        await page.Overview.DismissInfoCommand.ExecuteAsync(null);
+
+        Assert.False(page.Overview.ShowInfoNotice);
+        Assert.True(f.Service.Cloud.InfoNoticeDismissed);
+        var again = new CentralDeIaViewModel(f.Service, Nav()); // abrir a tela de novo
+        again.OnNavigatedTo();
+        Assert.False(again.Overview.ShowInfoNotice);
+    }
+
+    [Fact]
     public void Provedores_guardam_a_chave_no_cofre_e_limpam_o_campo()
     {
         var f = new Fixture(cloud: true, providerEnabled: true);

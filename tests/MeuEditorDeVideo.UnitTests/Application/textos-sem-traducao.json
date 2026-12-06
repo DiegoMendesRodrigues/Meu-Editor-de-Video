@@ -301,7 +301,8 @@
     "{0}×{1}",
     "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}",
     "−∞ dB",
-    "Runware"
+    "Runware",
+    "{0}: o parâmetro '{1}' tem o tipo de arquivo inválido '{2}'."
   ],
   "en": [
     "1080 × 1920 · 30 FPS · vertical 9:16",
@@ -466,7 +467,6 @@
     "Matiz",
     "Modelos de IA",
     "Modelos de IA:",
-    "Modelos de IA…",
     "Modelos instalados",
     "Modo",
     "Mostrar/ocultar ajustes",

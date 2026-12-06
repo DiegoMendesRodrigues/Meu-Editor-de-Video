@@ -429,7 +429,6 @@
 34b9998f	Les paramètres d'exportation sont invalides :\n• {0}
 34f565db	Médias manquants
 34faa6ec	Incrustation chroma
-350724c7	Modèles d'IA…
 350dbf88	Codec audio
 352e1bb6	Utiliser les proxies dans l'aperçu (les grosses vidéos sont plus légères ; l'exportation utilise toujours l'original)
 3533a02b	Comparer avant et après
@@ -2859,7 +2858,6 @@ e62354e8	Catalogue de modèles
 d06a14a8	Catalogue de base cloud absent de l'application.
 be8251dd	Catalogue de base cloud invalide :
 b3ec9753	Catalogue de base cloud invalide : {0}
-8c7887d5	Centre d'IA
 d1d22656	Clé API
 64b0388b	Clé API (conservée uniquement dans le coffre-fort du système)
 cd19d24d	Clé enregistrée dans le coffre-fort du système.
@@ -2936,7 +2934,6 @@ f0c1a96c	Activer ce fournisseur
 9792f479	Activer le fournisseur
 ab619655	Historique de consommation
 e0e2f563	L'IA locale (supprimer l'arrière-plan, sous-titres, suivi…) s'exécute uniquement sur cet ordinateur et n'envoie rien par Internet.
-c1627a41	IA locale et IA cloud
 2fc9e92c	L'IA cloud envoie le texte, les images ou les extraits choisis à un fournisseur, seulement après votre consentement pour chaque opération, et la facturation est assurée par le fournisseur.
 b466467a	Identifiant de fournisseur invalide : '{0}'.
 350380cc	Identifiant de {0} invalide : '{1}'.
@@ -3191,3 +3188,19 @@ d1444c1b	Le contenu de "{0}" ne correspond pas au type indiqué par l'extension.
 80abde3f	Un fichier de {0} de votre ordinateur. Il n'est envoyé qu'après votre consentement.
 0aebccd1	Depuis la bibliothèque
 791bc512	Choisir dans la bibliothèque du projet
+18ccd6ed	Centre des IA distantes et dans le cloud
+f0468661	Modèles d'IA locales
+5d5e4918	Informations sur l'utilisation des IA distantes
+81115a77	Les IA distantes et dans le cloud fonctionnent dans le cloud, en envoyant et en recevant des textes, des images, des vidéos ou des extraits choisis vers un fournisseur. Après votre consentement, chaque opération est effectuée, puis facturée par le fournisseur.
+833f58c0	Pour utiliser les IA locales, qui fonctionnent sur votre ordinateur, sans fournisseur dans le cloud, accédez-y dans le menu Outils, puis dans l'élément Modèles d'IA locales.
+efb17158	Aucun fournisseur activé
+ba5f3324	Activé
+6f32e791	Non activé
+91886fbf	L'autorisation n'est pas valable pour cet envoi. Rien n'a été envoyé au fournisseur.
+28051c1b	Boîte d'information
+4c6e6529	État du modèle
+60917cd0	Fermer l'information
+0526f423	Le fichier a changé après l'autorisation de l'envoi.
+de9e90ba	Le fichier reçu se trouve dans un raccourci de dossier et a été refusé.
+4f9f9769	Le champ "{0}" n'accepte pas les fichiers {1} ; il accepte : {2}.
+03f598bf	L'un des fichiers a changé après votre autorisation. Rien n'a été envoyé au fournisseur ; vérifiez les fichiers et réessayez.

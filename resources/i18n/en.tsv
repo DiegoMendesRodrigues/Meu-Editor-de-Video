@@ -430,7 +430,6 @@
 34b0d211	1080 × 1350 · 30 FPS · social media
 34b9998f	The export settings are invalid:\n• {0}
 34f565db	Missing media
-350724c7	AI models…
 350dbf88	Audio codec
 352e1bb6	Use proxies in preview (large videos become lighter; export always uses the original)
 3533a02b	Compare before and after
@@ -2858,7 +2857,6 @@ e62354e8	Model catalog
 d06a14a8	Cloud base catalog missing from the application.
 be8251dd	Invalid cloud base catalog:
 b3ec9753	Invalid cloud base catalog: {0}
-8c7887d5	AI Center
 d1d22656	API key
 64b0388b	API key (stored only in the system vault)
 cd19d24d	Key stored in the system vault.
@@ -2935,7 +2933,6 @@ f0c1a96c	Enable this provider
 9792f479	Enable provider
 ab619655	Usage history
 e0e2f563	Local AI (background removal, subtitles, tracking…) runs only on this computer and sends nothing over the internet.
-c1627a41	Local AI and cloud AI
 2fc9e92c	Cloud AI sends the text, images or excerpts you choose to a provider, only after your consent for each operation, and is billed by the provider.
 b466467a	Invalid provider id: '{0}'.
 350380cc	Invalid {0} identifier: '{1}'.
@@ -3190,3 +3187,19 @@ d1444c1b	The content of "{0}" does not match the type indicated by its extension
 80abde3f	One {0} file from your computer. It is sent only after you give consent.
 0aebccd1	From library
 791bc512	Choose from project library
+18ccd6ed	Remote and Cloud AI Center
+f0468661	Local AI Models
+5d5e4918	Remote AI Usage Information
+81115a77	Remote and Cloud AIs work in the cloud, sending and receiving texts, images, videos or selected clips to a provider. After your consent, each operation is carried out and then charged by the provider.
+833f58c0	To use local AIs, which run on your computer without cloud providers, open them from the Tools menu, and then choose the Local AI Models item.
+efb17158	No provider enabled
+ba5f3324	Enabled
+6f32e791	Not enabled
+91886fbf	The authorization does not apply to this upload. Nothing was sent to the provider.
+28051c1b	Information box
+4c6e6529	Model status
+60917cd0	Close information
+0526f423	The file changed after you authorized the upload.
+de9e90ba	The file received is inside a folder shortcut and was refused.
+4f9f9769	The field "{0}" does not accept {1} files; it accepts: {2}.
+03f598bf	One of the files changed after you authorized it. Nothing was sent to the provider; check the files and try again.

@@ -23,7 +23,7 @@ public sealed partial class FiltroItem(string key, string name, int count, Actio
 }
 
 /// <summary>Um modelo do catálogo. Aparece uma única vez, com as opções de acesso de cada provedor.</summary>
-public sealed class ModeloLinhaViewModel
+public sealed class ModeloLinhaViewModel : ObservableObject
 {
     public ModeloLinhaViewModel(CloudModel model, IReadOnlyList<AcessoInfo> accesses, CentralDeIaServico servico)
     {
@@ -41,6 +41,18 @@ public sealed class ModeloLinhaViewModel
     public string Categories => string.Join(", ", Model.Categories.Select(CentralDeIaTexto.Category));
 
     public IReadOnlyList<AcessoViewModel> Accesses { get; }
+
+    /// <summary>"Habilitado" quando algum acesso (provedor com chave) pode ser usado agora; senão, "Não habilitado".</summary>
+    public bool IsEnabled => Accesses.Any(a => a.CanUse);
+
+    public string EnabledText => IsEnabled ? "Habilitado" : "Não habilitado";
+
+    public void Refresh()
+    {
+        foreach (var a in Accesses) a.Refresh();
+        OnPropertyChanged(nameof(IsEnabled));
+        OnPropertyChanged(nameof(EnabledText));
+    }
 
     public string ProvidersText => string.Join(", ", Accesses.Select(a => a.Info.Provider.Name));
 
@@ -65,7 +77,10 @@ public sealed class AcessoViewModel(AcessoInfo info, CentralDeIaServico servico)
     {
         OnPropertyChanged(nameof(BlockedReason));
         OnPropertyChanged(nameof(CanUse));
+        OnPropertyChanged(nameof(EnabledText));
     }
+
+    public string EnabledText => CanUse ? "Habilitado" : "Não habilitado";
 
     public AcessoInfo Info { get; } = info;
 
@@ -149,7 +164,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
 
     public override void Refresh()
     {
-        foreach (var a in _all.SelectMany(r => r.Accesses)) a.Refresh();
+        foreach (var r in _all) r.Refresh();
     }
 
     /// <summary>Filtros: sem nenhum item marcado num grupo, o grupo não filtra; marcados, o modelo precisa casar com algum.</summary>

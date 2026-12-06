@@ -1534,7 +1534,6 @@ b2b3f797	Ukendt skærmdelingsskabelon.
 f9154968	AI-modeller
 92776122	AI-modeller:
 51f5a88c	AI-modeller: ingen installeret
-350724c7	AI-modeller…
 9507d266	Eksportskabeloner
 01108940	Tekstskabeloner
 608b33b7	Tilgængelige modeller
@@ -3177,7 +3176,6 @@ e62354e8	Modelkatalog
 d06a14a8	Basiskatalog for skyen mangler i programmet.
 be8251dd	Ugyldigt basiskatalog for skyen:
 b3ec9753	Ugyldigt basiskatalog for skyen: {0}
-8c7887d5	AI-central
 d1d22656	API-nøgle
 64b0388b	API-nøgle (gemmes kun i systemets hvælv)
 cd19d24d	Nøgle gemt i systemets hvælv.
@@ -3254,7 +3252,6 @@ f0c1a96c	Aktivér denne udbyder
 9792f479	Aktivér udbyder
 ab619655	Forbrugshistorik
 e0e2f563	Lokal AI (fjern baggrund, undertekster, sporing…) kører kun på denne computer og sender intet via internettet.
-c1627a41	Lokal AI og AI i skyen
 2fc9e92c	AI i skyen sender den valgte tekst, billeder eller uddrag til en udbyder, kun efter dit samtykke for hver handling, og det opkræves af udbyderen.
 b466467a	Ugyldigt udbyder-id: '{0}'.
 350380cc	Ugyldig identifikator for {0}: '{1}'.
@@ -3509,3 +3506,19 @@ d1444c1b	Indholdet i "{0}" passer ikke til filtypen, som filendelsen angiver.
 80abde3f	En fil af {0} fra computeren. Den sendes først, når du har givet samtykke.
 0aebccd1	Fra biblioteket
 791bc512	Vælg fra projektbiblioteket
+18ccd6ed	Central for fjern- og cloud-AI
+f0468661	Lokale AI-modeller
+5d5e4918	Oplysninger om brugen af fjern-AI
+81115a77	Fjern- og cloud-AI fungerer i skyen og sender og modtager tekster, billeder, videoer eller udvalgte klip til en udbyder. Efter dit samtykke udføres hver handling og bliver derefter faktureret af udbyderen.
+833f58c0	Hvis du vil bruge lokal AI, som kører på din computer uden cloududbydere, skal du åbne den i menuen Værktøjer og derefter vælge punktet Lokale AI-modeller.
+efb17158	Ingen udbyder aktiveret
+ba5f3324	Aktiveret
+6f32e791	Ikke aktiveret
+91886fbf	Godkendelsen gælder ikke for denne afsendelse. Intet blev sendt til udbyderen.
+28051c1b	Infoboks
+4c6e6529	Modelstatus
+60917cd0	Luk information
+0526f423	Filen blev ændret, efter afsendelsen var godkendt.
+de9e90ba	Den modtagne fil ligger i en mappegenvej og blev afvist.
+4f9f9769	Feltet "{0}" accepterer ikke {1}-filer; det accepterer: {2}.
+03f598bf	En af filerne blev ændret, efter du gav din godkendelse. Intet blev sendt til udbyderen; tjek filerne, og prøv igen.

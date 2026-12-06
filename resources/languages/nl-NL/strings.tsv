@@ -1534,7 +1534,6 @@ b2b3f797	Onbekende splitscreen-indeling.
 f9154968	AI-modellen
 92776122	AI-modellen:
 51f5a88c	AI-modellen: geen geïnstalleerd
-350724c7	AI-modellen…
 9507d266	Exportsjablonen
 01108940	Teksjablonen
 608b33b7	Beschikbare modellen
@@ -3177,7 +3176,6 @@ e62354e8	Modelcatalogus
 d06a14a8	Basiscloudcatalogus ontbreekt in de toepassing.
 be8251dd	Ongeldige basiscloudcatalogus:
 b3ec9753	Ongeldige basiscloudcatalogus: {0}
-8c7887d5	AI-centrum
 d1d22656	API-sleutel
 64b0388b	API-sleutel (alleen opgeslagen in de systeemkluis)
 cd19d24d	Sleutel opgeslagen in de systeemkluis.
@@ -3254,7 +3252,6 @@ f0c1a96c	Deze aanbieder inschakelen
 9792f479	Aanbieder inschakelen
 ab619655	Verbruiksgeschiedenis
 e0e2f563	Lokale AI (achtergrond verwijderen, ondertiteling, tracking…) draait alleen op deze computer en verstuurt niets via internet.
-c1627a41	Lokale AI en cloud-AI
 2fc9e92c	Cloud-AI stuurt de gekozen tekst, afbeeldingen of fragmenten naar een aanbieder, alleen na uw toestemming bij elke bewerking, en wordt door de aanbieder in rekening gebracht.
 b466467a	Ongeldige aanbieder-id: '{0}'.
 350380cc	Ongeldige {0}-id: '{1}'.
@@ -3509,3 +3506,19 @@ d1444c1b	De inhoud van "{0}" komt niet overeen met het bestandstype dat de exten
 80abde3f	Eén bestand van {0} op de computer. Het wordt pas verzonden nadat u hiervoor toestemming hebt gegeven.
 0aebccd1	Uit de bibliotheek
 791bc512	Kiezen uit de projectbibliotheek
+18ccd6ed	Centrum voor externe en cloud-AI's
+f0468661	Lokale AI-modellen
+5d5e4918	Informatie over het gebruik van externe AI's
+81115a77	Externe en cloud-AI's werken in de cloud en sturen en ontvangen teksten, afbeeldingen, video's of gekozen fragmenten naar een aanbieder. Na uw toestemming wordt elke bewerking uitgevoerd en vervolgens door de aanbieder in rekening gebracht.
+833f58c0	Om de lokale AI's te gebruiken, die op uw computer werken zonder cloudaanbieders, opent u ze via het menu Extra en daarna via het item Lokale AI-modellen.
+efb17158	Geen aanbieder ingeschakeld
+ba5f3324	Ingeschakeld
+6f32e791	Niet ingeschakeld
+91886fbf	De toestemming geldt niet voor deze verzending. Er is niets naar de aanbieder gestuurd.
+28051c1b	Informatievak
+4c6e6529	Modelstatus
+60917cd0	Informatie sluiten
+0526f423	Het bestand is veranderd nadat de verzending was toegestaan.
+de9e90ba	Het ontvangen bestand staat in een mapsnelkoppeling en is geweigerd.
+4f9f9769	Het veld "{0}" accepteert geen {1}-bestanden; het accepteert: {2}.
+03f598bf	Een van de bestanden is veranderd nadat u toestemming gaf. Er is niets naar de aanbieder gestuurd; controleer de bestanden en probeer het opnieuw.

@@ -23,6 +23,18 @@ public abstract class SecaoCentralDeIaViewModel(CentralDeIaServico servico, Cent
 
     public abstract string Title { get; }
 
+    /// <summary>Há chave de API de pelo menos um provedor: libera as ações rápidas, o comparador e o simulador.</summary>
+    public bool HasAnyKey => Servico.HasAnyKey;
+
+    /// <summary>Dica dos controles desativados por falta de chave (nulo quando estão ativos, para não mostrar dica nenhuma).</summary>
+    public string? NoProviderTip => HasAnyKey ? null : "Nenhum provedor habilitado";
+
+    public void NotifyKeyState()
+    {
+        OnPropertyChanged(nameof(HasAnyKey));
+        OnPropertyChanged(nameof(NoProviderTip));
+    }
+
     /// <summary>Relê o estado (preferências, chaves, tarefas, consumo) depois de qualquer mudança.</summary>
     public virtual void Refresh()
     {
@@ -112,7 +124,11 @@ public sealed partial class CentralDeIaViewModel : PageViewModel
             ? $"{CentralDeIaTexto.Money(spent, currency)} de {CentralDeIaTexto.Money(limit, currency)}"
             : $"{CentralDeIaTexto.Money(spent, currency)} (sem limite mensal)";
         BudgetPercent = cloud.MonthlyLimit is { } l and > 0 ? Math.Min(100, (double)(spent / l * 100)) : 0;
-        foreach (var section in Sections) section.Refresh();
+        foreach (var section in Sections)
+        {
+            section.Refresh();
+            section.NotifyKeyState();
+        }
     }
 
     public void Show(SecaoCentralDeIaViewModel section) => SelectedSection = section;
@@ -139,6 +155,17 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
     public OrigemSelo LocalBadge => OrigemSelo.Local;
 
     public OrigemSelo CloudBadge => OrigemSelo.Cloud("escolhido");
+
+    /// <summary>A caixa de informação aparece até o usuário fechá-la (a escolha fica gravada nas configurações).</summary>
+    [ObservableProperty]
+    public partial bool ShowInfoNotice { get; set; } = true;
+
+    [RelayCommand]
+    private async Task DismissInfoAsync()
+    {
+        await Servico.DismissInfoNoticeAsync();
+        ShowInfoNotice = false;
+    }
 
     public string LocalText => "IA local (remover fundo, legendas, rastreamento…) roda só neste computador e não envia nada pela internet.";
 
@@ -167,6 +194,7 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
     public override void Refresh()
     {
         CloudEnabled = Servico.Cloud.Enabled;
+        ShowInfoNotice = !Servico.Cloud.InfoNoticeDismissed;
         ShowSubscriptionNotice = !Servico.Catalog.Providers.Any(p => Servico.HasKey(p.Id));
         var providers = Servico.Catalog.Providers.Count(p => Servico.Access(p.Id) == Core.AI.Cloud.CloudAiAccess.Allowed && Servico.HasAdapter(p.Id));
         var usable = Servico.Accesses.Count(a => a.IsUsable && Servico.HasAdapter(a.Provider.Id));
@@ -179,6 +207,7 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
     [RelayCommand]
     private void OpenAction(AcaoRapida action)
     {
+        if (!HasAnyKey) return;
         Page.Catalog.FilterByCapability(action.CapabilityId);
         Page.Show(Page.Catalog);
     }
@@ -276,6 +305,8 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
         }
         HasKey = _servico.HasKey(Id);
         KeyMessage = "Chave guardada no cofre do sistema.";
+        // Informar a chave é pedir para usar o provedor: liga a chave geral da nuvem e este provedor. Cada envio continua pedindo consentimento.
+        await _servico.UpdateAsync(c => (c with { Enabled = true }).WithProvider(Id, true));
         Refresh();
         // Testa a chave no provedor (só a chave, ao host fixo do adaptador): "Conectado" só aparece se ele a aceitar.
         await _servico.TestConnectionAsync(Id);

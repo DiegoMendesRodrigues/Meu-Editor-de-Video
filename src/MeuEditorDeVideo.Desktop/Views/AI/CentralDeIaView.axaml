@@ -5,7 +5,7 @@
              xmlns:ai="using:MeuEditorDeVideo.Presentation.ViewModels.AI"
              xmlns:v="using:MeuEditorDeVideo.Desktop.Views"
              x:DataType="ai:CentralDeIaViewModel"
-             AutomationProperties.Name="Central de IA"
+             AutomationProperties.Name="Central de IAs Remotas e na Nuvem"
              Background="{DynamicResource Med.Background}"
              Foreground="{DynamicResource Med.Text}">
     <UserControl.Styles>
@@ -63,13 +63,20 @@
         <DataTemplate DataType="ai:VisaoGeralViewModel">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Spacing="12" Margin="0,12,12,12" x:DataType="ai:VisaoGeralViewModel">
-                    <Border Classes="ia-card">
-                        <StackPanel Spacing="8">
-                            <TextBlock Text="IA local e IA na nuvem" Classes="ia-title" />
-                            <ContentControl Content="{Binding LocalBadge}" />
-                            <TextBlock Text="{Binding LocalText}" Classes="ia-wrap" />
-                            <ContentControl Content="{Binding CloudBadge}" />
-                            <TextBlock Text="{Binding CloudText}" Classes="ia-wrap" />
+                    <!-- Caixa de informação: o X do cabeçalho a fecha e ela não volta (a escolha fica gravada). -->
+                    <Border Classes="ia-card" Padding="0" IsVisible="{Binding ShowInfoNotice}" AutomationProperties.Name="Caixa de informação">
+                        <StackPanel>
+                            <Border Background="{DynamicResource Med.PanelAlt}" CornerRadius="8,8,0,0" Padding="12,6,6,6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="Informação do uso das IAs Remotas" Classes="ia-title" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="✕" Command="{Binding DismissInfoCommand}" Padding="8,2" FontSize="12"
+                                            AutomationProperties.Name="Fechar informação" ToolTip.Tip="Fechar" />
+                                </Grid>
+                            </Border>
+                            <StackPanel Spacing="8" Margin="12,10,12,12">
+                                <TextBlock Text="As IAs Remotas e na Nuvem funcionam na nuvem, enviando e recebendo textos, imagens, vídeos ou trechos escolhidos para um provedor, sendo que, após o seu consentimento, cada operação é realizada, e então, cobrada pelo provedor." Classes="ia-wrap" />
+                                <TextBlock Text="Para utilizar as IAs locais, que funcionam no seu computador, sem a utilização de provedores na nuvem, acesse elas no menu Ferramentas, e depois, no item Modelos de IAs Locais." Classes="ia-wrap" />
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                     <Border Classes="ia-card">
@@ -95,6 +102,8 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:AcaoRapida">
                                 <Button Width="170" Height="76" Margin="0,0,8,8" HorizontalContentAlignment="Center"
+                                        IsEnabled="{Binding $parent[ItemsControl].((ai:VisaoGeralViewModel)DataContext).HasAnyKey}"
+                                        ToolTip.Tip="{Binding $parent[ItemsControl].((ai:VisaoGeralViewModel)DataContext).NoProviderTip}" ToolTip.ShowOnDisabled="True"
                                         Command="{Binding $parent[ItemsControl].((ai:VisaoGeralViewModel)DataContext).OpenActionCommand}" CommandParameter="{Binding}"
                                         AutomationProperties.Name="{Binding Title}">
                                     <StackPanel>
@@ -217,6 +226,7 @@
                                     <TextBlock Classes="med-muted ia-wrap" FontSize="11">
                                         <Run Text="{Binding ProvidersText}" /> · <Run Text="{Binding PriceText}" />
                                     </TextBlock>
+                                    <TextBlock Text="{Binding EnabledText}" FontSize="11" FontWeight="SemiBold" Classes="ia-wrap" AutomationProperties.Name="Estado do modelo" />
                                 </StackPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -246,7 +256,7 @@
                                 <StackPanel AutomationProperties.Name="{Binding ProviderName}">
                                     <TextBlock Text="{Binding ProviderName}" FontWeight="SemiBold" />
                                     <TextBlock Classes="med-muted" FontSize="11">
-                                        <Run Text="{Binding PriceText}" /> · <Run Text="{Binding AvailabilityText}" />
+                                        <Run Text="{Binding PriceText}" /> · <Run Text="{Binding AvailabilityText}" /> · <Run Text="{Binding EnabledText}" FontWeight="SemiBold" />
                                     </TextBlock>
                                 </StackPanel>
                             </DataTemplate>
@@ -316,7 +326,8 @@
                 <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:ComparadorViewModel">
                     <TextBlock Text="Comparador de preços" Classes="ia-title" />
                     <TextBlock Text="{Binding Note}" Classes="ia-wrap med-muted" />
-                    <ComboBox ItemsSource="{Binding Capabilities}" SelectedItem="{Binding SelectedCapability}" MinWidth="260" AutomationProperties.Name="Capacidade a comparar" />
+                    <ComboBox ItemsSource="{Binding Capabilities}" SelectedItem="{Binding SelectedCapability}" MinWidth="260" AutomationProperties.Name="Capacidade a comparar"
+                              IsEnabled="{Binding HasAnyKey}" ToolTip.Tip="{Binding NoProviderTip}" ToolTip.ShowOnDisabled="True" />
                     <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
                     <ItemsControl ItemsSource="{Binding Groups}" AutomationProperties.Name="Preços por unidade">
                         <ItemsControl.ItemTemplate>
@@ -351,7 +362,8 @@
                 <StackPanel Spacing="10" Margin="0,12,12,12" MaxWidth="640" HorizontalAlignment="Left" x:DataType="ai:SimuladorViewModel">
                     <TextBlock Text="Simulador de custos" Classes="ia-title" />
                     <TextBlock Text="Estime o custo antes de enviar. Nada é enviado nesta tela." Classes="ia-wrap med-muted" />
-                    <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" MinWidth="320" AutomationProperties.Name="Modelo e provedor">
+                    <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" MinWidth="320" AutomationProperties.Name="Modelo e provedor"
+                              IsEnabled="{Binding HasAnyKey}" ToolTip.Tip="{Binding NoProviderTip}" ToolTip.ShowOnDisabled="True">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="ai:AcessoInfo">
                                 <TextBlock>
@@ -362,10 +374,12 @@
                     </ComboBox>
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <TextBlock Text="Quantidade:" VerticalAlignment="Center" />
-                        <NumericUpDown Value="{Binding Quantity}" Minimum="0" Increment="1" FormatString="0.###" Width="140" AutomationProperties.Name="Quantidade" />
+                        <NumericUpDown Value="{Binding Quantity}" Minimum="0" Increment="1" FormatString="0.###" Width="140" AutomationProperties.Name="Quantidade"
+                                       IsEnabled="{Binding HasAnyKey}" ToolTip.Tip="{Binding NoProviderTip}" ToolTip.ShowOnDisabled="True" />
                         <TextBlock Text="{Binding UnitText}" VerticalAlignment="Center" />
                         <TextBlock Text="× execuções:" VerticalAlignment="Center" Margin="12,0,0,0" />
-                        <NumericUpDown Value="{Binding Runs}" Minimum="1" Increment="1" FormatString="0" Width="110" AutomationProperties.Name="Execuções" />
+                        <NumericUpDown Value="{Binding Runs}" Minimum="1" Increment="1" FormatString="0" Width="110" AutomationProperties.Name="Execuções"
+                                       IsEnabled="{Binding HasAnyKey}" ToolTip.Tip="{Binding NoProviderTip}" ToolTip.ShowOnDisabled="True" />
                     </StackPanel>
                     <Border Classes="ia-card">
                         <StackPanel Spacing="4">
@@ -491,7 +505,7 @@
                 <ColumnDefinition Width="{x:Static v:MainWindow.CaptionButtonsWidth}" />
             </Grid.ColumnDefinitions>
             <StackPanel>
-                <TextBlock Text="Central de IA" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="Central de IAs Remotas e na Nuvem" FontSize="24" FontWeight="SemiBold" />
                 <TextBlock Text="Provedores, modelos, preços e consumo. A IA local não envia nada; a nuvem só com o seu consentimento." Classes="med-muted ia-wrap" />
             </StackPanel>
             <StackPanel Grid.Column="1" Spacing="6" HorizontalAlignment="Right" MinWidth="240">

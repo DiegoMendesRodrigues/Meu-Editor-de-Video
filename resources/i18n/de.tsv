@@ -432,7 +432,6 @@
 34b9998f	Die Exporteinstellungen sind ungültig:\n• {0}
 34f565db	Fehlende Medien
 34faa6ec	Chroma-Key
-350724c7	KI-Modelle…
 350dbf88	Audiocodec
 352e1bb6	Proxys in der Vorschau verwenden (große Videos werden leichter; der Export nutzt immer das Original)
 3533a02b	Vorher/Nachher vergleichen
@@ -2872,7 +2871,6 @@ e62354e8	Modellkatalog
 d06a14a8	Basiskatalog der Cloud fehlt in der Anwendung.
 be8251dd	Basiskatalog der Cloud ungültig:
 b3ec9753	Basiskatalog der Cloud ungültig: {0}
-8c7887d5	KI-Zentrale
 d1d22656	API-Schlüssel
 64b0388b	API-Schlüssel (nur im Systemtresor gespeichert)
 cd19d24d	Schlüssel im Systemtresor gespeichert.
@@ -2949,7 +2947,6 @@ f0c1a96c	Diesen Anbieter aktivieren
 9792f479	Anbieter aktivieren
 ab619655	Verbrauchsverlauf
 e0e2f563	Lokale KI (Hintergrund entfernen, Untertitel, Tracking…) läuft nur auf diesem Computer und sendet nichts über das Internet.
-c1627a41	Lokale KI und Cloud-KI
 2fc9e92c	Die Cloud-KI sendet den Text, die Bilder oder die ausgewählten Ausschnitte an einen Anbieter, nur nach Ihrer Einwilligung für jeden Vorgang, und die Abrechnung erfolgt durch den Anbieter.
 b466467a	Ungültige Anbieter-ID: '{0}'.
 350380cc	Ungültige Kennung von {0}: '{1}'.
@@ -3204,3 +3201,19 @@ d1444c1b	Der Inhalt von "{0}" passt nicht zum Dateityp, der durch die Dateiendun
 80abde3f	Eine Datei von {0} vom Computer. Sie wird erst nach Ihrer Zustimmung gesendet.
 0aebccd1	Aus der Bibliothek
 791bc512	Aus der Projektbibliothek wählen
+18ccd6ed	Zentrale für Remote- und Cloud-KI
+f0468661	Lokale KI-Modelle
+5d5e4918	Informationen zur Nutzung der Remote-KI
+81115a77	Remote- und Cloud-KI arbeitet in der Cloud und sendet und empfängt Texte, Bilder, Videos oder ausgewählte Ausschnitte an einen Anbieter. Nach Ihrer Zustimmung wird jeder Vorgang ausgeführt und anschließend vom Anbieter berechnet.
+833f58c0	Um lokale KI zu verwenden, die auf Ihrem Computer läuft, ohne Cloud-Anbieter, öffnen Sie sie im Menü Werkzeuge und danach über den Eintrag Lokale KI-Modelle.
+efb17158	Kein Anbieter aktiviert
+ba5f3324	Aktiviert
+6f32e791	Nicht aktiviert
+91886fbf	Die Genehmigung gilt nicht für diese Übertragung. Es wurde nichts an den Anbieter gesendet.
+28051c1b	Infofeld
+4c6e6529	Modellstatus
+60917cd0	Information schließen
+0526f423	Die Datei wurde nach der Genehmigung der Übertragung geändert.
+de9e90ba	Die empfangene Datei liegt in einer Ordnerverknüpfung und wurde abgelehnt.
+4f9f9769	Das Feld "{0}" akzeptiert keine {1}-Dateien; erlaubt sind: {2}.
+03f598bf	Eine der Dateien wurde nach Ihrer Genehmigung geändert. Es wurde nichts an den Anbieter gesendet; prüfen Sie die Dateien und versuchen Sie es erneut.

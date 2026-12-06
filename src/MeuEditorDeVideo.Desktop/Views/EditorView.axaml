@@ -273,8 +273,8 @@
                         <MenuItem Header="{StaticResource Editor.Ferramenta.GravarTela}" Command="{Binding CreativeTools.RecordScreenCommand}" AutomationProperties.Name="Gravar tela" />
                         <MenuItem Header="{StaticResource Editor.Ferramenta.Pacotes}" Command="{Binding CreativeTools.ManagePacksCommand}" AutomationProperties.Name="Pacotes de conteúdo" />
                         <Separator />
-                        <MenuItem Header="{StaticResource Editor.Ferramenta.ModelosIA}" Click="ModelosIA_Click" AutomationProperties.Name="Modelos de IA" />
-                        <MenuItem Header="Central de IA" Click="CentralDeIa_Click" AutomationProperties.Name="Central de IA" />
+                        <MenuItem Header="{StaticResource Editor.Ferramenta.ModelosIA}" Click="ModelosIA_Click" AutomationProperties.Name="Modelos de IAs Locais" />
+                        <MenuItem Header="Central de IAs Remotas e na Nuvem" Click="CentralDeIa_Click" AutomationProperties.Name="Central de IAs Remotas e na Nuvem" />
                         <Separator />
                         <MenuItem Header="Configurações…" Click="Configuracoes_Click" AutomationProperties.Name="Configurações" ctl:ShortcutText.Action="app.configuracoes" />
                     </MenuItem>

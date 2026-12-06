@@ -133,6 +133,11 @@ public sealed class CentralDeIaServico
 
     public bool HasKey(string providerId) => _secrets is { IsAvailable: true } s && s.Exists(new SecretKey(providerId));
 
+    /// <summary>Há ao menos um provedor com chave de API guardada? Sem isso, as ações, o comparador e o simulador ficam desativados.</summary>
+    public bool HasAnyKey => Catalog.Providers.Any(p => HasKey(p.Id));
+
+    public Task DismissInfoNoticeAsync() => UpdateAsync(c => c with { InfoNoticeDismissed = true });
+
     public bool HasAdapter(string providerId) => _fonte.Providers.Find(providerId) is not null;
 
     // ------------------------------------------------------------ acesso

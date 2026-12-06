@@ -1534,7 +1534,6 @@ b2b3f797	Templat layar terbagi tidak dikenal.
 f9154968	Model AI
 92776122	Model AI:
 51f5a88c	Model AI: belum ada yang terpasang
-350724c7	Model AI…
 9507d266	Templat ekspor
 01108940	Templat teks
 608b33b7	Model tersedia
@@ -3177,7 +3176,6 @@ e62354e8	Katalog model
 d06a14a8	Katalog dasar cloud tidak ada di aplikasi.
 be8251dd	Katalog dasar cloud tidak valid:
 b3ec9753	Katalog dasar cloud tidak valid: {0}
-8c7887d5	Pusat AI
 d1d22656	Kunci API
 64b0388b	Kunci API (disimpan hanya di vault sistem)
 cd19d24d	Kunci disimpan di vault sistem.
@@ -3254,7 +3252,6 @@ f0c1a96c	Aktifkan penyedia ini
 9792f479	Aktifkan penyedia
 ab619655	Riwayat konsumsi
 e0e2f563	AI lokal (hapus latar belakang, subtitle, pelacakan…) hanya berjalan di komputer ini dan tidak mengirim apa pun lewat internet.
-c1627a41	AI lokal dan AI di cloud
 2fc9e92c	AI di cloud mengirim teks, gambar, atau cuplikan yang dipilih ke penyedia, hanya setelah persetujuan Anda untuk setiap operasi, dan ditagih oleh penyedia.
 b466467a	ID penyedia tidak valid: '{0}'.
 350380cc	ID {0} tidak valid: '{1}'.
@@ -3509,3 +3506,19 @@ d1444c1b	Isi "{0}" tidak sesuai dengan jenis yang ditunjukkan oleh ekstensinya.
 80abde3f	Satu berkas {0} dari komputer. Berkas hanya dikirim setelah Anda menyetujuinya.
 0aebccd1	Dari pustaka
 791bc512	Pilih dari pustaka proyek
+18ccd6ed	Pusat AI Jarak Jauh dan Cloud
+f0468661	Model AI Lokal
+5d5e4918	Informasi Penggunaan AI Jarak Jauh
+81115a77	AI Jarak Jauh dan Cloud bekerja di cloud, mengirim dan menerima teks, gambar, video, atau potongan pilihan ke penyedia. Setelah Anda menyetujui, setiap operasi dijalankan, lalu ditagih oleh penyedia.
+833f58c0	Untuk menggunakan AI lokal, yang berjalan di komputer Anda tanpa penyedia cloud, buka melalui menu Alat, lalu pilih item Model AI Lokal.
+efb17158	Tidak ada penyedia yang diaktifkan
+ba5f3324	Diaktifkan
+6f32e791	Tidak diaktifkan
+91886fbf	Izin tidak berlaku untuk pengiriman ini. Tidak ada yang dikirim ke penyedia.
+28051c1b	Kotak informasi
+4c6e6529	Status model
+60917cd0	Tutup informasi
+0526f423	File berubah setelah pengiriman diizinkan.
+de9e90ba	File yang diterima berada di dalam pintasan folder dan ditolak.
+4f9f9769	Kolom "{0}" tidak menerima file {1}; yang diterima: {2}.
+03f598bf	Salah satu file berubah setelah Anda memberi izin. Tidak ada yang dikirim ke penyedia; periksa file lalu coba lagi.

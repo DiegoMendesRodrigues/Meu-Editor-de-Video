@@ -1269,7 +1269,6 @@ e62354e8	Catálogo de modelos
 d06a14a8	Catálogo-base da nuvem ausente da aplicação.
 be8251dd	Catálogo-base da nuvem inválido:
 b3ec9753	Catálogo-base da nuvem inválido: {0}
-8c7887d5	Central de IA
 d1d22656	Chave de API
 64b0388b	Chave de API (guardada apenas no cofre do sistema)
 cd19d24d	Chave guardada no cofre do sistema.
@@ -1346,7 +1345,6 @@ f0c1a96c	Ativar este fornecedor
 9792f479	Ativar fornecedor
 ab619655	Histórico de consumo
 e0e2f563	A IA local (remover fundo, legendas, seguimento…) funciona apenas neste computador e não envia nada pela Internet.
-c1627a41	IA local e IA na nuvem
 2fc9e92c	A IA na nuvem envia o texto, imagens ou excertos escolhidos a um fornecedor, apenas depois do seu consentimento em cada operação, e é faturada pelo fornecedor.
 b466467a	Identificador de fornecedor inválido: '{0}'.
 350380cc	Identificador de {0} inválido: '{1}'.
@@ -1601,3 +1599,20 @@ d1444c1b	O conteúdo de "{0}" não corresponde ao tipo indicado pela extensão.
 80abde3f	Um ficheiro de {0} do computador. Só é enviado depois do seu consentimento.
 0aebccd1	Da biblioteca
 791bc512	Escolher da biblioteca do projeto
+18ccd6ed	Central de IAs Remotas e na Nuvem
+f0468661	Modelos de IAs Locais
+5d5e4918	Informação sobre a utilização das IAs Remotas
+81115a77	As IAs Remotas e na Nuvem funcionam na nuvem, enviando e recebendo textos, imagens, vídeos ou excertos escolhidos para um fornecedor, sendo que, após o seu consentimento, cada operação é realizada e, depois, cobrada pelo fornecedor.
+833f58c0	Para utilizar as IAs locais, que funcionam no seu computador, sem recorrer a fornecedores na nuvem, aceda a elas no menu Ferramentas e, depois, no item Modelos de IAs Locais.
+efb17158	Nenhum fornecedor ativado
+ba5f3324	Ativado
+6f32e791	Não ativado
+91886fbf	A autorização não é válida para este envio. Não foi enviado nada ao fornecedor.
+28051c1b	Caixa de informação
+4c6e6529	Estado do modelo
+60917cd0	Fechar informação
+0526f423	O ficheiro mudou depois da autorização do envio.
+de9e90ba	O ficheiro recebido está dentro de um atalho de pasta e foi recusado.
+4f9f9769	O campo "{0}" não aceita ficheiros {1}; aceita: {2}.
+03f598bf	Um dos ficheiros mudou depois da sua autorização. Não foi enviado nada ao fornecedor; verifique os ficheiros e tente novamente.
+2f63574d	{0}: o parâmetro '{1}' tem o tipo de ficheiro inválido '{2}'.

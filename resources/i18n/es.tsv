@@ -2636,7 +2636,6 @@ e62354e8	Catálogo de modelos
 d06a14a8	Catálogo base de la nube ausente en la aplicación.
 be8251dd	Catálogo base de la nube inválido:
 b3ec9753	Catálogo base de la nube inválido: {0}
-8c7887d5	Central de IA
 d1d22656	Clave de API
 64b0388b	Clave de API (guardada solo en el almacén del sistema)
 cd19d24d	Clave guardada en el almacén del sistema.
@@ -2713,7 +2712,6 @@ f0c1a96c	Habilitar este proveedor
 9792f479	Habilitar proveedor
 ab619655	Historial de consumo
 e0e2f563	La IA local (quitar fondo, subtítulos, seguimiento…) funciona solo en este equipo y no envía nada por internet.
-c1627a41	IA local e IA en la nube
 2fc9e92c	La IA en la nube envía el texto, las imágenes o los fragmentos elegidos a un proveedor, solo después de su consentimiento en cada operación, y el cobro lo realiza el proveedor.
 b466467a	Id de proveedor inválido: '{0}'.
 350380cc	Identificador de {0} inválido: '{1}'.
@@ -2968,3 +2966,19 @@ d1444c1b	El contenido de "{0}" no coincide con el tipo indicado por su extensió
 80abde3f	Un archivo de {0} de tu computadora. Solo se envía después de tu consentimiento.
 0aebccd1	De la biblioteca
 791bc512	Elegir de la biblioteca del proyecto
+18ccd6ed	Centro de IAs remotas y en la nube
+f0468661	Modelos de IAs locales
+5d5e4918	Información del uso de las IAs remotas
+81115a77	Las IAs remotas y en la nube funcionan en la nube, enviando y recibiendo textos, imágenes, vídeos o fragmentos elegidos a un proveedor. Tras su consentimiento, cada operación se realiza y luego el proveedor la cobra.
+833f58c0	Para usar las IAs locales, que funcionan en su equipo, sin utilizar proveedores en la nube, acceda a ellas en el menú Herramientas y, después, en el elemento Modelos de IAs locales.
+efb17158	Ningún proveedor habilitado
+ba5f3324	Habilitado
+6f32e791	No habilitado
+91886fbf	La autorización no vale para este envío. No se envió nada al proveedor.
+28051c1b	Cuadro de información
+4c6e6529	Estado del modelo
+60917cd0	Cerrar información
+0526f423	El archivo cambió después de autorizar el envío.
+de9e90ba	El archivo recibido está dentro de un acceso directo a una carpeta y fue rechazado.
+4f9f9769	El campo "{0}" no acepta archivos {1}; acepta: {2}.
+03f598bf	Uno de los archivos cambió después de su autorización. No se envió nada al proveedor; revise los archivos e inténtelo de nuevo.
