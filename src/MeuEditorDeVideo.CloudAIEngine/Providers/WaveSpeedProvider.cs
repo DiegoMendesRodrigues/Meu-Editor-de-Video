@@ -42,8 +42,8 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
     public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "cdn.wavespeed.ai",
-        // Distribuição CloudFront onde a WaveSpeedAI entrega os arquivos gerados (vídeos, imagens, áudios).
-        "d1q70pf5vjeyhc.cloudfront.net",
+        // Distribuição CloudFront em que a WaveSpeedAI entregou um vídeo gerado (visto numa tarefa real do Seedance 2.0 Mini).
+        "d2h7xmz5gqybh9.cloudfront.net",
     };
 
     private const long MaxUploadBytes = 30L * 1024 * 1024;
