@@ -769,7 +769,6 @@
 60fbc8a7	Monte du bas jusqu'à la position d'origine.
 61154f2a	Sous-titre
 612a3040	☰  Calque de réglage
-613006e0	Intelligence artificielle locale
 6134d3a8	Composants tiers
 616d51ec	Caméra _1 depuis la tête de lecture
 61889fa9	Tons de coucher de soleil.
@@ -1139,7 +1138,6 @@
 910a780e	Image ou vidéo de la bibliothèque utilisée comme arrière-plan
 910b85d5	Renommer le média
 911cdb53	Débit audio (kbps)
-91243d08	Gérer les modèles d'IA…
 9127d899	Le calque de réglage doit avoir une durée.
 913d78bc	Descendre le masque
 9170dd96	Informations sur le projet
@@ -1210,7 +1208,6 @@
 9835016e	Position de la webcam sur l'écran
 98374ac0	Piste de sous-titres
 9845c805	Le média n'a pas d'image.
-9889fca2	Fonctions : supprimer ou remplacer l'arrière-plan, sous-titres automatiques, isoler la voix, réduire le bruit, détecter les scènes, supprimer les silences, suivre la personne et améliorer l'image. Seul « Supprimer l'arrière-plan » est installé d'origine ; les autres modèles s'installent depuis le gestionnaire.
 98b5d173	Les paramètres d'exportation sont invalides :\n• 
 98cf9ae3	Indisponible — installez le modèle dans Outils › Modèles d'IA.
 9909c673	{0} média(s) importé(s).
@@ -1691,7 +1688,6 @@ d547c308	_Règle
 d5515f4f	Lissage entre images
 d56bab13	Le clip de la piste « {0} » référence un média inexistant.
 c88fc5d7	FFmpeg est introuvable dans le dossier de l'application. Réinstallez le programme.
-d5b35acf	Sélectionnez un clip dans la timeline et ouvrez l'onglet IA dans les propriétés. Tout est traité sur cet ordinateur.
 d5df3708	Thème
 d6399374	Renommer le marqueur…
 d6eafe82	Télécharger
@@ -3275,3 +3271,38 @@ dd33dd17	Impossible de supprimer le fichier de la bibliothèque.
 e5325120	Résultat supprimé de la bibliothèque.
 15fb754d	Résultats de la bibliothèque
 88bfb93e	Tous les types
+0572ac25	Le média « {0} » a été défini comme entrée.
+16ae8b5e	Ouvrir le centre d'IA
+e8955f19	Ouvrir le centre des IA distantes et dans le cloud
+dddd23cd	Clip sélectionné
+2ee7dcbd	Clip sélectionné : {0}
+3e9083ba	Entrées
+450d2f6c	Envoyé. La progression apparaît aussi dans Tâches, dans le centre des IA distantes et dans le cloud.
+d04cd5f7	Ce modèle n'accepte pas ce type de fichier en entrée.
+addc8368	Exécutions de l'IA distante
+db0d854c	IA distante
+3be932e0	Image du résultat de l'IA
+d8c3836f	Insérer le résultat vérifié dans la timeline
+c326ed3b	Message de l'IA distante
+4e9b7bf0	Message du résultat
+69d5612b	Modèle d'IA
+a58354a0	Média sélectionné dans la bibliothèque
+5d0db8d0	Média sélectionné dans la bibliothèque : {0}
+0d978471	Aucun clip sélectionné dans la timeline.
+a9789997	Aucun modèle activé. Enregistrez la clé d’un fournisseur dans le centre des IA distantes et dans le cloud.
+8dfeaae4	Aucun média sélectionné dans l'onglet Bibliothèque.
+a30880dc	Le fichier de ce média est introuvable sur le disque.
+9d97206d	Le clip « {0} » a été défini comme entrée.
+ee199a06	Autres médias du projet : utilisez « Depuis la bibliothèque » dans chaque champ de fichier.
+72f01767	Position du résultat
+66903320	Fournisseur du modèle
+7228efd4	Lire ou mettre en pause le résultat
+41541f4b	Résultat de l'IA : {0}
+f74fb34d	Résultats envoyés depuis ici
+18b46b6e	Vérifier dans le moniteur
+24555d7b	Vérifier le résultat dans le moniteur
+2a1ae0b2	Titre du résultat
+c711479f	Utiliser le média sélectionné dans la bibliothèque
+bc3a6f07	Utiliser le clip sélectionné comme entrée
+17e53e30	Utilisez les modèles des fournisseurs activés. L’envoi demande votre consentement et apparaît aussi dans le centre des IA distantes et dans le cloud.
+1e8ad9a6	Retour à la timeline

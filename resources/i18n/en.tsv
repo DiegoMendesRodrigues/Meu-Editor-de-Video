@@ -771,7 +771,6 @@
 60fbc8a7	Rises from the bottom to the original position.
 61154f2a	Subtitle
 612a3040	☰  Adjustment layer
-613006e0	Local artificial intelligence
 6134d3a8	Third-party components
 616d51ec	Camera _1 from playhead
 61889fa9	Sunset tones.
@@ -1137,7 +1136,6 @@
 910a780e	Library image or video used as background
 910b85d5	Rename media
 911cdb53	Audio bitrate (kbps)
-91243d08	Manage AI models…
 9127d899	The adjustment layer needs a duration.
 913d78bc	Move mask down
 9170dd96	Project information
@@ -1208,7 +1206,6 @@
 9835016e	Webcam position on the screen
 98374ac0	Subtitle track
 9845c805	The media has no image.
-9889fca2	Features: remove or replace the background, automatic subtitles, isolate voice, reduce noise, detect scenes, remove silences, track the person and enhance the image. Only "Remove background" comes installed; the other models are installed through the manager.
 98b5d173	The export settings are invalid:\n• 
 98cf9ae3	Unavailable — install the model in Tools › AI Models.
 9909c673	{0} media imported.
@@ -1687,7 +1684,6 @@ d547c308	_Ruler
 d5515f4f	Frame-to-frame smoothing
 d56bab13	Clip on track '{0}' references a nonexistent media.
 c88fc5d7	FFmpeg was not found in the app folder. Reinstall the program.
-d5b35acf	Select a clip on the timeline and open the AI tab in the properties. Everything is processed on this computer.
 d5df3708	Theme
 d6399374	Rename marker…
 d70702a9	Sequence not found in the project.
@@ -3274,3 +3270,38 @@ dd33dd17	Could not delete the library file.
 e5325120	Result deleted from the library.
 15fb754d	Library results
 88bfb93e	All types
+0572ac25	The media "{0}" was set as input.
+16ae8b5e	Open the AI Center
+e8955f19	Open the Remote and Cloud AI Center
+dddd23cd	Selected clip
+2ee7dcbd	Selected clip: {0}
+3e9083ba	Inputs
+450d2f6c	Sent. Progress also appears in Tasks, in the Remote and Cloud AI Center.
+d04cd5f7	This model does not accept this type of file as input.
+addc8368	Remote AI runs
+db0d854c	Remote AI
+3be932e0	AI result image
+d8c3836f	Insert the reviewed result into the timeline
+c326ed3b	Remote AI message
+4e9b7bf0	Result message
+69d5612b	AI model
+a58354a0	Media selected in the Library
+5d0db8d0	Media selected in the Library: {0}
+0d978471	No clip selected in the timeline.
+a9789997	No model enabled. Register a provider key in the Remote and Cloud AI Center.
+8dfeaae4	No media selected in the Library tab.
+a30880dc	The file of this media was not found on disk.
+9d97206d	The clip "{0}" was set as input.
+ee199a06	Other project media: use From library in each file field.
+72f01767	Result position
+66903320	Model provider
+7228efd4	Play or pause the result
+41541f4b	AI result: {0}
+f74fb34d	Results sent from here
+18b46b6e	Review in monitor
+24555d7b	Review the result in the monitor
+2a1ae0b2	Result title
+c711479f	Use the media selected in the Library
+bc3a6f07	Use the selected clip as input
+17e53e30	Use the models of the enabled providers. Sending asks for your consent and also appears in the Remote and Cloud AI Center.
+1e8ad9a6	Back to timeline

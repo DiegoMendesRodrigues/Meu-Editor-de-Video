@@ -773,7 +773,6 @@
 60fbc8a7	Steigt von unten in die Ausgangsposition.
 61154f2a	Untertitel
 612a3040	☰  Einstellungsebene
-613006e0	Lokale künstliche Intelligenz
 6134d3a8	Komponenten von Drittanbietern
 616d51ec	Kamera _1 ab Abspielposition
 61889fa9	Sonnenuntergangstöne.
@@ -1147,7 +1146,6 @@
 910a780e	Bild oder Video aus der Bibliothek als Hintergrund
 910b85d5	Medium umbenennen
 911cdb53	Audiobitrate (kbps)
-91243d08	KI-Modelle verwalten…
 9127d899	Die Einstellungsebene braucht eine Dauer.
 913d78bc	Maske nach unten
 9170dd96	Projektinformationen
@@ -1218,7 +1216,6 @@
 9835016e	Webcam-Position auf dem Bildschirm
 98374ac0	Untertitelspur
 9845c805	Das Medium hat kein Bild.
-9889fca2	Funktionen: Hintergrund entfernen oder ersetzen, automatische Untertitel, Stimme isolieren, Rauschen reduzieren, Szenen erkennen, Stille entfernen, Person verfolgen und Bild verbessern. Nur „Hintergrund entfernen“ ist vorinstalliert; die übrigen Modelle werden über die Verwaltung installiert.
 98b5d173	Die Exporteinstellungen sind ungültig:\n• 
 98cf9ae3	Nicht verfügbar — installieren Sie das Modell unter Werkzeuge › KI-Modelle.
 9909c673	{0} Medium/Medien importiert.
@@ -1701,7 +1698,6 @@ d547c308	_Lineal
 d5515f4f	Glättung zwischen Bildern
 d56bab13	Clip auf Spur „{0}“ verweist auf ein nicht vorhandenes Medium.
 c88fc5d7	FFmpeg wurde im App-Ordner nicht gefunden. Installieren Sie das Programm neu.
-d5b35acf	Wählen Sie einen Clip in der Zeitleiste und öffnen Sie die Registerkarte KI in den Eigenschaften. Alles wird auf diesem Computer verarbeitet.
 d5df3708	Design
 d6399374	Marker umbenennen…
 d6eafe82	Herunterladen
@@ -3288,3 +3284,38 @@ dd33dd17	Die Bibliotheksdatei konnte nicht gelöscht werden.
 e5325120	Ergebnis aus der Bibliothek gelöscht.
 15fb754d	Ergebnisse der Bibliothek
 88bfb93e	Alle Typen
+0572ac25	Das Medium "{0}" wurde als Eingabe gesetzt.
+16ae8b5e	KI-Zentrale öffnen
+e8955f19	Zentrale für Remote- und Cloud-KI öffnen
+dddd23cd	Ausgewählter Clip
+2ee7dcbd	Ausgewählter Clip: {0}
+3e9083ba	Eingaben
+450d2f6c	Gesendet. Der Fortschritt erscheint auch unter Aufgaben in der Zentrale für Remote- und Cloud-KI.
+d04cd5f7	Dieses Modell akzeptiert diesen Dateityp nicht als Eingabe.
+addc8368	Läufe der Remote-KI
+db0d854c	Remote-KI
+3be932e0	Bild des KI-Ergebnisses
+d8c3836f	Geprüftes Ergebnis in die Zeitleiste einfügen
+c326ed3b	Meldung der Remote-KI
+4e9b7bf0	Ergebnismeldung
+69d5612b	KI-Modell
+a58354a0	In der Bibliothek ausgewähltes Medium
+5d0db8d0	In der Bibliothek ausgewähltes Medium: {0}
+0d978471	Kein Clip in der Zeitleiste ausgewählt.
+a9789997	Kein Modell aktiviert. Hinterlegen Sie den Schlüssel eines Anbieters in der Zentrale für Remote- und Cloud-KI.
+8dfeaae4	Kein Medium im Reiter Bibliothek ausgewählt.
+a30880dc	Die Datei dieses Mediums wurde auf dem Datenträger nicht gefunden.
+9d97206d	Der Clip "{0}" wurde als Eingabe gesetzt.
+ee199a06	Weitere Projektmedien: In jedem Dateifeld "Aus der Bibliothek" verwenden.
+72f01767	Position des Ergebnisses
+66903320	Anbieter des Modells
+7228efd4	Ergebnis abspielen oder pausieren
+41541f4b	KI-Ergebnis: {0}
+f74fb34d	Von hier gesendete Ergebnisse
+18b46b6e	Im Monitor prüfen
+24555d7b	Ergebnis im Monitor prüfen
+2a1ae0b2	Titel des Ergebnisses
+c711479f	In der Bibliothek ausgewähltes Medium verwenden
+bc3a6f07	Ausgewählten Clip als Eingabe verwenden
+17e53e30	Nutzen Sie die Modelle der aktivierten Anbieter. Das Senden erfordert Ihre Zustimmung und erscheint auch in der Zentrale für Remote- und Cloud-KI.
+1e8ad9a6	Zurück zur Zeitleiste

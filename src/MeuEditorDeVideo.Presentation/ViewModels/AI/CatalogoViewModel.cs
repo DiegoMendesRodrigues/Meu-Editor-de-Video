@@ -471,6 +471,10 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
     [ObservableProperty]
     public partial EnvioResultado? Result { get; set; }
 
+    /// <summary>Tarefa criada pelo último envio (nula se nada foi enviado); quem acompanha o resultado observa esta propriedade.</summary>
+    [ObservableProperty]
+    public partial AiJobRecord? LastJob { get; set; }
+
     [ObservableProperty]
     public partial string Errors { get; set; } = "";
 
@@ -506,6 +510,7 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
         var response = await _servico.SendAsync(_access.Info, Values, $"Gerar com {_access.Info.Model.Name}");
         Result = response.Resultado;
         ResultMessage = response.Mensagem;
+        if (response.Job is { } job && response.Resultado is EnvioResultado.Enviado or EnvioResultado.Incerto) LastJob = job;
         OnPropertyChanged(nameof(BlockedReason));
         OnPropertyChanged(nameof(CanSubmit));
     }

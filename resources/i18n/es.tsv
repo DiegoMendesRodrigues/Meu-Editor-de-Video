@@ -712,7 +712,6 @@
 60fbc8a7	Sube desde abajo hasta la posición original.
 61154f2a	Subtítulo
 612a3040	☰  Capa de ajuste
-613006e0	Inteligencia artificial local
 6134d3a8	Componentes de terceros
 616d51ec	Cámara _1 desde el cursor
 61889fa9	Tonos de atardecer.
@@ -1045,7 +1044,6 @@
 910a780e	Imagen o vídeo de la biblioteca usado como fondo
 910b85d5	Renombrar medio
 911cdb53	Tasa de bits de audio (kbps)
-91243d08	Gestionar modelos de IA…
 9127d899	La capa de ajuste necesita duración.
 913d78bc	Bajar máscara
 9170dd96	Información del proyecto
@@ -1112,7 +1110,6 @@
 9835016e	Posición de la webcam sobre la pantalla
 98374ac0	Pista de subtítulos
 9845c805	El medio no tiene imagen.
-9889fca2	Funciones: eliminar o sustituir el fondo, subtítulos automáticos, aislar la voz, reducir ruido, detectar escenas, eliminar silencios, seguir a la persona y mejorar la imagen. Solo "Eliminar fondo" viene instalado; los demás modelos se instalan desde el gestor.
 98b5d173	La configuración de exportación no es válida:\n• 
 98cf9ae3	No disponible — instale el modelo en Herramientas › Modelos de IA.
 9909c673	{0} medio(s) importado(s).
@@ -1549,7 +1546,6 @@ d547c308	_Regla
 d5515f4f	Suavizado entre fotogramas
 d56bab13	El clip de la pista '{0}' hace referencia a un medio inexistente.
 c88fc5d7	No se encontró FFmpeg en la carpeta de la aplicación. Reinstale el programa.
-d5b35acf	Seleccione un clip en la línea de tiempo y abra la pestaña IA en las propiedades. Todo se procesa en este equipo.
 d6399374	Renombrar marcador…
 d6eafe82	Descargar
 d70702a9	Secuencia no encontrada en el proyecto.
@@ -3053,3 +3049,38 @@ dd33dd17	No se pudo eliminar el archivo de la biblioteca.
 e5325120	Resultado eliminado de la biblioteca.
 15fb754d	Resultados de la biblioteca
 88bfb93e	Todos los tipos
+0572ac25	El medio "{0}" se puso como entrada.
+16ae8b5e	Abrir el Centro de IA
+e8955f19	Abrir el Centro de IAs Remotas y en la Nube
+dddd23cd	Clip seleccionado
+2ee7dcbd	Clip seleccionado: {0}
+3e9083ba	Entradas
+450d2f6c	Enviado. El avance también aparece en Tareas, en el Centro de IAs Remotas y en la Nube.
+d04cd5f7	Este modelo no acepta este tipo de archivo como entrada.
+addc8368	Ejecuciones de la IA remota
+db0d854c	IA remota
+3be932e0	Imagen del resultado de la IA
+d8c3836f	Insertar el resultado revisado en la línea de tiempo
+c326ed3b	Mensaje de la IA remota
+4e9b7bf0	Mensaje del resultado
+69d5612b	Modelo de IA
+a58354a0	Medio seleccionado en la Biblioteca
+5d0db8d0	Medio seleccionado en la Biblioteca: {0}
+0d978471	Ningún clip seleccionado en la línea de tiempo.
+a9789997	Ningún modelo habilitado. Registre la clave de un proveedor en el Centro de IAs Remotas y en la Nube.
+8dfeaae4	Ningún medio seleccionado en la pestaña Biblioteca.
+a30880dc	No se encontró en el disco el archivo de este medio.
+9d97206d	El clip "{0}" se puso como entrada.
+ee199a06	Otros medios del proyecto: use "De la biblioteca" en cada campo de archivo.
+72f01767	Posición del resultado
+66903320	Proveedor del modelo
+7228efd4	Reproducir o pausar el resultado
+41541f4b	Resultado de la IA: {0}
+f74fb34d	Resultados enviados desde aquí
+18b46b6e	Revisar en el monitor
+24555d7b	Revisar el resultado en el monitor
+2a1ae0b2	Título del resultado
+c711479f	Usar el medio seleccionado en la Biblioteca
+bc3a6f07	Usar el clip seleccionado como entrada
+17e53e30	Use los modelos de los proveedores habilitados. El envío pide su consentimiento y también aparece en el Centro de IAs Remotas y en la Nube.
+1e8ad9a6	Volver a la línea de tiempo

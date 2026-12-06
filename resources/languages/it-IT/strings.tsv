@@ -1157,7 +1157,6 @@ e8c6a28c	Genera sottotitoli con IA
 c43ee61f	Genera automaticamente proxy per i video oltre 1080p
 078f7908	Genera proxy di montaggio (540p)
 0ced23a0	Gestisci modelli di IA
-91243d08	Gestisci modelli di IA…
 0dbd11e2	Gestisci modelli…
 fb1adad4	Ruota
 25982bec	Ruota di 90 gradi a destra
@@ -1315,7 +1314,6 @@ e2c4812a	Installa le lingue pubblicate sul sito dell’applicazione. Ogni pacche
 9dbe1a97	Intel
 863a6b27	Intel Quick Sync (GPU)
 02524e47	Intelligenza artificiale
-613006e0	Intelligenza artificiale locale
 22046fdc	Intensità
 caa82c0e	Intensità della riduzione del rumore
 cb905053	Interferenze digitali: bande spostate, colori separati e blocchi corrotti.
@@ -2223,7 +2221,6 @@ f0cda431	Funzioni IA
 5dfeb2fb	Le funzioni sconosciute verranno ignorate e potrebbero andare perse al salvataggio.
 c755de94	Funzioni dell'editor
 fd609e59	Funzioni del modello
-9889fca2	Funzioni: rimuovere o sostituire lo sfondo, sottotitoli automatici, isolare la voce, ridurre il rumore, rilevare le scene, rimuovere i silenzi, tracciare la persona e migliorare l'immagine. Solo "Rimuovi sfondo" è installato di serie; gli altri modelli si installano dal gestore.
 c54fabd9	Ripristina
 21538449	Ripristina curva
 26a6efca	Ripristina curva {0}
@@ -2450,7 +2447,6 @@ b6937e77	Seleziona una clip video per bloccare il fotogramma.
 e98708b0	Seleziona una clip video.
 5e295043	Seleziona una clip audio (o un video con audio collegato) nella linea temporale per regolare volume, effetti e loudness.
 623f2504	Seleziona una clip audio (o un video con audio collegato) nella linea temporale.
-d5b35acf	Seleziona una clip nella linea temporale e apri la scheda IA nelle proprietà. Tutto viene elaborato su questo computer.
 9b7db2e8	Seleziona una clip nella linea temporale e fai doppio clic su un elemento (oppure usa Applica).
 77f7e80e	Seleziona una clip nella linea temporale per modificarne le proprietà.
 1eacd2c6	Seleziona una clip nella linea temporale per usare le funzioni di intelligenza artificiale (elaborate su questo computer).
@@ -3591,3 +3587,38 @@ dd33dd17	Impossibile eliminare il file della libreria.
 e5325120	Risultato eliminato dalla libreria.
 15fb754d	Risultati della libreria
 88bfb93e	Tutti i tipi
+0572ac25	Il contenuto "{0}" è stato impostato come input.
+16ae8b5e	Apri il centro IA
+e8955f19	Apri il centro IA remote e nel cloud
+dddd23cd	Clip selezionata
+2ee7dcbd	Clip selezionata: {0}
+3e9083ba	Input
+450d2f6c	Inviato. L'avanzamento compare anche in Attività, nel centro IA remote e nel cloud.
+d04cd5f7	Questo modello non accetta questo tipo di file come input.
+addc8368	Esecuzioni dell'IA remota
+db0d854c	IA remota
+3be932e0	Immagine del risultato dell'IA
+d8c3836f	Inserisci il risultato rivisto nella timeline
+c326ed3b	Messaggio dell'IA remota
+4e9b7bf0	Messaggio del risultato
+69d5612b	Modello di IA
+a58354a0	Contenuto selezionato nella libreria
+5d0db8d0	Contenuto selezionato nella libreria: {0}
+0d978471	Nessuna clip selezionata nella timeline.
+a9789997	Nessun modello abilitato. Registra la chiave di un provider nel centro IA remote e nel cloud.
+8dfeaae4	Nessun contenuto selezionato nella scheda Libreria.
+a30880dc	Il file di questo contenuto non è stato trovato sul disco.
+9d97206d	La clip "{0}" è stata impostata come input.
+ee199a06	Altri contenuti del progetto: usa "Dalla libreria" in ogni campo file.
+72f01767	Posizione del risultato
+66903320	Provider del modello
+7228efd4	Riproduci o metti in pausa il risultato
+41541f4b	Risultato dell'IA: {0}
+f74fb34d	Risultati inviati da qui
+18b46b6e	Rivedi nel monitor
+24555d7b	Rivedi il risultato nel monitor
+2a1ae0b2	Titolo del risultato
+c711479f	Usa il contenuto selezionato nella libreria
+bc3a6f07	Usa la clip selezionata come input
+17e53e30	Usa i modelli dei provider abilitati. L'invio chiede il tuo consenso e compare anche nel centro IA remote e nel cloud.
+1e8ad9a6	Torna alla timeline

@@ -1159,7 +1159,6 @@ e8c6a28c	YZ ile altyazı üret
 c43ee61f	1080p üzerindeki videolar için proxy'leri otomatik üret
 078f7908	Düzenleme proxy'si üret (540p)
 0ced23a0	YZ modellerini yönet
-91243d08	YZ modellerini yönet…
 0dbd11e2	Modelleri yönet…
 fb1adad4	Döndür
 25982bec	90 derece sağa döndür
@@ -1317,7 +1316,6 @@ e2c4812a	Uygulamanın web sitesinde yayımlanan dilleri yükleyin. Her paket yü
 9dbe1a97	Intel
 863a6b27	Intel Quick Sync (GPU)
 02524e47	Yapay zekâ
-613006e0	Yerel yapay zekâ
 22046fdc	Yoğunluk
 caa82c0e	Gürültü azaltma yoğunluğu
 cb905053	Dijital parazit: kaydırılmış şeritler, ayrılmış renkler ve bozuk bloklar.
@@ -2225,7 +2223,6 @@ f0cda431	YZ özellikleri
 5dfeb2fb	Bilinmeyen özellikler yok sayılır ve kaydederken kaybolabilir.
 c755de94	Editör özellikleri
 fd609e59	Model özellikleri
-9889fca2	Özellikler: arka planı kaldırma ya da değiştirme, otomatik altyazılar, sesi ayırma, gürültü azaltma, sahne algılama, sessizlikleri kaldırma, kişiyi izleme ve görüntüyü iyileştirme. Yalnızca "Arka planı kaldır" yüklü gelir; diğer modeller yönetici üzerinden yüklenir.
 c54fabd9	Sıfırla
 21538449	Eğriyi sıfırla
 26a6efca	Eğri {0} sıfırla
@@ -2452,7 +2449,6 @@ b6937e77	Kareyi dondurmak için bir video klibi seçin.
 e98708b0	Bir video klibi seçin.
 5e295043	Ses seviyesini, efektleri ve loudness değerini ayarlamak için zaman çizelgesinde bir ses klibi (veya bağlı sesi olan bir video) seçin.
 623f2504	Zaman çizelgesinde bir ses klibi (veya bağlı sesi olan bir video) seçin.
-d5b35acf	Zaman çizelgesinde bir klip seçin ve özelliklerdeki YZ sekmesini açın. Her şey bu bilgisayarda işlenir.
 9b7db2e8	Zaman çizelgesinde bir klip seçin ve bir öğeye çift tıklayın (veya Uygula'yı kullanın).
 77f7e80e	Özelliklerini düzenlemek için zaman çizelgesinde bir klip seçin.
 1eacd2c6	Yapay zeka özelliklerini kullanmak için zaman çizelgesinde bir klip seçin (bu bilgisayarda işlenir).
@@ -3593,3 +3589,38 @@ dd33dd17	Kütüphane dosyası silinemedi.
 e5325120	Sonuç kütüphaneden silindi.
 15fb754d	Kütüphane sonuçları
 88bfb93e	Tüm türler
+0572ac25	"{0}" medyası girdi olarak ayarlandı.
+16ae8b5e	Yapay zekâ merkezini aç
+e8955f19	Uzak ve Bulut Yapay Zekâ Merkezini aç
+dddd23cd	Seçili klip
+2ee7dcbd	Seçili klip: {0}
+3e9083ba	Girdiler
+450d2f6c	Gönderildi. İlerleme, Uzak ve Bulut Yapay Zekâ Merkezindeki Görevler bölümünde de görünür.
+d04cd5f7	Bu model bu dosya türünü girdi olarak kabul etmiyor.
+addc8368	Uzak yapay zekâ çalıştırmaları
+db0d854c	Uzak yapay zekâ
+3be932e0	Yapay zekâ sonucu görüntüsü
+d8c3836f	İncelenen sonucu zaman çizelgesine ekle
+c326ed3b	Uzak yapay zekâ iletisi
+4e9b7bf0	Sonuç iletisi
+69d5612b	Yapay zekâ modeli
+a58354a0	Kütüphanede seçili medya
+5d0db8d0	Kütüphanede seçili medya: {0}
+0d978471	Zaman çizelgesinde seçili klip yok.
+a9789997	Etkin model yok. Uzak ve Bulut Yapay Zekâ Merkezinde bir sağlayıcının anahtarını kaydedin.
+8dfeaae4	Kütüphane sekmesinde seçili medya yok.
+a30880dc	Bu medyanın dosyası diskte bulunamadı.
+9d97206d	"{0}" klibi girdi olarak ayarlandı.
+ee199a06	Projenin diğer medyaları: her dosya alanında Kütüphaneden seçeneğini kullanın.
+72f01767	Sonuç konumu
+66903320	Modelin sağlayıcısı
+7228efd4	Sonucu oynat veya duraklat
+41541f4b	Yapay zekâ sonucu: {0}
+f74fb34d	Buradan gönderilen sonuçlar
+18b46b6e	Monitörde incele
+24555d7b	Sonucu monitörde incele
+2a1ae0b2	Sonuç başlığı
+c711479f	Kütüphanede seçili medyayı kullan
+bc3a6f07	Seçili klibi girdi olarak kullan
+17e53e30	Etkin sağlayıcıların modellerini kullanın. Gönderim onayınızı ister ve Uzak ve Bulut Yapay Zekâ Merkezinde de görünür.
+1e8ad9a6	Zaman çizelgesine dön

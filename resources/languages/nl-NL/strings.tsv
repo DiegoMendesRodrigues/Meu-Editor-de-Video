@@ -1159,7 +1159,6 @@ e8c6a28c	Ondertitels genereren met AI
 c43ee61f	Proxy's automatisch genereren voor video's boven 1080p
 078f7908	Bewerkingsproxy genereren (540p)
 0ced23a0	AI-modellen beheren
-91243d08	AI-modellen beheren…
 0dbd11e2	Modellen beheren…
 fb1adad4	Draaien
 25982bec	90 graden naar rechts draaien
@@ -1317,7 +1316,6 @@ e2c4812a	Installeer talen die op de website van de app zijn gepubliceerd. Elk pa
 9dbe1a97	Intel
 863a6b27	Intel Quick Sync (GPU)
 02524e47	Kunstmatige intelligentie
-613006e0	Lokale kunstmatige intelligentie
 22046fdc	Intensiteit
 caa82c0e	Sterkte van ruisonderdrukking
 cb905053	Digitale storing: verschoven banden, gesplitste kleuren en beschadigde blokken.
@@ -2225,7 +2223,6 @@ f0cda431	AI-functies
 5dfeb2fb	Onbekende functies worden genegeerd en kunnen verloren gaan bij het opslaan.
 c755de94	Functies van de editor
 fd609e59	Functies van het model
-9889fca2	Functies: achtergrond verwijderen of vervangen, automatische ondertiteling, stem isoleren, ruis verminderen, scènes detecteren, stiltes verwijderen, persoon volgen en beeld verbeteren. Alleen "Achtergrond verwijderen" is geïnstalleerd; de overige modellen installeert u via de beheerder.
 c54fabd9	Herstellen
 21538449	Curve herstellen
 26a6efca	Curve {0} herstellen
@@ -2452,7 +2449,6 @@ b6937e77	Selecteer een videoclip om het beeld te bevriezen.
 e98708b0	Selecteer een videoclip.
 5e295043	Selecteer een audioclip (of een video met gekoppelde audio) op de tijdlijn om volume, effecten en luidheid aan te passen.
 623f2504	Selecteer een audioclip (of een video met gekoppelde audio) op de tijdlijn.
-d5b35acf	Selecteer een clip op de tijdlijn en open het tabblad AI in de eigenschappen. Alles wordt op deze computer verwerkt.
 9b7db2e8	Selecteer een clip op de tijdlijn en dubbelklik op een item (of gebruik Toepassen).
 77f7e80e	Selecteer een clip op de tijdlijn om de eigenschappen te bewerken.
 1eacd2c6	Selecteer een clip op de tijdlijn om de AI-functies te gebruiken (verwerkt op deze computer).
@@ -3593,3 +3589,38 @@ dd33dd17	Kon het bibliotheekbestand niet verwijderen.
 e5325120	Resultaat uit de bibliotheek verwijderd.
 15fb754d	Resultaten van de bibliotheek
 88bfb93e	Alle typen
+0572ac25	De media "{0}" is als invoer ingesteld.
+16ae8b5e	AI-centrum openen
+e8955f19	Centrum voor AI op afstand en in de cloud openen
+dddd23cd	Geselecteerde clip
+2ee7dcbd	Geselecteerde clip: {0}
+3e9083ba	Invoer
+450d2f6c	Verzonden. De voortgang staat ook bij Taken, in het centrum voor AI op afstand en in de cloud.
+d04cd5f7	Dit model accepteert dit bestandstype niet als invoer.
+addc8368	Uitvoeringen van AI op afstand
+db0d854c	AI op afstand
+3be932e0	Beeld van het AI-resultaat
+d8c3836f	Het gecontroleerde resultaat in de tijdlijn invoegen
+c326ed3b	Bericht van AI op afstand
+4e9b7bf0	Resultaatbericht
+69d5612b	AI-model
+a58354a0	In de bibliotheek geselecteerde media
+5d0db8d0	In de bibliotheek geselecteerde media: {0}
+0d978471	Geen clip geselecteerd in de tijdlijn.
+a9789997	Geen model ingeschakeld. Registreer de sleutel van een aanbieder in het centrum voor AI op afstand en in de cloud.
+8dfeaae4	Geen media geselecteerd op het tabblad Bibliotheek.
+a30880dc	Het bestand van deze media is niet op schijf gevonden.
+9d97206d	De clip "{0}" is als invoer ingesteld.
+ee199a06	Overige projectmedia: gebruik Uit de bibliotheek in elk bestandsveld.
+72f01767	Positie van het resultaat
+66903320	Aanbieder van het model
+7228efd4	Resultaat afspelen of pauzeren
+41541f4b	AI-resultaat: {0}
+f74fb34d	Van hieruit verzonden resultaten
+18b46b6e	Controleren in de monitor
+24555d7b	Het resultaat in de monitor controleren
+2a1ae0b2	Titel van het resultaat
+c711479f	De in de bibliotheek geselecteerde media gebruiken
+bc3a6f07	De geselecteerde clip als invoer gebruiken
+17e53e30	Gebruik de modellen van de ingeschakelde aanbieders. Verzenden vraagt om uw toestemming en staat ook in het centrum voor AI op afstand en in de cloud.
+1e8ad9a6	Terug naar de tijdlijn

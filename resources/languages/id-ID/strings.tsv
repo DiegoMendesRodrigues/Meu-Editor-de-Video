@@ -1159,7 +1159,6 @@ e8c6a28c	Buat subtitel dengan AI
 c43ee61f	Otomatis buat proxy untuk video di atas 1080p
 078f7908	Buat proxy edit (540p)
 0ced23a0	Kelola model AI
-91243d08	Kelola model AI…
 0dbd11e2	Kelola model…
 fb1adad4	Putar
 25982bec	Putar 90 derajat ke kanan
@@ -1317,7 +1316,6 @@ e2c4812a	Pasang bahasa yang diterbitkan di situs web aplikasi. Setiap paket dive
 9dbe1a97	Intel
 863a6b27	Intel Quick Sync (GPU)
 02524e47	Kecerdasan buatan
-613006e0	Kecerdasan buatan lokal
 22046fdc	Intensitas
 caa82c0e	Kekuatan reduksi noise
 cb905053	Interferensi digital: pita bergeser, warna terpisah, dan blok rusak.
@@ -2225,7 +2223,6 @@ f0cda431	Fitur AI
 5dfeb2fb	Fitur yang tidak dikenal akan diabaikan dan dapat hilang saat menyimpan.
 c755de94	Fitur editor
 fd609e59	Fitur model
-9889fca2	Fitur: hapus atau ganti latar belakang, subtitle otomatis, isolasi suara, kurangi derau, deteksi adegan, hapus kesunyian, lacak orang, dan tingkatkan gambar. Hanya "Hapus latar" yang terpasang; model lain dipasang melalui pengelola.
 c54fabd9	Atur ulang
 21538449	Atur ulang kurva
 26a6efca	Atur ulang kurva {0}
@@ -2452,7 +2449,6 @@ b6937e77	Pilih klip video untuk membekukan bingkai.
 e98708b0	Pilih klip video.
 5e295043	Pilih klip audio (atau video dengan audio tertaut) di garis waktu untuk menyesuaikan volume, efek dan loudness.
 623f2504	Pilih klip audio (atau video dengan audio tertaut) di garis waktu.
-d5b35acf	Pilih klip di garis waktu dan buka tab AI di properti. Semua diproses di komputer ini.
 9b7db2e8	Pilih klip di garis waktu lalu klik dua kali item (atau gunakan Terapkan).
 77f7e80e	Pilih klip di garis waktu untuk mengedit propertinya.
 1eacd2c6	Pilih klip di garis waktu untuk menggunakan fitur kecerdasan buatan (diproses di komputer ini).
@@ -3593,3 +3589,38 @@ dd33dd17	Tidak dapat menghapus file pustaka.
 e5325120	Hasil dihapus dari pustaka.
 15fb754d	Hasil pustaka
 88bfb93e	Semua jenis
+0572ac25	Media "{0}" ditetapkan sebagai masukan.
+16ae8b5e	Buka pusat AI
+e8955f19	Buka Pusat AI Jarak Jauh dan Cloud
+dddd23cd	Klip terpilih
+2ee7dcbd	Klip terpilih: {0}
+3e9083ba	Masukan
+450d2f6c	Terkirim. Kemajuan juga muncul di Tugas, di Pusat AI Jarak Jauh dan Cloud.
+d04cd5f7	Model ini tidak menerima jenis file ini sebagai masukan.
+addc8368	Eksekusi AI jarak jauh
+db0d854c	AI jarak jauh
+3be932e0	Gambar hasil AI
+d8c3836f	Sisipkan hasil yang sudah ditinjau ke lini masa
+c326ed3b	Pesan AI jarak jauh
+4e9b7bf0	Pesan hasil
+69d5612b	Model AI
+a58354a0	Media terpilih di Pustaka
+5d0db8d0	Media terpilih di Pustaka: {0}
+0d978471	Tidak ada klip terpilih di lini masa.
+a9789997	Tidak ada model yang diaktifkan. Daftarkan kunci penyedia di Pusat AI Jarak Jauh dan Cloud.
+8dfeaae4	Tidak ada media terpilih di tab Pustaka.
+a30880dc	File media ini tidak ditemukan di disk.
+9d97206d	Klip "{0}" ditetapkan sebagai masukan.
+ee199a06	Media proyek lainnya: gunakan Dari pustaka di setiap kolom file.
+72f01767	Posisi hasil
+66903320	Penyedia model
+7228efd4	Putar atau jeda hasil
+41541f4b	Hasil AI: {0}
+f74fb34d	Hasil yang dikirim dari sini
+18b46b6e	Tinjau di monitor
+24555d7b	Tinjau hasil di monitor
+2a1ae0b2	Judul hasil
+c711479f	Gunakan media terpilih di Pustaka
+bc3a6f07	Gunakan klip terpilih sebagai masukan
+17e53e30	Gunakan model dari penyedia yang diaktifkan. Pengiriman meminta persetujuan Anda dan juga muncul di Pusat AI Jarak Jauh dan Cloud.
+1e8ad9a6	Kembali ke lini masa

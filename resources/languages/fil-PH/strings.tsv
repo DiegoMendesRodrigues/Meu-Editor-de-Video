@@ -1159,7 +1159,6 @@ e8c6a28c	Gumawa ng subtitle gamit ang AI
 c43ee61f	Awtomatikong gumawa ng proxy para sa mga video na higit sa 1080p
 078f7908	Gumawa ng editing proxy (540p)
 0ced23a0	Pamahalaan ang mga AI model
-91243d08	Pamahalaan ang mga AI model…
 0dbd11e2	Pamahalaan ang mga model…
 fb1adad4	Rotate
 25982bec	Paikutin nang 90 degrees pakanan
@@ -1317,7 +1316,6 @@ e2c4812a	Mag-install ng mga wikang nai-publish sa website ng app. Bawat pakete a
 9dbe1a97	Intel
 863a6b27	Intel Quick Sync (GPU)
 02524e47	Artificial intelligence
-613006e0	Lokal na artificial intelligence
 22046fdc	Intensidad
 caa82c0e	Lakas ng pagbabawas ng ingay
 cb905053	Digital na interference: mga banda na nalilipat, nahahating kulay at sirang bloke.
@@ -2225,7 +2223,6 @@ f0cda431	AI features
 5dfeb2fb	Hindi papansinin ang mga hindi kilalang feature at maaaring mawala kapag nag-save.
 c755de94	Mga feature ng editor
 fd609e59	Mga feature ng model
-9889fca2	Mga feature: alisin o palitan ang background, awtomatikong subtitle, ihiwalay ang boses, bawasan ang ingay, tuklasin ang mga scene, alisin ang katahimikan, i-track ang tao, at pagandahin ang imahe. Tanging "Remove background" ang naka-install; ang iba pang model ay ii-install sa manager.
 c54fabd9	I-reset
 21538449	I-reset ang curve
 26a6efca	I-reset ang curve {0}
@@ -2452,7 +2449,6 @@ b6937e77	Pumili ng video clip para i-freeze ang frame.
 e98708b0	Pumili ng video clip.
 5e295043	Pumili ng audio clip (o video na may naka-link na audio) sa timeline para isaayos ang volume, effects at loudness.
 623f2504	Pumili ng audio clip (o video na may naka-link na audio) sa timeline.
-d5b35acf	Pumili ng clip sa timeline at buksan ang tab na AI sa mga property. Lahat ay pinoproseso sa computer na ito.
 9b7db2e8	Pumili ng clip sa timeline at i-double click ang isang item (o gamitin ang Apply).
 77f7e80e	Pumili ng clip sa timeline para i-edit ang mga property nito.
 1eacd2c6	Pumili ng clip sa timeline para gamitin ang mga feature ng artificial intelligence (pinoproseso sa computer na ito).
@@ -3593,3 +3589,38 @@ dd33dd17	Hindi mabura ang file ng aklatan.
 e5325120	Nabura ang resulta sa aklatan.
 15fb754d	Mga resulta ng aklatan
 88bfb93e	Lahat ng uri
+0572ac25	Itinakda bilang input ang midyang "{0}".
+16ae8b5e	Buksan ang sentro ng AI
+e8955f19	Buksan ang Sentro ng Malayo at Cloud na AI
+dddd23cd	Napiling clip
+2ee7dcbd	Napiling clip: {0}
+3e9083ba	Mga input
+450d2f6c	Naipadala. Lumalabas din ang progreso sa Mga Gawain, sa Sentro ng Malayo at Cloud na AI.
+d04cd5f7	Hindi tinatanggap ng modelong ito ang ganitong uri ng file bilang input.
+addc8368	Mga takbo ng malayong AI
+db0d854c	Malayong AI
+3be932e0	Larawan ng resulta ng AI
+d8c3836f	Ipasok sa timeline ang nasuring resulta
+c326ed3b	Mensahe ng malayong AI
+4e9b7bf0	Mensahe ng resulta
+69d5612b	Modelo ng AI
+a58354a0	Napiling midya sa Aklatan
+5d0db8d0	Napiling midya sa Aklatan: {0}
+0d978471	Walang napiling clip sa timeline.
+a9789997	Walang naka-enable na modelo. Irehistro ang susi ng provider sa Sentro ng Malayo at Cloud na AI.
+8dfeaae4	Walang napiling midya sa tab na Aklatan.
+a30880dc	Hindi nakita sa disk ang file ng midyang ito.
+9d97206d	Itinakda bilang input ang clip na "{0}".
+ee199a06	Iba pang midya ng proyekto: gamitin ang Mula sa aklatan sa bawat field ng file.
+72f01767	Posisyon ng resulta
+66903320	Provider ng modelo
+7228efd4	I-play o i-pause ang resulta
+41541f4b	Resulta ng AI: {0}
+f74fb34d	Mga resultang ipinadala mula rito
+18b46b6e	Suriin sa monitor
+24555d7b	Suriin ang resulta sa monitor
+2a1ae0b2	Pamagat ng resulta
+c711479f	Gamitin ang napiling midya sa Aklatan
+bc3a6f07	Gamitin ang napiling clip bilang input
+17e53e30	Gamitin ang mga modelo ng mga naka-enable na provider. Humihingi ng pahintulot mo ang pagpapadala at lumalabas din ito sa Sentro ng Malayo at Cloud na AI.
+1e8ad9a6	Bumalik sa timeline

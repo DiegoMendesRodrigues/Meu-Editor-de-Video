@@ -467,7 +467,7 @@ Os efeitos são aplicados na ordem em que aparecem na lista **Efeitos de áudio 
 
 Os recursos de inteligência artificial descritos nesta seção rodam somente no seu computador. Nenhum vídeo, áudio, imagem ou texto é enviado para a internet. A IA na nuvem é um recurso à parte, opcional e desligado por padrão: veja **Central de IA (IA na nuvem)**, mais adiante nesta seção.
 
-Os recursos ficam na aba **IA** das propriedades, quando você seleciona um clipe na linha do tempo. A seção **IA** da biblioteca resume os recursos e tem o botão **Gerenciar modelos de IA…**, que abre o gerenciador de modelos.
+Os recursos ficam na aba **IA** das propriedades, quando você seleciona um clipe na linha do tempo. Os modelos locais são gerenciados em **Ferramentas › Modelos de IAs Locais**. A seção **IA** da biblioteca (painel esquerdo) é da IA remota: escolha um modelo dos provedores habilitados (os que já têm chave), use o clipe selecionado na linha do tempo (o arquivo inteiro) e as mídias da aba Biblioteca como entradas, e envie. O envio pede o seu consentimento e aparece também na Central de IAs Remotas e na Nuvem (Tarefas, Histórico de consumo, Biblioteca). O resultado é revisto dentro do monitor do editor, com **Rever no monitor**, e **Inserir na linha do tempo** o leva ao projeto.
 
 ### Modelos necessários
 

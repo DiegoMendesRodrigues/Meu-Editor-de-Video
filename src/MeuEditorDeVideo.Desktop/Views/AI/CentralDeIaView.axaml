@@ -4,6 +4,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ai="using:MeuEditorDeVideo.Presentation.ViewModels.AI"
              xmlns:v="using:MeuEditorDeVideo.Desktop.Views"
+             xmlns:vai="using:MeuEditorDeVideo.Desktop.Views.AI"
              xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
              xmlns:tl="using:MeuEditorDeVideo.Presentation.ViewModels.Timeline"
              x:DataType="ai:CentralDeIaViewModel"
@@ -311,65 +312,7 @@
         </DataTemplate>
 
         <DataTemplate DataType="ai:FormularioEndpointViewModel">
-            <StackPanel Spacing="6" x:DataType="ai:FormularioEndpointViewModel">
-                <TextBlock Text="Parâmetros" FontWeight="SemiBold" />
-                <ItemsControl ItemsSource="{Binding Fields}" AutomationProperties.Name="Formulário do endpoint">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="ai:CampoViewModel">
-                            <StackPanel Margin="0,0,0,6">
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <TextBlock Text="{Binding Label}" FontSize="11" VerticalAlignment="Center" />
-                                    <Button Grid.Column="1" Content="?" Command="{Binding ToggleHelpCommand}" IsVisible="{Binding HasHelp}" Padding="6,0" FontSize="10" MinHeight="18" MinWidth="18"
-                                            AutomationProperties.Name="Ajuda do campo" ToolTip.Tip="Mostrar ou esconder a ajuda deste campo" />
-                                </Grid>
-                                <TextBlock Text="{Binding HelpText}" IsVisible="{Binding ShowHelp}" Classes="ia-wrap" FontSize="11" Margin="0,2,0,4"
-                                           Foreground="{DynamicResource Med.Accent}" AutomationProperties.Name="Texto de ajuda do campo" />
-                                <TextBox Text="{Binding Value}" IsVisible="{Binding IsSingleLineText}" AcceptsReturn="False" AutomationProperties.Name="{Binding Name}" />
-                                <TextBox Text="{Binding Value}" IsVisible="{Binding IsMultiline}" AcceptsReturn="True" TextWrapping="Wrap" MinLines="5" MaxLines="5"
-                                         ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{Binding Name}" />
-                                <NumericUpDown IsVisible="{Binding IsNumeric}" Value="{Binding NumberValue}" Minimum="{Binding NumMin}" Maximum="{Binding NumMax}"
-                                               Increment="{Binding NumStep}" FormatString="{Binding NumFormat}" MinWidth="160" HorizontalAlignment="Left"
-                                               AutomationProperties.Name="{Binding Name}" />
-                                <StackPanel IsVisible="{Binding IsAsset}" Spacing="4">
-                                    <TextBlock Text="{Binding FilesText}" Classes="ia-wrap" FontSize="11" AutomationProperties.Name="Arquivos escolhidos" />
-                                    <StackPanel Orientation="Horizontal" Spacing="6">
-                                        <Button Content="Escolher arquivo…" Command="{Binding PickFilesCommand}" Padding="8,2" FontSize="11"
-                                                AutomationProperties.Name="Escolher arquivo" />
-                                        <DropDownButton Content="Da biblioteca" IsVisible="{Binding HasLibraryItems}" Command="{Binding LoadLibraryCommand}" Padding="8,2" FontSize="11"
-                                                        AutomationProperties.Name="Escolher da biblioteca do projeto">
-                                            <DropDownButton.Flyout>
-                                                <Flyout Placement="BottomEdgeAlignedLeft">
-                                                    <ItemsControl ItemsSource="{Binding LibraryItems}" MaxHeight="260">
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate x:DataType="ai:ItemDaBiblioteca">
-                                                                <Button Content="{Binding Name}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="8,3" FontSize="11"
-                                                                        Command="{Binding $parent[ItemsControl].((ai:CampoViewModel)DataContext).AddFromLibraryCommand}"
-                                                                        CommandParameter="{Binding}" AutomationProperties.Name="{Binding Name}" />
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                </Flyout>
-                                            </DropDownButton.Flyout>
-                                        </DropDownButton>
-                                        <Button Content="Limpar" Command="{Binding ClearFilesCommand}" IsEnabled="{Binding HasFiles}" Padding="8,2" FontSize="11"
-                                                AutomationProperties.Name="Limpar arquivos" />
-                                    </StackPanel>
-                                </StackPanel>
-                                <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Value}" IsVisible="{Binding IsChoice}" MinWidth="160"
-                                          AutomationProperties.Name="{Binding Name}" />
-                                <CheckBox IsChecked="{Binding BoolValue}" Content="Sim" IsVisible="{Binding IsBoolean}" AutomationProperties.Name="{Binding Name}" />
-                                <TextBlock Text="{Binding Hint}" Classes="med-muted ia-wrap" FontSize="10" />
-                                <TextBlock Text="{Binding Error}" Classes="ia-error" FontSize="11" />
-                            </StackPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <TextBlock Text="{Binding Errors}" Classes="ia-error" />
-                <TextBlock Text="{Binding EstimateText}" Classes="ia-wrap" AutomationProperties.Name="Custo estimado" />
-                <Button Content="Enviar ao provedor…" Command="{Binding SubmitCommand}" IsEnabled="{Binding CanSubmit}" Classes="med-accent" Padding="12,4"
-                        HorizontalAlignment="Left" AutomationProperties.Name="Enviar ao provedor" />
-                <TextBlock Text="{Binding ResultMessage}" Classes="ia-wrap" AutomationProperties.Name="Resultado do envio" />
-            </StackPanel>
+            <vai:FormularioIaView />
         </DataTemplate>
 
         <!-- ============ Comparador ============ -->

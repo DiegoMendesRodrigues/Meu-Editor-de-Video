@@ -399,7 +399,6 @@
 9835016e	Posição da webcam sobre o ecrã
 98374ac0	Faixa de legendas
 9845c805	O multimédia não tem imagem.
-9889fca2	Recursos: remover ou substituir o fundo, legendas automáticas, isolar a voz, reduzir ruído, detetar cenas, remover silêncios, seguir a pessoa e melhorar a imagem. Só "Remover fundo" vem instalado; os restantes modelos são instalados pelo gestor.
 98b5d173	As definições de exportação são inválidas:\n•
 9909c673	{0} ficheiro(s) importado(s).
 993f8ca5	Exportar _fotograma atual…
@@ -576,7 +575,6 @@ d4a3d974	Seguir pessoa
 d5515f4f	Suavização entre fotogramas
 d56bab13	Clipe da faixa '{0}' referencia um ficheiro multimédia inexistente.
 c88fc5d7	O FFmpeg não foi encontrado na pasta da aplicação. Reinstale o programa.
-d5b35acf	Selecione um clipe na linha temporal e abra o separador IA nas propriedades. Tudo é processado neste computador.
 d6399374	Mudar o nome do marcador…
 d6eafe82	Transferir
 d74ec111	Memória para fotogramas da pré-visualização
@@ -1049,7 +1047,6 @@ f2b66c0c	Pistas da linha cronológica
 0b2e5195	Gravação de ecrã
 62b0a591	+ Tipo de letra
 6396dda6	+ Novo seguimento
-91243d08	Gerir modelos de IA…
 0dbd11e2	Gerir modelos…
 3c64e4a7	Maquilhagem
 72b295a3	A verificação de integridade do projeto falhou (ficheiro interno "{0}" diferente do esperado). O ficheiro pode estar danificado. Tente abrir uma cópia de segurança.
@@ -1687,3 +1684,38 @@ dd33dd17	Não foi possível eliminar o ficheiro da biblioteca.
 e5325120	Resultado eliminado da biblioteca.
 15fb754d	Resultados da biblioteca
 88bfb93e	Todos os tipos
+0572ac25	O conteúdo multimédia "{0}" foi colocado como entrada.
+16ae8b5e	Abrir o Centro de IA
+e8955f19	Abrir o Centro de IAs Remotas e na Nuvem
+dddd23cd	Clipe selecionado
+2ee7dcbd	Clipe selecionado: {0}
+3e9083ba	Entradas
+450d2f6c	Enviado. O andamento também aparece em Tarefas, no Centro de IAs Remotas e na Nuvem.
+d04cd5f7	Este modelo não aceita este tipo de ficheiro como entrada.
+addc8368	Execuções da IA remota
+db0d854c	IA remota
+3be932e0	Imagem do resultado da IA
+d8c3836f	Inserir o resultado revisto na linha de tempo
+c326ed3b	Mensagem da IA remota
+4e9b7bf0	Mensagem do resultado
+69d5612b	Modelo de IA
+a58354a0	Conteúdo multimédia selecionado na Biblioteca
+5d0db8d0	Conteúdo multimédia selecionado na Biblioteca: {0}
+0d978471	Nenhum clipe selecionado na linha de tempo.
+a9789997	Nenhum modelo ativado. Registe a chave de um fornecedor no Centro de IAs Remotas e na Nuvem.
+8dfeaae4	Nenhum conteúdo multimédia selecionado no separador Biblioteca.
+a30880dc	O ficheiro deste conteúdo multimédia não foi encontrado no disco.
+9d97206d	O clipe "{0}" foi colocado como entrada.
+ee199a06	Outros conteúdos do projeto: use "Da biblioteca" em cada campo de ficheiro.
+72f01767	Posição do resultado
+66903320	Fornecedor do modelo
+7228efd4	Reproduzir ou pausar o resultado
+41541f4b	Resultado da IA: {0}
+f74fb34d	Resultados enviados daqui
+18b46b6e	Rever no monitor
+24555d7b	Rever o resultado no monitor
+2a1ae0b2	Título do resultado
+c711479f	Usar o conteúdo multimédia selecionado na Biblioteca
+bc3a6f07	Usar o clipe selecionado como entrada
+17e53e30	Use os modelos dos fornecedores ativados. O envio pede o seu consentimento e também aparece no Centro de IAs Remotas e na Nuvem.
+1e8ad9a6	Voltar à linha de tempo

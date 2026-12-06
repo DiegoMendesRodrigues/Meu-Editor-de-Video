@@ -1159,7 +1159,6 @@ e8c6a28c	Generer undertekster med AI
 c43ee61f	Generer proxyer automatisk for videoer over 1080p
 078f7908	Generer redigeringsproxy (540p)
 0ced23a0	Administrer AI-modeller
-91243d08	Administrer AI-modeller…
 0dbd11e2	Administrer modeller…
 fb1adad4	Roter
 25982bec	Roter 90 grader til højre
@@ -1317,7 +1316,6 @@ e2c4812a	Installer sprog, der er udgivet på programmets websted. Hver pakke kon
 9dbe1a97	Intel
 863a6b27	Intel Quick Sync (GPU)
 02524e47	Kunstig intelligens
-613006e0	Lokal kunstig intelligens
 22046fdc	Intensitet
 caa82c0e	Styrke af støjreduktion
 cb905053	Digital interferens: forskudte striber, adskilte farver og korrupte blokke.
@@ -2225,7 +2223,6 @@ f0cda431	AI-funktioner
 5dfeb2fb	Ukendte funktioner ignoreres og kan gå tabt ved gemning.
 c755de94	Editorens funktioner
 fd609e59	Modellens funktioner
-9889fca2	Funktioner: fjern eller erstat baggrunden, automatiske undertekster, isolér stemmen, reducér støj, find scener, fjern stilhed, spor personen og forbedr billedet. Kun "Fjern baggrund" er installeret; de øvrige modeller installeres via administratoren.
 c54fabd9	Nulstil
 21538449	Nulstil kurve
 26a6efca	Nulstil kurve {0}
@@ -2452,7 +2449,6 @@ b6937e77	Vælg et videoklip for at fryse billedet.
 e98708b0	Vælg et videoklip.
 5e295043	Vælg et lydklip (eller en video med tilknyttet lyd) på tidslinjen for at justere lydstyrke, effekter og loudness.
 623f2504	Vælg et lydklip (eller en video med tilknyttet lyd) på tidslinjen.
-d5b35acf	Vælg et klip på tidslinjen, og åbn fanen AI i egenskaberne. Alt behandles på denne computer.
 9b7db2e8	Vælg et klip på tidslinjen, og dobbeltklik på et element (eller brug Anvend).
 77f7e80e	Vælg et klip på tidslinjen for at redigere dets egenskaber.
 1eacd2c6	Vælg et klip på tidslinjen for at bruge funktionerne for kunstig intelligens (behandles på denne computer).
@@ -3593,3 +3589,38 @@ dd33dd17	Kunne ikke slette biblioteksfilen.
 e5325120	Resultat slettet fra biblioteket.
 15fb754d	Bibliotekets resultater
 88bfb93e	Alle typer
+0572ac25	Mediet "{0}" blev angivet som input.
+16ae8b5e	Åbn AI-centret
+e8955f19	Åbn centret for fjern- og sky-AI
+dddd23cd	Valgt klip
+2ee7dcbd	Valgt klip: {0}
+3e9083ba	Input
+450d2f6c	Sendt. Fremdriften vises også under Opgaver i centret for fjern- og sky-AI.
+d04cd5f7	Denne model accepterer ikke denne filtype som input.
+addc8368	Kørsler af fjern-AI
+db0d854c	Fjern-AI
+3be932e0	Billede af AI-resultatet
+d8c3836f	Indsæt det gennemgåede resultat på tidslinjen
+c326ed3b	Besked fra fjern-AI
+4e9b7bf0	Resultatbesked
+69d5612b	AI-model
+a58354a0	Medie valgt i biblioteket
+5d0db8d0	Medie valgt i biblioteket: {0}
+0d978471	Ingen klip valgt på tidslinjen.
+a9789997	Ingen model aktiveret. Registrer en udbyders nøgle i centret for fjern- og sky-AI.
+8dfeaae4	Intet medie valgt under fanen Bibliotek.
+a30880dc	Filen til dette medie blev ikke fundet på disken.
+9d97206d	Klippet "{0}" blev angivet som input.
+ee199a06	Andre projektmedier: brug Fra biblioteket i hvert filfelt.
+72f01767	Resultatets position
+66903320	Modellens udbyder
+7228efd4	Afspil eller sæt resultatet på pause
+41541f4b	AI-resultat: {0}
+f74fb34d	Resultater sendt herfra
+18b46b6e	Gennemse i monitoren
+24555d7b	Gennemse resultatet i monitoren
+2a1ae0b2	Resultatets titel
+c711479f	Brug mediet valgt i biblioteket
+bc3a6f07	Brug det valgte klip som input
+17e53e30	Brug modellerne fra de aktiverede udbydere. Afsendelsen beder om dit samtykke og vises også i centret for fjern- og sky-AI.
+1e8ad9a6	Tilbage til tidslinjen

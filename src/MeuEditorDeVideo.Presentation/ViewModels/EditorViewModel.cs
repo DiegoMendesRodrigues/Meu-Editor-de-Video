@@ -79,6 +79,10 @@ public sealed partial class EditorViewModel(
     [ObservableProperty]
     public partial CompositionInspectorViewModel? CompositionInspector { get; set; }
 
+    /// <summary>Aba IA do painel esquerdo: modelos dos provedores habilitados, com o clipe e a Biblioteca como entradas, e o resultado no monitor.</summary>
+    [ObservableProperty]
+    public partial AI.IaRemotaEditorViewModel? IaRemota { get; set; }
+
     /// <summary>Aba IA: recursos de inteligência artificial local do clipe selecionado (F10).</summary>
     [ObservableProperty]
     public partial AiInspectorViewModel? AiInspector { get; set; }
@@ -226,6 +230,15 @@ public sealed partial class EditorViewModel(
         TextLibrary = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<TextLibraryViewModel>(services, Timeline);
         CompositionInspector = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<CompositionInspectorViewModel>(services, Timeline);
         AiInspector = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<AiInspectorViewModel>(services, Timeline);
+        IaRemota = services.GetService(typeof(AI.CentralDeIaServico)) is null
+            ? null
+            : Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<AI.IaRemotaEditorViewModel>(services, Timeline, Library);
+        // Ao rever um resultado no monitor, a reprodução da linha do tempo para (dois áudios ao mesmo tempo atrapalham).
+        if (IaRemota is not null) IaRemota.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(AI.IaRemotaEditorViewModel.IsReviewing) && IaRemota?.IsReviewing == true && Preview is { IsPlaying: true } preview)
+                preview.PlayPauseCommand.Execute(null);
+        };
         GraphicsLibrary = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<GraphicsLibraryViewModel>(services, Timeline, Library);
         CreativeTools = Microsoft.Extensions.DependencyInjection.ActivatorUtilities.CreateInstance<CreativeToolsViewModel>(services, Timeline);
         CreativeTools.Refresh();
@@ -252,6 +265,8 @@ public sealed partial class EditorViewModel(
         CompositionInspector = null;
         AiInspector?.Dispose();
         AiInspector = null;
+        IaRemota?.Dispose();
+        IaRemota = null;
         GraphicsLibrary = null;
         CreativeTools = null;
         Preview?.Dispose();

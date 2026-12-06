@@ -1,0 +1,293 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Presentation.Localization;
+using MeuEditorDeVideo.Presentation.Services;
+using MeuEditorDeVideo.Presentation.ViewModels.Media;
+using MeuEditorDeVideo.Presentation.ViewModels.Timeline;
+
+namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
+
+/// <summary>Modelo com pelo menos um provedor pronto para uso (chave cadastrada e provedor habilitado).</summary>
+public sealed record ModeloHabilitado(string ModelId, string Name, IReadOnlyList<AcessoViewModel> Accesses)
+{
+    public override string ToString() => Name;
+}
+
+/// <summary>
+/// Aba IA do painel esquerdo do editor: usa os modelos dos provedores habilitados direto do projeto. O clipe selecionado na linha do tempo
+/// (arquivo inteiro) e as mídias da aba Biblioteca entram como entradas; o envio passa pelo mesmo serviço da Central de IAs Remotas e na
+/// Nuvem (consentimento, orçamento, tarefas e consumo aparecem lá como se tivessem sido feitos por lá); e o resultado é revisto no monitor.
+/// </summary>
+public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposable
+{
+    private readonly CentralDeIaServico _servico;
+    private readonly TimelineViewModel _timeline;
+    private readonly MediaLibraryViewModel _library;
+    private readonly INavigationService _navigation;
+    private readonly IServiceProvider _services;
+    private readonly HashSet<Guid> _sent = [];
+    private bool _refreshing;
+
+    public IaRemotaEditorViewModel(CentralDeIaServico servico, TimelineViewModel timeline, MediaLibraryViewModel library, INavigationService navigation, IServiceProvider services)
+    {
+        _servico = servico;
+        _timeline = timeline;
+        _library = library;
+        _navigation = navigation;
+        _services = services;
+        _servico.Changed += OnServiceChanged;
+        _timeline.Invalidated += OnTimelineInvalidated;
+        _library.PropertyChanged += OnLibraryChanged;
+        Refresh();
+    }
+
+    public ObservableCollection<ModeloHabilitado> Models { get; } = [];
+
+    /// <summary>Execuções enviadas por esta aba (a lista completa está em Tarefas, na Central).</summary>
+    public ObservableCollection<TarefaViewModel> Runs { get; } = [];
+
+    [ObservableProperty]
+    public partial ModeloHabilitado? SelectedModel { get; set; }
+
+    [ObservableProperty]
+    public partial AcessoViewModel? SelectedAccess { get; set; }
+
+    [ObservableProperty]
+    public partial FormularioEndpointViewModel? Form { get; set; }
+
+    [ObservableProperty]
+    public partial string Message { get; set; } = "";
+
+    public bool HasModels => Models.Count > 0;
+
+    public bool HasRuns => Runs.Count > 0;
+
+    public bool HasSeveralAccesses => SelectedModel?.Accesses.Count > 1;
+
+    /// <summary>Texto do clipe selecionado (arquivo inteiro) ou o aviso de que não há nenhum.</summary>
+    public string SelectionText => SelectedClipAsset() is { } a
+        ? Translator.F("Clipe selecionado: {0}", a.Name)
+        : Translator.T("Nenhum clipe selecionado na linha do tempo.");
+
+    public bool CanUseClip => Form is not null && SelectedClipAsset() is not null;
+
+    public bool CanUseLibraryItem => Form is not null && _library.SelectedItem is not null;
+
+    public string LibrarySelectionText => _library.SelectedItem is { } i
+        ? Translator.F("Mídia selecionada na Biblioteca: {0}", i.Name)
+        : Translator.T("Nenhuma mídia selecionada na aba Biblioteca.");
+
+    // ------------------------------------------------------------ modelos e formulário
+
+    partial void OnSelectedModelChanged(ModeloHabilitado? value)
+    {
+        OnPropertyChanged(nameof(HasSeveralAccesses));
+        if (_refreshing) return;
+        SelectedAccess = value?.Accesses.FirstOrDefault(a => a.CanUse);
+    }
+
+    partial void OnSelectedAccessChanged(AcessoViewModel? value)
+    {
+        if (Form is not null) Form.PropertyChanged -= OnFormChanged;
+        Form = value?.Info.Endpoint is null ? null : new FormularioEndpointViewModel(value, _servico);
+        if (Form is not null)
+        {
+            Form.PropertyChanged += OnFormChanged;
+            if (!_refreshing) TryUseSelectedClip();
+        }
+        NotifyInputs();
+    }
+
+    private void OnFormChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(FormularioEndpointViewModel.LastJob) || Form?.LastJob is not { } job) return;
+        _sent.Add(job.Id);
+        Message = Translator.T("Enviado. O andamento também aparece em Tarefas, na Central de IAs Remotas e na Nuvem.");
+        RebuildRuns();
+    }
+
+    private void NotifyInputs()
+    {
+        OnPropertyChanged(nameof(SelectionText));
+        OnPropertyChanged(nameof(CanUseClip));
+        OnPropertyChanged(nameof(LibrarySelectionText));
+        OnPropertyChanged(nameof(CanUseLibraryItem));
+    }
+
+    private void OnTimelineInvalidated(object? sender, EventArgs e) => NotifyInputs();
+
+    private void OnLibraryChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MediaLibraryViewModel.SelectedItem)) NotifyInputs();
+    }
+
+    private void OnServiceChanged(object? sender, EventArgs e) => Refresh();
+
+    /// <summary>Relê quais modelos estão habilitados (chave e provedor ligados) e o estado das execuções.</summary>
+    public void Refresh()
+    {
+        if (_refreshing) return;
+        _refreshing = true;
+        try
+        {
+            var keepModel = SelectedModel?.ModelId;
+            var keepAccess = SelectedAccess?.Info.Access.Id;
+            var groups = _servico.Accesses
+                .Select(a => new AcessoViewModel(a, _servico))
+                .Where(a => a.CanUse && a.Info.Endpoint is not null)
+                .GroupBy(a => a.Info.Model.Id)
+                .Select(g => new ModeloHabilitado(g.Key, g.First().Info.Model.Name, [.. g.OrderBy(a => a.ProviderName, StringComparer.CurrentCultureIgnoreCase)]))
+                .OrderBy(m => m.Name, StringComparer.CurrentCultureIgnoreCase)
+                .ToList();
+            var same = groups.Count == Models.Count && groups.Zip(Models).All(p => p.First.ModelId == p.Second.ModelId && p.First.Accesses.Count == p.Second.Accesses.Count);
+            if (!same)
+            {
+                Models.Clear();
+                foreach (var m in groups) Models.Add(m);
+                SelectedModel = Models.FirstOrDefault(m => m.ModelId == keepModel);
+                SelectedAccess = SelectedModel?.Accesses.FirstOrDefault(a => a.Info.Access.Id == keepAccess) ?? SelectedModel?.Accesses.FirstOrDefault();
+            }
+            OnPropertyChanged(nameof(HasModels));
+        }
+        finally
+        {
+            _refreshing = false;
+        }
+        RebuildRuns();
+        NotifyInputs();
+    }
+
+    private void RebuildRuns()
+    {
+        Runs.Clear();
+        foreach (var job in _servico.Jobs.Where(j => _sent.Contains(j.Id)).OrderByDescending(j => j.CreatedAt)) Runs.Add(new TarefaViewModel(job, _servico));
+        OnPropertyChanged(nameof(HasRuns));
+    }
+
+    // ------------------------------------------------------------ entradas
+
+    private Domain.Model.MediaAsset? SelectedClipAsset()
+    {
+        var sequence = _timeline.Sequence;
+        var project = _timeline.Project;
+        if (sequence is null || project is null || _timeline.Selection.Count == 0) return null;
+        var clip = sequence.Tracks.SelectMany(t => t.Clips).FirstOrDefault(c => _timeline.Selection.Contains(c.Id));
+        if (clip is null) return null;
+        var asset = clip.MediaAssetId is { } id ? project.FindMedia(id) : null;
+        return asset is not null && !string.IsNullOrWhiteSpace(asset.OriginalPath) && File.Exists(asset.OriginalPath) ? asset : null;
+    }
+
+    /// <summary>Coloca o arquivo no primeiro campo de arquivo que o aceita e ainda não tem esse arquivo; devolve falso se nenhum campo serve.</summary>
+    private bool AddToFirstField(string name, string path)
+    {
+        if (Form is null) return false;
+        foreach (var field in Form.Fields.Where(f => f.IsAsset && f.Parameter.Type == CloudParameterType.Asset))
+        {
+            if (!EntradasDeArquivo.Accepts(field.Parameter, path)) continue;
+            if (EntradasDeArquivo.Paths(field.Value).Contains(path, StringComparer.OrdinalIgnoreCase)) return true;
+            if (!field.CanPickMore && field.Parameter.MaxItems <= 1 && field.HasFiles) continue;
+            field.AddFromLibraryCommand.Execute(new ItemDaBiblioteca(name, path));
+            return true;
+        }
+        return false;
+    }
+
+    private void TryUseSelectedClip()
+    {
+        if (SelectedClipAsset() is { } asset) AddToFirstField(asset.Name, asset.OriginalPath);
+    }
+
+    [RelayCommand]
+    private void UseClip()
+    {
+        if (SelectedClipAsset() is not { } asset) return;
+        Message = AddToFirstField(asset.Name, asset.OriginalPath)
+            ? Translator.F("O clipe \"{0}\" foi colocado como entrada.", asset.Name)
+            : Translator.T("Este modelo não aceita esse tipo de arquivo como entrada.");
+    }
+
+    [RelayCommand]
+    private void UseLibraryItem()
+    {
+        if (_library.SelectedItem?.Asset is not { } asset) return;
+        if (string.IsNullOrWhiteSpace(asset.OriginalPath) || !File.Exists(asset.OriginalPath))
+        {
+            Message = Translator.T("O arquivo desta mídia não foi encontrado no disco.");
+            return;
+        }
+        Message = AddToFirstField(asset.Name, asset.OriginalPath)
+            ? Translator.F("A mídia \"{0}\" foi colocada como entrada.", asset.Name)
+            : Translator.T("Este modelo não aceita esse tipo de arquivo como entrada.");
+    }
+
+    [RelayCommand]
+    private void OpenCentral() => _navigation.NavigateTo<CentralDeIaViewModel>();
+
+    // ------------------------------------------------------------ resultado no monitor do editor
+
+    /// <summary>Visualizador do resultado (projeto temporário só dele); nulo quando nada está sendo revisto.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsReviewing))]
+    public partial VisualizadorDeTestes? ReviewViewer { get; set; }
+
+    [ObservableProperty]
+    public partial string ReviewTitle { get; set; } = "";
+
+    [ObservableProperty]
+    public partial Guid ReviewJobId { get; set; }
+
+    [ObservableProperty]
+    public partial string ReviewMessage { get; set; } = "";
+
+    public bool IsReviewing => ReviewViewer is not null;
+
+    /// <summary>Baixa o resultado (se preciso) e o mostra no monitor do editor, sem tocar na linha do tempo do projeto.</summary>
+    [RelayCommand]
+    private async Task ReviewAsync(TarefaViewModel run)
+    {
+        CloseReview();
+        var viewer = new VisualizadorDeTestes(_services);
+        var message = await _servico.AddToTestLineAsync(run.Job.Id, viewer);
+        if (message.Length > 0)
+        {
+            viewer.Dispose();
+            Message = message;
+            return;
+        }
+        ReviewJobId = run.Job.Id;
+        ReviewTitle = Translator.F("Resultado da IA: {0}", run.Model);
+        ReviewMessage = "";
+        ReviewViewer = viewer;
+    }
+
+    [RelayCommand]
+    private void CloseReview()
+    {
+        var viewer = ReviewViewer;
+        ReviewViewer = null;
+        viewer?.Dispose();
+    }
+
+    /// <summary>Importa o resultado para a biblioteca do projeto e o insere no fim da linha do tempo (Desfazer volta atrás).</summary>
+    [RelayCommand]
+    private async Task InsertAsync(TarefaViewModel run) => Message = await _servico.ImportAndInsertResultAsync(run.Job.Id);
+
+    [RelayCommand]
+    private async Task InsertReviewedAsync()
+    {
+        if (ReviewJobId == Guid.Empty) return;
+        ReviewMessage = await _servico.ImportAndInsertResultAsync(ReviewJobId);
+    }
+
+    public void Dispose()
+    {
+        _servico.Changed -= OnServiceChanged;
+        _timeline.Invalidated -= OnTimelineInvalidated;
+        _library.PropertyChanged -= OnLibraryChanged;
+        if (Form is not null) Form.PropertyChanged -= OnFormChanged;
+        CloseReview();
+    }
+}
