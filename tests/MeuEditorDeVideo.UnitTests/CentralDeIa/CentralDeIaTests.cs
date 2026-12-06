@@ -547,6 +547,62 @@ public sealed class CentralDeIaTests
         Assert.False(again.Overview.ShowInfoNotice);
     }
 
+    private static CampoViewModel Campo(CloudParameterType type, string name = "campo", decimal? min = null, decimal? max = null, string? help = null, int? maxLength = null) =>
+        new(new CloudEndpointParameter { Name = name, Type = type, Min = min, Max = max, Help = help, MaxLength = maxLength });
+
+    [Theory]
+    [InlineData("prompt", true)]
+    [InlineData("negative_prompt", true)]
+    [InlineData("positivePrompt", true)]
+    [InlineData("system", true)]
+    [InlineData("language_code", false)]
+    [InlineData("voice_id", false)]
+    public void Campos_de_prompt_tem_caixa_de_varias_linhas_e_os_demais_textos_uma_linha(string name, bool multiline)
+    {
+        var field = Campo(CloudParameterType.Text, name);
+        Assert.Equal(multiline, field.IsMultiline);
+        Assert.Equal(!multiline, field.IsSingleLineText);
+        Assert.False(field.IsNumeric);
+    }
+
+    [Fact]
+    public void Campo_numerico_so_aceita_valores_dentro_dos_limites_e_inteiros_para_inteiro()
+    {
+        var seed = Campo(CloudParameterType.Integer, "num_images", min: 1, max: 4);
+        Assert.True(seed.IsNumeric);
+        Assert.False(seed.IsSingleLineText);
+        Assert.Equal(1m, seed.NumMin);
+        Assert.Equal(4m, seed.NumMax);
+        Assert.Equal("0", seed.NumFormat);
+
+        seed.NumberValue = 9; // acima do máximo
+        Assert.Equal("4", seed.Value);
+        seed.NumberValue = -3; // abaixo do mínimo
+        Assert.Equal("1", seed.Value);
+        seed.NumberValue = 2.6m; // inteiro: arredonda
+        Assert.Equal("3", seed.Value);
+        seed.NumberValue = null; // campo opcional esvaziado
+        Assert.Equal("", seed.Value);
+
+        var scale = Campo(CloudParameterType.Number, "guidance_scale", min: 1, max: 20);
+        scale.NumberValue = 3.5m;
+        Assert.Equal("3.5", scale.Value);
+        Assert.Equal(3.5m, scale.NumberValue);
+        Assert.Equal("0.##", scale.NumFormat);
+    }
+
+    [Fact]
+    public void Campo_com_ajuda_mostra_e_esconde_o_texto()
+    {
+        var field = Campo(CloudParameterType.Text, "language_code", help: "Idioma falado no áudio, em código ISO.");
+        Assert.True(field.HasHelp);
+        Assert.False(field.ShowHelp);
+        field.ToggleHelpCommand.Execute(null);
+        Assert.True(field.ShowHelp);
+        Assert.Contains("código ISO", field.HelpText);
+        Assert.False(Campo(CloudParameterType.Text, "x").HasHelp);
+    }
+
     [Fact]
     public void Provedores_guardam_a_chave_no_cofre_e_limpam_o_campo()
     {

@@ -207,6 +207,9 @@ public sealed record CloudEndpointParameter
     public int MaxItems { get; init; } = 1;
 
     public string? Default { get; init; }
+
+    /// <summary>Ajuda em linguagem comum: o que o campo significa e que valores fazem sentido. Aparece ao lado do campo, no botão "?".</summary>
+    public string? Help { get; init; }
 }
 
 /// <summary>Tipo de restrição entre parâmetros.</summary>

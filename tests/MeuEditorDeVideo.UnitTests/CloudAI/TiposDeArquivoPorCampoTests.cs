@@ -133,4 +133,18 @@ public sealed class TiposDeArquivoPorCampoTests : IDisposable
         Assert.NotEmpty(info.Capabilities);         // e, com chave, pode ser usado mesmo sem validação do endpoint (aparece como em avaliação)
         Assert.True(info.IsUsable);
     }
+
+    [Fact]
+    public void Campos_do_catalogo_real_tem_ajuda_e_os_numericos_tem_limites_coerentes()
+    {
+        var parameters = Catalog.Endpoints.SelectMany(e => e.Parameters).ToList();
+        // a ajuda do Scribe (transcrição) explica o language_code e os valores aceitos
+        var scribe = Catalog.Endpoints.Single(e => e.Id == "elevenlabs-speech-to-text").Parameters.Single(p => p.Name == "language_code");
+        Assert.Contains("pt", scribe.Help);
+        Assert.Contains("ISO", scribe.Help);
+        // todo campo com o nome de um dos pedidos do usuário tem ajuda
+        string[] named = ["duration", "seed", "fps", "width", "height", "max_tokens", "safety_tolerance", "num_inference_steps", "guidance_scale", "num_images", "num_speakers", "prompt", "system", "negative_prompt"];
+        Assert.All(parameters.Where(p => named.Contains(p.Name)), p => Assert.False(string.IsNullOrWhiteSpace(p.Help), p.Name));
+        Assert.All(parameters.Where(p => p.Min is { } lo && p.Max is { } hi), p => Assert.True(p.Min <= p.Max, p.Name));
+    }
 }

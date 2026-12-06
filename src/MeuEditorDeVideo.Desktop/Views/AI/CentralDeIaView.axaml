@@ -276,8 +276,19 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="ai:CampoViewModel">
                             <StackPanel Margin="0,0,0,6">
-                                <TextBlock Text="{Binding Label}" FontSize="11" />
-                                <TextBox Text="{Binding Value}" IsVisible="{Binding IsTextLike}" AcceptsReturn="False" AutomationProperties.Name="{Binding Name}" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Text="{Binding Label}" FontSize="11" VerticalAlignment="Center" />
+                                    <Button Grid.Column="1" Content="?" Command="{Binding ToggleHelpCommand}" IsVisible="{Binding HasHelp}" Padding="6,0" FontSize="10" MinHeight="18" MinWidth="18"
+                                            AutomationProperties.Name="Ajuda do campo" ToolTip.Tip="Mostrar ou esconder a ajuda deste campo" />
+                                </Grid>
+                                <TextBlock Text="{Binding HelpText}" IsVisible="{Binding ShowHelp}" Classes="ia-wrap" FontSize="11" Margin="0,2,0,4"
+                                           Foreground="{DynamicResource Med.Accent}" AutomationProperties.Name="Texto de ajuda do campo" />
+                                <TextBox Text="{Binding Value}" IsVisible="{Binding IsSingleLineText}" AcceptsReturn="False" AutomationProperties.Name="{Binding Name}" />
+                                <TextBox Text="{Binding Value}" IsVisible="{Binding IsMultiline}" AcceptsReturn="True" TextWrapping="Wrap" MinLines="5" MaxLines="5"
+                                         ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{Binding Name}" />
+                                <NumericUpDown IsVisible="{Binding IsNumeric}" Value="{Binding NumberValue}" Minimum="{Binding NumMin}" Maximum="{Binding NumMax}"
+                                               Increment="{Binding NumStep}" FormatString="{Binding NumFormat}" MinWidth="160" HorizontalAlignment="Left"
+                                               AutomationProperties.Name="{Binding Name}" />
                                 <StackPanel IsVisible="{Binding IsAsset}" Spacing="4">
                                     <TextBlock Text="{Binding FilesText}" Classes="ia-wrap" FontSize="11" AutomationProperties.Name="Arquivos escolhidos" />
                                     <StackPanel Orientation="Horizontal" Spacing="6">

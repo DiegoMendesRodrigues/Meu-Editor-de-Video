@@ -2982,3 +2982,6 @@ ba5f3324	Habilitado
 de9e90ba	El archivo recibido está dentro de un acceso directo a una carpeta y fue rechazado.
 4f9f9769	El campo "{0}" no acepta archivos {1}; acepta: {2}.
 03f598bf	Uno de los archivos cambió después de su autorización. No se envió nada al proveedor; revise los archivos e inténtelo de nuevo.
+2c5c9a1d	Ayuda del campo
+bfa8ef48	Mostrar u ocultar la ayuda de este campo
+58012479	Texto de ayuda del campo

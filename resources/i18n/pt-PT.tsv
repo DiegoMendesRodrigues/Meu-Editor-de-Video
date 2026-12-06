@@ -1616,3 +1616,6 @@ de9e90ba	O ficheiro recebido está dentro de um atalho de pasta e foi recusado.
 4f9f9769	O campo "{0}" não aceita ficheiros {1}; aceita: {2}.
 03f598bf	Um dos ficheiros mudou depois da sua autorização. Não foi enviado nada ao fornecedor; verifique os ficheiros e tente novamente.
 2f63574d	{0}: o parâmetro '{1}' tem o tipo de ficheiro inválido '{2}'.
+2c5c9a1d	Ajuda do campo
+bfa8ef48	Mostrar ou esconder a ajuda deste campo
+58012479	Texto de ajuda do campo

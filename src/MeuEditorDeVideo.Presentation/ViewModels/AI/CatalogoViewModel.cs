@@ -296,7 +296,53 @@ public sealed partial class CampoViewModel : ObservableObject
 
     public bool IsAsset => Parameter.Type == CloudParameterType.Asset;
 
-    public bool IsTextLike => Parameter.Type is CloudParameterType.Text or CloudParameterType.Integer or CloudParameterType.Number;
+    private static readonly HashSet<string> PromptNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "prompt", "negative_prompt", "positivePrompt", "negativePrompt", "system", "text", "instructions", "instruction",
+    };
+
+    /// <summary>Campo onde o usuário escreve um prompt (positivo, negativo ou de sistema) ou um texto longo: caixa de 5 linhas.</summary>
+    public bool IsMultiline => Parameter.Type == CloudParameterType.Text && (PromptNames.Contains(Parameter.Name) || Parameter.MaxLength is >= 500);
+
+    public bool IsSingleLineText => Parameter.Type == CloudParameterType.Text && !IsMultiline;
+
+    public bool IsNumeric => Parameter.Type is CloudParameterType.Integer or CloudParameterType.Number;
+
+    private bool IsInteger => Parameter.Type == CloudParameterType.Integer;
+
+    /// <summary>Limites do campo numérico: os do catálogo; sem limite declarado, só valores não negativos e um teto largo.</summary>
+    public decimal NumMin => Parameter.Min ?? 0m;
+
+    public decimal NumMax => Parameter.Max ?? (IsInteger ? 2_000_000_000m : 100_000m);
+
+    public decimal NumStep => IsInteger ? 1m : (NumMax - NumMin <= 20m ? 0.1m : 1m);
+
+    public string NumFormat => IsInteger ? "0" : "0.##";
+
+    /// <summary>
+    /// Valor do campo numérico (nulo = vazio). O controle só aceita números dentro dos limites; inteiros são arredondados. Escrever
+    /// aqui grava o texto no <see cref="Value"/>, que segue sendo o que o esquema valida e o adaptador envia.
+    /// </summary>
+    public decimal? NumberValue
+    {
+        get => decimal.TryParse(Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var n) ? n : null;
+        set
+        {
+            var text = value is null ? "" : (IsInteger ? Math.Round(Math.Clamp(value.Value, NumMin, NumMax)) : Math.Clamp(value.Value, NumMin, NumMax)).ToString(CultureInfo.InvariantCulture);
+            if (text != Value) Value = text;
+        }
+    }
+
+    /// <summary>Ajuda do campo (do catálogo); o botão "?" mostra ou esconde o texto.</summary>
+    public string HelpText => Parameter.Help ?? "";
+
+    public bool HasHelp => !string.IsNullOrWhiteSpace(Parameter.Help);
+
+    [ObservableProperty]
+    public partial bool ShowHelp { get; set; }
+
+    [RelayCommand]
+    private void ToggleHelp() => ShowHelp = !ShowHelp;
 
     /// <summary>Nomes (sem a pasta) dos arquivos escolhidos neste campo, ou o aviso de que não há nenhum.</summary>
     public string FilesText => string.IsNullOrWhiteSpace(Value)
@@ -333,6 +379,7 @@ public sealed partial class CampoViewModel : ObservableObject
 
     partial void OnValueChanged(string value)
     {
+        OnPropertyChanged(nameof(NumberValue));
         OnPropertyChanged(nameof(FilesText));
         OnPropertyChanged(nameof(HasFiles));
         OnPropertyChanged(nameof(CanPickMore));

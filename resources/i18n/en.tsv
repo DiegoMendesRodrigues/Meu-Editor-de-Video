@@ -3203,3 +3203,6 @@ ba5f3324	Enabled
 de9e90ba	The file received is inside a folder shortcut and was refused.
 4f9f9769	The field "{0}" does not accept {1} files; it accepts: {2}.
 03f598bf	One of the files changed after you authorized it. Nothing was sent to the provider; check the files and try again.
+2c5c9a1d	Field help
+bfa8ef48	Show or hide help for this field
+58012479	Field help text
