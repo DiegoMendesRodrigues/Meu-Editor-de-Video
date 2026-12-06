@@ -49,11 +49,18 @@ public sealed record AcessoInfo(
 public sealed record ItemDaBiblioteca(string Name, string Path);
 
 /// <summary>Registro de consumo (estimado antes, reportado pelo provedor depois).</summary>
-public sealed record UsoRegistro(DateTimeOffset At, string ProviderName, string ModelName, decimal? Estimated, decimal? Reported, string Currency)
+public sealed record UsoRegistro(DateTimeOffset At, string ProviderName, string ModelName, decimal? Estimated, decimal? Reported, string Currency,
+    string ProviderId = "", string ResultType = "", string FileName = "")
 {
     public decimal? Amount => Reported ?? Estimated;
 
     public string Kind => Reported is not null ? "Reportado" : "Estimado";
+
+    /// <summary>Lado esquerdo da linha: "modelo - provedor - tipo do resultado - nome do arquivo" (sem as partes que não existem).</summary>
+    public string LeftText => string.Join(" - ", new[] { ModelName, ProviderName, ResultType, FileName }.Where(s => !string.IsNullOrWhiteSpace(s)));
+
+    /// <summary>Lado direito da linha: "valor - como o valor foi obtido".</summary>
+    public string RightText => Amount is { } a ? $"{CentralDeIaTexto.Money(a, Currency)} - {Translator.T(Kind)}" : Translator.T(Kind);
 }
 
 /// <summary>Resultado de uma tentativa de envio à nuvem. Só <see cref="Enviado"/> significa que algo saiu do computador.</summary>
@@ -699,14 +706,44 @@ public sealed class CentralDeIaServico
         foreach (var j in _manager.Jobs) Jobs.Add(j);
         Usage.Clear();
         var now = DateTimeOffset.Now;
-        foreach (var u in _usageStore.Read(now.AddMonths(-3), now.AddDays(1)))
+        foreach (var u in UsageBetween(now.AddMonths(-3), now.AddDays(1))) Usage.Add(u);
+        Raise();
+    }
+
+    /// <summary>
+    /// Consumo registrado no intervalo, cada linha com o modelo, o provedor e, quando a tarefa ainda está no histórico, o tipo e o
+    /// nome do arquivo recebido. Tarefas já excluídas ficam sem essas duas partes (o registro de consumo é mantido).
+    /// </summary>
+    public IReadOnlyList<UsoRegistro> UsageBetween(DateTimeOffset from, DateTimeOffset to)
+    {
+        var jobs = _manager.Jobs.ToDictionary(j => j.Id);
+        var list = new List<UsoRegistro>();
+        foreach (var u in _usageStore.Read(from, to))
         {
             var provider = Catalog.Providers.FirstOrDefault(p => p.Id == u.ProviderId)?.Name ?? u.ProviderId;
             var model = Catalog.Models.FirstOrDefault(m => m.Id == u.ModelId)?.Name ?? u.ModelId;
-            Usage.Add(new UsoRegistro(u.At, provider, model, u.Estimated, u.Reported, u.Currency));
+            var type = "";
+            var file = "";
+            if (jobs.TryGetValue(u.JobId, out var job))
+            {
+                type = FileKindName(job.ResultMediaKind);
+                file = job.ResultFileName ?? "";
+            }
+            list.Add(new UsoRegistro(u.At, provider, model, u.Estimated, u.Reported, u.Currency, u.ProviderId, type, file));
         }
-        Raise();
+        return list;
     }
+
+    /// <summary>Nome do tipo do arquivo gerado, no idioma da interface (vazio quando ainda não foi baixado).</summary>
+    public static string FileKindName(string? mediaKind) => Enum.TryParse<MediaKind>(mediaKind, out var kind)
+        ? kind switch
+        {
+            MediaKind.Video => Translator.T("Vídeo"),
+            MediaKind.Audio => Translator.T("Áudio"),
+            MediaKind.AnimatedGif => Translator.T("GIF animado"),
+            _ => Translator.T("Imagem"),
+        }
+        : "";
 
     // ------------------------------------------------------------ catálogo
 

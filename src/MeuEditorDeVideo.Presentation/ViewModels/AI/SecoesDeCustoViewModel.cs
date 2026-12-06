@@ -128,6 +128,12 @@ public sealed partial class SimuladorViewModel : SecaoCentralDeIaViewModel
 
 public sealed record TotalPorProvedor(string Provider, string Total);
 
+/// <summary>Opção do filtro de provedor do histórico de consumo; <paramref name="Id"/> nulo = todos.</summary>
+public sealed record FiltroProvedor(string? Id, string Name)
+{
+    public override string ToString() => Name;
+}
+
 public sealed partial class HistoricoViewModel : SecaoCentralDeIaViewModel
 {
     public HistoricoViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : base(servico, page) => Refresh();
@@ -137,6 +143,28 @@ public sealed partial class HistoricoViewModel : SecaoCentralDeIaViewModel
     public ObservableCollection<UsoRegistro> Entries { get; } = [];
 
     public ObservableCollection<TotalPorProvedor> Totals { get; } = [];
+
+    /// <summary>Provedores do filtro: o primeiro item é "todos".</summary>
+    public ObservableCollection<FiltroProvedor> ProviderOptions { get; } = [];
+
+    /// <summary>Início do intervalo (padrão: primeiro dia do mês atual).</summary>
+    [ObservableProperty]
+    public partial DateTime? DateFrom { get; set; } = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+
+    /// <summary>Fim do intervalo, inclusive (padrão: hoje).</summary>
+    [ObservableProperty]
+    public partial DateTime? DateTo { get; set; } = DateTime.Today;
+
+    [ObservableProperty]
+    public partial FiltroProvedor? SelectedProvider { get; set; }
+
+    private bool _loading;
+
+    partial void OnDateFromChanged(DateTime? value) => Refresh();
+
+    partial void OnDateToChanged(DateTime? value) => Refresh();
+
+    partial void OnSelectedProviderChanged(FiltroProvedor? value) => Refresh();
 
     [ObservableProperty]
     public partial string MonthTotal { get; set; } = "";
@@ -148,13 +176,39 @@ public sealed partial class HistoricoViewModel : SecaoCentralDeIaViewModel
 
     public override void Refresh()
     {
-        Entries.Clear();
-        foreach (var e in Servico.Usage) Entries.Add(e);
-        Totals.Clear();
-        foreach (var g in Servico.Usage.Where(u => u.Amount is not null).GroupBy(u => (u.ProviderName, u.Currency)))
-            Totals.Add(new TotalPorProvedor(g.Key.ProviderName, CentralDeIaTexto.Money(g.Sum(u => u.Amount!.Value), g.Key.Currency)));
-        MonthTotal = CentralDeIaTexto.Money(Servico.MonthSpent(DateTimeOffset.Now), Servico.Cloud.BudgetCurrency);
-        Empty = Entries.Count == 0 ? "Nenhum consumo registrado. Nada foi enviado à nuvem." : "";
+        if (_loading) return;
+        _loading = true;
+        try
+        {
+            if (ProviderOptions.Count == 0 || ProviderOptions.Count != Servico.Catalog.Providers.Count + 1)
+            {
+                var keep = SelectedProvider?.Id;
+                ProviderOptions.Clear();
+                ProviderOptions.Add(new FiltroProvedor(null, Translator.T("Todos os provedores")));
+                foreach (var p in Servico.Catalog.Providers.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)) ProviderOptions.Add(new FiltroProvedor(p.Id, p.Name));
+                SelectedProvider = ProviderOptions.FirstOrDefault(o => o.Id == keep) ?? ProviderOptions[0];
+            }
+            var from = DateFrom ?? DateTime.MinValue.AddYears(1);
+            var to = (DateTo ?? DateTime.MaxValue.AddYears(-1).Date).Date.AddDays(1);
+            if (to <= from) to = from.Date.AddDays(1);
+            var offset = DateTimeOffset.Now.Offset;
+            var fromOffset = new DateTimeOffset(from.Date, offset);
+            var toOffset = new DateTimeOffset(to, offset);
+            var wanted = SelectedProvider?.Id;
+            var entries = Servico.UsageBetween(fromOffset, toOffset).Where(u => wanted is null || u.ProviderId == wanted).ToList();
+            Entries.Clear();
+            foreach (var e in entries) Entries.Add(e);
+            Totals.Clear();
+            foreach (var g in entries.Where(u => u.Amount is not null).GroupBy(u => (u.ProviderName, u.Currency)))
+                Totals.Add(new TotalPorProvedor("• " + g.Key.ProviderName, CentralDeIaTexto.Money(g.Sum(u => u.Amount!.Value), g.Key.Currency)));
+            MonthTotal = string.Join(" + ", entries.Where(u => u.Amount is not null).GroupBy(u => u.Currency)
+                .Select(g => CentralDeIaTexto.Money(g.Sum(u => u.Amount!.Value), g.Key)).DefaultIfEmpty(CentralDeIaTexto.Money(0, Servico.Cloud.BudgetCurrency)));
+            Empty = entries.Count == 0 ? "Nenhum consumo registrado neste período. Nada foi enviado à nuvem." : "";
+        }
+        finally
+        {
+            _loading = false;
+        }
     }
 }
 

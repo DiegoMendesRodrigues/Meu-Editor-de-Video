@@ -218,6 +218,40 @@ public sealed class CentralDeIaTests
         Assert.Contains(f.Service.Usage, u => u.Reported is not null);
     }
 
+    [Fact]
+    public async Task Historico_mostra_modelo_provedor_e_valor_e_filtra_por_provedor_e_datas()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        await f.Service.SendAsync(f.VideoAlfa, Fixture.Video("10"), "Gerar vídeo");
+        var page = new CentralDeIaViewModel(f.Service, new SemNavegacao());
+        var history = page.History;
+
+        // padrão: mês atual, todos os provedores
+        Assert.Equal(new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1), history.DateFrom);
+        Assert.Equal(DateTime.Today, history.DateTo);
+        var entry = Assert.Single(history.Entries);
+        Assert.StartsWith(entry.ModelName + " - " + entry.ProviderName, entry.LeftText);
+        Assert.EndsWith(" - Estimado", entry.RightText);
+        Assert.Contains("US$ 0,8", entry.RightText);
+        Assert.All(history.Totals, t => Assert.StartsWith("• ", t.Provider));
+
+        // outro provedor: sem linhas; de volta a todos: volta a linha
+        history.SelectedProvider = history.ProviderOptions.First(o => o.Id is not null && o.Id != entry.ProviderId);
+        Assert.Empty(history.Entries);
+        history.SelectedProvider = history.ProviderOptions[0];
+        Assert.Single(history.Entries);
+
+        // intervalo no passado: sem linhas
+        history.DateFrom = DateTime.Today.AddYears(-2);
+        history.DateTo = DateTime.Today.AddYears(-1);
+        Assert.Empty(history.Entries);
+    }
+
+    private sealed class SemNavegacao : INavigationService
+    {
+        public void NavigateTo<TViewModel>() where TViewModel : PageViewModel { }
+    }
+
     private static string TempFile(string name, byte[] content)
     {
         var dir = Path.Combine(Path.GetTempPath(), "med-teste-" + Guid.NewGuid().ToString("N"));

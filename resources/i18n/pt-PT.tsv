@@ -1377,7 +1377,6 @@ ba0c2101	Modelo: {0}
 673b38c0	Narração (TTS)
 997b0da0	Narração a partir de texto (fictício).
 f1726671	Nenhum acesso validado com preço para esta capacidade.
-b21fb7de	Nenhum consumo registado. Nada foi enviado para a nuvem.
 bcdcea8d	Nenhum texto será enviado.
 0f14856a	Nenhuma imagem, vídeo ou áudio será enviado.
 c5862625	Nenhuma tarefa na nuvem. As operações locais não aparecem aqui.
@@ -1471,8 +1470,6 @@ bd2d2d14	Apenas se comparam preços na mesma unidade de faturação (por segundo
 36c1ea90	Termos do fornecedor: {0}
 c8c226dd	Texto / Guião
 ed890a89	Texto Exemplo
-1c3f0a05	Total do mês
-516dcb43	Total do mês:
 d3e7939b	Total por fornecedor
 f367b281	US$
 4a28db30	Utilização do orçamento mensal
@@ -1659,3 +1656,12 @@ abc96bd9	Pronto a usar com {0}
 52ba6d0a	Pronto a usar (este fornecedor não informa o saldo)
 b9c673f5	Pronto a usar (saldo ainda não consultado)
 c7ed78ff	{0} créditos
+3325b046	Até
+f22166d3	Data final do consumo
+93af07f3	Data inicial do consumo
+e2eca64b	De
+1816a4fb	Filtrar por fornecedor
+2ee8b2bf	Nenhum consumo registado neste período. Nada foi enviado para a nuvem.
+2e7dd0e5	Todos os fornecedores
+c6ad5f28	Total do período
+a9199c7b	Total do período:

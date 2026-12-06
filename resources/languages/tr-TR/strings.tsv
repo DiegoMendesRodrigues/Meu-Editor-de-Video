@@ -3284,7 +3284,6 @@ ba0c2101	Model: {0}
 673b38c0	Seslendirme (TTS)
 997b0da0	Metinden seslendirme (kurgusal).
 f1726671	Bu yetenek için fiyatı olan doğrulanmış erişim yok.
-b21fb7de	Kayıtlı tüketim yok. Buluta hiçbir şey gönderilmedi.
 bcdcea8d	Hiçbir metin gönderilmeyecek.
 0f14856a	Hiçbir görüntü, video veya ses gönderilmeyecek.
 c5862625	Bulutta görev yok. Yerel işlemler burada görünmez.
@@ -3378,8 +3377,6 @@ bd2d2d14	Fiyatlar yalnızca aynı faturalandırma biriminde karşılaştırılab
 36c1ea90	Sağlayıcı koşulları: {0}
 c8c226dd	Metin / Senaryo
 ed890a89	Örnek Metin
-1c3f0a05	Ay toplamı
-516dcb43	Ay toplamı:
 d3e7939b	Sağlayıcıya göre toplam
 f367b281	US$
 4a28db30	Aylık bütçe kullanımı
@@ -3565,3 +3562,12 @@ abc96bd9	{0} ile kullanıma hazır
 52ba6d0a	Kullanıma hazır (bu sağlayıcı bakiyeyi bildirmiyor)
 b9c673f5	Kullanıma hazır (bakiye henüz sorgulanmadı)
 c7ed78ff	{0} kredi
+3325b046	Bitiş
+f22166d3	Tüketimin bitiş tarihi
+93af07f3	Tüketimin başlangıç tarihi
+e2eca64b	Başlangıç
+1816a4fb	Sağlayıcıya göre filtrele
+2ee8b2bf	Bu dönemde kayıtlı tüketim yok. Buluta hiçbir şey gönderilmedi.
+2e7dd0e5	Tüm sağlayıcılar
+c6ad5f28	Dönem toplamı
+a9199c7b	Dönem toplamı:

@@ -3284,7 +3284,6 @@ ba0c2101	Model: {0}
 673b38c0	Voice-over (TTS)
 997b0da0	Voice-over ud fra tekst (fiktiv).
 f1726671	Ingen valideret adgang med pris for denne funktion.
-b21fb7de	Intet forbrug registreret. Intet er sendt til skyen.
 bcdcea8d	Ingen tekst sendes.
 0f14856a	Intet billede, ingen video eller lyd sendes.
 c5862625	Ingen opgaver i skyen. Lokale handlinger vises ikke her.
@@ -3378,8 +3377,6 @@ bd2d2d14	Priser kan kun sammenlignes i samme faktureringsenhed (pr. sekund, pr. 
 36c1ea90	Udbyderens vilkår: {0}
 c8c226dd	Tekst / manuskript
 ed890a89	Eksempeltekst
-1c3f0a05	Total for måneden
-516dcb43	Total for måneden:
 d3e7939b	Total pr. udbyder
 f367b281	US$
 4a28db30	Forbrug af det månedlige budget
@@ -3565,3 +3562,12 @@ abc96bd9	Klar til brug med {0}
 52ba6d0a	Klar til brug (denne udbyder oplyser ikke saldoen)
 b9c673f5	Klar til brug (saldo endnu ikke hentet)
 c7ed78ff	{0} kreditter
+3325b046	Til
+f22166d3	Slutdato for forbrug
+93af07f3	Startdato for forbrug
+e2eca64b	Fra
+1816a4fb	Filtrer efter udbyder
+2ee8b2bf	Intet forbrug registreret i denne periode. Intet blev sendt til skyen.
+2e7dd0e5	Alle udbydere
+c6ad5f28	Total for perioden
+a9199c7b	Total for perioden:

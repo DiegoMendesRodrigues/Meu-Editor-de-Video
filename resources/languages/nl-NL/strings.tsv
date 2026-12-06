@@ -3284,7 +3284,6 @@ ba0c2101	Model: {0}
 673b38c0	Voice-over (TTS)
 997b0da0	Voice-over op basis van tekst (fictief).
 f1726671	Geen gevalideerde toegang met prijs voor deze capaciteit.
-b21fb7de	Geen verbruik geregistreerd. Er is niets naar de cloud verzonden.
 bcdcea8d	Er wordt geen tekst verzonden.
 0f14856a	Er wordt geen afbeelding, video of audio verzonden.
 c5862625	Geen cloudtaken. Lokale bewerkingen verschijnen hier niet.
@@ -3378,8 +3377,6 @@ bd2d2d14	Prijzen worden alleen vergeleken in dezelfde factureringseenheid (per s
 36c1ea90	Voorwaarden van de aanbieder: {0}
 c8c226dd	Tekst / script
 ed890a89	Voorbeeldtekst
-1c3f0a05	Totaal van de maand
-516dcb43	Totaal van de maand:
 d3e7939b	Totaal per aanbieder
 f367b281	US$
 4a28db30	Gebruik van het maandbudget
@@ -3565,3 +3562,12 @@ abc96bd9	Klaar voor gebruik met {0}
 52ba6d0a	Klaar voor gebruik (deze aanbieder geeft het saldo niet door)
 b9c673f5	Klaar voor gebruik (saldo nog niet opgevraagd)
 c7ed78ff	{0} credits
+3325b046	Tot
+f22166d3	Einddatum van het verbruik
+93af07f3	Begindatum van het verbruik
+e2eca64b	Van
+1816a4fb	Filteren op aanbieder
+2ee8b2bf	Geen verbruik geregistreerd in deze periode. Er is niets naar de cloud verzonden.
+2e7dd0e5	Alle aanbieders
+c6ad5f28	Totaal van de periode
+a9199c7b	Totaal van de periode:

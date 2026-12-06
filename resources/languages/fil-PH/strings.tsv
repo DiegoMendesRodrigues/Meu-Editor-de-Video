@@ -3284,7 +3284,6 @@ ba0c2101	Modelo: {0}
 673b38c0	Narration (TTS)
 997b0da0	Narration mula sa teksto (kathang-isip).
 f1726671	Walang validated na access na may presyo para sa kakayahang ito.
-b21fb7de	Walang naitalang pagkonsumo. Walang ipinadala sa cloud.
 bcdcea8d	Walang teksto ang ipapadala.
 0f14856a	Walang larawan, video o audio ang ipapadala.
 c5862625	Walang gawain sa cloud. Hindi lumalabas dito ang mga lokal na operasyon.
@@ -3378,8 +3377,6 @@ bd2d2d14	Maihahambing lang ang mga presyo sa parehong yunit ng singil (kada segu
 36c1ea90	Mga tuntunin ng provider: {0}
 c8c226dd	Teksto / Script
 ed890a89	Halimbawang Teksto
-1c3f0a05	Kabuuan ng buwan
-516dcb43	Kabuuan ng buwan:
 d3e7939b	Kabuuan kada provider
 f367b281	US$
 4a28db30	Paggamit ng buwanang badyet
@@ -3565,3 +3562,12 @@ abc96bd9	Handa nang gamitin na may {0}
 52ba6d0a	Handa nang gamitin (hindi nag-uulat ng balanse ang provider na ito)
 b9c673f5	Handa nang gamitin (hindi pa nasusuri ang balanse)
 c7ed78ff	{0} credit
+3325b046	Hanggang
+f22166d3	Petsa ng pagtatapos ng konsumo
+93af07f3	Petsa ng pagsisimula ng konsumo
+e2eca64b	Mula
+1816a4fb	I-filter ayon sa provider
+2ee8b2bf	Walang naitalang konsumo sa panahong ito. Walang ipinadala sa cloud.
+2e7dd0e5	Lahat ng provider
+c6ad5f28	Kabuuan ng panahon
+a9199c7b	Kabuuan ng panahon:

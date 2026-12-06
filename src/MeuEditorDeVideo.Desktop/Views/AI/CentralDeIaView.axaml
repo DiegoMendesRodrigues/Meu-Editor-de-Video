@@ -447,8 +447,16 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:HistoricoViewModel">
                     <TextBlock Text="Histórico de consumo" Classes="ia-title" />
-                    <TextBlock Classes="ia-wrap" AutomationProperties.Name="Total do mês">
-                        <Run Text="Total do mês:" FontWeight="SemiBold" /> <Run Text="{Binding MonthTotal}" />
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <TextBlock Text="De" VerticalAlignment="Center" />
+                        <CalendarDatePicker SelectedDate="{Binding DateFrom}" AutomationProperties.Name="Data inicial do consumo" />
+                        <TextBlock Text="Até" VerticalAlignment="Center" />
+                        <CalendarDatePicker SelectedDate="{Binding DateTo}" AutomationProperties.Name="Data final do consumo" />
+                        <TextBlock Text="Provedor" VerticalAlignment="Center" Margin="8,0,0,0" />
+                        <ComboBox ItemsSource="{Binding ProviderOptions}" SelectedItem="{Binding SelectedProvider}" MinWidth="200" AutomationProperties.Name="Filtrar por provedor" />
+                    </StackPanel>
+                    <TextBlock Classes="ia-wrap" AutomationProperties.Name="Total do período">
+                        <Run Text="Total do período:" FontWeight="SemiBold" /> <Run Text="{Binding MonthTotal}" />
                     </TextBlock>
                     <TextBlock Text="{Binding Note}" Classes="ia-wrap med-muted" FontSize="11" />
                     <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
@@ -465,10 +473,9 @@
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:UsoRegistro">
                                 <Border Classes="ia-card" Margin="0,0,0,6">
-                                    <Grid ColumnDefinitions="*,*,Auto">
-                                        <TextBlock Text="{Binding ModelName}" />
-                                        <TextBlock Grid.Column="1" Text="{Binding ProviderName}" Classes="med-muted" />
-                                        <TextBlock Grid.Column="2" Text="{Binding Kind}" Classes="med-muted" />
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                        <TextBlock Text="{Binding LeftText}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LeftText}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding RightText}" Classes="med-muted" VerticalAlignment="Center" HorizontalAlignment="Right" />
                                     </Grid>
                                 </Border>
                             </DataTemplate>

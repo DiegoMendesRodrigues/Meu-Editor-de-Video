@@ -3284,7 +3284,6 @@ ba0c2101	Model: {0}
 673b38c0	Narasi (TTS)
 997b0da0	Narasi dari teks (fiktif).
 f1726671	Tidak ada akses tervalidasi dengan harga untuk kapasitas ini.
-b21fb7de	Tidak ada konsumsi tercatat. Tidak ada yang dikirim ke cloud.
 bcdcea8d	Tidak ada teks yang akan dikirim.
 0f14856a	Tidak ada gambar, video, atau audio yang akan dikirim.
 c5862625	Tidak ada tugas di cloud. Operasi lokal tidak muncul di sini.
@@ -3378,8 +3377,6 @@ bd2d2d14	Harga hanya dibandingkan dalam satuan penagihan yang sama (per detik, p
 36c1ea90	Ketentuan penyedia: {0}
 c8c226dd	Teks / Naskah
 ed890a89	Teks Contoh
-1c3f0a05	Total bulan ini
-516dcb43	Total bulan ini:
 d3e7939b	Total per penyedia
 f367b281	US$
 4a28db30	Penggunaan anggaran bulanan
@@ -3565,3 +3562,12 @@ abc96bd9	Siap digunakan dengan {0}
 52ba6d0a	Siap digunakan (penyedia ini tidak melaporkan saldo)
 b9c673f5	Siap digunakan (saldo belum diperiksa)
 c7ed78ff	{0} kredit
+3325b046	Sampai
+f22166d3	Tanggal akhir pemakaian
+93af07f3	Tanggal awal pemakaian
+e2eca64b	Dari
+1816a4fb	Filter menurut penyedia
+2ee8b2bf	Tidak ada pemakaian tercatat pada periode ini. Tidak ada yang dikirim ke cloud.
+2e7dd0e5	Semua penyedia
+c6ad5f28	Total periode
+a9199c7b	Total periode:

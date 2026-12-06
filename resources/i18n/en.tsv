@@ -2965,7 +2965,6 @@ ba0c2101	Model: {0}
 673b38c0	Narration (TTS)
 997b0da0	Narration from text (fictitious).
 f1726671	No validated access with a price for this capability.
-b21fb7de	No usage recorded. Nothing was sent to the cloud.
 bcdcea8d	No text will be sent.
 0f14856a	No image, video or audio will be sent.
 c5862625	No cloud tasks. Local operations do not appear here.
@@ -3059,8 +3058,6 @@ bd2d2d14	Prices can only be compared in the same billing unit (per second, per i
 36c1ea90	Provider terms: {0}
 c8c226dd	Text / Script
 ed890a89	Example Text
-1c3f0a05	Month total
-516dcb43	Month total:
 d3e7939b	Total by provider
 f367b281	US$
 4a28db30	Monthly budget usage
@@ -3246,3 +3243,12 @@ abc96bd9	Ready to use with {0}
 52ba6d0a	Ready to use (this provider does not report the balance)
 b9c673f5	Ready to use (balance not queried yet)
 c7ed78ff	{0} credits
+3325b046	To
+f22166d3	End date of usage
+93af07f3	Start date of usage
+e2eca64b	From
+1816a4fb	Filter by provider
+2ee8b2bf	No usage recorded in this period. Nothing was sent to the cloud.
+2e7dd0e5	All providers
+c6ad5f28	Total for the period
+a9199c7b	Total for the period:

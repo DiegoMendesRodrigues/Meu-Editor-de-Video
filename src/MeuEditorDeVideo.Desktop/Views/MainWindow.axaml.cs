@@ -1,10 +1,11 @@
-﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+﻿﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using MeuEditorDeVideo.Presentation.ViewModels;
+using MeuEditorDeVideo.Presentation.ViewModels.AI;
 
 namespace MeuEditorDeVideo.Desktop.Views;
 
@@ -20,17 +21,30 @@ public partial class MainWindow : Window
     {
         DataContext = viewModel;
         _workflow = workflow;
+        viewModel.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(ShellViewModel.CurrentPage)) Dispatcher.UIThread.Post(ApplyCloseState, DispatcherPriority.Loaded);
+        };
         CaberNaTela();
         // Windows: conteúdo sob a barra de título, botões nativos por cima (ver MainWindow.axaml).
         if (!OperatingSystem.IsLinux())
         {
             ExtendClientAreaToDecorationsHint = true;
             ExtendClientAreaTitleBarHeightHint = 40;
-            Opened += (_, _) => HideDrawnTitle();
+            Opened += (_, _) =>
+            {
+                HideDrawnTitle();
+                ApplyCloseState();
+            };
             // Os botões de legenda podem ser recriados ao maximizar/restaurar.
             PropertyChanged += (_, e) =>
             {
-                if (e.Property == WindowStateProperty) Dispatcher.UIThread.Post(HideDrawnTitle, DispatcherPriority.Loaded);
+                if (e.Property == WindowStateProperty)
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        HideDrawnTitle();
+                        ApplyCloseState();
+                    }, DispatcherPriority.Loaded);
             };
         }
     }
@@ -66,6 +80,18 @@ public partial class MainWindow : Window
     /// </summary>
     public static GridLength CaptionButtonsWidth { get; } = new(OperatingSystem.IsWindows() ? 138 : 0);
 
+    /// <summary>Na Central de IAs Remotas e na Nuvem o aplicativo não pode ser fechado: o botão X fica desabilitado e o fechamento é recusado.</summary>
+    public bool CloseBlocked => (DataContext as ShellViewModel)?.CurrentPage is CentralDeIaViewModel;
+
+    /// <summary>Liga ou desliga o botão X desenhado pelo Avalonia (camada de decorações) conforme a página atual.</summary>
+    private void ApplyCloseState()
+    {
+        Visual root = this;
+        while (root.GetVisualParent() is { } parent) root = parent;
+        foreach (var button in root.GetVisualDescendants().OfType<Button>().Where(b => b.Name is { } n && n.Contains(nameof(Close), StringComparison.OrdinalIgnoreCase)))
+            button.IsEnabled = !CloseBlocked;
+    }
+
     /// <summary>Executado depois de confirmar o fechamento e antes de fechar de fato (projeto, autosave, host).</summary>
     public Func<Task>? BeforeClose { get; set; }
 
@@ -77,6 +103,12 @@ public partial class MainWindow : Window
     {
         base.OnClosing(e);
         if (_closeConfirmed || e.Cancel || _workflow is null) return;
+        // Só o desligamento do sistema passa: o usuário não fecha o aplicativo de dentro da Central de IA (Alt+F4 inclusive).
+        if (CloseBlocked && e.CloseReason is not (WindowCloseReason.OSShutdown or WindowCloseReason.ApplicationShutdown))
+        {
+            e.Cancel = true;
+            return;
+        }
 
         e.Cancel = true;
         if (!await _workflow.ConfirmDiscardOrSaveAsync())

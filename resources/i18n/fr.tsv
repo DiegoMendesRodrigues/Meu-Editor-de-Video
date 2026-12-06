@@ -2966,7 +2966,6 @@ ba0c2101	Modèle : {0}
 673b38c0	Narration (TTS)
 997b0da0	Narration à partir de texte (fictif).
 f1726671	Aucun accès validé avec prix pour cette capacité.
-b21fb7de	Aucune consommation enregistrée. Rien n'a été envoyé au cloud.
 bcdcea8d	Aucun texte ne sera envoyé.
 0f14856a	Aucune image, vidéo ou audio ne sera envoyé.
 c5862625	Aucune tâche dans le cloud. Les opérations locales n'apparaissent pas ici.
@@ -3060,8 +3059,6 @@ bd2d2d14	Les prix ne se comparent que dans la même unité de facturation (par s
 36c1ea90	Conditions du fournisseur : {0}
 c8c226dd	Texte / script
 ed890a89	Texte exemple
-1c3f0a05	Total du mois
-516dcb43	Total du mois :
 d3e7939b	Total par fournisseur
 f367b281	US$
 4a28db30	Utilisation du budget mensuel
@@ -3247,3 +3244,12 @@ abc96bd9	Prêt à l'emploi avec {0}
 52ba6d0a	Prêt à l'emploi (ce fournisseur n'indique pas le solde)
 b9c673f5	Prêt à l'emploi (solde pas encore consulté)
 c7ed78ff	{0} crédits
+3325b046	Au
+f22166d3	Date de fin de la consommation
+93af07f3	Date de début de la consommation
+e2eca64b	Du
+1816a4fb	Filtrer par fournisseur
+2ee8b2bf	Aucune consommation enregistrée sur cette période. Rien n'a été envoyé vers le cloud.
+2e7dd0e5	Tous les fournisseurs
+c6ad5f28	Total de la période
+a9199c7b	Total de la période :

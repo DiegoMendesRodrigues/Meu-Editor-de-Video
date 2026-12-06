@@ -2979,7 +2979,6 @@ ba0c2101	Modell: {0}
 673b38c0	Sprachausgabe (TTS)
 997b0da0	Sprachausgabe aus Text (fiktiv).
 f1726671	Kein validierter Zugang mit Preis für diese Fähigkeit.
-b21fb7de	Kein Verbrauch erfasst. Nichts wurde an die Cloud gesendet.
 bcdcea8d	Es wird kein Text gesendet.
 0f14856a	Es werden keine Bilder, Videos oder Audios gesendet.
 c5862625	Keine Cloud-Aufgaben. Lokale Vorgänge werden hier nicht angezeigt.
@@ -3073,8 +3072,6 @@ bd2d2d14	Preise lassen sich nur in derselben Abrechnungseinheit vergleichen (pro
 36c1ea90	Nutzungsbedingungen des Anbieters: {0}
 c8c226dd	Text / Drehbuch
 ed890a89	Beispieltext
-1c3f0a05	Gesamt im Monat
-516dcb43	Gesamt im Monat:
 d3e7939b	Gesamt pro Anbieter
 f367b281	US$
 4a28db30	Nutzung des Monatsbudgets
@@ -3260,3 +3257,12 @@ abc96bd9	Einsatzbereit mit {0}
 52ba6d0a	Einsatzbereit (dieser Anbieter meldet kein Guthaben)
 b9c673f5	Einsatzbereit (Guthaben noch nicht abgefragt)
 c7ed78ff	{0} Credits
+3325b046	Bis
+f22166d3	Enddatum des Verbrauchs
+93af07f3	Startdatum des Verbrauchs
+e2eca64b	Von
+1816a4fb	Nach Anbieter filtern
+2ee8b2bf	Kein Verbrauch in diesem Zeitraum erfasst. Es wurde nichts an die Cloud gesendet.
+2e7dd0e5	Alle Anbieter
+c6ad5f28	Summe im Zeitraum
+a9199c7b	Summe im Zeitraum:

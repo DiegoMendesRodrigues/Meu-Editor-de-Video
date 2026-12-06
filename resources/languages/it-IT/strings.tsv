@@ -3282,7 +3282,6 @@ ba0c2101	Modello: {0}
 673b38c0	Narrazione (TTS)
 997b0da0	Narrazione da testo (fittizia).
 f1726671	Nessun accesso convalidato con prezzo per questa capacità.
-b21fb7de	Nessun consumo registrato. Nulla è stato inviato al cloud.
 bcdcea8d	Nessun testo verrà inviato.
 0f14856a	Nessuna immagine, video o audio verrà inviato.
 c5862625	Nessuna attività nel cloud. Le operazioni locali non compaiono qui.
@@ -3376,8 +3375,6 @@ bd2d2d14	Si confrontano solo i prezzi nella stessa unità di fatturazione (al se
 36c1ea90	Termini del provider: {0}
 c8c226dd	Testo / Copione
 ed890a89	Testo esempio
-1c3f0a05	Totale del mese
-516dcb43	Totale del mese:
 d3e7939b	Totale per provider
 f367b281	US$
 4a28db30	Utilizzo del budget mensile
@@ -3563,3 +3560,12 @@ abc96bd9	Pronto all'uso con {0}
 52ba6d0a	Pronto all'uso (questo provider non indica il saldo)
 b9c673f5	Pronto all'uso (saldo non ancora consultato)
 c7ed78ff	{0} crediti
+3325b046	A
+f22166d3	Data finale del consumo
+93af07f3	Data iniziale del consumo
+e2eca64b	Da
+1816a4fb	Filtra per provider
+2ee8b2bf	Nessun consumo registrato in questo periodo. Non è stato inviato nulla al cloud.
+2e7dd0e5	Tutti i provider
+c6ad5f28	Totale del periodo
+a9199c7b	Totale del periodo:
