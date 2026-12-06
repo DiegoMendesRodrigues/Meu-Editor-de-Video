@@ -43,7 +43,7 @@ public sealed partial class ComparadorViewModel : SecaoCentralDeIaViewModel
     {
         Groups.Clear();
         if (SelectedCapability is not { } capability) return;
-        var candidates = Servico.Accesses.Where(a => a.IsUsable && a.Price is not null && a.Capabilities.Contains(capability)).ToList();
+        var candidates = Servico.Accesses.Where(a => a.IsUsable && Servico.HasAdapter(a.Provider.Id) && a.Price is not null && a.Capabilities.Contains(capability)).ToList();
         foreach (var g in candidates.GroupBy(a => (a.Price!.Unit, a.Price.Currency)).OrderBy(g => g.Key.Unit))
         {
             var ordered = g.OrderBy(a => a.Price!.UnitPrice).ToList();
@@ -61,7 +61,7 @@ public sealed partial class SimuladorViewModel : SecaoCentralDeIaViewModel
 {
     public SimuladorViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : base(servico, page)
     {
-        Options = [.. servico.Accesses.Where(a => a.IsUsable)];
+        Options = [.. servico.Accesses.Where(a => a.IsUsable && servico.HasAdapter(a.Provider.Id))];
         Selected = Options.FirstOrDefault();
         Update();
     }

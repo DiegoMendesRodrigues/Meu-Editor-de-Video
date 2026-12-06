@@ -122,7 +122,7 @@ public sealed class TiposDeArquivoPorCampoTests : IDisposable
     }
 
     [Fact]
-    public void Modelo_aguardando_validacao_mostra_o_que_faz_mas_nao_pode_ser_enviado()
+    public void Modelo_em_avaliacao_mostra_o_que_faz_e_pode_ser_usado_com_chave()
     {
         var access = Catalog.Accesses.First(a => a.EndpointIds.Count > 0);
         var endpoint = Catalog.Endpoints.First(e => e.Id == access.EndpointIds[0]);
@@ -130,7 +130,7 @@ public sealed class TiposDeArquivoPorCampoTests : IDisposable
         var info = new AcessoInfo(Catalog.Models.First(m => m.Id == access.ModelId), null, Catalog.Providers.First(p => p.Id == access.ProviderId), access, endpoint, null);
 
         Assert.NotEmpty(info.DeclaredCapabilities); // aparece no filtro "O que o modelo faz"
-        Assert.Empty(info.Capabilities);            // mas o envio exige endpoint validado
-        Assert.False(info.IsUsable);
+        Assert.NotEmpty(info.Capabilities);         // e, com chave, pode ser usado mesmo sem validação do endpoint (aparece como em avaliação)
+        Assert.True(info.IsUsable);
     }
 }

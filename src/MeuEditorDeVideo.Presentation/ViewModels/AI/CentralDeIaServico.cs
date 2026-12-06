@@ -21,13 +21,15 @@ public sealed record AcessoInfo(
     /// <summary>Todas as métricas de preço do acesso (resolução, entrada e saída de tokens…): a estimativa escolhe a que vale para o pedido.</summary>
     public IReadOnlyList<CloudPriceMetric> Metrics => PriceMetrics ?? (Price is null ? [] : [Price]);
 
-    /// <summary>Só se usa um acesso disponível, habilitado e com endpoint validado (capacidade pertence ao endpoint).</summary>
-    public bool IsUsable => Access.IsEnabled && Access.Availability == CloudAvailability.Available && Endpoint is { ValidatedAt: not null };
+    /// <summary>
+    /// Um acesso pode ser usado quando está habilitado no catálogo, tem endpoint e não foi marcado como indisponível ou descontinuado.
+    /// "Em avaliação" (ainda não validado com chave real) também entra: o aplicativo mostra isso ao usuário, e o envio continua
+    /// exigindo chave, consentimento a cada operação e as proteções de orçamento e de falha ambígua.
+    /// </summary>
+    public bool IsUsable => Access.IsEnabled && Access.Availability is CloudAvailability.Available or CloudAvailability.UnderEvaluation && Endpoint is not null;
 
     /// <summary>Capacidades realmente habilitadas: declaradas num endpoint validado.</summary>
-    public IReadOnlyList<string> Capabilities => Endpoint is { ValidatedAt: not null } e
-        ? [.. e.Capabilities.Where(c => c.Availability == CloudAvailability.Available).Select(c => c.CapabilityId)]
-        : [];
+    public IReadOnlyList<string> Capabilities => IsUsable ? DeclaredCapabilities : [];
 
     /// <summary>
     /// O que o modelo faz segundo o catálogo, validado ou não (disponível ou ainda em avaliação; descontinuado e sem suporte ficam de fora). Serve só para mostrar e filtrar (o usuário vê o que o modelo promete e

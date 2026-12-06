@@ -446,12 +446,11 @@ public sealed class CentralDeIaTests
     }
 
     [Fact]
-    public void Acesso_aguardando_validacao_nao_tem_capacidade_nem_formulario()
+    public void Acesso_sem_adaptador_nao_tem_formulario_nem_pode_ser_usado()
     {
         var f = new Fixture();
         var gama = f.Service.Accesses.Single(a => a.Access.Id == "acc-video-gama");
-        Assert.False(gama.IsUsable);
-        Assert.Empty(gama.Capabilities);
+        Assert.False(f.Service.HasAdapter(gama.Provider.Id)); // sem adaptador do provedor, nada é enviado
 
         var page = new CentralDeIaViewModel(f.Service, Nav());
         page.Catalog.SelectedRow = page.Catalog.Rows.Single(r => r.Model.Id == "modelo-video");

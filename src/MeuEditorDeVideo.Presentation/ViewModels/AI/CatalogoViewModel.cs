@@ -244,7 +244,7 @@ public sealed partial class ModeloDetalheViewModel : ObservableObject
     public partial FormularioEndpointViewModel? Form { get; set; }
 
     partial void OnSelectedAccessChanged(AcessoViewModel? value) =>
-        Form = value is { Info.Endpoint: not null, Info.IsUsable: true } ? new FormularioEndpointViewModel(value, _servico) : null;
+        Form = value is { Info.Endpoint: not null, Info.IsUsable: true } && _servico.HasAdapter(value.Info.Provider.Id) ? new FormularioEndpointViewModel(value, _servico) : null;
 }
 
 // ================================================================== Formulário do endpoint
