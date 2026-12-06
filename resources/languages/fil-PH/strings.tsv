@@ -3559,3 +3559,4 @@ c8ad3f99	Viewer ng pagsubok
 dbf68a3a	Umatras nang isang frame
 d9bbe092	Lakas ng tunog ng viewer
 08db3ed3	Naipasok ang midya sa timeline, sa dulo ng sequence. Gamitin ang Undo sa editor para ibalik.
+1ad0f77f	Wala sa mga pinapayagang host ng provider ang address ng nabuong file ({0}). Hinarang ang pag-download para sa seguridad.

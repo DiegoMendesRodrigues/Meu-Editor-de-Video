@@ -2160,6 +2160,7 @@
  "O custo estimado passa do limite por operação ({0}).",
  "O código do idioma no pacote não é o esperado.",
  "O download ficou incompleto: o tamanho não confere.",
+ "O endereço do arquivo gerado não está entre os hosts permitidos do provedor ({0}). O download foi bloqueado por segurança.",
  "O envio foi cancelado.",
  "O envio não foi autorizado.",
  "O fim precisa ser depois do início.",

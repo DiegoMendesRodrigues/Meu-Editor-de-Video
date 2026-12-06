@@ -549,7 +549,8 @@ public sealed class CentralDeIaServico
     private static string ExplainResultError(Exception ex) => ex switch
     {
         GeneratedMediaRejectedException => ex.Message,
-        CloudCallFailedException => "Não foi possível baixar o resultado agora. Tente de novo mais tarde: os provedores guardam os arquivos só por um tempo.",
+        CloudCallFailedException { Code: "host-not-allowed" } cc => Translator.F("O endereço do arquivo gerado não está entre os hosts permitidos do provedor ({0}). O download foi bloqueado por segurança.", cc.ProviderMessage ?? ""),
+        CloudCallFailedException cc => Translator.T("Não foi possível baixar o resultado agora. Tente de novo mais tarde: os provedores guardam os arquivos só por um tempo.") + $" [{cc.Code}]",
         InvalidOperationException when ex.Message == "Este provedor ainda não pode entregar resultados." => ex.Message,
         _ => "Não foi possível importar o resultado: " + ex.Message,
     };

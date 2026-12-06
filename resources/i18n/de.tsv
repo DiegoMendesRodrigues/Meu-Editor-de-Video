@@ -3254,3 +3254,4 @@ c8ad3f99	Test-Viewer
 dbf68a3a	Ein Bild zurück
 d9bbe092	Lautstärke des Viewers
 08db3ed3	Medium am Ende der Sequenz in die Zeitleiste eingefügt. Mit „Rückgängig“ im Editor lässt es sich zurücknehmen.
+1ad0f77f	Die Adresse der erzeugten Datei gehört nicht zu den erlaubten Hosts des Anbieters ({0}). Der Download wurde aus Sicherheitsgründen blockiert.

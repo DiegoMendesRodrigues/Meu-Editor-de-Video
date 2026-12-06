@@ -3241,3 +3241,4 @@ c8ad3f99	Visualiseur de tests
 dbf68a3a	Reculer d'une image
 d9bbe092	Volume du visualiseur
 08db3ed3	Média inséré dans la timeline, à la fin de la séquence. Utilisez Annuler dans l'éditeur pour revenir en arrière.
+1ad0f77f	L'adresse du fichier généré ne figure pas parmi les hôtes autorisés du fournisseur ({0}). Le téléchargement a été bloqué par sécurité.

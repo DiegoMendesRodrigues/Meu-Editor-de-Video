@@ -1653,3 +1653,4 @@ c8ad3f99	Visualizador de testes
 dbf68a3a	Recuar um fotograma
 d9bbe092	Volume do visualizador
 08db3ed3	Conteúdo multimédia inserido na linha de tempo, no fim da sequência. Use Anular no editor para reverter.
+1ad0f77f	O endereço do ficheiro gerado não está entre os anfitriões permitidos do fornecedor ({0}). A transferência foi bloqueada por segurança.

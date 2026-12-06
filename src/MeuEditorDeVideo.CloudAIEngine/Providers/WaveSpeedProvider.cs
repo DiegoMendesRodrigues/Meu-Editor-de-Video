@@ -42,6 +42,8 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
     public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "cdn.wavespeed.ai",
+        // Distribuição CloudFront onde a WaveSpeedAI entrega os arquivos gerados (vídeos, imagens, áudios).
+        "d1q70pf5vjeyhc.cloudfront.net",
     };
 
     private const long MaxUploadBytes = 30L * 1024 * 1024;
@@ -266,8 +268,16 @@ internal sealed partial class WaveSpeedProvider : CloudProviderBase, IDisposable
         Directory.CreateDirectory(destinationDirectory);
         var destination = Path.Combine(destinationDirectory, "wavespeed-" + SafeFileStem(providerTaskId) + extension);
         // Sem credencial: a chave só vai ao host fixo da API.
-        var size = await CloudHttpClient.DownloadAsync(_handler is null ? null : new NonDisposingHandler(_handler), url, AllowedDownloadHosts, destination, MaxResultBytes, _options, cancellationToken).ConfigureAwait(false);
-        return new ProviderResult(destination, mediaType, size);
+        try
+        {
+            var size = await CloudHttpClient.DownloadAsync(_handler is null ? null : new NonDisposingHandler(_handler), url, AllowedDownloadHosts, destination, MaxResultBytes, _options, cancellationToken).ConfigureAwait(false);
+            return new ProviderResult(destination, mediaType, size);
+        }
+        catch (CloudProviderException ex) when (ex.Code == CloudErrorCodes.HostNotAllowed)
+        {
+            ex.WithProviderMessage(url.Host); // só o nome do host (não é segredo): permite ao usuário e à equipe ver qual foi recusado
+            throw;
+        }
     }
 
     private static readonly Dictionary<string, string> MediaTypes = new(StringComparer.Ordinal)

@@ -3559,3 +3559,4 @@ c8ad3f99	Testseer
 dbf68a3a	Et billede tilbage
 d9bbe092	Seerens lydstyrke
 08db3ed3	Medie indsat på tidslinjen, i slutningen af sekvensen. Brug Fortryd i editoren for at fortryde.
+1ad0f77f	Adressen på den genererede fil er ikke blandt udbyderens tilladte værter ({0}). Overførslen blev blokeret af sikkerhedshensyn.

@@ -3019,3 +3019,4 @@ c8ad3f99	Visor de pruebas
 dbf68a3a	Retroceder un fotograma
 d9bbe092	Volumen del visor
 08db3ed3	Medio insertado en la línea de tiempo, al final de la secuencia. Use Deshacer en el editor para revertirlo.
+1ad0f77f	La dirección del archivo generado no está entre los hosts permitidos del proveedor ({0}). La descarga se bloqueó por seguridad.

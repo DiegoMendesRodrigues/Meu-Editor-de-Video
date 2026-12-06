@@ -3557,3 +3557,4 @@ c8ad3f99	Visualizzatore di test
 dbf68a3a	Indietro di un fotogramma
 d9bbe092	Volume del visualizzatore
 08db3ed3	Contenuto inserito nella timeline, alla fine della sequenza. Usa Annulla nell'editor per ripristinare.
+1ad0f77f	L'indirizzo del file generato non è tra gli host consentiti del provider ({0}). Il download è stato bloccato per sicurezza.
