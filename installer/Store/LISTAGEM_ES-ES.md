@@ -46,7 +46,7 @@ INTELIGENCIA ARTIFICIAL LOCAL
 Los modelos opcionales se descargan una sola vez, de los sitios oficiales de sus autores, solo cuando tú lo pides. Después, todo funciona sin internet. Usa la tarjeta gráfica (DirectML) cuando está disponible.
 
 IAS REMOTAS Y EN LA NUBE (OPCIONAL)
-Conecta proveedores de IA externos (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen y Kie.ai) desde el Centro de IAs remotas y en la nube y genera imagen, vídeo y voz o escribe guiones con tu propia clave de API. Compara precios y simula el coste antes de enviar, define límites de gasto, sigue las tareas, guarda los resultados en una biblioteca con miniaturas y colócalos en la línea de tiempo, directamente desde el editor. Viene desactivada: no se envía nada sin tu autorización en cada operación, las claves se guardan en el almacén de credenciales de Windows y el cobro lo hace el proveedor.
+Conecta proveedores de IA externos (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen y Kie.ai) desde el Centro de IAs remotas y en la nube y genera imagen, vídeo y voz o escribe guiones con tu propia clave de API. Compara precios y simula el coste antes de enviar, define límites de gasto, sigue las tareas, guarda los resultados en una biblioteca con miniaturas y colócalos en la línea de tiempo, directamente desde el editor. Viene desactivada: no se envía nada sin tu autorización en cada operación, las claves se guardan en el almacén de credenciales de Windows y el cobro lo hace el proveedor.
 
 ASISTENTE VIRTUAL
 Resuelve dudas sobre el programa en tu idioma (Shift+F1). Las respuestas salen del manual del usuario, sin internet, e indican la sección de origen.
@@ -69,14 +69,14 @@ Software libre, con licencia GNU GPL versión 3 o posterior.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Editor de vídeo completo, con inteligencia artificial que funciona en tu ordenador y, si quieres, IAs remotas y en la nube (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen y Kie.ai) desde el Centro de IA. Quita fondos, genera subtítulos, aísla voces, graba la pantalla y exporta para cualquier plataforma. Sin cuenta, sin anuncios y sin telemetría.
+Editor de vídeo completo, con inteligencia artificial que funciona en tu ordenador y, si quieres, IAs remotas y en la nube (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen y Kie.ai) desde el Centro de IA. Quita fondos, genera subtítulos, aísla voces, graba la pantalla y exporta para cualquier plataforma. Sin cuenta, sin anuncios y sin telemetría.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
 Versión 1.5.0
-• Centro de IAs remotas y en la nube: conecta proveedores externos de IA (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen y Kie.ai) con tu clave de API, elige el modelo, compara precios y estima el coste antes de enviar.
+• Centro de IAs remotas y en la nube: conecta proveedores externos de IA (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen y Kie.ai) con tu clave de API, elige el modelo, compara precios y estima el coste antes de enviar.
 • Viene desactivado, con consentimiento en cada envío, límites de gasto e historial de consumo.
 • Tareas con visor de pruebas y Biblioteca de resultados con miniaturas, filtros e inserción directa en la línea de tiempo.
 • Pestaña IA del editor con IA remota: el resultado entra solo en la biblioteca del proyecto y en la línea de tiempo.
@@ -104,7 +104,7 @@ Plantillas de exportación listas para redes sociales y plataformas de vídeo
 Proxies para editar vídeo 4K con fluidez
 Interfaz y manual en 12 idiomas
 Guardado automático y recuperación de proyectos
-Centro de IAs remotas y en la nube: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen y Kie.ai (opcional)
+Centro de IAs remotas y en la nube: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen y Kie.ai (opcional)
 Comparador de precios, simulador de costes, límites de gasto, tareas y biblioteca de resultados de las IAs remotas
 Sin cuenta, sin anuncios y sin telemetría; IA local por defecto y nube solo si la activas
 ```

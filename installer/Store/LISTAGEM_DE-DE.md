@@ -45,7 +45,7 @@ LOKALE KÜNSTLICHE INTELLIGENZ
 Optionale Modelle werden nur auf Ihren Wunsch einmalig von den offiziellen Seiten ihrer Autoren heruntergeladen. Danach funktioniert alles offline. Nutzt die Grafikkarte (DirectML), wenn verfügbar.
 
 REMOTE- UND CLOUD-KI (OPTIONAL)
-Verbinden Sie externe KI-Anbieter (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen und Kie.ai) über die Zentrale für Remote- und Cloud-KI und erzeugen Sie mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen oder schreiben Sie Drehbücher. Vergleichen Sie Preise und simulieren Sie die Kosten vor dem Senden, legen Sie Ausgabenlimits fest, verfolgen Sie die Aufgaben, speichern Sie die Ergebnisse in einer Bibliothek mit Miniaturansichten und legen Sie sie direkt aus dem Editor auf die Zeitleiste. Die Funktion ist ausgeschaltet: Ohne Ihre Erlaubnis bei jedem Vorgang wird nichts gesendet, die Schlüssel liegen im Anmeldeinformations-Tresor von Windows, und die Abrechnung erfolgt durch den Anbieter.
+Verbinden Sie externe KI-Anbieter (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen und Kie.ai) über die Zentrale für Remote- und Cloud-KI und erzeugen Sie mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen oder schreiben Sie Drehbücher. Vergleichen Sie Preise und simulieren Sie die Kosten vor dem Senden, legen Sie Ausgabenlimits fest, verfolgen Sie die Aufgaben, speichern Sie die Ergebnisse in einer Bibliothek mit Miniaturansichten und legen Sie sie direkt aus dem Editor auf die Zeitleiste. Die Funktion ist ausgeschaltet: Ohne Ihre Erlaubnis bei jedem Vorgang wird nichts gesendet, die Schlüssel liegen im Anmeldeinformations-Tresor von Windows, und die Abrechnung erfolgt durch den Anbieter.
 
 VIRTUELLER ASSISTENT
 Stellen Sie Fragen zum Programm in Ihrer Sprache (Umschalt+F1). Die Antworten stammen offline aus dem Benutzerhandbuch und nennen den Quellabschnitt.
@@ -68,14 +68,14 @@ Freie Software, lizenziert unter der GNU GPL Version 3 oder höher.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Ein vollständiger Videoeditor mit künstlicher Intelligenz, die auf Ihrem Computer läuft, und, wenn Sie möchten, mit Remote- und Cloud-KIs (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen und Kie.ai) über die KI-Zentrale. Hintergründe entfernen, Untertitel erzeugen, Stimmen isolieren, den Bildschirm aufnehmen und für jede Plattform exportieren. Kein Konto, keine Werbung und keine Telemetrie.
+Ein vollständiger Videoeditor mit künstlicher Intelligenz, die auf Ihrem Computer läuft, und, wenn Sie möchten, mit Remote- und Cloud-KIs (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen und Kie.ai) über die KI-Zentrale. Hintergründe entfernen, Untertitel erzeugen, Stimmen isolieren, den Bildschirm aufnehmen und für jede Plattform exportieren. Kein Konto, keine Werbung und keine Telemetrie.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
 Version 1.5.0
-• Zentrale für Remote- und Cloud-KI: Verbinden Sie externe KI-Anbieter (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen und Kie.ai) mit Ihrem API-Schlüssel, wählen Sie das Modell, vergleichen Sie Preise und schätzen Sie die Kosten vor dem Senden.
+• Zentrale für Remote- und Cloud-KI: Verbinden Sie externe KI-Anbieter (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen und Kie.ai) mit Ihrem API-Schlüssel, wählen Sie das Modell, vergleichen Sie Preise und schätzen Sie die Kosten vor dem Senden.
 • Ausgeschaltet ab Werk, mit Zustimmung bei jedem Senden, Ausgabenlimits und Verbrauchsverlauf.
 • Aufgaben mit Test-Viewer und Ergebnisbibliothek mit Miniaturansichten, Filtern und direktem Einfügen auf die Zeitleiste.
 • KI-Bereich des Editors mit Remote-KI: Das Ergebnis gelangt von selbst in die Projektbibliothek und auf die Zeitleiste.
@@ -103,7 +103,7 @@ Fertige Exportvorlagen für soziale Netzwerke und Videoplattformen
 Proxys für flüssigen 4K-Schnitt
 Oberfläche und Handbuch in 12 Sprachen
 Automatisches Speichern und Projektwiederherstellung
-Zentrale für Remote- und Cloud-KI: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen und Kie.ai (optional)
+Zentrale für Remote- und Cloud-KI: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen und Kie.ai (optional)
 Preisvergleich, Kostensimulator, Ausgabenlimits, Aufgaben und Ergebnisbibliothek der Remote-KIs
 Kein Konto, keine Werbung, keine Telemetrie; standardmäßig lokale KI, Cloud nur auf Ihren Wunsch
 ```

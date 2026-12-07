@@ -74,11 +74,6 @@
       "website": "https://www.magnific.com"
     },
     {
-      "id": "higgsfield",
-      "name": "Higgsfield",
-      "website": "https://higgsfield.ai"
-    },
-    {
       "id": "heygen",
       "name": "HeyGen",
       "website": "https://www.heygen.com"
@@ -143,13 +138,6 @@
       "name": "Magnific",
       "requiresApiBilling": true,
       "documentationUrl": "https://docs.magnific.com"
-    },
-    {
-      "id": "higgsfield",
-      "name": "Higgsfield",
-      "requiresApiBilling": true,
-      "documentationUrl": "https://docs.higgsfield.ai",
-      "privacyUrl": "https://docs.higgsfield.ai/docs/enterprise/data-retention"
     },
     {
       "id": "heygen",
@@ -768,16 +756,6 @@
         "image"
       ],
       "description": "Gera imagens a partir de texto (até 4k)."
-    },
-    {
-      "id": "higgsfield-soul-2",
-      "manufacturerId": "higgsfield",
-      "name": "Higgsfield Soul V2",
-      "version": "2",
-      "categories": [
-        "image"
-      ],
-      "description": "Gera imagens a partir de texto."
     },
     {
       "id": "heygen-avatar-video",
@@ -2136,19 +2114,6 @@
       ],
       "availability": "underEvaluation",
       "documentationUrl": "https://docs.magnific.com/mystic/post-mystic.md",
-      "isEnabled": true
-    },
-    {
-      "id": "higgsfield-soul-2",
-      "modelId": "higgsfield-soul-2",
-      "providerId": "higgsfield",
-      "providerModelId": "higgsfield-ai/soul/v2/standard",
-      "accessType": "officialApi",
-      "endpointIds": [
-        "higgsfield-soul-2-text-to-image"
-      ],
-      "availability": "underEvaluation",
-      "documentationUrl": "https://docs.higgsfield.ai/docs/models/soul-2/generate.md",
       "isEnabled": true
     },
     {
@@ -8057,87 +8022,6 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://docs.magnific.com/mystic/post-mystic.md"
-    },
-    {
-      "id": "higgsfield-soul-2-text-to-image",
-      "providerId": "higgsfield",
-      "modelId": "higgsfield-soul-2",
-      "operation": "createTask",
-      "httpMethod": "POST",
-      "path": "/higgsfield-ai/soul/v2/standard",
-      "auth": "apiKeyHeader",
-      "inputFormat": "application/json",
-      "outputFormat": "application/json",
-      "execution": "asyncPolling",
-      "supportsCancel": false,
-      "supportsCallbacks": false,
-      "supportsTaskQuery": true,
-      "billingUnit": "job",
-      "capabilities": [
-        {
-          "capabilityId": "text-to-image",
-          "availability": "underEvaluation"
-        }
-      ],
-      "parameters": [
-        {
-          "name": "prompt",
-          "type": "text",
-          "required": true,
-          "help": "Descreva o que você quer gerar. Quanto mais específico (assunto, cenário, estilo, iluminação), melhor tende a ser o resultado."
-        },
-        {
-          "name": "aspect_ratio",
-          "type": "choice",
-          "choices": [
-            "1:1",
-            "16:9",
-            "9:16",
-            "4:3",
-            "3:4",
-            "3:2",
-            "2:3"
-          ],
-          "default": "1:1",
-          "help": "Proporção da imagem."
-        },
-        {
-          "name": "resolution",
-          "type": "choice",
-          "choices": [
-            "720p",
-            "1080p"
-          ],
-          "default": "720p",
-          "help": "Resolução da imagem. Resolução maior pode custar mais."
-        },
-        {
-          "name": "enhance_prompt",
-          "type": "boolean",
-          "default": "false",
-          "help": "Deixa o provedor melhorar o texto do prompt antes de gerar."
-        },
-        {
-          "name": "batch_size",
-          "type": "choice",
-          "choices": [
-            "1",
-            "4"
-          ],
-          "default": "1",
-          "help": "Quantas imagens gerar de uma vez (1 ou 4). Cada imagem é cobrada; só a primeira é baixada."
-        },
-        {
-          "name": "seed",
-          "type": "integer",
-          "min": 1,
-          "max": 1000000,
-          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado. Em branco, o resultado é aleatório."
-        }
-      ],
-      "validatedAt": null,
-      "status": "underEvaluation",
-      "documentationUrl": "https://docs.higgsfield.ai/docs/models/soul-2/generate.md"
     },
     {
       "id": "heygen-avatar-video",

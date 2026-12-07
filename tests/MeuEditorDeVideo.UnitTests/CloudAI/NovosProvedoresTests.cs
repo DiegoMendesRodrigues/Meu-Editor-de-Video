@@ -8,7 +8,7 @@ using MeuEditorDeVideo.Core.AI.Cloud;
 
 namespace MeuEditorDeVideo.UnitTests.CloudAI;
 
-/// <summary>Adaptadores do Magnific, da Higgsfield e da HeyGen, com o catálogo-base real e HTTP simulado (nenhuma rede, nenhuma chave real).</summary>
+/// <summary>Adaptadores do Magnific e da HeyGen, com o catálogo-base real e HTTP simulado (nenhuma rede, nenhuma chave real).</summary>
 public sealed class NovosProvedoresTests : IDisposable
 {
     private const string Uuid = "0b1c2d3e-4f50-6789-abcd-ef0123456789";
@@ -31,7 +31,6 @@ public sealed class NovosProvedoresTests : IDisposable
     }
 
     private MagnificProvider Magnific(FakeHandler h, string? key = "mg-SEGREDO-1") => Own(new MagnificProvider(new FakeSecrets(key), _catalog, h));
-    private HiggsfieldProvider Higgsfield(FakeHandler h, string? key = "hfid-123:hfsecret-456") => Own(new HiggsfieldProvider(new FakeSecrets(key), _catalog, h));
     private HeyGenProvider HeyGen(FakeHandler h, string? key = "hg-SEGREDO-1") => Own(new HeyGenProvider(new FakeSecrets(key), _catalog, h));
 
     private static AiJobRequest Request(string provider, string endpoint, string model, string capability, Dictionary<string, string> parameters,
@@ -47,9 +46,9 @@ public sealed class NovosProvedoresTests : IDisposable
     };
 
     [Fact]
-    public void Catalogo_traz_os_tres_provedores_validos_sem_endpoint_validado_nem_preco_inventado()
+    public void Catalogo_traz_os_dois_provedores_validos_sem_endpoint_validado_nem_preco_inventado()
     {
-        foreach (var id in new[] { "magnific", "higgsfield", "heygen" })
+        foreach (var id in new[] { "magnific", "heygen" })
         {
             Assert.Contains(_catalog.Current.Providers, p => p.Id == id);
             var accesses = _catalog.Current.Accesses.Where(a => a.ProviderId == id).ToList();
@@ -142,98 +141,6 @@ public sealed class NovosProvedoresTests : IDisposable
         Assert.Empty(none.Requests);
     }
 
-    // ---- Higgsfield ----------------------------------------------------------------------------------------------------
-
-    [Fact]
-    public async Task Higgsfield_envia_ao_caminho_do_modelo_com_chave_id_segredo_idempotencia_e_batch_numerico()
-    {
-        var handler = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"status":"queued","request_id":"{{{Uuid}}}","status_url":"https://api.higgsfield.ai/requests/{{{Uuid}}}/status"}"""));
-        var result = await Higgsfield(handler).SubmitAsync(Request("higgsfield", "higgsfield-soul-2-text-to-image", "higgsfield-ai/soul/v2/standard", "text-to-image",
-            new() { ["prompt"] = "farol", ["batch_size"] = "4", ["enhance_prompt"] = "true", ["seed"] = "7" }), default);
-
-        Assert.True(result.Accepted);
-        Assert.Equal(Uuid, result.ProviderTaskId);
-        var req = Assert.Single(handler.Requests);
-        Assert.Equal("api.higgsfield.ai", req.Uri.Host);
-        Assert.Equal("/higgsfield-ai/soul/v2/standard", req.Uri.AbsolutePath);
-        Assert.Equal("", req.Uri.Query); // sem hf_webhook
-        Assert.Equal("Key hfid-123:hfsecret-456", req.Header("Authorization"));
-        Assert.Equal("11111111222233334444555555555555", req.Header("Idempotency-Key"));
-        using var body = JsonDocument.Parse(req.Body!);
-        Assert.Equal(4, body.RootElement.GetProperty("batch_size").GetInt32());
-        Assert.True(body.RootElement.GetProperty("enhance_prompt").GetBoolean());
-        Assert.Equal(7, body.RootElement.GetProperty("seed").GetInt32());
-    }
-
-    [Fact]
-    public async Task Higgsfield_chave_sem_o_formato_id_segredo_e_recusada_antes_de_sair()
-    {
-        var handler = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
-        var result = await Higgsfield(handler, "so-um-token").SubmitAsync(Request("higgsfield", "higgsfield-soul-2-text-to-image", "higgsfield-ai/soul/v2/standard",
-            "text-to-image", new() { ["prompt"] = "farol" }), default);
-        Assert.False(result.Accepted);
-        Assert.Equal(CloudErrorCodes.Unauthorized, result.SafeErrorCode);
-        Assert.Empty(handler.Requests);
-    }
-
-    [Theory]
-    [InlineData("queued", AiJobStatus.Queued)]
-    [InlineData("in_progress", AiJobStatus.Running)]
-    [InlineData("completed", AiJobStatus.Completed)]
-    [InlineData("canceled", AiJobStatus.Cancelled)]
-    [InlineData("failed", AiJobStatus.Failed)]
-    [InlineData("nsfw", AiJobStatus.Failed)]
-    public async Task Higgsfield_mapeia_os_estados_da_consulta(string status, AiJobStatus expected)
-    {
-        var handler = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"status":"{{{status}}}","request_id":"{{{Uuid}}}"}"""));
-        var snapshot = await Higgsfield(handler).GetJobAsync(Uuid, default);
-        Assert.Equal(expected, snapshot.Status);
-        Assert.Equal("/requests/" + Uuid + "/status", handler.Requests[0].Uri.AbsolutePath);
-        if (status == "nsfw") Assert.Equal(CloudErrorCodes.Refused, snapshot.SafeErrorCode);
-    }
-
-    [Theory]
-    [InlineData(202, true)]
-    [InlineData(400, false)]
-    public async Task Higgsfield_cancelamento_so_vale_com_202(int status, bool confirmed)
-    {
-        var handler = new FakeHandler(_ => FakeHandler.Json(status, "{}"));
-        var result = await Higgsfield(handler).CancelAsync(Uuid, default);
-        Assert.Equal(confirmed, result.Confirmed);
-        Assert.Equal(HttpMethod.Post, handler.Requests[0].Method);
-        Assert.Equal("/requests/" + Uuid + "/cancel", handler.Requests[0].Uri.AbsolutePath);
-    }
-
-    [Fact]
-    public async Task Higgsfield_403_e_saldo_insuficiente_e_o_download_fica_recusado_ate_conhecer_o_host_de_resultado()
-    {
-        var billing = new FakeHandler(_ => FakeHandler.Json(403, """{"detail":"insufficient balance"}"""));
-        var rejected = await Higgsfield(billing).SubmitAsync(Request("higgsfield", "higgsfield-soul-2-text-to-image", "higgsfield-ai/soul/v2/standard",
-            "text-to-image", new() { ["prompt"] = "farol" }), default);
-        Assert.Equal(CloudErrorCodes.Billing, rejected.SafeErrorCode);
-
-        // A documentação não informa o host das URLs de resultado: a lista permitida está vazia (falha segura).
-        var done = new FakeHandler(_ => FakeHandler.Json(200, """{"status":"completed","images":[{"url":"https://cdn.exemplo.invalid/a.png"}]}"""));
-        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => Higgsfield(done).DownloadResultAsync(Uuid, _paths.Root, default));
-        Assert.Equal(CloudErrorCodes.HostNotAllowed, ex.Code);
-    }
-
-    [Fact]
-    public async Task Higgsfield_recusa_arquivo_de_entrada_e_validacao_de_conexao_usa_leitura_autenticada()
-    {
-        var asset = new AiInputAsset("image", "a.png", "image/png", 4, () => new MemoryStream([1, 2, 3, 4]));
-        var none = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
-        var result = await Higgsfield(none).SubmitAsync(Request("higgsfield", "higgsfield-soul-2-text-to-image", "higgsfield-ai/soul/v2/standard", "text-to-image",
-            new() { ["prompt"] = "farol" }, [asset]), default);
-        Assert.False(result.Accepted);
-        Assert.Empty(none.Requests);
-
-        var ok = new FakeHandler(_ => FakeHandler.Json(200, "[]"));
-        var conn = await Higgsfield(ok).ValidateConnectionAsync(default);
-        Assert.Equal(ProviderConnectionStatus.Connected, conn.Status);
-        Assert.Equal("/v1/text2image/soul-styles/v2", ok.Requests[0].Uri.AbsolutePath);
-    }
-
     // ---- HeyGen --------------------------------------------------------------------------------------------------------
 
     [Fact]
@@ -301,6 +208,17 @@ public sealed class NovosProvedoresTests : IDisposable
         var ex = await Assert.ThrowsAsync<CloudProviderException>(() => HeyGen(other).DownloadResultAsync("vid_abc123", _paths.Root, default));
         Assert.Equal(CloudErrorCodes.HostNotAllowed, ex.Code);
     }
+
+    [Theory]
+    [InlineData("resource2.heygen.ai", true)]
+    [InlineData("qualquer-outro.heygen.ai", true)]
+    [InlineData("a.b.heygen.ai", true)]
+    [InlineData("heygen.ai", false)]
+    [InlineData("xheygen.ai", false)]
+    [InlineData("heygen.ai.exemplo.invalid", false)]
+    [InlineData("heygen.com", false)]
+    public void HeyGen_libera_o_dominio_heygen_ai_e_so_os_subdominios(string host, bool expected) =>
+        Assert.Equal(expected, CloudHttpClient.HostAllowed(HeyGenProvider.AllowedDownloadHosts, host));
 
     [Theory]
     [InlineData("""{"data":{"billing_type":"wallet","wallet":{"remaining_balance":12.5,"currency":"usd"}}}""", 12.5, "USD")]

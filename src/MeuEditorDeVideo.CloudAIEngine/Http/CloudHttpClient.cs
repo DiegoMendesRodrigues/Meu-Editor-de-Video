@@ -100,6 +100,16 @@ internal sealed class CloudHttpClient : IDisposable
         }
     }
 
+    /// <summary>Host permitido: igual a um item da lista ou, para um item "*.dominio", qualquer subdomínio dele (nunca o próprio domínio nem um nome que só termine igual, como "xdominio").</summary>
+    public static bool HostAllowed(IReadOnlySet<string> allowedHosts, string host)
+    {
+        if (allowedHosts.Contains(host)) return true;
+        foreach (var item in allowedHosts)
+            if (item.StartsWith("*.", StringComparison.Ordinal) && host.Length > item.Length - 1 && host.EndsWith(item.AsSpan(1), StringComparison.OrdinalIgnoreCase))
+                return true;
+        return false;
+    }
+
     /// <summary>
     /// Baixa um resultado para um arquivo. Só HTTPS e só hosts da lista fixa do adaptador; sem credencial; limite de tamanho;
     /// o arquivo só passa a existir com o nome final quando o corpo veio inteiro (conferido pelo Content-Length, quando houver).
@@ -107,7 +117,7 @@ internal sealed class CloudHttpClient : IDisposable
     public static async Task<long> DownloadAsync(HttpMessageHandler? handler, Uri url, IReadOnlySet<string> allowedHosts, string destinationFile,
         long maxBytes, CloudHttpOptions options, CancellationToken cancellationToken)
     {
-        if (url.Scheme != Uri.UriSchemeHttps || !allowedHosts.Contains(url.Host) || !url.IsDefaultPort)
+        if (url.Scheme != Uri.UriSchemeHttps || !HostAllowed(allowedHosts, url.Host) || !url.IsDefaultPort)
             throw new CloudProviderException(CloudErrorCodes.HostNotAllowed, "O endereço do resultado não está entre os hosts permitidos do provedor.");
         using var http = new HttpClient(handler ?? new SocketsHttpHandler { AllowAutoRedirect = false, UseCookies = false, ConnectTimeout = options.ConnectTimeout },
             disposeHandler: handler is null) { Timeout = Timeout.InfiniteTimeSpan };

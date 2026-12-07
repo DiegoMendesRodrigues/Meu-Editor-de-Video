@@ -45,7 +45,7 @@ LOCAL ARTIFICIAL INTELLIGENCE
 Optional models are downloaded once, from their authors' official sites, only when you ask. After that, everything works offline. Uses your graphics card (DirectML) when available.
 
 REMOTE AND CLOUD AI (OPTIONAL)
-Connect external AI providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen and Kie.ai) through the Remote and Cloud AI Center and generate images, video and voice or write scripts with your own API key. Compare prices and simulate the cost before sending, set spending limits, track tasks, keep the results in a library with thumbnails and place them on the timeline, right from the editor. It comes turned off: nothing is sent without your authorization for each operation, keys stay in the Windows credential vault and billing is handled by the provider.
+Connect external AI providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen and Kie.ai) through the Remote and Cloud AI Center and generate images, video and voice or write scripts with your own API key. Compare prices and simulate the cost before sending, set spending limits, track tasks, keep the results in a library with thumbnails and place them on the timeline, right from the editor. It comes turned off: nothing is sent without your authorization for each operation, keys stay in the Windows credential vault and billing is handled by the provider.
 
 VIRTUAL ASSISTANT
 Ask questions about the program in your language (Shift+F1). Answers come from the user manual, offline, and point to the source section.
@@ -68,14 +68,14 @@ Free software, licensed under the GNU GPL version 3 or later.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-A complete video editor, with artificial intelligence that runs on your computer and, if you want, remote and cloud AIs (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen and Kie.ai) through the AI Center. Remove backgrounds, generate captions, isolate voices, record your screen and export for any platform. No account, no ads and no telemetry.
+A complete video editor, with artificial intelligence that runs on your computer and, if you want, remote and cloud AIs (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen and Kie.ai) through the AI Center. Remove backgrounds, generate captions, isolate voices, record your screen and export for any platform. No account, no ads and no telemetry.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
 Version 1.5.0
-• Remote and Cloud AI Center: connect external AI providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen and Kie.ai) with your API key, choose the model, compare prices and estimate the cost before sending.
+• Remote and Cloud AI Center: connect external AI providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen and Kie.ai) with your API key, choose the model, compare prices and estimate the cost before sending.
 • Comes turned off, with consent for every submission, spending limits and a usage history.
 • Tasks with a test viewer and a results Library with thumbnails, filters and direct insertion on the timeline.
 • AI tab in the editor with remote AI: the result goes straight into the project library and onto the timeline.
@@ -103,7 +103,7 @@ Ready-made export templates for social networks and video platforms
 Proxies for smooth 4K editing
 Interface and manual in 12 languages
 Autosave and project recovery
-Remote and Cloud AI Center: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen and Kie.ai (optional)
+Remote and Cloud AI Center: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen and Kie.ai (optional)
 Price comparator, cost simulator, spending limits, tasks and results library for the remote AIs
 No account, no ads and no telemetry; local AI by default and cloud only if you turn it on
 ```

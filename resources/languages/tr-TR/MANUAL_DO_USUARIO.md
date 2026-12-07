@@ -6,7 +6,7 @@ Kalın yazılan metinler menü, düğme ve seçenek adlarıdır. › simgesi men
 
 ## 1.5.0 ve 1.4.1 sürümlerinin yenilikleri
 
-**Sürüm 1.5.0 (7 Aralık 2026): uzak ve bulut YZ'ler.** En büyük yenilik, düzenleyiciyi harici yapay zekâ sağlayıcılarına (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen ve Kie.ai) bağlayan **Uzak ve Bulut Yapay Zeka Merkezi**'dir. Kendi API anahtarınızla görüntü, video ve ses üretebilir, metin yazdırabilirsiniz. Kapalı gelir ve her gönderimde izniniz olmadan bilgisayarınızdan hiçbir şey çıkmaz. Ayrıntılar için **Yapay zekâ** bölümündeki **Uzak ve Bulut Yapay Zeka Merkezi** başlığına bakın.
+**Sürüm 1.5.0 (7 Aralık 2026): uzak ve bulut YZ'ler.** En büyük yenilik, düzenleyiciyi harici yapay zekâ sağlayıcılarına (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen ve Kie.ai) bağlayan **Uzak ve Bulut Yapay Zeka Merkezi**'dir. Kendi API anahtarınızla görüntü, video ve ses üretebilir, metin yazdırabilirsiniz. Kapalı gelir ve her gönderimde izniniz olmadan bilgisayarınızdan hiçbir şey çıkmaz. Ayrıntılar için **Yapay zekâ** bölümündeki **Uzak ve Bulut Yapay Zeka Merkezi** başlığına bakın.
 
 - **Genel bakış, Sağlayıcılar ve Model kataloğu:** her sağlayıcının anahtarını kaydedin, bakiyeyi görün ve modelleri sağlayıcıya, içerik türüne ve modelin ne yaptığına göre filtreleyin.
 - **Fiyat karşılaştırıcısı ve Maliyet simülatörü:** bir şey göndermeden önce maliyeti tahmin edin.
@@ -586,7 +586,7 @@ Bu kılavuza dayanarak programla ve video düzenlemeyle ilgili soruları, progra
 
 Merkez'in üstte sekmeler halinde dokuz bölümü vardır: **Genel bakış**, **Kütüphane**, **Sağlayıcılar**, **Model kataloğu**, **Karşılaştırıcı**, **Maliyet simülatörü**, **Tüketim geçmişi**, **Görevler** ve **YZ ayarları**. **Düzenleyiciye dön** düğmesi düzenleme penceresine geri götürür. Sonraki alt bölümler her parçayı açıklar; eksiksiz bir örneğin adım adım anlatımı için **Örnek: uzak YZ ile video ve görüntü** başlığına bakın.
 
-- **Bulut nedir.** OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Magnific, Higgsfield, HeyGen, Kie.ai ve ElevenLabs gibi sağlayıcılar görüntü, video ve ses üreten ya da metin yazan modeller sunar. Bunları kullanmak için **sağlayıcının kendisinin** API hesabı gerekir ve ücretlendirme ayrıdır: ChatGPT Plus veya Claude Pro gibi tüketici uygulaması abonelikleri API erişimi sağlamaz.
+- **Bulut nedir.** OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Magnific, HeyGen, Kie.ai ve ElevenLabs gibi sağlayıcılar görüntü, video ve ses üreten ya da metin yazan modeller sunar. Bunları kullanmak için **sağlayıcının kendisinin** API hesabı gerekir ve ücretlendirme ayrıdır: ChatGPT Plus veya Claude Pro gibi tüketici uygulaması abonelikleri API erişimi sağlamaz.
 - **Genel bakış.** Bulutun açık mı kapalı mı olduğunu (**Bulutu aç veya kapat**), kaç sağlayıcının bağlı ve kaç erişimin hazır olduğunu, ayın harcamasını sınıra göre ve **Hızlı eylemler**'i gösterir: **Video oluştur**, **Görüntü oluştur**, **Senaryo oluştur** ve **Seslendirme (TTS)**. Üstteki bilgi kutusu **✕** ile kapanır ve bir daha görünmez. Hiçbir API anahtarı girilmediği sürece hızlı eylemler, **Karşılaştırıcı** ve **Maliyet simülatörü** devre dışı kalır ("Etkinleştirilmiş sağlayıcı yok" ipucu bunu açıklar).
 - **Kapatma.** Her şeyi engellemek için genel anahtarı kapatın ya da bir sağlayıcıyı devre dışı bırakın. Yerel geçmişi silmek, sağlayıcının sakladıklarını silmez: sağlayıcının politikasına bakın.
 

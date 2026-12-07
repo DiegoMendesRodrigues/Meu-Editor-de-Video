@@ -47,7 +47,7 @@ privacidade dos próprios sites. Depois de instalados, os modelos funcionam sem 
 ## IA na nuvem (opcional)
 
 A **Central de IA** (Ferramentas › Central de IA) permite usar modelos de provedores externos — hoje OpenAI, Anthropic,
-fal.ai, Runware, WaveSpeedAI, Magnific, Higgsfield, HeyGen, Kie.ai e ElevenLabs, e outros que forem acrescentados ao catálogo — para gerar imagem, vídeo,
+fal.ai, Runware, WaveSpeedAI, Magnific, HeyGen, Kie.ai e ElevenLabs, e outros que forem acrescentados ao catálogo — para gerar imagem, vídeo,
 voz e texto. Esse recurso é diferente de todo o resto do aplicativo, porque **dados saem do seu computador**.
 
 **O que garantimos:**

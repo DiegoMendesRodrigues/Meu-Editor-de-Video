@@ -35,7 +35,7 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
 
     public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
-        "resource2.heygen.ai", "files.heygen.ai",
+        "*.heygen.ai", // o domínio inteiro (a documentação cita resource2.heygen.ai e files.heygen.ai)
     };
 
     private static readonly HashSet<string> AllowedFields = new(StringComparer.Ordinal)

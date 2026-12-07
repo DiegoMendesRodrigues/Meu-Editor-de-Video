@@ -7,7 +7,7 @@ using MeuEditorDeVideo.Core.AI.Cloud;
 
 namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 
-/// <summary>Peças comuns dos adaptadores de respostas JSON (Magnific, Higgsfield, HeyGen): leitura segura, erros e download.</summary>
+/// <summary>Peças comuns dos adaptadores de respostas JSON (Magnific, HeyGen): leitura segura, erros e download.</summary>
 internal static class ProviderJson
 {
     /// <summary>Permite compartilhar um mesmo handler (testes) entre clientes sem que o primeiro Dispose o feche.</summary>

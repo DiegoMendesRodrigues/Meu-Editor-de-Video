@@ -6,7 +6,7 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 
 ## Novidades das versões 1.5.0 e 1.4.1
 
-**Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que liga o editor a fornecedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Vem desligada, e nada sai do seu computador sem a sua autorização em cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na secção **Inteligência artificial**.
+**Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que liga o editor a fornecedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Vem desligada, e nada sai do seu computador sem a sua autorização em cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na secção **Inteligência artificial**.
 
 - **Visão geral, Fornecedores e Catálogo de modelos:** registe a chave de cada fornecedor, veja o saldo e filtre os modelos por fornecedor, tipo de conteúdo e aquilo que o modelo faz.
 - **Comparador de preços e Simulador de custos:** estime o custo antes de enviar seja o que for.
@@ -586,7 +586,7 @@ A **Central de IA** reúne, num só lugar, a IA que é executada no seu computad
 
 A Central tem nove secções, em separadores no topo: **Visão geral**, **Biblioteca**, **Fornecedores**, **Catálogo de modelos**, **Comparador**, **Simulador de custos**, **Histórico de consumo**, **Tarefas** e **Definições de IA**. O botão **Voltar ao editor** regressa à janela de edição. As subsecções seguintes explicam cada parte; para o passo a passo de um exemplo completo, veja **Exemplo: vídeo e imagem com IA remota**.
 
-- **O que é a nuvem.** Fornecedores como OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Magnific, Higgsfield, HeyGen, Kie.ai e ElevenLabs oferecem modelos que geram imagem, vídeo e voz ou escrevem textos. Para os utilizar, precisa de uma conta de API **do próprio fornecedor**, com cobrança separada: as subscrições de aplicações de consumo (como ChatGPT Plus ou Claude Pro) não dão acesso às APIs.
+- **O que é a nuvem.** Fornecedores como OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Magnific, HeyGen, Kie.ai e ElevenLabs oferecem modelos que geram imagem, vídeo e voz ou escrevem textos. Para os utilizar, precisa de uma conta de API **do próprio fornecedor**, com cobrança separada: as subscrições de aplicações de consumo (como ChatGPT Plus ou Claude Pro) não dão acesso às APIs.
 - **Visão geral.** Mostra se a nuvem está ligada ou desligada (**Ligar ou desligar a nuvem**), quantos fornecedores estão ligados e quantos acessos estão prontos, a despesa do mês em relação ao limite e as **Ações rápidas**: **Criar vídeo**, **Criar imagem**, **Criar guião** e **Narração (TTS)**. A caixa de informação do topo fecha-se com o **✕** e não volta a aparecer. Enquanto nenhuma chave de API tiver sido introduzida, as ações rápidas, o **Comparador** e o **Simulador de custos** ficam desativados (a dica "Nenhum fornecedor ativado" explica porquê).
 - **Desligar.** Desligue a chave geral para bloquear tudo, ou desative um fornecedor. Apagar o histórico local não apaga o que o fornecedor tenha guardado: consulte a política dele.
 

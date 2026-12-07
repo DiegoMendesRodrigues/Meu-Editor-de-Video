@@ -6,7 +6,7 @@ Tekst i **fed** er navne på menuer, knapper og valgmuligheder. Symbolet › ads
 
 ## Nyheder i version 1.5.0 og 1.4.1
 
-**Version 1.5.0 (7. december 2026): fjern-AI og AI i skyen.** Den store nyhed er **Central for fjern- og cloud-AI**, som forbinder editoren med eksterne udbydere af kunstig intelligens (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen og Kie.ai), så du kan generere billeder, video og stemme og skrive tekster med din egen API-nøgle. Den er slået fra som standard, og intet forlader din computer uden din tilladelse ved hver afsendelse. Se detaljerne i **Central for fjern- og cloud-AI** i afsnittet **Kunstig intelligens**.
+**Version 1.5.0 (7. december 2026): fjern-AI og AI i skyen.** Den store nyhed er **Central for fjern- og cloud-AI**, som forbinder editoren med eksterne udbydere af kunstig intelligens (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen og Kie.ai), så du kan generere billeder, video og stemme og skrive tekster med din egen API-nøgle. Den er slået fra som standard, og intet forlader din computer uden din tilladelse ved hver afsendelse. Se detaljerne i **Central for fjern- og cloud-AI** i afsnittet **Kunstig intelligens**.
 
 - **Overblik, Udbydere og Modelkatalog:** registrér nøglen for hver udbyder, se saldoen, og filtrér modellerne efter udbyder, type indhold og det, modellen gør.
 - **Prissammenligner og Omkostningssimulator:** estimér omkostningen, før du sender noget.
@@ -586,7 +586,7 @@ Besvarer spørgsmål om programmet og om videoredigering ud fra denne manual, p�
 
 Centralen har ni sektioner i faner øverst: **Overblik**, **Bibliotek**, **Udbydere**, **Modelkatalog**, **Sammenligner**, **Omkostningssimulator**, **Forbrugshistorik**, **Opgaver** og **AI-indstillinger**. Knappen **Tilbage til editoren** fører tilbage til redigeringsvinduet. De næste underafsnit forklarer hver del; en komplet trin-for-trin-gennemgang finder du i **Eksempel: video og billede med fjern-AI**.
 
-- **Hvad skyen er.** Udbydere som OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Magnific, Higgsfield, HeyGen, Kie.ai og ElevenLabs tilbyder modeller, der genererer billeder, video og stemme eller skriver tekster. For at bruge dem skal du have en API-konto **hos udbyderen selv**, med separat betaling: abonnementer til forbrugerapps (som ChatGPT Plus eller Claude Pro) giver ikke adgang til API'erne.
+- **Hvad skyen er.** Udbydere som OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Magnific, HeyGen, Kie.ai og ElevenLabs tilbyder modeller, der genererer billeder, video og stemme eller skriver tekster. For at bruge dem skal du have en API-konto **hos udbyderen selv**, med separat betaling: abonnementer til forbrugerapps (som ChatGPT Plus eller Claude Pro) giver ikke adgang til API'erne.
 - **Overblik.** Viser, om skyen er slået til eller fra (**Slå skyen til eller fra**), hvor mange udbydere der er forbundet, og hvor mange adgange der er klar, månedens forbrug i forhold til grænsen og **Hurtighandlinger**: **Opret video**, **Opret billede**, **Opret manuskript** og **Voice-over (TTS)**. Infofeltet øverst lukkes med **✕** og vises ikke igen. Så længe der ikke er angivet nogen API-nøgle, er hurtighandlingerne, **Sammenligner** og **Omkostningssimulator** deaktiveret (tippet "Ingen udbyder aktiveret" forklarer det).
 - **Slå fra.** Slå den generelle nøgle fra for at blokere alt, eller deaktivér en udbyder. Sletning af den lokale historik sletter ikke det, udbyderen eventuelt har gemt: se dennes politik.
 
