@@ -634,7 +634,7 @@ public sealed class CentralDeIaServico
             {
                 var existing = Path.Combine(folder, known);
                 if (!File.Exists(existing)) continue;
-                GeneratedMediaValidator.Validate(new ProviderResult(existing, null, 0), folder);
+                GeneratedMediaValidator.ValidateAny(new ProviderResult(existing, null, 0), folder);
                 return (existing, folder);
             }
         }
@@ -643,19 +643,19 @@ public sealed class CentralDeIaServico
         if (_fonte.Providers.Find(job.ProviderId!) is not { } adapter) throw new InvalidOperationException("Este provedor ainda não pode entregar resultados.");
         Directory.CreateDirectory(temp);
         var result = await adapter.DownloadResultAsync(job.ProviderTaskId!, temp, ct);
-        var (full, kind) = GeneratedMediaValidator.Validate(result, temp);
+        var (full, kind) = GeneratedMediaValidator.ValidateAny(result, temp);
         if (_library is null)
         {
-            _manager.SetResultFile(job.Id, Path.GetFileName(full), kind.ToString());
+            _manager.SetResultFile(job.Id, Path.GetFileName(full), kind);
             Sync();
             return (full, temp);
         }
         var model = Catalog.Models.FirstOrDefault(m => m.Id == job.ModelId)?.Name ?? job.ModelId;
-        var entry = _library.Add(full, kind.ToString(), DateTimeOffset.Now, job.ProviderId ?? "", providerName, job.ModelId, model, job.Id, job.CapabilityId, job.EndpointId);
+        var entry = _library.Add(full, kind, DateTimeOffset.Now, job.ProviderId ?? "", providerName, job.ModelId, model, job.Id, job.CapabilityId, job.EndpointId);
         try { if (Directory.Exists(temp) && !Directory.EnumerateFileSystemEntries(temp).Any()) Directory.Delete(temp); }
         catch (IOException) { /* pasta vazia sobrando: inofensiva */ }
         var path = _library.FullPath(entry);
-        _manager.SetResultFile(job.Id, Path.GetFileName(path), kind.ToString());
+        _manager.SetResultFile(job.Id, Path.GetFileName(path), kind);
         Sync();
         return (path, Path.GetDirectoryName(path)!);
     }
@@ -704,6 +704,9 @@ public sealed class CentralDeIaServico
     private static bool IsResultError(Exception ex) =>
         ex is GeneratedMediaRejectedException or CloudCallFailedException or IOException or UnauthorizedAccessException or InvalidOperationException;
 
+    /// <summary>Resultado de texto não é mídia: não entra na biblioteca do projeto nem na linha do tempo (aparece no visualizador).</summary>
+    private const string TextNotMedia = "Este resultado é um texto: veja-o no visualizador (\"Inserir na linha de tarefas\"). Texto não entra na linha do tempo.";
+
     private AiJobRecord? CompletedJob(Guid jobId) =>
         _manager.Jobs.FirstOrDefault(j => j.Id == jobId) is { Status: AiJobStatus.Completed, ProviderTaskId: not null, ProviderId: not null } job ? job : null;
 
@@ -718,6 +721,7 @@ public sealed class CentralDeIaServico
         try
         {
             var (path, folder) = await EnsureResultFileAsync(job, ct);
+            if (GeneratedMediaValidator.IsText(path)) return TextNotMedia;
             var asset = await _importer.ImportAsync(job, new ProviderResult(path, null, new FileInfo(path).Length), folder, prompt: null, ct);
             _manager.SetResult(job.Id, asset.Id);
             Sync();
@@ -735,6 +739,7 @@ public sealed class CentralDeIaServico
         var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
         if (job is null) return "A tarefa ainda não foi concluída.";
         if (!CanInsert) return "Abra um projeto no editor para inserir na linha do tempo.";
+        if (job.ResultMediaKind == GeneratedMediaValidator.TextKind) return TextNotMedia;
         if (job.ResultAssetId is null)
         {
             var imported = await ImportResultAsync(jobId, ct);
@@ -755,6 +760,7 @@ public sealed class CentralDeIaServico
         try
         {
             var (path, folder) = await EnsureResultFileAsync(job, ct);
+            if (GeneratedMediaValidator.IsText(path)) return viewer.ShowText(path);
             return await viewer.AddAsync(job, path, folder, ct);
         }
         catch (Exception ex) when (IsResultError(ex))
@@ -819,6 +825,7 @@ public sealed class CentralDeIaServico
         try
         {
             var path = _library.FullPath(entry);
+            if (GeneratedMediaValidator.IsText(path)) return viewer.ShowText(path);
             return await viewer.AddAsync(JobOf(entry), path, Path.GetDirectoryName(path)!, ct);
         }
         catch (Exception ex) when (ex is GeneratedMediaRejectedException or IOException or UnauthorizedAccessException or InvalidOperationException)
@@ -834,6 +841,7 @@ public sealed class CentralDeIaServico
         try
         {
             var path = _library.FullPath(entry);
+            if (GeneratedMediaValidator.IsText(path)) return TextNotMedia;
             var folder = Path.GetDirectoryName(path)!;
             var asset = session.Project.Media.FirstOrDefault(m => string.Equals(m.OriginalPath, path, StringComparison.OrdinalIgnoreCase))
                 ?? await _importer.ImportAsync(JobOf(entry), new ProviderResult(path, null, new FileInfo(path).Length), folder, prompt: null, ct);
@@ -910,7 +918,7 @@ public sealed class CentralDeIaServico
     }
 
     /// <summary>Nome do tipo do arquivo gerado, no idioma da interface (vazio quando ainda não foi baixado).</summary>
-    public static string FileKindName(string? mediaKind) => Enum.TryParse<MediaKind>(mediaKind, out var kind)
+    public static string FileKindName(string? mediaKind) => mediaKind == GeneratedMediaValidator.TextKind ? Translator.T("Texto") : Enum.TryParse<MediaKind>(mediaKind, out var kind)
         ? kind switch
         {
             MediaKind.Video => Translator.T("Vídeo"),

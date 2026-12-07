@@ -419,6 +419,17 @@
                                 <TextBlock Text="Insira um arquivo na linha de tarefas para ver e ouvir" Classes="med-muted" TextWrapping="Wrap" TextAlignment="Center"
                                            HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12" IsHitTestVisible="False"
                                            IsVisible="{Binding !Preview.HasContent}" />
+                                <!-- Resultado de texto (roteiro, legenda…): ocupa o lugar do monitor -->
+                                <Border Background="{DynamicResource Med.Panel}" IsVisible="{Binding HasText}" Padding="8">
+                                    <Grid RowDefinitions="*,Auto" RowSpacing="6">
+                                        <TextBox Grid.Row="0" Text="{Binding Text, Mode=OneWay}" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                                                 AutomationProperties.Name="Texto do resultado" />
+                                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right">
+                                            <Button x:Name="CopiarTexto" Content="Copiar" Padding="10,1" MinHeight="26" AutomationProperties.Name="Copiar o texto do resultado" />
+                                            <Button Content="Fechar texto" Padding="10,1" MinHeight="26" Command="{Binding CloseTextCommand}" AutomationProperties.Name="Fechar o texto e voltar ao monitor" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
                             </Grid>
                         </Border>
                         <Grid Grid.Row="2" Margin="0,6,0,0" ColumnDefinitions="*,Auto">

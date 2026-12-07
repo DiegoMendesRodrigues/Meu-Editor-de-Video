@@ -137,6 +137,35 @@ public sealed class CloudMediaTests : IDisposable
         Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.Validate(new ProviderResult(Path.Combine(_root, "naoexiste.png"), null, 0), _root));
     }
 
+    [Fact]
+    public void Resultado_de_texto_valido_e_aceito_e_lido()
+    {
+        var path = Write("claude-msg_1.txt", new System.Text.UTF8Encoding(false).GetBytes("Bom dia, Helena.\n— Bom dia, Miguel."));
+        var (full, kind) = GeneratedMediaValidator.ValidateAny(new ProviderResult(path, "text/plain; charset=utf-8", 0), _root);
+        Assert.Equal(Path.GetFullPath(path), full);
+        Assert.Equal(GeneratedMediaValidator.TextKind, kind);
+        Assert.Contains("Miguel", GeneratedMediaValidator.ReadText(full));
+        // mídia continua pelo mesmo caminho, com o nome do tipo
+        Assert.Equal("Image", GeneratedMediaValidator.ValidateAny(new ProviderResult(Write("a.png", Png), "image/png", 0), _root).Kind);
+        // Validate (só mídia) segue recusando .txt
+        Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.Validate(new ProviderResult(path, null, 0), _root));
+    }
+
+    [Fact]
+    public void Resultado_de_texto_invalido_e_recusado()
+    {
+        Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.ValidateAny(new ProviderResult(Write("vazio.txt", []), null, 0), _root));
+        Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.ValidateAny(new ProviderResult(Write("bin.txt", [0x4D, 0x5A, 0x90, 0x00, 0x03]), null, 0), _root));
+        Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.ValidateAny(new ProviderResult(Write("latin1.txt", [0x6F, 0xE9, 0x6F]), null, 0), _root));
+        Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.ValidateAny(new ProviderResult(Write("grande.txt", new byte[GeneratedMediaValidator.MaxTextBytes + 1]), null, 0), _root));
+        var other = Path.Combine(Path.GetTempPath(), "med-fora-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            Assert.Throws<GeneratedMediaRejectedException>(() => GeneratedMediaValidator.ValidateAny(new ProviderResult(Write("fora.txt", "ola"u8.ToArray(), other), null, 0), _root));
+        }
+        finally { Directory.Delete(other, true); }
+    }
+
     // ---------- importação para a biblioteca ----------
 
     private sealed class FakeImport(bool succeed = true) : IMediaImportService

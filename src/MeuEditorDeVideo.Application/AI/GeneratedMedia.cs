@@ -46,8 +46,8 @@ public static class GeneratedMediaValidator
         ["audio/ogg"] = [".ogg"], ["audio/flac"] = [".flac"], ["audio/mp4"] = [".m4a"], ["audio/x-m4a"] = [".m4a"],
     };
 
-    /// <summary>Valida e devolve o caminho completo e o tipo de mídia esperado. Lança <see cref="GeneratedMediaRejectedException"/>.</summary>
-    public static (string FullPath, MediaKind Kind) Validate(ProviderResult result, string destinationDirectory)
+    /// <summary>Confere que o arquivo está DENTRO da pasta de destino, sem atalhos, e que existe. Devolve o caminho completo.</summary>
+    private static string ResolveInside(ProviderResult result, string destinationDirectory)
     {
         var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(destinationDirectory)) + Path.DirectorySeparatorChar;
         string full;
@@ -65,6 +65,13 @@ public static class GeneratedMediaValidator
                 throw new GeneratedMediaRejectedException("O arquivo recebido está dentro de um atalho de pasta e foi recusado.");
         if (!File.Exists(full)) throw new GeneratedMediaRejectedException("O arquivo recebido não foi encontrado.");
 
+        return full;
+    }
+
+    /// <summary>Valida e devolve o caminho completo e o tipo de mídia esperado. Lança <see cref="GeneratedMediaRejectedException"/>.</summary>
+    public static (string FullPath, MediaKind Kind) Validate(ProviderResult result, string destinationDirectory)
+    {
+        var full = ResolveInside(result, destinationDirectory);
         var extension = Path.GetExtension(full);
         if (!Allowed.TryGetValue(extension, out var expected)) throw new GeneratedMediaRejectedException($"O tipo de arquivo \"{extension}\" não é aceito.");
 
@@ -87,6 +94,46 @@ public static class GeneratedMediaValidator
                 throw new GeneratedMediaRejectedException("O tipo declarado pelo provedor não corresponde ao arquivo.");
         }
         return (full, expected.Kind);
+    }
+
+    /// <summary>Nome do tipo de um resultado de texto (um roteiro, uma legenda): não é mídia, fica na biblioteca como arquivo .txt.</summary>
+    public const string TextKind = "Texto";
+
+    /// <summary>Limite de um resultado de texto: bem acima de qualquer resposta de modelo (máximo de 8.192 tokens).</summary>
+    public const long MaxTextBytes = 1024 * 1024;
+
+    /// <summary>O arquivo é um resultado de texto (extensão .txt)?</summary>
+    public static bool IsText(string? path) => string.Equals(Path.GetExtension(path ?? ""), ".txt", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Valida um resultado de mídia ou de texto e devolve o caminho e o nome do tipo (<see cref="MediaKind"/> ou <see cref="TextKind"/>).
+    /// Texto: dentro da pasta, sem atalhos, não vazio, até <see cref="MaxTextBytes"/> e UTF-8 válido, sem caracteres de controle (exceto quebras e tabulação).
+    /// </summary>
+    public static (string FullPath, string Kind) ValidateAny(ProviderResult result, string destinationDirectory)
+    {
+        if (!IsText(result.LocalPath))
+        {
+            var (path, kind) = Validate(result, destinationDirectory);
+            return (path, kind.ToString());
+        }
+        var full = ResolveInside(result, destinationDirectory);
+        var size = new FileInfo(full).Length;
+        if (size == 0) throw new GeneratedMediaRejectedException("O arquivo recebido está vazio.");
+        if (size > MaxTextBytes) throw new GeneratedMediaRejectedException("O arquivo recebido é maior do que o limite permitido.");
+        if (result.SizeBytes > 0 && result.SizeBytes != size) throw new GeneratedMediaRejectedException("O download ficou incompleto: o tamanho não confere.");
+        ReadText(full);
+        return (full, TextKind);
+    }
+
+    /// <summary>Lê um resultado de texto já validado (UTF-8 estrito). Lança <see cref="GeneratedMediaRejectedException"/> se não for texto.</summary>
+    public static string ReadText(string path)
+    {
+        string text;
+        try { text = new System.Text.UTF8Encoding(false, true).GetString(File.ReadAllBytes(path)); }
+        catch (System.Text.DecoderFallbackException) { throw new GeneratedMediaRejectedException("O conteúdo do arquivo não é um texto válido."); }
+        if (text.Any(c => char.IsControl(c) && c is not ('\n' or '\r' or '\t')))
+            throw new GeneratedMediaRejectedException("O conteúdo do arquivo não é um texto válido.");
+        return text;
     }
 
     private static Sig Detect(ReadOnlySpan<byte> h)

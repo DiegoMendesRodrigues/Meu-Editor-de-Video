@@ -42,6 +42,7 @@ public sealed partial class BibliotecaItemViewModel(LibraryEntry entry) : Observ
     /// <summary>Ícone mostrado enquanto não há miniatura: nota musical (áudio), câmera (vídeo e GIF animado) ou imagem.</summary>
     public string FallbackGlyph => Entry.Kind switch
     {
+        MeuEditorDeVideo.Application.AI.GeneratedMediaValidator.TextKind => "",
         nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio) => "",
         nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video) or nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif) => "",
         _ => "",
@@ -131,7 +132,7 @@ public sealed partial class BibliotecaViewModel : SecaoCentralDeIaViewModel
             if (KindOptions.Count == 0)
             {
                 KindOptions.Add(new FiltroTipo(null, Translator.T("Todos os tipos")));
-                foreach (var kind in new[] { nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Image), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif) })
+                foreach (var kind in new[] { nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Video), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Audio), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.Image), nameof(MeuEditorDeVideo.Domain.Model.MediaKind.AnimatedGif), MeuEditorDeVideo.Application.AI.GeneratedMediaValidator.TextKind })
                     KindOptions.Add(new FiltroTipo(kind, CentralDeIaServico.FileKindName(kind)));
                 SelectedKind = KindOptions[0];
             }

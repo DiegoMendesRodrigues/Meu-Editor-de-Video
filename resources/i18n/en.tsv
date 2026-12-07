@@ -3363,3 +3363,10 @@ ca28e7ea	second of video 4k
 ae2282de	second of video 768p
 dd361152	second of video (generated, with native audio)
 fac26b48	second of video (generated, without audio)
+1ceaf74c	Copy the result text
+586766c6	This result is text: view it in the viewer ("Insert into task line"). Text does not go to the timeline.
+afd5d3f1	Close the text and return to the monitor
+388c57a8	Close text
+8a61b61a	Could not open the text: 
+be8b7ee7	The file content is not valid text.
+d070520e	Result text
