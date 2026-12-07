@@ -6,7 +6,7 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 
 ## Nouveautés des versions 1.5.0 et 1.4.1
 
-**Version 1.5.0 (7 décembre 2026) : IA distantes et dans le cloud.** La grande nouveauté est le **Centre des IA distantes et dans le cloud**, qui connecte l'éditeur à des fournisseurs externes d'intelligence artificielle (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) pour générer des images, des vidéos et des voix et rédiger des textes, avec votre propre clé d'API. Il est désactivé par défaut, et rien ne quitte votre ordinateur sans votre autorisation à chaque envoi. Voir les détails dans **Centre des IA distantes et dans le cloud**, à la section **Intelligence artificielle**.
+**Version 1.5.0 (7 décembre 2026) : IA distantes et dans le cloud.** La grande nouveauté est le **Centre des IA distantes et dans le cloud**, qui connecte l'éditeur à des fournisseurs externes d'intelligence artificielle (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen et Kie.ai) pour générer des images, des vidéos et des voix et rédiger des textes, avec votre propre clé d'API. Il est désactivé par défaut, et rien ne quitte votre ordinateur sans votre autorisation à chaque envoi. Voir les détails dans **Centre des IA distantes et dans le cloud**, à la section **Intelligence artificielle**.
 
 - **Vue d'ensemble, Fournisseurs et Catalogue de modèles :** enregistrez la clé de chaque fournisseur, consultez le solde et filtrez les modèles par fournisseur, type de contenu et ce que fait le modèle.
 - **Comparateur de prix et Simulateur de coûts :** estimez le coût avant d'envoyer quoi que ce soit.

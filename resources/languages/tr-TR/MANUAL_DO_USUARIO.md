@@ -6,7 +6,7 @@ Kalın yazılan metinler menü, düğme ve seçenek adlarıdır. › simgesi men
 
 ## 1.5.0 ve 1.4.1 sürümlerinin yenilikleri
 
-**Sürüm 1.5.0 (7 Aralık 2026): uzak ve bulut YZ'ler.** En büyük yenilik, düzenleyiciyi harici yapay zekâ sağlayıcılarına (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI ve Kie.ai) bağlayan **Uzak ve Bulut Yapay Zeka Merkezi**'dir. Kendi API anahtarınızla görüntü, video ve ses üretebilir, metin yazdırabilirsiniz. Kapalı gelir ve her gönderimde izniniz olmadan bilgisayarınızdan hiçbir şey çıkmaz. Ayrıntılar için **Yapay zekâ** bölümündeki **Uzak ve Bulut Yapay Zeka Merkezi** başlığına bakın.
+**Sürüm 1.5.0 (7 Aralık 2026): uzak ve bulut YZ'ler.** En büyük yenilik, düzenleyiciyi harici yapay zekâ sağlayıcılarına (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen ve Kie.ai) bağlayan **Uzak ve Bulut Yapay Zeka Merkezi**'dir. Kendi API anahtarınızla görüntü, video ve ses üretebilir, metin yazdırabilirsiniz. Kapalı gelir ve her gönderimde izniniz olmadan bilgisayarınızdan hiçbir şey çıkmaz. Ayrıntılar için **Yapay zekâ** bölümündeki **Uzak ve Bulut Yapay Zeka Merkezi** başlığına bakın.
 
 - **Genel bakış, Sağlayıcılar ve Model kataloğu:** her sağlayıcının anahtarını kaydedin, bakiyeyi görün ve modelleri sağlayıcıya, içerik türüne ve modelin ne yaptığına göre filtreleyin.
 - **Fiyat karşılaştırıcısı ve Maliyet simülatörü:** bir şey göndermeden önce maliyeti tahmin edin.

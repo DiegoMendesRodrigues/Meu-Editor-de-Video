@@ -6,7 +6,7 @@ Ang mga tekstong nasa **bold** ay mga pangalan ng menu, button, at option. Ang s
 
 ## Mga bagong feature sa bersyon 1.5.0 at 1.4.1
 
-**Bersyon 1.5.0 (7 Disyembre 2026): mga remote at cloud AI.** Ang pinakamalaking bagong feature ay ang **Sentro ng Remote at Cloud AI**, na nag-uugnay sa editor sa mga external na provider ng artificial intelligence (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI at Kie.ai) para gumawa ng larawan, video at boses at magsulat ng teksto, gamit ang sarili mong API key. Naka-off ito bilang default, at walang lumalabas sa iyong computer nang walang pahintulot mo sa bawat pagpapadala. Tingnan ang mga detalye sa **Sentro ng Remote at Cloud AI**, sa seksyong **Artificial intelligence (AI)**.
+**Bersyon 1.5.0 (7 Disyembre 2026): mga remote at cloud AI.** Ang pinakamalaking bagong feature ay ang **Sentro ng Remote at Cloud AI**, na nag-uugnay sa editor sa mga external na provider ng artificial intelligence (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen at Kie.ai) para gumawa ng larawan, video at boses at magsulat ng teksto, gamit ang sarili mong API key. Naka-off ito bilang default, at walang lumalabas sa iyong computer nang walang pahintulot mo sa bawat pagpapadala. Tingnan ang mga detalye sa **Sentro ng Remote at Cloud AI**, sa seksyong **Artificial intelligence (AI)**.
 
 - **Pangkalahatang-ideya, Mga provider at Katalogo ng modelo:** i-register ang key ng bawat provider, tingnan ang balanse at i-filter ang mga modelo ayon sa provider, uri ng nilalaman at kung ano ang ginagawa ng modelo.
 - **Pampaghambing ng presyo at Simulator ng gastos:** tantiyahin ang gastos bago magpadala ng kahit ano.

@@ -6,7 +6,7 @@ Teksten in **vet** zijn namen van menu's, knoppen en opties. Het symbool › sch
 
 ## Nieuw in versies 1.5.0 en 1.4.1
 
-**Versie 1.5.0 (7 december 2026): externe AI en AI in de cloud.** De grote nieuwigheid is het **Centrum voor externe en cloud-AI's**, dat de editor verbindt met externe aanbieders van kunstmatige intelligentie (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI en Kie.ai) om afbeeldingen, video en stem te genereren en teksten te schrijven, met uw eigen API-sleutel. Het staat standaard uit, en er verlaat niets uw computer zonder uw toestemming bij elke verzending. Zie de details in **Centrum voor externe en cloud-AI's**, in het gedeelte **Kunstmatige intelligentie**.
+**Versie 1.5.0 (7 december 2026): externe AI en AI in de cloud.** De grote nieuwigheid is het **Centrum voor externe en cloud-AI's**, dat de editor verbindt met externe aanbieders van kunstmatige intelligentie (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen en Kie.ai) om afbeeldingen, video en stem te genereren en teksten te schrijven, met uw eigen API-sleutel. Het staat standaard uit, en er verlaat niets uw computer zonder uw toestemming bij elke verzending. Zie de details in **Centrum voor externe en cloud-AI's**, in het gedeelte **Kunstmatige intelligentie**.
 
 - **Overzicht, Aanbieders en Modelcatalogus:** registreer de sleutel van elke aanbieder, bekijk het saldo en filter de modellen op aanbieder, soort inhoud en wat het model doet.
 - **Prijsvergelijker en Kostensimulator:** schat de kosten voordat u iets verzendt.

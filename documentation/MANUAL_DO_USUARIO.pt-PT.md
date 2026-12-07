@@ -6,7 +6,7 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 
 ## Novidades das versões 1.5.0 e 1.4.1
 
-**Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que liga o editor a fornecedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Vem desligada, e nada sai do seu computador sem a sua autorização em cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na secção **Inteligência artificial**.
+**Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que liga o editor a fornecedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Vem desligada, e nada sai do seu computador sem a sua autorização em cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na secção **Inteligência artificial**.
 
 - **Visão geral, Fornecedores e Catálogo de modelos:** registe a chave de cada fornecedor, veja o saldo e filtre os modelos por fornecedor, tipo de conteúdo e aquilo que o modelo faz.
 - **Comparador de preços e Simulador de custos:** estime o custo antes de enviar seja o que for.

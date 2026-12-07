@@ -6,7 +6,7 @@ I testi in **grassetto** sono nomi di menu, pulsanti e opzioni. Il simbolo › s
 
 ## Novità delle versioni 1.5.0 e 1.4.1
 
-**Versione 1.5.0 (7 dicembre 2026): IA remote e nel cloud.** La grande novità è il **Centro delle IA remote e nel cloud**, che collega l'editor a provider esterni di intelligenza artificiale (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) per generare immagini, video e voci e per scrivere testi, con la tua chiave API. È disattivato per impostazione predefinita, e nulla lascia il tuo computer senza la tua autorizzazione a ogni invio. Trovi i dettagli in **Centro delle IA remote e nel cloud**, nella sezione **Intelligenza artificiale**.
+**Versione 1.5.0 (7 dicembre 2026): IA remote e nel cloud.** La grande novità è il **Centro delle IA remote e nel cloud**, che collega l'editor a provider esterni di intelligenza artificiale (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen e Kie.ai) per generare immagini, video e voci e per scrivere testi, con la tua chiave API. È disattivato per impostazione predefinita, e nulla lascia il tuo computer senza la tua autorizzazione a ogni invio. Trovi i dettagli in **Centro delle IA remote e nel cloud**, nella sezione **Intelligenza artificiale**.
 
 - **Panoramica, Provider e Catalogo dei modelli:** registra la chiave di ogni provider, controlla il saldo e filtra i modelli per provider, tipo di contenuto e cosa fa il modello.
 - **Confronto dei prezzi e Simulatore di costi:** stima il costo prima di inviare qualsiasi cosa.

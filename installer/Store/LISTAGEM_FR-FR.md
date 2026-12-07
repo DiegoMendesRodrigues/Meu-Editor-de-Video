@@ -46,7 +46,7 @@ INTELLIGENCE ARTIFICIELLE LOCALE
 Les modèles optionnels sont téléchargés une seule fois, depuis les sites officiels de leurs auteurs, uniquement à votre demande. Ensuite, tout fonctionne hors ligne. Utilise la carte graphique (DirectML) lorsqu'elle est disponible.
 
 IA DISTANTES ET DANS LE CLOUD (FACULTATIF)
-Connectez des fournisseurs d'IA externes (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) via le Centre des IA distantes et dans le cloud, puis générez des images, des vidéos et des voix ou rédigez des scénarios avec votre propre clé d'API. Comparez les prix et simulez le coût avant l'envoi, fixez des plafonds de dépenses, suivez les tâches, conservez les résultats dans une bibliothèque avec miniatures et placez-les sur la timeline, directement depuis l'éditeur. Désactivé par défaut : rien n'est envoyé sans votre autorisation à chaque opération, les clés sont conservées dans le coffre d'identifiants de Windows et la facturation est assurée par le fournisseur.
+Connectez des fournisseurs d'IA externes (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen et Kie.ai) via le Centre des IA distantes et dans le cloud, puis générez des images, des vidéos et des voix ou rédigez des scénarios avec votre propre clé d'API. Comparez les prix et simulez le coût avant l'envoi, fixez des plafonds de dépenses, suivez les tâches, conservez les résultats dans une bibliothèque avec miniatures et placez-les sur la timeline, directement depuis l'éditeur. Désactivé par défaut : rien n'est envoyé sans votre autorisation à chaque opération, les clés sont conservées dans le coffre d'identifiants de Windows et la facturation est assurée par le fournisseur.
 
 ASSISTANT VIRTUEL
 Posez vos questions sur le logiciel dans votre langue (Maj+F1). Les réponses proviennent du manuel d'utilisation, hors ligne, et indiquent la section source.
@@ -69,14 +69,14 @@ Logiciel libre, sous licence GNU GPL version 3 ou ultérieure.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Éditeur vidéo complet, avec une intelligence artificielle qui fonctionne sur votre ordinateur et, si vous le souhaitez, des IA distantes et dans le cloud (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) via le Centre des IA. Supprimez les arrière-plans, générez des sous-titres, isolez les voix, enregistrez l'écran et exportez pour toutes les plateformes. Sans compte, sans publicité et sans télémétrie.
+Éditeur vidéo complet, avec une intelligence artificielle qui fonctionne sur votre ordinateur et, si vous le souhaitez, des IA distantes et dans le cloud (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen et Kie.ai) via le Centre des IA. Supprimez les arrière-plans, générez des sous-titres, isolez les voix, enregistrez l'écran et exportez pour toutes les plateformes. Sans compte, sans publicité et sans télémétrie.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
 Version 1.5.0
-• Centre des IA distantes et dans le cloud : connectez des fournisseurs d'IA externes (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) avec votre clé d'API, choisissez le modèle, comparez les prix et estimez le coût avant l'envoi.
+• Centre des IA distantes et dans le cloud : connectez des fournisseurs d'IA externes (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen et Kie.ai) avec votre clé d'API, choisissez le modèle, comparez les prix et estimez le coût avant l'envoi.
 • Désactivé par défaut, avec consentement à chaque envoi, plafonds de dépenses et historique de consommation.
 • Tâches avec visionneuse de tests et Bibliothèque des résultats avec miniatures, filtres et insertion directe sur la timeline.
 • Onglet IA de l'éditeur avec IA distante : le résultat arrive tout seul dans la bibliothèque du projet et sur la timeline.
@@ -104,7 +104,7 @@ Modèles d'exportation prêts pour les réseaux sociaux et les plateformes vidé
 Proxys pour monter la 4K avec fluidité
 Interface et manuel en 12 langues
 Enregistrement automatique et récupération des projets
-Centre des IA distantes et dans le cloud : OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai (facultatif)
+Centre des IA distantes et dans le cloud : OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen et Kie.ai (facultatif)
 Comparateur de prix, simulateur de coûts, plafonds de dépenses, tâches et bibliothèque des résultats des IA distantes
 Sans compte, sans publicité et sans télémétrie ; IA locale par défaut et cloud seulement si vous l'activez
 ```

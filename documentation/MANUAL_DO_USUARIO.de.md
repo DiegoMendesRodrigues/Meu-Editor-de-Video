@@ -6,7 +6,7 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 
 ## Neuerungen der Versionen 1.5.0 und 1.4.1
 
-**Version 1.5.0 (7. Dezember 2026): Remote- und Cloud-KI.** Die größte Neuerung ist die **Zentrale für Remote- und Cloud-KI**. Sie verbindet den Editor mit externen Anbietern künstlicher Intelligenz (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI und Kie.ai), um mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen zu erzeugen und Texte zu schreiben. Sie ist ausgeschaltet, und ohne Ihre Erlaubnis bei jedem Senden verlässt nichts Ihren Computer. Die Einzelheiten finden Sie unter **Zentrale für Remote- und Cloud-KI** im Abschnitt **Künstliche Intelligenz**.
+**Version 1.5.0 (7. Dezember 2026): Remote- und Cloud-KI.** Die größte Neuerung ist die **Zentrale für Remote- und Cloud-KI**. Sie verbindet den Editor mit externen Anbietern künstlicher Intelligenz (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen und Kie.ai), um mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen zu erzeugen und Texte zu schreiben. Sie ist ausgeschaltet, und ohne Ihre Erlaubnis bei jedem Senden verlässt nichts Ihren Computer. Die Einzelheiten finden Sie unter **Zentrale für Remote- und Cloud-KI** im Abschnitt **Künstliche Intelligenz**.
 
 - **Übersicht, Anbieter und Modellkatalog:** Hinterlegen Sie den Schlüssel jedes Anbieters, sehen Sie das Guthaben und filtern Sie die Modelle nach Anbieter, Inhaltsart und danach, was das Modell macht.
 - **Preisvergleich und Kostensimulator:** Schätzen Sie die Kosten, bevor Sie irgendetwas senden.

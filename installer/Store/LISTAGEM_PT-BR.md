@@ -45,7 +45,7 @@ INTELIGÊNCIA ARTIFICIAL LOCAL
 Os modelos opcionais são baixados uma única vez, dos sites oficiais dos autores, apenas quando você pede. Depois disso, tudo funciona sem internet. Usa a placa de vídeo (DirectML) quando disponível.
 
 IAS REMOTAS E NA NUVEM (OPCIONAL)
-Conecte provedores de IA externos (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) pela Central de IAs Remotas e na Nuvem e gere imagem, vídeo e voz ou escreva roteiros com a sua própria chave de API. Compare preços e simule o custo antes de enviar, defina limites de gasto, acompanhe as tarefas, guarde os resultados numa biblioteca com miniaturas e coloque-os na linha do tempo, direto do editor. Vem desligada: nada é enviado sem a sua autorização a cada operação, as chaves ficam no cofre de credenciais do Windows e a cobrança é feita pelo provedor.
+Conecte provedores de IA externos (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen e Kie.ai) pela Central de IAs Remotas e na Nuvem e gere imagem, vídeo e voz ou escreva roteiros com a sua própria chave de API. Compare preços e simule o custo antes de enviar, defina limites de gasto, acompanhe as tarefas, guarde os resultados numa biblioteca com miniaturas e coloque-os na linha do tempo, direto do editor. Vem desligada: nada é enviado sem a sua autorização a cada operação, as chaves ficam no cofre de credenciais do Windows e a cobrança é feita pelo provedor.
 
 ASSISTENTE VIRTUAL
 Tire dúvidas sobre o programa no seu idioma (Shift+F1). As respostas vêm do manual do usuário, sem internet, e indicam a seção de origem.
@@ -68,14 +68,14 @@ Software livre, licenciado sob a GNU GPL versão 3 ou posterior.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Editor de vídeo completo, com inteligência artificial que roda no seu computador e, se você quiser, IAs remotas e na nuvem (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) pela Central de IAs. Remova fundos, gere legendas, isole vozes, grave a tela e exporte para qualquer plataforma. Sem conta, sem anúncios e sem telemetria.
+Editor de vídeo completo, com inteligência artificial que roda no seu computador e, se você quiser, IAs remotas e na nuvem (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen e Kie.ai) pela Central de IAs. Remova fundos, gere legendas, isole vozes, grave a tela e exporte para qualquer plataforma. Sem conta, sem anúncios e sem telemetria.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
 Versão 1.5.0
-• Central de IAs Remotas e na Nuvem: conecte provedores externos de IA (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) com a sua chave de API, escolha o modelo, compare preços e estime o custo antes de enviar.
+• Central de IAs Remotas e na Nuvem: conecte provedores externos de IA (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen e Kie.ai) com a sua chave de API, escolha o modelo, compare preços e estime o custo antes de enviar.
 • Vem desligada, com consentimento a cada envio, limites de gasto e histórico de consumo.
 • Tarefas com visualizador de testes e Biblioteca de resultados com miniaturas, filtros e inserção direta na linha do tempo.
 • Aba IA do editor com IA remota: o resultado entra sozinho na biblioteca do projeto e na linha do tempo.
@@ -103,7 +103,7 @@ Modelos de exportação prontos para redes sociais e plataformas de vídeo
 Proxies para editar vídeos 4K com fluidez
 Interface e manual em 12 idiomas
 Salvamento automático e recuperação de projetos
-Central de IAs Remotas e na Nuvem: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai (opcional)
+Central de IAs Remotas e na Nuvem: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen e Kie.ai (opcional)
 Comparador de preços, simulador de custos, limites de gasto, tarefas e biblioteca de resultados das IAs remotas
 Sem conta, sem anúncios e sem telemetria; IA local por padrão e nuvem só se você ligar
 ```

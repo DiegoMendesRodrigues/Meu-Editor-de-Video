@@ -6,7 +6,7 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 
 ## What's new in versions 1.5.0 and 1.4.1
 
-**Version 1.5.0 (December 7, 2026): remote and cloud AI.** The big new feature is the **Remote and Cloud AI Center**, which connects the editor to external artificial intelligence providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI and Kie.ai) to generate images, video and voice and to write text, using your own API key. It comes turned off, and nothing leaves your computer without your authorization for each send. See the details in **Remote and Cloud AI Center**, in the **Artificial intelligence** section.
+**Version 1.5.0 (December 7, 2026): remote and cloud AI.** The big new feature is the **Remote and Cloud AI Center**, which connects the editor to external artificial intelligence providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, Higgsfield, HeyGen and Kie.ai) to generate images, video and voice and to write text, using your own API key. It comes turned off, and nothing leaves your computer without your authorization for each send. See the details in **Remote and Cloud AI Center**, in the **Artificial intelligence** section.
 
 - **Overview, Providers and Model catalog:** register the key of each provider, see the balance and filter models by provider, content type and what the model does.
 - **Price comparator and Cost simulator:** estimate the cost before sending anything.
