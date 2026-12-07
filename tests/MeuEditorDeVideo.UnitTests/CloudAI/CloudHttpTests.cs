@@ -82,8 +82,10 @@ public class CloudHttpTests
         Assert.Equal(CloudErrorCodes.Timeout, ex.Code);
         Assert.True(ex.Ambiguous);
 
+        // limite longo no segundo cliente: o cancelamento do usuário (50 ms) não pode perder a corrida para o prazo da requisição em máquinas lentas
+        using var patient = Client(handler, new CloudHttpOptions { RequestTimeout = TimeSpan.FromSeconds(30) });
         using var cts = new CancellationTokenSource(50);
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.SendAsync(HttpMethod.Get, "/x", null, null, null, null, cts.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => patient.SendAsync(HttpMethod.Get, "/x", null, null, null, null, cts.Token));
     }
 
     [Fact]
