@@ -23,7 +23,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// na v1; o teste de conexão usa a listagem de tarefas do Upscaler (<c>GET /v1/ai/image-upscaler</c>, documentada; qualquer 2xx
 /// vale, sem ler o corpo); o único host de resultado visto nos exemplos é <c>ai-statics.freepik.com</c> (a documentação diz que é só um
 /// valor de exemplo e não informa host fixo nem validade das URLs: o download é imediato); o limite de 10 MB da imagem de entrada é do
-/// adaptador (o limite documentado é de 25,3 milhões de pixels no resultado); a documentação não informa retenção nem uso dos dados
+/// adaptador, e o limite documentado de 25,3 milhões de pixels no resultado é conferido antes do envio (PNG e JPEG); a documentação não informa retenção nem uso dos dados
 /// para treino. O Mystic com o modelo <c>fluid</c> só aceita cinco proporções (<see cref="FluidAspectRatios"/>).
 /// </summary>
 internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
@@ -55,6 +55,9 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
     {
         "square_1_1", "social_story_9_16", "widescreen_16_9", "traditional_3_4", "classic_4_3",
     };
+
+    /// <summary>Limite documentado do Upscaler Criativo: 25,3 milhões de pixels no resultado.</summary>
+    private const long MaxOutputPixels = 25_300_000;
 
     private const long MaxUploadBytes = 10L * 1024 * 1024;
     private const long MaxResultBytes = 512L * 1024 * 1024;
@@ -124,7 +127,7 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
                 if (p.Type == CloudParameterType.Asset)
                 {
                     var asset = request.Inputs.FirstOrDefault(i => i.ParameterName == p.Name);
-                    if (asset is not null) body[p.Name] = await EncodeAsync(asset, cancellationToken).ConfigureAwait(false);
+                    if (asset is not null) body[p.Name] = await EncodeAsync(asset, kind == "upscaler" ? ScaleOf(request.Parameters) : 1, cancellationToken).ConfigureAwait(false);
                 }
                 else if (request.Parameters.TryGetValue(p.Name, out var raw) && !string.IsNullOrWhiteSpace(raw))
                     body[p.Name] = ProviderJson.Typed(p, raw);
@@ -144,7 +147,44 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
         }
     }
 
-    private static async Task<JsonNode> EncodeAsync(AiInputAsset asset, CancellationToken ct)
+    /// <summary>Fator de ampliação do pedido (<c>2x</c>, <c>4x</c>, <c>8x</c> ou <c>16x</c>; padrão 2x da documentação).</summary>
+    private static int ScaleOf(IReadOnlyDictionary<string, string> parameters) =>
+        parameters.TryGetValue("scale_factor", out var s) && s.EndsWith('x') && int.TryParse(s.AsSpan(0, s.Length - 1), out var n) && n is > 0 and <= 16 ? n : 2;
+
+    /// <summary>
+    /// Lê a largura e a altura do cabeçalho de um PNG ou JPEG (sem decodificar a imagem). Devolve falso quando o formato não é reconhecido:
+    /// nesse caso o limite de pixels não é conferido aqui e fica por conta do provedor.
+    /// </summary>
+    internal static bool TryReadSize(ReadOnlySpan<byte> data, out int width, out int height)
+    {
+        width = height = 0;
+        if (data.Length >= 24 && data[0] == 0x89 && data[1] == 'P' && data[2] == 'N' && data[3] == 'G' && data[12] == 'I' && data[13] == 'H' && data[14] == 'D' && data[15] == 'R')
+        {
+            width = (data[16] << 24) | (data[17] << 16) | (data[18] << 8) | data[19];
+            height = (data[20] << 24) | (data[21] << 16) | (data[22] << 8) | data[23];
+            return width > 0 && height > 0;
+        }
+        if (data.Length < 4 || data[0] != 0xFF || data[1] != 0xD8) return false;
+        for (var i = 2; i + 9 < data.Length;)
+        {
+            if (data[i] != 0xFF) { i++; continue; }
+            var marker = data[i + 1];
+            if (marker == 0xFF) { i++; continue; }
+            if (marker is 0xD8 or 0x01 or (>= 0xD0 and <= 0xD7)) { i += 2; continue; }
+            var length = (data[i + 2] << 8) | data[i + 3];
+            if (marker is >= 0xC0 and <= 0xCF and not (0xC4 or 0xC8 or 0xCC))
+            {
+                height = (data[i + 5] << 8) | data[i + 6];
+                width = (data[i + 7] << 8) | data[i + 8];
+                return width > 0 && height > 0;
+            }
+            if (length < 2) return false;
+            i += 2 + length;
+        }
+        return false;
+    }
+
+    private static async Task<JsonNode> EncodeAsync(AiInputAsset asset, int scale, CancellationToken ct)
     {
         if (asset.MediaType is not ("image/jpeg" or "image/png"))
             throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio.");
@@ -154,6 +194,9 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
         using var memory = new MemoryStream();
         await stream.CopyToAsync(memory, ct).ConfigureAwait(false);
         if (memory.Length > MaxUploadBytes) throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo maior que o limite de envio.");
+        // limite documentado: o resultado não pode passar de 25,3 milhões de pixels (recusar antes evita pagar por uma tarefa que falha)
+        if (scale > 1 && TryReadSize(memory.GetBuffer().AsSpan(0, (int)memory.Length), out var w, out var h) && (long)w * h * scale * scale > MaxOutputPixels)
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, $"A imagem ampliada {scale}x teria {(long)w * h * scale * scale / 1_000_000.0:0.#} milhões de pixels; o limite do Magnific é 25,3 milhões. Use uma imagem menor ou um fator menor.");
         return Convert.ToBase64String(memory.GetBuffer(), 0, (int)memory.Length);
     }
 

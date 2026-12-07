@@ -196,6 +196,47 @@ public sealed class NovosProvedoresTests : IDisposable
         Assert.Equal(code, ex.Code);
     }
 
+    private static byte[] PngHeader(int width, int height)
+    {
+        var b = new List<byte> { 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52 };
+        foreach (var v in new[] { width, height }) b.AddRange([(byte)(v >> 24), (byte)(v >> 16), (byte)(v >> 8), (byte)v]);
+        b.AddRange([8, 6, 0, 0, 0]);
+        return [.. b];
+    }
+
+    private static byte[] JpegHeader(int width, int height) =>
+        [0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0, 0, 0xFF, 0xC0, 0x00, 0x11, 8, (byte)(height >> 8), (byte)height, (byte)(width >> 8), (byte)width, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1];
+
+    [Fact]
+    public void Magnific_le_a_dimensao_de_png_e_jpeg_pelo_cabecalho()
+    {
+        Assert.True(MagnificProvider.TryReadSize(PngHeader(1920, 1080), out var w, out var h));
+        Assert.Equal((1920, 1080), (w, h));
+        Assert.True(MagnificProvider.TryReadSize(JpegHeader(4000, 3000), out w, out h));
+        Assert.Equal((4000, 3000), (w, h));
+        Assert.False(MagnificProvider.TryReadSize([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], out _, out _));
+    }
+
+    [Theory]
+    [InlineData(1000, 1000, "4x", true)]   // 16 milhões de pixels
+    [InlineData(2000, 2000, "4x", false)]  // 64 milhões: acima do limite de 25,3
+    [InlineData(3000, 3000, "2x", false)]  // 36 milhões
+    [InlineData(3000, 2000, "2x", true)]   // 24 milhões
+    public async Task Magnific_upscaler_recusa_antes_do_envio_o_resultado_acima_de_25_milhoes_de_pixels(int width, int height, string scale, bool accepted)
+    {
+        var png = PngHeader(width, height);
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{Uuid}}}","status":"CREATED","generated":[]}}"""));
+        var asset = new AiInputAsset("image", "foto.png", "image/png", png.Length, () => new MemoryStream(png));
+        var result = await Magnific(handler).SubmitAsync(Request("magnific", "magnific-upscaler-creative", "image-upscaler", "image-to-image",
+            new() { ["scale_factor"] = scale }, [asset]), default);
+        Assert.Equal(accepted, result.Accepted);
+        if (!accepted)
+        {
+            Assert.Equal(CloudErrorCodes.InvalidParameters, result.SafeErrorCode);
+            Assert.Empty(handler.Requests); // nada sai do aplicativo
+        }
+    }
+
     // ---- HeyGen --------------------------------------------------------------------------------------------------------
 
     [Fact]

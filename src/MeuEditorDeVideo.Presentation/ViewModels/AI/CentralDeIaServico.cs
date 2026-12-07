@@ -27,6 +27,9 @@ public sealed record AcessoInfo(
     /// "Em avaliação" (ainda não validado com chave real) também entra: o aplicativo mostra isso ao usuário, e o envio continua
     /// exigindo chave, consentimento a cada operação e as proteções de orçamento e de falha ambígua.
     /// </summary>
+    /// <summary>Nome do provedor para mostrar (o sufixo "(API própria)" do catálogo passa pelo tradutor).</summary>
+    public string ProviderLabel => CentralDeIaTexto.ProviderLabel(Provider.Name);
+
     public bool IsUsable => Access.IsEnabled && Access.Availability is CloudAvailability.Available or CloudAvailability.UnderEvaluation && Endpoint is not null;
 
     /// <summary>Capacidades realmente habilitadas: declaradas num endpoint validado.</summary>
@@ -961,10 +964,23 @@ public static class CentralDeIaTexto
     {
         var symbol = currency switch { "USD" => "US$", "BRL" => "R$", _ => currency };
         var digits = value is > 0 and < 1 ? "0.####" : "0.00";
-        return $"{symbol} {value.ToString(digits, CultureInfo.GetCultureInfo("pt-BR"))}";
+        return $"{symbol} {value.ToString(digits, NumberCulture())}";
     }
 
-    public static string Quantity(decimal q) => q.ToString("0.###", CultureInfo.GetCultureInfo("pt-BR"));
+    public static string Quantity(decimal q) => q.ToString("0.###", NumberCulture());
+
+    /// <summary>Formato dos números no idioma da interface (pt-BR quando o idioma não tem cultura no sistema).</summary>
+    private static CultureInfo NumberCulture()
+    {
+        try { return CultureInfo.GetCultureInfo(Translator.Language); }
+        catch (CultureNotFoundException) { return CultureInfo.GetCultureInfo("pt-BR"); }
+    }
+
+    private const string OwnApiSuffix = " (API própria)";
+
+    /// <summary>Nome do provedor para mostrar: o catálogo escreve "OpenAI (API própria)" em português, e o sufixo é traduzido.</summary>
+    public static string ProviderLabel(string name) =>
+        name.EndsWith(OwnApiSuffix, StringComparison.Ordinal) ? name[..^OwnApiSuffix.Length] + " (" + Translator.T("API própria") + ")" : name;
 
     public static string Unit(string unit) => unit switch
     {

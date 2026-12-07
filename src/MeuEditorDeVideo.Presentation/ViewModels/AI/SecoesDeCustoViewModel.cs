@@ -14,17 +14,29 @@ public sealed record LinhaDePreco(string Model, string Provider, string PriceTex
 /// <summary>Preços de uma mesma unidade de cobrança: só se comparam métricas da mesma unidade.</summary>
 public sealed record GrupoDePreco(string Unit, IReadOnlyList<LinhaDePreco> Rows);
 
+public sealed record OpcaoDeCapacidade(string Id, string Name);
+
 public sealed partial class ComparadorViewModel : SecaoCentralDeIaViewModel
 {
     public ComparadorViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : base(servico, page)
     {
         Capabilities = [.. servico.Accesses.SelectMany(a => a.Capabilities).Distinct().Order()];
+        CapabilityOptions = [.. Capabilities.Select(c => new OpcaoDeCapacidade(c, CentralDeIaTexto.Capability(c)))];
         SelectedCapability = Capabilities.FirstOrDefault();
     }
 
     public override string Title => "Comparador";
 
     public IReadOnlyList<string> Capabilities { get; }
+
+    /// <summary>Capacidades com o nome em linguagem comum, para a caixa de seleção.</summary>
+    public IReadOnlyList<OpcaoDeCapacidade> CapabilityOptions { get; }
+
+    public OpcaoDeCapacidade? SelectedOption
+    {
+        get => CapabilityOptions.FirstOrDefault(o => o.Id == SelectedCapability);
+        set => SelectedCapability = value?.Id;
+    }
 
     public string CapabilityName(string id) => CentralDeIaTexto.Capability(id);
 
@@ -38,7 +50,11 @@ public sealed partial class ComparadorViewModel : SecaoCentralDeIaViewModel
     [ObservableProperty]
     public partial string Empty { get; set; } = "";
 
-    partial void OnSelectedCapabilityChanged(string? value) => Refresh();
+    partial void OnSelectedCapabilityChanged(string? value)
+    {
+        OnPropertyChanged(nameof(SelectedOption));
+        Refresh();
+    }
 
     public override void Refresh()
     {
@@ -50,7 +66,7 @@ public sealed partial class ComparadorViewModel : SecaoCentralDeIaViewModel
             var ordered = g.OrderBy(a => a.Price!.UnitPrice).ToList();
             var cheapest = ordered[0].Price!.UnitPrice;
             Groups.Add(new GrupoDePreco($"Por {CentralDeIaTexto.Unit(g.Key.Unit)}",
-                [.. ordered.Select(a => new LinhaDePreco(a.Model.Name, a.Provider.Name, a.PriceText, a.Price!.UnitPrice == cheapest))]));
+                [.. ordered.Select(a => new LinhaDePreco(a.Model.Name, a.ProviderLabel, a.PriceText, a.Price!.UnitPrice == cheapest))]));
         }
         Empty = Groups.Count == 0 ? "Nenhum acesso validado com preço para esta capacidade." : "";
     }
@@ -71,7 +87,7 @@ public sealed partial class SimuladorViewModel : SecaoCentralDeIaViewModel
 
     public IReadOnlyList<AcessoInfo> Options { get; }
 
-    public string OptionLabel(AcessoInfo a) => $"{a.Model.Name} — {a.Provider.Name}";
+    public string OptionLabel(AcessoInfo a) => $"{a.Model.Name} — {a.ProviderLabel}";
 
     [ObservableProperty]
     public partial AcessoInfo? Selected { get; set; }
@@ -183,7 +199,7 @@ public sealed partial class HistoricoViewModel : SecaoCentralDeIaViewModel
                 var keep = SelectedProvider?.Id;
                 ProviderOptions.Clear();
                 ProviderOptions.Add(new FiltroProvedor(null, Translator.T("Todos os provedores")));
-                foreach (var p in Servico.Catalog.Providers.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)) ProviderOptions.Add(new FiltroProvedor(p.Id, p.Name));
+                foreach (var p in Servico.Catalog.Providers.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)) ProviderOptions.Add(new FiltroProvedor(p.Id, CentralDeIaTexto.ProviderLabel(p.Name)));
                 SelectedProvider = ProviderOptions.FirstOrDefault(o => o.Id == keep) ?? ProviderOptions[0];
             }
             var from = DateFrom ?? DateTime.MinValue.AddYears(1);

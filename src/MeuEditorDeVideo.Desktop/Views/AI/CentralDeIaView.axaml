@@ -336,8 +336,14 @@
                 <StackPanel Spacing="10" Margin="0,12,12,12" x:DataType="ai:ComparadorViewModel">
                     <TextBlock Text="Comparador de preços" Classes="ia-title" />
                     <TextBlock Text="{Binding Note}" Classes="ia-wrap med-muted" />
-                    <ComboBox ItemsSource="{Binding Capabilities}" SelectedItem="{Binding SelectedCapability}" MinWidth="260" AutomationProperties.Name="Capacidade a comparar"
-                              IsEnabled="{Binding HasAnyKey}" ToolTip.Tip="{Binding NoProviderTip}" ToolTip.ShowOnDisabled="True" />
+                    <ComboBox ItemsSource="{Binding CapabilityOptions}" SelectedItem="{Binding SelectedOption}" MinWidth="260" AutomationProperties.Name="Capacidade a comparar"
+                              IsEnabled="{Binding HasAnyKey}" ToolTip.Tip="{Binding NoProviderTip}" ToolTip.ShowOnDisabled="True">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="ai:OpcaoDeCapacidade">
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                     <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
                     <ItemsControl ItemsSource="{Binding Groups}" AutomationProperties.Name="Preços por unidade">
                         <ItemsControl.ItemTemplate>
@@ -377,7 +383,7 @@
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="ai:AcessoInfo">
                                 <TextBlock>
-                                    <Run Text="{Binding Model.Name}" /> — <Run Text="{Binding Provider.Name}" />
+                                    <Run Text="{Binding Model.Name}" /> — <Run Text="{Binding ProviderLabel}" />
                                 </TextBlock>
                             </DataTemplate>
                         </ComboBox.ItemTemplate>

@@ -281,7 +281,7 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
 
     public string Id => _provider.Id;
 
-    public string Name => _provider.Name;
+    public string Name => CentralDeIaTexto.ProviderLabel(_provider.Name);
 
     public string ModelsText { get; }
 

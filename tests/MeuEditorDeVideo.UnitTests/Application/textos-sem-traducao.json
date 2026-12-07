@@ -303,7 +303,9 @@
     "{0}x{1}",
     "{0}×{1}",
     "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}",
-    "−∞ dB"
+    "−∞ dB",
+    " (API própria)",
+    "Magnific"
   ],
   "en": [
     "1080 × 1920 · 30 FPS · vertical 9:16",

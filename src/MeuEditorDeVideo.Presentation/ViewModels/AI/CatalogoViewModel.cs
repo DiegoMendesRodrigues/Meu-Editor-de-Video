@@ -54,7 +54,7 @@ public sealed class ModeloLinhaViewModel : ObservableObject
         OnPropertyChanged(nameof(EnabledText));
     }
 
-    public string ProvidersText => string.Join(", ", Accesses.Select(a => a.Info.Provider.Name));
+    public string ProvidersText => string.Join(", ", Accesses.Select(a => a.Info.ProviderLabel));
 
     public IReadOnlyList<string> CapabilityIds => [.. Accesses.SelectMany(a => a.Info.DeclaredCapabilities).Distinct()];
 
@@ -84,13 +84,13 @@ public sealed class AcessoViewModel(AcessoInfo info, CentralDeIaServico servico)
 
     public AcessoInfo Info { get; } = info;
 
-    public string ProviderName => Info.Provider.Name;
+    public string ProviderName => Info.ProviderLabel;
 
     public string PriceText => Info.PriceText;
 
     public string AvailabilityText => Info.AvailabilityText;
 
-    public OrigemSelo Badge => OrigemSelo.Cloud(Info.Provider.Name);
+    public OrigemSelo Badge => OrigemSelo.Cloud(Info.ProviderLabel);
 
     public string CapabilitiesText => string.Join(", ", Info.DeclaredCapabilities.Select(CentralDeIaTexto.Capability));
 
@@ -120,7 +120,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         _loading = true;
         var all = servico.Accesses;
         _all = [.. all.GroupBy(a => a.Model.Id).Select(g => new ModeloLinhaViewModel(g.First().Model, [.. g], servico))];
-        ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, p.Name, all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, CentralDeIaTexto.ProviderLabel(p.Name), all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         CapabilityFilters = [.. all.SelectMany(a => a.DeclaredCapabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.DeclaredCapabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         ShowOptions = ["Todos os modelos", "Habilitados", "Não habilitados"];

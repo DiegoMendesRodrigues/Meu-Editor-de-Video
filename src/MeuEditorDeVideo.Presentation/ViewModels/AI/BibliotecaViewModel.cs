@@ -117,7 +117,7 @@ public sealed partial class BibliotecaViewModel : SecaoCentralDeIaViewModel
                 var keep = SelectedProvider?.Id;
                 ProviderOptions.Clear();
                 ProviderOptions.Add(new FiltroProvedor(null, Translator.T("Todos os provedores")));
-                foreach (var p in Servico.Catalog.Providers.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)) ProviderOptions.Add(new FiltroProvedor(p.Id, p.Name));
+                foreach (var p in Servico.Catalog.Providers.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)) ProviderOptions.Add(new FiltroProvedor(p.Id, CentralDeIaTexto.ProviderLabel(p.Name)));
                 SelectedProvider = ProviderOptions.FirstOrDefault(o => o.Id == keep) ?? ProviderOptions[0];
             }
             var from = DateFrom ?? DateTime.MinValue.AddYears(1);
