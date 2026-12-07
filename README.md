@@ -21,7 +21,7 @@ its interface and manual in **six languages** and local processing by default, a
 audio, image or text leaves the computer. An **optional cloud AI** (AI Center, off by default) can send content to AI providers
 you choose, with your own API key, only after you confirm each upload (see the [privacy policy](POLITICA_DE_PRIVACIDADE.md)).
 
-Version **1.4.1**.
+Version **1.5.0**.
 
 ## Installation
 

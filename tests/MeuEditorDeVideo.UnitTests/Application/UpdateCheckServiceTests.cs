@@ -7,16 +7,16 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace MeuEditorDeVideo.UnitTests.Application;
 
-/// <summary>As duas verificações (menu Ajuda e automática) comparam o campo "version" com 1.4.1 por igualdade.</summary>
+/// <summary>As duas verificações (menu Ajuda e automática) comparam o campo "version" com 1.5.0 por igualdade.</summary>
 public sealed class UpdateCheckServiceTests
 {
     [Theory]
-    [InlineData(true, "1.4.1", false)]
+    [InlineData(true, "1.5.0", false)]
     [InlineData(true, "1.3.0", true)]
-    [InlineData(true, "1.5.0", true)]
-    [InlineData(false, "1.4.1", false)]
+    [InlineData(true, "1.6.0", true)]
+    [InlineData(false, "1.5.0", false)]
     [InlineData(false, "1.3.0", true)]
-    [InlineData(false, "1.5.0", true)]
+    [InlineData(false, "1.6.0", true)]
     public async Task Menu_e_automatica_mostram_a_caixa_conforme_a_igualdade(bool peloMenu, string publicada, bool caixaDeNovaVersao)
     {
         var settings = new Settings();

@@ -4,6 +4,27 @@ Bu kılavuz Meu Editor de Vídeos'nun nasıl kurulacağını, kullanılacağın�
 
 Kalın yazılan metinler menü, düğme ve seçenek adlarıdır. › simgesi menünün düzeylerini ayırır: **Dosya › Dışa aktar…** ifadesi Dosya menüsünü açıp Dışa aktar seçeneğini seçmek anlamına gelir.
 
+## 1.5.0 ve 1.4.1 sürümlerinin yenilikleri
+
+**Sürüm 1.5.0 (7 Aralık 2026): uzak ve bulut YZ'ler.** En büyük yenilik, düzenleyiciyi harici yapay zekâ sağlayıcılarına (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI ve Kie.ai) bağlayan **Uzak ve Bulut Yapay Zeka Merkezi**'dir. Kendi API anahtarınızla görüntü, video ve ses üretebilir, metin yazdırabilirsiniz. Kapalı gelir ve her gönderimde izniniz olmadan bilgisayarınızdan hiçbir şey çıkmaz. Ayrıntılar için **Yapay zekâ** bölümündeki **Uzak ve Bulut Yapay Zeka Merkezi** başlığına bakın.
+
+- **Genel bakış, Sağlayıcılar ve Model kataloğu:** her sağlayıcının anahtarını kaydedin, bakiyeyi görün ve modelleri sağlayıcıya, içerik türüne ve modelin ne yaptığına göre filtreleyin.
+- **Fiyat karşılaştırıcısı ve Maliyet simülatörü:** bir şey göndermeden önce maliyeti tahmin edin.
+- **Her gönderimde onay, maliyet sınırları ve Tüketim geçmişi:** neyin gönderileceğini görür, ne kadar harcayacağınızı denetler ve tüketimi döneme ve sağlayıcıya göre izlersiniz.
+- **Görevler ve Test görüntüleyicisi:** üretimi izleyin, sağlayıcı izin verdiğinde iptal edin ve sonuçla ne yapacağınıza karar vermeden önce onu görün ve dinleyin.
+- **Sonuç kütüphanesi:** tamamlanan her sonuç, küçük resim, filtreler ve projeye ekleme düğmeleriyle birlikte yalnızca bir kez Library klasörüne indirilir.
+- **Düzenleyicide uzak YZ:** düzenleyici kütüphanesinin **YZ** sekmesi, seçili klibi ve medyalarınızı kullanarak uzak YZ'lere istek gönderir; sonucu kendiliğinden projenin kütüphanesine ve zaman çizelgesine koyar.
+- **Yerel Yapay Zeka Modelleri:** **Araçlar › Yerel Yapay Zeka Modelleri** menüsü, bilgisayarınızda çalışan ve internet olmadan çalışmaya devam eden modelleri yönetir.
+
+**Sürüm 1.4.1 (4 Aralık 2026).**
+
+- YZ modellerinin indirilmesi, bir ağ hatasından sonra kendiliğinden yeniden dener ve dosya yayından kalktığında ne yapılacağını açıklar.
+- Konuşma penceresi (altyazılar ve ses) artık arayüz diliyle gelir ve Fransızca ile Almanca'yı içerir.
+- **Filtreler**, **Efektler** ve **Renk** galerileri gerçek video karelerinden yapılmış küçük resimler gösterir; **YZ** sekmesi ise **Arka planı kaldır** sonucunu gösterir.
+- Siteden altı dil daha kurulabilir (İtalyanca, Endonezce, Türkçe, Tagalogca, Felemenkçe ve Danca); kılavuz da aynı dildedir.
+- Program Windows 11 ve Linux'ta çalışır (Debian 12 veya daha yeni, Ubuntu 22.04 veya daha yeni); Debian ve Ubuntu, Fedora ve Arch Linux için paketler sunulur.
+- Düzenleyiciyi kapatırken oluşan hata giderildi; metinler ve çeviriler altı dilde gözden geçirildi.
+
 ## İlk adımlar
 
 Meu Editor de Vídeos 64 bit Windows 11 ve 64 bit Linux (Debian 12 veya daha yeni, Ubuntu 22.04 veya daha yeni) üzerinde çalışır. Windows'ta iki kurulum dosyasından birini kullanın:
@@ -561,15 +582,74 @@ Bu kılavuza dayanarak programla ve video düzenlemeyle ilgili soruları, progra
 
 **YZ Merkezi**, bilgisayarınızda çalışan YZ ile bulut YZ'sini tek bir yerde toplar. **Araçlar › YZ Merkezi** menüsünden açın. Bulut YZ isteğe bağlıdır ve kapalı gelir: siz açana kadar bilgisayarınızdan hiçbir şey çıkmaz; düzenleyici ve yukarıda anlatılan tüm YZ özellikleri, internet olmadan bile normal çalışır.
 
+![Uzak ve Bulut Yapay Zeka Merkezi'ne genel bakış: sağlayıcı, ayın harcaması ve hızlı eylemler.](imagens/en/central-visao-geral.jpg)
+
+Merkez'in üstte sekmeler halinde dokuz bölümü vardır: **Genel bakış**, **Kütüphane**, **Sağlayıcılar**, **Model kataloğu**, **Karşılaştırıcı**, **Maliyet simülatörü**, **Tüketim geçmişi**, **Görevler** ve **YZ ayarları**. **Düzenleyiciye dön** düğmesi düzenleme penceresine geri götürür. Sonraki alt bölümler her parçayı açıklar; eksiksiz bir örneğin adım adım anlatımı için **Örnek: uzak YZ ile video ve görüntü** başlığına bakın.
+
 - **Bulut nedir.** OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai ve ElevenLabs gibi sağlayıcılar görüntü, video ve ses üreten ya da metin yazan modeller sunar. Bunları kullanmak için **sağlayıcının kendisinin** API hesabı gerekir ve ücretlendirme ayrıdır: ChatGPT Plus veya Claude Pro gibi tüketici uygulaması abonelikleri API erişimi sağlamaz.
-- **Açma.** **YZ ayarları** bölümünde **Bulut YZ'yi aç (genel anahtar)** seçeneğini açın. Ardından **Sağlayıcılar** bölümünde sağlayıcıyı seçin, API anahtarını yapıştırın ve **Anahtarı sakla** düğmesine tıklayın; sağlayıcıyı **Bu sağlayıcıyı etkinleştir** seçeneğiyle etkinleştirin. Anahtar, sistemin kimlik bilgisi kasasında saklanır (Windows'ta Credential Manager, Linux'ta Secret Service); hiçbir zaman yapılandırma ya da proje dosyasına yazılmaz. Sistemde kasa yoksa bulut YZ kullanılamaz; programın geri kalanı değişmez. **Anahtarı kaldır** anahtarı kasadan siler.
-- **Model kataloğu, karşılaştırıcı ve maliyet simülatörü.** **Model kataloğu** her modeli bir kez gösterir; modelin sunulduğu sağlayıcıları, her birinin fiyatını ve her erişimin yeteneklerini içerir. Henüz doğrulanmamış bir erişim, doğrulama bekliyor olarak görünür ve kullanılamaz. **Karşılaştırıcı** ve **Maliyet simülatörü** gönderimden önce maliyeti tahmin eder; değerler tahmindir, ücretlendirmeyi sağlayıcı yapar.
-- **Her gönderimde onay.** Herhangi bir şey göndermeden önce program; sağlayıcıyı ve hedef adresini, modeli, gönderilecek dosyaları ve metni, amacı, tahmini maliyeti ve verilerin saklanması hakkında bilinenleri gösteren bir pencere açar. Yalnızca **Gönder** gönderimi onaylar ve onay yalnızca o gönderim için geçerlidir: dosya, model ya da amaç değişirse program yeniden sorar. Otomatik gönderim yoktur; yerel YZ'nin buluta sessizce değiştirilmesi de yoktur.
+- **Genel bakış.** Bulutun açık mı kapalı mı olduğunu (**Bulutu aç veya kapat**), kaç sağlayıcının bağlı ve kaç erişimin hazır olduğunu, ayın harcamasını sınıra göre ve **Hızlı eylemler**'i gösterir: **Video oluştur**, **Görüntü oluştur**, **Senaryo oluştur** ve **Seslendirme (TTS)**. Üstteki bilgi kutusu **✕** ile kapanır ve bir daha görünmez. Hiçbir API anahtarı girilmediği sürece hızlı eylemler, **Karşılaştırıcı** ve **Maliyet simülatörü** devre dışı kalır ("Etkinleştirilmiş sağlayıcı yok" ipucu bunu açıklar).
+- **Kapatma.** Her şeyi engellemek için genel anahtarı kapatın ya da bir sağlayıcıyı devre dışı bırakın. Yerel geçmişi silmek, sağlayıcının sakladıklarını silmez: sağlayıcının politikasına bakın.
+
+### Sağlayıcılar, katalog, karşılaştırıcı ve simülatör
+
+![Sağlayıcılar bölümü: API anahtarı, bakiye ve her sağlayıcının durumu.](imagens/en/central-provedores.jpg)
+
+**Sağlayıcılar** bölümünde sağlayıcıyı seçin, API anahtarını **API anahtarını yapıştırın** alanına yapıştırın ve **Anahtarı sakla** düğmesine tıklayın: program anahtarı sağlayıcıda sınar ve bulutu ile o sağlayıcıyı açar (dilediğiniz zaman kapatabilirsiniz). Anahtar, sistemin kimlik bilgisi kasasında saklanır (Windows'ta Credential Manager, Linux'ta Secret Service); hiçbir zaman yapılandırma ya da proje dosyasında tutulmaz. Sistemde kasa yoksa bulut YZ kullanılamaz; programın geri kalanı değişmez. **Anahtarı kaldır** anahtarı kasadan siler. Her sağlayıcıda **Kullanıma hazır** metni görünür; sağlayıcı bildiriyorsa hesabın gerçek bakiyesi (sağlayıcıya göre dolar, kredi veya karakter olarak) ya da maliyet sınırlarınıza hâlâ sığan tutar gösterilir.
+
+![Model kataloğu: filtreler, model listesi ve seçilen modelin formu.](imagens/en/central-catalogo.jpg)
+
+**Model kataloğu** her modeli bir kez gösterir; modeli sunan sağlayıcıları, her birinin fiyatlarını ve her erişimin yeteneklerini içerir. **Filtreler**'i (**Sağlayıcı**, **İçerik türü** ve **Modelin ne yaptığı**), **Model, kaynak veya açıklama ara…** aramasını, **Göster** filtresini (tümü, etkin olanlar veya etkin olmayanlar) ve **Sırala** seçeneğini kullanın; **Filtreleri temizle** başa döndürür. Her model **Etkin** mi **Etkin değil** mi olduğunu gösterir. Henüz gerçek bir anahtarla doğrulanmamış bir erişim, doğrulama bekliyor olarak görünür; sağlayıcıda anahtar olur olmaz kullanılabilir, ancak gönderim başarısız olabilir ve program bunu siz onay vermeden önce bildirir. Bir model seçtiğinizde yandaki form onun alanlarını gösterir (istem, en boy oranı, süre, referans dosyaları…); **?** düğmesi her alanı ve programın gönderimden önce denetlediği sınırları açıklar.
+
+![Fiyat karşılaştırıcısı: aynı modelin sağlayıcıları arasındaki en düşük fiyat.](imagens/en/central-comparador.jpg)
+
+**Fiyat karşılaştırıcısı**, aynı modeli sunan sağlayıcıları yan yana koyar ve **En düşük fiyat**'ı vurgular. **Maliyet simülatörü** göndermeden önce bir işlemi tahmin eder: modeli, **Miktar**'ı (video saniyesi, görüntü, karakter…) ve **× çalıştırma** sayısını seçin; tahmini maliyeti ve ayın harcamasını görün. Bu ekranlarda hiçbir şey gönderilmez. Değerler tahmindir; ücretlendirmeyi sağlayıcı yapar ve değişebilir.
+
+![Maliyet simülatörü: bir video üretiminin tahmini.](imagens/en/central-simulador.jpg)
+
+### İstek gönderme ve onay
+
+**Model kataloğu**'ndan modeli seçin, formu doldurun ve gönder düğmesine tıklayın. **Her gönderimde onay:** herhangi bir şey göndermeden önce program; sağlayıcıyı ve hedef adresini, modeli, gönderilecek dosyaları ve metni, amacı, tahmini maliyeti ve verilerin saklanması hakkında bilinenleri gösteren bir pencere açar. Yalnızca **Gönder** gönderimi onaylar ve onay yalnızca o gönderim için geçerlidir: dosya, model ya da amaç değişirse program yeniden sorar. Otomatik gönderim yoktur; yerel YZ'nin buluta sessizce değiştirilmesi de yoktur.
+
+![Onay penceresi: sağlayıcı, model, gönderilen metin ve tahmini maliyet.](imagens/en/central-consentimento.jpg)
+
 - **Girdi dosyaları.** Bazı modeller referans olarak görüntü, video veya ses dosyalarını kabul eder. Modelin formunda **Dosya seç…** sistemin dosya seçicisini açar, **Kitaplıktan** ise açık projenin medyalarını listeler. Program uzantıyı, türü ve içeriği denetler (adı değiştirilmiş bir dosya reddedilir) ve onay penceresinde her dosyanın yalnızca adını, türünü ve boyutunu gösterir; klasörü asla göstermez. Bazı sağlayıcılar gönderilen dosyayı silinene kadar hesabınızda tutar: program görev bittiğinde dosyayı siler ve o sırada bağlantı yoksa daha sonra yeniden dener. Dosya orada kaldığı sürece sağlayıcıdaki hesabınızın alanını kullanır.
 - **Bütçe.** **YZ ayarları** bölümünde işlem, gün ve ay başına maliyet sınırlarını belirleyin. Program, sınırı aşacak gönderimi engeller; varsayılan olarak fiyatı bilinmeyen gönderimi de engeller (**Fiyat bilinmediğinde gönderimi engelle**). **Tüketim geçmişi** tahmin edilen ve sağlayıcının bildirdiği tutarları gösterir.
-- **Görevler.** Video ve görüntü üretimi genellikle dakikalar sürer. **Görevler** bölümünde durumu izlersiniz ve sağlayıcı izin veriyorsa iptal edersiniz. Sağlayıcı iptali desteklemiyorsa program yalnızca takibin durdurulduğunu bildirir; sağlayıcı işi yine tamamlayıp ücretlendirebilir. Gönderim sırasında bağlantı koparsa görev belirsiz olarak kalır ve **kendiliğinden yeniden gönderilmez**; böylece iki kez ödemezsiniz: denemeden önce durumu kontrol edin. Sağlayıcılar sonuçları kısa süre saklar; görev bitince dosyayı hemen alın.
-- **Sonuç.** Tamamlanmış bir görevde **Kitaplığa içe aktar** dosyayı indirir, türünü ve boyutunu denetler ve **YZ (bulut)** kategorisine koyar; proje dosyanın kaynağını (sağlayıcı, model ve görev) saklar, ama istek metnini saklamaz. **Zaman çizelgesine ekle** medyayı imlecin olduğu yerde, boş ve kilitsiz bir parçaya (ya da yeni bir parçaya) koyar; **Geri al** bunu geri alır.
-- **Kapatma.** Her şeyi engellemek için genel anahtarı kapatın ya da bir sağlayıcıyı devre dışı bırakın. Yerel tüketim geçmişini silmek, sağlayıcıda saklananları silmez: sağlayıcının politikasına bakın.
+
+![YZ ayarları: bulutun genel anahtarı ve maliyet sınırları.](imagens/en/central-configuracoes.jpg)
+
+### Görevler, Kütüphane ve Tüketim geçmişi
+
+Video ve görüntü üretimi genellikle dakikalar sürer. **Görevler** bölümünde her isteğin durumunu (çalışıyor, tamamlandı, başarısız) izler ve sağlayıcı izin veriyorsa iptal edersiniz. Sağlayıcı iptal sunmuyorsa program yalnızca takibin durdurulduğunu, sağlayıcının işi yine tamamlayıp ücretlendirebileceğini bildirir. Gönderim sırasında bağlantı koparsa görev belirsiz olarak kalır ve **kendiliğinden yeniden gönderilmez**; böylece iki kez ödemezsiniz: yeniden denemeden önce durumu kontrol edin. Sağlayıcılar sonuçları kısa süre saklar; görev bitince dosyayı hemen alın. Sekme son 48 saatin görevlerini gösterir; daha önce bitenler görev geçmişinden çıkar (kaydedilen tüketim ve Kütüphane dosyaları kalır). **Yenile** sağlayıcılara danışır, **Tamamlananları temizle** ve **Başarısızları temizle** bitmiş ya da başarısız görevleri geçmişten kaldırır (onayla), **Seçimi sil** (Delete) seçilen görevleri siler.
+
+![Bulut görevleri: tamamlanmış bir video ve bir görüntü, çalışan bir görev ve başarısız bir görev.](imagens/en/central-tarefas.jpg)
+
+- **Sonuç.** Tamamlanan her görev, maliyetin altında üretilen dosyanın türünü ve adını gösterir. **Görev satırına ekle** dosyayı indirir, türünü ve boyutunu denetler ve listenin yanındaki **Test görüntüleyicisi**'ne koyar: yalnızca sayfaya ait geçici bir projenin monitörü ve görev satırı (düzenleyicinin zaman çizelgesiyle aynı); açık projeye dokunmaz ve sayfadan çıkınca kaybolur. Karar vermeden önce YZ'nin ürettiğini görmek ve dinlemek için kullanın. **Zaman çizelgesine ekle** dosyayı projenin kütüphanesine **YZ (bulut)** kategorisinde aktarır (proje nereden geldiğini saklar, ama istek metnini saklamaz) ve imlecin olduğu yere, boş ve kilitsiz bir parçaya (ya da yeni bir parçaya) koyar; **Geri al** bunu geri alır. **İptal** ve **Sil** yan yanadır ve aynı boyuttadır.
+- **Kütüphane.** Bir görev tamamlandığında uygulama sonucu kendiliğinden, yalnızca bir kez, yapılandırılmış proje klasörünün içindeki **Library** klasörüne indirir (klasörün adı her dilde hep budur); her sağlayıcı için bir alt klasör kullanılır ve yoksa uygulama oluşturur. Dosyanın adı "tarih saat model tür sağlayıcıdan gelen ad" biçimindedir; tarihte eğik çizgi ya da iki nokta yoktur. Kütüphane tüm projelerde ortaktır. **Kütüphane** bölümü (Genel bakış'ın hemen ardından) sonuçları solda küçük resimle, tarih, sağlayıcı ve **Tür** filtreleriyle listeler (her seçenek kaç sonuç olduğunu gösterir); her satırda **Sil** (dosyayı bilgisayardan siler), **Kütüphane satırına ekle** (Kütüphane görüntüleyicisinde gösterir; bunun Görevler bölümünden ayrı, kendi satırı vardır ve projeye dokunmaz) ve **Zaman çizelgesine ekle** (açık projeye aktarır ve dizinin sonuna koyar) bulunur.
+
+![YZ sonuçlarının kütüphanesi: küçük resimler, filtreler ve her sonucun düğmeleri.](imagens/en/central-biblioteca.jpg)
+
+**Tüketim geçmişi** her işlemi tarih ve saat, model, sağlayıcı, tür ve dosya ile, ayrıca kaynağıyla birlikte tutarı (tahmini ya da sağlayıcının bildirdiği) listeler. Dönemi **Başlangıç** ve **Bitiş** ile (geçerli ay seçili gelir) ve sağlayıcıyı seçin; **Dönem toplamı** ve her sağlayıcının tüketimi listenin üstünde görünür.
+
+![Tüketim geçmişi: filtreler, dönem toplamı ve işlem listesi.](imagens/en/central-historico.jpg)
+
+### Düzenleyicide uzak YZ
+
+Düzenleyici kütüphanesinin **YZ** bölümü (sol panel), düzenlemeden çıkmadan uzak YZ'lere istek gönderir. Etkin sağlayıcıların modelleri arasından birini seçin; girdi olarak zaman çizelgesinde seçili klibi (dosyanın tamamı) ya da Kütüphane sekmesindeki medyaları kullanın, isteği yazın ve gönderin. Gönderim onayınızı ister ve Merkez'de de görünür (Görevler, Tüketim geçmişi ve Kütüphane). Görev bittiğinde sonuç indirilir, kendiliğinden projenin kütüphanesine girer ve zaman çizelgesine konur; düzenleyici bunu bildirir. **Monitörde incele** sonucu monitörde gösterir, **Zaman çizelgesine ekle** onu projeye taşır. **Geri al** eklemeyi geri alır.
+
+![Düzenleyici kütüphanesinin YZ bölümü: seçilmiş bir video modeli ve istek.](imagens/en/ia-remota-editor.jpg)
+
+### Örnek: uzak YZ ile video ve görüntü
+
+Bu örnek, farklı sağlayıcılardan iki model kullanır. Başlamadan önce bulutu açın ve her sağlayıcının API anahtarını **Sağlayıcılar, katalog, karşılaştırıcı ve simülatör** başlığında anlatıldığı gibi saklayın.
+
+1. **Sahilde yürüyen iki kişinin 4 saniyelik videosu (Seedance 2.0 Mini).** **Model kataloğu**'nda **Seedance 2.0 Mini**'yi ve anahtarı olan bir sağlayıcıyı seçin (örneğin **Karşılaştırıcı**'daki en düşük fiyatlı olanı). İsteği yazın (örneğin "gün batarken sahilde birlikte yürüyen iki kişi, yumuşak dalgalar, geniş plan"), çözünürlük olarak 720p'yi, süre olarak 4 saniyeyi seçin ve isterseniz üretilen sesi kapatın. Maliyet tahminini denetleyin (720p'de 4 saniye için yaklaşık 0,33 ABD doları) ve göndermek için tıklayın.
+2. **Ormanda bir ergenin görüntüsü (Nano Banana 2).** **Nano Banana 2**'yi seçin, isteği yazın (örneğin "yeşil bir ormanda bir ergenin gerçekçi portresi, ağaçların arasından yumuşak ışık") ve gönderin.
+3. Onay penceresinde sağlayıcıyı, metni ve maliyeti denetleyin ve **Gönder**'e tıklayın. **Görevler**'de izleyin: video genellikle bir iki dakika, görüntü ise saniyeler sürer.
+4. Görevler bittiğinde sonuç **Kütüphane**'ye indirilir. Karar vermeden önce görmek ve dinlemek için **Görev satırına ekle**'yi, projeye taşımak için **Zaman çizelgesine ekle**'yi kullanın.
+
+![Seedance 2.0 Mini ile üretilen örnek videodan bir kare: sahilde yürüyen iki kişi.](imagens/en/ia-exemplo-video.jpg)
+
+![Nano Banana 2 ile üretilen örnek görüntü: ormanda bir ergen.](imagens/en/ia-exemplo-imagem.jpg)
 
 ### Bir işlemi iptal et
 
@@ -778,6 +858,10 @@ Kullanılan lisansları ve üçüncü taraf bileşenleri görmek için **Yardım
 ### YZ özelliği "Kullanılamıyor" görünüyor
 
 Özelliğin modeli henüz yüklenmedi. **Araçlar › YZ modelleri…** menüsüne gidin, **Modelleri indir…**'e tıklayın, modelleri seçin ve **Yükle**'ye tıklayın. Araç varsa önce bağımlılıkları yükler. **Arka planı kaldır** özelliği için kurulum gerekmez.
+
+### Bulut YZ göndermiyor veya görev başarısız oldu
+
+**Uzak ve Bulut Yapay Zeka Merkezi**'nde bulutun ve sağlayıcının açık olduğunu, API anahtarının saklandığını (**Sağlayıcılar**, **Anahtarı sakla**) ve maliyet sınırına ulaşılmadığını (**YZ ayarları**) denetleyin. **Görevler**'de başarısız görev, sağlayıcının bildirdiği nedeni ve bekleyen ödeme ya da reddedilen anahtar gibi en sık durumlar için bir ipucu gösterir. İnternet yoksa hiçbir ücret alınmaz ve düzenleyici çalışmaya devam eder. Bağlantı gönderim sırasında koptuysa görev belirsiz olarak kalır ve kendiliğinden yeniden gönderilmez: yeniden denemeden önce durumu denetleyin.
 
 ### Model kurulumu kesildi
 

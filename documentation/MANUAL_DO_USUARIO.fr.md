@@ -4,6 +4,27 @@ Ce manuel explique comment installer, utiliser et configurer Meu Editor de Víde
 
 Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbole › sépare les niveaux d'un menu : **Fichier › Exporter…** signifie ouvrir le menu Fichier et choisir Exporter.
 
+## Nouveautés des versions 1.5.0 et 1.4.1
+
+**Version 1.5.0 (7 décembre 2026) : IA distantes et dans le cloud.** La grande nouveauté est le **Centre des IA distantes et dans le cloud**, qui connecte l'éditeur à des fournisseurs externes d'intelligence artificielle (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) pour générer des images, des vidéos et des voix et rédiger des textes, avec votre propre clé d'API. Il est désactivé par défaut, et rien ne quitte votre ordinateur sans votre autorisation à chaque envoi. Voir les détails dans **Centre des IA distantes et dans le cloud**, à la section **Intelligence artificielle**.
+
+- **Vue d'ensemble, Fournisseurs et Catalogue de modèles :** enregistrez la clé de chaque fournisseur, consultez le solde et filtrez les modèles par fournisseur, type de contenu et ce que fait le modèle.
+- **Comparateur de prix et Simulateur de coûts :** estimez le coût avant d'envoyer quoi que ce soit.
+- **Consentement à chaque envoi, limites de coût et Historique de consommation :** vous voyez ce qui sera envoyé, vous contrôlez combien vous dépensez et vous suivez la consommation par période et par fournisseur.
+- **Tâches et Visualiseur de tests :** suivez la génération, annulez quand le fournisseur le permet, et regardez et écoutez le résultat avant de décider ce que vous en faites.
+- **Bibliothèque de résultats :** chaque résultat terminé est téléchargé une seule fois dans le dossier Library, avec une miniature, des filtres et des boutons pour l'insérer dans le projet.
+- **IA distante dans l'éditeur :** l'onglet **IA** de la bibliothèque de l'éditeur envoie des demandes aux IA distantes à partir du clip sélectionné et de vos médias, et place automatiquement le résultat dans la bibliothèque du projet et dans la timeline.
+- **Modèles d'IA locales :** le menu **Outils › Modèles d'IA locales** gère les modèles qui s'exécutent sur votre ordinateur et qui continuent de fonctionner sans internet.
+
+**Version 1.4.1 (4 décembre 2026).**
+
+- Le téléchargement des modèles d'IA réessaie automatiquement après un échec réseau et explique quoi faire lorsque le fichier n'est plus disponible.
+- La fenêtre de parole (sous-titres et voix) s'ouvre déjà dans la langue de l'interface et inclut le français et l'allemand.
+- Les galeries **Filtres**, **Effets** et **Couleur** affichent des miniatures réalisées avec des images de vidéos réelles, et l'onglet **IA** montre le résultat de **Supprimer l'arrière-plan**.
+- Six autres langues peuvent être installées depuis le site (italien, indonésien, turc, tagalog, néerlandais et danois), avec le manuel dans la même langue.
+- Le programme fonctionne sous Windows 11 et Linux (Debian 12 ou plus récent, Ubuntu 22.04 ou plus récent), avec des paquets pour Debian et Ubuntu, Fedora et Arch Linux.
+- Correction de l'erreur à la fermeture de l'éditeur, et textes et traductions révisés dans les six langues.
+
 ## Premiers pas
 
 Meu Editor de Vídeo fonctionne sous Windows 11 64 bits et sous Linux 64 bits (Debian 12 ou plus récent, Ubuntu 22.04 ou plus récent). Sous Windows, utilisez l'un des deux fichiers d'installation :
@@ -561,15 +582,74 @@ Répond aux questions sur le logiciel et sur le montage vidéo d'après ce manue
 
 Le **Centre d'IA** réunit, en un seul endroit, l'IA qui fonctionne sur votre ordinateur et l'IA cloud. Ouvrez-le par **Outils › Centre d'IA**. L'IA cloud est **facultative et désactivée** : tant que vous ne l'activez pas, rien ne sort de votre ordinateur, et l'éditeur ainsi que toutes les fonctions d'IA décrites plus haut fonctionnent normalement, même sans internet.
 
+![Vue d'ensemble du Centre des IA distantes et dans le cloud, avec le fournisseur, la dépense du mois et les actions rapides.](imagens/fr/central-visao-geral.jpg)
+
+Le Centre comporte neuf sections, sous forme d'onglets en haut : **Vue d'ensemble**, **Bibliothèque**, **Fournisseurs**, **Catalogue de modèles**, **Comparateur**, **Simulateur de coûts**, **Historique de consommation**, **Tâches** et **Paramètres de l'IA**. Le bouton **Retour à l'éditeur** revient à la fenêtre de montage. Les sous-sections suivantes expliquent chaque partie ; pour le pas-à-pas d'un exemple complet, voir **Exemple : vidéo et image avec une IA distante**.
+
 - **Ce qu'est le cloud.** Des fournisseurs comme OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai et ElevenLabs proposent des modèles qui génèrent des images, des vidéos et des voix, ou rédigent des textes. Pour les utiliser, il vous faut un compte d'API **auprès du fournisseur lui-même**, facturé séparément : les abonnements aux applications grand public (comme ChatGPT Plus ou Claude Pro) ne donnent pas accès aux API.
-- **Activer.** Dans **Paramètres de l'IA**, activez **Activer l'IA cloud (clé générale)**. Ensuite, dans **Fournisseurs**, choisissez le fournisseur, collez la clé d'API et cliquez sur **Enregistrer la clé** ; activez le fournisseur avec **Activer ce fournisseur**. La clé est conservée dans le coffre-fort des identifiants du système (Credential Manager sous Windows, Secret Service sous Linux), jamais dans un fichier de configuration ou de projet. Si le système n'a pas de coffre-fort, l'IA cloud reste indisponible ; le reste du programme ne change pas. **Supprimer la clé** efface la clé du coffre-fort.
-- **Catalogue, comparateur et simulateur.** Le **Catalogue de modèles** présente chaque modèle une seule fois, avec les fournisseurs qui le proposent, les prix de chacun et les capacités de chaque accès. Un accès pas encore validé apparaît comme en attente de validation et ne peut pas être utilisé. Le **Comparateur** et le **Simulateur de coûts** estiment le coût avant l'envoi ; ce sont des estimations, la facturation vient du fournisseur.
-- **Consentement à chaque envoi.** Avant d'envoyer quoi que ce soit, le programme affiche une fenêtre avec le fournisseur et l'adresse de destination, le modèle, les fichiers et le texte qui seront envoyés, la finalité, le coût estimé et ce que l'on sait sur la conservation des données. Seul **Envoyer** autorise, et l'autorisation ne vaut que pour cet envoi : si le fichier, le modèle ou la finalité changent, le programme demande de nouveau. Il n'y a jamais d'envoi automatique ni de remplacement silencieux de l'IA locale par l'IA cloud.
+- **Vue d'ensemble.** Indique si le cloud est activé ou désactivé (**Activer ou désactiver le cloud**), combien de fournisseurs sont connectés et combien d'accès sont prêts, la dépense du mois par rapport à la limite et les **Actions rapides** : **Créer une vidéo**, **Créer une image**, **Créer un script** et **Narration (TTS)**. L'encadré d'information en haut se ferme avec le **✕** et ne réapparaît plus. Tant qu'aucune clé d'API n'a été saisie, les actions rapides, le **Comparateur** et le **Simulateur de coûts** restent désactivés (l'info-bulle « Aucun fournisseur activé » l'explique).
+- **Désactiver.** Désactivez l'interrupteur général pour tout bloquer, ou désactivez un fournisseur. Effacer l'historique local n'efface pas ce que le fournisseur a pu conserver : consultez sa politique.
+
+### Fournisseurs, catalogue, comparateur et simulateur
+
+![Section Fournisseurs, avec la clé d'API, le solde et l'état de chaque fournisseur.](imagens/fr/central-provedores.jpg)
+
+Dans **Fournisseurs**, choisissez le fournisseur, collez la clé d'API dans **Collez la clé API** et cliquez sur **Enregistrer la clé** : le programme teste la clé auprès du fournisseur, puis active le cloud et ce fournisseur (vous pouvez les désactiver quand vous voulez). La clé est conservée dans le coffre-fort des identifiants du système (Credential Manager sous Windows, Secret Service sous Linux), jamais dans un fichier de configuration ou de projet. Si le système n'a pas de coffre-fort, l'IA cloud reste indisponible ; le reste du programme ne change pas. **Supprimer la clé** efface la clé du coffre-fort. Chaque fournisseur affiche le texte **Prêt à l'emploi** avec le solde réel du compte lorsque le fournisseur en communique un (en dollars, en crédits ou en caractères, selon le fournisseur) ou le montant encore disponible dans vos limites de coût.
+
+![Catalogue de modèles, avec les filtres, la liste des modèles et le formulaire du modèle choisi.](imagens/fr/central-catalogo.jpg)
+
+Le **Catalogue de modèles** présente chaque modèle une seule fois, avec les fournisseurs qui le proposent, les prix de chacun et les capacités de chaque accès. Utilisez les **Filtres** (**Fournisseur**, **Type de contenu** et **Ce que fait le modèle**), la recherche **Rechercher un modèle, une capacité ou une description…**, le filtre **Afficher** (tous, activés ou non activés) et **Trier par** ; **Effacer les filtres** revient au début. Chaque modèle indique s'il est **Activé** ou **Non activé**. Un accès qui n'a pas encore été validé avec une vraie clé apparaît comme en attente de validation ; il peut être utilisé dès que le fournisseur a une clé, mais l'envoi peut échouer, et le programme vous en avertit avant que vous donniez votre consentement. Lorsque vous choisissez un modèle, le formulaire à côté affiche ses champs (prompt, proportion, durée, fichiers de référence…), avec le bouton **?** qui explique chaque champ et les limites que le programme vérifie avant l'envoi.
+
+![Comparateur de prix, avec le prix le plus bas parmi les fournisseurs d'un même modèle.](imagens/fr/central-comparador.jpg)
+
+Le **Comparateur de prix** met côte à côte les fournisseurs qui proposent le même modèle et met en évidence le **Prix le plus bas**. Le **Simulateur de coûts** estime une opération avant l'envoi : choisissez le modèle, la **Quantité** (secondes de vidéo, images, caractères…) et le nombre de **× exécutions**, et consultez le coût estimé, ainsi que la dépense du mois. Rien n'est envoyé depuis ces écrans. Les valeurs sont des estimations ; la facturation vient du fournisseur et peut varier.
+
+![Simulateur de coûts, avec l'estimation d'une génération de vidéo.](imagens/fr/central-simulador.jpg)
+
+### Envoyer une demande et le consentement
+
+Choisissez le modèle dans le **Catalogue de modèles**, remplissez le formulaire et cliquez sur envoyer. **Consentement à chaque envoi :** avant d'envoyer quoi que ce soit, le programme affiche une fenêtre avec le fournisseur et l'adresse de destination, le modèle, les fichiers et le texte qui seront envoyés, la finalité, le coût estimé et ce que l'on sait de la conservation des données. Seul **Envoyer** autorise, et l'autorisation ne vaut que pour cet envoi : si le fichier, le modèle ou la finalité changent, le programme redemande. Il n'y a jamais d'envoi automatique ni de remplacement silencieux de l'IA locale par le cloud.
+
+![Fenêtre de consentement, avec le fournisseur, le modèle, le texte envoyé et le coût estimé.](imagens/fr/central-consentimento.jpg)
+
 - **Fichiers d'entrée.** Certains modèles acceptent des images, des vidéos ou des fichiers audio de référence. Dans le formulaire du modèle, **Choisir un fichier…** ouvre le sélecteur du système et **Depuis la bibliothèque** liste les médias du projet ouvert. Le programme vérifie l'extension, le type et le contenu (un fichier renommé est refusé) et n'affiche, dans la fenêtre de consentement, que le nom, le type et la taille de chaque fichier, jamais le dossier. Certains fournisseurs conservent le fichier envoyé dans votre compte jusqu'à ce qu'il soit supprimé : le programme le supprime à la fin de la tâche et, s'il n'y a pas de connexion à ce moment-là, réessaie plus tard. Tant qu'il s'y trouve, le fichier occupe l'espace de votre compte chez le fournisseur.
 - **Budget.** Dans **Paramètres de l'IA**, définissez des plafonds de coût par opération, par jour et par mois. Le programme bloque l'envoi qui dépasserait un plafond et, par défaut, aussi celui dont le prix est inconnu (**Bloquer l'envoi lorsque le prix est inconnu**). L'**Historique de consommation** montre ce qui a été estimé et ce que le fournisseur a déclaré.
-- **Tâches.** La génération de vidéo et d'image prend souvent plusieurs minutes. Dans **Tâches**, vous suivez l'état et, si le fournisseur le permet, vous annulez. Quand le fournisseur n'offre pas d'annulation, le programme indique que seul le suivi a été interrompu et que le fournisseur peut encore terminer et facturer. Si la connexion tombe pendant l'envoi, la tâche reste incertaine et **n'est pas renvoyée automatiquement**, pour que vous ne payiez pas deux fois : vérifiez l'état avant de réessayer. Les fournisseurs gardent les résultats peu de temps ; récupérez le fichier dès que la tâche est terminée.
-- **Résultat.** Pour une tâche terminée, **Importer dans la bibliothèque** télécharge le fichier, vérifie le type et la taille, et le place dans la catégorie **IA (cloud)** ; le projet garde la provenance (fournisseur, modèle et tâche), mais pas le texte de la demande. **Insérer dans la timeline** place le média au curseur, sur une piste libre et déverrouillée (ou sur une nouvelle piste), et **Annuler** le défait.
-- **Désactiver.** Désactivez la clé générale pour bloquer tout, ou désactivez un fournisseur. Effacer l'historique local n'efface pas ce que le fournisseur a pu conserver : consultez sa politique.
+
+![Paramètres de l'IA, avec l'interrupteur général du cloud et les limites de coût.](imagens/fr/central-configuracoes.jpg)
+
+### Tâches, Bibliothèque et Historique de consommation
+
+La génération de vidéo et d'image prend souvent plusieurs minutes. Dans **Tâches**, vous suivez l'état de chaque demande (en cours, terminée, en échec) et, si le fournisseur le permet, vous l'annulez. Quand le fournisseur ne propose pas l'annulation, le programme indique que seul le suivi a été interrompu et que le fournisseur peut encore terminer et facturer. Si la connexion tombe en plein envoi, la tâche reste incertaine et **n'est pas renvoyée automatiquement**, pour que vous ne payiez pas deux fois : vérifiez l'état avant de réessayer. Les fournisseurs conservent les résultats peu de temps ; récupérez le fichier dès que la tâche est terminée. L'onglet affiche les tâches des dernières 48 heures ; celles terminées depuis plus longtemps quittent l'historique des tâches (la consommation enregistrée et les fichiers de la Bibliothèque restent). **Actualiser** interroge les fournisseurs, **Effacer les terminées** et **Effacer les échecs** retirent de l'historique les tâches terminées ou en échec (avec confirmation), et **Supprimer la sélection** (Suppr) supprime les tâches choisies.
+
+![Tâches dans le cloud, avec une vidéo et une image terminées, une tâche en cours et une en échec.](imagens/fr/central-tarefas.jpg)
+
+- **Résultat.** Chaque tâche terminée affiche, sous le coût, le type et le nom du fichier généré. **Insérer dans la ligne de tâches** télécharge le fichier, vérifie le type et la taille et le place dans le **Visualiseur de tests**, à côté de la liste : un moniteur et une ligne de tâches (la même timeline que l'éditeur) d'un projet temporaire, propre à la page, qui ne touche pas au projet ouvert et disparaît quand vous quittez la page. Utilisez-le pour voir et écouter ce que l'IA a généré avant de décider. **Insérer dans la timeline** importe le fichier dans la bibliothèque du projet, dans la catégorie **IA (cloud)** (le projet conserve son origine, mais pas le texte de la demande), et le place au curseur, sur une piste libre et déverrouillée (ou sur une nouvelle piste) ; **Annuler** annule. **Annuler** et **Supprimer** sont côte à côte, de la même taille.
+- **Bibliothèque.** Lorsqu'une tâche est terminée, l'application télécharge automatiquement le résultat, une seule fois, dans le dossier **Library**, à l'intérieur du dossier de projets configuré (le nom du dossier est toujours celui-ci, quelle que soit la langue), dans un sous-dossier par fournisseur, que l'application crée s'ils n'existent pas. Le fichier s'appelle « date heure modèle type nom reçu du fournisseur », avec la date sans barres obliques ni deux-points. La Bibliothèque est partagée par tous les projets. La section **Bibliothèque** (juste après Vue d'ensemble) liste les résultats avec une miniature à gauche, des filtres de dates, de fournisseur et de **Type** (chaque option indique combien de résultats existent), et chaque ligne a **Supprimer** (efface le fichier de l'ordinateur), **Insérer dans la ligne de la bibliothèque** (affiche dans le visualiseur de la Bibliothèque, qui a sa propre ligne, distincte de la section Tâches, sans toucher au projet) et **Insérer dans la timeline** (importe dans le projet ouvert et place à la fin de la séquence).
+
+![Bibliothèque de résultats des IA, avec les miniatures, les filtres et les boutons de chaque résultat.](imagens/fr/central-biblioteca.jpg)
+
+L'**Historique de consommation** liste chaque opération avec la date et l'heure, le modèle, le fournisseur, le type et le fichier, et le montant avec son origine (estimé ou communiqué par le fournisseur). Choisissez la période dans **Du** et **Au** (le mois en cours est sélectionné par défaut) et le fournisseur ; le **Total de la période** et la consommation de chaque fournisseur s'affichent au-dessus de la liste.
+
+![Historique de consommation, avec les filtres, le total de la période et la liste des opérations.](imagens/fr/central-historico.jpg)
+
+### IA distante dans l'éditeur
+
+La section **IA** de la bibliothèque de l'éditeur (panneau de gauche) envoie des demandes aux IA distantes sans quitter le montage. Choisissez un modèle parmi ceux des fournisseurs activés, utilisez comme entrée le clip sélectionné dans la timeline (le fichier entier) ou des médias de l'onglet Bibliothèque, écrivez la demande et envoyez. L'envoi demande votre consentement et apparaît aussi dans le Centre (Tâches, Historique de consommation et Bibliothèque). Quand la tâche est terminée, le résultat est téléchargé, entre automatiquement dans la bibliothèque du projet et est placé dans la timeline, et l'éditeur vous en informe ; **Vérifier dans le moniteur** affiche le résultat dans le moniteur, et **Insérer dans la timeline** le place dans le projet. **Annuler** annule l'insertion.
+
+![Section IA de la bibliothèque de l'éditeur, avec un modèle de vidéo choisi et la demande.](imagens/fr/ia-remota-editor.jpg)
+
+### Exemple : vidéo et image avec une IA distante
+
+Cet exemple utilise deux modèles de fournisseurs différents. Avant de commencer, activez le cloud et enregistrez la clé d'API de chaque fournisseur, comme décrit dans **Fournisseurs, catalogue, comparateur et simulateur**.
+
+1. **Vidéo de 4 secondes avec deux personnes qui marchent sur la plage (Seedance 2.0 Mini).** Dans le **Catalogue de modèles**, choisissez **Seedance 2.0 Mini** et un fournisseur ayant une clé (par exemple, le moins cher dans le **Comparateur**). Écrivez la demande (par exemple, « deux personnes marchant ensemble sur une plage au crépuscule, vagues douces, plan large »), choisissez la résolution 720p, la durée de 4 secondes et, si vous le souhaitez, désactivez l'audio généré. Vérifiez l'estimation du coût (environ 0,33 $US pour 4 secondes en 720p) et cliquez pour envoyer.
+2. **Image d'un adolescent dans la forêt (Nano Banana 2).** Choisissez **Nano Banana 2**, écrivez la demande (par exemple, « portrait réaliste d'un adolescent dans une forêt verte, lumière douce entre les arbres ») et envoyez.
+3. Dans la fenêtre de consentement, vérifiez le fournisseur, le texte et le coût et cliquez sur **Envoyer**. Suivez dans **Tâches** : la vidéo prend généralement une ou deux minutes, et l'image, quelques secondes.
+4. Quand les tâches sont terminées, le résultat est téléchargé dans la **Bibliothèque**. Utilisez **Insérer dans la ligne de tâches** pour voir et écouter avant de décider et **Insérer dans la timeline** pour le placer dans le projet.
+
+![Image de la vidéo d'exemple générée avec Seedance 2.0 Mini : deux personnes qui marchent sur la plage.](imagens/fr/ia-exemplo-video.jpg)
+
+![Image d'exemple générée avec Nano Banana 2 : un adolescent dans la forêt.](imagens/fr/ia-exemplo-imagem.jpg)
 
 ### Annuler un traitement
 
@@ -778,6 +858,10 @@ Pour voir les licences et les composants tiers utilisés, ouvrez **Aide › À p
 ### La fonction d'IA est « Indisponible »
 
 Le modèle de la fonction n'a pas encore été installé. Allez dans **Outils › Modèles d'IA…**, cliquez sur **Télécharger des modèles…**, choisissez les modèles et cliquez sur **Installer**. L'outil installe d'abord les dépendances, s'il y en a. Pour la fonction Supprimer l'arrière-plan, aucune installation n'est nécessaire.
+
+### L'IA cloud n'envoie pas ou la tâche a échoué
+
+Vérifiez, dans le **Centre des IA distantes et dans le cloud**, que le cloud et le fournisseur sont activés, que la clé d'API a été enregistrée (**Fournisseurs**, **Enregistrer la clé**) et que la limite de coût n'est pas atteinte (**Paramètres de l'IA**). Dans **Tâches**, la tâche en échec affiche le motif communiqué par le fournisseur et une piste pour les cas les plus courants, comme un paiement en attente ou une clé refusée. Sans internet, rien n'est facturé et l'éditeur continue de fonctionner. Si la connexion est tombée en plein envoi, la tâche reste incertaine et n'est pas renvoyée automatiquement : vérifiez l'état avant de réessayer.
 
 ### L'installation d'un modèle a été interrompue
 

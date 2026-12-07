@@ -4,6 +4,27 @@ This manual explains how to install, use and configure Meu Editor de Vídeo. It 
 
 Text in **bold** is the name of a menu, button or option. The › symbol separates menu levels: **File › Export…** means open the File menu and choose Export.
 
+## What's new in versions 1.5.0 and 1.4.1
+
+**Version 1.5.0 (December 7, 2026): remote and cloud AI.** The big new feature is the **Remote and Cloud AI Center**, which connects the editor to external artificial intelligence providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI and Kie.ai) to generate images, video and voice and to write text, using your own API key. It comes turned off, and nothing leaves your computer without your authorization for each send. See the details in **Remote and Cloud AI Center**, in the **Artificial intelligence** section.
+
+- **Overview, Providers and Model catalog:** register the key of each provider, see the balance and filter models by provider, content type and what the model does.
+- **Price comparator and Cost simulator:** estimate the cost before sending anything.
+- **Consent for every send, cost limits and Usage history:** you see what will be sent, control how much you spend and follow usage by period and by provider.
+- **Tasks and Test viewer:** follow the generation, cancel when the provider allows it, and watch and listen to the result before deciding what to do with it.
+- **Results library:** each finished result is downloaded only once to the Library folder, with a thumbnail, filters and buttons to insert it into the project.
+- **Remote AI in the editor:** the **AI** tab of the editor library sends requests to remote AIs using the selected clip and your media, and places the result in the project library and on the timeline automatically.
+- **Local AI Models:** the **Tools › Local AI Models** menu manages the models that run on your computer, which keep working without internet.
+
+**Version 1.4.1 (December 4, 2026).**
+
+- The AI model download retries on its own after a network failure and explains what to do when the file is no longer online.
+- The speech window (captions and voice) now opens with the interface language and includes French and German.
+- The **Filters**, **Effects** and **Color** galleries show thumbnails made from real video frames, and the **AI** tab shows the result of **Remove background**.
+- Six more languages can be installed from the website (Italian, Indonesian, Turkish, Tagalog, Dutch and Danish), with the manual in the same language.
+- The program runs on Windows 11 and Linux (Debian 12 or newer, Ubuntu 22.04 or newer), with packages for Debian and Ubuntu, Fedora and Arch Linux.
+- Fixed the error when closing the editor, and texts and translations were reviewed in the six languages.
+
 ## Getting started
 
 Meu Editor de Vídeo runs on 64-bit Windows 11 and on 64-bit Linux (Debian 12 or later, Ubuntu 22.04 or later). On Windows, use one of the two setup files:
@@ -561,15 +582,74 @@ Answers questions about the program and about video editing based on this manual
 
 The **AI Center** brings together, in one place, the AI that runs on your computer and the cloud AI. Open it from **Tools › AI Center**. Cloud AI is **optional and turned off**: as long as you do not turn it on, nothing leaves your computer, and the editor and all the AI features described above work normally, even without internet.
 
+![Overview of the Remote and Cloud AI Center, with the provider, the month's spending and the quick actions.](imagens/en/central-visao-geral.jpg)
+
+The Center has nine sections, in tabs at the top: **Overview**, **Library**, **Providers**, **Model catalog**, **Comparator**, **Cost simulator**, **Usage history**, **Tasks** and **AI Settings**. The **Back to editor** button returns to the editing window. The next subsections explain each part; for a step-by-step complete example, see **Example: video and image with remote AI**.
+
 - **What the cloud is.** Providers such as OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai and ElevenLabs offer models that generate images, video and voice or write text. To use them you need an API account **with the provider itself**, with separate billing: consumer app subscriptions (such as ChatGPT Plus or Claude Pro) do not give access to the APIs.
-- **Turning it on.** In **AI Settings**, turn on **Turn on cloud AI (global key)**. Then, in **Providers**, choose the provider, paste the API key and click **Save key**; enable the provider with **Enable this provider**. The key is stored in the operating system's credential vault (Credential Manager on Windows, Secret Service on Linux), never in a configuration or project file. If the system has no vault, cloud AI is unavailable; the rest of the program does not change. **Remove key** deletes the key from the vault.
-- **Catalog, comparator and simulator.** The **Model catalog** shows each model once, with the providers that offer it, the price of each provider and the capabilities of each access. An access that has not been validated yet appears as awaiting validation and cannot be used. The **Comparator** and the **Cost simulator** estimate the cost before you send; the values are estimates, and the charge comes from the provider.
-- **Consent for every send.** Before sending anything, the program shows a window with the provider and the destination address, the model, the files and text that will be sent, the purpose, the estimated cost and what is known about data retention. Only **Send** authorizes it, and the authorization applies only to that send: if the file, model or purpose changes, the program asks again. There is never automatic sending or silent switching from local AI to cloud AI.
+- **Overview.** Shows whether the cloud is on or off (**Turn cloud on or off**), how many providers are connected and how many accesses are ready, the month's spending against the limit and the **Quick actions**: **Create video**, **Create image**, **Create script** and **Narration (TTS)**. The information box at the top closes with the **✕** and does not appear again. Until an API key has been entered, the quick actions, the **Comparator** and the **Cost simulator** are disabled (the "No provider enabled" tip explains why).
+- **Turning it off.** Turn off the global key to block everything, or disable a provider. Clearing the local history does not delete what the provider may have stored: check its policy.
+
+### Providers, catalog, comparator and simulator
+
+![Providers section, with the API key, the balance and the status of each provider.](imagens/en/central-provedores.jpg)
+
+In **Providers**, choose the provider, paste the API key in **Paste the API key** and click **Save key**: the program tests the key with the provider and turns on the cloud and that provider (you can turn them off whenever you want). The key is stored in the operating system's credential vault (Credential Manager on Windows, Secret Service on Linux), never in a configuration or project file. If the system has no vault, cloud AI is unavailable; the rest of the program does not change. **Remove key** deletes the key from the vault. Each provider shows the text **Ready to use** with the real account balance when the provider reports one (in dollars, credits or characters, depending on the provider) or the amount that still fits within your cost limits.
+
+![Model catalog, with the filters, the list of models and the form of the chosen model.](imagens/en/central-catalogo.jpg)
+
+The **Model catalog** shows each model once, with the providers that offer it, the prices of each one and the capabilities of each access. Use the **Filters** (**Provider**, **Content type** and **What the model does**), the **Search model, resource or description…** search, the **Show** filter (all, enabled or not enabled) and **Sort by**; **Clear filters** goes back to the start. Each model shows whether it is **Enabled** or **Not enabled**. An access that has not yet been validated with a real key appears as awaiting validation; it can be used as soon as the provider has a key, but the send may fail, and the program warns you about this before you consent. When you choose a model, the form next to it shows its fields (prompt, aspect ratio, duration, reference files…), with the **?** button that explains each field and the limits the program checks before sending.
+
+![Price comparator, with the lowest price among the providers of the same model.](imagens/en/central-comparador.jpg)
+
+The **Price comparator** puts side by side the providers that offer the same model and highlights the **Lowest price**. The **Cost simulator** estimates an operation before you send it: choose the model, the **Quantity** (seconds of video, images, characters…) and the number of **× runs**, and see the estimated cost, along with the month's spending. Nothing is sent on these screens. The values are estimates; the charge comes from the provider and may vary.
+
+![Cost simulator, with the estimate for a video generation.](imagens/en/central-simulador.jpg)
+
+### Sending a request and consent
+
+Choose the model in the **Model catalog**, fill in the form and click send. **Consent for every send:** before sending anything, the program shows a window with the provider and the destination address, the model, the files and text that will be sent, the purpose, the estimated cost and what is known about data retention. Only **Send** authorizes it, and the authorization applies only to that send: if the file, model or purpose changes, the program asks again. There is never automatic sending or silent switching from local AI to cloud AI.
+
+![Consent window, with the provider, the model, the text sent and the estimated cost.](imagens/en/central-consentimento.jpg)
+
 - **Input files.** Some models accept reference images, videos or audio. In the model form, **Choose file…** opens the system picker and **From library** lists the media of the open project. The program checks the extension, the type and the content (a renamed file is refused) and shows, in the consent window, only the name, the type and the size of each file, never the folder. Some providers keep the uploaded file in your account until it is deleted: the program deletes it when the task ends and, if there is no connection at that moment, tries again later. While it is there, the file takes up space in your account with the provider.
 - **Budget.** In **AI Settings**, set cost limits per operation, per day and per month. The program blocks any send that would go over the limit and, by default, also a send with an unknown price (**Block sending when the price is unknown**). **Usage history** shows what was estimated and what the provider reported.
-- **Tasks.** Video and image generation usually takes minutes. In **Tasks** you follow the status and, if the provider allows it, cancel. When the provider does not offer cancellation, the program warns that only the monitoring was interrupted and that the provider may still complete and charge. If the connection drops during a send, the task is marked as uncertain and is **not sent again automatically**, so you do not pay twice: check the status before trying again. Providers keep results for a short time; bring the file as soon as the task finishes.
-- **Result.** For a finished task, **Import to library** downloads the file, checks its type and size and places it in the **AI (cloud)** category; the project records where the file came from (provider, model and task), but not the text of the request. **Insert on timeline** places the media at the playhead, on a free unlocked track (or on a new track), and **Undo** reverts it.
-- **Turning it off.** Turn off the global key to block everything, or disable a provider. Clearing the local history does not delete what the provider has stored: check its policy.
+
+![AI Settings, with the global cloud key and the cost limits.](imagens/en/central-configuracoes.jpg)
+
+### Tasks, Library and Usage history
+
+Video and image generation usually takes minutes. In **Tasks** you follow the status of each request (running, finished, failed) and, if the provider allows it, cancel. When the provider does not offer cancellation, the program warns that only the monitoring was interrupted and that the provider may still complete and charge. If the connection drops during a send, the task is marked as uncertain and is **not sent again automatically**, so you do not pay twice: check the status before trying again. Providers keep results for a short time; bring the file as soon as the task finishes. The tab shows the tasks from the last 48 hours; those finished longer ago leave the task history (the recorded usage and the Library files stay). **Refresh** queries the providers, **Clear completed** and **Clear failed** remove finished or failed tasks from the history (with confirmation), and **Delete selection** (Delete) removes the chosen tasks.
+
+![Cloud tasks, with a finished video and image, a running task and a failed one.](imagens/en/central-tarefas.jpg)
+
+- **Result.** Each finished task shows, below the cost, the type and name of the generated file. **Insert into task line** downloads the file, checks its type and size and puts it in the **Test viewer**, next to the list: a monitor and a task line (the same as the editor timeline) of a temporary project, only for the page, which does not touch the open project and disappears when you leave it. Use it to watch and listen to what the AI generated before deciding. **Insert on timeline** imports the file into the project library, in the **AI (cloud)** category (the project records where it came from, but not the text of the request), and places it at the playhead, on a free unlocked track (or on a new track); **Undo** reverts it. **Cancel** and **Delete** sit side by side, with the same size.
+- **Library.** When a task finishes, the application downloads the result on its own, only once, to the **Library** folder, inside the configured projects folder (the folder name is always this one, in any language), in one subfolder per provider, which the application creates if they do not exist. The file is named "date time model type name received from the provider", with the date without slashes or colons. The Library is shared by all projects. The **Library** section (right after Overview) lists the results with a thumbnail on the left, filters for dates, provider and **Type** (each option shows how many results exist), and each row has **Delete** (deletes the file from the computer), **Insert into library line** (shows it in the Library viewer, which has its own line, separate from the Tasks section, without touching the project) and **Insert on timeline** (imports it into the open project and places it at the end of the sequence).
+
+![Library of AI results, with the thumbnails, the filters and the buttons of each result.](imagens/en/central-biblioteca.jpg)
+
+The **Usage history** lists each operation with the date and time, the model, the provider, the type and the file, and the amount with its source (estimated or reported by the provider). Choose the period in **From** and **To** (the current month is selected) and the provider; the **Total for the period** and the usage of each provider appear above the list.
+
+![Usage history, with the filters, the total for the period and the list of operations.](imagens/en/central-historico.jpg)
+
+### Remote AI in the editor
+
+The **AI** section of the editor library (left panel) sends requests to remote AIs without leaving editing. Choose a model among those of the enabled providers, use as input the clip selected on the timeline (the whole file) or media from the Library tab, write the request and send. The send asks for your consent and also appears in the Center (Tasks, Usage history and Library). When the task finishes, the result is downloaded, goes into the project library on its own and is placed on the timeline, and the editor tells you so; **Review in monitor** shows the result in the monitor, and **Insert on timeline** takes it to the project. **Undo** reverts the insertion.
+
+![AI section of the editor library, with a video model chosen and the request.](imagens/en/ia-remota-editor.jpg)
+
+### Example: video and image with remote AI
+
+This example uses two models from different providers. Before starting, turn on the cloud and save the API key of each provider, as described in **Providers, catalog, comparator and simulator**.
+
+1. **4-second video of two people walking on the beach (Seedance 2.0 Mini).** In the **Model catalog**, choose **Seedance 2.0 Mini** and a provider with a key (for example, the lowest-priced one in the **Comparator**). Write the request (for example, "two people walking together on a beach at sunset, gentle waves, wide shot"), choose 720p resolution, a duration of 4 seconds and, if you want, turn off the generated audio. Check the cost estimate (about US$0.33 for 4 seconds at 720p) and click to send.
+2. **Image of a teenager in the forest (Nano Banana 2).** Choose **Nano Banana 2**, write the request (for example, "realistic portrait of a teenager in a green forest, soft light between the trees") and send.
+3. In the consent window, check the provider, the text and the cost and click **Send**. Follow along in **Tasks**: the video usually takes a minute or two, and the image, seconds.
+4. When the tasks finish, the result is downloaded to the **Library**. Use **Insert into task line** to watch and listen before deciding and **Insert on timeline** to take it to the project.
+
+![Frame of the example video generated with Seedance 2.0 Mini: two people walking on the beach.](imagens/en/ia-exemplo-video.jpg)
+
+![Example image generated with Nano Banana 2: a teenager in the forest.](imagens/en/ia-exemplo-imagem.jpg)
 
 ### Cancelling processing
 
@@ -778,6 +858,10 @@ To see the licenses and third-party components used, open **Help › About Meu E
 ### The AI feature is "Unavailable"
 
 The feature's model has not been installed yet. Go to **Tools › AI Models…**, click **Download models…**, choose the models and click **Install**. The tool installs the dependencies first, if any. For the Remove background feature, no installation is needed.
+
+### Cloud AI does not send or the task failed
+
+Check, in the **Remote and Cloud AI Center**, whether the cloud and the provider are turned on, whether the API key was saved (**Providers**, **Save key**) and whether the cost limit has not been reached (**AI Settings**). In **Tasks**, the failed task shows the reason reported by the provider and a tip for the most common cases, such as pending billing or a rejected key. Without internet, nothing is charged and the editor keeps working. If the connection dropped during a send, the task is marked as uncertain and is not sent again automatically: check the status before trying again.
 
 ### A model installation was interrupted
 

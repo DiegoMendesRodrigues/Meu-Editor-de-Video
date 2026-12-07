@@ -32,7 +32,7 @@ Características fundamentais:
 | Plataforma alvo | Windows 11 x64 (`win-x64`) e Linux x64 (`linux-x64`, Debian 12+ e Ubuntu 22.04+; validado pelo CI): pacotes nativos escolhidos pela propriedade `MedPlataforma` (`Directory.Build.props`; ver `DEPENDENCIAS.md`) |
 | Processamento | 100% local. O único código com rede é o downloader de modelos e o verificador de atualizações (ver [Privacidade e segurança](#privacidade-e-segurança)) |
 
-Versão atual: `1.4.1` (`<Version>` em `Directory.Build.props`).
+Versão atual: `1.5.0` (`<Version>` em `Directory.Build.props`).
 
 ---
 
@@ -969,7 +969,7 @@ O CI não baixa modelos de IA, então os testes de IA que dependem de modelo sã
 
 ### Versionamento
 
-- Versão única em `Directory.Build.props` (`<Version>1.4.1</Version>`). Ela vira `AssemblyInformationalVersion` (`AppInfo.Version`, tela Sobre, cabeçalho do `.med` em `appVersion`) e a versão do MSI (`build-installer.ps1` lê o valor e passa para o WiX).
+- Versão única em `Directory.Build.props` (`<Version>1.5.0</Version>`). Ela vira `AssemblyInformationalVersion` (`AppInfo.Version`, tela Sobre, cabeçalho do `.med` em `appVersion`) e a versão do MSI (`build-installer.ps1` lê o valor e passa para o WiX).
 - Versões de pacotes NuGet ficam centralizadas em `Directory.Packages.props` (`ManagePackageVersionsCentrally`). Mudanças de versão devem ser registradas em [DEPENDENCIAS.md](DEPENDENCIAS.md).
 - Versão do formato `.med`: `MedMigrator.Current` (independente da versão do aplicativo).
 - O `User-Agent` do downloader de modelos é fixo (`MeuEditorDeVideo/1.0`) e não acompanha a versão do aplicativo.

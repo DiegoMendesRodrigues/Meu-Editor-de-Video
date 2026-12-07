@@ -16,7 +16,7 @@ Meu Editor de Vídeo
 ## Descrição (até 10.000 caracteres)
 
 ```text
-Meu Editor de Vídeo es un editor de vídeo completo para Windows 11 que lo hace todo en tu ordenador, incluida la inteligencia artificial. Tus vídeos, fotos, audios y proyectos nunca se envían a internet.
+Meu Editor de Vídeo es un editor de vídeo completo para Windows 11 que edita y ejecuta la inteligencia artificial en tu ordenador. Tus vídeos, fotos, audios y proyectos se quedan contigo: no sale nada del ordenador, a menos que actives por decisión propia las IAs remotas y en la nube (opcionales, desactivadas por defecto).
 
 EDITA CON LIBERTAD
 Monta tu vídeo en una línea de tiempo con varias pistas de vídeo, imagen, audio, texto y subtítulos. Corta, divide, une cortes, mueve y recorta clips con precisión de fotograma, usa el ajuste magnético y la edición en cascada, marca puntos importantes y deshaz cualquier acción desde el historial. Las capas de ajuste, los clips compuestos, la pantalla dividida y la multicámara ayudan en los proyectos más grandes.
@@ -45,17 +45,20 @@ INTELIGENCIA ARTIFICIAL LOCAL
 • Reencuadrar automáticamente a 9:16, 1:1 o 4:5, siguiendo a la persona.
 Los modelos opcionales se descargan una sola vez, de los sitios oficiales de sus autores, solo cuando tú lo pides. Después, todo funciona sin internet. Usa la tarjeta gráfica (DirectML) cuando está disponible.
 
+IAS REMOTAS Y EN LA NUBE (OPCIONAL)
+Conecta proveedores de IA externos (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI y Kie.ai) desde el Centro de IAs remotas y en la nube y genera imagen, vídeo y voz o escribe guiones con tu propia clave de API. Compara precios y simula el coste antes de enviar, define límites de gasto, sigue las tareas, guarda los resultados en una biblioteca con miniaturas y colócalos en la línea de tiempo, directamente desde el editor. Viene desactivada: no se envía nada sin tu autorización en cada operación, las claves se guardan en el almacén de credenciales de Windows y el cobro lo hace el proveedor.
+
 ASISTENTE VIRTUAL
 Resuelve dudas sobre el programa en tu idioma (Shift+F1). Las respuestas salen del manual del usuario, sin internet, e indican la sección de origen.
 
 EXPORTA A DONDE QUIERAS
 Plantillas de exportación listas para YouTube, Shorts, Instagram, TikTok, WhatsApp y Facebook, o configúralo todo: formato, códec (H.264, H.265, AV1, ProRes y otros), resolución, velocidad de fotogramas y calidad. Codificación acelerada por tarjetas gráficas NVIDIA, AMD e Intel, cola de renderizado y exportación en segundo plano.
 
-SEIS IDIOMAS
-Interfaz y manual en español, inglés, portugués de Brasil, portugués de Portugal, francés y alemán.
+DOCE IDIOMAS
+Interfaz y manual en seis idiomas ya incluidos (español, inglés, portugués de Brasil, portugués de Portugal, francés y alemán) y en otros seis que instalas desde el propio programa (italiano, indonesio, turco, tagalo, neerlandés y danés).
 
 SEGURO Y PRIVADO
-Sin cuenta, sin anuncios y sin telemetría. Guardado automático y recuperación del proyecto tras un cierre inesperado.
+Sin cuenta, sin anuncios y sin telemetría. Las funciones locales funcionan sin internet. Guardado automático y recuperación del proyecto tras un cierre inesperado.
 
 TAMBIÉN PARA LINUX
 Meu Editor de Vídeo también está disponible gratis para Linux (Debian y Ubuntu), en el sitio web oficial.
@@ -66,17 +69,19 @@ Software libre, con licencia GNU GPL versión 3 o posterior.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Editor de vídeo completo con inteligencia artificial que funciona 100 % en tu ordenador: quita fondos, genera subtítulos, aísla voces, graba la pantalla y exporta para cualquier plataforma, sin enviar nada a internet.
+Editor de vídeo completo, con inteligencia artificial que funciona en tu ordenador y, si quieres, IAs remotas y en la nube (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI y Kie.ai) desde el Centro de IA. Quita fondos, genera subtítulos, aísla voces, graba la pantalla y exporta para cualquier plataforma. Sin cuenta, sin anuncios y sin telemetría.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Versión 1.4.1
-• La descarga de los modelos de IA vuelve a intentarlo sola tras un fallo de red y explica qué hacer cuando el archivo ya no está disponible.
-• La lista de idioma de la voz parte del idioma de la interfaz e incluye francés y alemán.
-• Corregido el error al cerrar el editor.
-• Textos y traducciones revisados en los seis idiomas.
+Versión 1.5.0
+• Centro de IAs remotas y en la nube: conecta proveedores externos de IA (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI y Kie.ai) con tu clave de API, elige el modelo, compara precios y estima el coste antes de enviar.
+• Viene desactivado, con consentimiento en cada envío, límites de gasto e historial de consumo.
+• Tareas con visor de pruebas y Biblioteca de resultados con miniaturas, filtros e inserción directa en la línea de tiempo.
+• Pestaña IA del editor con IA remota: el resultado entra solo en la biblioteca del proyecto y en la línea de tiempo.
+• Seis idiomas extra que se instalan desde el propio programa: italiano, indonesio, turco, tagalo, neerlandés y danés.
+• Manual del usuario y traducciones actualizados.
 ```
 
 ## Recursos do produto (até 20 itens, 200 caracteres cada)
@@ -97,9 +102,11 @@ Mezclador de audio, atenuación automática bajo la voz y normalización de sono
 Exportación a H.264, H.265, AV1 y otros formatos, con aceleración por GPU
 Plantillas de exportación listas para redes sociales y plataformas de vídeo
 Proxies para editar vídeo 4K con fluidez
-Interfaz y manual en seis idiomas
+Interfaz y manual en 12 idiomas
 Guardado automático y recuperación de proyectos
-Procesamiento 100 % local: sin cuenta, sin anuncios y sin telemetría
+Centro de IAs remotas y en la nube: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI y Kie.ai (opcional)
+Comparador de precios, simulador de costes, límites de gasto, tareas y biblioteca de resultados de las IAs remotas
+Sin cuenta, sin anuncios y sin telemetría; IA local por defecto y nube solo si la activas
 ```
 
 ## Palavras-chave de pesquisa (até 7)
@@ -143,3 +150,6 @@ Legendas das capturas (até 200 caracteres cada):
 4. `Exportación con plantillas listas para YouTube, Instagram, TikTok, WhatsApp y más.`
 5. `Modelos de IA opcionales, instalados solo cuando quieres y ejecutados en tu ordenador.`
 6. `Asistente virtual que responde a partir del manual, sin internet.`
+7. `Centro de IAs remotas y en la nube: proveedores, modelos y precios en un solo lugar, desactivado por defecto.`
+8. `Tareas de las IAs remotas, con vídeo e imagen generados, estados y costes.`
+9. `Biblioteca de resultados de las IAs, con miniaturas, filtros e inserción en la línea de tiempo.`

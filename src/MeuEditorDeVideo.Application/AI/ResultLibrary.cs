@@ -45,8 +45,8 @@ public sealed class ResultLibrary(Func<string> projectsDirectory)
 
     private static string Clean(string text)
     {
-        var invalid = Path.GetInvalidFileNameChars();
-        var cleaned = new string([.. text.Select(c => invalid.Contains(c) ? ' ' : c)]);
+        // as regras do Windows valem em qualquer sistema (no Linux Path.GetInvalidFileNameChars só recusa a barra e o NUL), para o nome servir também se a pasta for levada ao Windows
+        var cleaned = new string([.. text.Select(c => c < ' ' || @"\/:*?""<>|".Contains(c) || Path.GetInvalidFileNameChars().Contains(c) ? ' ' : c)]);
         return string.Join(' ', cleaned.Split(' ', StringSplitOptions.RemoveEmptyEntries)).Trim();
     }
 

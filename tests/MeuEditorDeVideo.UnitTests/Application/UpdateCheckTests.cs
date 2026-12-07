@@ -48,24 +48,24 @@ public sealed class UpdateCheckTests
     }
 
     [Theory]
-    [InlineData("1.4.1", false)]
-    [InlineData(" 1.4.1 ", false)]
+    [InlineData("1.5.0", false)]
+    [InlineData(" 1.5.0 ", false)]
     [InlineData("1.3.0", true)]
     [InlineData("1.4.2", true)]
     [InlineData("1.10.0", true)]
     [InlineData("1.4", true)]
-    [InlineData("1.4.1.0", true)]
-    [InlineData("v1.4.1", true)]
+    [InlineData("1.5.0.0", true)]
+    [InlineData("v1.5.0", true)]
     [InlineData("em breve", true)]
     public void Nova_versao_e_qualquer_uma_diferente_da_instalada(string publicada, bool nova)
     {
-        Assert.Equal(nova, UpdateEndpoints.IsDifferentVersion(publicada, "1.4.1"));
+        Assert.Equal(nova, UpdateEndpoints.IsDifferentVersion(publicada, "1.5.0"));
     }
 
     [Fact]
     public void A_versao_de_referencia_e_a_do_aplicativo_1_4_1()
     {
-        Assert.Equal("1.4.1", MeuEditorDeVideo.Presentation.Services.AppInfo.Version);
+        Assert.Equal("1.5.0", MeuEditorDeVideo.Presentation.Services.AppInfo.Version);
     }
 
     [Fact]

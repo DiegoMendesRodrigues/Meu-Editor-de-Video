@@ -27,4 +27,4 @@ Estado em 05/12/2026, contra os critérios da seção 18 da especificação e o 
 4. **Rodar o CI Linux** (push) e, numa distribuição real, testar o cofre (com e sem Secret Service), a instalação e a Central de IA.
 5. **`offline-check`** em máquina com o aplicativo instalado, com a nuvem desligada (o padrão), para confirmar que nenhuma conexão externa aparece: o script não foi executado aqui porque abre o aplicativo e mexe nos dados do usuário.
 6. **Assinatura do catálogo remoto** (opcional, adiada): o campo existe no formato; ligar a verificação exige gerar o par de chaves e publicar `catalogo.json.sig`.
-7. **Versão do aplicativo e publicação:** a versão em `Directory.Build.props` continua `1.4.1`. Subir para a `1.5.0`, regerar os instaladores e publicar o site e a release são decisões de lançamento.
+7. **Versão do aplicativo e publicação:** a versão em `Directory.Build.props` é `1.5.0` (lançamento de 7 de dezembro de 2026): instaladores, release do GitHub, site e Microsoft Store seguem os procedimentos de `INSTALADOR.md` e `MICROSOFT_STORE.md`.

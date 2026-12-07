@@ -4,6 +4,27 @@ Deze handleiding legt uit hoe je Meu Editor de Vídeos installeert, gebruikt en 
 
 Teksten in **vet** zijn namen van menu's, knoppen en opties. Het symbool › scheidt de niveaus van een menu: **Bestand › Exporteren…** betekent: open het menu Bestand en kies Exporteren.
 
+## Nieuw in versies 1.5.0 en 1.4.1
+
+**Versie 1.5.0 (7 december 2026): externe AI en AI in de cloud.** De grote nieuwigheid is het **Centrum voor externe en cloud-AI's**, dat de editor verbindt met externe aanbieders van kunstmatige intelligentie (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI en Kie.ai) om afbeeldingen, video en stem te genereren en teksten te schrijven, met uw eigen API-sleutel. Het staat standaard uit, en er verlaat niets uw computer zonder uw toestemming bij elke verzending. Zie de details in **Centrum voor externe en cloud-AI's**, in het gedeelte **Kunstmatige intelligentie**.
+
+- **Overzicht, Aanbieders en Modelcatalogus:** registreer de sleutel van elke aanbieder, bekijk het saldo en filter de modellen op aanbieder, soort inhoud en wat het model doet.
+- **Prijsvergelijker en Kostensimulator:** schat de kosten voordat u iets verzendt.
+- **Toestemming bij elke verzending, kostenlimieten en Verbruiksgeschiedenis:** u ziet wat er wordt verzonden, bepaalt hoeveel u uitgeeft en volgt het verbruik per periode en per aanbieder.
+- **Taken en Testviewer:** volg de generatie, annuleer wanneer de aanbieder dat toestaat en bekijk en beluister het resultaat voordat u beslist wat u ermee doet.
+- **Bibliotheek met resultaten:** elk voltooid resultaat wordt slechts één keer gedownload naar de map Library, met miniatuur, filters en knoppen om het in het project in te voegen.
+- **Externe AI in de editor:** het tabblad **AI** van de bibliotheek van de editor stuurt verzoeken naar de externe AI's met de geselecteerde clip en uw media, en plaatst het resultaat automatisch in de bibliotheek van het project en op de tijdlijn.
+- **Lokale AI-modellen:** het menu **Hulpmiddelen › Lokale AI-modellen** beheert de modellen die op uw computer draaien en die zonder internet blijven werken.
+
+**Versie 1.4.1 (4 december 2026).**
+
+- Het downloaden van de AI-modellen probeert het automatisch opnieuw na een netwerkfout en legt uit wat u moet doen als het bestand offline is gehaald.
+- Het spraakvenster (ondertitels en stem) gebruikt direct de taal van de interface en bevat nu Frans en Duits.
+- De galerijen **Filters**, **Effecten** en **Kleur** tonen miniaturen gemaakt met echte videobeelden, en het tabblad **AI** toont het resultaat van **Achtergrond verwijderen**.
+- Nog zes talen kunnen vanaf de site worden geïnstalleerd (Italiaans, Indonesisch, Turks, Tagalog, Nederlands en Deens), met de handleiding in dezelfde taal.
+- Het programma draait op Windows 11 en Linux (Debian 12 of nieuwer, Ubuntu 22.04 of nieuwer), met pakketten voor Debian en Ubuntu, Fedora en Arch Linux.
+- De fout bij het sluiten van de editor is verholpen, en teksten en vertalingen zijn herzien in de zes talen.
+
 ## Eerste stappen
 
 Meu Editor de Vídeos draait op 64-bits Windows 11 en op 64-bits Linux (Debian 12 of nieuwer, Ubuntu 22.04 of nieuwer). Gebruik op Windows een van de twee installatiebestanden:
@@ -561,15 +582,74 @@ Beantwoordt vragen over het programma en over videobewerking, op basis van deze 
 
 Het **AI-centrum** brengt de AI die op uw computer draait en de AI in de cloud samen op één plek. Open het via **Hulpmiddelen › AI-centrum**. AI in de cloud is **optioneel en staat uit**: zolang u die niet inschakelt, verlaat niets uw computer, en de editor en alle hierboven beschreven AI-functies werken gewoon, ook zonder internet.
 
+![Overzicht van het Centrum voor externe en cloud-AI's, met de aanbieder, de uitgaven van de maand en de snelle acties.](imagens/en/central-visao-geral.jpg)
+
+Het Centrum heeft negen onderdelen, in tabbladen bovenaan: **Overzicht**, **Bibliotheek**, **Aanbieders**, **Modelcatalogus**, **Vergelijker**, **Kostensimulator**, **Verbruiksgeschiedenis**, **Taken** en **AI-instellingen**. De knop **Terug naar de editor** keert terug naar het bewerkingsvenster. De volgende paragrafen leggen elk onderdeel uit; voor de stap-voor-stapuitleg van een volledig voorbeeld, zie **Voorbeeld: video en afbeelding met externe AI**.
+
 - **Wat is de cloud.** Aanbieders zoals OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai en ElevenLabs bieden modellen die beelden, video en stem genereren of teksten schrijven. Om ze te gebruiken hebt u een API-account **bij de aanbieder zelf** nodig, met aparte facturering: abonnementen van consumentenapps (zoals ChatGPT Plus of Claude Pro) geven geen toegang tot de API's.
-- **Inschakelen.** Schakel in **AI-instellingen** de optie **Cloud-AI inschakelen (algemene sleutel)** in. Kies daarna onder **Aanbieders** de aanbieder, plak de API-sleutel en klik op **Sleutel opslaan**; schakel de aanbieder in met **Deze aanbieder inschakelen**. De sleutel wordt bewaard in de wachtwoordkluis van het systeem (Credential Manager in Windows, Secret Service in Linux), nooit in een configuratie- of projectbestand. Als het systeem geen kluis heeft, is AI in de cloud niet beschikbaar; de rest van het programma verandert niet. **Sleutel verwijderen** wist de sleutel uit de kluis.
-- **Catalogus, vergelijker en simulator.** De **Modelcatalogus** toont elk model één keer, met de aanbieders die het aanbieden, de prijs bij elke aanbieder en de mogelijkheden van elke toegang. Een toegang die nog niet is gevalideerd, staat als wachtend op validatie en kan niet worden gebruikt. De **Vergelijker** en de **Kostensimulator** schatten de kosten voordat u verzendt; de waarden zijn schattingen, en het werkelijke bedrag brengt de aanbieder in rekening.
-- **Toestemming bij elke verzending.** Voordat er iets wordt verzonden, toont het programma een venster met de aanbieder en het bestemmingsadres, het model, de bestanden en de tekst die worden verzonden, het doel, de geschatte kosten en wat bekend is over de bewaring van gegevens. Alleen **Verzenden** geeft toestemming, en die geldt alleen voor die ene verzending: als bestand, model of doel verandert, vraagt het programma opnieuw. Er is nooit automatisch verzenden en nooit een stille overschakeling van de lokale AI naar de cloud.
+- **Overzicht.** Toont of de cloud aan of uit staat (**Cloud in- of uitschakelen**), hoeveel aanbieders zijn verbonden en hoeveel toegangen klaar zijn, de uitgaven van de maand ten opzichte van de limiet en de **Snelle acties**: **Video maken**, **Afbeelding maken**, **Script maken** en **Voice-over (TTS)**. Het informatievak bovenaan sluit met de **✕** en verschijnt niet meer. Zolang er geen API-sleutel is ingevoerd, zijn de snelle acties, de **Vergelijker** en de **Kostensimulator** uitgeschakeld (de tip "Geen aanbieder ingeschakeld" legt het uit).
+- **Uitschakelen.** Schakel de algemene schakelaar uit om alles te blokkeren, of schakel een aanbieder uit. Het lokale verloop wissen wist niet wat de aanbieder heeft bewaard: raadpleeg zijn beleid.
+
+### Aanbieders, catalogus, vergelijker en simulator
+
+![Onderdeel Aanbieders, met de API-sleutel, het saldo en de status van elke aanbieder.](imagens/en/central-provedores.jpg)
+
+Kies in **Aanbieders** de aanbieder, plak de API-sleutel in **Plak de API-sleutel** en klik op **Sleutel opslaan**: het programma test de sleutel bij de aanbieder en schakelt de cloud en die aanbieder in (u kunt ze uitschakelen wanneer u wilt). De sleutel wordt bewaard in de wachtwoordkluis van het systeem (Credential Manager in Windows, Secret Service in Linux), nooit in een configuratie- of projectbestand. Als het systeem geen kluis heeft, is AI in de cloud niet beschikbaar; de rest van het programma verandert niet. **Sleutel verwijderen** wist de sleutel uit de kluis. Elke aanbieder toont de tekst **Klaar voor gebruik** met het echte saldo van het account wanneer de aanbieder er een opgeeft (in dollars, tegoeden of tekens, afhankelijk van de aanbieder) of het bedrag dat nog binnen uw kostenlimieten past.
+
+![Modelcatalogus, met de filters, de lijst met modellen en het formulier van het gekozen model.](imagens/en/central-catalogo.jpg)
+
+De **Modelcatalogus** toont elk model één keer, met de aanbieders die het aanbieden, de prijzen van elk en de mogelijkheden van elke toegang. Gebruik de **Filters** (**Aanbieder**, **Soort inhoud** en **Wat het model doet**), de zoekopdracht **Zoek model, mogelijkheid of beschrijving…**, het filter **Weergeven** (alle, ingeschakelde of niet-ingeschakelde) en **Sorteren op**; **Filters wissen** begint opnieuw. Elk model toont of het **Ingeschakeld** of **Niet ingeschakeld** is. Een toegang die nog niet met een echte sleutel is gevalideerd, staat als wachtend op validatie; hij kan worden gebruikt zodra de aanbieder een sleutel heeft, maar de verzending kan mislukken, en het programma waarschuwt daarvoor voordat u toestemming geeft. Als u een model kiest, toont het formulier ernaast de velden ervan (prompt, beeldverhouding, duur, referentiebestanden…), met de knop **?** die elk veld uitlegt, en limieten die het programma controleert vóór de verzending.
+
+![Prijsvergelijker, met de laagste prijs tussen de aanbieders van hetzelfde model.](imagens/en/central-comparador.jpg)
+
+De **Prijsvergelijker** zet de aanbieders die hetzelfde model aanbieden naast elkaar en markeert de **Laagste prijs**. De **Kostensimulator** schat een bewerking voordat u verzendt: kies het model, de **Hoeveelheid** (seconden video, afbeeldingen, tekens…) en het aantal **× uitvoeringen**, en zie de geschatte kosten, samen met de uitgaven van de maand. Op deze schermen wordt niets verzonden. De waarden zijn schattingen; de facturering komt van de aanbieder en kan afwijken.
+
+![Kostensimulator, met de schatting van een videogeneratie.](imagens/en/central-simulador.jpg)
+
+### Een verzoek verzenden en de toestemming
+
+Kies het model in de **Modelcatalogus**, vul het formulier in en klik op verzenden. **Toestemming bij elke verzending:** voordat er iets wordt verzonden, toont het programma een venster met de aanbieder en het bestemmingsadres, het model, de bestanden en de tekst die worden verzonden, het doel, de geschatte kosten en wat bekend is over de bewaring van gegevens. Alleen **Verzenden** geeft toestemming, en die geldt alleen voor die ene verzending: als bestand, model of doel verandert, vraagt het programma opnieuw. Er is nooit automatisch verzenden en nooit een stille overschakeling van de lokale AI naar de cloud.
+
+![Toestemmingsvenster, met de aanbieder, het model, de verzonden tekst en de geschatte kosten.](imagens/en/central-consentimento.jpg)
+
 - **Invoerbestanden.** Sommige modellen accepteren afbeeldingen, video's of audiobestanden als referentie. In het formulier van het model opent **Bestand kiezen…** de bestandskiezer van het systeem en toont **Uit de bibliotheek** de media van het geopende project. Het programma controleert de extensie, het type en de inhoud (een hernoemd bestand wordt geweigerd) en toont in het toestemmingsvenster alleen de naam, het type en de grootte van elk bestand, nooit de map. Sommige aanbieders bewaren het verzonden bestand in uw account totdat het wordt verwijderd: het programma verwijdert het wanneer de taak is afgerond en probeert het later opnieuw als er op dat moment geen verbinding is. Zolang het daar staat, neemt het bestand ruimte in beslag in uw account bij de aanbieder.
 - **Budget.** Stel in **AI-instellingen** kostenlimieten in per bewerking, per dag en per maand. Het programma blokkeert een verzending die de limiet zou overschrijden en standaard ook een verzending met een onbekende prijs (**Verzending blokkeren wanneer de prijs onbekend is**). De **Verbruiksgeschiedenis** toont wat is geschat en wat de aanbieder heeft gemeld.
-- **Taken.** Video- en beeldgeneratie duurt meestal minuten. Onder **Taken** volgt u de status en, als de aanbieder dat toestaat, annuleert u. Als de aanbieder geen annulering biedt, waarschuwt het programma dat alleen het volgen is onderbroken en dat de aanbieder de taak nog kan afronden en in rekening brengen. Als de verbinding tijdens de verzending wegvalt, staat de taak als onzeker en wordt ze **niet automatisch opnieuw verzonden**, zodat u niet dubbel betaalt: controleer de status voordat u het opnieuw probeert. Aanbieders bewaren resultaten maar kort; haal het bestand op zodra de taak klaar is.
-- **Resultaat.** Bij een voltooide taak downloadt **Importeren in de bibliotheek** het bestand, controleert het type en de grootte en zet het in de categorie **AI (cloud)**; het project onthoudt de herkomst (aanbieder, model en taak), maar niet de tekst van de opdracht. **Invoegen op de tijdlijn** plaatst de media op de cursor, op een vrij en ontgrendeld spoor (of op een nieuw spoor), en **Ongedaan maken** maakt dat ongedaan.
-- **Uitschakelen.** Schakel de algemene sleutel uit om alles te blokkeren, of schakel één aanbieder uit. Het wissen van de lokale geschiedenis verwijdert niet wat de aanbieder zelf heeft bewaard: raadpleeg zijn beleid.
+
+![AI-instellingen, met de algemene schakelaar van de cloud en de kostenlimieten.](imagens/en/central-configuracoes.jpg)
+
+### Taken, Bibliotheek en Verbruiksgeschiedenis
+
+Video- en beeldgeneratie duurt meestal minuten. Onder **Taken** volgt u de status van elk verzoek (bezig, voltooid, mislukt) en, als de aanbieder dat toestaat, annuleert u. Als de aanbieder geen annulering biedt, waarschuwt het programma dat alleen het volgen is onderbroken en dat de aanbieder de taak nog kan afronden en in rekening brengen. Als de verbinding tijdens de verzending wegvalt, staat de taak als onzeker en wordt ze **niet automatisch opnieuw verzonden**, zodat u niet dubbel betaalt: controleer de status voordat u het opnieuw probeert. Aanbieders bewaren resultaten maar kort; haal het bestand op zodra de taak klaar is. Het tabblad toont de taken van de laatste 48 uur; taken die langer geleden zijn beëindigd, verdwijnen uit de takengeschiedenis (het geregistreerde verbruik en de bestanden van de Bibliotheek blijven). **Vernieuwen** raadpleegt de aanbieders, **Voltooide wissen** en **Mislukte wissen** verwijderen de beëindigde of mislukte taken uit de geschiedenis (met bevestiging), en **Selectie verwijderen** (Delete) wist de gekozen taken.
+
+![Cloudtaken, met een voltooide video en afbeelding, een lopende taak en een mislukte.](imagens/en/central-tarefas.jpg)
+
+- **Resultaat.** Elke voltooide taak toont, onder de kosten, het type en de naam van het gegenereerde bestand. **Invoegen in takenlijn** downloadt het bestand, controleert het type en de grootte en plaatst het in de **Testviewer**, naast de lijst: een monitor en een takenlijn (dezelfde tijdlijn als die van de editor) van een tijdelijk project, alleen voor de pagina, dat het geopende project niet aanraakt en verdwijnt als u de pagina verlaat. Gebruik het om te zien en te horen wat de AI heeft gegenereerd voordat u beslist. **Invoegen op de tijdlijn** importeert het bestand in de bibliotheek van het project, in de categorie **AI (cloud)** (het project bewaart waar het vandaan komt, maar niet de tekst van het verzoek), en plaatst het op de cursor, op een vrij en ontgrendeld spoor (of op een nieuw spoor); **Ongedaan maken** maakt het ongedaan. **Annuleren** en **Verwijderen** staan naast elkaar, even groot.
+- **Bibliotheek.** Wanneer een taak is voltooid, downloadt het programma het resultaat automatisch, slechts één keer, naar de map **Library**, binnen de ingestelde projectenmap (de naam van de map is altijd deze, in elke taal), in een submap per aanbieder, die het programma aanmaakt als ze niet bestaan. Het bestand heet "datum tijd model type naam ontvangen van de aanbieder", met de datum zonder schuine strepen of dubbele punten. De Bibliotheek wordt door alle projecten gedeeld. Het onderdeel **Bibliotheek** (direct na Overzicht) toont de resultaten met een miniatuur links, filters voor datums, aanbieder en **Type** (elke optie toont hoeveel resultaten er zijn), en elke regel heeft **Verwijderen** (wist het bestand van de computer), **Invoegen in de bibliotheeklijn** (toont in de viewer van de Bibliotheek, die een eigen lijn heeft, gescheiden van het onderdeel Taken, zonder het project aan te raken) en **Invoegen op de tijdlijn** (importeert in het geopende project en plaatst aan het einde van de reeks).
+
+![Bibliotheek met resultaten van de AI's, met de miniaturen, de filters en de knoppen van elk resultaat.](imagens/en/central-biblioteca.jpg)
+
+De **Verbruiksgeschiedenis** toont elke bewerking met datum en tijd, het model, de aanbieder, het type en het bestand, en het bedrag met de herkomst (geschat of opgegeven door de aanbieder). Kies de periode in **Van** en **Tot** (de huidige maand is geselecteerd) en de aanbieder; het **Totaal van de periode** en het verbruik van elke aanbieder staan boven de lijst.
+
+![Verbruiksgeschiedenis, met de filters, het totaal van de periode en de lijst met bewerkingen.](imagens/en/central-historico.jpg)
+
+### Externe AI in de editor
+
+Het onderdeel **AI** van de bibliotheek van de editor (linkerpaneel) stuurt verzoeken naar de externe AI's zonder het bewerken te verlaten. Kies een model uit die van de ingeschakelde aanbieders, gebruik als invoer de op de tijdlijn geselecteerde clip (het hele bestand) of media van het tabblad Bibliotheek, schrijf het verzoek en verzend. De verzending vraagt om uw toestemming en verschijnt ook in het Centrum (Taken, Verbruiksgeschiedenis en Bibliotheek). Wanneer de taak is voltooid, wordt het resultaat gedownload, komt het automatisch in de bibliotheek van het project en wordt het op de tijdlijn geplaatst, en de editor meldt dat; **Controleren in de monitor** toont het resultaat in de monitor, en **Invoegen op de tijdlijn** brengt het naar het project. **Ongedaan maken** maakt het invoegen ongedaan.
+
+![Onderdeel AI van de bibliotheek van de editor, met een gekozen videomodel en het verzoek.](imagens/en/ia-remota-editor.jpg)
+
+### Voorbeeld: video en afbeelding met externe AI
+
+Dit voorbeeld gebruikt twee modellen van verschillende aanbieders. Schakel voordat u begint de cloud in en sla de API-sleutel van elke aanbieder op, zoals beschreven in **Aanbieders, catalogus, vergelijker en simulator**.
+
+1. **Video van 4 seconden met twee mensen die op het strand lopen (Seedance 2.0 Mini).** Kies in de **Modelcatalogus** het **Seedance 2.0 Mini** en een aanbieder met een sleutel (bijvoorbeeld die met de laagste prijs in de **Vergelijker**). Schrijf het verzoek (bijvoorbeeld "twee mensen die samen lopen op een strand bij zonsondergang, zachte golven, wijd shot"), kies de resolutie 720p, de duur van 4 seconden en schakel, als u wilt, het gegenereerde geluid uit. Controleer de kostenraming (ongeveer $ 0,33 voor 4 seconden in 720p) en klik om te verzenden.
+2. **Afbeelding van een tiener in het bos (Nano Banana 2).** Kies **Nano Banana 2**, schrijf het verzoek (bijvoorbeeld "realistisch portret van een tiener in een groen bos, zacht licht tussen de bomen") en verzend.
+3. Controleer in het toestemmingsvenster de aanbieder, de tekst en de kosten en klik op **Verzenden**. Volg de voortgang in **Taken**: de video duurt meestal een of twee minuten, en de afbeelding seconden.
+4. Wanneer de taken zijn voltooid, wordt het resultaat gedownload naar de **Bibliotheek**. Gebruik **Invoegen in takenlijn** om te zien en te horen voordat u beslist en **Invoegen op de tijdlijn** om het naar het project te brengen.
+
+![Beeld van de voorbeeldvideo gegenereerd met Seedance 2.0 Mini: twee mensen die op het strand lopen.](imagens/en/ia-exemplo-video.jpg)
+
+![Voorbeeldafbeelding gegenereerd met Nano Banana 2: een tiener in het bos.](imagens/en/ia-exemplo-imagem.jpg)
 
 ### Een verwerking annuleren
 
@@ -778,6 +858,10 @@ Om de licenties en de gebruikte componenten van derden te bekijken, open je **He
 ### De AI-functie staat op "Niet beschikbaar"
 
 Het AI-model van deze functie is nog niet geïnstalleerd. Ga naar **Hulpmiddelen › AI-modellen…**, klik op **Modellen downloaden…**, kies de modellen en klik op **Installeren**. Het hulpmiddel installeert eerst de afhankelijkheden, als die er zijn. Voor de functie Achtergrond verwijderen is geen installatie nodig.
+
+### Cloud-AI verzendt niet of de taak is mislukt
+
+Controleer in het **Centrum voor externe en cloud-AI's** of de cloud en de aanbieder zijn ingeschakeld, of de API-sleutel is opgeslagen (**Aanbieders**, **Sleutel opslaan**) en of de kostenlimiet niet is bereikt (**AI-instellingen**). Bij **Taken** toont de mislukte taak de door de aanbieder opgegeven reden en een tip voor de meest voorkomende gevallen, zoals openstaande facturering of een geweigerde sleutel. Zonder internet wordt er niets in rekening gebracht en blijft de editor werken. Als de verbinding tijdens de verzending is weggevallen, staat de taak als onzeker en wordt ze niet automatisch opnieuw verzonden: controleer de status voordat u het opnieuw probeert.
 
 ### De installatie van een model is onderbroken
 

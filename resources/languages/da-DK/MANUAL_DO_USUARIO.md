@@ -4,6 +4,27 @@ Denne manual forklarer, hvordan du installerer, bruger og konfigurerer Meu Edito
 
 Tekst i **fed** er navne på menuer, knapper og valgmuligheder. Symbolet › adskiller niveauerne i en menu: **Fil › Eksportér…** betyder, at du åbner menuen Fil og vælger Eksportér.
 
+## Nyheder i version 1.5.0 og 1.4.1
+
+**Version 1.5.0 (7. december 2026): fjern-AI og AI i skyen.** Den store nyhed er **Central for fjern- og cloud-AI**, som forbinder editoren med eksterne udbydere af kunstig intelligens (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI og Kie.ai), så du kan generere billeder, video og stemme og skrive tekster med din egen API-nøgle. Den er slået fra som standard, og intet forlader din computer uden din tilladelse ved hver afsendelse. Se detaljerne i **Central for fjern- og cloud-AI** i afsnittet **Kunstig intelligens**.
+
+- **Overblik, Udbydere og Modelkatalog:** registrér nøglen for hver udbyder, se saldoen, og filtrér modellerne efter udbyder, type indhold og det, modellen gør.
+- **Prissammenligner og Omkostningssimulator:** estimér omkostningen, før du sender noget.
+- **Samtykke ved hver afsendelse, omkostningsgrænser og Forbrugshistorik:** du ser, hvad der sendes, styrer, hvor meget du bruger, og følger forbruget pr. periode og pr. udbyder.
+- **Opgaver og Testseer:** følg genereringen, annullér, når udbyderen tillader det, og se og hør resultatet, før du beslutter, hvad du vil gøre med det.
+- **Resultatbibliotek:** hvert afsluttet resultat hentes kun én gang til mappen Library, med miniature, filtre og knapper til at indsætte det i projektet.
+- **Fjern-AI i editoren:** fanen **AI** i editorens bibliotek sender anmodninger til fjern-AI'erne med det valgte klip og dine medier og lægger selv resultatet i projektets bibliotek og på tidslinjen.
+- **Lokale AI-modeller:** menuen **Værktøjer › Lokale AI-modeller** administrerer de modeller, der kører på din computer, og som fortsat virker uden internet.
+
+**Version 1.4.1 (4. december 2026).**
+
+- Download af AI-modeller prøver selv igen efter en netværksfejl og forklarer, hvad du skal gøre, når filen er forsvundet fra serveren.
+- Talevinduet (undertekster og stemme) åbner nu med grænsefladens sprog og omfatter fransk og tysk.
+- Gallerierne **Filtre**, **Effekter** og **Farve** viser miniaturer lavet med rigtige videobilleder, og fanen **AI** viser resultatet af **Fjern baggrund**.
+- Yderligere seks sprog kan installeres fra webstedet (italiensk, indonesisk, tyrkisk, tagalog, nederlandsk og dansk), med manualen på samme sprog.
+- Programmet kører på Windows 11 og Linux (Debian 12 eller nyere, Ubuntu 22.04 eller nyere) med pakker til Debian og Ubuntu, Fedora og Arch Linux.
+- Fejlen ved lukning af editoren er rettet, og tekster og oversættelser er gennemgået på de seks sprog.
+
 ## Første skridt
 
 Meu Editor de Vídeos kører på 64-bit Windows 11 og 64-bit Linux (Debian 12 eller nyere, Ubuntu 22.04 eller nyere). På Windows bruger du en af to installationsfiler:
@@ -561,15 +582,74 @@ Besvarer spørgsmål om programmet og om videoredigering ud fra denne manual, p�
 
 **AI-centralen** samler på ét sted den AI, der kører på din computer, og AI i skyen. Åbn den under **Værktøjer › AI-central**. AI i skyen er **valgfri og slået fra**: så længe du ikke slår den til, forlader intet din computer, og editoren og alle AI-funktionerne beskrevet ovenfor virker normalt, også uden internet.
 
+![Overblik over Central for fjern- og cloud-AI med udbyder, månedens forbrug og hurtighandlinger.](imagens/en/central-visao-geral.jpg)
+
+Centralen har ni sektioner i faner øverst: **Overblik**, **Bibliotek**, **Udbydere**, **Modelkatalog**, **Sammenligner**, **Omkostningssimulator**, **Forbrugshistorik**, **Opgaver** og **AI-indstillinger**. Knappen **Tilbage til editoren** fører tilbage til redigeringsvinduet. De næste underafsnit forklarer hver del; en komplet trin-for-trin-gennemgang finder du i **Eksempel: video og billede med fjern-AI**.
+
 - **Hvad skyen er.** Udbydere som OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai og ElevenLabs tilbyder modeller, der genererer billeder, video og stemme eller skriver tekster. For at bruge dem skal du have en API-konto **hos udbyderen selv**, med separat betaling: abonnementer til forbrugerapps (som ChatGPT Plus eller Claude Pro) giver ikke adgang til API'erne.
-- **Slå til.** Under **AI-indstillinger** slår du **Slå AI i skyen til (generel nøgle)** til. Derefter vælger du udbyderen under **Udbydere**, indsætter API-nøglen og klikker på **Gem nøgle**; udbyderen aktiveres med **Aktivér denne udbyder**. Nøglen gemmes i systemets nøglesamling (Credential Manager på Windows, Secret Service på Linux), aldrig i en konfigurations- eller projektfil. Hvis systemet ikke har en nøglesamling, er AI i skyen utilgængelig; resten af programmet ændres ikke. **Fjern nøgle** sletter nøglen fra samlingen.
-- **Modelkatalog, sammenligner og omkostningssimulator.** **Modelkatalog** viser hver model én gang, med de udbydere, der tilbyder den, priserne hos hver af dem og funktionerne for hver adgang. En adgang, der endnu ikke er valideret, vises som afventer validering og kan ikke bruges. **Sammenligner** og **Omkostningssimulator** estimerer omkostningen, før du sender; værdierne er estimater, og det er udbyderen, der opkræver betaling.
-- **Samtykke ved hver afsendelse.** Før noget sendes, viser programmet et vindue med udbyderen og modtageradressen, modellen, filerne og teksten, der sendes, formålet, den anslåede omkostning og det, der vides om opbevaring af data. Kun **Send** giver tilladelse, og tilladelsen gælder kun for netop den afsendelse: ændres fil, model eller formål, spørger programmet igen. Der sker aldrig automatisk afsendelse, og den lokale AI skiftes aldrig lydløst ud med skyen.
+- **Overblik.** Viser, om skyen er slået til eller fra (**Slå skyen til eller fra**), hvor mange udbydere der er forbundet, og hvor mange adgange der er klar, månedens forbrug i forhold til grænsen og **Hurtighandlinger**: **Opret video**, **Opret billede**, **Opret manuskript** og **Voice-over (TTS)**. Infofeltet øverst lukkes med **✕** og vises ikke igen. Så længe der ikke er angivet nogen API-nøgle, er hurtighandlingerne, **Sammenligner** og **Omkostningssimulator** deaktiveret (tippet "Ingen udbyder aktiveret" forklarer det).
+- **Slå fra.** Slå den generelle nøgle fra for at blokere alt, eller deaktivér en udbyder. Sletning af den lokale historik sletter ikke det, udbyderen eventuelt har gemt: se dennes politik.
+
+### Udbydere, katalog, sammenligner og simulator
+
+![Sektionen Udbydere med API-nøgle, saldo og status for hver udbyder.](imagens/en/central-provedores.jpg)
+
+Under **Udbydere** vælger du udbyderen, indsætter API-nøglen i **Indsæt API-nøglen** og klikker på **Gem nøgle**: programmet tester nøglen hos udbyderen og slår skyen og den udbyder til (du kan slå dem fra, når du vil). Nøglen gemmes i systemets nøglesamling (Credential Manager på Windows, Secret Service på Linux), aldrig i en konfigurations- eller projektfil. Hvis systemet ikke har en nøglesamling, er AI i skyen utilgængelig; resten af programmet ændres ikke. **Fjern nøgle** sletter nøglen fra samlingen. Hver udbyder viser teksten **Klar til brug** med kontoens faktiske saldo, når udbyderen oplyser en (i dollar, kreditter eller tegn, afhængigt af udbyderen), eller det beløb, der stadig er plads til inden for dine omkostningsgrænser.
+
+![Modelkatalog med filtre, listen over modeller og formularen for den valgte model.](imagens/en/central-catalogo.jpg)
+
+**Modelkatalog** viser hver model én gang, med de udbydere, der tilbyder den, priserne hos hver af dem og funktionerne for hver adgang. Brug **Filtre** (**Udbyder**, **Type indhold** og **Hvad modellen gør**), søgningen **Søg efter model, funktion eller beskrivelse…**, filteret **Vis** (alle, aktiverede eller ikke aktiverede) og **Sortér efter**; **Ryd filtre** går tilbage til start. Hver model viser, om den er **Aktiveret** eller **Ikke aktiveret**. En adgang, der endnu ikke er valideret med en rigtig nøgle, vises som afventer validering; den kan bruges, så snart udbyderen har en nøgle, men afsendelsen kan mislykkes, og programmet advarer om det, før du giver samtykke. Når du vælger en model, viser formularen ved siden af dens felter (prompt, billedformat, varighed, referencefiler…), med knappen **?**, der forklarer hvert felt og de grænser, programmet kontrollerer før afsendelsen.
+
+![Prissammenligner med laveste pris blandt udbyderne af den samme model.](imagens/en/central-comparador.jpg)
+
+**Prissammenligner** stiller de udbydere, der tilbyder den samme model, side om side og fremhæver **Laveste pris**. **Omkostningssimulator** estimerer en handling, før du sender: vælg modellen, **Antal** (sekunder video, billeder, tegn…) og antallet af **× kørsler**, og se den estimerede omkostning sammen med månedens forbrug. Der sendes intet fra disse skærmbilleder. Værdierne er estimater; det er udbyderen, der opkræver betalingen, og beløbet kan variere.
+
+![Omkostningssimulator med estimatet for en videogenerering.](imagens/en/central-simulador.jpg)
+
+### Send en anmodning og samtykket
+
+Vælg modellen i **Modelkatalog**, udfyld formularen, og klik på send. **Samtykke ved hver afsendelse:** før noget sendes, viser programmet et vindue med udbyderen og modtageradressen, modellen, filerne og teksten, der sendes, formålet, den anslåede omkostning og det, der vides om opbevaring af data. Kun **Send** giver tilladelse, og tilladelsen gælder kun for netop den afsendelse: ændres fil, model eller formål, spørger programmet igen. Der sker aldrig automatisk afsendelse, og den lokale AI skiftes aldrig lydløst ud med skyen.
+
+![Samtykkevindue med udbyder, model, den sendte tekst og den anslåede omkostning.](imagens/en/central-consentimento.jpg)
+
 - **Inputfiler.** Nogle modeller accepterer referencebilleder, -videoer eller -lydfiler. I modellens formular åbner **Vælg fil…** systemets filvælger, og **Fra biblioteket** viser medierne i det åbne projekt. Programmet kontrollerer filtypenavnet, typen og indholdet (en omdøbt fil afvises) og viser i samtykkevinduet kun navnet, typen og størrelsen på hver fil, aldrig mappen. Nogle udbydere gemmer den uploadede fil på din konto, indtil den slettes: programmet sletter den, når opgaven er færdig, og forsøger igen senere, hvis der ikke er forbindelse på det tidspunkt. Så længe filen ligger der, optager den plads på din konto hos udbyderen.
 - **Budget.** Under **AI-indstillinger** sætter du omkostningsgrænser pr. handling, pr. dag og pr. måned. Programmet blokerer en afsendelse, der ville overskride grænsen, og som standard også en afsendelse med ukendt pris (**Bloker afsendelse, når prisen er ukendt**). **Forbrugshistorik** viser, hvad der blev estimeret, og hvad udbyderen har rapporteret.
-- **Opgaver.** Generering af video og billeder tager ofte flere minutter. Under **Opgaver** følger du status og annullerer, hvis udbyderen tillader det. Når udbyderen ikke tilbyder annullering, advarer programmet om, at kun opfølgningen er stoppet, og at udbyderen stadig kan fuldføre opgaven og opkræve betaling. Hvis forbindelsen brydes midt i en afsendelse, står opgaven som usikker og **sendes ikke igen af sig selv**, så du ikke betaler to gange: kontrollér status, før du prøver igen. Udbyderne gemmer resultaterne i kort tid; hent filen, så snart opgaven er afsluttet.
-- **Resultat.** For en afsluttet opgave henter **Importér til biblioteket** filen, kontrollerer type og størrelse og lægger den i kategorien **AI (sky)**; projektet husker, hvor filen kom fra (udbyder, model og opgave), men ikke prompt-teksten. **Indsæt på tidslinjen** placerer mediet ved markøren på et ledigt og ulåst spor (eller på et nyt spor), og **Fortryd** fortryder det.
-- **Slå fra.** Slå den generelle nøgle fra for at blokere alt, eller deaktivér en udbyder. Sletning af den lokale historik sletter ikke det, udbyderen eventuelt har gemt: se dennes politik.
+
+![AI-indstillinger med skyens generelle nøgle og omkostningsgrænserne.](imagens/en/central-configuracoes.jpg)
+
+### Opgaver, Bibliotek og Forbrugshistorik
+
+Generering af video og billeder tager ofte flere minutter. Under **Opgaver** følger du status for hver anmodning (kører, gennemført, mislykket) og annullerer, hvis udbyderen tillader det. Når udbyderen ikke tilbyder annullering, advarer programmet om, at kun opfølgningen er stoppet, og at udbyderen stadig kan fuldføre opgaven og opkræve betaling. Hvis forbindelsen brydes midt i en afsendelse, står opgaven som usikker og **sendes ikke igen af sig selv**, så du ikke betaler to gange: kontrollér status, før du prøver igen. Udbyderne gemmer resultaterne i kort tid; hent filen, så snart opgaven er afsluttet. Fanen viser opgaverne fra de seneste 48 timer; dem, der blev afsluttet for længere tid siden, forsvinder fra opgavehistorikken (det registrerede forbrug og filerne i Biblioteket bliver). **Opdatér** forespørger udbyderne, **Ryd gennemførte** og **Ryd mislykkede** fjerner de afsluttede eller mislykkede opgaver fra historikken (med bekræftelse), og **Slet markering** (Delete) sletter de valgte opgaver.
+
+![Skyopgaver med en færdig video og et færdigt billede, en kørende opgave og en mislykket.](imagens/en/central-tarefas.jpg)
+
+- **Resultat.** Hver afsluttet opgave viser under omkostningen typen og navnet på den genererede fil. **Indsæt på opgavelinjen** henter filen, kontrollerer type og størrelse og lægger den i **Testseer** ved siden af listen: en monitor og en opgavelinje (den samme tidslinje som i editoren) i et midlertidigt projekt, kun for siden, som ikke rører det åbne projekt og forsvinder, når du forlader den. Brug den til at se og høre, hvad AI'en har genereret, før du beslutter dig. **Indsæt på tidslinjen** importerer filen til projektets bibliotek i kategorien **AI (sky)** (projektet husker, hvor den kom fra, men ikke prompt-teksten) og placerer den ved markøren på et ledigt og ulåst spor (eller på et nyt spor); **Fortryd** fortryder det. **Annullér** og **Slet** står side om side i samme størrelse.
+- **Bibliotek.** Når en opgave er afsluttet, henter programmet selv resultatet, kun én gang, til mappen **Library** inde i den konfigurerede projektmappe (mappens navn er altid dette, uanset sprog), i en undermappe pr. udbyder, som programmet opretter, hvis de ikke findes. Filen hedder "dato klokkeslæt model type navn modtaget fra udbyderen", med datoen uden skråstreger og kolon. Biblioteket deles af alle projekter. Sektionen **Bibliotek** (lige efter Overblik) viser resultaterne med en miniature til venstre, filtre for datoer, udbyder og **Type** (hver mulighed viser, hvor mange resultater der findes), og hver række har **Slet** (sletter filen fra computeren), **Indsæt på bibliotekslinjen** (viser den i bibliotekets fremviser, som har sin egen linje, adskilt fra sektionen Opgaver, uden at røre projektet) og **Indsæt på tidslinjen** (importerer til det åbne projekt og placerer den i slutningen af sekvensen).
+
+![Resultatbibliotek for AI'erne med miniaturer, filtre og knapperne for hvert resultat.](imagens/en/central-biblioteca.jpg)
+
+**Forbrugshistorik** viser hver handling med dato og klokkeslæt, model, udbyder, type og fil samt beløbet med oprindelsen (estimeret eller rapporteret af udbyderen). Vælg perioden i **Fra** og **Til** (den aktuelle måned er valgt fra start) og udbyderen; **Total for perioden** og hver udbyders forbrug vises over listen.
+
+![Forbrugshistorik med filtre, total for perioden og listen over handlinger.](imagens/en/central-historico.jpg)
+
+### Fjern-AI i editoren
+
+Sektionen **AI** i editorens bibliotek (venstre panel) sender anmodninger til fjern-AI'erne uden at forlade redigeringen. Vælg en model blandt de aktiverede udbyderes modeller, brug som input det klip, der er valgt på tidslinjen (hele filen), eller medier fra fanen Bibliotek, skriv anmodningen, og send. Afsendelsen beder om dit samtykke og vises også i Centralen (Opgaver, Forbrugshistorik og Bibliotek). Når opgaven er færdig, hentes resultatet, lægges selv i projektets bibliotek og placeres på tidslinjen, og editoren giver besked om det; **Gennemse i monitoren** viser resultatet i monitoren, og **Indsæt på tidslinjen** fører det ind i projektet. **Fortryd** fortryder indsættelsen.
+
+![Sektionen AI i editorens bibliotek med en valgt videomodel og anmodningen.](imagens/en/ia-remota-editor.jpg)
+
+### Eksempel: video og billede med fjern-AI
+
+Dette eksempel bruger to modeller fra forskellige udbydere. Før du begynder, slå skyen til og gem API-nøglen for hver udbyder, som beskrevet i **Udbydere, katalog, sammenligner og simulator**.
+
+1. **Video på 4 sekunder med to personer, der går på stranden (Seedance 2.0 Mini).** Vælg **Seedance 2.0 Mini** i **Modelkatalog** og en udbyder med nøgle (for eksempel den billigste i **Sammenligner**). Skriv anmodningen (for eksempel "to personer, der går sammen på en strand ved solnedgang, bløde bølger, vidt udsnit"), vælg opløsningen 720p, varigheden 4 sekunder og, hvis du vil, slå den genererede lyd fra. Kontrollér omkostningsestimatet (cirka 0,33 USD for 4 sekunder i 720p), og klik for at sende.
+2. **Billede af en teenager i skoven (Nano Banana 2).** Vælg **Nano Banana 2**, skriv anmodningen (for eksempel "realistisk portræt af en teenager i en grøn skov, blødt lys mellem træerne"), og send.
+3. Kontrollér udbyderen, teksten og omkostningen i samtykkevinduet, og klik på **Send**. Følg med under **Opgaver**: videoen tager som regel et par minutter, og billedet nogle sekunder.
+4. Når opgaverne er færdige, hentes resultatet til **Bibliotek**. Brug **Indsæt på opgavelinjen** til at se og høre, før du beslutter dig, og **Indsæt på tidslinjen** til at føre det ind i projektet.
+
+![Billede fra eksempelvideoen genereret med Seedance 2.0 Mini: to personer, der går på stranden.](imagens/en/ia-exemplo-video.jpg)
+
+![Eksempelbillede genereret med Nano Banana 2: en teenager i skoven.](imagens/en/ia-exemplo-imagem.jpg)
 
 ### Annullér en behandling
 
@@ -778,6 +858,10 @@ Hvis du vil se licenserne og de tredjepartskomponenter, der bruges, skal du åbn
 ### AI-funktionen vises som "Ikke tilgængelig"
 
 Modellen til funktionen er endnu ikke installeret. Gå til **Værktøjer › AI-modeller…**, klik på **Hent modeller…**, vælg modellerne, og klik på **Installer**. Værktøjet installerer først afhængighederne, hvis der er nogen. Til funktionen Fjern baggrund er ingen installation nødvendig.
+
+### AI i skyen sender ikke, eller opgaven mislykkedes
+
+Kontrollér i **Central for fjern- og cloud-AI**, om skyen og udbyderen er slået til, om API-nøglen er gemt (**Udbydere**, **Gem nøgle**), og om omkostningsgrænsen ikke er nået (**AI-indstillinger**). Under **Opgaver** viser den mislykkede opgave årsagen oplyst af udbyderen og et tip til de mest almindelige tilfælde, som afventende betaling eller afvist nøgle. Uden internet opkræves intet, og editoren fortsætter med at virke. Hvis forbindelsen blev afbrudt midt i en afsendelse, står opgaven som usikker og sendes ikke igen af sig selv: kontrollér status, før du prøver igen.
 
 ### Installationen af en model blev afbrudt
 

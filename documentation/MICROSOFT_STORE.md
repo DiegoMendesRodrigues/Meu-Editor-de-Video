@@ -55,7 +55,7 @@ pwsh scripts/build-msix.ps1
 O script publica o aplicativo (self-contained, x64), gera os ícones em todas as escalas a partir de `Imagens/Ícone`,
 preenche o manifesto e cria `artifacts/store/MeuEditorDeVideo_<versão>_x64.msix`.
 
-- A versão vem de `Directory.Build.props` e vira `1.4.1.0`. A Store exige que a quarta parte seja `0`.
+- A versão vem de `Directory.Build.props` e vira `1.5.0.0`. A Store exige que a quarta parte seja `0`.
 - **A cada nova submissão, aumente `<Version>`** em `Directory.Build.props`: a Store recusa pacote com versão igual ou
   menor que a já publicada.
 - Sem a identidade preenchida, o script para com uma mensagem (exceto com `-TestSign`).
@@ -73,7 +73,7 @@ Depois, num PowerShell **como administrador**, rode os dois comandos que o scrip
 
 ```powershell
 Import-Certificate -FilePath 'artifacts\store\certificado-de-teste.cer' -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-Add-AppxPackage -Path 'artifacts\store\MeuEditorDeVideo_1.4.1.0_x64.msix'
+Add-AppxPackage -Path 'artifacts\store\MeuEditorDeVideo_1.5.0.0_x64.msix'
 ```
 
 Confira:
@@ -166,7 +166,7 @@ O Meu Editor de Vídeo é um aplicativo de área de trabalho Win32 (Avalonia/.NE
 
 Não é necessário login nem conta. Na primeira execução aparece a janela de boas-vindas: preencha o nome, escolha idioma e tema e clique em "Salvar as preferências". Depois o aplicativo abre direto no editor, com um projeto sem título. Para testar: importe um vídeo (Importar Mídia), adicione-o à linha do tempo e clique em "Exportar". A interface pode ser trocada para inglês, espanhol, francês, alemão ou português de Portugal em Ferramentas › Configurações… › Geral (o programa reinicia no novo idioma).
 
-O aplicativo só usa a internet quando o usuário abre Ferramentas › Baixar modelos de IA e clica em Instalar: ele baixa modelos de IA (arquivos de dados ONNX/GGML, não executáveis) de endereços HTTPS fixos em huggingface.co e github.com, conferindo o SHA-256 de cada arquivo. Ajuda › Verificar atualizações (e uma verificação a cada 30 dias, que o usuário pode desligar) apenas consulta o número da versão mais recente. Nenhum dado do usuário é enviado.
+O aplicativo só usa a internet em quatro situações, todas iniciadas pelo usuário ou desligáveis. (1) Ferramentas › Modelos de IAs Locais › Instalar: baixa modelos de IA (arquivos de dados ONNX/GGML, não executáveis) de endereços HTTPS fixos em huggingface.co e github.com, conferindo o SHA-256 de cada arquivo. (2) Ajuda › Verificar atualizações (e uma verificação a cada 30 dias, que o usuário pode desligar) apenas consulta o número da versão mais recente. (3) Configurações › Geral › Instalar um novo idioma lê a lista de idiomas do site do aplicativo e baixa o pacote escolhido. (4) NOVO na versão 1.5.0: a Central de IAs Remotas e na Nuvem (Ferramentas › Central de IAs Remotas e na Nuvem) é um recurso OPCIONAL que vem DESLIGADO. Só depois que o usuário liga, cadastra a chave de API de um provedor de IA de terceiros (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI ou Kie.ai) e confirma uma janela de consentimento a cada envio, o aplicativo envia ao provedor escolhido, por HTTPS e direto ao endereço dele (sem servidor intermediário), apenas o texto e os arquivos mostrados na janela. A chave fica no cofre de credenciais do Windows (Credential Manager). Nenhum dado é enviado ao desenvolvedor e nada é enviado sem a autorização do usuário. Para testar a certificação não é preciso ligar a Central nem ter chave: todos os demais recursos funcionam sem ela.
 ```
 
 Clique em **Enviar para a Store**. A certificação costuma levar de algumas horas a três dias úteis.

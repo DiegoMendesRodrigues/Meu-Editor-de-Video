@@ -15,7 +15,7 @@ Meu Editor de Vídeo
 ## Descrição (até 10.000 caracteres)
 
 ```text
-Meu Editor de Vídeo é um editor de vídeo completo para Windows 11 que faz tudo no seu computador, inclusive a inteligência artificial. Seus vídeos, fotos, áudios e projetos nunca são enviados para a internet.
+Meu Editor de Vídeo é um editor de vídeo completo para Windows 11 que edita e roda a inteligência artificial no seu computador. Seus vídeos, fotos, áudios e projetos ficam com você: nada sai do computador, a menos que você ligue, por vontade própria, as IAs remotas e na nuvem (opcionais, desligadas por padrão).
 
 EDITE COM LIBERDADE
 Monte seu vídeo numa linha do tempo com várias trilhas de vídeo, imagem, áudio, texto e legenda. Corte, divida, junte os cortes, mova e apare clipes com precisão de quadro, use o ímã e a edição em cascata, marque pontos importantes e desfaça qualquer ação pelo histórico. Camadas de ajuste, clipes compostos, tela dividida e multicâmera ajudam nos projetos maiores.
@@ -44,17 +44,20 @@ INTELIGÊNCIA ARTIFICIAL LOCAL
 • Reenquadrar automaticamente para 9:16, 1:1 ou 4:5, acompanhando a pessoa.
 Os modelos opcionais são baixados uma única vez, dos sites oficiais dos autores, apenas quando você pede. Depois disso, tudo funciona sem internet. Usa a placa de vídeo (DirectML) quando disponível.
 
+IAS REMOTAS E NA NUVEM (OPCIONAL)
+Conecte provedores de IA externos (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) pela Central de IAs Remotas e na Nuvem e gere imagem, vídeo e voz ou escreva roteiros com a sua própria chave de API. Compare preços e simule o custo antes de enviar, defina limites de gasto, acompanhe as tarefas, guarde os resultados numa biblioteca com miniaturas e coloque-os na linha do tempo, direto do editor. Vem desligada: nada é enviado sem a sua autorização a cada operação, as chaves ficam no cofre de credenciais do Windows e a cobrança é feita pelo provedor.
+
 ASSISTENTE VIRTUAL
 Tire dúvidas sobre o programa no seu idioma (Shift+F1). As respostas vêm do manual do usuário, sem internet, e indicam a seção de origem.
 
 EXPORTE PARA ONDE QUISER
 Modelos de exportação prontos para YouTube, Shorts, Instagram, TikTok, WhatsApp e Facebook, ou configure tudo: formato, codec (H.264, H.265, AV1, ProRes e outros), resolução, taxa de quadros e qualidade. Codificação acelerada por placa de vídeo NVIDIA, AMD e Intel, fila de renderização e exportação em segundo plano.
 
-SEIS IDIOMAS
-Interface e manual em português do Brasil, português de Portugal, inglês, espanhol, francês e alemão.
+DOZE IDIOMAS
+Interface e manual em seis idiomas já incluídos (português do Brasil, português de Portugal, inglês, espanhol, francês e alemão) e em mais seis que você instala dentro do programa (italiano, indonésio, turco, tagalo, neerlandês e dinamarquês).
 
 SEGURO E PRIVADO
-Sem conta, sem anúncios e sem telemetria. Salvamento automático e recuperação do projeto após um fechamento inesperado.
+Sem conta, sem anúncios e sem telemetria. Os recursos locais funcionam sem internet. Salvamento automático e recuperação do projeto após um fechamento inesperado.
 
 TAMBÉM PARA LINUX
 O Meu Editor de Vídeo também está disponível gratuitamente para Linux (Debian e Ubuntu), no site oficial.
@@ -65,17 +68,19 @@ Software livre, licenciado sob a GNU GPL versão 3 ou posterior.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Editor de vídeo completo com inteligência artificial que roda 100% no seu computador: remova fundos, gere legendas, isole vozes, grave a tela e exporte para qualquer plataforma, sem enviar nada para a internet.
+Editor de vídeo completo, com inteligência artificial que roda no seu computador e, se você quiser, IAs remotas e na nuvem (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) pela Central de IAs. Remova fundos, gere legendas, isole vozes, grave a tela e exporte para qualquer plataforma. Sem conta, sem anúncios e sem telemetria.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Versão 1.4.1
-• O download dos modelos de IA tenta de novo sozinho após uma falha de rede e explica o que fazer quando o arquivo saiu do ar.
-• A janela de fala (legendas e voz) já vem com o idioma da interface e inclui francês e alemão.
-• Corrigido o erro ao fechar o editor.
-• Textos e traduções revisados nos seis idiomas.
+Versão 1.5.0
+• Central de IAs Remotas e na Nuvem: conecte provedores externos de IA (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) com a sua chave de API, escolha o modelo, compare preços e estime o custo antes de enviar.
+• Vem desligada, com consentimento a cada envio, limites de gasto e histórico de consumo.
+• Tarefas com visualizador de testes e Biblioteca de resultados com miniaturas, filtros e inserção direta na linha do tempo.
+• Aba IA do editor com IA remota: o resultado entra sozinho na biblioteca do projeto e na linha do tempo.
+• Seis idiomas extras que se instalam dentro do programa: italiano, indonésio, turco, tagalo, neerlandês e dinamarquês.
+• Manual do usuário e traduções atualizados.
 ```
 
 ## Recursos do produto (até 20 itens, 200 caracteres cada)
@@ -96,9 +101,11 @@ Mixer de áudio, atenuação automática sob a fala e normalização de loudness
 Exportação em H.264, H.265, AV1 e outros formatos, com aceleração por GPU
 Modelos de exportação prontos para redes sociais e plataformas de vídeo
 Proxies para editar vídeos 4K com fluidez
-Interface e manual em seis idiomas
+Interface e manual em 12 idiomas
 Salvamento automático e recuperação de projetos
-Processamento 100% local: sem conta, sem anúncios e sem telemetria
+Central de IAs Remotas e na Nuvem: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai (opcional)
+Comparador de preços, simulador de custos, limites de gasto, tarefas e biblioteca de resultados das IAs remotas
+Sem conta, sem anúncios e sem telemetria; IA local por padrão e nuvem só se você ligar
 ```
 
 ## Palavras-chave de pesquisa (até 7)
@@ -151,3 +158,6 @@ Legendas das capturas (até 200 caracteres cada):
 4. `Exportação com modelos prontos para YouTube, Instagram, TikTok, WhatsApp e mais.`
 5. `Modelos de IA opcionais, instalados só quando você quer e executados no seu computador.`
 6. `Assistente virtual que responde com base no manual, sem internet.`
+7. `Central de IAs Remotas e na Nuvem: provedores, modelos e preços num só lugar, desligada por padrão.`
+8. `Tarefas das IAs remotas, com vídeo e imagem gerados, estados e custos.`
+9. `Biblioteca de resultados das IAs, com miniaturas, filtros e inserção na linha do tempo.`

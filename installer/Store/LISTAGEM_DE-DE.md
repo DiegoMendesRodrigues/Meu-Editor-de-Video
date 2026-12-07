@@ -15,7 +15,7 @@ Meu Editor de Vídeo
 ## Descrição (até 10.000 caracteres)
 
 ```text
-Meu Editor de Vídeo ist ein vollständiger Videoeditor für Windows 11, der alles auf Ihrem Computer erledigt – einschließlich der künstlichen Intelligenz. Ihre Videos, Fotos, Audiodateien und Projekte werden niemals ins Internet gesendet.
+Meu Editor de Vídeo ist ein vollständiger Videoeditor für Windows 11, der die künstliche Intelligenz auf Ihrem Computer bearbeitet und ausführt. Ihre Videos, Fotos, Audiodateien und Projekte bleiben bei Ihnen: Nichts verlässt den Computer, es sei denn, Sie schalten die optionalen Remote- und Cloud-KIs freiwillig ein (standardmäßig ausgeschaltet).
 
 FREI SCHNEIDEN
 Bauen Sie Ihr Video auf einer Zeitleiste mit mehreren Video-, Bild-, Audio-, Text- und Untertitelspuren. Schneiden, teilen, verbinden, verschieben und trimmen Sie Clips bildgenau, nutzen Sie Magnetfunktion und Ripple-Bearbeitung, setzen Sie Marker und machen Sie jede Aktion über den Verlauf rückgängig. Einstellungsebenen, verschachtelte Clips, Splitscreen und Multicam helfen bei größeren Projekten.
@@ -44,17 +44,20 @@ LOKALE KÜNSTLICHE INTELLIGENZ
 • Automatisch auf 9:16, 1:1 oder 4:5 umrahmen und dabei der Person folgen.
 Optionale Modelle werden nur auf Ihren Wunsch einmalig von den offiziellen Seiten ihrer Autoren heruntergeladen. Danach funktioniert alles offline. Nutzt die Grafikkarte (DirectML), wenn verfügbar.
 
+REMOTE- UND CLOUD-KI (OPTIONAL)
+Verbinden Sie externe KI-Anbieter (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI und Kie.ai) über die Zentrale für Remote- und Cloud-KI und erzeugen Sie mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen oder schreiben Sie Drehbücher. Vergleichen Sie Preise und simulieren Sie die Kosten vor dem Senden, legen Sie Ausgabenlimits fest, verfolgen Sie die Aufgaben, speichern Sie die Ergebnisse in einer Bibliothek mit Miniaturansichten und legen Sie sie direkt aus dem Editor auf die Zeitleiste. Die Funktion ist ausgeschaltet: Ohne Ihre Erlaubnis bei jedem Vorgang wird nichts gesendet, die Schlüssel liegen im Anmeldeinformations-Tresor von Windows, und die Abrechnung erfolgt durch den Anbieter.
+
 VIRTUELLER ASSISTENT
 Stellen Sie Fragen zum Programm in Ihrer Sprache (Umschalt+F1). Die Antworten stammen offline aus dem Benutzerhandbuch und nennen den Quellabschnitt.
 
 ÜBERALL HIN EXPORTIEREN
 Fertige Exportvorlagen für YouTube, Shorts, Instagram, TikTok, WhatsApp und Facebook – oder Sie stellen alles selbst ein: Format, Codec (H.264, H.265, AV1, ProRes und weitere), Auflösung, Bildrate und Qualität. Hardwarebeschleunigte Kodierung auf NVIDIA-, AMD- und Intel-Grafikkarten, Render-Warteschlange und Export im Hintergrund.
 
-SECHS SPRACHEN
-Oberfläche und Handbuch auf Deutsch, Englisch, Spanisch, Französisch, brasilianischem und europäischem Portugiesisch.
+ZWÖLF SPRACHEN
+Oberfläche und Handbuch in sechs mitgelieferten Sprachen (Deutsch, Englisch, Spanisch, Französisch, brasilianisches und europäisches Portugiesisch) und in sechs weiteren, die Sie im Programm installieren (Italienisch, Indonesisch, Türkisch, Tagalog, Niederländisch und Dänisch).
 
 SICHER UND PRIVAT
-Kein Konto, keine Werbung und keine Telemetrie. Automatisches Speichern und Projektwiederherstellung nach einem unerwarteten Absturz.
+Kein Konto, keine Werbung und keine Telemetrie. Die lokalen Funktionen arbeiten ohne Internet. Automatisches Speichern und Projektwiederherstellung nach einem unerwarteten Absturz.
 
 AUCH FÜR LINUX
 Meu Editor de Vídeo ist auch kostenlos für Linux (Debian und Ubuntu) erhältlich, auf der offiziellen Website.
@@ -65,17 +68,19 @@ Freie Software, lizenziert unter der GNU GPL Version 3 oder höher.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Ein vollständiger Videoeditor mit künstlicher Intelligenz, der zu 100 % auf Ihrem Computer läuft: Hintergründe entfernen, Untertitel erzeugen, Stimmen isolieren, den Bildschirm aufnehmen und für jede Plattform exportieren – ohne etwas ins Internet zu senden.
+Ein vollständiger Videoeditor mit künstlicher Intelligenz, die auf Ihrem Computer läuft, und, wenn Sie möchten, mit Remote- und Cloud-KIs (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI und Kie.ai) über die KI-Zentrale. Hintergründe entfernen, Untertitel erzeugen, Stimmen isolieren, den Bildschirm aufnehmen und für jede Plattform exportieren. Kein Konto, keine Werbung und keine Telemetrie.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Version 1.4.1
-• Der Download der KI-Modelle versucht es nach einem Netzwerkfehler selbst erneut und erklärt, was zu tun ist, wenn die Datei nicht mehr verfügbar ist.
-• Die Sprachliste für Sprache und Untertitel übernimmt die Oberflächensprache und enthält jetzt Französisch und Deutsch.
-• Fehler beim Schließen des Editors behoben.
-• Texte und Übersetzungen in allen sechs Sprachen überarbeitet.
+Version 1.5.0
+• Zentrale für Remote- und Cloud-KI: Verbinden Sie externe KI-Anbieter (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI und Kie.ai) mit Ihrem API-Schlüssel, wählen Sie das Modell, vergleichen Sie Preise und schätzen Sie die Kosten vor dem Senden.
+• Ausgeschaltet ab Werk, mit Zustimmung bei jedem Senden, Ausgabenlimits und Verbrauchsverlauf.
+• Aufgaben mit Test-Viewer und Ergebnisbibliothek mit Miniaturansichten, Filtern und direktem Einfügen auf die Zeitleiste.
+• KI-Bereich des Editors mit Remote-KI: Das Ergebnis gelangt von selbst in die Projektbibliothek und auf die Zeitleiste.
+• Sechs zusätzliche Sprachen, die im Programm installiert werden: Italienisch, Indonesisch, Türkisch, Tagalog, Niederländisch und Dänisch.
+• Benutzerhandbuch und Übersetzungen aktualisiert.
 ```
 
 ## Recursos do produto (até 20 itens, 200 caracteres cada)
@@ -96,9 +101,11 @@ Audiomischpult, automatisches Absenken unter Sprache und Lautheitsnormalisierung
 Export in H.264, H.265, AV1 und weitere Formate, mit GPU-Beschleunigung
 Fertige Exportvorlagen für soziale Netzwerke und Videoplattformen
 Proxys für flüssigen 4K-Schnitt
-Oberfläche und Handbuch in sechs Sprachen
+Oberfläche und Handbuch in 12 Sprachen
 Automatisches Speichern und Projektwiederherstellung
-100 % lokale Verarbeitung: kein Konto, keine Werbung, keine Telemetrie
+Zentrale für Remote- und Cloud-KI: OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI und Kie.ai (optional)
+Preisvergleich, Kostensimulator, Ausgabenlimits, Aufgaben und Ergebnisbibliothek der Remote-KIs
+Kein Konto, keine Werbung, keine Telemetrie; standardmäßig lokale KI, Cloud nur auf Ihren Wunsch
 ```
 
 ## Palavras-chave de pesquisa (até 7)
@@ -142,3 +149,6 @@ Legendas das capturas (até 200 caracteres cada):
 4. `Export mit fertigen Vorlagen für YouTube, Instagram, TikTok, WhatsApp und mehr.`
 5. `Optionale KI-Modelle, nur bei Bedarf installiert und auf Ihrem Computer ausgeführt.`
 6. `Virtueller Assistent, der offline anhand des Handbuchs antwortet.`
+7. `Zentrale für Remote- und Cloud-KI: Anbieter, Modelle und Preise an einem Ort, standardmäßig ausgeschaltet.`
+8. `Aufgaben der Remote-KIs, mit erzeugtem Video und Bild, Status und Kosten.`
+9. `Ergebnisbibliothek der KIs, mit Miniaturansichten, Filtern und Einfügen auf die Zeitleiste.`

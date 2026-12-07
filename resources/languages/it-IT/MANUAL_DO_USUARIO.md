@@ -4,6 +4,27 @@ Questo manuale spiega come installare, usare e configurare Meu Editor de Vídeos
 
 I testi in **grassetto** sono nomi di menu, pulsanti e opzioni. Il simbolo › separa i livelli di un menu: **File › Esporta…** significa aprire il menu File e scegliere Esporta.
 
+## Novità delle versioni 1.5.0 e 1.4.1
+
+**Versione 1.5.0 (7 dicembre 2026): IA remote e nel cloud.** La grande novità è il **Centro delle IA remote e nel cloud**, che collega l'editor a provider esterni di intelligenza artificiale (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) per generare immagini, video e voci e per scrivere testi, con la tua chiave API. È disattivato per impostazione predefinita, e nulla lascia il tuo computer senza la tua autorizzazione a ogni invio. Trovi i dettagli in **Centro delle IA remote e nel cloud**, nella sezione **Intelligenza artificiale**.
+
+- **Panoramica, Provider e Catalogo dei modelli:** registra la chiave di ogni provider, controlla il saldo e filtra i modelli per provider, tipo di contenuto e cosa fa il modello.
+- **Confronto dei prezzi e Simulatore di costi:** stima il costo prima di inviare qualsiasi cosa.
+- **Consenso a ogni invio, limiti di costo e Cronologia dei consumi:** vedi che cosa verrà inviato, controlli quanto spendi e segui il consumo per periodo e per provider.
+- **Attività e Visualizzatore di test:** segui la generazione, annulla quando il provider lo permette e guarda e ascolta il risultato prima di decidere che cosa farne.
+- **Libreria dei risultati:** ogni risultato completato viene scaricato una sola volta nella cartella Library, con miniatura, filtri e pulsanti per inserirlo nel progetto.
+- **IA remota nell'editor:** la scheda **IA** della libreria dell'editor invia richieste alle IA remote usando la clip selezionata e i tuoi file multimediali, e inserisce da sola il risultato nella libreria del progetto e nella timeline.
+- **Modelli di IA locali:** il menu **Strumenti › Modelli di IA locali** gestisce i modelli che girano sul tuo computer e che continuano a funzionare senza internet.
+
+**Versione 1.4.1 (4 dicembre 2026).**
+
+- Il download dei modelli di IA riprova da solo dopo un errore di rete e spiega che cosa fare quando il file non è più online.
+- La finestra del parlato (sottotitoli e voce) ora usa la lingua dell'interfaccia e include francese e tedesco.
+- Le gallerie di **Filtri**, **Effetti** e **Colore** mostrano miniature create con fotogrammi di video reali, e la scheda **IA** mostra il risultato di **Rimuovi sfondo**.
+- Altre sei lingue possono essere installate dal sito (italiano, indonesiano, turco, tagalog, olandese e danese), con il manuale nella stessa lingua.
+- Il programma funziona su Windows 11 e su Linux (Debian 12 o successivo, Ubuntu 22.04 o successivo), con pacchetti per Debian e Ubuntu, Fedora e Arch Linux.
+- Corretto l'errore alla chiusura dell'editor, e testi e traduzioni rivisti nelle sei lingue.
+
 ## Primi passi
 
 Meu Editor de Vídeos funziona su Windows 11 a 64 bit e su Linux a 64 bit (Debian 12 o successivo, Ubuntu 22.04 o successivo). Su Windows, usa uno dei due file di installazione:
@@ -561,15 +582,74 @@ Risponde ai dubbi sul programma e sul montaggio video in base a questo manuale, 
 
 La **Centrale IA** riunisce, in un unico posto, l'IA che gira sul tuo computer e l'IA nel cloud. Aprila da **Strumenti › Centrale IA**. L'IA nel cloud è **facoltativa e disattivata per impostazione predefinita**: finché non la attivi, nulla lascia il tuo computer, e l'editor e tutte le funzioni di IA descritte sopra funzionano normalmente, anche senza internet.
 
+![Panoramica del Centro delle IA remote e nel cloud, con il provider, la spesa del mese e le azioni rapide.](imagens/en/central-visao-geral.jpg)
+
+Il Centro ha nove sezioni, in schede in alto: **Panoramica**, **Libreria**, **Provider**, **Catalogo dei modelli**, **Confronto**, **Simulatore di costi**, **Cronologia dei consumi**, **Attività** e **Impostazioni IA**. Il pulsante **Torna all'editor** riporta alla finestra di montaggio. I prossimi paragrafi spiegano ogni parte; per la procedura passo passo di un esempio completo, vedi **Esempio: video e immagine con IA remota**.
+
 - **Che cos'è il cloud.** Provider come OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai ed ElevenLabs offrono modelli che generano immagini, video e voci oppure scrivono testi. Per usarli ti serve un account API **del provider stesso**, con fatturazione separata: gli abbonamenti alle app di consumo (come ChatGPT Plus o Claude Pro) non danno accesso alle API.
-- **Attivazione.** In **Impostazioni IA**, attiva **Attiva l'IA nel cloud (chiave generale)**. Poi, in **Provider**, scegli il provider, incolla la chiave API e fai clic su **Salva chiave**; abilita il provider con **Abilita questo provider**. La chiave viene conservata nell'archivio credenziali del sistema (Credential Manager su Windows, Secret Service su Linux), mai in un file di configurazione o di progetto. Se il sistema non ha un archivio credenziali, l'IA nel cloud non è disponibile; il resto del programma non cambia. **Rimuovi chiave** cancella la chiave dall'archivio.
-- **Catalogo, confronto e simulatore.** Il **Catalogo dei modelli** mostra ogni modello una sola volta, con i provider che lo offrono, il prezzo di ciascuno e le capacità di ogni accesso. Un accesso non ancora convalidato appare come in attesa di convalida e non può essere usato. Il **Confronto** e il **Simulatore di costi** stimano il costo prima dell'invio; i valori sono stime, e la fatturazione è a carico del provider.
-- **Consenso a ogni invio.** Prima di inviare qualsiasi cosa, il programma mostra una finestra con il provider e l'indirizzo di destinazione, il modello, i file e il testo che verranno inviati, la finalità, il costo stimato e ciò che si sa sulla conservazione dei dati. Solo **Invia** autorizza, e l'autorizzazione vale soltanto per quell'invio: se cambiano file, modello o finalità, il programma chiede di nuovo. Non c'è mai invio automatico né sostituzione silenziosa dell'IA locale con quella nel cloud.
+- **Panoramica.** Mostra se il cloud è attivo o disattivato (**Attiva o disattiva il cloud**), quanti provider sono collegati e quanti accessi sono pronti, la spesa del mese rispetto al limite e le **Azioni rapide**: **Crea video**, **Crea immagine**, **Crea copione** e **Narrazione (TTS)**. Il riquadro informativo in alto si chiude con la **✕** e non ricompare. Finché non è stata inserita nessuna chiave API, le azioni rapide, il **Confronto** e il **Simulatore di costi** restano disattivati (il suggerimento "Nessun provider abilitato" lo spiega).
+- **Disattivare.** Disattiva l'interruttore generale per bloccare tutto, oppure disabilita un provider. Cancellare la cronologia locale non cancella ciò che il provider ha conservato: consulta la sua politica.
+
+### Provider, catalogo, confronto e simulatore
+
+![Sezione Provider, con la chiave API, il saldo e lo stato di ogni provider.](imagens/en/central-provedores.jpg)
+
+In **Provider**, scegli il provider, incolla la chiave API in **Incolla la chiave API** e fai clic su **Salva chiave**: il programma verifica la chiave presso il provider e attiva il cloud e quel provider (puoi disattivarli quando vuoi). La chiave viene conservata nell'archivio credenziali del sistema (Credential Manager su Windows, Secret Service su Linux), mai in un file di configurazione o di progetto. Se il sistema non ha un archivio credenziali, l'IA nel cloud non è disponibile; il resto del programma non cambia. **Rimuovi chiave** cancella la chiave dall'archivio. Ogni provider mostra il testo **Pronto per l'uso** con il saldo reale dell'account quando il provider lo comunica (in dollari, crediti o caratteri, a seconda del provider) oppure l'importo che rientra ancora nei tuoi limiti di costo.
+
+![Catalogo dei modelli, con i filtri, l'elenco dei modelli e il modulo del modello scelto.](imagens/en/central-catalogo.jpg)
+
+Il **Catalogo dei modelli** mostra ogni modello una sola volta, con i provider che lo offrono, i prezzi di ciascuno e le capacità di ogni accesso. Usa i **Filtri** (**Provider**, **Tipo di contenuto** e **Cosa fa il modello**), la ricerca **Cerca modello, funzione o descrizione…**, il filtro **Mostra** (tutti, abilitati o non abilitati) e **Ordina per**; **Cancella filtri** riporta tutto all'inizio. Ogni modello indica se è **Abilitato** o **Non abilitato**. Un accesso non ancora convalidato con una chiave reale appare come in attesa di convalida; può essere usato appena il provider ha una chiave, ma l'invio può non riuscire, e il programma te lo segnala prima che tu dia il consenso. Quando scegli un modello, il modulo accanto mostra i suoi campi (prompt, proporzioni, durata, file di riferimento…), con il pulsante **?** che spiega ogni campo e i limiti che il programma controlla prima dell'invio.
+
+![Confronto dei prezzi, con il prezzo minore tra i provider di uno stesso modello.](imagens/en/central-comparador.jpg)
+
+Il **Confronto dei prezzi** affianca i provider che offrono lo stesso modello ed evidenzia il **Prezzo minore**. Il **Simulatore di costi** stima un'operazione prima dell'invio: scegli il modello, la **Quantità** (secondi di video, immagini, caratteri…) e il numero di **× esecuzioni**, e vedi il costo stimato, insieme alla spesa del mese. In queste schermate non viene inviato nulla. I valori sono stime; l'addebito viene dal provider e può variare.
+
+![Simulatore di costi, con la stima di una generazione di video.](imagens/en/central-simulador.jpg)
+
+### Inviare una richiesta e il consenso
+
+Scegli il modello nel **Catalogo dei modelli**, compila il modulo e fai clic su invia. **Consenso a ogni invio:** prima di inviare qualsiasi cosa, il programma mostra una finestra con il provider e l'indirizzo di destinazione, il modello, i file e il testo che verranno inviati, la finalità, il costo stimato e ciò che si sa sulla conservazione dei dati. Solo **Invia** autorizza, e l'autorizzazione vale solo per quell'invio: se file, modello o finalità cambiano, il programma chiede di nuovo. Non c'è mai invio automatico né sostituzione silenziosa dell'IA locale con il cloud.
+
+![Finestra di consenso, con il provider, il modello, il testo inviato e il costo stimato.](imagens/en/central-consentimento.jpg)
+
 - **File di ingresso.** Alcuni modelli accettano immagini, video o audio di riferimento. Nel modulo del modello, **Scegli file…** apre il selettore del sistema e **Dalla libreria** elenca i media del progetto aperto. Il programma controlla l'estensione, il tipo e il contenuto (un file rinominato viene rifiutato) e mostra, nella finestra di consenso, solo il nome, il tipo e la dimensione di ogni file, mai la cartella. Alcuni provider conservano il file inviato nel tuo account finché non viene cancellato: il programma lo cancella al termine dell'attività e, se in quel momento non c'è connessione, riprova più tardi. Finché resta lì, il file occupa lo spazio del tuo account presso il provider.
 - **Budget.** In **Impostazioni IA**, imposta i limiti di costo per operazione, per giorno e per mese. Il programma blocca l'invio che supererebbe il limite e, per impostazione predefinita, anche quello a prezzo sconosciuto (**Bloccare l'invio quando il prezzo è sconosciuto**). La **Cronologia dei consumi** mostra ciò che è stato stimato e ciò che il provider ha riportato.
-- **Attività.** La generazione di video e immagini di solito richiede alcuni minuti. In **Attività** segui lo stato e, se il provider lo consente, annulli. Quando il provider non offre l'annullamento, il programma avvisa che è stato interrotto soltanto il monitoraggio e che il provider può ancora completare e fatturare. Se la connessione cade durante l'invio, l'attività resta come incerta e **non viene reinviata da sola**, per evitare di pagare due volte: controlla lo stato prima di riprovare. I provider conservano i risultati per poco tempo; importa il file appena l'attività è completata.
-- **Risultato.** In un'attività completata, **Importa nella libreria** scarica il file, verifica tipo e dimensione e lo inserisce nella categoria **IA (cloud)**; il progetto registra da dove proviene (provider, modello e attività), ma non il testo della richiesta. **Inserisci nella timeline** colloca il contenuto sul cursore, in una traccia libera e sbloccata (oppure in una traccia nuova), e **Annulla** lo annulla.
-- **Disattivazione.** Disattiva l'interruttore generale per bloccare tutto, oppure disabilita un singolo provider. Cancellare la cronologia locale non cancella ciò che il provider può aver conservato: consulta la sua politica.
+
+![Impostazioni IA, con l'interruttore generale del cloud e i limiti di costo.](imagens/en/central-configuracoes.jpg)
+
+### Attività, Libreria e Cronologia dei consumi
+
+La generazione di video e di immagini richiede di solito qualche minuto. In **Attività** segui lo stato di ogni richiesta (in esecuzione, completata, con errore) e, se il provider lo permette, la annulli. Quando il provider non offre l'annullamento, il programma avvisa che è stato interrotto solo il monitoraggio e che il provider può ancora completare l'operazione e addebitarla. Se la connessione cade a metà dell'invio, l'attività resta come incerta e **non viene reinviata da sola**, perché tu non paghi due volte: controlla lo stato prima di riprovare. I provider conservano i risultati per poco tempo; scarica il file appena l'attività termina. La scheda mostra le attività delle ultime 48 ore; quelle terminate da più tempo escono dalla cronologia delle attività (il consumo registrato e i file della Libreria restano). **Aggiorna** interroga i provider, **Cancella completate** e **Cancella con errori** rimuovono dalla cronologia le attività terminate o con errore (con conferma), ed **Elimina selezione** (Delete) cancella le attività scelte.
+
+![Attività nel cloud, con un video e un'immagine completati, un'attività in esecuzione e una con errore.](imagens/en/central-tarefas.jpg)
+
+- **Risultato.** Ogni attività completata mostra, sotto il costo, il tipo e il nome del file generato. **Inserisci nella linea delle attività** scarica il file, controlla il tipo e la dimensione e lo mette nel **Visualizzatore di test**, accanto all'elenco: un monitor e una linea delle attività (la stessa timeline dell'editor) di un progetto temporaneo, solo di quella pagina, che non tocca il progetto aperto e sparisce quando esci. Usalo per vedere e ascoltare ciò che l'IA ha generato prima di decidere. **Inserisci nella timeline** importa il file nella libreria del progetto, nella categoria **IA (cloud)** (il progetto conserva da dove proviene, ma non il testo della richiesta), e lo mette sul cursore, in una traccia libera e sbloccata (o in una traccia nuova); **Annulla** lo annulla. **Annulla** ed **Elimina** stanno affiancati, con la stessa dimensione.
+- **Libreria.** Quando un'attività si completa, l'applicazione scarica da sola il risultato, una sola volta, nella cartella **Library**, dentro la cartella dei progetti configurata (il nome della cartella è sempre questo, in qualsiasi lingua), in una sottocartella per provider, che l'applicazione crea se non esistono. Il file si chiama "data ora modello tipo nome ricevuto dal provider", con la data senza barre né due punti. La Libreria è condivisa da tutti i progetti. La sezione **Libreria** (subito dopo Panoramica) elenca i risultati con una miniatura a sinistra, filtri di date, provider e **Tipo** (ogni opzione indica quanti risultati esistono), e ogni riga ha **Elimina** (cancella il file dal computer), **Inserisci nella linea della libreria** (mostra nel visualizzatore della Libreria, che ha una propria linea, separata dalla sezione Attività, senza toccare il progetto) e **Inserisci nella timeline** (importa nel progetto aperto e mette alla fine della sequenza).
+
+![Libreria dei risultati delle IA, con le miniature, i filtri e i pulsanti di ogni risultato.](imagens/en/central-biblioteca.jpg)
+
+La **Cronologia dei consumi** elenca ogni operazione con la data e l'ora, il modello, il provider, il tipo e il file, e l'importo con l'origine (stimato o comunicato dal provider). Scegli il periodo in **Da** e **A** (il mese corrente è già selezionato) e il provider; il **Totale del periodo** e il consumo di ogni provider compaiono sopra l'elenco.
+
+![Cronologia dei consumi, con i filtri, il totale del periodo e l'elenco delle operazioni.](imagens/en/central-historico.jpg)
+
+### IA remota nell'editor
+
+La sezione **IA** della libreria dell'editor (pannello sinistro) invia richieste alle IA remote senza uscire dal montaggio. Scegli un modello tra quelli dei provider abilitati, usa come input la clip selezionata nella timeline (il file intero) o i file multimediali della scheda Libreria, scrivi la richiesta e invia. L'invio chiede il tuo consenso e compare anche nel Centro (Attività, Cronologia dei consumi e Libreria). Quando l'attività termina, il risultato viene scaricato, entra da solo nella libreria del progetto e viene messo nella timeline, e l'editor lo segnala; **Rivedi nel monitor** mostra il risultato nel monitor, e **Inserisci nella timeline** lo porta nel progetto. **Annulla** annulla l'inserimento.
+
+![Sezione IA della libreria dell'editor, con un modello di video scelto e la richiesta.](imagens/en/ia-remota-editor.jpg)
+
+### Esempio: video e immagine con IA remota
+
+Questo esempio usa due modelli di provider diversi. Prima di iniziare, attiva il cloud e salva la chiave API di ogni provider, come descritto in **Provider, catalogo, confronto e simulatore**.
+
+1. **Video di 4 secondi con due persone che camminano sulla spiaggia (Seedance 2.0 Mini).** Nel **Catalogo dei modelli**, scegli **Seedance 2.0 Mini** e un provider con chiave (per esempio quello con il prezzo minore nel **Confronto**). Scrivi la richiesta (per esempio, "due persone che camminano insieme su una spiaggia al tramonto, onde lievi, campo largo"), scegli la risoluzione 720p, la durata di 4 secondi e, se vuoi, disattiva l'audio generato. Controlla la stima del costo (circa 0,33 USD per 4 secondi in 720p) e fai clic per inviare.
+2. **Immagine di un adolescente nel bosco (Nano Banana 2).** Scegli **Nano Banana 2**, scrivi la richiesta (per esempio, "ritratto realistico di un adolescente in un bosco verde, luce morbida tra gli alberi") e invia.
+3. Nella finestra di consenso, controlla il provider, il testo e il costo e fai clic su **Invia**. Segui l'avanzamento in **Attività**: il video richiede di solito uno o due minuti, e l'immagine pochi secondi.
+4. Quando le attività terminano, il risultato viene scaricato nella **Libreria**. Usa **Inserisci nella linea delle attività** per vedere e ascoltare prima di decidere e **Inserisci nella timeline** per portarlo nel progetto.
+
+![Fotogramma del video di esempio generato con Seedance 2.0 Mini: due persone che camminano sulla spiaggia.](imagens/en/ia-exemplo-video.jpg)
+
+![Immagine di esempio generata con Nano Banana 2: un adolescente nel bosco.](imagens/en/ia-exemplo-imagem.jpg)
 
 ### Annullare un'elaborazione
 
@@ -778,6 +858,10 @@ Per vedere le licenze e i componenti di terze parti utilizzati, apri **Aiuto ›
 ### La funzione di IA è "Non disponibile"
 
 Il modello della funzione non è ancora stato installato. Vai in **Strumenti › Modelli di IA…**, fai clic su **Scarica modelli…**, scegli i modelli e fai clic su **Installa**. Lo strumento installa prima le dipendenze, se ce ne sono. Per la funzione Rimuovi sfondo non è necessaria alcuna installazione.
+
+### L'IA nel cloud non invia o l'attività non è riuscita
+
+Controlla, nel **Centro delle IA remote e nel cloud**, che il cloud e il provider siano attivi, che la chiave API sia stata salvata (**Provider**, **Salva chiave**) e che il limite di costo non sia stato raggiunto (**Impostazioni IA**). In **Attività**, l'attività con errore mostra il motivo comunicato dal provider e un suggerimento per i casi più comuni, come un pagamento in sospeso o una chiave rifiutata. Senza internet, non viene addebitato nulla e l'editor continua a funzionare. Se la connessione è caduta a metà dell'invio, l'attività resta come incerta e non viene reinviata da sola: controlla lo stato prima di riprovare.
 
 ### L'installazione di un modello è stata interrotta
 

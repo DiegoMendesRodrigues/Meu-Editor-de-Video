@@ -4,6 +4,27 @@ Panduan ini menjelaskan cara memasang, menggunakan, dan mengonfigurasi Meu Edito
 
 Teks yang **dicetak tebal** adalah nama menu, tombol, dan opsi. Simbol › memisahkan tingkat menu: **Berkas › Ekspor…** berarti buka menu Berkas lalu pilih Ekspor.
 
+## Yang baru di versi 1.5.0 dan 1.4.1
+
+**Versi 1.5.0 (7 Desember 2026): AI jarak jauh dan di cloud.** Fitur utamanya adalah **Pusat AI Jarak Jauh dan Cloud**, yang menghubungkan editor ke penyedia kecerdasan buatan eksternal (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, dan Kie.ai) untuk membuat gambar, video, dan suara serta menulis teks, dengan kunci API Anda sendiri. Fitur ini nonaktif secara default, dan tidak ada yang keluar dari komputer Anda tanpa izin Anda pada setiap pengiriman. Lihat detailnya di **Pusat AI Jarak Jauh dan Cloud**, di bagian **Kecerdasan buatan**.
+
+- **Ringkasan, Penyedia, dan Katalog model:** daftarkan kunci setiap penyedia, lihat saldo, dan saring model berdasarkan penyedia, jenis konten, dan apa yang dilakukan model.
+- **Pembanding harga dan Simulator biaya:** perkirakan biayanya sebelum mengirim apa pun.
+- **Persetujuan pada setiap pengiriman, batas biaya, dan Riwayat konsumsi:** Anda melihat apa yang akan dikirim, mengendalikan pengeluaran, dan memantau konsumsi per periode dan per penyedia.
+- **Tugas dan Penampil uji:** pantau pembuatan, batalkan jika penyedia mengizinkan, dan lihat serta dengarkan hasilnya sebelum memutuskan apa yang akan dilakukan dengannya.
+- **Pustaka hasil:** setiap hasil yang selesai diunduh sekali saja ke folder Library, dengan gambar mini, filter, dan tombol untuk menyisipkan ke proyek.
+- **AI jarak jauh di editor:** tab **AI** di pustaka editor mengirim permintaan ke AI jarak jauh menggunakan klip yang dipilih dan media Anda, lalu menempatkan hasilnya sendiri di pustaka proyek dan di lini masa.
+- **Model AI Lokal:** menu **Alat › Model AI Lokal** mengelola model yang berjalan di komputer Anda, yang tetap berfungsi tanpa internet.
+
+**Versi 1.4.1 (4 Desember 2026).**
+
+- Pengunduhan model AI mencoba lagi sendiri setelah kegagalan jaringan dan menjelaskan apa yang harus dilakukan ketika berkas sudah tidak tersedia.
+- Jendela suara (teks dan suara) kini menggunakan bahasa antarmuka dan mencakup bahasa Prancis dan Jerman.
+- Galeri **Filter**, **Efek**, dan **Warna** menampilkan gambar mini yang dibuat dari bingkai video asli, dan tab **AI** menampilkan hasil **Hapus latar**.
+- Enam bahasa lagi dapat diinstal dari situs (Italia, Indonesia, Turki, Tagalog, Belanda, dan Denmark), dengan manual dalam bahasa yang sama.
+- Program berjalan di Windows 11 dan Linux (Debian 12 atau lebih baru, Ubuntu 22.04 atau lebih baru), dengan paket untuk Debian dan Ubuntu, Fedora, dan Arch Linux.
+- Kesalahan saat menutup editor diperbaiki, dan teks serta terjemahan ditinjau ulang di keenam bahasa.
+
 ## Langkah pertama
 
 Meu Editor de Vídeos berjalan di Windows 11 64-bit dan di Linux 64-bit (Debian 12 atau yang lebih baru, Ubuntu 22.04 atau yang lebih baru). Di Windows, gunakan salah satu dari dua berkas pemasang berikut:
@@ -561,15 +582,74 @@ Menjawab pertanyaan tentang aplikasi dan pengeditan video berdasarkan manual ini
 
 **Pusat AI** mengumpulkan, di satu tempat, AI yang berjalan di komputer Anda dan AI di cloud. Buka di **Alat › Pusat AI**. AI di cloud bersifat **opsional dan dimatikan**: selama Anda tidak menyalakannya, tidak ada yang keluar dari komputer Anda, dan editor serta semua fitur AI yang dijelaskan di atas tetap berfungsi normal, bahkan tanpa internet.
 
+![Ringkasan Pusat AI Jarak Jauh dan Cloud, dengan penyedia, pengeluaran bulan ini, dan tindakan cepat.](imagens/en/central-visao-geral.jpg)
+
+Pusat ini memiliki sembilan bagian, dalam tab di bagian atas: **Ringkasan**, **Pustaka**, **Penyedia**, **Katalog model**, **Pembanding**, **Simulator biaya**, **Riwayat konsumsi**, **Tugas**, dan **Pengaturan AI**. Tombol **Kembali ke editor** kembali ke jendela pengeditan. Subbagian berikutnya menjelaskan setiap bagian; untuk langkah demi langkah sebuah contoh lengkap, lihat **Contoh: video dan gambar dengan AI jarak jauh**.
+
 - **Apa itu cloud.** Penyedia seperti OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai, dan ElevenLabs menawarkan model yang menghasilkan gambar, video, dan suara, atau menulis teks. Untuk menggunakannya, Anda memerlukan akun API **milik penyedia itu sendiri**, dengan tagihan terpisah: langganan aplikasi konsumen (seperti ChatGPT Plus atau Claude Pro) tidak memberikan akses ke API.
-- **Menyalakan.** Di **Pengaturan AI**, nyalakan **Aktifkan AI di cloud (kunci umum)**. Lalu, di **Penyedia**, pilih penyedia, tempel kunci API, dan klik **Simpan kunci**; aktifkan penyedia dengan **Aktifkan penyedia ini**. Kunci disimpan di brankas kredensial sistem (Credential Manager di Windows, Secret Service di Linux), tidak pernah di berkas konfigurasi atau berkas proyek. Jika sistem tidak memiliki brankas, AI di cloud tidak tersedia; bagian lain program tidak berubah. **Hapus kunci** menghapus kunci dari brankas.
-- **Katalog, pembanding, dan simulator.** **Katalog model** menampilkan setiap model satu kali, dengan penyedia yang menawarkannya, harga masing-masing, dan kemampuan setiap akses. Akses yang belum divalidasi muncul sebagai menunggu validasi dan tidak dapat digunakan. **Pembanding** dan **Simulator biaya** memperkirakan biaya sebelum Anda mengirim; nilainya perkiraan, dan tagihan berasal dari penyedia.
-- **Persetujuan di setiap pengiriman.** Sebelum mengirim apa pun, program menampilkan jendela dengan penyedia dan alamat tujuan, model, berkas dan teks yang akan dikirim, tujuannya, perkiraan biaya, dan apa yang diketahui tentang retensi data. Hanya **Kirim** yang memberi izin, dan izin itu hanya berlaku untuk pengiriman tersebut: jika berkas, model, atau tujuannya berubah, program bertanya lagi. Tidak pernah ada pengiriman otomatis atau pergantian diam-diam dari AI lokal ke AI di cloud.
+- **Ringkasan.** Menampilkan apakah cloud aktif atau nonaktif (**Aktifkan atau nonaktifkan cloud**), berapa banyak penyedia yang terhubung dan berapa banyak akses yang siap, pengeluaran bulan ini dibandingkan batasnya, dan **Tindakan cepat**: **Buat video**, **Buat gambar**, **Buat naskah**, dan **Narasi (TTS)**. Kotak informasi di bagian atas ditutup dengan **✕** dan tidak muncul lagi. Selama belum ada kunci API yang dimasukkan, tindakan cepat, **Pembanding**, dan **Simulator biaya** dinonaktifkan (petunjuk "Tidak ada penyedia yang diaktifkan" menjelaskannya).
+- **Mematikan.** Matikan kunci umum untuk memblokir semuanya, atau nonaktifkan satu penyedia. Menghapus riwayat lokal tidak menghapus apa yang disimpan penyedia: periksa kebijakannya.
+
+### Penyedia, katalog, pembanding, dan simulator
+
+![Bagian Penyedia, dengan kunci API, saldo, dan status setiap penyedia.](imagens/en/central-provedores.jpg)
+
+Di **Penyedia**, pilih penyedia, tempel kunci API di **Tempel kunci API**, dan klik **Simpan kunci**: program menguji kunci pada penyedia dan mengaktifkan cloud serta penyedia itu (Anda dapat menonaktifkannya kapan saja). Kunci disimpan di brankas kredensial sistem (Credential Manager di Windows, Secret Service di Linux), tidak pernah di berkas konfigurasi atau berkas proyek. Jika sistem tidak memiliki brankas, AI di cloud tidak tersedia; bagian lain program tidak berubah. **Hapus kunci** menghapus kunci dari brankas. Setiap penyedia menampilkan teks **Siap digunakan** dengan saldo akun yang sebenarnya jika penyedia menginformasikannya (dalam dolar, kredit, atau karakter, tergantung penyedia) atau nilai yang masih muat dalam batas biaya Anda.
+
+![Katalog model, dengan filter, daftar model, dan formulir model yang dipilih.](imagens/en/central-catalogo.jpg)
+
+**Katalog model** menampilkan setiap model satu kali, dengan penyedia yang menawarkannya, harga masing-masing, dan kemampuan setiap akses. Gunakan **Filter** (**Penyedia**, **Jenis konten**, dan **Apa yang dilakukan model**), pencarian **Cari model, kemampuan, atau deskripsi…**, filter **Tampilkan** (semua, diaktifkan, atau tidak diaktifkan), dan **Urutkan berdasarkan**; **Hapus filter** kembali ke awal. Setiap model menampilkan apakah **Diaktifkan** atau **Tidak diaktifkan**. Akses yang belum divalidasi dengan kunci asli muncul sebagai menunggu validasi; akses itu dapat dipakai segera setelah penyedia memiliki kunci, tetapi pengiriman bisa gagal, dan program memberi tahu hal itu sebelum Anda memberi persetujuan. Saat Anda memilih model, formulir di sebelahnya menampilkan kolomnya (prompt, rasio aspek, durasi, berkas referensi…), dengan tombol **?** yang menjelaskan setiap kolom dan batas yang diperiksa program sebelum pengiriman.
+
+![Pembanding harga, dengan harga terendah di antara penyedia untuk model yang sama.](imagens/en/central-comparador.jpg)
+
+**Pembanding harga** menampilkan berdampingan penyedia yang menawarkan model yang sama dan menyorot **Harga terendah**. **Simulator biaya** memperkirakan sebuah operasi sebelum Anda mengirim: pilih model, **Jumlah** (detik video, gambar, karakter…) dan jumlah **× eksekusi**, lalu lihat perkiraan biaya, bersama pengeluaran bulan ini. Tidak ada yang dikirim di layar ini. Nilainya adalah perkiraan; penagihan berasal dari penyedia dan dapat berbeda.
+
+![Simulator biaya, dengan perkiraan pembuatan video.](imagens/en/central-simulador.jpg)
+
+### Mengirim permintaan dan persetujuan
+
+Pilih model di **Katalog model**, isi formulir, dan klik kirim. **Persetujuan pada setiap pengiriman:** sebelum mengirim apa pun, program menampilkan jendela dengan penyedia dan alamat tujuan, model, berkas dan teks yang akan dikirim, tujuan, perkiraan biaya, dan apa yang diketahui tentang retensi data. Hanya **Kirim** yang memberi izin, dan izin itu hanya berlaku untuk pengiriman tersebut: jika berkas, model, atau tujuan berubah, program bertanya lagi. Tidak pernah ada pengiriman otomatis atau penggantian diam-diam AI lokal dengan cloud.
+
+![Jendela persetujuan, dengan penyedia, model, teks yang dikirim, dan perkiraan biaya.](imagens/en/central-consentimento.jpg)
+
 - **Berkas masukan.** Beberapa model menerima gambar, video, atau audio referensi. Di formulir model, **Pilih berkas…** membuka pemilih berkas sistem dan **Dari pustaka** menampilkan daftar media proyek yang sedang dibuka. Program memeriksa ekstensi, jenis, dan isi berkas (berkas yang namanya diubah akan ditolak) dan hanya menampilkan nama, jenis, dan ukuran setiap berkas di jendela persetujuan, tidak pernah foldernya. Beberapa penyedia menyimpan berkas yang dikirim di akun Anda sampai berkas itu dihapus: program menghapusnya saat tugas selesai dan, jika saat itu tidak ada koneksi, mencoba lagi nanti. Selama masih ada di sana, berkas itu memakai ruang akun Anda di penyedia.
 - **Anggaran.** Di **Pengaturan AI**, tentukan batas biaya per operasi, per hari, dan per bulan. Program memblokir pengiriman yang melampaui batas dan, secara default, juga pengiriman dengan harga yang tidak diketahui (**Blokir pengiriman saat harga tidak diketahui**). **Riwayat konsumsi** menampilkan apa yang diperkirakan dan apa yang dilaporkan penyedia.
-- **Tugas.** Pembuatan video dan gambar biasanya memakan waktu beberapa menit. Di **Tugas** Anda dapat memantau statusnya dan, jika penyedia mengizinkan, membatalkan. Jika penyedia tidak menawarkan pembatalan, program memberi tahu bahwa hanya pemantauan yang dihentikan dan penyedia masih dapat menyelesaikan serta menagih. Jika koneksi terputus saat pengiriman, tugas ditandai sebagai tidak pasti dan **tidak dikirim ulang otomatis**, agar Anda tidak membayar dua kali: periksa statusnya sebelum mencoba lagi. Penyedia menyimpan hasil dalam waktu singkat; impor berkasnya segera setelah tugas selesai.
-- **Hasil.** Pada tugas yang selesai, **Impor ke pustaka** mengunduh berkas, memeriksa jenis dan ukurannya, dan menempatkannya di kategori **AI (cloud)**; proyek menyimpan asalnya (penyedia, model, dan tugas), tetapi tidak teks permintaannya. **Sisipkan ke linimasa** menaruh media di kursor, di trek bebas dan tidak terkunci (atau di trek baru), dan **Batalkan** membatalkannya.
-- **Mematikan.** Matikan kunci umum untuk memblokir semuanya, atau nonaktifkan satu penyedia. Menghapus riwayat lokal tidak menghapus apa pun yang mungkin disimpan penyedia: lihat kebijakan mereka.
+
+![Pengaturan AI, dengan kunci umum cloud dan batas biaya.](imagens/en/central-configuracoes.jpg)
+
+### Tugas, Pustaka, dan Riwayat konsumsi
+
+Pembuatan video dan gambar biasanya memakan waktu beberapa menit. Di **Tugas** Anda memantau status setiap permintaan (sedang berjalan, selesai, gagal) dan, jika penyedia mengizinkan, membatalkannya. Jika penyedia tidak menyediakan pembatalan, program memberi tahu bahwa hanya pemantauan yang dihentikan dan bahwa penyedia masih dapat menyelesaikan dan menagih. Jika koneksi terputus di tengah pengiriman, tugas menjadi tidak pasti dan **tidak dikirim ulang sendiri**, agar Anda tidak membayar dua kali: periksa statusnya sebelum mencoba lagi. Penyedia menyimpan hasil hanya sebentar; ambil berkasnya segera setelah tugas selesai. Tab ini menampilkan tugas dalam 48 jam terakhir; tugas yang selesai lebih lama keluar dari riwayat tugas (konsumsi yang tercatat dan berkas Pustaka tetap ada). **Segarkan** menanyakan status ke penyedia, **Hapus yang selesai** dan **Bersihkan yang gagal** menghapus dari riwayat tugas yang selesai atau gagal (dengan konfirmasi), dan **Hapus pilihan** (Delete) menghapus tugas yang dipilih.
+
+![Tugas di cloud, dengan satu video dan satu gambar selesai, satu tugas berjalan, dan satu gagal.](imagens/en/central-tarefas.jpg)
+
+- **Hasil.** Setiap tugas yang selesai menampilkan, di bawah biaya, jenis dan nama berkas yang dihasilkan. **Sisipkan ke garis tugas** mengunduh berkas, memeriksa jenis dan ukurannya, lalu menaruhnya di **Penampil uji**, di samping daftar: sebuah monitor dan garis tugas (lini masa yang sama dengan editor) dari proyek sementara, hanya untuk halaman itu, yang tidak mengubah proyek yang terbuka dan hilang saat Anda keluar dari halaman. Gunakan untuk melihat dan mendengar apa yang dihasilkan AI sebelum memutuskan. **Sisipkan ke lini masa** mengimpor berkas ke pustaka proyek, di kategori **AI (cloud)** (proyek menyimpan dari mana asalnya, tetapi bukan teks permintaannya), dan menaruhnya di kursor, pada trek yang kosong dan tidak terkunci (atau pada trek baru); **Batalkan** membatalkannya. **Batal** dan **Hapus** berdampingan, dengan ukuran yang sama.
+- **Pustaka.** Saat tugas selesai, aplikasi mengunduh hasilnya sendiri, hanya sekali, ke folder **Library**, di dalam folder proyek yang dikonfigurasi (nama folder selalu ini, dalam bahasa apa pun), dalam satu subfolder per penyedia, yang dibuat aplikasi jika belum ada. Berkas diberi nama "tanggal jam model jenis nama yang diterima dari penyedia", dengan tanggal tanpa garis miring atau titik dua. Pustaka dibagikan oleh semua proyek. Bagian **Pustaka** (tepat setelah Ringkasan) mencantumkan hasil dengan gambar mini di sebelah kiri, filter tanggal, penyedia, dan **Jenis** (setiap opsi menampilkan jumlah hasil yang ada), dan setiap baris memiliki **Hapus** (menghapus berkas dari komputer), **Sisipkan ke garis pustaka** (menampilkan di penampil Pustaka, yang memiliki garisnya sendiri, terpisah dari bagian Tugas, tanpa menyentuh proyek), dan **Sisipkan ke lini masa** (mengimpor ke proyek yang terbuka dan menaruhnya di akhir sekuens).
+
+![Pustaka hasil AI, dengan gambar mini, filter, dan tombol setiap hasil.](imagens/en/central-biblioteca.jpg)
+
+**Riwayat konsumsi** mencantumkan setiap operasi dengan tanggal dan jam, model, penyedia, jenis, dan berkas, serta nilai dengan asalnya (perkiraan atau dilaporkan oleh penyedia). Pilih periode di **Dari** dan **Sampai** (bulan ini sudah terpilih) dan penyedia; **Total periode** dan konsumsi setiap penyedia muncul di atas daftar.
+
+![Riwayat konsumsi, dengan filter, total periode, dan daftar operasi.](imagens/en/central-historico.jpg)
+
+### AI jarak jauh di editor
+
+Bagian **AI** di pustaka editor (panel kiri) mengirim permintaan ke AI jarak jauh tanpa keluar dari pengeditan. Pilih model di antara model penyedia yang diaktifkan, gunakan sebagai masukan klip yang dipilih di lini masa (seluruh berkas) atau media dari tab Pustaka, tulis permintaan, lalu kirim. Pengiriman meminta persetujuan Anda dan juga muncul di Pusat (Tugas, Riwayat konsumsi, dan Pustaka). Saat tugas selesai, hasilnya diunduh, masuk sendiri ke pustaka proyek dan ditempatkan di lini masa, dan editor memberi tahu hal itu; **Tinjau di monitor** menampilkan hasil di monitor, dan **Sisipkan ke lini masa** membawanya ke proyek. **Batalkan** membatalkan penyisipan.
+
+![Bagian AI di pustaka editor, dengan model video yang dipilih dan permintaannya.](imagens/en/ia-remota-editor.jpg)
+
+### Contoh: video dan gambar dengan AI jarak jauh
+
+Contoh ini memakai dua model dari penyedia yang berbeda. Sebelum mulai, aktifkan cloud dan simpan kunci API setiap penyedia, seperti dijelaskan di **Penyedia, katalog, pembanding, dan simulator**.
+
+1. **Video 4 detik dengan dua orang berjalan di pantai (Seedance 2.0 Mini).** Di **Katalog model**, pilih **Seedance 2.0 Mini** dan penyedia yang memiliki kunci (misalnya, yang termurah di **Pembanding**). Tulis permintaan (misalnya, "dua orang berjalan bersama di pantai saat senja, ombak tenang, bidikan lebar"), pilih resolusi 720p, durasi 4 detik, dan, jika mau, matikan audio yang dihasilkan. Periksa perkiraan biaya (sekitar US$ 0,33 untuk 4 detik pada 720p) dan klik untuk mengirim.
+2. **Gambar seorang remaja di hutan (Nano Banana 2).** Pilih **Nano Banana 2**, tulis permintaan (misalnya, "potret realistis seorang remaja di hutan hijau, cahaya lembut di antara pepohonan") dan kirim.
+3. Di jendela persetujuan, periksa penyedia, teks, dan biaya, lalu klik **Kirim**. Pantau di **Tugas**: video biasanya memakan satu atau dua menit, dan gambar beberapa detik.
+4. Setelah tugas selesai, hasilnya diunduh ke **Pustaka**. Gunakan **Sisipkan ke garis tugas** untuk melihat dan mendengar sebelum memutuskan, dan **Sisipkan ke lini masa** untuk membawanya ke proyek.
+
+![Bingkai video contoh yang dibuat dengan Seedance 2.0 Mini: dua orang berjalan di pantai.](imagens/en/ia-exemplo-video.jpg)
+
+![Gambar contoh yang dibuat dengan Nano Banana 2: seorang remaja di hutan.](imagens/en/ia-exemplo-imagem.jpg)
 
 ### Batalkan pemrosesan
 
@@ -778,6 +858,10 @@ Untuk melihat lisensi dan komponen pihak ketiga yang digunakan, buka **Bantuan �
 ### Fitur AI berstatus "Tidak tersedia"
 
 Model untuk fitur ini belum dipasang. Buka **Alat › Model AI…**, klik **Unduh model…**, pilih model, lalu klik **Pasang**. Alat ini memasang dependensi terlebih dahulu, jika ada. Untuk fitur Hapus latar, tidak perlu pemasangan apa pun.
+
+### AI di cloud tidak mengirim atau tugas gagal
+
+Periksa, di **Pusat AI Jarak Jauh dan Cloud**, apakah cloud dan penyedia aktif, apakah kunci API sudah disimpan (**Penyedia**, **Simpan kunci**), dan apakah batas biaya belum tercapai (**Pengaturan AI**). Di **Tugas**, tugas yang gagal menampilkan alasan yang diberikan penyedia dan petunjuk untuk kasus paling umum, seperti tagihan tertunda atau kunci ditolak. Tanpa internet, tidak ada yang ditagih dan editor tetap berfungsi. Jika koneksi terputus di tengah pengiriman, tugas menjadi tidak pasti dan tidak dikirim ulang sendiri: periksa statusnya sebelum mencoba lagi.
 
 ### Pemasangan model terhenti
 

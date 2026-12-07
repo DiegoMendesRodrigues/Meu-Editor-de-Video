@@ -22,7 +22,7 @@ artificial: nenhum vídeo, áudio, imagem ou texto sai do computador. Uma **IA n
 padrão) pode enviar conteúdo a provedores de IA que você escolher, com a sua própria chave de API, só depois de você confirmar
 cada envio (veja a [política de privacidade](POLITICA_DE_PRIVACIDADE.md)).
 
-Versão **1.4.1**.
+Versão **1.5.0**.
 
 ## Instalação
 

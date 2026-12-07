@@ -16,7 +16,7 @@ Meu Editor de Vídeo
 ## Descrição (até 10.000 caracteres)
 
 ```text
-Meu Editor de Vídeo est un éditeur vidéo complet pour Windows 11 qui fait tout sur votre ordinateur, y compris l'intelligence artificielle. Vos vidéos, photos, fichiers audio et projets ne sont jamais envoyés sur Internet.
+Meu Editor de Vídeo est un éditeur vidéo complet pour Windows 11 qui monte et exécute l'intelligence artificielle sur votre ordinateur. Vos vidéos, photos, fichiers audio et projets restent chez vous : rien ne quitte l'ordinateur, sauf si vous activez de vous-même les IA distantes et dans le cloud (facultatives, désactivées par défaut).
 
 MONTEZ EN TOUTE LIBERTÉ
 Construisez votre vidéo sur une timeline avec plusieurs pistes vidéo, image, audio, texte et sous-titres. Coupez, scindez, raccordez, déplacez et rognez les clips à l'image près, utilisez le magnétisme et le montage en cascade, placez des marqueurs et annulez n'importe quelle action depuis l'historique. Calques de réglage, clips composés, écran partagé et multicaméra facilitent les projets plus importants.
@@ -45,17 +45,20 @@ INTELLIGENCE ARTIFICIELLE LOCALE
 • Recadrer automatiquement en 9:16, 1:1 ou 4:5 en suivant la personne.
 Les modèles optionnels sont téléchargés une seule fois, depuis les sites officiels de leurs auteurs, uniquement à votre demande. Ensuite, tout fonctionne hors ligne. Utilise la carte graphique (DirectML) lorsqu'elle est disponible.
 
+IA DISTANTES ET DANS LE CLOUD (FACULTATIF)
+Connectez des fournisseurs d'IA externes (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) via le Centre des IA distantes et dans le cloud, puis générez des images, des vidéos et des voix ou rédigez des scénarios avec votre propre clé d'API. Comparez les prix et simulez le coût avant l'envoi, fixez des plafonds de dépenses, suivez les tâches, conservez les résultats dans une bibliothèque avec miniatures et placez-les sur la timeline, directement depuis l'éditeur. Désactivé par défaut : rien n'est envoyé sans votre autorisation à chaque opération, les clés sont conservées dans le coffre d'identifiants de Windows et la facturation est assurée par le fournisseur.
+
 ASSISTANT VIRTUEL
 Posez vos questions sur le logiciel dans votre langue (Maj+F1). Les réponses proviennent du manuel d'utilisation, hors ligne, et indiquent la section source.
 
 EXPORTEZ PARTOUT
 Modèles d'exportation prêts à l'emploi pour YouTube, Shorts, Instagram, TikTok, WhatsApp et Facebook, ou réglez tout vous-même : format, codec (H.264, H.265, AV1, ProRes et d'autres), résolution, fréquence d'images et qualité. Encodage accéléré par les cartes graphiques NVIDIA, AMD et Intel, file de rendu et exportation en arrière-plan.
 
-SIX LANGUES
-Interface et manuel en français, anglais, espagnol, allemand, portugais du Brésil et portugais du Portugal.
+DOUZE LANGUES
+Interface et manuel en six langues déjà incluses (français, anglais, espagnol, allemand, portugais du Brésil et portugais du Portugal) et en six autres que vous installez depuis le logiciel (italien, indonésien, turc, tagalog, néerlandais et danois).
 
 SÛR ET PRIVÉ
-Sans compte, sans publicité et sans télémétrie. Enregistrement automatique et récupération du projet après une fermeture inattendue.
+Sans compte, sans publicité et sans télémétrie. Les fonctions locales marchent sans Internet. Enregistrement automatique et récupération du projet après une fermeture inattendue.
 
 AUSSI POUR LINUX
 Meu Editor de Vídeo est aussi disponible gratuitement pour Linux (Debian et Ubuntu), sur le site officiel.
@@ -66,17 +69,19 @@ Logiciel libre, sous licence GNU GPL version 3 ou ultérieure.
 ## Descrição curta (até 1.000 caracteres)
 
 ```text
-Un éditeur vidéo complet avec intelligence artificielle qui fonctionne à 100 % sur votre ordinateur : supprimez les arrière-plans, générez des sous-titres, isolez les voix, enregistrez l'écran et exportez pour toutes les plateformes, sans rien envoyer sur Internet.
+Éditeur vidéo complet, avec une intelligence artificielle qui fonctionne sur votre ordinateur et, si vous le souhaitez, des IA distantes et dans le cloud (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) via le Centre des IA. Supprimez les arrière-plans, générez des sous-titres, isolez les voix, enregistrez l'écran et exportez pour toutes les plateformes. Sans compte, sans publicité et sans télémétrie.
 ```
 
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Version 1.4.1
-• Le téléchargement des modèles d'IA réessaie seul après un échec réseau et explique quoi faire quand le fichier n'est plus disponible.
-• La liste de la langue de la parole reprend la langue de l'interface et inclut le français et l'allemand.
-• Correction de l'erreur à la fermeture de l'éditeur.
-• Textes et traductions révisés dans les six langues.
+Version 1.5.0
+• Centre des IA distantes et dans le cloud : connectez des fournisseurs d'IA externes (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai) avec votre clé d'API, choisissez le modèle, comparez les prix et estimez le coût avant l'envoi.
+• Désactivé par défaut, avec consentement à chaque envoi, plafonds de dépenses et historique de consommation.
+• Tâches avec visionneuse de tests et Bibliothèque des résultats avec miniatures, filtres et insertion directe sur la timeline.
+• Onglet IA de l'éditeur avec IA distante : le résultat arrive tout seul dans la bibliothèque du projet et sur la timeline.
+• Six langues supplémentaires à installer depuis le logiciel : italien, indonésien, turc, tagalog, néerlandais et danois.
+• Manuel d'utilisation et traductions mis à jour.
 ```
 
 ## Recursos do produto (até 20 itens, 200 caracteres cada)
@@ -97,9 +102,11 @@ Mixeur audio, atténuation automatique sous la voix et normalisation de la sonie
 Exportation en H.264, H.265, AV1 et autres formats, avec accélération GPU
 Modèles d'exportation prêts pour les réseaux sociaux et les plateformes vidéo
 Proxys pour monter la 4K avec fluidité
-Interface et manuel en six langues
+Interface et manuel en 12 langues
 Enregistrement automatique et récupération des projets
-Traitement 100 % local : sans compte, sans publicité et sans télémétrie
+Centre des IA distantes et dans le cloud : OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI et Kie.ai (facultatif)
+Comparateur de prix, simulateur de coûts, plafonds de dépenses, tâches et bibliothèque des résultats des IA distantes
+Sans compte, sans publicité et sans télémétrie ; IA locale par défaut et cloud seulement si vous l'activez
 ```
 
 ## Palavras-chave de pesquisa (até 7)
@@ -143,3 +150,6 @@ Legendas das capturas (até 200 caracteres cada):
 4. `Exportation avec des modèles prêts pour YouTube, Instagram, TikTok, WhatsApp et plus.`
 5. `Modèles d'IA optionnels, installés seulement si vous le souhaitez et exécutés sur votre ordinateur.`
 6. `Assistant virtuel qui répond à partir du manuel, hors ligne.`
+7. `Centre des IA distantes et dans le cloud : fournisseurs, modèles et prix au même endroit, désactivé par défaut.`
+8. `Tâches des IA distantes, avec vidéo et image générées, états et coûts.`
+9. `Bibliothèque des résultats des IA, avec miniatures, filtres et insertion sur la timeline.`

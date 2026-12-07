@@ -4,6 +4,27 @@ Este manual explica como instalar, usar e configurar o Meu Editor de Vídeo. Ele
 
 Os textos em **negrito** são nomes de menus, botões e opções. O símbolo › separa os níveis de um menu: **Ficheiro › Exportar…** significa abrir o menu Ficheiro e escolher Exportar.
 
+## Novidades das versões 1.5.0 e 1.4.1
+
+**Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que liga o editor a fornecedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Vem desligada, e nada sai do seu computador sem a sua autorização em cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na secção **Inteligência artificial**.
+
+- **Visão geral, Fornecedores e Catálogo de modelos:** registe a chave de cada fornecedor, veja o saldo e filtre os modelos por fornecedor, tipo de conteúdo e aquilo que o modelo faz.
+- **Comparador de preços e Simulador de custos:** estime o custo antes de enviar seja o que for.
+- **Consentimento em cada envio, limites de custo e Histórico de consumo:** vê o que vai ser enviado, controla quanto gasta e acompanha o consumo por período e por fornecedor.
+- **Tarefas e Visualizador de testes:** acompanhe a geração, cancele quando o fornecedor o permitir e veja e ouça o resultado antes de decidir o que fazer com ele.
+- **Biblioteca de resultados:** cada resultado concluído é transferido uma única vez para a pasta Library, com miniatura, filtros e botões para inserir no projeto.
+- **IA remota no editor:** o separador **IA** da biblioteca do editor envia pedidos às IAs remotas usando o clipe selecionado e os seus multimédia, e coloca o resultado automaticamente na biblioteca do projeto e na linha temporal.
+- **Modelos de IAs Locais:** o menu **Ferramentas › Modelos de IAs Locais** gere os modelos que são executados no seu computador, que continuam a funcionar sem internet.
+
+**Versão 1.4.1 (4 de dezembro de 2026).**
+
+- A transferência dos modelos de IA tenta novamente de forma automática depois de uma falha de rede e explica o que fazer quando o ficheiro deixou de estar disponível.
+- A janela de fala (legendas e voz) já vem com o idioma da interface e inclui francês e alemão.
+- As galerias de **Filtros**, **Efeitos** e **Cor** mostram miniaturas feitas com fotogramas de vídeo reais, e o separador **IA** mostra o resultado do **Remover fundo**.
+- Podem ser instalados mais seis idiomas a partir do site (italiano, indonésio, turco, tagalo, neerlandês e dinamarquês), com o manual no mesmo idioma.
+- O programa funciona no Windows 11 e no Linux (Debian 12 ou mais recente, Ubuntu 22.04 ou mais recente), com pacotes para Debian e Ubuntu, Fedora e Arch Linux.
+- Corrigido o erro ao fechar o editor, e textos e traduções revistos nos seis idiomas.
+
 ## Primeiros passos
 
 O Meu Editor de Vídeo é executado no Windows 11 de 64 bits e no Linux de 64 bits (Debian 12 ou mais recente, Ubuntu 22.04 ou mais recente). No Windows, use um dos dois ficheiros de instalação:
@@ -561,15 +582,74 @@ Esclarece dúvidas sobre o programa e sobre edição de vídeo com base neste ma
 
 A **Central de IA** reúne, num só lugar, a IA que é executada no seu computador e a IA na nuvem. Abra-a em **Ferramentas › Central de IA**. A IA na nuvem é **opcional e vem desligada**: enquanto não a ligar, nada sai do seu computador, e o editor e todos os recursos de IA descritos acima funcionam normalmente, mesmo sem internet.
 
+![Visão geral da Central de IAs Remotas e na Nuvem, com o fornecedor, a despesa do mês e as ações rápidas.](imagens/pt-PT/central-visao-geral.jpg)
+
+A Central tem nove secções, em separadores no topo: **Visão geral**, **Biblioteca**, **Fornecedores**, **Catálogo de modelos**, **Comparador**, **Simulador de custos**, **Histórico de consumo**, **Tarefas** e **Definições de IA**. O botão **Voltar ao editor** regressa à janela de edição. As subsecções seguintes explicam cada parte; para o passo a passo de um exemplo completo, veja **Exemplo: vídeo e imagem com IA remota**.
+
 - **O que é a nuvem.** Fornecedores como OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai e ElevenLabs oferecem modelos que geram imagem, vídeo e voz ou escrevem textos. Para os utilizar, precisa de uma conta de API **do próprio fornecedor**, com cobrança separada: as subscrições de aplicações de consumo (como ChatGPT Plus ou Claude Pro) não dão acesso às APIs.
-- **Ativar.** Em **Definições de IA**, ative **Ativar a IA na nuvem (chave geral)**. Depois, em **Fornecedores**, escolha o fornecedor, introduza a chave de API e clique em **Guardar chave**; ative o fornecedor com **Ativar este fornecedor**. A chave fica guardada no cofre de credenciais do sistema (Credential Manager no Windows, Secret Service no Linux), nunca em ficheiro de configuração ou de projeto. Se o sistema não tiver cofre, a IA na nuvem fica indisponível; o resto do programa não muda. **Remover chave** apaga a chave do cofre.
-- **Catálogo, comparador e simulador.** O **Catálogo de modelos** mostra cada modelo uma vez, com os fornecedores que o oferecem, os preços de cada um e as capacidades de cada acesso. Um acesso que ainda não foi validado aparece como aguardando validação e não pode ser usado. O **Comparador** e o **Simulador de custos** estimam o custo antes de enviar; os valores são estimativas, e a cobrança vem do fornecedor.
-- **Consentimento a cada envio.** Antes de enviar seja o que for, o programa mostra uma janela com o fornecedor e o endereço de destino, o modelo, os ficheiros e o texto que serão enviados, a finalidade, o custo estimado e o que se sabe sobre a retenção dos dados. Só **Enviar** autoriza, e a autorização vale apenas para esse envio: se o ficheiro, o modelo ou a finalidade mudarem, o programa pergunta de novo. Nunca há envio automático nem troca silenciosa da IA local pela IA na nuvem.
+- **Visão geral.** Mostra se a nuvem está ligada ou desligada (**Ligar ou desligar a nuvem**), quantos fornecedores estão ligados e quantos acessos estão prontos, a despesa do mês em relação ao limite e as **Ações rápidas**: **Criar vídeo**, **Criar imagem**, **Criar guião** e **Narração (TTS)**. A caixa de informação do topo fecha-se com o **✕** e não volta a aparecer. Enquanto nenhuma chave de API tiver sido introduzida, as ações rápidas, o **Comparador** e o **Simulador de custos** ficam desativados (a dica "Nenhum fornecedor ativado" explica porquê).
+- **Desligar.** Desligue a chave geral para bloquear tudo, ou desative um fornecedor. Apagar o histórico local não apaga o que o fornecedor tenha guardado: consulte a política dele.
+
+### Fornecedores, catálogo, comparador e simulador
+
+![Secção Fornecedores, com a chave de API, o saldo e o estado de cada fornecedor.](imagens/pt-PT/central-provedores.jpg)
+
+Em **Fornecedores**, escolha o fornecedor, cole a chave de API em **Cole a chave de API** e clique em **Guardar chave**: o programa testa a chave no fornecedor e liga a nuvem e esse fornecedor (pode desligá-los quando quiser). A chave fica guardada no cofre de credenciais do sistema (Credential Manager no Windows, Secret Service no Linux), nunca num ficheiro de configuração ou de projeto. Se o sistema não tiver cofre, a IA na nuvem fica indisponível; o resto do programa não muda. **Remover chave** apaga a chave do cofre. Cada fornecedor mostra o texto **Pronto a utilizar** com o saldo real da conta quando o fornecedor o indica (em dólares, créditos ou carateres, consoante o fornecedor) ou o valor que ainda cabe nos seus limites de custo.
+
+![Catálogo de modelos, com os filtros, a lista de modelos e o formulário do modelo escolhido.](imagens/pt-PT/central-catalogo.jpg)
+
+O **Catálogo de modelos** mostra cada modelo uma só vez, com os fornecedores que o oferecem, os preços de cada um e as capacidades de cada acesso. Use os **Filtros** (**Fornecedor**, **Tipo de conteúdo** e **O que o modelo faz**), a pesquisa **Pesquisar modelo, recurso ou descrição…**, o filtro **Mostrar** (todos, ativados ou não ativados) e **Ordenar por**; **Limpar filtros** volta ao início. Cada modelo mostra se está **Ativado** ou **Não ativado**. Um acesso que ainda não foi validado com uma chave real aparece como a aguardar validação; pode ser usado assim que o fornecedor tiver chave, mas o envio pode falhar, e o programa avisa disso antes de dar o seu consentimento. Ao escolher um modelo, o formulário ao lado mostra os campos dele (prompt, proporção, duração, ficheiros de referência…), com o botão **?** que explica cada campo e os limites que o programa verifica antes do envio.
+
+![Comparador de preços, com o menor preço entre os fornecedores de um mesmo modelo.](imagens/pt-PT/central-comparador.jpg)
+
+O **Comparador de preços** coloca lado a lado os fornecedores que oferecem o mesmo modelo e destaca o **Menor preço**. O **Simulador de custos** estima uma operação antes de a enviar: escolha o modelo, a **Quantidade** (segundos de vídeo, imagens, carateres…) e o número de **× execuções**, e veja o custo estimado, junto com a despesa do mês. Nada é enviado nestes ecrãs. Os valores são estimativas; a cobrança vem do fornecedor e pode variar.
+
+![Simulador de custos, com a estimativa de uma geração de vídeo.](imagens/pt-PT/central-simulador.jpg)
+
+### Enviar um pedido e o consentimento
+
+Escolha o modelo no **Catálogo de modelos**, preencha o formulário e clique em enviar. **Consentimento em cada envio:** antes de enviar seja o que for, o programa mostra uma janela com o fornecedor e o endereço de destino, o modelo, os ficheiros e o texto que serão enviados, a finalidade, o custo estimado e o que se sabe sobre a retenção dos dados. Só **Enviar** autoriza, e a autorização vale apenas para esse envio: se o ficheiro, o modelo ou a finalidade mudarem, o programa pergunta de novo. Nunca há envio automático nem troca silenciosa da IA local pela nuvem.
+
+![Janela de consentimento, com o fornecedor, o modelo, o texto enviado e o custo estimado.](imagens/pt-PT/central-consentimento.jpg)
+
 - **Ficheiros de entrada.** Alguns modelos aceitam imagens, vídeos ou áudios de referência. No formulário do modelo, **Escolher ficheiro…** abre o seletor do sistema e **Da biblioteca** lista os conteúdos multimédia do projeto aberto. O programa confere a extensão, o tipo e o conteúdo (um ficheiro renomeado é recusado) e mostra, na janela de consentimento, apenas o nome, o tipo e o tamanho de cada ficheiro, nunca a pasta. Alguns fornecedores guardam o ficheiro enviado na sua conta até ele ser apagado: o programa apaga-o quando a tarefa termina e, se não houver ligação nesse momento, tenta de novo mais tarde. Enquanto lá estiver, o ficheiro ocupa o espaço da sua conta no fornecedor.
 - **Orçamento.** Em **Definições de IA**, defina limites de custo por operação, por dia e por mês. O programa bloqueia o envio que ultrapassaria o limite e, por predefinição, também o envio de preço desconhecido (**Bloquear o envio quando o preço for desconhecido**). O **Histórico de consumo** mostra o que foi estimado e o que o fornecedor informou.
-- **Tarefas.** A geração de vídeo e de imagem costuma levar minutos. Em **Tarefas** acompanha o estado e, se o fornecedor permitir, cancela. Quando o fornecedor não oferece cancelamento, o programa avisa que apenas o acompanhamento foi interrompido e que o fornecedor ainda pode concluir e cobrar. Se a ligação cair durante o envio, a tarefa fica como incerta e **não é reenviada sozinha**, para não pagar duas vezes: verifique o estado antes de tentar de novo. Os fornecedores guardam os resultados por pouco tempo; importe o ficheiro assim que a tarefa terminar.
-- **Resultado.** Numa tarefa concluída, **Importar para a biblioteca** transfere o ficheiro, confere o tipo e o tamanho e coloca-o na categoria **IA (nuvem)**; o projeto guarda de onde ele veio (fornecedor, modelo e tarefa), mas não o texto do pedido. **Inserir na linha do tempo** coloca a multimédia no cursor, numa faixa livre e desbloqueada (ou numa faixa nova), e **Anular** desfaz.
-- **Desligar.** Desligue a chave geral para bloquear tudo, ou desative um fornecedor. Eliminar o histórico local não elimina o que o fornecedor tenha guardado: consulte a política dele.
+
+![Definições de IA, com a chave geral da nuvem e os limites de custo.](imagens/pt-PT/central-configuracoes.jpg)
+
+### Tarefas, Biblioteca e Histórico de consumo
+
+A geração de vídeo e de imagem costuma demorar minutos. Em **Tarefas** acompanha o estado de cada pedido (em execução, concluída, com falha) e, se o fornecedor o permitir, cancela. Quando o fornecedor não oferece cancelamento, o programa avisa que apenas o acompanhamento foi interrompido e que o fornecedor ainda pode concluir e cobrar. Se a ligação cair a meio do envio, a tarefa fica como incerta e **não é reenviada automaticamente**, para não pagar duas vezes: verifique o estado antes de tentar de novo. Os fornecedores guardam os resultados por pouco tempo; traga o ficheiro assim que a tarefa terminar. O separador mostra as tarefas das últimas 48 horas; as terminadas há mais tempo saem do histórico de tarefas (o consumo registado e os ficheiros da Biblioteca mantêm-se). **Atualizar** consulta os fornecedores, **Limpar concluídas** e **Limpar com falhas** removem do histórico as tarefas terminadas ou com falha (com confirmação), e **Eliminar seleção** (Delete) apaga as tarefas escolhidas.
+
+![Tarefas na nuvem, com um vídeo e uma imagem concluídos, uma tarefa em execução e uma com falha.](imagens/pt-PT/central-tarefas.jpg)
+
+- **Resultado.** Cada tarefa concluída mostra, abaixo do custo, o tipo e o nome do ficheiro gerado. **Inserir na linha de tarefas** transfere o ficheiro, verifica o tipo e o tamanho e coloca-o no **Visualizador de testes**, ao lado da lista: um monitor e uma linha de tarefas (a mesma linha temporal do editor) de um projeto temporário, só da página, que não mexe no projeto aberto e desaparece ao sair dela. Use-o para ver e ouvir o que a IA gerou antes de decidir. **Inserir na linha do tempo** importa o ficheiro para a biblioteca do projeto, na categoria **IA (nuvem)** (o projeto guarda a origem dele, mas não o texto do pedido), e coloca-o no cursor, numa pista livre e desbloqueada (ou numa pista nova); **Anular** desfaz. **Cancelar** e **Eliminar** ficam lado a lado, com o mesmo tamanho.
+- **Biblioteca.** Quando uma tarefa é concluída, a aplicação transfere o resultado automaticamente, uma única vez, para a pasta **Library**, dentro da pasta de projetos configurada (o nome da pasta é sempre este, em qualquer idioma), numa subpasta por fornecedor, que a aplicação cria se não existirem. O ficheiro chama-se "data hora modelo tipo nome recebido do fornecedor", com a data sem barras nem dois pontos. A Biblioteca é partilhada por todos os projetos. A secção **Biblioteca** (logo a seguir à Visão geral) lista os resultados com uma miniatura à esquerda, filtros de datas, fornecedor e **Tipo** (cada opção mostra quantos resultados existem), e cada linha tem **Eliminar** (apaga o ficheiro do computador), **Inserir na linha da biblioteca** (mostra no visualizador da Biblioteca, que tem a sua própria linha, separada da secção Tarefas, sem tocar no projeto) e **Inserir na linha do tempo** (importa para o projeto aberto e coloca no fim da sequência).
+
+![Biblioteca de resultados das IAs, com as miniaturas, os filtros e os botões de cada resultado.](imagens/pt-PT/central-biblioteca.jpg)
+
+O **Histórico de consumo** lista cada operação com a data e a hora, o modelo, o fornecedor, o tipo e o ficheiro, e o valor com a origem (estimado ou comunicado pelo fornecedor). Escolha o período em **De** e **Até** (o mês atual vem selecionado) e o fornecedor; o **Total do período** e o consumo de cada fornecedor aparecem acima da lista.
+
+![Histórico de consumo, com os filtros, o total do período e a lista de operações.](imagens/pt-PT/central-historico.jpg)
+
+### IA remota no editor
+
+A secção **IA** da biblioteca do editor (painel esquerdo) envia pedidos às IAs remotas sem sair da edição. Escolha um modelo entre os dos fornecedores ativados, use como entrada o clipe selecionado na linha temporal (o ficheiro inteiro) ou multimédia do separador Biblioteca, escreva o pedido e envie. O envio pede o seu consentimento e aparece também na Central (Tarefas, Histórico de consumo e Biblioteca). Quando a tarefa termina, o resultado é transferido, entra automaticamente na biblioteca do projeto e é colocado na linha temporal, e o editor avisa-o disso; **Rever no monitor** mostra o resultado no monitor, e **Inserir na linha do tempo** leva-o para o projeto. **Anular** desfaz a inserção.
+
+![Secção IA da biblioteca do editor, com um modelo de vídeo escolhido e o pedido.](imagens/pt-PT/ia-remota-editor.jpg)
+
+### Exemplo: vídeo e imagem com IA remota
+
+Este exemplo usa dois modelos de fornecedores diferentes. Antes de começar, ligue a nuvem e guarde a chave de API de cada fornecedor, como descrito em **Fornecedores, catálogo, comparador e simulador**.
+
+1. **Vídeo de 4 segundos com duas pessoas a andar na praia (Seedance 2.0 Mini).** No **Catálogo de modelos**, escolha o **Seedance 2.0 Mini** e um fornecedor com chave (por exemplo, o de menor preço no **Comparador**). Escreva o pedido (por exemplo, "duas pessoas a andar juntas numa praia ao entardecer, ondas suaves, plano aberto"), escolha a resolução 720p, a duração de 4 segundos e, se quiser, desligue o áudio gerado. Verifique a estimativa de custo (cerca de 0,33 US$ para 4 segundos em 720p) e clique para enviar.
+2. **Imagem de um adolescente na floresta (Nano Banana 2).** Escolha o **Nano Banana 2**, escreva o pedido (por exemplo, "retrato realista de um adolescente numa floresta verde, luz suave entre as árvores") e envie.
+3. Na janela de consentimento, verifique o fornecedor, o texto e o custo e clique em **Enviar**. Acompanhe em **Tarefas**: o vídeo costuma demorar um ou dois minutos, e a imagem, segundos.
+4. Quando as tarefas terminarem, o resultado é transferido para a **Biblioteca**. Use **Inserir na linha de tarefas** para ver e ouvir antes de decidir e **Inserir na linha do tempo** para levar para o projeto.
+
+![Fotograma do vídeo de exemplo gerado com o Seedance 2.0 Mini: duas pessoas a andar na praia.](imagens/pt-PT/ia-exemplo-video.jpg)
+
+![Imagem de exemplo gerada com o Nano Banana 2: um adolescente na floresta.](imagens/pt-PT/ia-exemplo-imagem.jpg)
 
 ### Cancelar um processamento
 
@@ -778,6 +858,10 @@ Para ver as licenças e os componentes de terceiros usados, abra **Ajuda › Ace
 ### O recurso de IA está "Indisponível"
 
 O modelo do recurso ainda não foi instalado. Vá a **Ferramentas › Modelos de IA…**, clique em **Transferir modelos…**, escolha os modelos e clique em **Instalar**. A ferramenta instala primeiro as dependências, se houver. Para o recurso Remover fundo, nenhuma instalação é necessária.
+
+### A IA na nuvem não envia ou a tarefa falhou
+
+Verifique, na **Central de IAs Remotas e na Nuvem**, se a nuvem e o fornecedor estão ligados, se a chave de API foi guardada (**Fornecedores**, **Guardar chave**) e se o limite de custo não foi atingido (**Definições de IA**). Em **Tarefas**, a tarefa com falha mostra o motivo indicado pelo fornecedor e uma dica para os casos mais comuns, como cobrança pendente ou chave recusada. Sem internet, nada é cobrado e o editor continua a funcionar. Se a ligação caiu a meio do envio, a tarefa fica como incerta e não é reenviada automaticamente: verifique o estado antes de tentar de novo.
 
 ### A instalação de um modelo foi interrompida
 

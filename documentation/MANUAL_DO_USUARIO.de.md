@@ -4,6 +4,27 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 
 **Fett** gedruckte Texte sind Namen von Menüs, Schaltflächen und Optionen. Das Zeichen › trennt die Ebenen eines Menüs: **Datei › Exportieren…** bedeutet, das Menü Datei zu öffnen und Exportieren zu wählen.
 
+## Neuerungen der Versionen 1.5.0 und 1.4.1
+
+**Version 1.5.0 (7. Dezember 2026): Remote- und Cloud-KI.** Die größte Neuerung ist die **Zentrale für Remote- und Cloud-KI**. Sie verbindet den Editor mit externen Anbietern künstlicher Intelligenz (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI und Kie.ai), um mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen zu erzeugen und Texte zu schreiben. Sie ist ausgeschaltet, und ohne Ihre Erlaubnis bei jedem Senden verlässt nichts Ihren Computer. Die Einzelheiten finden Sie unter **Zentrale für Remote- und Cloud-KI** im Abschnitt **Künstliche Intelligenz**.
+
+- **Übersicht, Anbieter und Modellkatalog:** Hinterlegen Sie den Schlüssel jedes Anbieters, sehen Sie das Guthaben und filtern Sie die Modelle nach Anbieter, Inhaltsart und danach, was das Modell macht.
+- **Preisvergleich und Kostensimulator:** Schätzen Sie die Kosten, bevor Sie irgendetwas senden.
+- **Zustimmung bei jedem Senden, Kostenlimits und Verbrauchsverlauf:** Sie sehen, was gesendet wird, kontrollieren Ihre Ausgaben und verfolgen den Verbrauch nach Zeitraum und Anbieter.
+- **Aufgaben und Test-Viewer:** Verfolgen Sie die Erzeugung, brechen Sie ab, wenn der Anbieter es erlaubt, und sehen und hören Sie das Ergebnis an, bevor Sie entscheiden, was Sie damit tun.
+- **Ergebnisbibliothek:** Jedes abgeschlossene Ergebnis wird nur einmal in den Ordner Library heruntergeladen, mit Miniaturbild, Filtern und Schaltflächen zum Einfügen ins Projekt.
+- **Remote-KI im Editor:** Die Registerkarte **KI** der Editor-Bibliothek sendet Anfragen an die Remote-KIs, mit dem ausgewählten Clip und Ihren Medien, und legt das Ergebnis automatisch in der Projektbibliothek und auf der Zeitleiste ab.
+- **Lokale KI-Modelle:** Das Menü **Werkzeuge › Lokale KI-Modelle** verwaltet die Modelle, die auf Ihrem Computer laufen und weiterhin ohne Internet funktionieren.
+
+**Version 1.4.1 (4. Dezember 2026).**
+
+- Der Download der KI-Modelle versucht es nach einem Netzwerkfehler von selbst erneut und erklärt, was zu tun ist, wenn die Datei nicht mehr online ist.
+- Das Sprachfenster (Untertitel und Stimme) übernimmt die Sprache der Oberfläche und enthält Französisch und Deutsch.
+- Die Galerien **Filter**, **Effekte** und **Farbe** zeigen Miniaturbilder aus echten Videobildern, und die Registerkarte **KI** zeigt das Ergebnis von **Hintergrund entfernen**.
+- Sechs weitere Sprachen können von der Website installiert werden (Italienisch, Indonesisch, Türkisch, Tagalog, Niederländisch und Dänisch), mit dem Handbuch in derselben Sprache.
+- Das Programm läuft unter Windows 11 und Linux (Debian 12 oder neuer, Ubuntu 22.04 oder neuer), mit Paketen für Debian und Ubuntu, Fedora und Arch Linux.
+- Der Fehler beim Schließen des Editors wurde behoben, und Texte und Übersetzungen in den sechs Sprachen wurden überarbeitet.
+
 ## Erste Schritte
 
 Meu Editor de Vídeo läuft unter Windows 11 (64 Bit) und unter Linux (64 Bit; Debian 12 oder neuer, Ubuntu 22.04 oder neuer). Verwenden Sie unter Windows eine der beiden Installationsdateien:
@@ -561,15 +582,74 @@ Beantwortet Fragen zum Programm und zur Videobearbeitung anhand dieses Handbuchs
 
 Die **KI-Zentrale** vereint an einem Ort die KI, die auf Ihrem Computer läuft, und die Cloud-KI. Öffnen Sie sie unter **Werkzeuge › KI-Zentrale**. Die Cloud-KI ist **optional und ausgeschaltet**: Solange Sie sie nicht einschalten, verlässt nichts Ihren Computer, und der Editor sowie alle oben beschriebenen KI-Funktionen arbeiten normal, auch ohne Internet.
 
+![Übersicht der Zentrale für Remote- und Cloud-KI, mit Anbieter, Monatsausgaben und Schnellaktionen.](imagens/de/central-visao-geral.jpg)
+
+Die Zentrale hat neun Bereiche, als Registerkarten oben: **Übersicht**, **Bibliothek**, **Anbieter**, **Modellkatalog**, **Vergleich**, **Kostensimulator**, **Verbrauchsverlauf**, **Aufgaben** und **KI-Einstellungen**. Die Schaltfläche **Zurück zum Editor** führt zurück zum Bearbeitungsfenster. Die nächsten Unterabschnitte erklären jeden Teil; eine vollständige Schritt-für-Schritt-Anleitung finden Sie unter **Beispiel: Video und Bild mit Remote-KI**.
+
 - **Was die Cloud ist.** Anbieter wie OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai und ElevenLabs bieten Modelle an, die Bilder, Videos und Stimmen erzeugen oder Texte schreiben. Dafür brauchen Sie ein API-Konto **beim Anbieter selbst**, mit getrennter Abrechnung: Abonnements von Verbraucher-Apps (wie ChatGPT Plus oder Claude Pro) geben keinen Zugang zu den APIs.
-- **Einschalten.** Schalten Sie unter **KI-Einstellungen** die Option **Cloud-KI einschalten (globaler Schlüssel)** ein. Wählen Sie dann unter **Anbieter** den Anbieter, fügen Sie den API-Schlüssel ein und klicken Sie auf **Schlüssel speichern**; aktivieren Sie den Anbieter mit **Diesen Anbieter aktivieren**. Der Schlüssel wird im Anmeldeinformations-Tresor des Systems gespeichert (Credential Manager unter Windows, Secret Service unter Linux), niemals in einer Konfigurations- oder Projektdatei. Hat das System keinen Tresor, ist die Cloud-KI nicht verfügbar; am übrigen Programm ändert sich nichts. **Schlüssel entfernen** löscht den Schlüssel aus dem Tresor.
-- **Modellkatalog, Vergleich und Kostensimulator.** Der **Modellkatalog** zeigt jedes Modell einmal, mit den Anbietern, die es anbieten, den Preisen jedes Anbieters und den Fähigkeiten jedes Zugangs. Ein Zugang, der noch nicht geprüft wurde, erscheint als wartend auf Prüfung und kann nicht verwendet werden. **Vergleich** und **Kostensimulator** schätzen die Kosten, bevor Sie etwas **Senden**; die Werte sind Schätzungen, abgerechnet wird vom Anbieter.
-- **Zustimmung bei jeder Übermittlung.** Bevor etwas gesendet wird, zeigt das Programm ein Fenster mit dem Anbieter und der Zieladresse, dem Modell, den Dateien und dem Text, die gesendet werden, dem Zweck, den geschätzten Kosten und dem, was über die Speicherung der Daten bekannt ist. Nur **Senden** erteilt die Freigabe, und sie gilt nur für diese eine Übermittlung: Ändern sich Datei, Modell oder Zweck, fragt das Programm erneut. Es gibt nie ein automatisches Senden und keinen stillen Wechsel von der lokalen KI zur Cloud.
+- **Übersicht.** Zeigt, ob die Cloud ein- oder ausgeschaltet ist (**Cloud ein- oder ausschalten**), wie viele Anbieter verbunden und wie viele Zugänge bereit sind, die Monatsausgaben im Verhältnis zum Limit und die **Schnellaktionen**: **Video erstellen**, **Bild erstellen**, **Drehbuch erstellen** und **Sprachausgabe (TTS)**. Das Infofeld oben schließt mit dem **✕** und erscheint nicht wieder. Solange kein API-Schlüssel eingegeben wurde, sind die Schnellaktionen, der **Vergleich** und der **Kostensimulator** deaktiviert (der Hinweis „Kein Anbieter aktiviert“ erklärt das).
+- **Ausschalten.** Schalten Sie den globalen Schalter aus, um alles zu sperren, oder deaktivieren Sie einen Anbieter. Das Löschen des lokalen Verlaufs löscht nicht, was der Anbieter gespeichert hat: Lesen Sie dessen Richtlinie.
+
+### Anbieter, Katalog, Vergleich und Simulator
+
+![Bereich Anbieter, mit API-Schlüssel, Guthaben und Status jedes Anbieters.](imagens/de/central-provedores.jpg)
+
+Wählen Sie unter **Anbieter** den Anbieter, fügen Sie den API-Schlüssel bei **API-Schlüssel einfügen** ein und klicken Sie auf **Schlüssel speichern**: Das Programm testet den Schlüssel beim Anbieter und schaltet die Cloud und diesen Anbieter ein (Sie können beide jederzeit ausschalten). Der Schlüssel wird im Anmeldeinformations-Tresor des Systems gespeichert (Credential Manager unter Windows, Secret Service unter Linux), niemals in einer Konfigurations- oder Projektdatei. Hat das System keinen Tresor, ist die Cloud-KI nicht verfügbar; am übrigen Programm ändert sich nichts. **Schlüssel entfernen** löscht den Schlüssel aus dem Tresor. Jeder Anbieter zeigt den Text **Einsatzbereit** mit dem echten Guthaben des Kontos, wenn der Anbieter eines meldet (je nach Anbieter in Dollar, Credits oder Zeichen), oder mit dem Betrag, der noch in Ihre Kostenlimits passt.
+
+![Modellkatalog, mit den Filtern, der Modellliste und dem Formular des gewählten Modells.](imagens/de/central-catalogo.jpg)
+
+Der **Modellkatalog** zeigt jedes Modell einmal, mit den Anbietern, die es anbieten, deren Preisen und den Fähigkeiten jedes Zugangs. Verwenden Sie die **Filter** (**Anbieter**, **Inhaltsart** und **Was das Modell macht**), die Suche **Modell, Fähigkeit oder Beschreibung suchen…**, den Filter **Anzeigen** (alle, aktivierte oder nicht aktivierte) und **Sortieren nach**; **Filter zurücksetzen** stellt den Anfangszustand wieder her. Jedes Modell zeigt, ob es **Aktiviert** oder **Nicht aktiviert** ist. Ein Zugang, der noch nicht mit einem echten Schlüssel geprüft wurde, erscheint als „wartet auf Prüfung“; er kann verwendet werden, sobald der Anbieter einen Schlüssel hat, aber das Senden kann fehlschlagen, und das Programm weist Sie darauf hin, bevor Sie zustimmen. Wenn Sie ein Modell wählen, zeigt das Formular daneben seine Felder (Prompt, Seitenverhältnis, Dauer, Referenzdateien …), mit der Schaltfläche **?**, die jedes Feld und die Grenzen erklärt, die das Programm vor dem Senden prüft.
+
+![Preisvergleich, mit dem niedrigsten Preis unter den Anbietern desselben Modells.](imagens/de/central-comparador.jpg)
+
+Der **Preisvergleich** stellt die Anbieter, die dasselbe Modell anbieten, nebeneinander und hebt den **Niedrigster Preis** hervor. Der **Kostensimulator** schätzt einen Vorgang, bevor Sie senden: Wählen Sie das Modell, die **Menge** (Sekunden Video, Bilder, Zeichen …) und die Anzahl der **× Ausführungen**, und sehen Sie die geschätzten Kosten zusammen mit den Monatsausgaben. In diesen Bildschirmen wird nichts gesendet. Die Werte sind Schätzungen; abgerechnet wird vom Anbieter, und die Beträge können abweichen.
+
+![Kostensimulator, mit der Schätzung einer Videoerzeugung.](imagens/de/central-simulador.jpg)
+
+### Eine Anfrage senden und die Zustimmung
+
+Wählen Sie das Modell im **Modellkatalog**, füllen Sie das Formular aus und klicken Sie auf Senden. **Zustimmung bei jedem Senden:** Bevor irgendetwas gesendet wird, zeigt das Programm ein Fenster mit dem Anbieter und der Zieladresse, dem Modell, den Dateien und dem Text, die gesendet werden, dem Zweck, den geschätzten Kosten und dem, was über die Aufbewahrung der Daten bekannt ist. Nur **Senden** erlaubt es, und die Erlaubnis gilt nur für dieses eine Senden: Ändern sich Datei, Modell oder Zweck, fragt das Programm erneut. Es gibt nie ein automatisches Senden und nie einen stillen Wechsel von der lokalen KI zur Cloud.
+
+![Zustimmungsfenster, mit Anbieter, Modell, gesendetem Text und geschätzten Kosten.](imagens/de/central-consentimento.jpg)
+
 - **Eingabedateien.** Einige Modelle akzeptieren Bilder, Videos oder Audiodateien als Referenz. Im Formular des Modells öffnet **Datei auswählen…** den Dateiauswahldialog des Systems, und **Aus der Bibliothek** listet die Medien des geöffneten Projekts auf. Das Programm prüft Erweiterung, Typ und Inhalt (eine umbenannte Datei wird abgelehnt) und zeigt im Zustimmungsfenster nur Name, Typ und Größe jeder Datei, niemals den Ordner. Einige Anbieter bewahren die gesendete Datei in Ihrem Konto auf, bis sie gelöscht wird: Das Programm löscht sie, wenn der Vorgang beendet ist, und versucht es später erneut, falls in diesem Moment keine Verbindung besteht. Solange die Datei dort liegt, belegt sie Speicherplatz in Ihrem Konto beim Anbieter.
 - **Budget.** Legen Sie unter **KI-Einstellungen** Kostengrenzen pro Vorgang, pro Tag und pro Monat fest. Das Programm blockiert eine Übermittlung, die die Grenze überschreiten würde, und standardmäßig auch eine mit unbekanntem Preis (**Übermittlung blockieren, wenn der Preis unbekannt ist**). Der **Verbrauchsverlauf** zeigt, was geschätzt wurde und was der Anbieter gemeldet hat.
-- **Aufgaben.** Die Erzeugung von Videos und Bildern dauert oft Minuten. Unter **Aufgaben** verfolgen Sie den Status und brechen ab, wenn der Anbieter das erlaubt. Bietet der Anbieter keinen Abbruch, meldet das Programm, dass nur die Verfolgung unterbrochen wurde und der Anbieter die Aufgabe noch abschließen und abrechnen kann. Bricht die Verbindung während der Übermittlung ab, bleibt die Aufgabe als unsicher stehen und wird **nicht automatisch erneut gesendet**, damit Sie nicht doppelt zahlen: Prüfen Sie den Status, bevor Sie es erneut versuchen. Anbieter bewahren Ergebnisse nur kurz auf; holen Sie die Datei, sobald die Aufgabe fertig ist.
-- **Ergebnis.** Bei einer abgeschlossenen Aufgabe lädt **In die Bibliothek importieren** die Datei herunter, prüft Typ und Größe und legt sie in der Kategorie **KI (Cloud)** ab; das Projekt speichert, woher sie stammt (Anbieter, Modell und Aufgabe), aber nicht den Text der Anfrage. **Auf der Zeitleiste einfügen** setzt das Medium an den Cursor, auf eine freie, nicht gesperrte Spur (oder auf eine neue Spur), und **Rückgängig** macht es rückgängig.
-- **Ausschalten.** Schalten Sie den globalen Schlüssel aus, um alles zu sperren, oder deaktivieren Sie einen Anbieter. Das Löschen des lokalen Verlaufs entfernt nicht, was der Anbieter gespeichert hat: Lesen Sie dessen Richtlinie.
+
+![KI-Einstellungen, mit dem globalen Cloud-Schalter und den Kostenlimits.](imagens/de/central-configuracoes.jpg)
+
+### Aufgaben, Bibliothek und Verbrauchsverlauf
+
+Die Erzeugung von Videos und Bildern dauert meist Minuten. Unter **Aufgaben** verfolgen Sie den Status jeder Anfrage (läuft, abgeschlossen, fehlgeschlagen) und brechen sie ab, wenn der Anbieter es erlaubt. Bietet der Anbieter kein Abbrechen an, weist das Programm darauf hin, dass nur die Verfolgung beendet wurde und der Anbieter noch abschließen und abrechnen kann. Bricht die Verbindung mitten im Senden ab, bleibt die Aufgabe als unsicher markiert und **wird nicht von selbst erneut gesendet**, damit Sie nicht zweimal bezahlen: Prüfen Sie den Status, bevor Sie es erneut versuchen. Die Anbieter bewahren die Ergebnisse nur kurz auf; holen Sie die Datei, sobald die Aufgabe beendet ist. Der Bereich zeigt die Aufgaben der letzten 48 Stunden; ältere beendete Aufgaben verschwinden aus dem Aufgabenverlauf (der erfasste Verbrauch und die Dateien der Bibliothek bleiben). **Aktualisieren** fragt die Anbieter ab, **Abgeschlossene entfernen** und **Fehlgeschlagene entfernen** nehmen die beendeten oder fehlgeschlagenen Aufgaben aus dem Verlauf (mit Bestätigung), und **Auswahl löschen** (Entf) löscht die gewählten Aufgaben.
+
+![Cloud-Aufgaben, mit einem abgeschlossenen Video und Bild, einer laufenden und einer fehlgeschlagenen Aufgabe.](imagens/de/central-tarefas.jpg)
+
+- **Ergebnis.** Jede abgeschlossene Aufgabe zeigt unter den Kosten die Art und den Namen der erzeugten Datei. **In Aufgabenzeile einfügen** lädt die Datei herunter, prüft Typ und Größe und legt sie in den **Test-Viewer** neben der Liste: ein Monitor und eine Aufgabenzeile (dieselbe Zeitleiste wie im Editor) eines temporären Projekts, nur für diese Seite, das das geöffnete Projekt nicht berührt und beim Verlassen der Seite verschwindet. Verwenden Sie ihn, um zu sehen und zu hören, was die KI erzeugt hat, bevor Sie entscheiden. **Auf der Zeitleiste einfügen** importiert die Datei in die Projektbibliothek, in die Kategorie **KI (Cloud)** (das Projekt merkt sich, woher sie stammt, aber nicht den Text der Anfrage), und legt sie am Cursor auf einer freien, nicht gesperrten Spur ab (oder auf einer neuen Spur); **Rückgängig** macht das rückgängig. **Abbrechen** und **Löschen** stehen nebeneinander, in gleicher Größe.
+- **Bibliothek.** Wenn eine Aufgabe abgeschlossen ist, lädt die Anwendung das Ergebnis von selbst, nur einmal, in den Ordner **Library** im eingestellten Projektordner herunter (der Ordnername ist immer dieser, in jeder Sprache), in einen Unterordner je Anbieter, den die Anwendung anlegt, falls er nicht existiert. Die Datei heißt „Datum Uhrzeit Modell Typ vom Anbieter erhaltener Name“, mit dem Datum ohne Schrägstriche und Doppelpunkte. Die Bibliothek wird von allen Projekten gemeinsam genutzt. Der Bereich **Bibliothek** (direkt nach der Übersicht) listet die Ergebnisse mit einem Miniaturbild links, Filtern für Datum, Anbieter und **Typ** (jede Option zeigt, wie viele Ergebnisse es gibt), und jede Zeile hat **Löschen** (löscht die Datei vom Computer), **In die Bibliothekszeile einfügen** (zeigt im Viewer der Bibliothek, der eine eigene Zeile hat, getrennt vom Bereich Aufgaben, ohne das Projekt zu berühren) und **Auf der Zeitleiste einfügen** (importiert ins geöffnete Projekt und legt am Ende der Sequenz ab).
+
+![Ergebnisbibliothek der KIs, mit den Miniaturbildern, den Filtern und den Schaltflächen jedes Ergebnisses.](imagens/de/central-biblioteca.jpg)
+
+Der **Verbrauchsverlauf** listet jeden Vorgang mit Datum und Uhrzeit, Modell, Anbieter, Typ und Datei sowie dem Betrag mit seiner Herkunft (geschätzt oder vom Anbieter gemeldet). Wählen Sie den Zeitraum unter **Von** und **Bis** (der aktuelle Monat ist vorgewählt) und den Anbieter; die **Summe im Zeitraum** und der Verbrauch jedes Anbieters erscheinen über der Liste.
+
+![Verbrauchsverlauf, mit den Filtern, der Summe im Zeitraum und der Liste der Vorgänge.](imagens/de/central-historico.jpg)
+
+### Remote-KI im Editor
+
+Der Bereich **KI** der Editor-Bibliothek (linkes Panel) sendet Anfragen an die Remote-KIs, ohne die Bearbeitung zu verlassen. Wählen Sie ein Modell unter denen der aktivierten Anbieter, verwenden Sie als Eingabe den auf der Zeitleiste gewählten Clip (die ganze Datei) oder Medien der Registerkarte Bibliothek, schreiben Sie die Anfrage und senden Sie. Das Senden verlangt Ihre Zustimmung und erscheint auch in der Zentrale (Aufgaben, Verbrauchsverlauf und Bibliothek). Wenn die Aufgabe abgeschlossen ist, wird das Ergebnis heruntergeladen, gelangt von selbst in die Projektbibliothek und wird auf der Zeitleiste abgelegt, und der Editor meldet das; **Im Monitor prüfen** zeigt das Ergebnis im Monitor, und **Auf der Zeitleiste einfügen** übernimmt es ins Projekt. **Rückgängig** macht das Einfügen rückgängig.
+
+![Bereich KI der Editor-Bibliothek, mit einem gewählten Videomodell und der Anfrage.](imagens/de/ia-remota-editor.jpg)
+
+### Beispiel: Video und Bild mit Remote-KI
+
+Dieses Beispiel verwendet zwei Modelle verschiedener Anbieter. Schalten Sie vor dem Start die Cloud ein und speichern Sie den API-Schlüssel jedes Anbieters, wie unter **Anbieter, Katalog, Vergleich und Simulator** beschrieben.
+
+1. **4-Sekunden-Video mit zwei Personen, die am Strand gehen (Seedance 2.0 Mini).** Wählen Sie im **Modellkatalog** das **Seedance 2.0 Mini** und einen Anbieter mit Schlüssel (zum Beispiel den mit dem niedrigsten Preis im **Vergleich**). Schreiben Sie die Anfrage (zum Beispiel „zwei Personen gehen gemeinsam an einem Strand bei Sonnenuntergang, sanfte Wellen, Totale“), wählen Sie die Auflösung 720p, die Dauer von 4 Sekunden und schalten Sie, wenn Sie möchten, den erzeugten Ton aus. Prüfen Sie die Kostenschätzung (etwa 0,33 US-Dollar für 4 Sekunden in 720p) und klicken Sie zum Senden.
+2. **Bild eines Jugendlichen im Wald (Nano Banana 2).** Wählen Sie das **Nano Banana 2**, schreiben Sie die Anfrage (zum Beispiel „realistisches Porträt eines Jugendlichen in einem grünen Wald, weiches Licht zwischen den Bäumen“) und senden Sie.
+3. Prüfen Sie im Zustimmungsfenster Anbieter, Text und Kosten und klicken Sie auf **Senden**. Verfolgen Sie es unter **Aufgaben**: Das Video braucht meist ein bis zwei Minuten, das Bild Sekunden.
+4. Wenn die Aufgaben beendet sind, wird das Ergebnis in die **Bibliothek** heruntergeladen. Verwenden Sie **In Aufgabenzeile einfügen**, um vor der Entscheidung zu sehen und zu hören, und **Auf der Zeitleiste einfügen**, um es ins Projekt zu übernehmen.
+
+![Bild aus dem mit Seedance 2.0 Mini erzeugten Beispielvideo: zwei Personen gehen am Strand.](imagens/de/ia-exemplo-video.jpg)
+
+![Mit Nano Banana 2 erzeugtes Beispielbild: ein Jugendlicher im Wald.](imagens/de/ia-exemplo-imagem.jpg)
 
 ### Eine Verarbeitung abbrechen
 
@@ -778,6 +858,10 @@ Um die Lizenzen und die verwendeten Komponenten von Drittanbietern zu sehen, öf
 ### Die KI-Funktion ist „Nicht verfügbar“
 
 Das Modell der Funktion wurde noch nicht installiert. Gehen Sie zu **Werkzeuge › KI-Modelle…**, klicken Sie auf **Modelle herunterladen…**, wählen Sie die Modelle aus und klicken Sie auf **Installieren**. Das Werkzeug installiert zuerst die Abhängigkeiten, falls vorhanden. Für die Funktion Hintergrund entfernen ist keine Installation nötig.
+
+### Die Cloud-KI sendet nicht oder die Aufgabe ist fehlgeschlagen
+
+Prüfen Sie in der **Zentrale für Remote- und Cloud-KI**, ob die Cloud und der Anbieter eingeschaltet sind, ob der API-Schlüssel gespeichert wurde (**Anbieter**, **Schlüssel speichern**) und ob das Kostenlimit nicht erreicht wurde (**KI-Einstellungen**). Unter **Aufgaben** zeigt die fehlgeschlagene Aufgabe den vom Anbieter genannten Grund und einen Hinweis für die häufigsten Fälle, etwa offene Zahlung oder abgelehnter Schlüssel. Ohne Internet wird nichts berechnet, und der Editor funktioniert weiter. Ist die Verbindung mitten im Senden abgebrochen, bleibt die Aufgabe als unsicher markiert und wird nicht von selbst erneut gesendet: Prüfen Sie den Status, bevor Sie es erneut versuchen.
 
 ### Die Installation eines Modells wurde unterbrochen
 

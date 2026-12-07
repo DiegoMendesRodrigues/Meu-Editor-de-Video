@@ -4,6 +4,27 @@ Ipinapaliwanag ng manwal na ito kung paano i-install, gamitin, at i-configure an
 
 Ang mga tekstong nasa **bold** ay mga pangalan ng menu, button, at option. Ang simbolong › ay naghihiwalay sa mga antas ng menu: **File › I-export…** ay nangangahulugang buksan ang menu na File at piliin ang I-export.
 
+## Mga bagong feature sa bersyon 1.5.0 at 1.4.1
+
+**Bersyon 1.5.0 (7 Disyembre 2026): mga remote at cloud AI.** Ang pinakamalaking bagong feature ay ang **Sentro ng Remote at Cloud AI**, na nag-uugnay sa editor sa mga external na provider ng artificial intelligence (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI at Kie.ai) para gumawa ng larawan, video at boses at magsulat ng teksto, gamit ang sarili mong API key. Naka-off ito bilang default, at walang lumalabas sa iyong computer nang walang pahintulot mo sa bawat pagpapadala. Tingnan ang mga detalye sa **Sentro ng Remote at Cloud AI**, sa seksyong **Artificial intelligence (AI)**.
+
+- **Pangkalahatang-ideya, Mga provider at Katalogo ng modelo:** i-register ang key ng bawat provider, tingnan ang balanse at i-filter ang mga modelo ayon sa provider, uri ng nilalaman at kung ano ang ginagawa ng modelo.
+- **Pampaghambing ng presyo at Simulator ng gastos:** tantiyahin ang gastos bago magpadala ng kahit ano.
+- **Pahintulot sa bawat pagpapadala, mga limitasyon sa gastos at Kasaysayan ng pagkonsumo:** makikita mo kung ano ang ipapadala, makokontrol mo kung magkano ang gagastusin at masusubaybayan mo ang pagkonsumo ayon sa panahon at sa provider.
+- **Mga gawain at Viewer ng pagsubok:** subaybayan ang paggawa, kanselahin kapag pinapayagan ng provider, at tingnan at pakinggan ang resulta bago magpasya kung ano ang gagawin dito.
+- **Aklatan ng mga resulta:** ang bawat natapos na resulta ay dina-download nang isang beses sa folder na Library, may thumbnail, mga filter at mga button para ipasok sa proyekto.
+- **Remote AI sa editor:** ang tab na **AI** ng library ng editor ay nagpapadala ng mga kahilingan sa mga remote AI gamit ang napiling clip at ang iyong mga media, at awtomatikong inilalagay ang resulta sa library ng proyekto at sa timeline.
+- **Mga Lokal na Modelo ng AI:** ang menu na **Mga tool › Mga Lokal na Modelo ng AI** ang namamahala sa mga modelong tumatakbo sa iyong computer, na patuloy na gumagana nang walang internet.
+
+**Bersyon 1.4.1 (4 Disyembre 2026).**
+
+- Kusang sumusubok ulit ang pag-download ng mga modelo ng AI pagkatapos ng pagkabigo ng network, at ipinapaliwanag kung ano ang gagawin kapag wala na ang file sa online.
+- Ang window ng speech (mga subtitle at boses) ay may wika na ng interface at kasama na ang French at German.
+- Ang mga gallery ng **Mga filter**, **Mga effect** at **Kulay** ay nagpapakita ng mga thumbnail na gawa sa mga frame ng totoong video, at ipinapakita ng tab na **AI** ang resulta ng **Alisin ang background**.
+- Anim pang wika ang maaaring i-install mula sa site (Italian, Indonesian, Turkish, Tagalog, Dutch at Danish), na may manwal sa parehong wika.
+- Tumatakbo ang programa sa Windows 11 at sa Linux (Debian 12 o mas bago, Ubuntu 22.04 o mas bago), na may mga package para sa Debian at Ubuntu, Fedora at Arch Linux.
+- Naayos ang error sa pagsasara ng editor, at nirebisa ang mga teksto at pagsasalin sa anim na wika.
+
 ## Mga unang hakbang
 
 Tumatakbo ang Meu Editor de Vídeos sa Windows 11 64-bit at sa Linux 64-bit (Debian 12 o mas bago, Ubuntu 22.04 o mas bago). Sa Windows, gamitin ang isa sa dalawang installation file:
@@ -561,15 +582,74 @@ Sumasagot sa mga tanong tungkol sa programa at sa pag-edit ng video batay sa man
 
 Pinagsasama ng **Sentro ng AI** sa iisang lugar ang AI na tumatakbo sa iyong computer at ang AI sa cloud. Buksan ito sa **Mga tool › Sentro ng AI**. Ang AI sa cloud ay **opsyonal at naka-off**: habang hindi mo ito binubuksan, walang lumalabas sa iyong computer, at gumagana nang normal ang editor at lahat ng feature ng AI na inilarawan sa seksyong ito, kahit walang internet.
 
+![Pangkalahatang-ideya ng Sentro ng Remote at Cloud AI, na may provider, ang gastos ng buwan at mga mabilisang aksyon.](imagens/en/central-visao-geral.jpg)
+
+May siyam na seksyon ang Sentro, sa mga tab sa itaas: **Pangkalahatang-ideya**, **Aklatan**, **Mga provider**, **Katalogo ng modelo**, **Pampaghambing**, **Simulator ng gastos**, **Kasaysayan ng pagkonsumo**, **Mga gawain** at **Mga Setting ng AI**. Ibinabalik ka ng button na **Bumalik sa editor** sa window ng pag-edit. Ipinapaliwanag ng mga susunod na subseksyon ang bawat bahagi; para sa hakbang-hakbang na kumpletong halimbawa, tingnan ang **Halimbawa: video at larawan gamit ang remote AI**.
+
 - **Ano ang cloud.** Nag-aalok ang mga provider tulad ng OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Kie.ai at ElevenLabs ng mga model na gumagawa ng larawan, video at boses, o sumusulat ng teksto. Para magamit ang mga ito, kailangan mo ng API account **ng mismong provider**, na may hiwalay na singil: ang mga subscription sa consumer app (gaya ng ChatGPT Plus o Claude Pro) ay hindi nagbibigay ng access sa mga API.
-- **Pag-on.** Sa **Mga Setting ng AI**, i-on ang **I-on ang cloud AI (pangkalahatang key)**. Pagkatapos, sa **Mga provider**, piliin ang provider, i-paste ang API key at i-click ang **I-save ang key**; paganahin ang provider gamit ang **Paganahin ang provider na ito**. Nakaimbak ang key sa credential vault ng sistema (Credential Manager sa Windows, Secret Service sa Linux), hindi kailanman sa config o project file. Kung walang vault ang sistema, hindi magagamit ang AI sa cloud; walang magbabago sa iba pang bahagi ng programa. Binubura ng **Alisin ang key** ang key sa vault.
-- **Katalogo, pampaghambing at simulator.** Ipinapakita ng **Katalogo ng modelo** ang bawat model nang isang beses, kasama ang mga provider na nag-aalok nito, ang presyo ng bawat isa at ang mga kakayahan ng bawat access. Ang access na hindi pa na-validate ay lumalabas bilang naghihintay ng validation at hindi magagamit. Tinatantya ng **Pampaghambing** at ng **Simulator ng gastos** ang gastos bago ka magpadala; estimate lang ang mga halaga, at ang singil ay galing sa provider.
-- **Pahintulot sa bawat pagpapadala.** Bago magpadala ng kahit ano, nagpapakita ang programa ng window na may provider at address ng destinasyon, ang model, ang mga file at teksto na ipapadala, ang layunin, ang tinatayang gastos at ang nalalaman tungkol sa pag-iingat ng data. Tanging ang **Ipadala** ang nagpapahintulot, at para lang sa pagpapadalang iyon: kapag nagbago ang file, model o layunin, muling magtatanong ang programa. Walang awtomatikong pagpapadala at walang tahimik na pagpapalit ng lokal na AI sa AI sa cloud.
+- **Pangkalahatang-ideya.** Ipinapakita kung naka-on o naka-off ang cloud (**I-on o i-off ang cloud**), ilang provider ang nakakonekta at ilang access ang handa na, ang gastos ng buwan kumpara sa limitasyon, at ang **Mabilisang aksyon**: **Gumawa ng video**, **Gumawa ng larawan**, **Gumawa ng script** at **Narration (TTS)**. Isinasara ang kahon ng impormasyon sa itaas gamit ang **✕** at hindi na ito lilitaw ulit. Hangga't wala pang naibibigay na API key, naka-disable ang mga mabilisang aksyon, ang **Pampaghambing** at ang **Simulator ng gastos** (ipinapaliwanag ito ng hint na "Walang naka-enable na provider").
+- **Pag-off.** I-off ang pangkalahatang key para harangin ang lahat, o i-disable ang isang provider. Hindi binubura ng pagbura sa lokal na kasaysayan ang anumang itinabi ng provider: tingnan ang patakaran nito.
+
+### Mga provider, katalogo, pampaghambing at simulator
+
+![Seksyong Mga provider, na may API key, balanse at estado ng bawat provider.](imagens/en/central-provedores.jpg)
+
+Sa **Mga provider**, piliin ang provider, i-paste ang API key sa **I-paste ang API key** at i-click ang **I-save ang key**: sinusubukan ng programa ang key sa provider at ino-on ang cloud at ang provider na iyon (maaari mong i-off ang mga ito anumang oras). Nakaimbak ang key sa credential vault ng sistema (Credential Manager sa Windows, Secret Service sa Linux), hindi kailanman sa config o project file. Kung walang vault ang sistema, hindi magagamit ang AI sa cloud; walang magbabago sa iba pang bahagi ng programa. Binubura ng **Alisin ang key** ang key sa vault. Ipinapakita ng bawat provider ang tekstong **Handa nang gamitin** kasama ang totoong balanse ng account kapag nagbibigay ng isa ang provider (sa dolyar, credit o character, depende sa provider) o ang halagang kasya pa sa iyong mga limitasyon sa gastos.
+
+![Katalogo ng modelo, na may mga filter, ang listahan ng mga modelo at ang form ng napiling modelo.](imagens/en/central-catalogo.jpg)
+
+Ipinapakita ng **Katalogo ng modelo** ang bawat modelo nang isang beses, kasama ang mga provider na nag-aalok nito, ang mga presyo ng bawat isa at ang mga kakayahan ng bawat access. Gamitin ang **Mga filter** (**Provider**, **Uri ng nilalaman** at **Ano ang ginagawa ng modelo**), ang paghahanap na **Maghanap ng modelo, kakayahan o paglalarawan…**, ang filter na **Ipakita** (lahat, naka-enable o hindi naka-enable) at **Pag-uri-uriin ayon sa**; ibinabalik ka ng **I-clear ang mga filter** sa simula. Ipinapakita ng bawat modelo kung ito ay **Naka-enable** o **Hindi naka-enable**. Ang access na hindi pa napapatunayan gamit ang totoong key ay lumalabas bilang naghihintay ng validation; magagamit ito sa sandaling magkaroon ng key ang provider, pero maaaring mabigo ang pagpapadala, at binabalaan ka ng programa tungkol dito bago ka pumayag. Kapag pumili ka ng modelo, ipinapakita ng form sa tabi ang mga field nito (prompt, aspect ratio, tagal, mga reference file…), kasama ang button na **?** na nagpapaliwanag sa bawat field at sa mga limitasyong sinusuri ng programa bago ang pagpapadala.
+
+![Pampaghambing ng presyo, na may pinakamababang presyo sa mga provider ng iisang modelo.](imagens/en/central-comparador.jpg)
+
+Pinagtatabi ng **Pampaghambing ng presyo** ang mga provider na nag-aalok ng parehong modelo at itinatampok ang **Pinakamababang presyo**. Tinatantiya ng **Simulator ng gastos** ang isang operasyon bago ka magpadala: piliin ang modelo, ang **Dami** (segundo ng video, larawan, character…) at ang bilang ng **× pagpapatakbo**, at tingnan ang tinatayang gastos, kasama ang gastos ng buwan. Walang ipinapadala sa mga screen na ito. Mga pagtatantya lang ang mga halaga; galing sa provider ang singil at maaari itong mag-iba.
+
+![Simulator ng gastos, na may pagtatantya ng isang paggawa ng video.](imagens/en/central-simulador.jpg)
+
+### Magpadala ng kahilingan at ang pahintulot
+
+Piliin ang modelo sa **Katalogo ng modelo**, punan ang form at i-click ang magpadala. **Pahintulot sa bawat pagpapadala:** bago magpadala ng kahit ano, nagpapakita ang programa ng window na may provider at ang address ng destinasyon, ang modelo, ang mga file at ang tekstong ipapadala, ang layunin, ang tinatayang gastos at ang nalalaman tungkol sa pagtatabi ng data. Ang **Ipadala** lang ang nagbibigay ng pahintulot, at ang pahintulot ay para lang sa pagpapadalang iyon: kung magbago ang file, modelo o layunin, magtatanong ulit ang programa. Walang awtomatikong pagpapadala at walang tahimik na pagpapalit ng lokal na AI sa cloud.
+
+![Window ng pahintulot, na may provider, modelo, ang tekstong ipapadala at ang tinatayang gastos.](imagens/en/central-consentimento.jpg)
+
 - **Mga input file.** Tumatanggap ang ilang model ng mga reference na larawan, video o audio. Sa form ng model, ang **Pumili ng file…** ay nagbubukas ng file picker ng sistema at ang **Mula sa library** ay naglilista ng mga media ng nakabukas na proyekto. Sinusuri ng programa ang extension, ang uri at ang nilalaman (tinatanggihan ang file na pinalitan lang ng pangalan) at ipinapakita, sa window ng pahintulot, ang pangalan, uri at laki lang ng bawat file, hindi kailanman ang folder. Iniingatan ng ilang provider ang ipinadalang file sa iyong account hanggang mabura ito: binubura ito ng programa kapag natapos ang gawain at, kung walang koneksyon sa sandaling iyon, sinusubukan ulit pagkatapos. Habang naroon ito, kumakain ang file ng espasyo ng iyong account sa provider.
 - **Budget.** Sa **Mga Setting ng AI**, magtakda ng limitasyon sa gastos bawat operasyon, bawat araw at bawat buwan. Hinaharangan ng programa ang pagpapadalang lalampas sa limitasyon at, bilang default, pati ang pagpapadalang hindi alam ang presyo (**Harangan ang pagpapadala kapag hindi alam ang presyo**). Ipinapakita ng **Kasaysayan ng pagkonsumo** ang tinantiyang gastos at ang iniulat ng provider.
-- **Mga gawain.** Karaniwang tumatagal ng ilang minuto ang paggawa ng video at larawan. Sa **Mga gawain** makikita mo ang estado at, kung pinapayagan ng provider, makakansela ito. Kapag hindi nag-aalok ang provider ng pagkansela, sinasabi ng programa na ang pagsubaybay lang ang naputol at maaari pa ring tapusin at singilin ng provider. Kung maputol ang koneksyon habang nagpapadala, mananatiling hindi tiyak ang gawain at **hindi ito muling ipapadala nang kusa**, para hindi ka magbayad nang dalawang beses: tingnan ang estado bago subukan ulit. Madalas maikli lang ang itinatago ng mga provider na resulta; kunin ang file sa sandaling matapos ang gawain.
-- **Resulta.** Sa natapos na gawain, dina-download ng **I-import sa library** ang file, sinusuri ang uri at laki nito at inilalagay sa kategoryang **AI (cloud)**; itinatala ng proyekto kung saan ito galing (provider, model at gawain), pero hindi ang teksto ng kahilingan. Ang **Ipasok sa timeline** ay naglalagay ng media sa cursor, sa malayang track na hindi naka-lock (o sa bagong track), at binabawi ito ng **I-undo**.
-- **Pag-off.** I-off ang pangkalahatang key para harangan ang lahat, o i-disable ang isang provider. Ang pagbura ng lokal na kasaysayan ay hindi nagbubura sa anumang itinago na ng provider: tingnan ang patakaran nito.
+
+![Mga Setting ng AI, na may pangkalahatang key ng cloud at ang mga limitasyon sa gastos.](imagens/en/central-configuracoes.jpg)
+
+### Mga gawain, Aklatan at Kasaysayan ng pagkonsumo
+
+Karaniwang inaabot ng ilang minuto ang paggawa ng video at larawan. Sa **Mga gawain**, masusubaybayan mo ang estado ng bawat kahilingan (tumatakbo, natapos, pumalya) at, kung pinapayagan ng provider, makakansela mo ito. Kapag walang cancellation ang provider, sinasabi ng programa na ang pagsubaybay lang ang tumigil at na maaari pa ring tapusin at singilin ng provider. Kung maputol ang koneksyon sa gitna ng pagpapadala, mananatiling hindi tiyak ang gawain at **hindi ito kusang ipinapadala ulit**, para hindi ka magbayad nang dalawang beses: tingnan ang estado bago subukan ulit. Sandali lang itinatabi ng mga provider ang mga resulta; kunin ang file pagkatapos na pagkatapos matapos ang gawain. Ipinapakita ng tab ang mga gawain sa nakalipas na 48 oras; ang mga natapos nang mas matagal ay inaalis sa kasaysayan ng mga gawain (nananatili ang naitalang pagkonsumo at ang mga file ng Aklatan). Kino-consult ng **I-refresh** ang mga provider, inaalis ng **I-clear ang mga natapos** at **Linisin ang pumalya** sa kasaysayan ang mga gawaing natapos o pumalya (may kumpirmasyon), at binubura ng **I-delete ang napili** (Delete) ang mga napiling gawain.
+
+![Mga gawain sa cloud, na may natapos na video at larawan, isang tumatakbong gawain at isang pumalya.](imagens/en/central-tarefas.jpg)
+
+- **Resulta.** Ipinapakita ng bawat natapos na gawain, sa ilalim ng gastos, ang uri at pangalan ng nagawang file. Dina-download ng **Ipasok sa linya ng mga gawain** ang file, sinusuri ang uri at laki nito at inilalagay ito sa **Viewer ng pagsubok**, sa tabi ng listahan: isang monitor at isang linya ng mga gawain (kapareho ng timeline ng editor) ng pansamantalang proyekto, para lang sa pahina, na hindi ginagalaw ang bukas na proyekto at nawawala kapag umalis ka sa pahina. Gamitin ito para makita at marinig ang ginawa ng AI bago magpasya. Ini-import ng **Ipasok sa timeline** ang file sa library ng proyekto, sa kategoryang **AI (cloud)** (itinatabi ng proyekto kung saan ito galing, pero hindi ang teksto ng kahilingan), at inilalagay ito sa cursor, sa libre at hindi naka-lock na track (o sa bagong track); binabawi ito ng **I-undo**. Magkatabi at magkapareho ang laki ng **Kanselahin** at **Delete**.
+- **Aklatan.** Kapag natapos ang isang gawain, kusang dina-download ng aplikasyon ang resulta, nang isang beses lang, sa folder na **Library**, sa loob ng naka-configure na folder ng mga proyekto (palaging ito ang pangalan ng folder, sa anumang wika), sa isang subfolder bawat provider, na ginagawa ng aplikasyon kung wala pa. Ang pangalan ng file ay "petsa oras modelo uri pangalang natanggap mula sa provider", na ang petsa ay walang slash o colon. Pinagsasaluhan ng lahat ng proyekto ang Aklatan. Inililista ng seksyong **Aklatan** (kasunod agad ng Pangkalahatang-ideya) ang mga resulta na may thumbnail sa kaliwa, mga filter ng petsa, provider at **Uri** (ipinapakita ng bawat opsyon kung ilang resulta ang mayroon), at ang bawat hilera ay may **Delete** (binubura ang file sa computer), **Ipasok sa linya ng aklatan** (ipinapakita sa viewer ng Aklatan, na may sariling linya, hiwalay sa seksyong Mga gawain, nang hindi ginagalaw ang proyekto) at **Ipasok sa timeline** (ini-import sa bukas na proyekto at inilalagay sa dulo ng sequence).
+
+![Aklatan ng mga resulta ng mga AI, na may mga thumbnail, mga filter at ang mga button ng bawat resulta.](imagens/en/central-biblioteca.jpg)
+
+Inililista ng **Kasaysayan ng pagkonsumo** ang bawat operasyon na may petsa at oras, ang modelo, ang provider, ang uri at ang file, at ang halaga kasama ang pinagmulan nito (tinatantiya o iniulat ng provider). Piliin ang panahon sa **Mula** at **Hanggang** (napili na ang kasalukuyang buwan) at ang provider; lumilitaw sa itaas ng listahan ang **Kabuuan ng panahon** at ang pagkonsumo ng bawat provider.
+
+![Kasaysayan ng pagkonsumo, na may mga filter, ang kabuuan ng panahon at ang listahan ng mga operasyon.](imagens/en/central-historico.jpg)
+
+### Remote AI sa editor
+
+Ang seksyong **AI** ng library ng editor (kaliwang panel) ay nagpapadala ng mga kahilingan sa mga remote AI nang hindi umaalis sa pag-edit. Pumili ng modelo mula sa mga modelo ng mga naka-enable na provider, gamitin bilang input ang napiling clip sa timeline (ang buong file) o mga media mula sa tab na Library, isulat ang kahilingan at ipadala. Humihingi ng iyong pahintulot ang pagpapadala at lumalabas din ito sa Sentro (Mga gawain, Kasaysayan ng pagkonsumo at Aklatan). Kapag natapos ang gawain, dina-download ang resulta, kusang pumapasok sa library ng proyekto at inilalagay sa timeline, at sinasabi ito ng editor; ipinapakita ng **Suriin sa monitor** ang resulta sa monitor, at dinadala ito ng **Ipasok sa timeline** sa proyekto. Binabawi ng **I-undo** ang pagpasok.
+
+![Seksyong AI ng library ng editor, na may napiling modelo ng video at ang kahilingan.](imagens/en/ia-remota-editor.jpg)
+
+### Halimbawa: video at larawan gamit ang remote AI
+
+Gumagamit ang halimbawang ito ng dalawang modelo mula sa magkaibang provider. Bago magsimula, i-on ang cloud at i-save ang API key ng bawat provider, ayon sa paglalarawan sa **Mga provider, katalogo, pampaghambing at simulator**.
+
+1. **Video na 4 na segundo na may dalawang taong naglalakad sa dalampasigan (Seedance 2.0 Mini).** Sa **Katalogo ng modelo**, piliin ang **Seedance 2.0 Mini** at isang provider na may key (halimbawa, ang pinakamababa ang presyo sa **Pampaghambing**). Isulat ang kahilingan (halimbawa, "dalawang taong magkasamang naglalakad sa dalampasigan sa paglubog ng araw, banayad na alon, malawak na kuha"), piliin ang resolution na 720p, ang tagal na 4 na segundo at, kung gusto mo, i-off ang nabuong audio. Tingnan ang pagtatantya ng gastos (mga US$ 0,33 para sa 4 na segundo sa 720p) at i-click ang magpadala.
+2. **Larawan ng isang tinedyer sa kagubatan (Nano Banana 2).** Piliin ang **Nano Banana 2**, isulat ang kahilingan (halimbawa, "makatotohanang larawan ng isang tinedyer sa luntiang kagubatan, banayad na liwanag sa pagitan ng mga puno") at ipadala.
+3. Sa window ng pahintulot, tingnan ang provider, ang teksto at ang gastos at i-click ang **Ipadala**. Subaybayan sa **Mga gawain**: karaniwang inaabot ng isa o dalawang minuto ang video, at ilang segundo ang larawan.
+4. Kapag natapos na ang mga gawain, dina-download ang resulta sa **Aklatan**. Gamitin ang **Ipasok sa linya ng mga gawain** para makita at marinig bago magpasya at ang **Ipasok sa timeline** para dalhin sa proyekto.
+
+![Frame ng halimbawang video na ginawa gamit ang Seedance 2.0 Mini: dalawang taong naglalakad sa dalampasigan.](imagens/en/ia-exemplo-video.jpg)
+
+![Halimbawang larawan na ginawa gamit ang Nano Banana 2: isang tinedyer sa kagubatan.](imagens/en/ia-exemplo-imagem.jpg)
 
 ### Kanselahin ang processing
 
@@ -778,6 +858,10 @@ Para makita ang mga lisensya at ang mga component ng third-party na ginamit, buk
 ### Ang feature ng AI ay "Hindi available"
 
 Hindi pa na-i-install ang model ng feature. Pumunta sa **Mga tool › Mga AI model…**, i-click ang **I-download ang mga modelo…**, piliin ang mga modelo, at i-click ang **I-install**. Ini-install muna ng tool ang mga dependency, kung mayroon. Para sa feature na Alisin ang background, walang kailangang i-install.
+
+### Hindi nagpapadala ang AI sa cloud o pumalya ang gawain
+
+Sa **Sentro ng Remote at Cloud AI**, tingnan kung naka-on ang cloud at ang provider, kung na-save ang API key (**Mga provider**, **I-save ang key**) at kung hindi pa naaabot ang limitasyon sa gastos (**Mga Setting ng AI**). Sa **Mga gawain**, ipinapakita ng gawaing pumalya ang dahilang iniulat ng provider at isang hint para sa pinakakaraniwang kaso, gaya ng nakabinbing singil o tinanggihang key. Kapag walang internet, walang sinisingil at patuloy na gumagana ang editor. Kung naputol ang koneksyon sa gitna ng pagpapadala, mananatiling hindi tiyak ang gawain at hindi kusang ipinapadala ulit: tingnan ang estado bago subukan ulit.
 
 ### Naputol ang pag-install ng model
 
