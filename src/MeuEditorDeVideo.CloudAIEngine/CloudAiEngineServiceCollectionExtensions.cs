@@ -12,7 +12,7 @@ public static class CloudAiEngineServiceCollectionExtensions
 {
     /// <summary>
     /// Registra o módulo de IA na nuvem: catálogo (<see cref="ICloudCatalogService"/>), adaptadores de provedor
-    /// (Kie.ai, Anthropic, OpenAI, fal.ai, Runware, WaveSpeedAI e ElevenLabs) e o <see cref="ICloudProviderRegistry"/>. A assinatura não expõe tipos de rede, para que o
+    /// (Kie.ai, Anthropic, OpenAI, fal.ai, Runware, WaveSpeedAI, ElevenLabs, Magnific, Higgsfield e HeyGen) e o <see cref="ICloudProviderRegistry"/>. A assinatura não expõe tipos de rede, para que o
     /// aplicativo não passe a depender de System.Net.Http (verificado pelo PrivacyTests). Precisa de <see cref="IAppPaths"/>;
     /// <see cref="ISecretStore"/> é opcional (sem ele nenhum provedor tem chave e nada é enviado).
     /// </summary>
@@ -34,6 +34,12 @@ public static class CloudAiEngineServiceCollectionExtensions
             sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("WaveSpeed")));
         services.AddSingleton<ICloudAiProvider>(sp => new ElevenLabsProvider(
             sp.GetService<ISecretStore>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("ElevenLabs")));
+        services.AddSingleton<ICloudAiProvider>(sp => new MagnificProvider(
+            sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("Magnific")));
+        services.AddSingleton<ICloudAiProvider>(sp => new HiggsfieldProvider(
+            sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("Higgsfield")));
+        services.AddSingleton<ICloudAiProvider>(sp => new HeyGenProvider(
+            sp.GetService<ISecretStore>(), sp.GetRequiredService<ICloudCatalogService>(), logger: sp.GetService<ILoggerFactory>()?.CreateLogger("HeyGen")));
         services.AddSingleton<ICloudProviderRegistry, CloudProviderRegistry>();
         return services;
     }

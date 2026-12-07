@@ -1,0 +1,215 @@
+// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
+using MeuEditorDeVideo.CloudAIEngine.Catalog;
+using MeuEditorDeVideo.CloudAIEngine.Http;
+using MeuEditorDeVideo.Core.AI.Cloud;
+using Microsoft.Extensions.Logging;
+
+namespace MeuEditorDeVideo.CloudAIEngine.Providers;
+
+/// <summary>
+/// Adaptador do Magnific (antes Freepik API; imagem, tarefa assíncrona). FONTES (documentação oficial, consultada em 07/12/2026):
+/// https://docs.magnific.com/authentication.md, /errors.md, /ratelimits.md, /webhooks.md, /llms.txt (índice) e as páginas
+/// /image-upscaler-creative/post-image-upscaler.md e /mystic/post-mystic.md. Fatos usados: API v1 em <c>api.magnific.com</c> com o
+/// cabeçalho <c>x-magnific-api-key</c>; criar <c>POST /v1/ai/image-upscaler</c> (Upscaler Criativo) ou <c>POST /v1/ai/mystic</c> com
+/// JSON → <c>{data:{task_id, status, generated:[]}}</c>; consultar <c>GET {caminho}/{task_id}</c> (status CREATED, IN_PROGRESS,
+/// COMPLETED, FAILED; URLs em <c>data.generated[]</c>). A imagem do upscaler vai em base64 no campo <c>image</c>.
+/// NÃO USADOS: <c>webhook_url</c> (enviaria dados a outro destino), referências de estrutura e estilo do Mystic, <c>styling</c>, remoção
+/// de fundo (URL pública, resposta síncrona), Relight, Style Transfer, Precision, Expand, vídeo e demais modelos de imagem (corpos ou
+/// caminhos de consulta não confirmados na leitura). INCERTO, a confirmar com uma conta real: não há cancelamento nem endpoint de saldo
+/// na v1; o teste de conexão (<c>GET /v1/resources</c>, usado como exemplo na página de autenticação) é inferido; o único host de
+/// resultado visto nos exemplos é <c>ai-statics.freepik.com</c> (links expiram em 30 min: o download é imediato); o limite de 10 MB da
+/// imagem de entrada é prudente, não documentado; a documentação não informa retenção nem uso dos dados para treino.
+/// </summary>
+internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
+{
+    public const string Id = "magnific";
+    public const string ApiHost = "api.magnific.com";
+
+    /// <summary>Caminho de criação → tipo de tarefa (o caminho de consulta é o mesmo, mais <c>/{task_id}</c>).</summary>
+    private static readonly Dictionary<string, string> Kinds = new(StringComparer.Ordinal)
+    {
+        ["/v1/ai/image-upscaler"] = "upscaler",
+        ["/v1/ai/mystic"] = "mystic",
+    };
+
+    /// <summary>Únicos campos de corpo que o adaptador envia (nada de webhook, referências nem estilos).</summary>
+    private static readonly HashSet<string> AllowedFields = new(StringComparer.Ordinal)
+    {
+        "image", "scale_factor", "optimized_for", "prompt", "creativity", "hdr", "resemblance", "fractality", "engine",
+        "resolution", "aspect_ratio", "model", "creative_detailing",
+    };
+
+    public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "ai-statics.freepik.com",
+    };
+
+    private const long MaxUploadBytes = 10L * 1024 * 1024;
+    private const long MaxResultBytes = 512L * 1024 * 1024;
+
+    private readonly CloudHttpClient _api;
+    private readonly HttpMessageHandler? _handler;
+    private readonly CloudHttpOptions _options;
+    private readonly ICloudCatalogService? _catalog;
+
+    public MagnificProvider(ISecretStore? secrets, ICloudCatalogService? catalog, HttpMessageHandler? handler = null,
+        CloudHttpOptions? options = null, ILogger? logger = null, Func<DateTimeOffset>? clock = null)
+        : base(secrets, logger, clock)
+    {
+        _catalog = catalog;
+        _handler = handler;
+        _options = options ?? new CloudHttpOptions { RequestTimeout = TimeSpan.FromSeconds(120) };
+        _api = new CloudHttpClient(ApiHost, _options, handler is null ? null : new ProviderJson.SharedHandler(handler), logger);
+    }
+
+    public override string ProviderId => Id;
+    public override string Host => ApiHost;
+
+    private static Dictionary<string, string> AuthHeaders(string key) => new() { ["x-magnific-api-key"] = key };
+
+    public override async Task<ProviderConnection> ValidateConnectionAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var key = RequireKey();
+            var response = await _api.SendAsync(HttpMethod.Get, "/v1/resources", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            using var doc = ProviderJson.Parse(response, key, false);
+            return new ProviderConnection(Id, ProviderConnectionStatus.Connected, Clock());
+        }
+        catch (CloudProviderException ex)
+        {
+            return ToConnection(ex);
+        }
+    }
+
+    public override async Task<ProviderSubmitResult> SubmitAsync(AiJobRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var key = RequireKey();
+            if (request.ProviderId != Id) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Pedido de outro provedor.");
+            RequireProviderModelId(request.ProviderModelId);
+            var endpoint = _catalog?.Current.Endpoints.FirstOrDefault(e => e.Id == request.EndpointId && e.ProviderId == Id)
+                ?? throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Endpoint desconhecido no catálogo.");
+            if (endpoint.HttpMethod != "POST" || !Kinds.TryGetValue(endpoint.Path, out var kind))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint do catálogo não é uma operação conhecida do Magnific.");
+            if (endpoint.Parameters.Any(p => !AllowedFields.Contains(p.Name)))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint declara um campo que o adaptador não envia.");
+
+            CheckInputs(endpoint, request.Inputs);
+            var values = new Dictionary<string, string>(request.Parameters, StringComparer.Ordinal);
+            foreach (var input in request.Inputs) values.TryAdd(input.ParameterName, input.FileName);
+            if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Parâmetros não atendem ao endpoint.");
+
+            var body = new JsonObject();
+            foreach (var p in endpoint.Parameters)
+            {
+                if (p.Type == CloudParameterType.Asset)
+                {
+                    var asset = request.Inputs.FirstOrDefault(i => i.ParameterName == p.Name);
+                    if (asset is not null) body[p.Name] = await EncodeAsync(asset, cancellationToken).ConfigureAwait(false);
+                }
+                else if (request.Parameters.TryGetValue(p.Name, out var raw) && !string.IsNullOrWhiteSpace(raw))
+                    body[p.Name] = ProviderJson.Typed(p, raw);
+            }
+
+            using var content = new StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json");
+            var response = await _api.SendAsync(HttpMethod.Post, endpoint.Path, null, content, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            using var doc = ProviderJson.Parse(response, key, ambiguousOnFailure: true);
+            var data = Record(doc.RootElement);
+            if (ProviderJson.Text(data, "task_id") is not { Length: > 0 } id || !UuidLike().IsMatch(id))
+                throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação não trouxe um task_id utilizável.", ambiguous: true);
+            return new ProviderSubmitResult(true, kind + "~" + id);
+        }
+        catch (CloudProviderException ex)
+        {
+            return RejectOrThrow(ex);
+        }
+    }
+
+    private static async Task<JsonNode> EncodeAsync(AiInputAsset asset, CancellationToken ct)
+    {
+        if (asset.MediaType is not ("image/jpeg" or "image/png"))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio.");
+        if (asset.SizeBytes is <= 0 || asset.SizeBytes > MaxUploadBytes)
+            throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
+        await using var stream = asset.OpenRead();
+        using var memory = new MemoryStream();
+        await stream.CopyToAsync(memory, ct).ConfigureAwait(false);
+        if (memory.Length > MaxUploadBytes) throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo maior que o limite de envio.");
+        return Convert.ToBase64String(memory.GetBuffer(), 0, (int)memory.Length);
+    }
+
+    public override async Task<ProviderJobSnapshot> GetJobAsync(string providerTaskId, CancellationToken cancellationToken)
+    {
+        var key = RequireKey();
+        using var doc = await FetchAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false);
+        var status = ProviderJson.Text(Record(doc.RootElement), "status")!;
+        return status switch
+        {
+            "CREATED" => new ProviderJobSnapshot(AiJobStatus.Queued, null, null, null),
+            "COMPLETED" => new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null),
+            "FAILED" => new ProviderJobSnapshot(AiJobStatus.Failed, null, null, CloudErrorCodes.GenerationFailed),
+            _ => new ProviderJobSnapshot(AiJobStatus.Running, null, null, null), // IN_PROGRESS e qualquer outro: continuar consultando
+        };
+    }
+
+    private async Task<JsonDocument> FetchAsync(string taskId, string key, CancellationToken ct)
+    {
+        var (path, id) = Split(taskId);
+        var response = await _api.SendAsync(HttpMethod.Get, path + "/" + Uri.EscapeDataString(id), null, null, AuthHeaders(key), key, ct).ConfigureAwait(false);
+        var doc = ProviderJson.Parse(response, key, false);
+        var status = ProviderJson.Text(Record(doc.RootElement), "status");
+        if (status is null || !StatusPattern().IsMatch(status))
+        {
+            doc.Dispose();
+            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A consulta da tarefa veio sem um status utilizável.");
+        }
+        return doc;
+    }
+
+    /// <summary>O id da tarefa guarda o tipo e o <c>task_id</c> do provedor (<c>upscaler~uuid</c>), porque o caminho de consulta depende do tipo.</summary>
+    private static (string Path, string Id) Split(string providerTaskId)
+    {
+        var parts = providerTaskId.Split('~');
+        if (parts.Length != 2 || !UuidLike().IsMatch(parts[1]) || Kinds.FirstOrDefault(k => k.Value == parts[0]).Key is not { } path)
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de tarefa inválido.");
+        return (path, parts[1]);
+    }
+
+    private static JsonElement Record(JsonElement root) =>
+        root.TryGetProperty("data", out var d) && d.ValueKind == JsonValueKind.Object ? d : root;
+
+    /// <summary>A API v1 não documenta cancelamento: só o acompanhamento é interrompido.</summary>
+    public override Task<ProviderCancelResult> CancelAsync(string providerTaskId, CancellationToken cancellationToken) =>
+        Task.FromResult(new ProviderCancelResult(false));
+
+    public override async Task<ProviderResult> DownloadResultAsync(string providerTaskId, string destinationDirectory, CancellationToken cancellationToken)
+    {
+        var key = RequireKey();
+        Uri url;
+        using (var doc = await FetchAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false))
+        {
+            var record = Record(doc.RootElement);
+            if (ProviderJson.Text(record, "status") != "COMPLETED") throw new CloudProviderException(CloudErrorCodes.NotReady, "A geração ainda não foi concluída no provedor.");
+            url = record.TryGetProperty("generated", out var g) && g.ValueKind == JsonValueKind.Array
+                ? g.EnumerateArray().Where(o => o.ValueKind == JsonValueKind.String).Select(o => Uri.TryCreate(o.GetString(), UriKind.Absolute, out var u) ? u : null).FirstOrDefault(u => u is not null)
+                    ?? throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "Tarefa concluída sem resultado utilizável.")
+                : throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "Tarefa concluída sem resultado utilizável.");
+        }
+        // Sem credencial: a chave só vai ao host fixo da API. Só a primeira saída é baixada.
+        return await ProviderJson.DownloadAsync(_handler, url, AllowedDownloadHosts, destinationDirectory, "magnific", providerTaskId, _options, MaxResultBytes, cancellationToken).ConfigureAwait(false);
+    }
+
+    [GeneratedRegex(@"^[A-Za-z0-9][A-Za-z0-9-]{7,63}$")]
+    private static partial Regex UuidLike();
+
+    [GeneratedRegex(@"^[A-Z_]{1,32}$")]
+    private static partial Regex StatusPattern();
+
+    public void Dispose() => _api.Dispose();
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 11,
-  "updatedAt": "2026-12-05T00:00:00Z",
+  "version": 12,
+  "updatedAt": "2026-12-07T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
     {
@@ -67,6 +67,21 @@
     {
       "id": "meta",
       "name": "Meta"
+    },
+    {
+      "id": "magnific",
+      "name": "Magnific",
+      "website": "https://www.magnific.com"
+    },
+    {
+      "id": "higgsfield",
+      "name": "Higgsfield",
+      "website": "https://higgsfield.ai"
+    },
+    {
+      "id": "heygen",
+      "name": "HeyGen",
+      "website": "https://www.heygen.com"
     }
   ],
   "providers": [
@@ -122,6 +137,26 @@
       "documentationUrl": "https://elevenlabs.io/docs/api-reference/introduction",
       "privacyUrl": "https://elevenlabs.io/privacy",
       "termsUrl": "https://elevenlabs.io/terms"
+    },
+    {
+      "id": "magnific",
+      "name": "Magnific",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://docs.magnific.com"
+    },
+    {
+      "id": "higgsfield",
+      "name": "Higgsfield",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://docs.higgsfield.ai",
+      "privacyUrl": "https://docs.higgsfield.ai/docs/enterprise/data-retention"
+    },
+    {
+      "id": "heygen",
+      "name": "HeyGen",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://developers.heygen.com",
+      "privacyUrl": "https://www.heygen.com/privacy"
     }
   ],
   "models": [
@@ -715,6 +750,43 @@
         "video"
       ],
       "description": "Vídeo curto (4 a 15 s) a partir de texto ou imagem, com áudio. Versão mais barata do Seedance 2.0."
+    },
+    {
+      "id": "magnific-upscaler-creative",
+      "manufacturerId": "magnific",
+      "name": "Magnific Upscaler Criativo",
+      "categories": [
+        "image"
+      ],
+      "description": "Amplia e refina uma imagem (2x a 16x), acrescentando detalhes."
+    },
+    {
+      "id": "magnific-mystic",
+      "manufacturerId": "magnific",
+      "name": "Magnific Mystic",
+      "categories": [
+        "image"
+      ],
+      "description": "Gera imagens a partir de texto (até 4k)."
+    },
+    {
+      "id": "higgsfield-soul-2",
+      "manufacturerId": "higgsfield",
+      "name": "Higgsfield Soul V2",
+      "version": "2",
+      "categories": [
+        "image"
+      ],
+      "description": "Gera imagens a partir de texto."
+    },
+    {
+      "id": "heygen-avatar-video",
+      "manufacturerId": "heygen",
+      "name": "HeyGen Vídeo com Avatar",
+      "categories": [
+        "video"
+      ],
+      "description": "Vídeo de um avatar falando o texto informado (Avatar IV)."
     }
   ],
   "accesses": [
@@ -2038,6 +2110,58 @@
       "pricingProfileId": "fal-ai-wan-3-0",
       "availability": "underEvaluation",
       "documentationUrl": "https://fal.ai/models/alibaba/wan-3.0/image-to-video/api",
+      "isEnabled": true
+    },
+    {
+      "id": "magnific-upscaler-creative",
+      "modelId": "magnific-upscaler-creative",
+      "providerId": "magnific",
+      "providerModelId": "image-upscaler",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "magnific-upscaler-creative"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/image-upscaler-creative/post-image-upscaler.md",
+      "isEnabled": true
+    },
+    {
+      "id": "magnific-mystic",
+      "modelId": "magnific-mystic",
+      "providerId": "magnific",
+      "providerModelId": "mystic",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "magnific-mystic"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/mystic/post-mystic.md",
+      "isEnabled": true
+    },
+    {
+      "id": "higgsfield-soul-2",
+      "modelId": "higgsfield-soul-2",
+      "providerId": "higgsfield",
+      "providerModelId": "higgsfield-ai/soul/v2/standard",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "higgsfield-soul-2-text-to-image"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.higgsfield.ai/docs/models/soul-2/generate.md",
+      "isEnabled": true
+    },
+    {
+      "id": "heygen-avatar-video",
+      "modelId": "heygen-avatar-video",
+      "providerId": "heygen",
+      "providerModelId": "avatar",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "heygen-avatar-video"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-video.md",
       "isEnabled": true
     }
   ],
@@ -7715,6 +7839,375 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://fal.ai/models/alibaba/wan-3.0/image-to-video/api"
+    },
+    {
+      "id": "magnific-upscaler-creative",
+      "providerId": "magnific",
+      "modelId": "magnific-upscaler-creative",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/v1/ai/image-upscaler",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "crédito",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png"
+          ],
+          "maxItems": 1,
+          "help": "Imagem a ampliar (JPEG ou PNG, até 10 MB). O resultado pode chegar a 25,3 milhões de pixels."
+        },
+        {
+          "name": "scale_factor",
+          "type": "choice",
+          "choices": [
+            "2x",
+            "4x",
+            "8x",
+            "16x"
+          ],
+          "default": "2x",
+          "help": "Quantas vezes ampliar a imagem. Ampliações maiores custam mais."
+        },
+        {
+          "name": "optimized_for",
+          "type": "choice",
+          "choices": [
+            "standard",
+            "soft_portraits",
+            "hard_portraits",
+            "art_n_illustration",
+            "videogame_assets",
+            "nature_n_landscapes",
+            "films_n_photography",
+            "3d_renders",
+            "science_fiction_n_horror"
+          ],
+          "default": "standard",
+          "help": "Tipo de imagem, para o refinamento se adaptar a ela (retratos, ilustrações, paisagens, renders 3D...)."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "help": "Opcional: descreva a imagem para guiar os detalhes acrescentados."
+        },
+        {
+          "name": "creativity",
+          "type": "integer",
+          "min": -10,
+          "max": 10,
+          "help": "O quanto o modelo pode inventar detalhes novos. Valores altos mudam mais a imagem.",
+          "default": "0"
+        },
+        {
+          "name": "hdr",
+          "type": "integer",
+          "min": -10,
+          "max": 10,
+          "help": "Contraste e riqueza de detalhes (aparência de HDR).",
+          "default": "0"
+        },
+        {
+          "name": "resemblance",
+          "type": "integer",
+          "min": -10,
+          "max": 10,
+          "help": "O quanto o resultado se mantém fiel à imagem original.",
+          "default": "0"
+        },
+        {
+          "name": "fractality",
+          "type": "integer",
+          "min": -10,
+          "max": 10,
+          "help": "Quantidade de textura fina por área. Valores altos geram mais padrões.",
+          "default": "0"
+        },
+        {
+          "name": "engine",
+          "type": "choice",
+          "choices": [
+            "automatic",
+            "magnific_illusio",
+            "magnific_sharpy",
+            "magnific_sparkle"
+          ],
+          "default": "automatic",
+          "help": "Motor de processamento do Magnific. \"automatic\" deixa o provedor escolher; os demais mudam o estilo do refinamento."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/image-upscaler-creative/post-image-upscaler.md"
+    },
+    {
+      "id": "magnific-mystic",
+      "providerId": "magnific",
+      "modelId": "magnific-mystic",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/v1/ai/mystic",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "crédito",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "help": "Descreva o que você quer gerar. Quanto mais específico (assunto, cenário, estilo, iluminação), melhor tende a ser o resultado."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1k",
+            "2k",
+            "4k"
+          ],
+          "default": "2k",
+          "help": "Resolução da imagem. Resoluções maiores custam mais."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "square_1_1",
+            "classic_4_3",
+            "traditional_3_4",
+            "widescreen_16_9",
+            "social_story_9_16",
+            "smartphone_horizontal_20_9",
+            "smartphone_vertical_9_20",
+            "standard_3_2",
+            "portrait_2_3",
+            "horizontal_2_1",
+            "vertical_1_2",
+            "social_5_4",
+            "social_post_4_5"
+          ],
+          "default": "square_1_1",
+          "help": "Proporção da imagem (quadrada, horizontal, vertical...)."
+        },
+        {
+          "name": "model",
+          "type": "choice",
+          "choices": [
+            "realism",
+            "fluid",
+            "zen",
+            "flexible",
+            "super_real",
+            "editorial_portraits"
+          ],
+          "default": "realism",
+          "help": "Estilo do modelo: realismo, fluido, zen, flexível, super-real ou retratos editoriais."
+        },
+        {
+          "name": "creative_detailing",
+          "type": "integer",
+          "min": 0,
+          "max": 100,
+          "help": "Nível de detalhes criativos. Valores altos acrescentam mais textura.",
+          "default": "33"
+        },
+        {
+          "name": "engine",
+          "type": "choice",
+          "choices": [
+            "automatic",
+            "magnific_illusio",
+            "magnific_sharpy",
+            "magnific_sparkle"
+          ],
+          "default": "automatic",
+          "help": "Motor de processamento do Magnific. \"automatic\" deixa o provedor escolher; os demais mudam o estilo do refinamento."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/mystic/post-mystic.md"
+    },
+    {
+      "id": "higgsfield-soul-2-text-to-image",
+      "providerId": "higgsfield",
+      "modelId": "higgsfield-soul-2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/higgsfield-ai/soul/v2/standard",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "job",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "help": "Descreva o que você quer gerar. Quanto mais específico (assunto, cenário, estilo, iluminação), melhor tende a ser o resultado."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "1:1",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3"
+          ],
+          "default": "1:1",
+          "help": "Proporção da imagem."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução da imagem. Resolução maior pode custar mais."
+        },
+        {
+          "name": "enhance_prompt",
+          "type": "boolean",
+          "default": "false",
+          "help": "Deixa o provedor melhorar o texto do prompt antes de gerar."
+        },
+        {
+          "name": "batch_size",
+          "type": "choice",
+          "choices": [
+            "1",
+            "4"
+          ],
+          "default": "1",
+          "help": "Quantas imagens gerar de uma vez (1 ou 4). Cada imagem é cobrada; só a primeira é baixada."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 1,
+          "max": 1000000,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado. Em branco, o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.higgsfield.ai/docs/models/soul-2/generate.md"
+    },
+    {
+      "id": "heygen-avatar-video",
+      "providerId": "heygen",
+      "modelId": "heygen-avatar-video",
+      "operation": "createVideo",
+      "httpMethod": "POST",
+      "path": "/v3/videos",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "job",
+      "capabilities": [
+        {
+          "capabilityId": "avatar-generation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "avatar_id",
+          "type": "text",
+          "required": true,
+          "maxLength": 128,
+          "help": "Identificador do avatar (\"look\") na sua conta da HeyGen. Copie-o do painel da HeyGen."
+        },
+        {
+          "name": "script",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "O texto que o avatar vai falar (até 5.000 caracteres)."
+        },
+        {
+          "name": "voice_id",
+          "type": "text",
+          "maxLength": 128,
+          "help": "Identificador da voz na HeyGen. Em branco, usa a voz padrão do avatar."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo. 1080p pode custar mais."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "4:5",
+            "5:4",
+            "1:1"
+          ],
+          "default": "16:9",
+          "help": "Proporção do vídeo (horizontal, vertical, quadrado...)."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-video.md"
     }
   ],
   "pricingProfiles": [

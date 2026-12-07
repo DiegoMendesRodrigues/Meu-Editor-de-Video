@@ -21,7 +21,7 @@ Estado em 05/12/2026, contra os critérios da seção 18 da especificação e o 
 
 ## O que ainda depende de você (não é código)
 
-1. **Contas de teste** de cada provedor que você quiser habilitar (Kie.ai, OpenAI ou Anthropic, fal.ai, Runware, WaveSpeedAI, ElevenLabs): validar cada endpoint (ver "Validar um acesso" em [NUVEM_ADAPTADORES.md](NUVEM_ADAPTADORES.md)), conferir os hosts de download e os preços, e só então preencher `validatedAt`.
+1. **Contas de teste** de cada provedor que você quiser habilitar (Kie.ai, OpenAI ou Anthropic, fal.ai, Runware, WaveSpeedAI, ElevenLabs, Magnific, Higgsfield, HeyGen): validar cada endpoint (ver "Validar um acesso" em [NUVEM_ADAPTADORES.md](NUVEM_ADAPTADORES.md)), conferir os hosts de download e os preços, e só então preencher `validatedAt`.
 2. **Revisão de termos, privacidade e licenças** de cada provedor antes de disponibilizar cada integração (plano, fase 8). O aplicativo mostra "desconhecido" para o que não sabe, mas o texto de retenção de cada provedor ainda precisa ser conferido por uma pessoa.
 3. **Revisão das traduções** da Central de IA e dos manuais por falantes nativos.
 4. **Rodar o CI Linux** (push) e, numa distribuição real, testar o cofre (com e sem Secret Service), a instalação e a Central de IA.
