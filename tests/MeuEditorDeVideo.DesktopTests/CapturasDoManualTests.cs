@@ -326,7 +326,7 @@ public class CapturasDoManualTests
         Dispatcher.UIThread.RunJobs();
         try
         {
-            fx.Editor.Preview!.Image = new DisplayFrame(TimelineFixture.Gradient(1280, 720, 0));
+            fx.Editor.Preview!.Image = new DisplayFrame(QuadroDoVideoDeExemplo());
             Dispatcher.UIThread.RunJobs();
             Salvar(window, saida, "ia-remota-editor");
         }
@@ -335,6 +335,15 @@ public class CapturasDoManualTests
             window.Close();
             vm.Dispose();
         }
+    }
+
+    /// <summary>Quadro do vídeo de exemplo gerado pela IA remota (duas pessoas andando na praia), para o monitor do editor.</summary>
+    private static BgraImage QuadroDoVideoDeExemplo()
+    {
+        var arquivo = Path.Combine(Repo(), "website", "assets", "ia-remota", "exemplo-video-ia.jpg");
+        using var origem = SKBitmap.Decode(arquivo) ?? throw new FileNotFoundException("Falta o quadro do vídeo de exemplo.", arquivo);
+        using var bgra = origem.Copy(SKColorType.Bgra8888);
+        return new BgraImage(bgra.Width, bgra.Height, bgra.GetPixelSpan().ToArray());
     }
 
     /// <summary>Tarefas e arquivos reais (vídeo e imagem de exemplo), uma tarefa em andamento, uma com falha e consumo de exemplo.</summary>
