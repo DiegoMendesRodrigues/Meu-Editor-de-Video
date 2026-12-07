@@ -225,7 +225,11 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
     public partial string Summary { get; set; } = "";
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CloudTitle))]
     public partial bool CloudEnabled { get; set; }
+
+    /// <summary>Título do cartão da nuvem: acompanha o estado (a nuvem vem desligada, mas o usuário pode ligá-la).</summary>
+    public string CloudTitle => CloudEnabled ? "Nuvem ligada" : "Nuvem desligada";
 
     public override void Refresh()
     {

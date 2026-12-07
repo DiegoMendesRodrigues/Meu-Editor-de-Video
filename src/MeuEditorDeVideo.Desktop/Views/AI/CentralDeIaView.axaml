@@ -136,7 +136,7 @@
                     </Border>
                     <Border Classes="ia-card">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Nuvem desligada por padrão" Classes="ia-title" />
+                            <TextBlock Text="{Binding CloudTitle}" Classes="ia-title" />
                             <TextBlock Text="{Binding Summary}" Classes="ia-wrap med-muted" />
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <Button Content="Ligar ou desligar a nuvem" Command="{Binding ToggleCloudCommand}" Classes="med-accent" Padding="12,4"
