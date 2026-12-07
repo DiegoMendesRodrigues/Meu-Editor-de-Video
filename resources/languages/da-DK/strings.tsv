@@ -3628,3 +3628,59 @@ facd3cce	Miniature af resultatet
 d3b51748	egen API
 42a3eeda	 (egen API)
 2b3c2a78	Magnific
+187ed503	1000 tegn
+2ca4f2a7	1 mio. tokens (input)
+04ff5bb7	1 mio. tokens (input, billede)
+57c225f6	1 mio. tokens (input, tekst)
+be02ff88	1 mio. tokens (billede, input)
+c713c032	1 mio. tokens (billede, output)
+9c385a2c	1 mio. tokens (output)
+e4233ccb	1 mio. tokens (output, billede)
+ddd4b990	1 mio. tokens (tekst, input)
+0566fddb	5 sekunders video
+fafeeb7c	tillæg pr. sekund med HDR (1080p)
+3f9b547e	tillæg pr. sekund med HDR (4K)
+396739f3	kredit
+3f6af9b5	time lyd
+a2cd1238	billede 1.5K
+6a463989	billede 1024x1024, 4 trin
+8b95ecd6	billede 1K
+57d5e14a	billede 2K
+96a8b25f	billede 4K
+7a9794bd	billede 768x768
+48aa6560	billede 8K
+ea24ccd2	billede (over 1536x1536 op til 2048x2048)
+35cdbd8a	billede (op til 1536x1536)
+83cb1bf0	megapixel (1 MP = 1024x1024)
+7b8cb0c9	megapixel (rundet op)
+06bb9d40	megapixel (output)
+20926be6	million tokens (billede, cachet input)
+71fad53e	million tokens (billede, input)
+3251ec34	million tokens (billede, output)
+b33625f4	million tokens (tekst, cachet input)
+3329f837	million tokens (tekst, input)
+5f2dbe4a	million tokens (tekst, output)
+31ae9381	million tokens (tekst/ræsonnement, input)
+8ea36bfb	million tokens (tekst/ræsonnement, output)
+f9f6af73	sekund video
+13070fad	sekund video 1080p
+574415a2	sekund video 1080p (med lyd)
+aa7c2fea	sekund video 1080p (uden lyd)
+a90604cf	sekund video 1440p
+f7a22e2f	sekund video 2160p (4K)
+8e7e13ca	sekund video 2K
+3e729c7b	sekund video 2K (1440p)
+10e3c7c9	sekund video 360p
+1dcae22d	sekund video 360p (med lyd)
+a9e96c1a	sekund video 360p (uden lyd)
+f99aca36	sekund video 480p
+0b81c48d	sekund video 4K
+ca28e7ea	sekund video 4k
+83c3a3aa	sekund video 540p (med lyd)
+38671d95	sekund video 540p (uden lyd)
+3c592913	sekund video 720p
+31b8a9ab	sekund video 720p (med lyd)
+8d27cd77	sekund video 720p (uden lyd)
+ae2282de	sekund video 768p
+dd361152	sekund video (genereret, med naturlig lyd)
+fac26b48	sekund video (genereret, uden lyd)

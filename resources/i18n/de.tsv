@@ -3321,3 +3321,59 @@ facd3cce	Miniatur des Ergebnisses
 7e6defa5	{0} / {1} (Limit {2})
 5f685f8f	{0} / {1} (kein Monatslimit)
 d3b51748	eigene API
+187ed503	1000 Zeichen
+2ca4f2a7	1 Mio. Token (Eingabe)
+04ff5bb7	1 Mio. Token (Eingabe, Bild)
+57c225f6	1 Mio. Token (Eingabe, Text)
+be02ff88	1 Mio. Token (Bild, Eingabe)
+c713c032	1 Mio. Token (Bild, Ausgabe)
+9c385a2c	1 Mio. Token (Ausgabe)
+e4233ccb	1 Mio. Token (Ausgabe, Bild)
+ddd4b990	1 Mio. Token (Text, Eingabe)
+0566fddb	5 Sekunden Video
+fafeeb7c	Aufpreis pro Sekunde mit HDR (1080p)
+3f9b547e	Aufpreis pro Sekunde mit HDR (4K)
+396739f3	Credit
+3f6af9b5	Stunde Audio
+a2cd1238	Bild 1.5K
+6a463989	Bild 1024x1024, 4 Schritte
+8b95ecd6	Bild 1K
+57d5e14a	Bild 2K
+96a8b25f	Bild 4K
+7a9794bd	Bild 768x768
+48aa6560	Bild 8K
+ea24ccd2	Bild (über 1536x1536 bis 2048x2048)
+35cdbd8a	Bild (bis 1536x1536)
+83cb1bf0	Megapixel (1 MP = 1024x1024)
+7b8cb0c9	Megapixel (aufgerundet)
+06bb9d40	Megapixel (Ausgabe)
+20926be6	Million Token (Bild, Eingabe aus dem Cache)
+71fad53e	Million Token (Bild, Eingabe)
+3251ec34	Million Token (Bild, Ausgabe)
+b33625f4	Million Token (Text, Eingabe aus dem Cache)
+3329f837	Million Token (Text, Eingabe)
+5f2dbe4a	Million Token (Text, Ausgabe)
+31ae9381	Million Token (Text/Reasoning, Eingabe)
+8ea36bfb	Million Token (Text/Reasoning, Ausgabe)
+f9f6af73	Sekunde Video
+13070fad	Sekunde Video 1080p
+574415a2	Sekunde Video 1080p (mit Audio)
+aa7c2fea	Sekunde Video 1080p (ohne Audio)
+a90604cf	Sekunde Video 1440p
+f7a22e2f	Sekunde Video 2160p (4K)
+8e7e13ca	Sekunde Video 2K
+3e729c7b	Sekunde Video 2K (1440p)
+10e3c7c9	Sekunde Video 360p
+1dcae22d	Sekunde Video 360p (mit Audio)
+a9e96c1a	Sekunde Video 360p (ohne Audio)
+f99aca36	Sekunde Video 480p
+0b81c48d	Sekunde Video 4K
+ca28e7ea	Sekunde Video 4k
+83c3a3aa	Sekunde Video 540p (mit Audio)
+38671d95	Sekunde Video 540p (ohne Audio)
+3c592913	Sekunde Video 720p
+31b8a9ab	Sekunde Video 720p (mit Audio)
+8d27cd77	Sekunde Video 720p (ohne Audio)
+ae2282de	Sekunde Video 768p
+dd361152	Sekunde Video (erzeugt, mit nativem Audio)
+fac26b48	Sekunde Video (erzeugt, ohne Audio)

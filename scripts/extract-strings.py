@@ -352,6 +352,11 @@ def main():
     catalog = json.load(open(os.path.join(ROOT, 'resources', 'ai-models', 'modelos.json'), encoding='utf-8-sig'))
     for m in (catalog if isinstance(catalog, list) else next(v for v in catalog.values() if isinstance(v, list))):
         keys.update([m['name'], m['source'], m['purpose'], *m['features']])
+    # Central de IA: as unidades de cobrança do catálogo de nuvem (texto livre em português) são traduzidas na tela de preços.
+    nuvem = json.load(open(os.path.join(ROOT, 'src', 'MeuEditorDeVideo.CloudAIEngine', 'Catalog', 'catalogo-base.json'), encoding='utf-8-sig'))
+    for perfil in nuvem['pricingProfiles']:
+        for metrica in perfil['metrics']:
+            keys.add(metrica['unit'])
     # O copyright vem do atributo do assembly.
     keys.update(re.findall(r'<Copyright>([^<]+)</Copyright>', open(os.path.join(ROOT, 'Directory.Build.props'), encoding='utf-8-sig').read()))
     # Textos curtos ou montados em código que a extração não reconhece sozinha.

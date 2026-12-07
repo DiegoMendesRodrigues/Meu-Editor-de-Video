@@ -3628,3 +3628,59 @@ facd3cce	Thumbnail ng resulta
 d3b51748	sariling API
 42a3eeda	 (sariling API)
 2b3c2a78	Magnific
+187ed503	1000 karakter
+2ca4f2a7	1M token (input)
+04ff5bb7	1M token (input, larawan)
+57c225f6	1M token (input, teksto)
+be02ff88	1M token (larawan, input)
+c713c032	1M token (larawan, output)
+9c385a2c	1M token (output)
+e4233ccb	1M token (output, larawan)
+ddd4b990	1M token (teksto, input)
+0566fddb	5 segundo ng video
+fafeeb7c	dagdag kada segundo na may HDR (1080p)
+3f9b547e	dagdag kada segundo na may HDR (4K)
+396739f3	kredito
+3f6af9b5	oras ng audio
+a2cd1238	larawan 1.5K
+6a463989	larawan 1024x1024, 4 na hakbang
+8b95ecd6	larawan 1K
+57d5e14a	larawan 2K
+96a8b25f	larawan 4K
+7a9794bd	larawan 768x768
+48aa6560	larawan 8K
+ea24ccd2	larawan (higit sa 1536x1536 hanggang 2048x2048)
+35cdbd8a	larawan (hanggang 1536x1536)
+83cb1bf0	megapixel (1 MP = 1024x1024)
+7b8cb0c9	megapixel (ni-round pataas)
+06bb9d40	megapixel (output)
+20926be6	milyong token (larawan, naka-cache na input)
+71fad53e	milyong token (larawan, input)
+3251ec34	milyong token (larawan, output)
+b33625f4	milyong token (teksto, naka-cache na input)
+3329f837	milyong token (teksto, input)
+5f2dbe4a	milyong token (teksto, output)
+31ae9381	milyong token (teksto/pangangatwiran, input)
+8ea36bfb	milyong token (teksto/pangangatwiran, output)
+f9f6af73	segundo ng video
+13070fad	segundo ng video 1080p
+574415a2	segundo ng video 1080p (may audio)
+aa7c2fea	segundo ng video 1080p (walang audio)
+a90604cf	segundo ng video 1440p
+f7a22e2f	segundo ng video 2160p (4K)
+8e7e13ca	segundo ng video 2K
+3e729c7b	segundo ng video 2K (1440p)
+10e3c7c9	segundo ng video 360p
+1dcae22d	segundo ng video 360p (may audio)
+a9e96c1a	segundo ng video 360p (walang audio)
+f99aca36	segundo ng video 480p
+0b81c48d	segundo ng video 4K
+ca28e7ea	segundo ng video 4k
+83c3a3aa	segundo ng video 540p (may audio)
+38671d95	segundo ng video 540p (walang audio)
+3c592913	segundo ng video 720p
+31b8a9ab	segundo ng video 720p (may audio)
+8d27cd77	segundo ng video 720p (walang audio)
+ae2282de	segundo ng video 768p
+dd361152	segundo ng video (nabuo, may native na audio)
+fac26b48	segundo ng video (nabuo, walang audio)

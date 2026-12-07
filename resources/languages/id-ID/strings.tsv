@@ -3628,3 +3628,59 @@ facd3cce	Gambar mini hasil
 d3b51748	API sendiri
 42a3eeda	 (API sendiri)
 2b3c2a78	Magnific
+187ed503	1000 karakter
+2ca4f2a7	1 juta token (input)
+04ff5bb7	1 juta token (input, gambar)
+57c225f6	1 juta token (input, teks)
+be02ff88	1 juta token (gambar, input)
+c713c032	1 juta token (gambar, output)
+9c385a2c	1 juta token (output)
+e4233ccb	1 juta token (output, gambar)
+ddd4b990	1 juta token (teks, input)
+0566fddb	5 detik video
+fafeeb7c	tambahan per detik dengan HDR (1080p)
+3f9b547e	tambahan per detik dengan HDR (4K)
+396739f3	kredit
+3f6af9b5	jam audio
+a2cd1238	gambar 1.5K
+6a463989	gambar 1024x1024, 4 langkah
+8b95ecd6	gambar 1K
+57d5e14a	gambar 2K
+96a8b25f	gambar 4K
+7a9794bd	gambar 768x768
+48aa6560	gambar 8K
+ea24ccd2	gambar (di atas 1536x1536 hingga 2048x2048)
+35cdbd8a	gambar (hingga 1536x1536)
+83cb1bf0	megapiksel (1 MP = 1024x1024)
+7b8cb0c9	megapiksel (dibulatkan ke atas)
+06bb9d40	megapiksel (output)
+20926be6	juta token (gambar, input cache)
+71fad53e	juta token (gambar, input)
+3251ec34	juta token (gambar, output)
+b33625f4	juta token (teks, input cache)
+3329f837	juta token (teks, input)
+5f2dbe4a	juta token (teks, output)
+31ae9381	juta token (teks/penalaran, input)
+8ea36bfb	juta token (teks/penalaran, output)
+f9f6af73	detik video
+13070fad	detik video 1080p
+574415a2	detik video 1080p (dengan audio)
+aa7c2fea	detik video 1080p (tanpa audio)
+a90604cf	detik video 1440p
+f7a22e2f	detik video 2160p (4K)
+8e7e13ca	detik video 2K
+3e729c7b	detik video 2K (1440p)
+10e3c7c9	detik video 360p
+1dcae22d	detik video 360p (dengan audio)
+a9e96c1a	detik video 360p (tanpa audio)
+f99aca36	detik video 480p
+0b81c48d	detik video 4K
+ca28e7ea	detik video 4k
+83c3a3aa	detik video 540p (dengan audio)
+38671d95	detik video 540p (tanpa audio)
+3c592913	detik video 720p
+31b8a9ab	detik video 720p (dengan audio)
+8d27cd77	detik video 720p (tanpa audio)
+ae2282de	detik video 768p
+dd361152	detik video (dihasilkan, dengan audio asli)
+fac26b48	detik video (dihasilkan, tanpa audio)

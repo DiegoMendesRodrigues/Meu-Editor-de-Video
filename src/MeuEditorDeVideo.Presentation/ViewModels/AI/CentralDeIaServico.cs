@@ -989,7 +989,7 @@ public static class CentralDeIaTexto
         "1k-tokens" => Translator.T("mil tokens"),
         "1k-characters" => Translator.T("mil caracteres"),
         "job" => Translator.T("tarefa"),
-        _ => unit,
+        _ => Translator.T(unit), // texto livre do catálogo (por exemplo "segundo de vídeo 720p"): as traduções vêm de resources/i18n
     };
 
     public static string Availability(CloudAvailability a) => a switch

@@ -3307,3 +3307,59 @@ facd3cce	Result thumbnail
 7e6defa5	{0} / {1} (limit {2})
 5f685f8f	{0} / {1} (no monthly limit)
 d3b51748	own API
+187ed503	1000 characters
+2ca4f2a7	1M tokens (input)
+04ff5bb7	1M tokens (input, image)
+57c225f6	1M tokens (input, text)
+be02ff88	1M tokens (image, input)
+c713c032	1M tokens (image, output)
+9c385a2c	1M tokens (output)
+e4233ccb	1M tokens (output, image)
+ddd4b990	1M tokens (text, input)
+0566fddb	5 seconds of video
+fafeeb7c	extra per second with HDR (1080p)
+3f9b547e	extra per second with HDR (4K)
+396739f3	credit
+3f6af9b5	hour of audio
+a2cd1238	image 1.5K
+6a463989	image 1024x1024, 4 steps
+8b95ecd6	image 1K
+57d5e14a	image 2K
+96a8b25f	image 4K
+7a9794bd	image 768x768
+48aa6560	image 8K
+ea24ccd2	image (above 1536x1536 up to 2048x2048)
+35cdbd8a	image (up to 1536x1536)
+83cb1bf0	megapixel (1 MP = 1024x1024)
+7b8cb0c9	megapixel (rounded up)
+06bb9d40	megapixel (output)
+20926be6	million tokens (image, cached input)
+71fad53e	million tokens (image, input)
+3251ec34	million tokens (image, output)
+b33625f4	million tokens (text, cached input)
+3329f837	million tokens (text, input)
+5f2dbe4a	million tokens (text, output)
+31ae9381	million tokens (text/reasoning, input)
+8ea36bfb	million tokens (text/reasoning, output)
+f9f6af73	second of video
+13070fad	second of video 1080p
+574415a2	second of video 1080p (with audio)
+aa7c2fea	second of video 1080p (without audio)
+a90604cf	second of video 1440p
+f7a22e2f	second of video 2160p (4K)
+8e7e13ca	second of video 2K
+3e729c7b	second of video 2K (1440p)
+10e3c7c9	second of video 360p
+1dcae22d	second of video 360p (with audio)
+a9e96c1a	second of video 360p (without audio)
+f99aca36	second of video 480p
+0b81c48d	second of video 4K
+ca28e7ea	second of video 4k
+83c3a3aa	second of video 540p (with audio)
+38671d95	second of video 540p (without audio)
+3c592913	second of video 720p
+31b8a9ab	second of video 720p (with audio)
+8d27cd77	second of video 720p (without audio)
+ae2282de	second of video 768p
+dd361152	second of video (generated, with native audio)
+fac26b48	second of video (generated, without audio)

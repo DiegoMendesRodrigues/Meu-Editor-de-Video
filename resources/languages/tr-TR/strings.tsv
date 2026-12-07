@@ -3628,3 +3628,59 @@ facd3cce	Sonuç küçük resmi
 d3b51748	kendi API'si
 42a3eeda	 (kendi API'si)
 2b3c2a78	Magnific
+187ed503	1000 karakter
+2ca4f2a7	1 Mn token (girdi)
+04ff5bb7	1 Mn token (girdi, görsel)
+57c225f6	1 Mn token (girdi, metin)
+be02ff88	1 Mn token (görsel, girdi)
+c713c032	1 Mn token (görsel, çıktı)
+9c385a2c	1 Mn token (çıktı)
+e4233ccb	1 Mn token (çıktı, görsel)
+ddd4b990	1 Mn token (metin, girdi)
+0566fddb	5 saniye video
+fafeeb7c	HDR ile saniye başına ek (1080p)
+3f9b547e	HDR ile saniye başına ek (4K)
+396739f3	kredi
+3f6af9b5	saat ses
+a2cd1238	görsel 1.5K
+6a463989	görsel 1024x1024, 4 adım
+8b95ecd6	görsel 1K
+57d5e14a	görsel 2K
+96a8b25f	görsel 4K
+7a9794bd	görsel 768x768
+48aa6560	görsel 8K
+ea24ccd2	görsel (üzeri 1536x1536 en çok 2048x2048)
+35cdbd8a	görsel (en çok 1536x1536)
+83cb1bf0	megapiksel (1 MP = 1024x1024)
+7b8cb0c9	megapiksel (yukarı yuvarlanmış)
+06bb9d40	megapiksel (çıktı)
+20926be6	milyon token (görsel, önbellekli girdi)
+71fad53e	milyon token (görsel, girdi)
+3251ec34	milyon token (görsel, çıktı)
+b33625f4	milyon token (metin, önbellekli girdi)
+3329f837	milyon token (metin, girdi)
+5f2dbe4a	milyon token (metin, çıktı)
+31ae9381	milyon token (metin/muhakeme, girdi)
+8ea36bfb	milyon token (metin/muhakeme, çıktı)
+f9f6af73	saniye video
+13070fad	saniye video 1080p
+574415a2	saniye video 1080p (sesli)
+aa7c2fea	saniye video 1080p (sessiz)
+a90604cf	saniye video 1440p
+f7a22e2f	saniye video 2160p (4K)
+8e7e13ca	saniye video 2K
+3e729c7b	saniye video 2K (1440p)
+10e3c7c9	saniye video 360p
+1dcae22d	saniye video 360p (sesli)
+a9e96c1a	saniye video 360p (sessiz)
+f99aca36	saniye video 480p
+0b81c48d	saniye video 4K
+ca28e7ea	saniye video 4k
+83c3a3aa	saniye video 540p (sesli)
+38671d95	saniye video 540p (sessiz)
+3c592913	saniye video 720p
+31b8a9ab	saniye video 720p (sesli)
+8d27cd77	saniye video 720p (sessiz)
+ae2282de	saniye video 768p
+dd361152	saniye video (üretilmiş, yerel sesli)
+fac26b48	saniye video (üretilmiş, sessiz)

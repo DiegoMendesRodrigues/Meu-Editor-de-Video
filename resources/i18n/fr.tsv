@@ -3308,3 +3308,59 @@ facd3cce	Miniature du résultat
 7e6defa5	{0} / {1} (limite {2})
 5f685f8f	{0} / {1} (sans limite mensuelle)
 d3b51748	API propre
+187ed503	1000 caractères
+2ca4f2a7	1 M de jetons (entrée)
+04ff5bb7	1 M de jetons (entrée, image)
+57c225f6	1 M de jetons (entrée, texte)
+be02ff88	1 M de jetons (image, entrée)
+c713c032	1 M de jetons (image, sortie)
+9c385a2c	1 M de jetons (sortie)
+e4233ccb	1 M de jetons (sortie, image)
+ddd4b990	1 M de jetons (texte, entrée)
+0566fddb	5 secondes de vidéo
+fafeeb7c	supplément par seconde avec HDR (1080p)
+3f9b547e	supplément par seconde avec HDR (4K)
+396739f3	crédit
+3f6af9b5	heure d’audio
+a2cd1238	image 1.5K
+6a463989	image 1024x1024, 4 étapes
+8b95ecd6	image 1K
+57d5e14a	image 2K
+96a8b25f	image 4K
+7a9794bd	image 768x768
+48aa6560	image 8K
+ea24ccd2	image (au-delà de 1536x1536 jusqu’à 2048x2048)
+35cdbd8a	image (jusqu’à 1536x1536)
+83cb1bf0	mégapixel (1 MP = 1024x1024)
+7b8cb0c9	mégapixel (arrondi au supérieur)
+06bb9d40	mégapixel (sortie)
+20926be6	million de jetons (image, entrée en cache)
+71fad53e	million de jetons (image, entrée)
+3251ec34	million de jetons (image, sortie)
+b33625f4	million de jetons (texte, entrée en cache)
+3329f837	million de jetons (texte, entrée)
+5f2dbe4a	million de jetons (texte, sortie)
+31ae9381	million de jetons (texte/raisonnement, entrée)
+8ea36bfb	million de jetons (texte/raisonnement, sortie)
+f9f6af73	seconde de vidéo
+13070fad	seconde de vidéo 1080p
+574415a2	seconde de vidéo 1080p (avec audio)
+aa7c2fea	seconde de vidéo 1080p (sans audio)
+a90604cf	seconde de vidéo 1440p
+f7a22e2f	seconde de vidéo 2160p (4K)
+8e7e13ca	seconde de vidéo 2K
+3e729c7b	seconde de vidéo 2K (1440p)
+10e3c7c9	seconde de vidéo 360p
+1dcae22d	seconde de vidéo 360p (avec audio)
+a9e96c1a	seconde de vidéo 360p (sans audio)
+f99aca36	seconde de vidéo 480p
+0b81c48d	seconde de vidéo 4K
+ca28e7ea	seconde de vidéo 4k
+83c3a3aa	seconde de vidéo 540p (avec audio)
+38671d95	seconde de vidéo 540p (sans audio)
+3c592913	seconde de vidéo 720p
+31b8a9ab	seconde de vidéo 720p (avec audio)
+8d27cd77	seconde de vidéo 720p (sans audio)
+ae2282de	seconde de vidéo 768p
+dd361152	seconde de vidéo (généré, avec audio natif)
+fac26b48	seconde de vidéo (généré, sans audio)

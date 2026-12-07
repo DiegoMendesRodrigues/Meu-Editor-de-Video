@@ -3628,3 +3628,59 @@ facd3cce	Miniatuur van het resultaat
 d3b51748	eigen API
 42a3eeda	 (eigen API)
 2b3c2a78	Magnific
+187ed503	1000 tekens
+2ca4f2a7	1 mln. tokens (invoer)
+04ff5bb7	1 mln. tokens (invoer, afbeelding)
+57c225f6	1 mln. tokens (invoer, tekst)
+be02ff88	1 mln. tokens (afbeelding, invoer)
+c713c032	1 mln. tokens (afbeelding, uitvoer)
+9c385a2c	1 mln. tokens (uitvoer)
+e4233ccb	1 mln. tokens (uitvoer, afbeelding)
+ddd4b990	1 mln. tokens (tekst, invoer)
+0566fddb	5 seconden video
+fafeeb7c	toeslag per seconde met HDR (1080p)
+3f9b547e	toeslag per seconde met HDR (4K)
+396739f3	krediet
+3f6af9b5	uur audio
+a2cd1238	afbeelding 1.5K
+6a463989	afbeelding 1024x1024, 4 stappen
+8b95ecd6	afbeelding 1K
+57d5e14a	afbeelding 2K
+96a8b25f	afbeelding 4K
+7a9794bd	afbeelding 768x768
+48aa6560	afbeelding 8K
+ea24ccd2	afbeelding (boven 1536x1536 tot 2048x2048)
+35cdbd8a	afbeelding (tot 1536x1536)
+83cb1bf0	megapixel (1 MP = 1024x1024)
+7b8cb0c9	megapixel (naar boven afgerond)
+06bb9d40	megapixel (uitvoer)
+20926be6	miljoen tokens (afbeelding, invoer uit cache)
+71fad53e	miljoen tokens (afbeelding, invoer)
+3251ec34	miljoen tokens (afbeelding, uitvoer)
+b33625f4	miljoen tokens (tekst, invoer uit cache)
+3329f837	miljoen tokens (tekst, invoer)
+5f2dbe4a	miljoen tokens (tekst, uitvoer)
+31ae9381	miljoen tokens (tekst/redenering, invoer)
+8ea36bfb	miljoen tokens (tekst/redenering, uitvoer)
+f9f6af73	seconde video
+13070fad	seconde video 1080p
+574415a2	seconde video 1080p (met audio)
+aa7c2fea	seconde video 1080p (zonder audio)
+a90604cf	seconde video 1440p
+f7a22e2f	seconde video 2160p (4K)
+8e7e13ca	seconde video 2K
+3e729c7b	seconde video 2K (1440p)
+10e3c7c9	seconde video 360p
+1dcae22d	seconde video 360p (met audio)
+a9e96c1a	seconde video 360p (zonder audio)
+f99aca36	seconde video 480p
+0b81c48d	seconde video 4K
+ca28e7ea	seconde video 4k
+83c3a3aa	seconde video 540p (met audio)
+38671d95	seconde video 540p (zonder audio)
+3c592913	seconde video 720p
+31b8a9ab	seconde video 720p (met audio)
+8d27cd77	seconde video 720p (zonder audio)
+ae2282de	seconde video 768p
+dd361152	seconde video (gegenereerd, met native audio)
+fac26b48	seconde video (gegenereerd, zonder audio)
