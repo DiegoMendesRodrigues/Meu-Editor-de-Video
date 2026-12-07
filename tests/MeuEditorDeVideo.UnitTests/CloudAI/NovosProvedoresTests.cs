@@ -141,6 +141,61 @@ public sealed class NovosProvedoresTests : IDisposable
         Assert.Empty(none.Requests);
     }
 
+    [Theory]
+    [InlineData(200, ProviderConnectionStatus.Connected)]
+    [InlineData(401, ProviderConnectionStatus.InvalidCredential)]
+    public async Task Magnific_teste_de_conexao_usa_a_listagem_documentada_do_upscaler(int status, ProviderConnectionStatus expected)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(status, """{"data":[]}"""));
+        var connection = await Magnific(handler).ValidateConnectionAsync(default);
+        Assert.Equal(expected, connection.Status);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("/v1/ai/image-upscaler", req.Uri.AbsolutePath);
+        Assert.Equal("mg-SEGREDO-1", req.Header("x-magnific-api-key"));
+    }
+
+    [Fact]
+    public async Task Magnific_mystic_fluid_so_aceita_as_cinco_proporcoes_documentadas()
+    {
+        var ok = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{Uuid}}}","status":"CREATED","generated":[]}}"""));
+        Assert.True((await Magnific(ok).SubmitAsync(Request("magnific", "magnific-mystic", "mystic", "text-to-image",
+            new() { ["prompt"] = "farol", ["model"] = "fluid", ["aspect_ratio"] = "widescreen_16_9" }), default)).Accepted);
+
+        var refused = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
+        var result = await Magnific(refused).SubmitAsync(Request("magnific", "magnific-mystic", "mystic", "text-to-image",
+            new() { ["prompt"] = "farol", ["model"] = "fluid", ["aspect_ratio"] = "horizontal_2_1" }), default);
+        Assert.False(result.Accepted);
+        Assert.Equal(CloudErrorCodes.InvalidParameters, result.SafeErrorCode);
+        Assert.Empty(refused.Requests); // nada sai do aplicativo
+
+        var other = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{Uuid}}}","status":"CREATED","generated":[]}}"""));
+        Assert.True((await Magnific(other).SubmitAsync(Request("magnific", "magnific-mystic", "mystic", "text-to-image",
+            new() { ["prompt"] = "farol", ["model"] = "realism", ["aspect_ratio"] = "horizontal_2_1" }), default)).Accepted);
+    }
+
+    [Fact]
+    public async Task Magnific_tarefa_com_falha_e_resultado_vazio_nao_geram_download()
+    {
+        var failed = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{Uuid}}}","status":"FAILED","generated":[]}}"""));
+        var snapshot = await Magnific(failed).GetJobAsync("mystic~" + Uuid, default);
+        Assert.Equal(AiJobStatus.Failed, snapshot.Status);
+        Assert.Equal(CloudErrorCodes.GenerationFailed, snapshot.SafeErrorCode);
+
+        var empty = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{Uuid}}}","status":"COMPLETED","generated":[]}}"""));
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => Magnific(empty).DownloadResultAsync("mystic~" + Uuid, _paths.Root, default));
+        Assert.Equal(CloudErrorCodes.UnexpectedSchema, ex.Code);
+    }
+
+    [Theory]
+    [InlineData(403, CloudErrorCodes.Forbidden)]
+    [InlineData(429, CloudErrorCodes.RateLimited)]
+    public async Task Magnific_403_e_429_na_consulta_viram_o_codigo_proprio(int status, string code)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(status, """{"message":"negado"}"""));
+        var ex = await Assert.ThrowsAsync<CloudProviderException>(() => Magnific(handler).GetJobAsync("mystic~" + Uuid, default));
+        Assert.Equal(code, ex.Code);
+    }
+
     // ---- HeyGen --------------------------------------------------------------------------------------------------------
 
     [Fact]

@@ -2100,7 +2100,7 @@
         "magnific-upscaler-creative"
       ],
       "availability": "underEvaluation",
-      "documentationUrl": "https://docs.magnific.com/image-upscaler-creative/post-image-upscaler.md",
+      "documentationUrl": "https://docs.magnific.com/api-reference/image-upscaler-creative/post-image-upscaler",
       "isEnabled": true
     },
     {
@@ -2113,7 +2113,7 @@
         "magnific-mystic"
       ],
       "availability": "underEvaluation",
-      "documentationUrl": "https://docs.magnific.com/mystic/post-mystic.md",
+      "documentationUrl": "https://docs.magnific.com/api-reference/mystic/post-mystic",
       "isEnabled": true
     },
     {
@@ -7922,7 +7922,7 @@
       ],
       "validatedAt": null,
       "status": "underEvaluation",
-      "documentationUrl": "https://docs.magnific.com/image-upscaler-creative/post-image-upscaler.md"
+      "documentationUrl": "https://docs.magnific.com/api-reference/image-upscaler-creative/post-image-upscaler"
     },
     {
       "id": "magnific-mystic",
@@ -8021,7 +8021,7 @@
       ],
       "validatedAt": null,
       "status": "underEvaluation",
-      "documentationUrl": "https://docs.magnific.com/mystic/post-mystic.md"
+      "documentationUrl": "https://docs.magnific.com/api-reference/mystic/post-mystic"
     },
     {
       "id": "heygen-avatar-video",

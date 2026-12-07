@@ -11,17 +11,20 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 
 /// <summary>
 /// Adaptador do Magnific (antes Freepik API; imagem, tarefa assíncrona). FONTES (documentação oficial, consultada em 07/12/2026):
-/// https://docs.magnific.com/authentication.md, /errors.md, /ratelimits.md, /webhooks.md, /llms.txt (índice) e as páginas
-/// /image-upscaler-creative/post-image-upscaler.md e /mystic/post-mystic.md. Fatos usados: API v1 em <c>api.magnific.com</c> com o
+/// https://docs.magnific.com/authentication, /ratelimits, /webhooks, /pricing, /llms.txt (índice) e as páginas
+/// /api-reference/image-upscaler-creative/{post-image-upscaler,get-image-upscaler} e /api-reference/mystic/{post-mystic,get-mystic-task}
+/// (as páginas de erros citadas antes não constam do índice). Fatos usados: API v1 em <c>api.magnific.com</c> com o
 /// cabeçalho <c>x-magnific-api-key</c>; criar <c>POST /v1/ai/image-upscaler</c> (Upscaler Criativo) ou <c>POST /v1/ai/mystic</c> com
 /// JSON → <c>{data:{task_id, status, generated:[]}}</c>; consultar <c>GET {caminho}/{task_id}</c> (status CREATED, IN_PROGRESS,
 /// COMPLETED, FAILED; URLs em <c>data.generated[]</c>). A imagem do upscaler vai em base64 no campo <c>image</c>.
 /// NÃO USADOS: <c>webhook_url</c> (enviaria dados a outro destino), referências de estrutura e estilo do Mystic, <c>styling</c>, remoção
 /// de fundo (URL pública, resposta síncrona), Relight, Style Transfer, Precision, Expand, vídeo e demais modelos de imagem (corpos ou
 /// caminhos de consulta não confirmados na leitura). INCERTO, a confirmar com uma conta real: não há cancelamento nem endpoint de saldo
-/// na v1; o teste de conexão (<c>GET /v1/resources</c>, usado como exemplo na página de autenticação) é inferido; o único host de
-/// resultado visto nos exemplos é <c>ai-statics.freepik.com</c> (links expiram em 30 min: o download é imediato); o limite de 10 MB da
-/// imagem de entrada é prudente, não documentado; a documentação não informa retenção nem uso dos dados para treino.
+/// na v1; o teste de conexão usa a listagem de tarefas do Upscaler (<c>GET /v1/ai/image-upscaler</c>, documentada; qualquer 2xx
+/// vale, sem ler o corpo); o único host de resultado visto nos exemplos é <c>ai-statics.freepik.com</c> (a documentação diz que é só um
+/// valor de exemplo e não informa host fixo nem validade das URLs: o download é imediato); o limite de 10 MB da imagem de entrada é do
+/// adaptador (o limite documentado é de 25,3 milhões de pixels no resultado); a documentação não informa retenção nem uso dos dados
+/// para treino. O Mystic com o modelo <c>fluid</c> só aceita cinco proporções (<see cref="FluidAspectRatios"/>).
 /// </summary>
 internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
 {
@@ -45,6 +48,12 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
     public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "ai-statics.freepik.com",
+    };
+
+    /// <summary>Proporções que o modelo <c>fluid</c> do Mystic aceita (documentação do POST /v1/ai/mystic).</summary>
+    private static readonly HashSet<string> FluidAspectRatios = new(StringComparer.Ordinal)
+    {
+        "square_1_1", "social_story_9_16", "widescreen_16_9", "traditional_3_4", "classic_4_3",
     };
 
     private const long MaxUploadBytes = 10L * 1024 * 1024;
@@ -75,8 +84,8 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
         try
         {
             var key = RequireKey();
-            var response = await _api.SendAsync(HttpMethod.Get, "/v1/resources", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
-            using var doc = ProviderJson.Parse(response, key, false);
+            var response = await _api.SendAsync(HttpMethod.Get, "/v1/ai/image-upscaler", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            if (response.Status is < 200 or >= 300) throw ProviderJson.FromStatus(response.Status, response, key, false, ProviderJson.BodyMessage(response.Body));
             return new ProviderConnection(Id, ProviderConnectionStatus.Connected, Clock());
         }
         catch (CloudProviderException ex)
@@ -104,6 +113,10 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
             foreach (var input in request.Inputs) values.TryAdd(input.ParameterName, input.FileName);
             if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Parâmetros não atendem ao endpoint.");
+
+            if (kind == "mystic" && request.Parameters.GetValueOrDefault("model") == "fluid"
+                && request.Parameters.GetValueOrDefault("aspect_ratio") is { Length: > 0 } ratio && !FluidAspectRatios.Contains(ratio))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O modelo fluid só aceita as proporções 1:1, 9:16, 16:9, 3:4 e 4:3.");
 
             var body = new JsonObject();
             foreach (var p in endpoint.Parameters)
