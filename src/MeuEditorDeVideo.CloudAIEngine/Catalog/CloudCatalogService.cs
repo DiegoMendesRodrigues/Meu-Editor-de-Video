@@ -87,7 +87,8 @@ public static class CloudCatalogJson
 internal sealed partial class CloudCatalogService : ICloudCatalogService, IDisposable
 {
     private const string ResourceName = "MeuEditorDeVideo.CloudAIEngine.Catalog.catalogo-base.json";
-    private const long MaxCatalogBytes = 1024 * 1024;
+    /// <summary>Teto do catálogo baixado (o embutido serializado já passava de 1 MiB com os modelos da versão 15).</summary>
+    private const long MaxCatalogBytes = 4L * 1024 * 1024;
     private const long MaxIndexBytes = 256 * 1024;
 
     private readonly string _cacheFile;

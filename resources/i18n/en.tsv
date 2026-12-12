@@ -3658,3 +3658,31 @@ cb3cea39	second of video (720p, reference + new segment)
 f6b78e50	FLAC audio compressed with no loss of quality: faithful like WAV, with a smaller file.
 e6fde2fc	Compressed MP3 audio, opened by almost all programs and devices.
 ade4d140	Uncompressed WAV audio: faithful quality and a large file; good for editing.
+178178d2	Edits the source video according to your request, keeping the rest.
+8f63c779	Increases the resolution of the reference image without creating a new image. Does not use a prompt.
+2b4ee8ee	About 2500 pixels on the long side (around 8 megapixels). Lots of detail, at a higher cost.
+6dc1962d	About 3500 pixels on the long side (around 12 megapixels). Print-level detail, with higher cost and time.
+a2f911f4	Considers the whole image, without limiting the edit to a region.
+4e16e0d8	Continues the source video past its last frame with a new segment.
+a142b3b3	Creates a new video guided by the reference images, videos and audios.
+920d86d5	SVG vector image: stays sharp when enlarged. Good for logos and simple illustrations.
+45c49b39	Searches nothing on the web: uses only what the model already knows. It is the fastest and cheapest.
+ebff3409	The model decides whether to rewrite your text, depending on the content.
+9e30c3d9	The model decides on its own whether it needs to search the web for information for the image.
+71ccb484	The model finds on its own the region of the image that the edit should change.
+06de5b2b	The model chooses the size according to your request.
+64581eba	Very low quality: the cheapest and fastest. Good only for testing ideas.
+96cbb6e0	Always searches the web before generating. Good for current topics or facts that must be right.
+1ba7f007	Always improves and expands your text before generating. Good for short requests.
+29cd1022	image 2.5K
+8e3304cc	image 3.5K
+0eaf4314	image up to 2K, high quality
+0540666a	image up to 2K, low quality
+bf5b703b	image up to 2K, very low quality
+1f187670	image up to 2K, medium quality
+ab8fba71	second of video 1080p (24 fps source)
+f3c2ee0d	second of video 4K (24 fps source)
+b3d5992f	second of video, short side up to 1080 px
+c9458900	second of video, short side up to 1440 px
+171f4d86	second of video, short side up to 2176 px
+edec9fd2	second of video, short side up to 720 px

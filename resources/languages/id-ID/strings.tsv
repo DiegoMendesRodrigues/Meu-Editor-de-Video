@@ -3979,3 +3979,31 @@ cb3cea39	detik video (720p, referensi + potongan baru)
 f6b78e50	Audio FLAC terkompresi tanpa kehilangan kualitas: setia seperti WAV, dengan file lebih kecil.
 e6fde2fc	Audio MP3 terkompresi, bisa dibuka oleh hampir semua program dan perangkat.
 ade4d140	Audio WAV tanpa kompresi: kualitas setia dan file besar; cocok untuk penyuntingan.
+178178d2	Mengedit video sumber sesuai permintaan Anda dan mempertahankan sisanya.
+8f63c779	Meningkatkan resolusi gambar referensi tanpa membuat gambar baru. Tidak memakai teks permintaan.
+2b4ee8ee	Sekitar 2500 piksel pada sisi terpanjang (sekitar 8 megapiksel). Detail banyak, biaya lebih tinggi.
+6dc1962d	Sekitar 3500 piksel pada sisi terpanjang (sekitar 12 megapiksel). Detail kualitas cetak, dengan biaya dan waktu lebih besar.
+a2f911f4	Memperhatikan seluruh gambar tanpa membatasi pengeditan pada suatu area.
+4e16e0d8	Melanjutkan video sumber setelah bingkai terakhir dengan bagian baru.
+a142b3b3	Membuat video baru yang dipandu oleh gambar, video, dan audio referensi.
+920d86d5	Gambar vektor SVG: tetap tajam saat diperbesar. Cocok untuk logo dan ilustrasi sederhana.
+45c49b39	Tidak mencari apa pun di web: hanya memakai yang sudah diketahui model. Paling cepat dan murah.
+ebff3409	Model memutuskan apakah akan menulis ulang teks Anda, sesuai isinya.
+9e30c3d9	Model memutuskan sendiri apakah perlu mencari informasi di web untuk gambar.
+71ccb484	Model menemukan sendiri area gambar yang harus diubah oleh pengeditan.
+06de5b2b	Model memilih ukuran sesuai permintaan Anda.
+64581eba	Kualitas sangat rendah: paling murah dan cepat. Hanya untuk mencoba ide.
+96cbb6e0	Selalu mencari di web sebelum membuat. Cocok untuk topik terkini atau fakta yang harus benar.
+1ba7f007	Selalu memperbaiki dan merinci teks Anda sebelum membuat. Bagus untuk permintaan singkat.
+29cd1022	gambar 2.5K
+8e3304cc	gambar 3.5K
+0eaf4314	gambar hingga 2K, kualitas tinggi
+0540666a	gambar hingga 2K, kualitas rendah
+bf5b703b	gambar hingga 2K, kualitas sangat rendah
+1f187670	gambar hingga 2K, kualitas sedang
+ab8fba71	detik video 1080p (sumber 24 fps)
+f3c2ee0d	detik video 4K (sumber 24 fps)
+b3d5992f	detik video, sisi terpendek hingga 1080 px
+c9458900	detik video, sisi terpendek hingga 1440 px
+171f4d86	detik video, sisi terpendek hingga 2176 px
+edec9fd2	detik video, sisi terpendek hingga 720 px

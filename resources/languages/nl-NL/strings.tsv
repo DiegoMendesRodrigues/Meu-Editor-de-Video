@@ -3979,3 +3979,31 @@ cb3cea39	seconde video (720p, referentie + nieuw fragment)
 f6b78e50	FLAC-audio zonder kwaliteitsverlies gecomprimeerd: net zo getrouw als WAV, met een kleiner bestand.
 e6fde2fc	Gecomprimeerde MP3-audio, te openen met bijna alle programma's en apparaten.
 ade4d140	WAV-audio zonder compressie: getrouwe kwaliteit en groot bestand; geschikt voor bewerking.
+178178d2	Bewerkt de bronvideo volgens je verzoek en behoudt de rest.
+8f63c779	Verhoogt de resolutie van de referentieafbeelding zonder een nieuwe afbeelding te maken. Gebruikt geen verzoektekst.
+2b4ee8ee	Ongeveer 2500 pixels aan de lange zijde (circa 8 megapixels). Veel detail, tegen hogere kosten.
+6dc1962d	Ongeveer 3500 pixels aan de lange zijde (circa 12 megapixels). Detail voor druk, met hogere kosten en meer tijd.
+a2f911f4	Houdt rekening met de hele afbeelding, zonder de bewerking tot een gebied te beperken.
+4e16e0d8	Zet de bronvideo voort na het laatste beeld met een nieuw stuk.
+a142b3b3	Maakt een nieuwe video, geleid door de referentieafbeeldingen, -video's en -audio.
+920d86d5	SVG-vectorafbeelding: blijft scherp bij vergroten. Geschikt voor logo's en eenvoudige illustraties.
+45c49b39	Zoekt niets op het web: gebruikt alleen wat het model al weet. Het snelst en goedkoopst.
+ebff3409	Het model beslist op basis van de inhoud of het je tekst herschrijft.
+9e30c3d9	Het model beslist zelf of het voor de afbeelding informatie op het web moet zoeken.
+71ccb484	Het model vindt zelf het gebied van de afbeelding dat de bewerking moet wijzigen.
+06de5b2b	Het model kiest de grootte op basis van je verzoek.
+64581eba	Zeer lage kwaliteit: de goedkoopste en snelste. Alleen om ideeën te proberen.
+96cbb6e0	Zoekt altijd op het web voor het genereren. Geschikt voor actuele onderwerpen of feiten die kloppen moeten.
+1ba7f007	Verbetert en verfijnt je tekst altijd voor het genereren. Goed voor korte verzoeken.
+29cd1022	afbeelding 2.5K
+8e3304cc	afbeelding 3.5K
+0eaf4314	afbeelding tot 2K, hoge kwaliteit
+0540666a	afbeelding tot 2K, lage kwaliteit
+bf5b703b	afbeelding tot 2K, zeer lage kwaliteit
+1f187670	afbeelding tot 2K, gemiddelde kwaliteit
+ab8fba71	videoseconde 1080p (bron op 24 fps)
+f3c2ee0d	videoseconde 4K (bron op 24 fps)
+b3d5992f	videoseconde, korte zijde tot 1080 px
+c9458900	videoseconde, korte zijde tot 1440 px
+171f4d86	videoseconde, korte zijde tot 2176 px
+edec9fd2	videoseconde, korte zijde tot 720 px

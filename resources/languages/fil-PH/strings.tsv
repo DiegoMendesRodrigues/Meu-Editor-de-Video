@@ -3979,3 +3979,31 @@ cb3cea39	segundo ng video (720p, reference + bagong bahagi)
 f6b78e50	FLAC na audio na naka-compress nang walang pagkawala ng kalidad: tapat tulad ng WAV, mas maliit ang file.
 e6fde2fc	Naka-compress na MP3 na audio, nabubuksan ng halos lahat ng programa at device.
 ade4d140	WAV na audio na walang compression: tapat na kalidad at malaking file; angkop para sa pag-edit.
+178178d2	Ine-edit ang source na video ayon sa hiling mo, at pinananatili ang iba pa.
+8f63c779	Pinapataas ang resolution ng reference na larawan nang hindi gumagawa ng bagong larawan. Hindi gumagamit ng text na hiling.
+2b4ee8ee	Mga 2500 pixel sa mas mahabang gilid (mga 8 megapixel). Maraming detalye, mas mataas ang gastos.
+6dc1962d	Mga 3500 pixel sa mas mahabang gilid (mga 12 megapixel). Detalyeng pang-print, mas mataas ang gastos at oras.
+a2f911f4	Isinasaalang-alang ang buong larawan, nang hindi nililimitahan ang edit sa isang rehiyon.
+4e16e0d8	Itinutuloy ang source na video pagkatapos ng huling frame gamit ang bagong bahagi.
+a142b3b3	Gumagawa ng bagong video na ginagabayan ng mga reference na larawan, video at audio.
+920d86d5	SVG vector na larawan: nananatiling malinaw kapag pinalaki. Bagay sa mga logo at simpleng ilustrasyon.
+45c49b39	Hindi naghahanap sa web: ginagamit lang ang alam na ng modelo. Ito ang pinakamabilis at pinakamura.
+ebff3409	Nagpapasya ang modelo kung muling isusulat ang text mo, ayon sa nilalaman.
+9e30c3d9	Ang modelo na ang nagpapasya kung kailangan nitong maghanap ng impormasyon sa web para sa larawan.
+71ccb484	Ang modelo na ang naghahanap ng rehiyon ng larawan na dapat baguhin ng edit.
+06de5b2b	Pinipili ng modelo ang laki ayon sa hiling mo.
+64581eba	Napakababang kalidad: pinakamura at pinakamabilis. Pang-test lang ng mga ideya.
+96cbb6e0	Laging naghahanap sa web bago gumawa. Bagay sa mga napapanahong paksa o katotohanang dapat tama.
+1ba7f007	Laging pinapaganda at dinedetalye ang text mo bago gumawa. Maganda para sa maiikling hiling.
+29cd1022	larawan 2.5K
+8e3304cc	larawan 3.5K
+0eaf4314	larawan hanggang 2K, mataas na kalidad
+0540666a	larawan hanggang 2K, mababang kalidad
+bf5b703b	larawan hanggang 2K, napakababang kalidad
+1f187670	larawan hanggang 2K, katamtamang kalidad
+ab8fba71	segundo ng video 1080p (source na 24 fps)
+f3c2ee0d	segundo ng video 4K (source na 24 fps)
+b3d5992f	segundo ng video, maikling gilid hanggang 1080 px
+c9458900	segundo ng video, maikling gilid hanggang 1440 px
+171f4d86	segundo ng video, maikling gilid hanggang 2176 px
+edec9fd2	segundo ng video, maikling gilid hanggang 720 px

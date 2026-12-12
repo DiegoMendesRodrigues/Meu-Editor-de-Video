@@ -29,6 +29,9 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// cancelamento documentado (devolve "não confirmado"). Não há consulta de saldo documentada: o teste de conexão envia um
 /// <c>getTaskDetails</c> de um UUID aleatório (sem custo; espera-se <c>taskNotFound</c> com chave válida). Detalhes e lacunas em
 /// documentation/NUVEM_ADAPTADORES.md.
+/// MODELOS DA VERSÃO 15 DO CATÁLOGO (FLUX 3.1, Nano Banana 3, HappyWan, LTX, Ideogram 4.6, Topaz Starlight 2.7, P-Video Lipsync): nomes de arquivo
+/// <c>inputs.*</c> vão em <c>inputs.&lt;nome&gt;</c>; a operação <c>upscale</c> (vídeo) usa o mesmo formato de tarefa dos demais e devolve <c>videoURL</c>.
+/// NÃO CONFIRMADO na documentação oficial lida: se a tarefa <c>upscale</c> aceita <c>deliveryMethod</c>/<c>outputType</c>/<c>includeCost</c> como as demais (assumido, a validar com uma conta real).
 /// </summary>
 internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteFileCleanup, ICloudBalanceProvider, IDisposable
 {
@@ -56,15 +59,24 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
         ["imageInference"] = new(StringComparer.Ordinal)
         {
             "positivePrompt", "negativePrompt", "width", "height", "steps", "CFGScale", "seed", "strength", "outputFormat", "seedImage",
+            "resolution", "referenceImages", "inputs.maskImage",
+            "settings.mode", "settings.grounding", "settings.task", "settings.background", "settings.thinkingLevel", "settings.systemPrompt",
+            "settings.webSearch", "settings.imageSearch", "settings.quality", "settings.magicPrompt", "settings.editRegion",
         },
         ["videoInference"] = new(StringComparer.Ordinal)
         {
-            "positivePrompt", "width", "height", "resolution", "duration", "seed", "outputFormat", "settings.audio", "frameImages",
-            "referenceImages", "referenceVideos", "referenceAudios",
+            "positivePrompt", "width", "height", "resolution", "duration", "seed", "strength", "outputFormat", "settings.audio", "frameImages",
+            "referenceImages", "referenceVideos", "referenceAudios", "inputs.video", "inputs.audio",
+            "settings.mode", "settings.operation", "settings.safetyFilter",
+        },
+        // Aumento de resolução de vídeo (Topaz Starlight): a resposta traz <c>videoURL</c>, já lida por FetchStateAsync.
+        ["upscale"] = new(StringComparer.Ordinal)
+        {
+            "inputs.video", "width", "height", "fps", "outputFormat", "settings.sharpness",
         },
     };
 
-    /// <summary>Parâmetros de arquivo: o valor vai em <c>inputs.&lt;nome&gt;</c>; <c>true</c> = lista.</summary>
+    /// <summary>Parâmetros de arquivo: o valor vai em <c>inputs.&lt;nome&gt;</c> (sem o prefixo <c>inputs.</c> repetido); <c>true</c> = lista.</summary>
     private static readonly Dictionary<string, bool> AssetParameters = new(StringComparer.Ordinal)
     {
         ["seedImage"] = false,
@@ -72,6 +84,9 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
         ["referenceImages"] = true,
         ["referenceVideos"] = true,
         ["referenceAudios"] = true,
+        ["inputs.maskImage"] = false,
+        ["inputs.video"] = false,
+        ["inputs.audio"] = false,
     };
 
     /// <summary>Limites dos arquivos de vídeo e áudio enviados ao armazenamento da Runware (do schema dos modelos Seedance; o armazenamento não declara limite).</summary>
@@ -209,8 +224,9 @@ internal sealed partial class RunwareProvider : CloudProviderBase, ICloudRemoteF
                         uploadedMedia.Add(mediaUuid);
                         uris.Add(mediaUuid);
                     }
-                    if (AssetParameters[p.Name]) inputsObject[p.Name] = new JsonArray(uris.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
-                    else inputsObject[p.Name] = uris[0];
+                    var inputKey = p.Name.StartsWith("inputs.", StringComparison.Ordinal) ? p.Name["inputs.".Length..] : p.Name;
+                    if (AssetParameters[p.Name]) inputsObject[inputKey] = new JsonArray(uris.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
+                    else inputsObject[inputKey] = uris[0];
                 }
                 else if (request.Parameters.TryGetValue(p.Name, out var raw) && !string.IsNullOrWhiteSpace(raw))
                 {
