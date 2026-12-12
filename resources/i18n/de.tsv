@@ -3311,7 +3311,6 @@ f74fb34d	Von hier gesendete Ergebnisse
 2a1ae0b2	Titel des Ergebnisses
 c711479f	In der Bibliothek ausgewähltes Medium verwenden
 bc3a6f07	Ausgewählten Clip als Eingabe verwenden
-17e53e30	Nutzen Sie die Modelle der aktivierten Anbieter. Das Senden erfordert Ihre Zustimmung und erscheint auch in der Zentrale für Remote- und Cloud-KI.
 1e8ad9a6	Zurück zur Zeitleiste
 cb8593a6	Gesendet. Wenn die Aufgabe fertig ist, wird das Ergebnis der Projektbibliothek und der Zeitleiste hinzugefügt. Der Fortschritt erscheint auch unter Aufgaben in der Zentrale für Remote- und Cloud-KI.
 e4d06aca	Das Ergebnis konnte nicht zur Zeitleiste hinzugefügt werden: 
@@ -3889,3 +3888,9 @@ c668c761	Eigenschaftenbereich anzeigen
 34482963	Eigenschaftenbereich ausblenden
 b0b9fe24	Handbuch
 6b623668	Assistent
+597b7c10	Lokale KI
+748b3ebc	Remote-KI
+6c53c92c	Option wählen
+78fe9e60	Filter der KI-Modelle
+9f8cb651	Was möchten Sie tun
+063cb6d8	Kein aktiviertes Modell passt zu dieser Option. Wählen Sie eine andere oder hinterlegen Sie den Schlüssel eines anderen Anbieters.

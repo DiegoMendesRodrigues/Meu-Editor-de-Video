@@ -3298,7 +3298,6 @@ f74fb34d	Résultats envoyés depuis ici
 2a1ae0b2	Titre du résultat
 c711479f	Utiliser le média sélectionné dans la bibliothèque
 bc3a6f07	Utiliser le clip sélectionné comme entrée
-17e53e30	Utilisez les modèles des fournisseurs activés. L’envoi demande votre consentement et apparaît aussi dans le centre des IA distantes et dans le cloud.
 1e8ad9a6	Retour à la timeline
 cb8593a6	Envoyé. Quand la tâche sera terminée, le résultat sera ajouté à la bibliothèque du projet et à la timeline. La progression apparaît aussi dans Tâches, dans le Centre d'IA distantes et dans le cloud.
 e4d06aca	Impossible d'ajouter le résultat à la timeline : 
@@ -3876,3 +3875,9 @@ c668c761	Afficher le panneau des propriétés
 34482963	Masquer le panneau des propriétés
 b0b9fe24	Manuel
 6b623668	Assistant
+597b7c10	IA locale
+748b3ebc	IA distante
+6c53c92c	Choisissez une option
+78fe9e60	Filtre des modèles d'IA
+9f8cb651	Que voulez-vous faire
+063cb6d8	Aucun modèle activé ne convient à cette option. Choisissez-en une autre ou enregistrez la clé d'un autre fournisseur.

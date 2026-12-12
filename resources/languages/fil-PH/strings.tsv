@@ -3616,7 +3616,6 @@ f74fb34d	Mga resultang ipinadala mula rito
 2a1ae0b2	Pamagat ng resulta
 c711479f	Gamitin ang napiling midya sa Aklatan
 bc3a6f07	Gamitin ang napiling clip bilang input
-17e53e30	Gamitin ang mga modelo ng mga naka-enable na provider. Humihingi ng pahintulot mo ang pagpapadala at lumalabas din ito sa Sentro ng Malayo at Cloud na AI.
 1e8ad9a6	Bumalik sa timeline
 cb8593a6	Naipadala. Kapag natapos ang gawain, idadagdag ang resulta sa aklatan ng proyekto at sa timeline. Lumalabas din ang progreso sa Mga Gawain, sa Sentro ng Remote at Cloud AI.
 e4d06aca	Hindi maidagdag ang resulta sa timeline: 
@@ -4196,3 +4195,9 @@ c668c761	Ipakita ang panel ng mga katangian
 34482963	Itago ang panel ng mga katangian
 b0b9fe24	Manwal
 6b623668	Katulong
+597b7c10	Lokal na AI
+748b3ebc	Remote na AI
+6c53c92c	Pumili ng opsyon
+78fe9e60	Filter ng mga modelo ng AI
+9f8cb651	Ano ang gusto mong gawin
+063cb6d8	Walang naka-enable na modelo na bagay sa opsyong ito. Pumili ng iba o idagdag ang susi ng ibang provider.

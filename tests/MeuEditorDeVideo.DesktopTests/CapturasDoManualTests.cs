@@ -319,10 +319,13 @@ public class CapturasDoManualTests
         vm.SelectedAccess = vm.SelectedModel!.Accesses.FirstOrDefault(a => a.ProviderName.Contains("Runware", StringComparison.OrdinalIgnoreCase)) ?? vm.SelectedAccess;
         var prompt = vm.Form?.Fields.FirstOrDefault(f => f.Name is "prompt" or "positivePrompt");
         if (prompt is not null) prompt.Value = Translator.T("Duas pessoas andando na praia ao entardecer");
-        fx.Editor.SelectedSection = LibrarySection.AI;
         var view = new EditorView { Services = fx.Services, DataContext = fx.Editor };
         var window = new Window { Width = 1600, Height = 900, Content = view };
         window.Show();
+        Dispatcher.UIThread.RunJobs();
+        view.MostrarPropriedades(true);
+        Dispatcher.UIThread.RunJobs(); // o painel acabou de aparecer: aplica a aba inicial antes da escolha
+        view.FindControl<TabControl>("AbasPropriedades")!.SelectedItem = view.FindControl<TabItem>("AbaIaRemota");
         Dispatcher.UIThread.RunJobs();
         try
         {

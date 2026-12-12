@@ -3614,7 +3614,6 @@ f74fb34d	Risultati inviati da qui
 2a1ae0b2	Titolo del risultato
 c711479f	Usa il contenuto selezionato nella libreria
 bc3a6f07	Usa la clip selezionata come input
-17e53e30	Usa i modelli dei provider abilitati. L'invio chiede il tuo consenso e compare anche nel centro IA remote e nel cloud.
 1e8ad9a6	Torna alla timeline
 cb8593a6	Inviato. Al termine dell'attività, il risultato verrà aggiunto alla libreria del progetto e alla timeline. L'avanzamento compare anche in Attività, nel Centro delle IA remote e nel cloud.
 e4d06aca	Impossibile aggiungere il risultato alla timeline: 
@@ -4194,3 +4193,9 @@ c668c761	Mostra il pannello delle proprietà
 34482963	Nascondi il pannello delle proprietà
 b0b9fe24	Manuale
 6b623668	Assistente
+597b7c10	IA locale
+748b3ebc	IA remota
+6c53c92c	Scegli un'opzione
+78fe9e60	Filtro dei modelli di IA
+9f8cb651	Cosa vuoi fare
+063cb6d8	Nessun modello abilitato è adatto a questa opzione. Scegline un'altra o registra la chiave di un altro provider.

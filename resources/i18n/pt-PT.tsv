@@ -1711,7 +1711,6 @@ f74fb34d	Resultados enviados daqui
 2a1ae0b2	Título do resultado
 c711479f	Usar o conteúdo multimédia selecionado na Biblioteca
 bc3a6f07	Usar o clipe selecionado como entrada
-17e53e30	Use os modelos dos fornecedores ativados. O envio pede o seu consentimento e também aparece no Centro de IAs Remotas e na Nuvem.
 1e8ad9a6	Voltar à linha de tempo
 cb8593a6	Enviado. Quando a tarefa terminar, o resultado será adicionado à biblioteca do projeto e à linha de tempo. O progresso também aparece em Tarefas, na Central de IA remotas e na nuvem.
 e4d06aca	Não foi possível adicionar o resultado à linha de tempo: 
@@ -2290,3 +2289,9 @@ c668c761	Mostrar o painel de propriedades
 34482963	Ocultar o painel de propriedades
 b0b9fe24	Manual
 6b623668	Assistente
+597b7c10	IA Local
+748b3ebc	IA Remota
+6c53c92c	Escolha uma opção
+78fe9e60	Filtro dos modelos de IA
+9f8cb651	O que quer fazer
+063cb6d8	Nenhum modelo ativado serve esta opção. Escolha outra ou registe a chave de outro fornecedor.

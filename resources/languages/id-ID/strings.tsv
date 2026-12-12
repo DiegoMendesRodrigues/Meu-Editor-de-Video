@@ -3616,7 +3616,6 @@ f74fb34d	Hasil yang dikirim dari sini
 2a1ae0b2	Judul hasil
 c711479f	Gunakan media terpilih di Pustaka
 bc3a6f07	Gunakan klip terpilih sebagai masukan
-17e53e30	Gunakan model dari penyedia yang diaktifkan. Pengiriman meminta persetujuan Anda dan juga muncul di Pusat AI Jarak Jauh dan Cloud.
 1e8ad9a6	Kembali ke lini masa
 cb8593a6	Terkirim. Setelah tugas selesai, hasilnya akan ditambahkan ke pustaka proyek dan lini masa. Kemajuan juga muncul di Tugas, di Pusat AI Jarak Jauh dan Cloud.
 e4d06aca	Tidak dapat menambahkan hasil ke lini masa: 
@@ -4196,3 +4195,9 @@ c668c761	Tampilkan panel properti
 34482963	Sembunyikan panel properti
 b0b9fe24	Panduan
 6b623668	Asisten
+597b7c10	AI Lokal
+748b3ebc	AI Jarak Jauh
+6c53c92c	Pilih satu opsi
+78fe9e60	Filter model AI
+9f8cb651	Apa yang ingin Anda lakukan
+063cb6d8	Tidak ada model yang diaktifkan yang cocok dengan opsi ini. Pilih opsi lain atau tambahkan kunci penyedia lain.

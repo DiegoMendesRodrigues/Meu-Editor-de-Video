@@ -3297,7 +3297,6 @@ f74fb34d	Results sent from here
 2a1ae0b2	Result title
 c711479f	Use the media selected in the Library
 bc3a6f07	Use the selected clip as input
-17e53e30	Use the models of the enabled providers. Sending asks for your consent and also appears in the Remote and Cloud AI Center.
 1e8ad9a6	Back to timeline
 cb8593a6	Sent. When the task finishes, the result will be added to the project library and to the timeline. Progress also appears in Tasks, in the Remote and Cloud AI Hub.
 e4d06aca	Could not add the result to the timeline: 
@@ -3875,3 +3874,9 @@ c668c761	Show the properties panel
 34482963	Hide the properties panel
 b0b9fe24	Manual
 6b623668	Assistant
+597b7c10	Local AI
+748b3ebc	Remote AI
+6c53c92c	Choose an option
+78fe9e60	AI model filter
+9f8cb651	What do you want to do
+063cb6d8	No enabled model fits this option. Choose another or add the key of another provider.

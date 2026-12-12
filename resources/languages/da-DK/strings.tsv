@@ -3616,7 +3616,6 @@ f74fb34d	Resultater sendt herfra
 2a1ae0b2	Resultatets titel
 c711479f	Brug mediet valgt i biblioteket
 bc3a6f07	Brug det valgte klip som input
-17e53e30	Brug modellerne fra de aktiverede udbydere. Afsendelsen beder om dit samtykke og vises også i centret for fjern- og sky-AI.
 1e8ad9a6	Tilbage til tidslinjen
 cb8593a6	Sendt. Når opgaven er færdig, tilføjes resultatet til projektbiblioteket og tidslinjen. Fremskridt vises også under Opgaver i Centret for eksterne og sky-AI.
 e4d06aca	Kunne ikke tilføje resultatet til tidslinjen: 
@@ -4196,3 +4195,9 @@ c668c761	Vis egenskabspanelet
 34482963	Skjul egenskabspanelet
 b0b9fe24	Manual
 6b623668	Assistent
+597b7c10	Lokal AI
+748b3ebc	Ekstern AI
+6c53c92c	Vælg en mulighed
+78fe9e60	Filter for AI-modeller
+9f8cb651	Hvad vil du gøre
+063cb6d8	Ingen aktiveret model passer til denne mulighed. Vælg en anden, eller tilføj nøglen til en anden udbyder.

@@ -86,6 +86,33 @@ public class IaRemotaEditorTests
         });
     }
 
+    [Fact]
+    public void Modelo_so_fica_ativo_depois_do_filtro_e_lista_apenas_os_modelos_da_acao_escolhida()
+    {
+        Ui.Run(() =>
+        {
+            using var fx = new EditorFixture();
+            var vm = new IaRemotaEditorViewModel(Servico(true, fx), fx.Editor.Timeline!, fx.Editor.Library!, new NoNavigation(), fx.Services);
+            Assert.False(vm.CanChooseModel);
+            Assert.Empty(vm.FilteredModels);
+
+            var capacidade = vm.Models.First(m => m.ModelId == "modelo-video").Accesses.SelectMany(a => a.Info.DeclaredCapabilities).First();
+            vm.SelectedCategory = vm.Categories.First(c => c.CapabilityId == capacidade);
+            Assert.True(vm.CanChooseModel);
+            Assert.Contains(vm.FilteredModels, m => m.ModelId == "modelo-video");
+            Assert.All(vm.FilteredModels, m => Assert.True(m.Has(capacidade)));
+            Assert.False(vm.NoModelsForCategory);
+
+            // Uma ação que nenhum modelo habilitado oferece: lista vazia, aviso, e a escolha anterior se desfaz.
+            vm.SelectedModel = vm.FilteredModels.First();
+            vm.SelectedCategory = vm.Categories.First(c => !vm.Models.Any(m => m.Has(c.CapabilityId)));
+            Assert.Empty(vm.FilteredModels);
+            Assert.True(vm.NoModelsForCategory);
+            Assert.Null(vm.SelectedModel);
+            vm.Dispose();
+        });
+    }
+
     /// <summary>Espera a tarefa na thread da interface, processando o que ela agenda (o serviço continua na mesma thread).</summary>
     private static void Pump(Func<bool> done)
     {
@@ -149,10 +176,13 @@ public class IaRemotaEditorTests
                 fx.Editor.IaRemota?.Dispose();
                 fx.Editor.IaRemota = vm;
                 vm.SelectedModel = vm.Models.First(m => m.ModelId == "modelo-video");
-                fx.Editor.SelectedSection = LibrarySection.AI;
                 var view = new EditorView { Services = fx.Services, DataContext = fx.Editor };
                 var window = new Window { Width = 1600, Height = 900, Content = view };
                 window.Show();
+                Dispatcher.UIThread.RunJobs();
+                view.MostrarPropriedades(true);
+                Dispatcher.UIThread.RunJobs(); // o painel acabou de aparecer: aplica a aba inicial antes da escolha
+                view.FindControl<TabControl>("AbasPropriedades")!.SelectedItem = view.FindControl<TabItem>("AbaIaRemota");
                 Dispatcher.UIThread.RunJobs();
                 var texts = window.GetVisualDescendants().OfType<TextBlock>().Where(t => t.IsEffectivelyVisible).Select(t => t.Text).ToList();
                 Assert.Contains("IA remota", texts);

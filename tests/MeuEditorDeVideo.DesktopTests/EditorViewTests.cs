@@ -36,9 +36,10 @@ public class EditorViewTests
         return null;
     });
 
-    private static (Window Window, EditorView View) Host(EditorFixture fx)
+    private static (Window Window, EditorView View) Host(EditorFixture fx, bool propriedadesAbertas = true)
     {
         var view = new EditorView { Services = fx.Services, DataContext = fx.Editor };
+        if (propriedadesAbertas) view.MostrarPropriedades(true); // o editor abre com a barra recolhida
         var window = new Window { Width = 1600, Height = 900, Content = view };
         window.Show();
         Dispatcher.UIThread.RunJobs();
@@ -64,11 +65,28 @@ public class EditorViewTests
     }
 
     [Fact]
-    public void Propriedades_ocultam_para_uma_barra_de_icones_e_cada_icone_reabre_na_sua_aba()
+    public void Atalho_do_assistente_na_faixa_das_abas_abre_o_assistente_e_mantem_a_aba_anterior()
     {
         Run(fx =>
         {
             var (window, view) = Host(fx);
+            var abas = view.FindControl<TabControl>("AbasPropriedades")!;
+            SelectTab(view, 2);
+            Assert.False(view.AssistenteAberto);
+            abas.SelectedItem = view.FindControl<TabItem>("AbaAssistente");
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(view.AssistenteAberto);
+            Assert.Equal(2, abas.SelectedIndex);
+            window.Close();
+        });
+    }
+
+    [Fact]
+    public void Propriedades_ocultam_para_uma_barra_de_icones_e_cada_icone_reabre_na_sua_aba()
+    {
+        Run(fx =>
+        {
+            var (window, view) = Host(fx, propriedadesAbertas: false);
             var painel = view.FindControl<Border>("PainelPropriedades")!;
             var barra = view.FindControl<Border>("BarraPropriedades")!;
             // O editor abre com a barra recolhida.
@@ -76,13 +94,13 @@ public class EditorViewTests
             Assert.True(barra.IsVisible);
             Capture(window, "editor-propriedades-ocultas");
 
-            // Ícone da aba Efeitos (índice 7): abre o painel e seleciona a aba.
-            var icone = barra.GetVisualDescendants().OfType<Button>().Single(b => (b.Tag as string) == "7");
+            // Ícone da aba Efeitos (índice 8): abre o painel e seleciona a aba.
+            var icone = barra.GetVisualDescendants().OfType<Button>().Single(b => (b.Tag as string) == "8");
             icone.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
             Dispatcher.UIThread.RunJobs();
             Assert.True(painel.IsVisible);
             Assert.False(barra.IsVisible);
-            Assert.Equal(7, view.FindControl<TabControl>("AbasPropriedades")!.SelectedIndex);
+            Assert.Equal(8, view.FindControl<TabControl>("AbasPropriedades")!.SelectedIndex);
             Assert.True(painel.Bounds.Width >= 340, painel.Bounds.Width.ToString());
 
             // O botão do painel o oculta de novo.
@@ -287,7 +305,7 @@ public class EditorViewTests
             var abas = view.FindControl<TabControl>("AbasPropriedades")!;
             var total = 0;
             // Cada aba do inspetor é percorrida: só a aba selecionada materializa o conteúdo.
-            for (var i = 0; i < abas.ItemCount; i++)
+            for (var i = 0; i < abas.ItemCount - 2; i++) // as duas últimas são os atalhos Manual e Assistente (não têm conteúdo)
             {
                 SelectTab(view, i);
                 foreach (var c in Interativos(view))
@@ -327,19 +345,19 @@ public class EditorViewTests
             fx.Editor.Inspector.AddEffectCommand.Execute(EffectCatalog.Blur);
             fx.Editor.Inspector.AddEffectCommand.Execute(EffectCatalog.Sharpen);
             Dispatcher.UIThread.RunJobs();
-            SelectTab(view, 7);
+            SelectTab(view, 8);
             list.Add(Capture(window, "editor-painel-efeitos"));
             Assert.NotEmpty(fx.Editor.Inspector.OtherEffects);
 
             fx.Editor.Inspector.AddEffectCommand.Execute(EffectCatalog.ColorAdjust);
             Dispatcher.UIThread.RunJobs();
-            SelectTab(view, 8);
+            SelectTab(view, 9);
             list.Add(Capture(window, "editor-painel-cor"));
 
             // Áudio: clipe de áudio da Floresta Amazônica.
             timeline.Select(fx.ForestAudioClip, additive: false);
             Dispatcher.UIThread.RunJobs();
-            SelectTab(view, 6);
+            SelectTab(view, 7);
             list.Add(Capture(window, "editor-painel-audio"));
 
             // Texto: o modelo simples da biblioteca de textos vai para o cursor e fica selecionado.
@@ -349,7 +367,7 @@ public class EditorViewTests
             SelectTab(view, 3);
             list.Add(Capture(window, "editor-painel-texto"));
 
-            SelectTab(view, 9);
+            SelectTab(view, 10);
             list.Add(Capture(window, "editor-painel-historico"));
             window.Close();
             return list;
@@ -366,7 +384,7 @@ public class EditorViewTests
             var selecionados = () => view.GetVisualDescendants().OfType<Button>().Where(b => b.Classes.Contains("editor-nav") && b.Classes.Contains("selected")).ToList();
             Assert.Single(selecionados());
             var list = new List<string>();
-            foreach (var secao in new[] { LibrarySection.Texts, LibrarySection.Graphics, LibrarySection.Effects, LibrarySection.Color, LibrarySection.AI })
+            foreach (var secao in new[] { LibrarySection.Texts, LibrarySection.Graphics, LibrarySection.Effects, LibrarySection.Color })
             {
                 fx.Editor.SelectSectionCommand.Execute(secao);
                 Dispatcher.UIThread.RunJobs();
@@ -376,7 +394,7 @@ public class EditorViewTests
             window.Close();
             return list;
         });
-        Assert.Equal(5, paths.Count);
+        Assert.Equal(4, paths.Count);
     }
 
     [Fact]

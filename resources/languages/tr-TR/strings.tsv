@@ -3616,7 +3616,6 @@ f74fb34d	Buradan gönderilen sonuçlar
 2a1ae0b2	Sonuç başlığı
 c711479f	Kütüphanede seçili medyayı kullan
 bc3a6f07	Seçili klibi girdi olarak kullan
-17e53e30	Etkin sağlayıcıların modellerini kullanın. Gönderim onayınızı ister ve Uzak ve Bulut Yapay Zekâ Merkezinde de görünür.
 1e8ad9a6	Zaman çizelgesine dön
 cb8593a6	Gönderildi. Görev bittiğinde sonuç proje kütüphanesine ve zaman çizelgesine eklenecek. İlerleme, Uzak ve Bulut Yapay Zekâ Merkezi'ndeki Görevler'de de görünür.
 e4d06aca	Sonuç zaman çizelgesine eklenemedi: 
@@ -4196,3 +4195,9 @@ c668c761	Özellikler panelini göster
 34482963	Özellikler panelini gizle
 b0b9fe24	Kılavuz
 6b623668	Asistan
+597b7c10	Yerel YZ
+748b3ebc	Uzak YZ
+6c53c92c	Bir seçenek belirleyin
+78fe9e60	YZ modeli filtresi
+9f8cb651	Ne yapmak istiyorsunuz
+063cb6d8	Etkin hiçbir model bu seçeneğe uymuyor. Başka bir seçenek belirleyin veya başka bir sağlayıcının anahtarını ekleyin.

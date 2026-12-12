@@ -43,6 +43,7 @@ public partial class EditorView : UserControl
         AreaCentral.ColumnDefinitions[2].MinWidth = 400;
         GradeEditor.RowDefinitions[3].MinHeight = 200;
         MostrarPropriedades(false); // a barra de Propriedades começa recolhida; os ícones reabrem o painel
+        AbasPropriedades.SelectionChanged += AbasPropriedades_SelectionChanged;
 
         MenuRegua.PropertyChanged += (_, e) =>
         {
@@ -285,6 +286,18 @@ public partial class EditorView : UserControl
     private RowDefinition LinhaInferior => GradeEditor.RowDefinitions[3];
 
     private bool _propriedadesOcultas;
+
+    /// <summary>"Manual do usuário" e "Assistente virtual" ficam na faixa das abas como atalhos: executam a ação e a aba anterior continua selecionada.</summary>
+    private void AbasPropriedades_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (e.AddedItems.Count == 0 || e.AddedItems[0] is not TabItem escolhida) return;
+        if (!ReferenceEquals(escolhida, AbaManual) && !ReferenceEquals(escolhida, AbaAssistente)) return;
+        AbasPropriedades.SelectedItem = e.RemovedItems.Count > 0 && e.RemovedItems[0] is TabItem anterior && !ReferenceEquals(anterior, escolhida)
+            ? anterior
+            : AbasPropriedades.Items[0];
+        if (ReferenceEquals(escolhida, AbaManual)) Manual_Click(this, new RoutedEventArgs());
+        else AtalhoAssistente_Click(this, new RoutedEventArgs());
+    }
 
     private void OcultarPropriedades_Click(object? sender, RoutedEventArgs e) => MostrarPropriedades(false);
 

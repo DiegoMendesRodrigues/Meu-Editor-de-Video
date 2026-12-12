@@ -14,6 +14,9 @@ namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
 public sealed record ModeloHabilitado(string ModelId, string Name, IReadOnlyList<AcessoViewModel> Accesses)
 {
     public override string ToString() => Name;
+
+    /// <summary>O modelo tem algum acesso que declara a capacidade (usado pelo filtro "o que fazer").</summary>
+    public bool Has(string capabilityId) => Accesses.Any(a => a.Info.DeclaredCapabilities.Contains(capabilityId));
 }
 
 /// <summary>
@@ -46,6 +49,36 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
     }
 
     public ObservableCollection<ModeloHabilitado> Models { get; } = [];
+
+    /// <summary>Ações do filtro que antecede o campo "Modelo" (as mesmas ações rápidas da Visão geral da Central).</summary>
+    public IReadOnlyList<AcaoRapida> Categories { get; } = AcoesRapidas.All;
+
+    [ObservableProperty]
+    public partial AcaoRapida? SelectedCategory { get; set; }
+
+    /// <summary>Modelos habilitados que servem à ação escolhida: as opções do campo "Modelo".</summary>
+    public ObservableCollection<ModeloHabilitado> FilteredModels { get; } = [];
+
+    /// <summary>O campo "Modelo" só fica ativo depois de escolher o que fazer.</summary>
+    public bool CanChooseModel => SelectedCategory is not null;
+
+    public bool NoModelsForCategory => SelectedCategory is not null && FilteredModels.Count == 0;
+
+    partial void OnSelectedCategoryChanged(AcaoRapida? value) => ApplyFilter();
+
+    private void ApplyFilter()
+    {
+        var keep = SelectedModel?.ModelId;
+        FilteredModels.Clear();
+        if (SelectedCategory is { } category)
+        {
+            foreach (var m in Models.Where(m => m.Has(category.CapabilityId))) FilteredModels.Add(m);
+            // A caixa zera a escolha ao trocar a lista: o modelo escolhido é reposto se ainda serve à ação.
+            SelectedModel = FilteredModels.FirstOrDefault(m => m.ModelId == keep);
+        }
+        OnPropertyChanged(nameof(CanChooseModel));
+        OnPropertyChanged(nameof(NoModelsForCategory));
+    }
 
     /// <summary>Execuções enviadas por esta aba (a lista completa está em Tarefas, na Central).</summary>
     public ObservableCollection<TarefaViewModel> Runs { get; } = [];
@@ -83,8 +116,19 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
 
     // ------------------------------------------------------------ modelos e formulário
 
+    /// <summary>Provedores do modelo escolhido, do mais barato ao mais caro: as opções da caixa "Provedor".</summary>
+    public ObservableCollection<AcessoViewModel> AccessOptions { get; } = [];
+
+    // A lista é atualizada no lugar (e antes de escolher o provedor): a caixa de seleção mantém o item escolhido.
+    private void SyncAccessOptions()
+    {
+        AccessOptions.Clear();
+        foreach (var a in SelectedModel?.Accesses ?? []) AccessOptions.Add(a);
+    }
+
     partial void OnSelectedModelChanged(ModeloHabilitado? value)
     {
+        SyncAccessOptions();
         OnPropertyChanged(nameof(HasSeveralAccesses));
         if (_refreshing) return;
         SelectedAccess = value?.Accesses.FirstOrDefault(a => a.CanUse);
@@ -140,7 +184,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
                 .Select(a => new AcessoViewModel(a, _servico))
                 .Where(a => a.CanUse && a.Info.Endpoint is not null)
                 .GroupBy(a => a.Info.Model.Id)
-                .Select(g => new ModeloHabilitado(g.Key, g.First().Info.Model.Name, [.. g.OrderBy(a => a.ProviderName, StringComparer.CurrentCultureIgnoreCase)]))
+                .Select(g => new ModeloHabilitado(g.Key, g.First().Info.Model.Name, [.. g.OrderBy(a => a.Info.Price?.UnitPrice ?? decimal.MaxValue).ThenBy(a => a.ProviderName, StringComparer.CurrentCultureIgnoreCase)]))
                 .OrderBy(m => m.Name, StringComparer.CurrentCultureIgnoreCase)
                 .ToList();
             var same = groups.Count == Models.Count && groups.Zip(Models).All(p => p.First.ModelId == p.Second.ModelId && p.First.Accesses.Count == p.Second.Accesses.Count);
@@ -150,6 +194,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
                 foreach (var m in groups) Models.Add(m);
                 SelectedModel = Models.FirstOrDefault(m => m.ModelId == keepModel);
                 SelectedAccess = SelectedModel?.Accesses.FirstOrDefault(a => a.Info.Access.Id == keepAccess) ?? SelectedModel?.Accesses.FirstOrDefault();
+                ApplyFilter();
             }
             OnPropertyChanged(nameof(HasModels));
         }

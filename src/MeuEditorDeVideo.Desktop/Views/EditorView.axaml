@@ -447,14 +447,6 @@
                                 <TextBlock Text="{StaticResource Editor.Biblioteca.Cor}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </Button>
-                        <Button AutomationProperties.Name="{StaticResource Editor.Biblioteca.IA}" Classes="editor-nav"
-                                Classes.selected="{Binding SelectedSection, Converter={x:Static ObjectConverters.Equal}, ConverterParameter={x:Static vm:LibrarySection.AI}}"
-                                Command="{Binding SelectSectionCommand}" CommandParameter="{x:Static vm:LibrarySection.AI}" ToolTip.Tip="{StaticResource Editor.Biblioteca.IA}">
-                            <StackPanel>
-                                <TextBlock Classes="med-icon" Text="&#xE99A;" FontSize="18" HorizontalAlignment="Center" />
-                                <TextBlock Text="{StaticResource Editor.Biblioteca.IA}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                            </StackPanel>
-                        </Button>
                     </UniformGrid>
 
                     <Grid Grid.Row="1" Margin="8" RowDefinitions="Auto,*">
@@ -499,80 +491,6 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <!-- IA remota: modelos dos provedores habilitados, com o clipe selecionado e as mídias da Biblioteca como entradas;
-                             o envio passa pelo serviço da Central de IAs Remotas e na Nuvem e o resultado é revisto no monitor. -->
-                        <ScrollViewer Grid.Row="1" IsVisible="{Binding IsAiSection}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                                      AutomationProperties.Name="IA remota">
-                            <StackPanel Margin="12,8,12,12" Spacing="8" DataContext="{Binding IaRemota}" x:DataType="ai:IaRemotaEditorViewModel">
-                                <TextBlock Text="IA remota" FontWeight="SemiBold" />
-                                <TextBlock Text="Use os modelos dos provedores habilitados. O envio pede o seu consentimento e também aparece na Central de IAs Remotas e na Nuvem."
-                                           TextWrapping="Wrap" Classes="med-muted" />
-                                <StackPanel IsVisible="{Binding !HasModels}" Spacing="6">
-                                    <TextBlock Text="Nenhum modelo habilitado. Cadastre a chave de um provedor na Central de IAs Remotas e na Nuvem." TextWrapping="Wrap" />
-                                    <Button Content="Abrir a Central de IAs Remotas e na Nuvem" Command="{Binding OpenCentralCommand}" HorizontalAlignment="Stretch"
-                                            AutomationProperties.Name="Abrir a Central de IAs" />
-                                </StackPanel>
-                                <StackPanel IsVisible="{Binding HasModels}" Spacing="8">
-                                    <TextBlock Text="Modelo" FontSize="11" />
-                                    <ComboBox ItemsSource="{Binding Models}" SelectedItem="{Binding SelectedModel}" HorizontalAlignment="Stretch" AutomationProperties.Name="Modelo de IA" />
-                                    <StackPanel IsVisible="{Binding HasSeveralAccesses}" Spacing="4">
-                                        <TextBlock Text="Provedor" FontSize="11" />
-                                        <ComboBox ItemsSource="{Binding SelectedModel.Accesses}" SelectedItem="{Binding SelectedAccess}" HorizontalAlignment="Stretch"
-                                                  AutomationProperties.Name="Provedor do modelo" />
-                                    </StackPanel>
-                                    <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" CornerRadius="4" Padding="8"
-                                            IsVisible="{Binding Form, Converter={x:Static ObjectConverters.IsNotNull}}">
-                                        <StackPanel Spacing="6">
-                                            <TextBlock Text="Entradas" FontWeight="SemiBold" FontSize="11" />
-                                            <TextBlock Text="{Binding SelectionText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Clipe selecionado" />
-                                            <Button Content="Usar o clipe selecionado como entrada" Command="{Binding UseClipCommand}" IsEnabled="{Binding CanUseClip}"
-                                                    HorizontalAlignment="Stretch" AutomationProperties.Name="Usar o clipe selecionado como entrada" />
-                                            <TextBlock Text="{Binding LibrarySelectionText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Mídia selecionada na Biblioteca" />
-                                            <Button Content="Usar a mídia selecionada na Biblioteca" Command="{Binding UseLibraryItemCommand}" IsEnabled="{Binding CanUseLibraryItem}"
-                                                    HorizontalAlignment="Stretch" AutomationProperties.Name="Usar a mídia selecionada na Biblioteca" />
-                                            <TextBlock Text="Outras mídias do projeto: use Da biblioteca em cada campo de arquivo." TextWrapping="Wrap" Classes="med-muted" FontSize="10" />
-                                        </StackPanel>
-                                    </Border>
-                                    <vai:FormularioIaView DataContext="{Binding Form}" />
-                                    <TextBlock Text="{Binding Message}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                               AutomationProperties.Name="Mensagem da IA remota" />
-                                </StackPanel>
-                                <StackPanel IsVisible="{Binding HasRuns}" Spacing="6">
-                                    <TextBlock Text="Resultados enviados por aqui" FontWeight="SemiBold" Margin="0,8,0,0" />
-                                    <ItemsControl ItemsSource="{Binding Runs}" AutomationProperties.Name="Execuções da IA remota">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="ai:TarefaViewModel">
-                                                <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,6">
-                                                    <StackPanel Spacing="3">
-                                                        <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
-                                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="12" Height="12" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
-                                                                  Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
-                                                                  AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
-                                                                <Path.RenderTransform>
-                                                                    <RotateTransform />
-                                                                </Path.RenderTransform>
-                                                            </Path>
-                                                            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
-                                                            <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="10" VerticalAlignment="Center" />
-                                                        </StackPanel>
-                                                        <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="10" TextWrapping="Wrap" />
-                                                        <TextBlock Text="{Binding ErrorText}" Foreground="{DynamicResource Med.Danger}" FontSize="10" TextWrapping="Wrap"
-                                                                   IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                                        <Button Content="Rever no monitor" IsEnabled="{Binding CanTest}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).ReviewCommand}" CommandParameter="{Binding}"
-                                                                AutomationProperties.Name="Rever o resultado no monitor" />
-                                                        <Button Content="Inserir na linha do tempo" IsEnabled="{Binding CanInsert}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).InsertCommand}" CommandParameter="{Binding}"
-                                                                AutomationProperties.Name="Inserir o resultado na linha do tempo" />
-                                                    </StackPanel>
-                                                </Border>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </StackPanel>
-                            </StackPanel>
-                        </ScrollViewer>
 
                         <!-- Textos: modelos (texto, título, tarja, créditos, legenda) e legendas SRT/VTT (F8) -->
                         <Panel Grid.Row="1" Margin="0,8,0,0" IsVisible="{Binding IsTextSection}">
@@ -1333,6 +1251,102 @@
                     <TabItem x:Name="AbaIa" Classes="editor-aba" Tag="&#xE99A;" Header="{StaticResource Editor.Propriedades.IA}" AutomationProperties.Name="Inteligência artificial">
                         <panels:ClipAiPanel DataContext="{Binding AiInspector}" />
                     </TabItem>
+                    <TabItem x:Name="AbaIaRemota" Classes="editor-aba" Tag="&#xF6A5;" Header="{StaticResource Editor.Propriedades.IARemota}" AutomationProperties.Name="IA remota">
+                        <!-- IA remota: modelos dos provedores habilitados, com o clipe selecionado e as mídias da Biblioteca como entradas;
+                             o envio passa pelo serviço da Central de IAs Remotas e na Nuvem e o resultado é revisto no monitor. -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                      AutomationProperties.Name="IA remota">
+                            <StackPanel Margin="12,8,12,12" Spacing="8" DataContext="{Binding IaRemota}" x:DataType="ai:IaRemotaEditorViewModel">
+                                <TextBlock Text="IA remota" FontWeight="SemiBold" />
+                                <StackPanel IsVisible="{Binding !HasModels}" Spacing="6">
+                                    <TextBlock Text="Nenhum modelo habilitado. Cadastre a chave de um provedor na Central de IAs Remotas e na Nuvem." TextWrapping="Wrap" />
+                                    <Button Content="Abrir a Central de IAs Remotas e na Nuvem" Command="{Binding OpenCentralCommand}" HorizontalAlignment="Stretch"
+                                            AutomationProperties.Name="Abrir a Central de IAs" />
+                                </StackPanel>
+                                <StackPanel IsVisible="{Binding HasModels}" Spacing="8">
+                                    <TextBlock Text="O que você quer fazer" FontSize="11" />
+                                    <ComboBox ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" HorizontalAlignment="Stretch"
+                                              PlaceholderText="Escolha uma opção" AutomationProperties.Name="Filtro dos modelos de IA">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate x:DataType="ai:AcaoRapida">
+                                                <StackPanel Spacing="1" Margin="0,2">
+                                                    <TextBlock Text="{Binding Title}" />
+                                                    <TextBlock Text="{Binding Description}" Classes="med-muted" FontSize="10" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                        <ComboBox.SelectionBoxItemTemplate>
+                                            <DataTemplate x:DataType="ai:AcaoRapida">
+                                                <TextBlock Text="{Binding Title}" />
+                                            </DataTemplate>
+                                        </ComboBox.SelectionBoxItemTemplate>
+                                    </ComboBox>
+                                    <TextBlock Text="Modelo" FontSize="11" />
+                                    <ComboBox ItemsSource="{Binding FilteredModels}" SelectedItem="{Binding SelectedModel}" IsEnabled="{Binding CanChooseModel}" HorizontalAlignment="Stretch"
+                                              AutomationProperties.Name="Modelo de IA" />
+                                    <TextBlock Text="Nenhum modelo habilitado serve a esta opção. Escolha outra ou cadastre a chave de outro provedor." TextWrapping="Wrap" Classes="med-muted" FontSize="11"
+                                               IsVisible="{Binding NoModelsForCategory}" />
+                                    <StackPanel IsVisible="{Binding HasSeveralAccesses}" Spacing="4">
+                                        <TextBlock Text="Provedor" FontSize="11" />
+                                        <ComboBox ItemsSource="{Binding AccessOptions}" SelectedItem="{Binding SelectedAccess}" HorizontalAlignment="Stretch"
+                                                  AutomationProperties.Name="Provedor do modelo" />
+                                    </StackPanel>
+                                    <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" CornerRadius="4" Padding="8"
+                                            IsVisible="{Binding Form, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="Entradas" FontWeight="SemiBold" FontSize="11" />
+                                            <TextBlock Text="{Binding SelectionText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Clipe selecionado" />
+                                            <Button Content="Usar o clipe selecionado como entrada" Command="{Binding UseClipCommand}" IsEnabled="{Binding CanUseClip}"
+                                                    HorizontalAlignment="Stretch" AutomationProperties.Name="Usar o clipe selecionado como entrada" />
+                                            <TextBlock Text="{Binding LibrarySelectionText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Mídia selecionada na Biblioteca" />
+                                            <Button Content="Usar a mídia selecionada na Biblioteca" Command="{Binding UseLibraryItemCommand}" IsEnabled="{Binding CanUseLibraryItem}"
+                                                    HorizontalAlignment="Stretch" AutomationProperties.Name="Usar a mídia selecionada na Biblioteca" />
+                                            <TextBlock Text="Outras mídias do projeto: use Da biblioteca em cada campo de arquivo." TextWrapping="Wrap" Classes="med-muted" FontSize="10" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Panel IsVisible="{Binding Form, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                        <vai:FormularioIaView DataContext="{Binding Form}" />
+                                    </Panel>
+                                    <TextBlock Text="{Binding Message}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                               AutomationProperties.Name="Mensagem da IA remota" />
+                                </StackPanel>
+                                <StackPanel IsVisible="{Binding HasRuns}" Spacing="6">
+                                    <TextBlock Text="Resultados enviados por aqui" FontWeight="SemiBold" Margin="0,8,0,0" />
+                                    <ItemsControl ItemsSource="{Binding Runs}" AutomationProperties.Name="Execuções da IA remota">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="ai:TarefaViewModel">
+                                                <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,6">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="12" Height="12" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
+                                                                  Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
+                                                                  AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
+                                                                <Path.RenderTransform>
+                                                                    <RotateTransform />
+                                                                </Path.RenderTransform>
+                                                            </Path>
+                                                            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+                                                            <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="10" VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="10" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding ErrorText}" Foreground="{DynamicResource Med.Danger}" FontSize="10" TextWrapping="Wrap"
+                                                                   IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                        <Button Content="Rever no monitor" IsEnabled="{Binding CanTest}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).ReviewCommand}" CommandParameter="{Binding}"
+                                                                AutomationProperties.Name="Rever o resultado no monitor" />
+                                                        <Button Content="Inserir na linha do tempo" IsEnabled="{Binding CanInsert}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).InsertCommand}" CommandParameter="{Binding}"
+                                                                AutomationProperties.Name="Inserir o resultado na linha do tempo" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </TabItem>
                     <TabItem x:Name="AbaAudio" Classes="editor-aba" Tag="&#xE8D6;" Header="{StaticResource Editor.Propriedades.Audio}" AutomationProperties.Name="{StaticResource Editor.Propriedades.Audio}">
                         <panels:ClipAudioPanel DataContext="{Binding AudioInspector}" />
                     </TabItem>
@@ -1379,28 +1393,11 @@
                             </ListBox.ItemTemplate>
                         </ListBox>
                     </TabItem>
+                    <!-- Atalhos de ajuda na mesma faixa das abas: não abrem conteúdo; ao serem escolhidos executam a ação e devolvem a aba anterior -->
+                    <TabItem x:Name="AbaManual" Classes="editor-aba" Tag="&#xE82D;" Header="Manual do usuário" AutomationProperties.Name="Manual do usuário" />
+                    <TabItem x:Name="AbaAssistente" Classes="editor-aba" Tag="&#xE99A;" Header="Assistente virtual" AutomationProperties.Name="Assistente virtual" />
                 </TabControl>
 
-                <!-- Atalhos de ajuda no canto inferior direito: manual do usuário e assistente virtual -->
-                <Border x:Name="AtalhosAjuda" Grid.Row="2" Margin="6,0,6,6" Padding="4" CornerRadius="6"
-                        Background="{DynamicResource Med.Background}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1">
-                    <Grid ColumnDefinitions="*,*">
-                        <Button Grid.Column="0" Margin="0,0,2,0" Padding="8,6" HorizontalAlignment="Stretch" Click="Manual_Click"
-                                AutomationProperties.Name="Manual do usuário">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Classes="med-icon" Text="&#xE82D;" FontSize="16" Foreground="{DynamicResource Med.Accent}" />
-                                <TextBlock Text="Manual do usuário" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                            </StackPanel>
-                        </Button>
-                        <Button Grid.Column="1" Margin="2,0,0,0" Padding="8,6" HorizontalAlignment="Stretch" Click="AtalhoAssistente_Click"
-                                AutomationProperties.Name="Assistente virtual">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Classes="med-icon" Text="&#xE99A;" FontSize="16" Foreground="{DynamicResource Med.Accent}" />
-                                <TextBlock Text="Assistente virtual" Margin="8,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                            </StackPanel>
-                        </Button>
-                    </Grid>
-                </Border>
             </Grid>
         </Border>
 
@@ -1455,25 +1452,31 @@
                         <TextBlock Text="{StaticResource Editor.Propriedades.IA}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Button>
-                <Button Classes="editor-nav barra-prop" Tag="6" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Audio}" ToolTip.Tip="{StaticResource Editor.Propriedades.Audio}">
+                <Button Classes="editor-nav barra-prop" Tag="6" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.IARemota}" ToolTip.Tip="{StaticResource Editor.Propriedades.IARemota}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xF6A5;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.IARemota}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="7" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Audio}" ToolTip.Tip="{StaticResource Editor.Propriedades.Audio}">
                     <StackPanel>
                         <TextBlock Classes="med-icon" Text="&#xE8D6;" FontSize="18" HorizontalAlignment="Center" />
                         <TextBlock Text="{StaticResource Editor.Propriedades.Audio}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Button>
-                <Button Classes="editor-nav barra-prop" Tag="7" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Efeitos}" ToolTip.Tip="{StaticResource Editor.Propriedades.Efeitos}">
+                <Button Classes="editor-nav barra-prop" Tag="8" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Efeitos}" ToolTip.Tip="{StaticResource Editor.Propriedades.Efeitos}">
                     <StackPanel>
                         <TextBlock Classes="med-icon" Text="&#xE706;" FontSize="18" HorizontalAlignment="Center" />
                         <TextBlock Text="{StaticResource Editor.Propriedades.Efeitos}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Button>
-                <Button Classes="editor-nav barra-prop" Tag="8" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Cor}" ToolTip.Tip="{StaticResource Editor.Propriedades.Cor}">
+                <Button Classes="editor-nav barra-prop" Tag="9" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Cor}" ToolTip.Tip="{StaticResource Editor.Propriedades.Cor}">
                     <StackPanel>
                         <TextBlock Classes="med-icon" Text="&#xE790;" FontSize="18" HorizontalAlignment="Center" />
                         <TextBlock Text="{StaticResource Editor.Propriedades.Cor}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Button>
-                <Button Classes="editor-nav barra-prop" Tag="9" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Historico}" ToolTip.Tip="{StaticResource Editor.Propriedades.Historico}">
+                <Button Classes="editor-nav barra-prop" Tag="10" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Historico}" ToolTip.Tip="{StaticResource Editor.Propriedades.Historico}">
                     <StackPanel>
                         <TextBlock Classes="med-icon" Text="&#xE81C;" FontSize="18" HorizontalAlignment="Center" />
                         <TextBlock Text="{StaticResource Editor.Propriedades.Historico}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />

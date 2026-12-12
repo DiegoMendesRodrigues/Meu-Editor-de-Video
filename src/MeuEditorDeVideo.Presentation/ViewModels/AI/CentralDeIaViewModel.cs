@@ -188,6 +188,43 @@ public sealed record AcaoRapida(string Title, string Description, string Capabil
 /// <summary>Um grupo de ações rápidas, com o título que aparece acima dos botões.</summary>
 public sealed record GrupoDeAcoes(string Title, IReadOnlyList<AcaoRapida> Actions);
 
+/// <summary>As ações rápidas (grupos e capacidades): usadas pelos botões da Visão geral e pelo filtro da aba IA Remota do editor.</summary>
+public static class AcoesRapidas
+{
+    public static IReadOnlyList<GrupoDeAcoes> Groups { get; } =
+    [
+        new("Criar",
+        [
+            new("Criar vídeo", "A partir de uma descrição", CloudCapabilities.TextToVideo),
+            new("Criar imagem", "A partir de uma descrição", CloudCapabilities.TextToImage),
+            new("Criar roteiro", "Roteiros e textos para narração", CloudCapabilities.TextGeneration),
+            new("Narração (TTS)", "Gerar voz para o vídeo", CloudCapabilities.TextToSpeech),
+            new("Criar música", "Trilha a partir de uma descrição", CloudCapabilities.MusicGeneration),
+            new("Efeitos sonoros", "Sons a partir de uma descrição", CloudCapabilities.SoundEffects),
+            new("Vídeo com avatar", "Um avatar falando o seu texto", CloudCapabilities.AvatarGeneration),
+        ]),
+        new("Transformar",
+        [
+            new("Animar imagem", "Transformar uma imagem em vídeo", CloudCapabilities.ImageToVideo),
+            new("Transformar imagem", "Editar uma imagem que você tem", CloudCapabilities.ImageToImage),
+            new("Transformar vídeo", "Editar ou estender um vídeo", CloudCapabilities.VideoToVideo),
+            new("Ampliar", "Mais resolução e nitidez", CloudCapabilities.Upscale),
+            new("Remover fundo", "De uma imagem ou de um vídeo", CloudCapabilities.BackgroundRemoval),
+        ]),
+        new("Voz e áudio",
+        [
+            new("Transcrever fala", "Legendas a partir do áudio", CloudCapabilities.SpeechToText),
+            new("Isolar voz", "Separar a voz e reduzir o ruído", CloudCapabilities.AudioIsolation),
+            new("Trocar a voz", "Refazer uma gravação com outra voz", CloudCapabilities.VoiceConversion),
+            new("Sincronizar lábios", "Ajustar a boca a um novo áudio", CloudCapabilities.LipSync),
+            new("Traduzir e dublar", "Um vídeo em outro idioma", CloudCapabilities.VideoTranslation),
+        ]),
+    ];
+
+    /// <summary>Todas as ações, na ordem dos grupos.</summary>
+    public static IReadOnlyList<AcaoRapida> All => [.. Groups.SelectMany(g => g.Actions)];
+}
+
 public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : SecaoCentralDeIaViewModel(servico, page)
 {
     public override string Title => "Visão geral";
@@ -218,35 +255,7 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
     public partial bool ShowSubscriptionNotice { get; set; } = true;
 
     /// <summary>As ações rápidas em três grupos (criar, transformar, voz e áudio); cada botão abre o catálogo filtrado por uma capacidade.</summary>
-    public IReadOnlyList<GrupoDeAcoes> QuickGroups { get; } =
-    [
-        new("Criar",
-        [
-            new("Criar vídeo", "A partir de uma descrição", CloudCapabilities.TextToVideo),
-            new("Criar imagem", "A partir de uma descrição", CloudCapabilities.TextToImage),
-            new("Criar roteiro", "Roteiros e textos para narração", CloudCapabilities.TextGeneration),
-            new("Narração (TTS)", "Gerar voz para o vídeo", CloudCapabilities.TextToSpeech),
-            new("Criar música", "Trilha a partir de uma descrição", CloudCapabilities.MusicGeneration),
-            new("Efeitos sonoros", "Sons a partir de uma descrição", CloudCapabilities.SoundEffects),
-            new("Vídeo com avatar", "Um avatar falando o seu texto", CloudCapabilities.AvatarGeneration),
-        ]),
-        new("Transformar",
-        [
-            new("Animar imagem", "Transformar uma imagem em vídeo", CloudCapabilities.ImageToVideo),
-            new("Transformar imagem", "Editar uma imagem que você tem", CloudCapabilities.ImageToImage),
-            new("Transformar vídeo", "Editar ou estender um vídeo", CloudCapabilities.VideoToVideo),
-            new("Ampliar", "Mais resolução e nitidez", CloudCapabilities.Upscale),
-            new("Remover fundo", "De uma imagem ou de um vídeo", CloudCapabilities.BackgroundRemoval),
-        ]),
-        new("Voz e áudio",
-        [
-            new("Transcrever fala", "Legendas a partir do áudio", CloudCapabilities.SpeechToText),
-            new("Isolar voz", "Separar a voz e reduzir o ruído", CloudCapabilities.AudioIsolation),
-            new("Trocar a voz", "Refazer uma gravação com outra voz", CloudCapabilities.VoiceConversion),
-            new("Sincronizar lábios", "Ajustar a boca a um novo áudio", CloudCapabilities.LipSync),
-            new("Traduzir e dublar", "Um vídeo em outro idioma", CloudCapabilities.VideoTranslation),
-        ]),
-    ];
+    public IReadOnlyList<GrupoDeAcoes> QuickGroups => AcoesRapidas.Groups;
 
     /// <summary>Todos os botões, na ordem dos grupos.</summary>
     public IReadOnlyList<AcaoRapida> QuickActions => [.. QuickGroups.SelectMany(g => g.Actions)];
