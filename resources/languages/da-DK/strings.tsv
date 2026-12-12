@@ -3275,7 +3275,6 @@ e84e2ca1	Model og udbyder
 ba0c2101	Model: {0}
 8fccd1a9	Modeller
 224a9822	Ugyldig valuta i '{0}/{1}'.
-8b3ae17e	Viser {0} af {1} modeller
 175c955e	Årsag til blokering
 673b38c0	Voice-over (TTS)
 997b0da0	Voice-over ud fra tekst (fiktiv).
@@ -3348,7 +3347,6 @@ ed477c70	Udbyder Alfa (fiktiv)
 dd6378cf	Udbydere
 622d10e8	Udbydere, modeller, priser og forbrug. Lokal AI sender intet; skyen kun med dit samtykke.
 917b54f0	Antal
-f214e93d	Antal modeller
 d7dbc9c5	Kladde
 5b455ade	Fjern nøgle
 9eba8e04	Fjern API-nøgle
@@ -3510,7 +3508,6 @@ de9e90ba	Den modtagne fil ligger i en mappegenvej og blev afvist.
 4f9f9769	Feltet "{0}" accepterer ikke {1}-filer; det accepterer: {2}.
 03f598bf	En af filerne blev ændret, efter du gav din godkendelse. Intet blev sendt til udbyderen; tjek filerne, og prøv igen.
 2c5c9a1d	Felthjælp
-bfa8ef48	Vis eller skjul hjælp til dette felt
 58012479	Felthjælpetekst
 988e0765	Udbyderen afviste API-nøglen.
 2258da69	Betaling afvist: tjek abonnementet og kreditterne på din konto hos udbyderen.
@@ -3691,3 +3688,155 @@ afd5d3f1	Luk teksten og vend tilbage til monitoren
 8a61b61a	Teksten kunne ikke åbnes: 
 be8b7ee7	Filens indhold er ikke gyldig tekst.
 d070520e	Resultatets tekst
+fd687c17	Generér billede
+499c66d6	Generér tekst
+eb3ffabf	Generér video
+809ef412	Generér lyd
+4ffc9016	4K (3840×2160). Den højeste videokvalitet; den er også den dyreste og langsomste.
+ccdcca6a	Kameraet bevæger sig frem mod motivet og kommer tættere på scenen.
+e989b21f	Kameraet sænkes som på en kran og nærmer sig jordhøjde.
+e914075d	Kameraet glider mod højre og følger scenen fra siden.
+67401455	Kameraet glider mod venstre og følger scenen fra siden.
+bc0b0058	Kameraet bakker væk fra motivet og viser mere af scenen.
+934a84ed	Kameraet hæves som på en kran og afslører scenen oppefra.
+95dc0638	Tilføjer moderat detaljer til din tekst og holder sig til retningen i din anmodning.
+03322aab	Generel justering, god til alle slags billeder.
+da606f51	Udseende som et naturligt fotografi med realistiske teksturer og lys.
+a0f7ede2	Kunst og illustration, hvor de tegnede streger og farver bevares.
+01b4dd22	Filmscener og fotografi med kameraudseende og naturligt lys.
+81754d07	Omkring 1000 pixel på den længste side. God til skærm og internet; den billigste.
+aa2496cd	Omkring 1500 pixel på den længste side. Flere detaljer end 1K til en mellempris.
+63b53878	Omkring 2000 pixel på den længste side. Egner sig til store skærme og små udskrifter; koster mere.
+450370dd	Omkring 4000 pixel på den længste side. Egner sig til udskrift og detaljeudsnit; den dyreste og langsomste.
+6dbc0cbc	Stillestående kamera: bevægelsen ligger kun i scenen.
+b02a6929	Fordobler billedets bredde og højde (4 gange så mange pixel). Sikrere og hurtigere forstørrelse.
+c8864dcb	Spilelementer som figurer, genstande og stiliserede miljøer.
+f64f1d84	Cyberpunk-stil: futuristisk by, neonlys og natlig stemning.
+a926aea3	Japansk animestil: tydelige konturer, store øjne og levende farver.
+0e4e928a	Stil som en 3D-animationsfilm med afrundede figurer og studielys.
+c1899121	Tegneserie-stil med kraftige streger og flade farver.
+c73db468	Modellervoks-stil, som stop motion-animation med lerfigurer.
+f09eb355	Friere og mere kunstnerisk stil. Egner sig til illustrationer og kreative kompositioner.
+1d1564e5	Ekstremt bredt liggende format. Sjælden brug: meget brede og lave bannere.
+d45e8ff5	Bredt liggende format. Egner sig til bannere og overskrifter.
+41867306	Smalt stående format. Egner sig til sidebannere og lange rulninger.
+abe6059c	Ekstremt højt stående format. Sjælden brug: meget høje og smalle bannere.
+ed4a2d81	Luk hjælpen
+509db5e7	Science fiction og gys med mørk stemning og markante detaljer.
+134dde22	Full HD (1920×1080). Egner sig til den endelige aflevering og store skærme; koster mere.
+edfd77d1	Ensfarvet baggrund uden gennemsigtighed. Det normale til fotos og hele scener.
+3fb77e9e	Gennemsigtig baggrund. Egner sig til logoer, ikoner og udklip, der placeres oven på et andet billede.
+fb89dc15	H.264: åbner i næsten alle programmer og på næsten alle enheder. Det mest kompatible valg.
+08bc6636	H.265 (HEVC): mindre fil med samme kvalitet, men nogle ældre enheder og programmer kan ikke åbne den.
+85fdf9b4	HD (1280×720). God balance mellem kvalitet og pris til de fleste formål.
+f556aee8	Liggende 16:9, fra tv og YouTube. Egner sig til videoomslag og computerskærme.
+75714ef7	Liggende 4:3, som de gamle tv og tablets. Egner sig til præsentationer.
+7e8f2cc1	Liggende HD på 1280×720 (16:9). Egner sig til tv- og YouTube-videoer.
+8cdf708c	Meget bredt liggende, som en moderne mobil på langs. Egner sig til videoer optaget på mobilen på langs.
+f4caaae0	Klassisk liggende, som de gamle tv og tablets. Egner sig til præsentationer og traditionelle videoer.
+8a95c22d	Liggende på 1536×1024 (3:2). Egner sig til landskabsfotos og omslag.
+ef42ae21	Liggende fra tv, YouTube og computer. Standardformatet for video.
+681e34da	Liggende fotoformat, som i fotokameraer. Egner sig til landskabsfotos og begivenhedsfotos.
+51ec3f5f	Panoramisk liggende (dobbelt så bredt). Egner sig til omslag og sideoverskrifter.
+9da92ea1	Liggende, lidt lavere end 3:2. Egner sig til fotos og kort.
+7c47a69b	Komprimeret billede med lille fil. Egner sig til fotos og internet; gemmer ikke gennemsigtighed.
+0663c127	Moderne billede, lille og af god kvalitet, med gennemsigtighed. Egner sig til internettet; nogle ældre programmer kan ikke åbne det.
+fa366c8d	Billede uden kvalitetstab og med understøttelse af gennemsigtighed. Egner sig til redigering og logoer; filen er større.
+4f2f96f5	Billeder lavet i 3D med rene overflader og render-lys.
+76019a39	Rene og bløde billeder med færre detaljer og mindre visuel støj.
+d58aa86e	Læser teksten præcis, som den er skrevet. Brug den, når du allerede har skrevet tal og forkortelser ud.
+72821660	MP3 på 22,05 kHz ved 32 kbps. Meget lille fil og enkel kvalitet; egner sig til stemmeudkast.
+1c8024a8	MP3 på 44,1 kHz ved 128 kbps. Høj kvalitet og standarden hos de fleste lydtjenester.
+c96798ff	MP3 på 44,1 kHz ved 64 kbps. Lille fil og god kvalitet til talt tekst.
+e1a75f22	MP3 på 44,1 kHz ved 96 kbps. God kvalitet til stemme og enkle lydspor med moderat filstørrelse.
+4ed4faac	Markerer tidspunktet for hvert bogstav. Egner sig til tekstanimation og meget præcis synkronisering.
+51b239cc	Markerer start- og sluttidspunktet for hvert ord. Egner sig til synkroniserede undertekster.
+0f54db4f	Forbedrer din tekst med flere detaljer, før der genereres. Rigere resultat med lidt mere ventetid.
+8d2bec50	Forbedrer din tekst hurtigt og enkelt. Tager kortere tid.
+da42a397	Vis hjælp til dette felt
+7af0730d	Illusio-motor: blødere resultat, velegnet til illustrationer, landskaber og portrætter.
+654197e3	Sharpy-motor: skarpere og mere detaljeret resultat, velegnet til realistiske fotos og produkter.
+de1eb223	Sparkle-motor: balance mellem skarphed og blødhed med mere glans og detaljer. Egner sig til generel brug.
+b31e7c08	Ganger bredde og højde med 16. Ekstrem forstørrelse: modellen opfinder mange detaljer, og prisen er høj.
+def44ab0	Ganger bredde og højde med 8. Kan opfinde detaljer; brug den til helt små billeder.
+85d1f4be	Markerer ikke tid: returnerer kun den transskriberede tekst.
+f60e8efe	Niveau 1: sikkerhedsfilteret er det strengeste og blokerer mest indhold.
+b4a0413c	Niveau 2: strengt filter. Den anbefalede indstilling til de fleste formål.
+b2b0a4a7	Niveau 3: lidt mere tilladende filter.
+0665a348	Niveau 4: mellemfilter, der blokerer mindre indhold.
+7c5a36e5	Niveau 5: tilladende filter, der blokerer lidt indhold.
+49559d60	Niveau 6: sikkerhedsfilteret er det mest tilladende og blokerer mindst indhold.
+7e1cfa0b	Magnific vælger den motor, der passer bedst til billedet.
+40ccb1e8	Fokus flytter sig fra ét element i scenen til et andet uden at bevæge kameraet.
+07be17ec	Modellen vælger den baggrund, der passer bedst til din anmodning.
+e0919a7b	Modellen afgør, om den skal tænke, før den svarer.
+4b50c912	Modellen vælger videoens varighed ud fra din anmodning.
+4d6c299a	Modellen vælger formatet, og billedet er omkring 1000 pixel på den længste side. Det er den billigste mulighed.
+1fa91f21	Modellen vælger formatet, og billedet er omkring 1500 pixel på den længste side. Mellempris.
+ed2ee394	Modellen vælger formatet, og billedet er omkring 2000 pixel på den længste side. Flere detaljer og højere pris.
+f2b4e253	Modellen vælger selv formatet ud fra din anmodning (eller det uploadede billede).
+1d0e4bcf	Modellen vælger kvaliteten ud fra din anmodning.
+c8e64f23	Modellen vælger billedets størrelse ud fra din anmodning.
+b8a1d33b	Modellen svarer direkte uden at tænke først. Hurtigere og billigere.
+e7006495	Modellen tænker altid, før den svarer. Forbedrer komplekse anmodninger, men tager længere tid og koster mere.
+ac650c9e	Udbyderen afgør, om tal, datoer og forkortelser skrives ud, før der tales.
+66705ae5	Udbyderen vælger den mest passende videocodec.
+2ba85b24	Landskaber og natur med fremhævning af løv, himmel og vand.
+edfaecf9	Quad HD (2560×1440). Skarpere end Full HD; koster mere og tager længere tid.
+9a8390cd	Kvadrat på 1024×1024. Egner sig til ikoner, avatarer og opslag i feed.
+4521e53a	Kvadrat på 768×768. Egner sig til videoer i kvadratisk format.
+29db58f8	Kvadrat i høj opløsning. Flere detaljer end standardkvadratet, til en lidt højere pris.
+19e10333	Kvadrat i standardstørrelse. Egner sig til ikoner, avatarer og opslag i feed.
+ba523940	Kvadrat. Egner sig til profilbilleder, ikoner, albumcovers og opslag i feed.
+f5fa33f4	Firdobler bredde og højde. Egner sig til små billeder, der skal udskrives eller vises på en stor skærm.
+b89fdf84	Høj kvalitet: flere detaljer og mere skarphed med højere pris og længere tid.
+c5070af9	Lav kvalitet: hurtigere og billigere. Egner sig til tests og udkast.
+ce90350b	Basiskvalitet (640×360). Egner sig til hurtige tests; den billigste.
+32a9d1d2	Lav mellemkvalitet (960×540). Egner sig til skarpere udkast.
+d1ef76ae	Meget høj kvalitet: maksimale detaljer, dyrere og langsommere.
+3c912fe8	Maksimal kvalitet: det bedst mulige resultat med den højeste pris og den længste ventetid.
+70901196	Middel kvalitet: god balance mellem pris, hastighed og detaljer.
+3676883c	Lav standardkvalitet (854×480). Egner sig til udkast og tests til lavere pris.
+b9adba76	Kvalitet tæt på HD (1366×768 i liggende format). God balance mellem kvalitet og pris.
+86429cfd	Næsten kvadratisk, lidt bredere end højt. Egner sig til trykte fotos og opslag i feed.
+e8a88ff0	Høj ræsonnering: analyserer mere, før den svarer, til komplekse anmodninger; tager længere tid og koster mere.
+dfe01744	Lav ræsonnering: tænker lidt, før den svarer; hurtigere og billigere.
+09341a7b	Middel ræsonnering: balance mellem analysens kvalitet, tid og pris.
+474ab08f	Minimal ræsonnering: meget hurtigt svar med lidt analyse. Egner sig til enkle anmodninger.
+7ab9acc0	Endnu stærkere realisme med mange detaljer i hud, stof og materialer.
+96acb01a	Omskriver din tekst med flere detaljer for at opnå det bedste resultat. Tager lidt længere tid.
+1fc8eec2	Portrætter med udseende som i et magasin og et professionelt fotoshoot.
+f96f53a8	Markante portrætter med mere kontrast og tekstur.
+818a7d69	Bløde portrætter med naturlig hud og lidt ruhed.
+3788ae6a	Følger teksten i din anmodning godt og er hurtig. Egner sig til ideer og variationer.
+85d05cbb	Skriver altid ud, før der tales: "12" bliver til "tolv". Undgår læsefejl med tal og forkortelser.
+562043eb	Høj datahastighed. Mere billedkvalitet og større fil.
+8e5e75dd	Standard datahastighed. Mindre fil og god kvalitet til de fleste formål.
+c2654250	Ultrabredt, biografens format. Egner sig til brede scener og filmudseende.
+148a88d6	Bruger din tekst præcis, som den er skrevet, uden at tilføje noget.
+7c024f18	Stående 3:4. Egner sig til portrætter og plakater.
+c959d087	Stående 9:16, fra mobilen. Egner sig til Stories, Reels og Shorts.
+d6f75f1a	Stående HD på 720×1280 (9:16). Egner sig til mobilvideoer, Reels og Stories.
+e8f85849	Højt stående, som skærmen på en moderne mobil i opretstående position. Egner sig til mobilvideoer.
+ce9eac8b	Meget højt stående (halv bredde). Egner sig til plakater og lodrette bannere.
+5d8ede50	Klassisk stående. Egner sig til portrætter og plakater.
+335f8b93	Stående på 1024×1536 (2:3). Egner sig til portrætter, plakater og Stories.
+8dd3a735	Stående fra mobilen. Egner sig til Reels, Stories, Shorts og TikTok.
+79535f7d	Stående portrætformat. Egner sig til portrætter, plakater og opslag.
+e6fd8d64	Stående til feed. Egner sig til Instagram-opslag og sociale medier.
+1674592b	Stående, lidt højere end 3:4. Egner sig til portrætter og magasinforsider.
+ea35a115	MOV-video (QuickTime). Egner sig til professionel redigering, især i Apple-programmer.
+4a2b074e	MP4-video, som næsten alle programmer og enheder kan åbne. Det sikreste valg til video.
+5e4e89a6	WebM-video, let og lavet til internettet. Nogle redigeringsprogrammer kan ikke åbne den.
+ce197f67	Video på {0} sekunder. Prisen stiger med varigheden.
+c21bbeff	WAV uden komprimering ved 24 kHz. Tro stemmekvalitet med stor fil; egner sig til redigering.
+d5c6f9cf	WAV uden komprimering ved 48 kHz. Studiekvalitet og standard for professionel video; den største fil.
+3629c0b2	{0} (automatisk) til {1}
+e363faa6	Indlæs valgmuligheder
+57168629	Indlæs udbyderens valgmuligheder
+ea127ab2	Fra din konto
+96a4ecd6	Listen kunne ikke hentes lige nu. Kontrollér, at skyen og udbyderen er slået til, og at nøglen er gemt.
+03207349	Listen kunne ikke hentes hos udbyderen lige nu ({0}).
+eda51b74	Udbyderen returnerede ingen valgmuligheder.
+07b7ea61	Udbyderens valgmuligheder
+292a976c	Offentlig hos udbyderen

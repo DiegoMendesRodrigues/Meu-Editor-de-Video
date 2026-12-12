@@ -3275,7 +3275,6 @@ e84e2ca1	Model dan penyedia
 ba0c2101	Model: {0}
 8fccd1a9	Model
 224a9822	Mata uang tidak valid di '{0}/{1}'.
-8b3ae17e	Menampilkan {0} dari {1} model
 175c955e	Alasan pemblokiran
 673b38c0	Narasi (TTS)
 997b0da0	Narasi dari teks (fiktif).
@@ -3348,7 +3347,6 @@ ed477c70	Penyedia Alfa (fiktif)
 dd6378cf	Penyedia
 622d10e8	Penyedia, model, harga, dan konsumsi. AI lokal tidak mengirim apa pun; cloud hanya dengan persetujuan Anda.
 917b54f0	Jumlah
-f214e93d	Jumlah model
 d7dbc9c5	Draf
 5b455ade	Hapus kunci
 9eba8e04	Hapus kunci API
@@ -3510,7 +3508,6 @@ de9e90ba	File yang diterima berada di dalam pintasan folder dan ditolak.
 4f9f9769	Kolom "{0}" tidak menerima file {1}; yang diterima: {2}.
 03f598bf	Salah satu file berubah setelah Anda memberi izin. Tidak ada yang dikirim ke penyedia; periksa file lalu coba lagi.
 2c5c9a1d	Bantuan kolom
-bfa8ef48	Tampilkan atau sembunyikan bantuan kolom ini
 58012479	Teks bantuan kolom
 988e0765	Penyedia menolak kunci API.
 2258da69	Pembayaran ditolak: periksa paket dan kredit akun Anda di penyedia.
@@ -3691,3 +3688,155 @@ afd5d3f1	Tutup teks dan kembali ke monitor
 8a61b61a	Teks tidak dapat dibuka: 
 be8b7ee7	Isi berkas bukan teks yang valid.
 d070520e	Teks hasil
+fd687c17	Buat gambar
+499c66d6	Buat teks
+eb3ffabf	Buat video
+809ef412	Buat audio
+4ffc9016	4K (3840×2160). Kualitas video tertinggi; juga yang paling mahal dan paling lambat.
+ccdcca6a	Kamera maju mendekati subjek, mendekatkan adegan.
+e989b21f	Kamera turun, seperti pada crane, mendekati permukaan tanah.
+e914075d	Kamera bergeser ke kanan, mengikuti adegan dari samping.
+67401455	Kamera bergeser ke kiri, mengikuti adegan dari samping.
+bc0b0058	Kamera mundur, menjauhi subjek dan menampilkan lebih banyak adegan.
+934a84ed	Kamera naik, seperti pada crane, menampilkan adegan dari atas.
+95dc0638	Menambahkan detail pada teks Anda secara moderat, tetap sesuai arah permintaan.
+03322aab	Penyesuaian umum, cocok untuk semua jenis gambar.
+da606f51	Tampilan foto alami, dengan tekstur dan cahaya yang realistis.
+a0f7ede2	Seni dan ilustrasi, dengan garis dan warna gambar yang tetap terjaga.
+01b4dd22	Adegan film dan fotografi, dengan tampilan kamera dan cahaya alami.
+81754d07	Sekitar 1000 piksel pada sisi terpanjang. Bagus untuk layar dan internet; yang paling murah.
+aa2496cd	Sekitar 1500 piksel pada sisi terpanjang. Lebih detail daripada 1K, dengan biaya menengah.
+63b53878	Sekitar 2000 piksel pada sisi terpanjang. Cocok untuk layar besar dan cetakan kecil; biayanya lebih tinggi.
+450370dd	Sekitar 4000 piksel pada sisi terpanjang. Cocok untuk cetakan dan potongan detail; yang paling mahal dan paling lambat.
+6dbc0cbc	Kamera diam: gerakan hanya ada pada adegan.
+b02a6929	Menggandakan lebar dan tinggi gambar (4 kali lebih banyak piksel). Pembesaran yang lebih aman dan cepat.
+c8864dcb	Elemen game, seperti karakter, item, dan latar bergaya.
+f64f1d84	Gaya cyberpunk: kota futuristik, lampu neon, dan suasana malam.
+a926aea3	Gaya animasi Jepang: kontur tegas, mata besar, dan warna cerah.
+0e4e928a	Gaya film animasi 3D, dengan karakter membulat dan cahaya studio.
+c1899121	Gaya komik, dengan garis tebal dan warna datar.
+c73db468	Gaya plastisin, seperti animasi stop motion dengan boneka tanah liat.
+f09eb355	Gaya yang lebih bebas dan artistik. Cocok untuk ilustrasi dan komposisi kreatif.
+1d1564e5	Strip horizontal ekstrem. Jarang dipakai: banner yang sangat lebar dan pendek.
+d45e8ff5	Strip horizontal lebar. Cocok untuk banner dan header.
+41867306	Strip vertikal sempit. Cocok untuk banner samping dan halaman gulir panjang.
+abe6059c	Strip vertikal ekstrem. Jarang dipakai: banner yang sangat tinggi dan sempit.
+ed4a2d81	Tutup bantuan
+509db5e7	Fiksi ilmiah dan horor, dengan suasana gelap dan detail yang mencolok.
+134dde22	Full HD (1920×1080). Cocok untuk hasil akhir dan layar besar; biayanya lebih tinggi.
+edfd77d1	Latar polos, tanpa transparansi. Pilihan normal untuk foto dan adegan lengkap.
+3fb77e9e	Latar transparan. Cocok untuk logo, ikon, dan potongan gambar yang akan ditempatkan di atas gambar lain.
+fb89dc15	H.264: terbuka di hampir semua program dan perangkat. Pilihan yang paling kompatibel.
+08bc6636	H.265 (HEVC): file lebih kecil dengan kualitas yang sama, tetapi beberapa perangkat dan program lama tidak dapat membukanya.
+85fdf9b4	HD (1280×720). Keseimbangan yang baik antara kualitas dan biaya untuk sebagian besar penggunaan.
+f556aee8	Horizontal 16:9, seperti TV dan YouTube. Cocok untuk sampul video dan layar komputer.
+75714ef7	Horizontal 4:3, seperti TV lama dan tablet. Cocok untuk presentasi.
+7e8f2cc1	Horizontal HD 1280×720 (16:9). Cocok untuk video TV dan YouTube.
+8cdf708c	Horizontal sangat lebar, seperti ponsel modern yang diputar menyamping. Cocok untuk video ponsel secara horizontal.
+f4caaae0	Horizontal klasik, seperti TV lama dan tablet. Cocok untuk presentasi dan video tradisional.
+8a95c22d	Horizontal 1536×1024 (3:2). Cocok untuk foto pemandangan dan sampul.
+ef42ae21	Horizontal seperti TV, YouTube, dan komputer. Rasio standar untuk video.
+681e34da	Horizontal fotografi, rasio kamera foto. Cocok untuk foto pemandangan dan acara.
+51ec3f5f	Horizontal panorama (dua kali lebarnya). Cocok untuk sampul dan header halaman.
+9da92ea1	Horizontal sedikit lebih rendah daripada 3:2. Cocok untuk foto dan kartu.
+7c47a69b	Gambar terkompresi, dengan file kecil. Cocok untuk foto dan penggunaan di internet; tidak menyimpan transparansi.
+0663c127	Gambar modern, kecil, dan berkualitas baik, dengan transparansi. Cocok untuk internet; beberapa program lama tidak dapat membukanya.
+fa366c8d	Gambar tanpa kehilangan kualitas dan mendukung transparansi. Cocok untuk penyuntingan dan logo; ukuran file lebih besar.
+4f2f96f5	Gambar buatan 3D, dengan permukaan bersih dan cahaya render.
+76019a39	Gambar bersih dan halus, dengan detail dan derau visual yang lebih sedikit.
+d58aa86e	Membaca teks persis seperti yang ditulis. Gunakan jika Anda sudah menulis angka dan singkatan secara lengkap.
+72821660	MP3 22,05 kHz pada 32 kbps. File sangat kecil dengan kualitas sederhana; cocok untuk draf suara.
+1c8024a8	MP3 44,1 kHz pada 128 kbps. Kualitas tinggi dan standar sebagian besar layanan audio.
+c96798ff	MP3 44,1 kHz pada 64 kbps. File kecil dan kualitas baik untuk suara ucapan.
+e1a75f22	MP3 44,1 kHz pada 96 kbps. Kualitas baik untuk suara dan musik latar sederhana, dengan file berukuran sedang.
+4ed4faac	Menandai waktu setiap huruf. Cocok untuk animasi teks dan sinkronisasi yang sangat presisi.
+51b239cc	Menandai waktu mulai dan selesai setiap kata. Cocok untuk subtitel yang tersinkron.
+0f54db4f	Memperbaiki teks Anda dengan lebih banyak detail sebelum menghasilkan. Hasil lebih kaya, dengan waktu tunggu sedikit lebih lama.
+8d2bec50	Memperbaiki teks Anda dengan cepat dan sederhana. Memakan waktu lebih sedikit.
+da42a397	Tampilkan bantuan untuk kolom ini
+7af0730d	Mesin Illusio: hasil lebih halus, cocok untuk ilustrasi, pemandangan, dan potret.
+654197e3	Mesin Sharpy: hasil lebih tajam dan detail, cocok untuk foto realistis dan produk.
+de1eb223	Mesin Sparkle: keseimbangan antara ketajaman dan kehalusan, dengan lebih banyak kilau dan detail. Cocok untuk penggunaan umum.
+b31e7c08	Mengalikan lebar dan tinggi dengan 16. Pembesaran ekstrem: model menciptakan banyak detail, dan biayanya tinggi.
+def44ab0	Mengalikan lebar dan tinggi dengan 8. Dapat menciptakan detail; gunakan pada gambar yang sangat kecil.
+85d1f4be	Tidak menandai waktu: hanya mengembalikan teks hasil transkripsi.
+f60e8efe	Level 1: filter keamanan paling ketat dan memblokir lebih banyak konten.
+b4a0413c	Level 2: filter ketat. Pengaturan yang direkomendasikan untuk sebagian besar penggunaan.
+b2b0a4a7	Level 3: filter sedikit lebih longgar.
+0665a348	Level 4: filter menengah, yang memblokir lebih sedikit konten.
+7c5a36e5	Level 5: filter longgar, yang memblokir sedikit konten.
+49559d60	Level 6: filter keamanan paling longgar dan memblokir paling sedikit konten.
+7e1cfa0b	Magnific memilih mesin yang paling sesuai dengan gambar.
+40ccb1e8	Fokus berpindah dari satu elemen adegan ke elemen lain, tanpa menggerakkan kamera.
+07be17ec	Model menentukan latar yang paling sesuai dengan permintaan Anda.
+e0919a7b	Model menentukan apakah perlu berpikir sebelum menjawab.
+4b50c912	Model memilih durasi video sesuai permintaan Anda.
+4d6c299a	Model memilih rasio dan gambar berukuran sekitar 1000 piksel pada sisi terpanjang. Ini opsi yang paling murah.
+1fa91f21	Model memilih rasio dan gambar berukuran sekitar 1500 piksel pada sisi terpanjang. Biaya menengah.
+ed2ee394	Model memilih rasio dan gambar berukuran sekitar 2000 piksel pada sisi terpanjang. Lebih detail dan biaya lebih tinggi.
+f2b4e253	Model memilih rasio sendiri, berdasarkan permintaan Anda (atau gambar yang dikirim).
+1d0e4bcf	Model memilih kualitas sesuai permintaan Anda.
+c8e64f23	Model memilih ukuran gambar sesuai permintaan Anda.
+b8a1d33b	Model menjawab langsung, tanpa berpikir lebih dulu. Lebih cepat dan lebih murah.
+e7006495	Model selalu berpikir sebelum menjawab. Meningkatkan hasil untuk permintaan kompleks, tetapi lebih lama dan lebih mahal.
+ac650c9e	Penyedia menentukan apakah angka, tanggal, dan singkatan ditulis lengkap sebelum diucapkan.
+66705ae5	Penyedia memilih codec video yang paling sesuai.
+2ba85b24	Pemandangan dan alam, dengan penonjolan dedaunan, langit, dan air.
+edfaecf9	Quad HD (2560×1440). Lebih tajam daripada Full HD; biayanya lebih tinggi dan lebih lama.
+9a8390cd	Persegi 1024×1024. Cocok untuk ikon, avatar, dan unggahan feed.
+4521e53a	Persegi 768×768. Cocok untuk video berformat persegi.
+29db58f8	Persegi beresolusi tinggi. Lebih detail daripada persegi standar, dengan biaya sedikit lebih tinggi.
+19e10333	Persegi berukuran standar. Cocok untuk ikon, avatar, dan unggahan feed.
+ba523940	Persegi. Cocok untuk foto profil, ikon, sampul album, dan unggahan feed.
+f5fa33f4	Melipatempatkan lebar dan tinggi. Cocok untuk gambar kecil yang akan dicetak atau ditampilkan di layar besar.
+b89fdf84	Kualitas tinggi: lebih detail dan lebih tajam, dengan biaya dan waktu lebih besar.
+c5070af9	Kualitas rendah: lebih cepat dan lebih murah. Cocok untuk uji coba dan draf.
+ce90350b	Kualitas dasar (640×360). Cocok untuk uji coba cepat; yang paling murah.
+32a9d1d2	Kualitas menengah rendah (960×540). Cocok untuk draf yang lebih tajam.
+d1ef76ae	Kualitas sangat tinggi: detail maksimal, lebih mahal dan lebih lambat.
+3c912fe8	Kualitas maksimal: hasil terbaik, dengan biaya tertinggi dan waktu tunggu terlama.
+70901196	Kualitas sedang: keseimbangan yang baik antara biaya, kecepatan, dan detail.
+3676883c	Kualitas standar rendah (854×480). Cocok untuk draf dan uji coba dengan biaya lebih rendah.
+b9adba76	Kualitas mendekati HD (1366×768 pada format horizontal). Keseimbangan yang baik antara kualitas dan biaya.
+86429cfd	Hampir persegi, sedikit lebih lebar daripada tinggi. Cocok untuk foto cetak dan unggahan feed.
+e8a88ff0	Penalaran tinggi: menganalisis lebih banyak sebelum menjawab, untuk permintaan kompleks; lebih lama dan lebih mahal.
+dfe01744	Penalaran rendah: sedikit berpikir sebelum menjawab; lebih cepat dan lebih murah.
+09341a7b	Penalaran sedang: keseimbangan antara kualitas analisis, waktu, dan biaya.
+474ab08f	Penalaran minimal: jawaban sangat cepat, dengan sedikit analisis. Cocok untuk permintaan sederhana.
+7ab9acc0	Realisme yang lebih kuat lagi, dengan banyak detail pada kulit, kain, dan material.
+96acb01a	Menulis ulang teks Anda dengan lebih banyak detail untuk mencari hasil terbaik. Memakan waktu sedikit lebih lama.
+1fc8eec2	Potret dengan tampilan majalah dan pemotretan foto profesional.
+f96f53a8	Potret yang mencolok, dengan kontras dan tekstur lebih kuat.
+818a7d69	Potret yang lembut, dengan kulit alami dan sedikit kekasaran.
+3788ae6a	Mengikuti teks permintaan dengan baik dan cepat. Cocok untuk ide dan variasi.
+85d05cbb	Selalu menulis lengkap sebelum diucapkan: "12" menjadi "dua belas". Menghindari kesalahan baca pada angka dan singkatan.
+562043eb	Laju data tinggi. Kualitas gambar lebih baik dan file lebih besar.
+8e5e75dd	Laju data standar. File lebih kecil dan kualitas baik untuk sebagian besar penggunaan.
+c2654250	Ultra lebar, rasio sinema. Cocok untuk adegan luas dan tampilan film.
+148a88d6	Menggunakan teks Anda persis seperti yang ditulis, tanpa menambahkan apa pun.
+7c024f18	Vertikal 3:4. Cocok untuk potret dan poster.
+c959d087	Vertikal 9:16, seperti ponsel. Cocok untuk Stories, Reels, dan Shorts.
+d6f75f1a	Vertikal HD 720×1280 (9:16). Cocok untuk video ponsel, Reels, dan Stories.
+e8f85849	Vertikal tinggi, seperti layar ponsel modern yang berdiri. Cocok untuk video ponsel.
+ce9eac8b	Vertikal sangat tinggi (setengah lebarnya). Cocok untuk poster dan spanduk vertikal.
+5d8ede50	Vertikal klasik. Cocok untuk potret dan poster.
+335f8b93	Vertikal 1024×1536 (2:3). Cocok untuk potret, poster, dan Stories.
+8dd3a735	Vertikal ponsel. Cocok untuk Reels, Stories, Shorts, dan TikTok.
+79535f7d	Vertikal potret. Cocok untuk potret, poster, dan spanduk.
+e6fd8d64	Vertikal untuk feed. Cocok untuk unggahan Instagram dan media sosial.
+1674592b	Vertikal sedikit lebih tinggi daripada 3:4. Cocok untuk potret dan sampul majalah.
+ea35a115	Video MOV (QuickTime). Cocok untuk penyuntingan profesional, terutama di program Apple.
+4a2b074e	Video MP4, dibuka oleh hampir semua program dan perangkat. Pilihan paling aman untuk video.
+5e4e89a6	Video WebM, ringan dan dibuat untuk internet. Beberapa editor tidak dapat membukanya.
+ce197f67	Video berdurasi {0} detik. Biaya naik seiring durasi.
+c21bbeff	WAV tanpa kompresi pada 24 kHz. Kualitas suara yang setia, dengan file besar; cocok untuk penyuntingan.
+d5c6f9cf	WAV tanpa kompresi pada 48 kHz. Kualitas studio dan standar video profesional; file terbesar.
+3629c0b2	{0} (otomatis) hingga {1}
+e363faa6	Muat opsi
+57168629	Muat opsi dari penyedia
+ea127ab2	Dari akun Anda
+96a4ecd6	Daftar tidak dapat diambil saat ini. Pastikan cloud dan penyedia aktif serta kunci sudah tersimpan.
+03207349	Daftar tidak dapat diambil dari penyedia saat ini ({0}).
+eda51b74	Penyedia tidak mengembalikan opsi apa pun.
+07b7ea61	Opsi penyedia
+292a976c	Publik milik penyedia

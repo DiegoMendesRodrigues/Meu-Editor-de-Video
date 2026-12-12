@@ -3275,7 +3275,6 @@ e84e2ca1	Model ve sağlayıcı
 ba0c2101	Model: {0}
 8fccd1a9	Modeller
 224a9822	'{0}/{1}' için geçersiz para birimi.
-8b3ae17e	{1} modelden {0} gösteriliyor
 175c955e	Engelleme nedeni
 673b38c0	Seslendirme (TTS)
 997b0da0	Metinden seslendirme (kurgusal).
@@ -3348,7 +3347,6 @@ ed477c70	Alfa Sağlayıcısı (kurgusal)
 dd6378cf	Sağlayıcılar
 622d10e8	Sağlayıcılar, modeller, fiyatlar ve tüketim. Yerel YZ hiçbir şey göndermez; bulut yalnızca sizin onayınızla çalışır.
 917b54f0	Miktar
-f214e93d	Model sayısı
 d7dbc9c5	Taslak
 5b455ade	Anahtarı kaldır
 9eba8e04	API anahtarını kaldır
@@ -3510,7 +3508,6 @@ de9e90ba	Alınan dosya bir klasör kısayolunun içinde olduğu için reddedildi
 4f9f9769	"{0}" alanı {1} dosyalarını kabul etmiyor; kabul ettikleri: {2}.
 03f598bf	Dosyalardan biri yetki verdikten sonra değişti. Sağlayıcıya hiçbir şey gönderilmedi; dosyaları kontrol edip tekrar deneyin.
 2c5c9a1d	Alan yardımı
-bfa8ef48	Bu alanın yardımını göster veya gizle
 58012479	Alan yardım metni
 988e0765	Sağlayıcı API anahtarını reddetti.
 2258da69	Ödeme reddedildi: sağlayıcıdaki hesabınızın planını ve kredilerini kontrol edin.
@@ -3691,3 +3688,155 @@ afd5d3f1	Metni kapat ve monitöre dön
 8a61b61a	Metin açılamadı: 
 be8b7ee7	Dosya içeriği geçerli bir metin değil.
 d070520e	Sonuç metni
+fd687c17	Görsel oluştur
+499c66d6	Metin oluştur
+eb3ffabf	Video oluştur
+809ef412	Ses oluştur
+4ffc9016	4K (3840×2160). En yüksek video kalitesi; en pahalı ve en yavaş seçenektir.
+ccdcca6a	Kamera konuya doğru ilerler ve sahneyi yakınlaştırır.
+e989b21f	Kamera, vinç gibi aşağı iner ve yer seviyesine yaklaşır.
+e914075d	Kamera sağa doğru kayar ve sahneyi yandan takip eder.
+67401455	Kamera sola doğru kayar ve sahneyi yandan takip eder.
+bc0b0058	Kamera geri çekilir, konudan uzaklaşır ve sahnenin daha fazlasını gösterir.
+934a84ed	Kamera, vinç gibi yukarı çıkar ve sahneyi yukarıdan gösterir.
+95dc0638	Metninize ölçülü biçimde ayrıntı ekler ve isteğinizin yönünü korur.
+03322aab	Genel ayar; her türlü görüntü için uygundur.
+da606f51	Doğal fotoğraf görünümü; gerçekçi dokular ve ışık.
+a0f7ede2	Sanat ve illüstrasyon; çizilmiş çizgileri ve renkleri korur.
+01b4dd22	Film ve fotoğraf sahneleri; kamera görünümü ve doğal ışık.
+81754d07	Uzun kenarda yaklaşık 1000 piksel. Ekranda ve internette kullanım için iyidir; en ucuz seçenektir.
+aa2496cd	Uzun kenarda yaklaşık 1500 piksel. 1K'dan daha fazla ayrıntı sunar, maliyeti orta düzeydedir.
+63b53878	Uzun kenarda yaklaşık 2000 piksel. Büyük ekranlar ve küçük baskılar için uygundur; daha pahalıdır.
+450370dd	Uzun kenarda yaklaşık 4000 piksel. Baskı ve ayrıntı kırpma için uygundur; en pahalı ve en yavaş seçenektir.
+6dbc0cbc	Sabit kamera: hareket yalnızca sahnenin içindedir.
+b02a6929	Görüntünün genişliğini ve yüksekliğini ikiye katlar (4 kat daha fazla piksel). Daha güvenli ve hızlı büyütme.
+c8864dcb	Oyun öğeleri: karakterler, eşyalar ve stilize sahneler.
+f64f1d84	Cyberpunk stili: fütüristik şehir, neon ışıkları ve gece havası.
+a926aea3	Japon animasyonu stili: belirgin hatlar, büyük gözler ve canlı renkler.
+0e4e928a	3B animasyon filmi stili: yuvarlak hatlı karakterler ve stüdyo ışığı.
+c1899121	Çizgi roman stili: kalın çizgiler ve düz renkler.
+c73db468	Kil stili: kil bebeklerle yapılan stop motion animasyon gibi.
+f09eb355	Daha özgür ve sanatsal bir stil. İllüstrasyonlar ve yaratıcı kompozisyonlar için uygundur.
+1d1564e5	Aşırı geniş yatay şerit. Nadiren kullanılır: çok geniş ve alçak bannerlar için.
+d45e8ff5	Geniş yatay şerit. Bannerlar ve başlıklar için uygundur.
+41867306	Dar dikey şerit. Yan bannerlar ve uzun kaydırmalar için uygundur.
+abe6059c	Aşırı uzun dikey şerit. Nadiren kullanılır: çok yüksek ve dar bannerlar için.
+ed4a2d81	Yardımı kapat
+509db5e7	Bilimkurgu ve korku; karanlık atmosfer ve çarpıcı ayrıntılar.
+134dde22	Full HD (1920×1080). Son teslim ve büyük ekranlar için uygundur; daha pahalıdır.
+edfd77d1	Düz arka plan, saydamlık yok. Fotoğraflar ve tam sahneler için olağan seçimdir.
+3fb77e9e	Saydam arka plan. Başka bir görüntünün üzerine konacak logolar, simgeler ve kesitler için uygundur.
+fb89dc15	H.264: hemen her programda ve cihazda açılır. En uyumlu seçimdir.
+08bc6636	H.265 (HEVC): aynı kalite için daha küçük dosya, ancak bazı eski cihazlar ve programlar açamaz.
+85fdf9b4	HD (1280×720). Çoğu kullanım için kalite ve maliyet arasında iyi bir denge.
+f556aee8	TV ve YouTube'un yatay 16:9 oranı. Video kapakları ve bilgisayar ekranları için uygundur.
+75714ef7	Eski TV'ler ve tabletler gibi yatay 4:3. Sunumlar için uygundur.
+7e8f2cc1	1280×720 (16:9) yatay HD. TV ve YouTube videoları için uygundur.
+8cdf708c	Yatay yatırılmış modern bir telefon gibi çok geniş yatay. Telefonla çekilen yatay videolar için uygundur.
+f4caaae0	Eski TV'ler ve tabletler gibi klasik yatay. Sunumlar ve geleneksel videolar için uygundur.
+8a95c22d	1536×1024 (3:2) yatay. Manzara fotoğrafları ve kapaklar için uygundur.
+ef42ae21	TV, YouTube ve bilgisayarın yatay oranı. Standart video oranıdır.
+681e34da	Fotoğraf makinelerinin oranı olan yatay fotoğraf oranı. Manzara ve etkinlik fotoğrafları için uygundur.
+51ec3f5f	Panoramik yatay (genişlik iki katı). Kapaklar ve sayfa başlıkları için uygundur.
+9da92ea1	3:2'den biraz daha alçak yatay. Fotoğraflar ve kartlar için uygundur.
+7c47a69b	Sıkıştırılmış görüntü, küçük dosya. Fotoğraflar ve internet kullanımı için uygundur; saydamlığı saklamaz.
+0663c127	Modern, küçük ve kaliteli görüntü, saydamlık destekli. İnternet için uygundur; bazı eski programlar açamaz.
+fa366c8d	Kalite kaybı olmayan ve saydamlığı destekleyen görüntü. Düzenleme ve logolar için uygundur; dosya daha büyüktür.
+4f2f96f5	3B olarak üretilmiş görüntüler; temiz yüzeyler ve render ışığı.
+76019a39	Temiz ve yumuşak görüntüler; daha az ayrıntı ve daha az görsel gürültü.
+d58aa86e	Metni yazıldığı gibi okur. Sayıları ve kısaltmaları zaten yazıyla yazdıysanız kullanın.
+72821660	22,05 kHz, 32 kbps MP3. Çok küçük dosya ve basit kalite; ses taslakları için uygundur.
+1c8024a8	44,1 kHz, 128 kbps MP3. Yüksek kalite; çoğu ses hizmetinin standardıdır.
+c96798ff	44,1 kHz, 64 kbps MP3. Küçük dosya ve konuşma sesi için iyi kalite.
+e1a75f22	44,1 kHz, 96 kbps MP3. Ses ve basit müzikler için iyi kalite, orta boyutlu dosya.
+4ed4faac	Her harfin zamanını işaretler. Metin animasyonu ve çok hassas eşitleme için uygundur.
+51b239cc	Her kelimenin başlangıç ve bitiş zamanını işaretler. Eşitlenmiş altyazılar için uygundur.
+0f54db4f	Üretmeden önce metninizi daha fazla ayrıntıyla geliştirir. Daha zengin sonuç, biraz daha uzun bekleme.
+8d2bec50	Metninizi hızlı ve basit biçimde geliştirir. Daha az zaman harcar.
+da42a397	Bu alanın yardımını göster
+7af0730d	Illusio motoru: daha yumuşak sonuç; illüstrasyonlar, manzaralar ve portreler için önerilir.
+654197e3	Sharpy motoru: daha net ve ayrıntılı sonuç; gerçekçi fotoğraflar ve ürünler için önerilir.
+de1eb223	Sparkle motoru: netlik ve yumuşaklık dengesi, daha fazla parlaklık ve ayrıntı. Genel kullanım için uygundur.
+b31e7c08	Genişliği ve yüksekliği 16 ile çarpar. Aşırı büyütme: model çok fazla ayrıntı uydurur ve maliyet yüksektir.
+def44ab0	Genişliği ve yüksekliği 8 ile çarpar. Ayrıntı uydurabilir; çok küçük görüntülerde kullanın.
+85d1f4be	Zaman işaretlemez: yalnızca yazıya dökülmüş metni verir.
+f60e8efe	Seviye 1: güvenlik filtresi en katıdır ve daha fazla içeriği engeller.
+b4a0413c	Seviye 2: katı filtre. Çoğu kullanım için önerilen ayardır.
+b2b0a4a7	Seviye 3: biraz daha esnek filtre.
+0665a348	Seviye 4: orta düzey filtre; daha az içeriği engeller.
+7c5a36e5	Seviye 5: esnek filtre; az içeriği engeller.
+49559d60	Seviye 6: güvenlik filtresi en esnektir ve en az içeriği engeller.
+7e1cfa0b	Magnific, görüntüye en uygun motoru seçer.
+40ccb1e8	Odak, kamera hareket etmeden sahnedeki bir öğeden diğerine geçer.
+07be17ec	Model, isteğinize en uygun arka planı seçer.
+e0919a7b	Model, yanıtlamadan önce düşünmesi gerekip gerekmediğine karar verir.
+4b50c912	Model, videonun süresini isteğinize göre seçer.
+4d6c299a	Model oranı seçer ve görüntü uzun kenarda yaklaşık 1000 pikseldir. En ucuz seçenektir.
+1fa91f21	Model oranı seçer ve görüntü uzun kenarda yaklaşık 1500 pikseldir. Orta düzey maliyet.
+ed2ee394	Model oranı seçer ve görüntü uzun kenarda yaklaşık 2000 pikseldir. Daha fazla ayrıntı ve daha yüksek maliyet.
+f2b4e253	Model oranı, isteğinizden (veya gönderilen görüntüden) yola çıkarak kendisi seçer.
+1d0e4bcf	Model kaliteyi isteğe göre seçer.
+c8e64f23	Model görüntü boyutunu isteğinize göre seçer.
+b8a1d33b	Model önce düşünmeden doğrudan yanıt verir. Daha hızlı ve daha ucuzdur.
+e7006495	Model yanıtlamadan önce her zaman düşünür. Karmaşık istekleri iyileştirir, ancak daha uzun sürer ve daha pahalıdır.
+ac650c9e	Sağlayıcı, konuşmadan önce sayıları, tarihleri ve kısaltmaları yazıyla yazıp yazmayacağına karar verir.
+66705ae5	Sağlayıcı en uygun video kodekini seçer.
+2ba85b24	Manzaralar ve doğa; yapraklar, gökyüzü ve su vurgulanır.
+edfaecf9	Quad HD (2560×1440). Full HD'den daha net; daha pahalı ve daha yavaştır.
+9a8390cd	1024×1024 kare. Simgeler, avatarlar ve akış gönderileri için uygundur.
+4521e53a	768×768 kare. Kare formatlı videolar için uygundur.
+29db58f8	Yüksek çözünürlüklü kare. Standart kareden daha fazla ayrıntı, maliyeti biraz daha yüksek.
+19e10333	Standart boyutta kare. Simgeler, avatarlar ve akış gönderileri için uygundur.
+ba523940	Kare. Profil fotoğrafları, simgeler, albüm kapakları ve akış gönderileri için uygundur.
+f5fa33f4	Genişliği ve yüksekliği dört katına çıkarır. Basılacak veya büyük ekranda gösterilecek küçük görüntüler için uygundur.
+b89fdf84	Yüksek kalite: daha fazla ayrıntı ve netlik, daha yüksek maliyet ve süre.
+c5070af9	Düşük kalite: daha hızlı ve daha ucuz. Testler ve taslaklar için uygundur.
+ce90350b	Temel kalite (640×360). Hızlı testler için uygundur; en ucuz seçenektir.
+32a9d1d2	Orta-düşük kalite (960×540). Daha net taslaklar için uygundur.
+d1ef76ae	Çok yüksek kalite: en fazla ayrıntı, daha pahalı ve daha yavaş.
+3c912fe8	Maksimum kalite: mümkün olan en iyi sonuç, en yüksek maliyet ve en uzun bekleme.
+70901196	Orta kalite: maliyet, hız ve ayrıntı arasında iyi bir denge.
+3676883c	Standart düşük kalite (854×480). Daha düşük maliyetli taslaklar ve testler için uygundur.
+b9adba76	HD'ye yakın kalite (yatay formatta 1366×768). Kalite ve maliyet arasında iyi bir denge.
+86429cfd	Neredeyse kare, genişliği yüksekliğinden biraz fazla. Basılı fotoğraflar ve akış gönderileri için uygundur.
+e8a88ff0	Yüksek muhakeme: yanıtlamadan önce daha çok analiz eder, karmaşık istekler için; daha uzun sürer ve daha pahalıdır.
+dfe01744	Düşük muhakeme: yanıtlamadan önce az düşünür; daha hızlı ve daha ucuzdur.
+09341a7b	Orta muhakeme: analiz kalitesi, süre ve maliyet arasında denge.
+474ab08f	Asgari muhakeme: az analizle çok hızlı yanıt. Basit istekler için uygundur.
+7ab9acc0	Daha da güçlü gerçekçilik; cilt, kumaş ve malzemelerde çok ayrıntı.
+96acb01a	En iyi sonucu elde etmek için metninizi daha fazla ayrıntıyla yeniden yazar. Biraz daha uzun sürer.
+1fc8eec2	Dergi görünümlü ve profesyonel fotoğraf çekimi portreleri.
+f96f53a8	Daha fazla kontrast ve dokuya sahip çarpıcı portreler.
+818a7d69	Doğal ciltli ve az pürüzlü yumuşak portreler.
+3788ae6a	İsteğin metnini iyi izler ve hızlıdır. Fikirler ve varyasyonlar için uygundur.
+85d05cbb	Konuşmadan önce her zaman yazıyla yazar: "12" yerine "on iki" olur. Sayıların ve kısaltmaların yanlış okunmasını önler.
+562043eb	Yüksek veri hızı. Daha iyi görüntü kalitesi ve daha büyük dosya.
+8e5e75dd	Standart veri hızı. Daha küçük dosya ve çoğu kullanım için iyi kalite.
+c2654250	Ultra geniş, sinema oranı. Geniş sahneler ve film görünümü için uygundur.
+148a88d6	Metninizi hiçbir şey eklemeden, yazıldığı gibi kullanır.
+7c024f18	Dikey 3:4. Portreler ve posterler için uygundur.
+c959d087	Telefonun dikey 9:16 oranı. Hikayeler, Reels ve Shorts için uygundur.
+d6f75f1a	720×1280 (9:16) dikey HD. Telefon videoları, Reels ve Hikayeler için uygundur.
+e8f85849	Ayakta duran modern bir telefon ekranı gibi uzun dikey. Telefon videoları için uygundur.
+ce9eac8b	Çok uzun dikey (genişliğin yarısı). Afişler ve dikey şeritler için uygundur.
+5d8ede50	Klasik dikey. Portreler ve posterler için uygundur.
+335f8b93	1024×1536 (2:3) dikey. Portreler, posterler ve Hikayeler için uygundur.
+8dd3a735	Telefonun dikey formatı. Reels, Hikayeler, Shorts ve TikTok için uygundur.
+79535f7d	Portre dikey. Portreler, posterler ve afişler için uygundur.
+e6fd8d64	Akış için dikey. Instagram ve sosyal medya gönderileri için uygundur.
+1674592b	3:4'ten biraz daha uzun dikey. Portreler ve dergi kapakları için uygundur.
+ea35a115	MOV videosu (QuickTime). Özellikle Apple programlarında profesyonel düzenleme için uygundur.
+4a2b074e	MP4 videosu, hemen her program ve cihazda açılır. Video için en güvenli seçimdir.
+5e4e89a6	WebM videosu, hafif ve internet için yapılmıştır. Bazı düzenleyiciler açamaz.
+ce197f67	{0} saniyelik video. Maliyet süreyle birlikte artar.
+c21bbeff	24 kHz sıkıştırılmamış WAV. Sesin sadık kalitesi, büyük dosya; düzenleme için uygundur.
+d5c6f9cf	48 kHz sıkıştırılmamış WAV. Stüdyo kalitesi ve profesyonel videonun standardı; en büyük dosyadır.
+3629c0b2	{0} (otomatik) ile {1} arası
+e363faa6	Seçenekleri yükle
+57168629	Sağlayıcının seçeneklerini yükle
+ea127ab2	Hesabınızdan
+96a4ecd6	Liste şu anda alınamadı. Bulutun ve sağlayıcının açık olduğunu ve anahtarın kayıtlı olduğunu kontrol edin.
+03207349	Liste şu anda sağlayıcıdan alınamadı ({0}).
+eda51b74	Sağlayıcı hiçbir seçenek döndürmedi.
+07b7ea61	Sağlayıcı seçenekleri
+292a976c	Sağlayıcının herkese açık seçeneği

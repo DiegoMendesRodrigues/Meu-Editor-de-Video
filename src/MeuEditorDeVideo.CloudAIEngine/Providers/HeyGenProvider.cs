@@ -27,7 +27,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// <c>files.heygen.ai</c>); retenção e uso dos dados para treino em contas não Enterprise não são informados nas páginas da API
 /// (a documentação diz que dados Enterprise ficam fora do treinamento por padrão).
 /// </summary>
-internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceProvider, IDisposable
+internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceProvider, ICloudFieldOptionsProvider, IDisposable
 {
     public const string Id = "heygen";
     public const string ApiHost = "api.heygen.com";
@@ -114,6 +114,56 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
         catch (CloudProviderException)
         {
             return null;
+        }
+    }
+
+    // ---- Vozes da conta (GET /v3/models/audio/voices) ----------------------------------------------------------------------
+
+    private const int PrivateVoicePageSize = 100, PrivateVoicePages = 3, PublicVoicePageSize = 50, PublicVoicePages = 4;
+
+    public bool HasOptions(string parameterName) => string.Equals(parameterName, "voice_id", StringComparison.Ordinal);
+
+    /// <summary>
+    /// Vozes que podem ir em <c>voice_id</c>: primeiro as da conta (<c>type=private</c>), depois as públicas da HeyGen (<c>type=public</c>), só as
+    /// ativas. A paginação segue o cursor <c>next_token</c> e para nos limites acima (a lista pública tem milhares de vozes); o usuário ainda pode
+    /// colar qualquer outro id no campo.
+    /// </summary>
+    public async Task<IReadOnlyList<ProviderFieldOption>> GetOptionsAsync(string parameterName, CancellationToken cancellationToken)
+    {
+        if (!HasOptions(parameterName)) return [];
+        var key = RequireKey();
+        var options = new List<ProviderFieldOption>();
+        await ReadVoicesAsync("private", PrivateVoicePageSize, PrivateVoicePages, true, key, options, cancellationToken).ConfigureAwait(false);
+        await ReadVoicesAsync("public", PublicVoicePageSize, PublicVoicePages, false, key, options, cancellationToken).ConfigureAwait(false);
+        return options;
+    }
+
+    private async Task ReadVoicesAsync(string type, int pageSize, int maxPages, bool own, string key, List<ProviderFieldOption> options, CancellationToken ct)
+    {
+        string? token = null;
+        for (var page = 0; page < maxPages; page++)
+        {
+            var query = $"type={type}&limit={pageSize}" + (token is null ? "" : "&token=" + Uri.EscapeDataString(token));
+            var response = await _api.SendAsync(HttpMethod.Get, "/v3/models/audio/voices", query, null, AuthHeaders(key), key, ct).ConfigureAwait(false);
+            using var doc = ProviderJson.Parse(response, key, false);
+            var root = doc.RootElement;
+            if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("data", out var list) && list.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var voice in list.EnumerateArray())
+                {
+                    if (voice.ValueKind != JsonValueKind.Object || ProviderJson.Text(voice, "voice_id") is not { } id || !IdPattern().IsMatch(id)) continue;
+                    if (ProviderJson.Text(voice, "status") is { } status && !string.Equals(status, "ACTIVE", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (options.Any(o => o.Value == id)) continue;
+                    var name = ProviderJson.Text(voice, "name") is { Length: > 0 } n ? n.Trim() : id;
+                    if (name.Length > 80) name = name[..80];
+                    var details = new[] { ProviderJson.Text(voice, "locale") ?? ProviderJson.Text(voice, "language"), ProviderJson.Text(voice, "gender") }
+                        .Where(d => !string.IsNullOrWhiteSpace(d)).ToList();
+                    options.Add(new ProviderFieldOption(id, details.Count > 0 ? $"{name} ({string.Join(", ", details)})" : name, own));
+                }
+            }
+            var more = root.ValueKind == JsonValueKind.Object && root.TryGetProperty("has_more", out var hm) && hm.ValueKind == JsonValueKind.True;
+            token = root.ValueKind == JsonValueKind.Object ? ProviderJson.Text(root, "next_token") : null;
+            if (!more || string.IsNullOrEmpty(token)) return;
         }
     }
 

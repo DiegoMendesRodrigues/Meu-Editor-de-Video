@@ -3275,7 +3275,6 @@ e84e2ca1	Model en aanbieder
 ba0c2101	Model: {0}
 8fccd1a9	Modellen
 224a9822	Ongeldige valuta in '{0}/{1}'.
-8b3ae17e	{0} van {1} modellen worden getoond
 175c955e	Reden van de blokkering
 673b38c0	Voice-over (TTS)
 997b0da0	Voice-over op basis van tekst (fictief).
@@ -3348,7 +3347,6 @@ ed477c70	Alfa-aanbieder (fictief)
 dd6378cf	Aanbieders
 622d10e8	Aanbieders, modellen, prijzen en verbruik. Lokale AI verstuurt niets; de cloud alleen met uw toestemming.
 917b54f0	Hoeveelheid
-f214e93d	Aantal modellen
 d7dbc9c5	Concept
 5b455ade	Sleutel verwijderen
 9eba8e04	API-sleutel verwijderen
@@ -3510,7 +3508,6 @@ de9e90ba	Het ontvangen bestand staat in een mapsnelkoppeling en is geweigerd.
 4f9f9769	Het veld "{0}" accepteert geen {1}-bestanden; het accepteert: {2}.
 03f598bf	Een van de bestanden is veranderd nadat u toestemming gaf. Er is niets naar de aanbieder gestuurd; controleer de bestanden en probeer het opnieuw.
 2c5c9a1d	Veldhulp
-bfa8ef48	Hulp bij dit veld tonen of verbergen
 58012479	Hulptekst van het veld
 988e0765	De aanbieder heeft de API-sleutel geweigerd.
 2258da69	Betaling geweigerd: controleer het abonnement en het tegoed van uw account bij de aanbieder.
@@ -3691,3 +3688,155 @@ afd5d3f1	Tekst sluiten en terug naar de monitor
 8a61b61a	De tekst kon niet worden geopend: 
 be8b7ee7	De inhoud van het bestand is geen geldige tekst.
 d070520e	Tekst van het resultaat
+fd687c17	Afbeelding genereren
+499c66d6	Tekst genereren
+eb3ffabf	Video genereren
+809ef412	Audio genereren
+4ffc9016	4K (3840×2160). De hoogste videokwaliteit; ook de duurste en de langzaamste.
+ccdcca6a	De camera beweegt naar het onderwerp toe en zoomt dichter op de scène in.
+e989b21f	De camera zakt omlaag, als een kraan, naar de grond toe.
+e914075d	De camera schuift naar rechts en volgt de scène van opzij.
+67401455	De camera schuift naar links en volgt de scène van opzij.
+bc0b0058	De camera gaat achteruit, weg van het onderwerp, en toont meer van de scène.
+934a84ed	De camera stijgt op, als een kraan, en toont de scène van bovenaf.
+95dc0638	Voegt matig details toe aan je tekst en blijft dicht bij je opdracht.
+03322aab	Algemene aanpassing, geschikt voor elk soort beeld.
+da606f51	Look van een natuurlijke foto, met realistische texturen en licht.
+a0f7ede2	Kunst en illustratie, met behoud van de getekende lijnen en kleuren.
+01b4dd22	Filmscènes en fotografie, met een cameralook en natuurlijk licht.
+81754d07	Ongeveer 1000 pixels aan de langste zijde. Goed voor schermgebruik en internet; de goedkoopste optie.
+aa2496cd	Ongeveer 1500 pixels aan de langste zijde. Meer detail dan 1K, tegen gemiddelde kosten.
+63b53878	Ongeveer 2000 pixels aan de langste zijde. Geschikt voor grote schermen en kleine afdrukken; kost meer.
+450370dd	Ongeveer 4000 pixels aan de langste zijde. Geschikt voor afdrukken en detailuitsneden; de duurste en de langzaamste.
+6dbc0cbc	Vaste camera: alleen de scène beweegt.
+b02a6929	Verdubbelt de breedte en de hoogte van het beeld (4 keer zoveel pixels). Veiligere en snellere vergroting.
+c8864dcb	Spelelementen, zoals personages, voorwerpen en gestileerde decors.
+f64f1d84	Cyberpunkstijl: futuristische stad, neonlicht en nachtelijke sfeer.
+a926aea3	Japanse animestijl: duidelijke contouren, grote ogen en levendige kleuren.
+0e4e928a	Stijl van een 3D-animatiefilm, met ronde personages en studiolicht.
+c1899121	Stripboekstijl, met krachtige lijnen en egale kleuren.
+c73db468	Klei-stijl, zoals stop-motionanimatie met kleipoppen.
+f09eb355	Vrijere, artistiekere stijl. Geschikt voor illustraties en creatieve composities.
+1d1564e5	Extreem breed liggend formaat. Zelden gebruikt: zeer brede en lage banners.
+d45e8ff5	Breed liggend formaat. Geschikt voor banners en koppen.
+41867306	Smal staand formaat. Geschikt voor zijbanners en lange scrollpagina's.
+abe6059c	Extreem hoog staand formaat. Zelden gebruikt: zeer hoge en smalle banners.
+ed4a2d81	Help sluiten
+509db5e7	Sciencefiction en horror, met een donkere sfeer en opvallende details.
+134dde22	Full HD (1920×1080). Geschikt voor de eindversie en grote schermen; kost meer.
+edfd77d1	Effen achtergrond, zonder transparantie. De standaardkeuze voor foto's en volledige scènes.
+3fb77e9e	Transparante achtergrond. Geschikt voor logo's, pictogrammen en uitsneden die over een ander beeld komen.
+fb89dc15	H.264: opent in bijna alle programma's en op bijna alle apparaten. De meest compatibele keuze.
+08bc6636	H.265 (HEVC): kleiner bestand bij dezelfde kwaliteit, maar sommige oudere apparaten en programma's openen het niet.
+85fdf9b4	HD (1280×720). Goede balans tussen kwaliteit en kosten voor de meeste toepassingen.
+f556aee8	Liggend 16:9, van tv en YouTube. Geschikt voor videocovers en computerschermen.
+75714ef7	Liggend 4:3, zoals oude tv's en tablets. Geschikt voor presentaties.
+7e8f2cc1	Liggend HD van 1280×720 (16:9). Geschikt voor tv- en YouTube-video's.
+8cdf708c	Zeer breed liggend, zoals een moderne smartphone op zijn kant. Geschikt voor liggende smartphonevideo's.
+f4caaae0	Klassiek liggend, zoals oude tv's en tablets. Geschikt voor presentaties en traditionele video's.
+8a95c22d	Liggend van 1536×1024 (3:2). Geschikt voor landschapsfoto's en covers.
+ef42ae21	Liggend van tv, YouTube en computer. De standaardverhouding voor video.
+681e34da	Liggend fotoformaat, de verhouding van fotocamera's. Geschikt voor landschaps- en evenementfoto's.
+51ec3f5f	Panoramisch liggend (twee keer zo breed). Geschikt voor covers en paginakoppen.
+9da92ea1	Liggend, iets lager dan 3:2. Geschikt voor foto's en kaarten.
+7c47a69b	Gecomprimeerd beeld met een klein bestand. Geschikt voor foto's en internet; ondersteunt geen transparantie.
+0663c127	Modern beeld, klein en van goede kwaliteit, met transparantie. Geschikt voor internet; sommige oudere programma's openen het niet.
+fa366c8d	Beeld zonder kwaliteitsverlies en met ondersteuning voor transparantie. Geschikt voor bewerking en voor logo's; het bestand is groter.
+4f2f96f5	Beelden in 3D, met schone oppervlakken en renderlicht.
+76019a39	Schone, zachte beelden, met minder detail en minder visuele ruis.
+d58aa86e	Leest de tekst precies zoals geschreven. Gebruik dit als je getallen en afkortingen al voluit hebt geschreven.
+72821660	MP3 van 22,05 kHz bij 32 kbps. Zeer klein bestand en eenvoudige kwaliteit; geschikt voor spraakconcepten.
+1c8024a8	MP3 van 44,1 kHz bij 128 kbps. Hoge kwaliteit en de standaard van de meeste audiodiensten.
+c96798ff	MP3 van 44,1 kHz bij 64 kbps. Klein bestand en goede kwaliteit voor gesproken tekst.
+e1a75f22	MP3 van 44,1 kHz bij 96 kbps. Goede kwaliteit voor spraak en eenvoudige soundtracks, met een gematigde bestandsgrootte.
+4ed4faac	Markeert de tijd van elke letter. Geschikt voor tekstanimatie en zeer nauwkeurige synchronisatie.
+51b239cc	Markeert de begin- en eindtijd van elk woord. Geschikt voor gesynchroniseerde ondertitels.
+0f54db4f	Verbetert je tekst met meer details voordat het genereert. Rijker resultaat, met iets meer wachttijd.
+8d2bec50	Verbetert je tekst snel en eenvoudig. Kost minder tijd.
+da42a397	De help voor dit veld tonen
+7af0730d	Illusio-motor: zachter resultaat, geschikt voor illustraties, landschappen en portretten.
+654197e3	Sharpy-motor: scherper en gedetailleerder resultaat, geschikt voor realistische foto's en producten.
+de1eb223	Sparkle-motor: balans tussen scherpte en zachtheid, met meer glans en detail. Geschikt voor algemeen gebruik.
+b31e7c08	Vermenigvuldigt de breedte en de hoogte met 16. Extreme vergroting: het model verzint veel detail en de kosten zijn hoog.
+def44ab0	Vermenigvuldigt de breedte en de hoogte met 8. Kan details verzinnen; gebruik het bij heel kleine beelden.
+85d1f4be	Markeert geen tijd: geeft alleen de getranscribeerde tekst terug.
+f60e8efe	Niveau 1: het veiligheidsfilter is het strengst en blokkeert de meeste inhoud.
+b4a0413c	Niveau 2: streng filter. De aanbevolen instelling voor de meeste toepassingen.
+b2b0a4a7	Niveau 3: iets soepeler filter.
+0665a348	Niveau 4: gemiddeld filter, dat minder inhoud blokkeert.
+7c5a36e5	Niveau 5: soepel filter, dat weinig inhoud blokkeert.
+49559d60	Niveau 6: het veiligheidsfilter is het soepelst en blokkeert de minste inhoud.
+7e1cfa0b	Magnific kiest de motor die het best bij het beeld past.
+40ccb1e8	De scherpte verschuift van het ene element van de scène naar het andere, zonder de camera te bewegen.
+07be17ec	Het model bepaalt de achtergrond die het best bij je opdracht past.
+e0919a7b	Het model bepaalt of het moet nadenken voordat het antwoordt.
+4b50c912	Het model kiest de duur van de video op basis van je opdracht.
+4d6c299a	Het model kiest de verhouding en het beeld is ongeveer 1000 pixels aan de langste zijde. Dit is de goedkoopste optie.
+1fa91f21	Het model kiest de verhouding en het beeld is ongeveer 1500 pixels aan de langste zijde. Gemiddelde kosten.
+ed2ee394	Het model kiest de verhouding en het beeld is ongeveer 2000 pixels aan de langste zijde. Meer detail en hogere kosten.
+f2b4e253	Het model kiest zelf de verhouding, op basis van je opdracht (of van het geüploade beeld).
+1d0e4bcf	Het model kiest de kwaliteit op basis van je opdracht.
+c8e64f23	Het model kiest de beeldgrootte op basis van je opdracht.
+b8a1d33b	Het model antwoordt direct, zonder eerst na te denken. Sneller en goedkoper.
+e7006495	Het model denkt altijd na voordat het antwoordt. Verbetert complexe opdrachten, maar duurt langer en kost meer.
+ac650c9e	De aanbieder bepaalt of getallen, datums en afkortingen voluit worden geschreven voordat er gesproken wordt.
+66705ae5	De aanbieder kiest de meest geschikte videocodec.
+2ba85b24	Landschappen en natuur, met nadruk op bladeren, lucht en water.
+edfaecf9	Quad HD (2560×1440). Scherper dan Full HD; kost meer en duurt langer.
+9a8390cd	Vierkant van 1024×1024. Geschikt voor pictogrammen, avatars en feedberichten.
+4521e53a	Vierkant van 768×768. Geschikt voor video's in vierkant formaat.
+29db58f8	Vierkant in hoge resolutie. Meer detail dan het standaard vierkant, tegen iets hogere kosten.
+19e10333	Vierkant in standaardgrootte. Geschikt voor pictogrammen, avatars en feedberichten.
+ba523940	Vierkant. Geschikt voor profielfoto's, pictogrammen, albumhoezen en feedberichten.
+f5fa33f4	Verviervoudigt de breedte en de hoogte. Geschikt voor kleine beelden die worden afgedrukt of op een groot scherm getoond.
+b89fdf84	Hoge kwaliteit: meer detail en meer scherpte, met hogere kosten en een langere wachttijd.
+c5070af9	Lage kwaliteit: sneller en goedkoper. Geschikt voor tests en concepten.
+ce90350b	Basiskwaliteit (640×360). Geschikt voor snelle tests; de goedkoopste optie.
+32a9d1d2	Lage tussenkwaliteit (960×540). Geschikt voor scherpere concepten.
+d1ef76ae	Zeer hoge kwaliteit: maximaal detail, duurder en langzamer.
+3c912fe8	Maximale kwaliteit: het best mogelijke resultaat, met de hoogste kosten en de langste wachttijd.
+70901196	Gemiddelde kwaliteit: goede balans tussen kosten, snelheid en detail.
+3676883c	Lage standaardkwaliteit (854×480). Geschikt voor concepten en tests tegen lagere kosten.
+b9adba76	Kwaliteit dicht bij HD (1366×768 in liggend formaat). Goede balans tussen kwaliteit en kosten.
+86429cfd	Bijna vierkant, iets breder dan hoog. Geschikt voor afgedrukte foto's en feedberichten.
+e8a88ff0	Hoog redeneerniveau: analyseert meer voordat het antwoordt, voor complexe opdrachten; duurt langer en kost meer.
+dfe01744	Laag redeneerniveau: denkt weinig na voordat het antwoordt; sneller en goedkoper.
+09341a7b	Gemiddeld redeneerniveau: balans tussen kwaliteit van de analyse, tijd en kosten.
+474ab08f	Minimaal redeneerniveau: zeer snel antwoord, met weinig analyse. Geschikt voor eenvoudige opdrachten.
+7ab9acc0	Nog sterker realisme, met veel detail in huid, stof en materialen.
+96acb01a	Herschrijft je tekst met meer details om het beste resultaat te krijgen. Duurt iets langer.
+1fc8eec2	Portretten met de look van een tijdschrift en van een professionele fotoshoot.
+f96f53a8	Opvallende portretten, met meer contrast en textuur.
+818a7d69	Zachte portretten, met een natuurlijke huid en weinig ruwheid.
+3788ae6a	Volgt de tekst van je opdracht goed en is snel. Geschikt voor ideeën en variaties.
+85d05cbb	Schrijft altijd voluit voordat het spreekt: "12" wordt "twaalf". Voorkomt leesfouten bij getallen en afkortingen.
+562043eb	Hoge datasnelheid. Meer beeldkwaliteit en een groter bestand.
+8e5e75dd	Standaard datasnelheid. Kleiner bestand en goede kwaliteit voor de meeste toepassingen.
+c2654250	Ultrabreed, de verhouding van de bioscoop. Geschikt voor wijde scènes en een filmlook.
+148a88d6	Gebruikt je tekst precies zoals geschreven, zonder iets toe te voegen.
+7c024f18	Staand 3:4. Geschikt voor portretten en posters.
+c959d087	Staand 9:16, van smartphones. Geschikt voor Stories, Reels en Shorts.
+d6f75f1a	Staand HD van 720×1280 (9:16). Geschikt voor smartphonevideo's, Reels en Stories.
+e8f85849	Hoog staand, zoals het scherm van een moderne smartphone rechtop. Geschikt voor smartphonevideo's.
+ce9eac8b	Zeer hoog staand (de helft van de breedte). Geschikt voor affiches en verticale banners.
+5d8ede50	Klassiek staand. Geschikt voor portretten en posters.
+335f8b93	Staand van 1024×1536 (2:3). Geschikt voor portretten, posters en Stories.
+8dd3a735	Staand van smartphones. Geschikt voor Reels, Stories, Shorts en TikTok.
+79535f7d	Staand portretformaat. Geschikt voor portretten, posters en affiches.
+e6fd8d64	Staand voor de feed. Geschikt voor Instagram-berichten en sociale media.
+1674592b	Staand, iets hoger dan 3:4. Geschikt voor portretten en tijdschriftcovers.
+ea35a115	MOV-video (QuickTime). Geschikt voor professionele bewerking, vooral in Apple-programma's.
+4a2b074e	MP4-video, geopend door bijna alle programma's en apparaten. De veiligste keuze voor video.
+5e4e89a6	WebM-video, licht en gemaakt voor internet. Sommige editors openen het niet.
+ce197f67	Video van {0} seconden. De kosten stijgen met de duur.
+c21bbeff	Onbewerkte WAV op 24 kHz. Getrouwe stemkwaliteit, met een groot bestand; geschikt voor bewerking.
+d5c6f9cf	Onbewerkte WAV op 48 kHz. Studiokwaliteit en de standaard voor professionele video; het grootste bestand.
+3629c0b2	{0} (automatisch) tot {1}
+e363faa6	Opties laden
+57168629	Opties van de aanbieder laden
+ea127ab2	Van je account
+96a4ecd6	De lijst kon nu niet worden opgehaald. Controleer of de cloud en de aanbieder aanstaan en of de sleutel is opgeslagen.
+03207349	De lijst kon nu niet bij de aanbieder worden opgehaald ({0}).
+eda51b74	De aanbieder gaf geen opties terug.
+07b7ea61	Opties van de aanbieder
+292a976c	Openbaar van de aanbieder

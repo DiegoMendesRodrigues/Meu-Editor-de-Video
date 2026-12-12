@@ -336,4 +336,53 @@ public sealed class NovosProvedoresTests : IDisposable
         var denied = new FakeHandler(_ => FakeHandler.Json(401, """{"error":{"code":"unauthorized","message":"x"}}"""));
         Assert.Equal(ProviderConnectionStatus.InvalidCredential, (await HeyGen(denied).ValidateConnectionAsync(default)).Status);
     }
+    // ---- HeyGen: vozes da conta ---------------------------------------------------------------------------------------------
+
+    [Fact]
+    public async Task HeyGen_lista_as_vozes_da_conta_e_as_publicas_ativas_seguindo_o_cursor()
+    {
+        var handler = new FakeHandler(r =>
+        {
+            var query = r.Uri.Query;
+            if (query.Contains("type=private"))
+                return FakeHandler.Json(200, """{"data":[{"voice_id":"minha-1","name":"Minha voz","language":"pt","gender":"female","status":"ACTIVE"},{"voice_id":"minha-2","name":"Em treino","status":"PENDING"}],"has_more":false,"next_token":null}""");
+            return query.Contains("token=pag%202")
+                ? FakeHandler.Json(200, """{"data":[{"voice_id":"pub-2","name":"Carlos","locale":"es-MX","gender":"male","status":"ACTIVE"},{"voice_id":"minha-1","name":"Repetida","status":"ACTIVE"}],"has_more":false}""")
+                : FakeHandler.Json(200, """{"data":[{"voice_id":"pub-1","name":"Ana","locale":"pt-BR","gender":"female","status":"ACTIVE"},{"voice_id":"../mau","name":"Id inválido","status":"ACTIVE"}],"has_more":true,"next_token":"pag 2"}""");
+        });
+        var provider = HeyGen(handler);
+        Assert.True(provider.HasOptions("voice_id"));
+        Assert.False(provider.HasOptions("avatar_id"));
+
+        var options = await provider.GetOptionsAsync("voice_id", default);
+
+        Assert.Equal(
+            [("minha-1", "Minha voz (pt, female)", true), ("pub-1", "Ana (pt-BR, female)", false), ("pub-2", "Carlos (es-MX, male)", false)],
+            options.Select(o => (o.Value, o.Label, o.IsOwn)));
+        Assert.All(handler.Requests, r =>
+        {
+            Assert.Equal(HttpMethod.Get, r.Method);
+            Assert.Equal("api.heygen.com", r.Uri.Host);
+            Assert.Equal("/v3/models/audio/voices", r.Uri.AbsolutePath);
+            Assert.Equal("hg-SEGREDO-1", r.Header("X-Api-Key"));
+            Assert.Null(r.Body);
+        });
+        Assert.Contains("type=private&limit=100", handler.Requests[0].Uri.Query);
+        Assert.Contains("type=public&limit=50", handler.Requests[1].Uri.Query);
+        Assert.Equal(3, handler.Requests.Count);
+    }
+
+    [Fact]
+    public async Task HeyGen_vozes_param_desconhecido_nao_chama_a_rede_e_chave_recusada_lanca_falha_de_chamada()
+    {
+        var none = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
+        Assert.Empty(await HeyGen(none).GetOptionsAsync("avatar_id", default));
+        Assert.Empty(none.Requests);
+
+        var denied = new FakeHandler(_ => FakeHandler.Json(401, """{"error":{"code":"unauthorized","message":"x"}}"""));
+        await Assert.ThrowsAnyAsync<CloudCallFailedException>(() => HeyGen(denied).GetOptionsAsync("voice_id", default));
+        var noKey = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
+        await Assert.ThrowsAnyAsync<CloudCallFailedException>(() => HeyGen(noKey, key: null).GetOptionsAsync("voice_id", default));
+        Assert.Empty(noKey.Requests);
+    }
 }

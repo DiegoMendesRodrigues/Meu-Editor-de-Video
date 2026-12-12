@@ -77,6 +77,60 @@ public sealed class CloudEndToEndTests : IDisposable
     private static Dictionary<string, string> Values() => new() { ["prompt"] = "um farol ao amanhecer", ["aspect_ratio"] = "16:9", ["resolution"] = "1K" };
 
     [FFmpegFact]
+    public void Catalogo_real_comeca_com_seed_de_1_a_10_e_output_format_png_em_imagem_e_mp4_em_video()
+    {
+        var (service, _, _) = Build();
+        var checkedSeed = 0;
+        var checkedFormat = 0;
+        foreach (var info in service.Accesses.Where(a => a.Endpoint is not null))
+        {
+            var form = new FormularioEndpointViewModel(new AcessoViewModel(info, service), service);
+            if (form.Fields.FirstOrDefault(f => f.Name == "seed" && f.IsNumeric) is { } seed)
+            {
+                Assert.InRange(int.Parse(seed.Value, System.Globalization.CultureInfo.InvariantCulture), 1, 10);
+                checkedSeed++;
+            }
+            if (form.Fields.FirstOrDefault(f => f.Name == "output_format" && f.IsChoice) is { } format)
+            {
+                var expected = info.Model.Categories.Contains("image") ? "png" : info.Model.Categories.Contains("video") ? "mp4" : null;
+                if (expected is not null && format.Choices.Contains(expected))
+                {
+                    Assert.Equal(expected, format.Value);
+                    checkedFormat++;
+                }
+            }
+        }
+        Assert.True(checkedSeed > 0 && checkedFormat > 0, $"seed: {checkedSeed}, output_format: {checkedFormat}");
+    }
+
+    [FFmpegFact]
+    public void Todo_parametro_de_todo_endpoint_do_catalogo_real_tem_ajuda()
+    {
+        var (service, _, _) = Build();
+        var missing = service.Accesses.Where(a => a.Endpoint is not null)
+            .SelectMany(a => a.Endpoint!.Parameters.Where(p => string.IsNullOrWhiteSpace(p.Help)).Select(p => $"{a.Endpoint.Id}: {p.Name}"))
+            .Distinct().Order(StringComparer.Ordinal).ToList();
+        Assert.True(missing.Count == 0, "Parâmetros sem ajuda: " + string.Join("; ", missing));
+    }
+
+    [FFmpegFact]
+    public void Toda_opcao_de_toda_lista_do_catalogo_real_tem_explicacao()
+    {
+        var (service, _, _) = Build();
+        var missing = new SortedSet<string>(StringComparer.Ordinal);
+        var total = 0;
+        foreach (var info in service.Accesses.Where(a => a.Endpoint is not null))
+            foreach (var parameter in info.Endpoint!.Parameters.Where(p => p.Type == CloudParameterType.Choice))
+                foreach (var choice in parameter.Choices)
+                {
+                    total++;
+                    if (ExplicacaoDeOpcoes.For(parameter.Name, choice).Length == 0) missing.Add($"{parameter.Name} = {choice}");
+                }
+        Assert.True(total > 0);
+        Assert.True(missing.Count == 0, "Opções sem explicação: " + string.Join("; ", missing));
+    }
+
+    [FFmpegFact]
     public async Task Tarefa_concluida_e_baixada_sozinha_para_a_biblioteca_com_o_nome_combinado()
     {
         Directory.CreateDirectory(_app.ProjectsDir);

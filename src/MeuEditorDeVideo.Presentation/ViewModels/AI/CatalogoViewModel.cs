@@ -4,6 +4,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Presentation.Localization;
 
 namespace MeuEditorDeVideo.Presentation.ViewModels.AI;
 
@@ -107,6 +108,9 @@ public sealed class AcessoViewModel(AcessoInfo info, CentralDeIaServico servico)
 
     public bool CanUse => BlockedReason.Length == 0;
 
+    /// <summary>Texto da opção na caixa de seleção: "Provedor - valor".</summary>
+    public string OptionText => $"{ProviderName} - {PriceText}";
+
     public override string ToString() => $"{ProviderName} — {PriceText}";
 }
 
@@ -124,7 +128,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         CapabilityFilters = [.. all.SelectMany(a => a.DeclaredCapabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.DeclaredCapabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
         ShowOptions = ["Todos os modelos", "Habilitados", "Não habilitados"];
-        SelectedShow = ShowOptions[0];
+        SelectedShow = ShowOptions[1]; // abre em "Habilitados"
         SortOptions = ["Nome", "Preço (menor)", "Preço (maior)"];
         SelectedSort = SortOptions[0];
         _loading = false;
@@ -155,8 +159,6 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
     [ObservableProperty]
     public partial string SelectedSort { get; set; } = "";
 
-    [ObservableProperty]
-    public partial string CountText { get; set; } = "";
 
     [ObservableProperty]
     public partial ModeloLinhaViewModel? SelectedRow { get; set; }
@@ -203,7 +205,6 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         };
         Rows.Clear();
         foreach (var r in filtered) Rows.Add(r);
-        CountText = $"Mostrando {Rows.Count} de {groups.Count} modelos";
     }
 
     private static bool Matches(ModeloLinhaViewModel r, string text) =>
@@ -218,7 +219,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         _loading = true;
         foreach (var f in ProviderFilters.Concat(CategoryFilters).Concat(CapabilityFilters)) f.IsChecked = false;
         Search = "";
-        SelectedShow = ShowOptions[0];
+        SelectedShow = ShowOptions[1];
         _loading = false;
         Apply();
     }
@@ -244,8 +245,13 @@ public sealed partial class ModeloDetalheViewModel : ObservableObject
     {
         _servico = servico;
         Row = row;
-        SelectedAccess = row.Accesses.FirstOrDefault(a => a.CanUse) ?? row.Accesses.FirstOrDefault();
+        // Do mais barato ao mais caro (sem preço conhecido por último); o inicial é o mais barato que pode ser usado.
+        OrderedAccesses = [.. row.Accesses.OrderBy(a => a.Info.Price?.UnitPrice ?? decimal.MaxValue)];
+        SelectedAccess = OrderedAccesses.FirstOrDefault(a => a.CanUse) ?? OrderedAccesses.FirstOrDefault();
     }
+
+    /// <summary>Acessos do modelo, do mais barato ao mais caro: as opções da caixa de seleção.</summary>
+    public IReadOnlyList<AcessoViewModel> OrderedAccesses { get; }
 
     public ModeloLinhaViewModel Row { get; }
 
@@ -268,12 +274,15 @@ public sealed partial class CampoViewModel : ObservableObject
 {
     private readonly Func<IReadOnlyList<string>>? _picker;
     private readonly Func<IReadOnlyList<ItemDaBiblioteca>>? _library;
+    private readonly Func<Task<(IReadOnlyList<ProviderFieldOption> Items, string? Problem)>>? _loadOptions;
 
-    public CampoViewModel(CloudEndpointParameter parameter, Func<IReadOnlyList<string>>? picker = null, Func<IReadOnlyList<ItemDaBiblioteca>>? library = null)
+    public CampoViewModel(CloudEndpointParameter parameter, Func<IReadOnlyList<string>>? picker = null, Func<IReadOnlyList<ItemDaBiblioteca>>? library = null,
+        Func<Task<(IReadOnlyList<ProviderFieldOption> Items, string? Problem)>>? loadOptions = null)
     {
         Parameter = parameter;
         _picker = picker;
         _library = library;
+        _loadOptions = loadOptions;
         Value = parameter.Default ?? "";
         LoadLibrary();
     }
@@ -296,6 +305,52 @@ public sealed partial class CampoViewModel : ObservableObject
     private void AddFromLibrary(ItemDaBiblioteca? item)
     {
         if (item is not null) Apply([item.Path]);
+    }
+
+    // ---- Opções que o provedor lista (por exemplo, as vozes da HeyGen no voice_id) ----
+
+    /// <summary>O provedor sabe listar as opções deste campo: aparece o botão para carregá-las (só quando o usuário clica).</summary>
+    public bool CanLoadOptions => _loadOptions is not null && IsSingleLineText;
+
+    /// <summary>Opções carregadas do provedor; escolher uma preenche o campo (que continua aceitando um valor digitado).</summary>
+    public ObservableCollection<SugestaoViewModel> Suggestions { get; } = [];
+
+    public bool HasSuggestions => Suggestions.Count > 0;
+
+    [ObservableProperty]
+    public partial SugestaoViewModel? SelectedSuggestion { get; set; }
+
+    [ObservableProperty]
+    public partial bool IsLoadingOptions { get; set; }
+
+    [ObservableProperty]
+    public partial string OptionsMessage { get; set; } = "";
+
+    partial void OnSelectedSuggestionChanged(SugestaoViewModel? value)
+    {
+        if (value is not null && Value != value.Value) Value = value.Value;
+    }
+
+    [RelayCommand]
+    private async Task LoadOptionsAsync()
+    {
+        if (_loadOptions is null || IsLoadingOptions) return;
+        IsLoadingOptions = true;
+        OptionsMessage = "";
+        try
+        {
+            var (items, problem) = await _loadOptions();
+            Suggestions.Clear();
+            foreach (var item in items)
+                Suggestions.Add(new SugestaoViewModel(item.Value, item.Label, item.IsOwn ? Translator.T("Da sua conta") : Translator.T("Pública do provedor")));
+            SelectedSuggestion = Suggestions.FirstOrDefault(o => o.Value == Value);
+            OptionsMessage = problem ?? "";
+            OnPropertyChanged(nameof(HasSuggestions));
+        }
+        finally
+        {
+            IsLoadingOptions = false;
+        }
     }
 
     public CloudEndpointParameter Parameter { get; }
@@ -401,8 +456,16 @@ public sealed partial class CampoViewModel : ObservableObject
 
     public IReadOnlyList<string> Choices => Parameter.Choices;
 
+    /// <summary>Opções da lista, cada uma com a explicação da sua finalidade (<see cref="ExplicacaoDeOpcoes"/>).</summary>
+    public IReadOnlyList<OpcaoViewModel> Options => _options ??= Parameter.Choices.Select(c => new OpcaoViewModel(c, ExplicacaoDeOpcoes.For(Parameter.Name, c))).ToList();
+
+    private IReadOnlyList<OpcaoViewModel>? _options;
+
     public string Hint => Parameter.Type switch
     {
+        // -1 é o valor "automático" de alguns modelos (o provedor escolhe): o limite real começa acima dele.
+        CloudParameterType.Integer or CloudParameterType.Number when Parameter.Min == -1m && Parameter.Max is not null =>
+            Translator.F("{0} (automático) a {1}", "-1", Parameter.Max.Value.ToString(CultureInfo.InvariantCulture)),
         CloudParameterType.Integer or CloudParameterType.Number when Parameter.Min is not null || Parameter.Max is not null =>
             $"{Parameter.Min?.ToString(CultureInfo.InvariantCulture) ?? "…"} a {Parameter.Max?.ToString(CultureInfo.InvariantCulture) ?? "…"}",
         CloudParameterType.Text when Parameter.MaxLength is { } m => $"até {m} caracteres",
@@ -429,9 +492,21 @@ public sealed partial class CampoViewModel : ObservableObject
     }
 }
 
+/// <summary>Opção de uma lista do formulário: o valor enviado ao provedor e a explicação do que ela faz (vazia se não houver).</summary>
+public sealed record OpcaoViewModel(string Value, string Description)
+{
+    public bool HasDescription => Description.Length > 0;
+}
+
+/// <summary>Opção que o provedor listou para um campo (por exemplo, uma voz): o valor enviado, o nome mostrado e de onde ela vem ("Da sua conta", "Pública do provedor").</summary>
+public sealed record SugestaoViewModel(string Value, string Label, string Origin);
+
+/// <summary>Uma linha do formulário: um campo de texto longo ou de arquivo (linha inteira), ou até três campos curtos lado a lado.</summary>
+public sealed record LinhaDeCampos(IReadOnlyList<CampoViewModel> Fields);
+
 /// <summary>
 /// Formulário do endpoint montado pelo esquema (<see cref="CloudEndpoint.Parameters"/>) e validado por
-/// <see cref="CloudEndpointValidator"/>. Mostra o custo estimado e o selo de envio antes do botão.
+/// <see cref="CloudEndpointValidator"/>. Mostra o custo estimado antes do botão.
 /// </summary>
 public sealed partial class FormularioEndpointViewModel : ObservableObject
 {
@@ -444,7 +519,9 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
         _servico = servico;
         Fields = [.. access.Info.Endpoint!.Parameters.Select(p => new CampoViewModel(p,
             p.Type == CloudParameterType.Asset ? () => servico.PickAssetFiles(p) : null,
-            p.Type == CloudParameterType.Asset ? () => servico.ProjectMediaFor(p) : null))];
+            p.Type == CloudParameterType.Asset ? () => servico.ProjectMediaFor(p) : null,
+            servico.HasFieldOptions(access.Info.Provider.Id, p.Name) ? () => servico.LoadFieldOptionsAsync(access.Info.Provider.Id, p.Name) : null))];
+        ApplyPreferredValues(access.Info.Model.Categories);
         foreach (var f in Fields) f.PropertyChanged += (_, e) => { if (e.PropertyName == nameof(CampoViewModel.Value)) UpdateEstimate(); };
         UpdateEstimate();
         access.PropertyChanged += (_, _) =>
@@ -454,7 +531,78 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
         };
     }
 
+    /// <summary>
+    /// Valores iniciais preferidos: <c>seed</c> sorteado entre 1 e 10 e <c>output_format</c> (ou <c>outputFormat</c>) em png (modelo de imagem) ou mp4 (modelo de
+    /// vídeo), quando o campo existe e a opção é aceita pelo endpoint. O usuário continua podendo mudar.
+    /// </summary>
+    private void ApplyPreferredValues(IReadOnlyList<string> categories)
+    {
+        var preferred = ModalityOf(categories) switch { "image" => "png", "video" => "mp4", _ => null };
+        foreach (var f in Fields)
+        {
+            if (f.Parameter.Type == CloudParameterType.Integer && string.Equals(f.Name, "seed", StringComparison.OrdinalIgnoreCase)
+                && string.IsNullOrEmpty(f.Value) && (f.Parameter.Max is null || f.Parameter.Max >= 1) && (f.Parameter.Min is null || f.Parameter.Min <= 10))
+                f.Value = Random.Shared.Next(1, 11).ToString(CultureInfo.InvariantCulture);
+            else if (preferred is not null && f.IsChoice && string.Equals(f.Name.Replace("_", ""), "outputformat", StringComparison.OrdinalIgnoreCase)
+                && f.Choices.FirstOrDefault(c => string.Equals(c, preferred, StringComparison.OrdinalIgnoreCase)) is { } choice)
+                f.Value = choice;
+        }
+    }
+
     public IReadOnlyList<CampoViewModel> Fields { get; }
+
+    /// <summary>Quantos campos curtos cabem lado a lado (3 na Central; 1 num painel estreito, como o da aba IA do editor).</summary>
+    public int FieldsPerRow { get; init; } = 3;
+
+    /// <summary>Os campos em linhas: campos curtos seguidos (texto de uma linha, lista, número, sim/não) ficam até <see cref="FieldsPerRow"/> por linha; texto longo e arquivos ocupam a linha inteira.</summary>
+    public IReadOnlyList<LinhaDeCampos> Rows => RowsOf(Fields, FieldsPerRow);
+
+    public static IReadOnlyList<LinhaDeCampos> RowsOf(IReadOnlyList<CampoViewModel> fields, int perRow = 3)
+    {
+        static bool Short(CampoViewModel f) => !f.IsMultiline && !f.IsAsset;
+        var rows = new List<LinhaDeCampos>();
+        var group = new List<CampoViewModel>();
+        void Flush()
+        {
+            if (group.Count > 0) rows.Add(new LinhaDeCampos([.. group]));
+            group.Clear();
+        }
+        foreach (var f in fields)
+        {
+            if (!Short(f) || perRow <= 1)
+            {
+                Flush();
+                rows.Add(new LinhaDeCampos([f]));
+                continue;
+            }
+            group.Add(f);
+            if (group.Count == perRow) Flush();
+        }
+        Flush();
+        return rows;
+    }
+
+    /// <summary>O que o modelo gera ("image", "video", "audio" ou "text"), pelas categorias do catálogo; nulo se não der para saber.</summary>
+    public static string? ModalityOf(IReadOnlyList<string> categories)
+    {
+        static bool Has(IReadOnlyList<string> list, params string[] words) =>
+            list.Any(c => words.Any(w => CultureInfo.InvariantCulture.CompareInfo.IndexOf(c, w, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0));
+        if (Has(categories, "image", "imagem")) return "image";
+        if (Has(categories, "video")) return "video";
+        if (Has(categories, "audio", "voz")) return "audio";
+        if (Has(categories, "language", "texto")) return "text";
+        return null;
+    }
+
+    /// <summary>Texto do botão de envio, conforme o que o modelo gera: "Gerar vídeo", "Gerar imagem", "Gerar áudio" ou "Gerar texto".</summary>
+    public string SubmitText => ModalityOf(_access.Info.Model.Categories) switch
+    {
+        "image" => Translator.T("Gerar imagem"),
+        "video" => Translator.T("Gerar vídeo"),
+        "audio" => Translator.T("Gerar áudio"),
+        "text" => Translator.T("Gerar texto"),
+        _ => Translator.T("Enviar ao provedor…"),
+    };
 
     public OrigemSelo Badge => _access.Badge;
 

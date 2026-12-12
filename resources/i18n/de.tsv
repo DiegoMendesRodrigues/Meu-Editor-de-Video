@@ -2970,7 +2970,6 @@ e84e2ca1	Modell und Anbieter
 ba0c2101	Modell: {0}
 8fccd1a9	Modelle
 224a9822	Ungültige Währung in '{0}/{1}'.
-8b3ae17e	{0} von {1} Modellen werden angezeigt
 175c955e	Grund der Sperre
 673b38c0	Sprachausgabe (TTS)
 997b0da0	Sprachausgabe aus Text (fiktiv).
@@ -3043,7 +3042,6 @@ ed477c70	Anbieter Alpha (fiktiv)
 dd6378cf	Anbieter
 622d10e8	Anbieter, Modelle, Preise und Verbrauch. Die lokale KI sendet nichts; die Cloud nur mit Ihrer Einwilligung.
 917b54f0	Menge
-f214e93d	Anzahl der Modelle
 d7dbc9c5	Entwurf
 5b455ade	Schlüssel entfernen
 9eba8e04	API-Schlüssel entfernen
@@ -3205,7 +3203,6 @@ de9e90ba	Die empfangene Datei liegt in einer Ordnerverknüpfung und wurde abgele
 4f9f9769	Das Feld "{0}" akzeptiert keine {1}-Dateien; erlaubt sind: {2}.
 03f598bf	Eine der Dateien wurde nach Ihrer Genehmigung geändert. Es wurde nichts an den Anbieter gesendet; prüfen Sie die Dateien und versuchen Sie es erneut.
 2c5c9a1d	Feldhilfe
-bfa8ef48	Hilfe zu diesem Feld ein- oder ausblenden
 58012479	Hilfetext zum Feld
 988e0765	Der Anbieter hat den API-Schlüssel abgelehnt.
 2258da69	Zahlung abgelehnt: Prüfen Sie den Tarif und das Guthaben Ihres Kontos beim Anbieter.
@@ -3384,3 +3381,155 @@ afd5d3f1	Text schließen und zum Monitor zurückkehren
 8a61b61a	Der Text konnte nicht geöffnet werden: 
 be8b7ee7	Der Dateiinhalt ist kein gültiger Text.
 d070520e	Text des Ergebnisses
+fd687c17	Bild erzeugen
+499c66d6	Text erzeugen
+eb3ffabf	Video erzeugen
+809ef412	Audio erzeugen
+4ffc9016	4K (3840×2160). Die höchste Videoqualität; sie ist die teuerste und langsamste.
+ccdcca6a	Die Kamera fährt auf das Motiv zu und holt die Szene näher heran.
+e989b21f	Die Kamera senkt sich wie an einem Kran und nähert sich der Bodenhöhe.
+e914075d	Die Kamera gleitet nach rechts und begleitet die Szene von der Seite.
+67401455	Die Kamera gleitet nach links und begleitet die Szene von der Seite.
+bc0b0058	Die Kamera fährt zurück, entfernt sich vom Motiv und zeigt mehr von der Szene.
+934a84ed	Die Kamera hebt sich wie an einem Kran und zeigt die Szene von oben.
+95dc0638	Fügt Ihrem Text maßvoll Details hinzu und bleibt dabei bei der Richtung Ihrer Anfrage.
+03322aab	Allgemeine Einstellung, gut für jede Art von Bild.
+da606f51	Aussehen einer natürlichen Fotografie, mit realistischen Texturen und Licht.
+a0f7ede2	Kunst und Illustration, wobei gezeichnete Striche und Farben erhalten bleiben.
+01b4dd22	Film- und Fotoszenen, mit Kameraoptik und natürlichem Licht.
+81754d07	Etwa 1000 Pixel an der längeren Seite. Gut für Bildschirm und Internet; die günstigste Option.
+aa2496cd	Etwa 1500 Pixel an der längeren Seite. Mehr Details als 1K, mit mittleren Kosten.
+63b53878	Etwa 2000 Pixel an der längeren Seite. Geeignet für große Bildschirme und kleine Drucke; kostet mehr.
+450370dd	Etwa 4000 Pixel an der längeren Seite. Geeignet für den Druck und für Detailausschnitte; die teuerste und langsamste Option.
+6dbc0cbc	Feststehende Kamera: Die Bewegung findet nur in der Szene statt.
+b02a6929	Verdoppelt Breite und Höhe des Bildes (4-mal so viele Pixel). Sicherere und schnellere Vergrößerung.
+c8864dcb	Spielelemente, wie Figuren, Gegenstände und stilisierte Umgebungen.
+f64f1d84	Cyberpunk-Stil: futuristische Stadt, Neonlichter und nächtliche Stimmung.
+a926aea3	Japanischer Animationsstil: kräftige Konturen, große Augen und leuchtende Farben.
+0e4e928a	Stil eines 3D-Animationsfilms, mit runden Figuren und Studiolicht.
+c1899121	Comic-Stil, mit kräftigen Strichen und flächigen Farben.
+c73db468	Knetstil, wie eine Stop-Motion-Animation mit Tonfiguren.
+f09eb355	Freierer, künstlerischerer Stil. Geeignet für Illustrationen und kreative Kompositionen.
+1d1564e5	Extremer horizontaler Streifen. Selten genutzt: sehr breite und niedrige Banner.
+d45e8ff5	Breiter horizontaler Streifen. Geeignet für Banner und Kopfbereiche.
+41867306	Schmaler vertikaler Streifen. Geeignet für seitliche Banner und lange Bildläufe.
+abe6059c	Extremer vertikaler Streifen. Selten genutzt: sehr hohe und schmale Banner.
+ed4a2d81	Hilfe schließen
+509db5e7	Science-Fiction und Horror, mit dunkler Atmosphäre und markanten Details.
+134dde22	Full HD (1920×1080). Geeignet für die endgültige Ausgabe und große Bildschirme; kostet mehr.
+edfd77d1	Einfarbiger Hintergrund, ohne Transparenz. Der Normalfall für Fotos und vollständige Szenen.
+3fb77e9e	Transparenter Hintergrund. Geeignet für Logos, Symbole und Freisteller, die auf ein anderes Bild gesetzt werden.
+fb89dc15	H.264: lässt sich in fast allen Programmen und auf fast allen Geräten öffnen. Die kompatibelste Wahl.
+08bc6636	H.265 (HEVC): kleinere Datei bei gleicher Qualität, aber einige ältere Geräte und Programme können sie nicht öffnen.
+85fdf9b4	HD (1280×720). Gutes Gleichgewicht zwischen Qualität und Kosten für die meisten Anwendungen.
+f556aee8	Querformat 16:9, wie Fernsehen und YouTube. Geeignet für Videocover und Computerbildschirme.
+75714ef7	Querformat 4:3, wie bei alten Fernsehern und Tablets. Geeignet für Präsentationen.
+7e8f2cc1	HD im Querformat mit 1280×720 (16:9). Geeignet für Fernseh- und YouTube-Videos.
+8cdf708c	Sehr breites Querformat, wie ein modernes Smartphone im Querformat. Geeignet für Smartphone-Videos im Querformat.
+f4caaae0	Klassisches Querformat, wie bei alten Fernsehern und Tablets. Geeignet für Präsentationen und traditionelle Videos.
+8a95c22d	Querformat mit 1536×1024 (3:2). Geeignet für Landschaftsfotos und Titelbilder.
+ef42ae21	Querformat von Fernsehen, YouTube und Computer. Das Standardseitenverhältnis für Video.
+681e34da	Fotografisches Querformat, das Seitenverhältnis von Fotokameras. Geeignet für Landschafts- und Veranstaltungsfotos.
+51ec3f5f	Panorama-Querformat (doppelte Breite). Geeignet für Titelbilder und Seitenköpfe.
+9da92ea1	Querformat, etwas niedriger als 3:2. Geeignet für Fotos und Karten.
+7c47a69b	Komprimiertes Bild mit kleiner Datei. Geeignet für Fotos und das Internet; speichert keine Transparenz.
+0663c127	Modernes, kleines Bild in guter Qualität, mit Transparenz. Geeignet für das Internet; einige ältere Programme können es nicht öffnen.
+fa366c8d	Bild ohne Qualitätsverlust und mit Transparenzunterstützung. Geeignet für die Bearbeitung und für Logos; die Datei ist größer.
+4f2f96f5	In 3D erstellte Bilder, mit sauberen Oberflächen und Render-Licht.
+76019a39	Saubere, weiche Bilder, mit weniger Details und weniger visuellem Rauschen.
+d58aa86e	Liest den Text genau so, wie er geschrieben wurde. Verwenden Sie dies, wenn Sie Zahlen und Abkürzungen bereits ausgeschrieben haben.
+72821660	MP3 mit 22,05 kHz und 32 kbps. Sehr kleine Datei und einfache Qualität; geeignet für Sprachentwürfe.
+1c8024a8	MP3 mit 44,1 kHz und 128 kbps. Hohe Qualität und Standard der meisten Audiodienste.
+c96798ff	MP3 mit 44,1 kHz und 64 kbps. Kleine Datei und gute Qualität für gesprochene Sprache.
+e1a75f22	MP3 mit 44,1 kHz und 96 kbps. Gute Qualität für Sprache und einfache Tonspuren, mit mäßig großer Datei.
+4ed4faac	Markiert den Zeitpunkt jedes Buchstabens. Geeignet für Textanimation und sehr genaue Synchronisierung.
+51b239cc	Markiert den Anfangs- und Endzeitpunkt jedes Wortes. Geeignet für synchronisierte Untertitel.
+0f54db4f	Verbessert Ihren Text vor der Erstellung mit mehr Details. Reichhaltigeres Ergebnis, mit etwas mehr Wartezeit.
+8d2bec50	Verbessert Ihren Text schnell und einfach. Braucht weniger Zeit.
+da42a397	Hilfe zu diesem Feld anzeigen
+7af0730d	Illusio-Engine: weicheres Ergebnis, empfohlen für Illustrationen, Landschaften und Porträts.
+654197e3	Sharpy-Engine: schärferes und detaillierteres Ergebnis, empfohlen für realistische Fotografien und Produkte.
+de1eb223	Sparkle-Engine: Gleichgewicht zwischen Schärfe und Weichheit, mit mehr Glanz und Detail. Geeignet für den allgemeinen Gebrauch.
+b31e7c08	Multipliziert Breite und Höhe mit 16. Extreme Vergrößerung: Das Modell erfindet sehr viele Details, und die Kosten sind hoch.
+def44ab0	Multipliziert Breite und Höhe mit 8. Kann Details erfinden; für sehr kleine Bilder verwenden.
+85d1f4be	Markiert keine Zeitpunkte: liefert nur den transkribierten Text.
+f60e8efe	Stufe 1: Der Sicherheitsfilter ist am strengsten und blockiert mehr Inhalte.
+b4a0413c	Stufe 2: strenger Filter. Die empfohlene Einstellung für die meisten Anwendungen.
+b2b0a4a7	Stufe 3: etwas nachsichtigerer Filter.
+0665a348	Stufe 4: mittlerer Filter, der weniger Inhalte blockiert.
+7c5a36e5	Stufe 5: nachsichtiger Filter, der wenig Inhalt blockiert.
+49559d60	Stufe 6: Der Sicherheitsfilter ist am nachsichtigsten und blockiert am wenigsten Inhalte.
+7e1cfa0b	Magnific wählt die am besten zum Bild passende Engine.
+40ccb1e8	Der Fokus wechselt von einem Element der Szene zu einem anderen, ohne die Kamera zu bewegen.
+07be17ec	Das Modell entscheidet über den Hintergrund, der am besten zu Ihrer Anfrage passt.
+e0919a7b	Das Modell entscheidet, ob es vor der Antwort nachdenken muss.
+4b50c912	Das Modell wählt die Videolänge passend zu Ihrer Anfrage.
+4d6c299a	Das Modell wählt das Seitenverhältnis, und das Bild hat etwa 1000 Pixel an der längeren Seite. Die günstigste Option.
+1fa91f21	Das Modell wählt das Seitenverhältnis, und das Bild hat etwa 1500 Pixel an der längeren Seite. Mittlere Kosten.
+ed2ee394	Das Modell wählt das Seitenverhältnis, und das Bild hat etwa 2000 Pixel an der längeren Seite. Mehr Details und höhere Kosten.
+f2b4e253	Das Modell wählt das Seitenverhältnis selbst, anhand Ihrer Anfrage (oder des gesendeten Bildes).
+1d0e4bcf	Das Modell wählt die Qualität passend zur Anfrage.
+c8e64f23	Das Modell wählt die Bildgröße passend zu Ihrer Anfrage.
+b8a1d33b	Das Modell antwortet direkt, ohne vorher nachzudenken. Es ist schneller und günstiger.
+e7006495	Das Modell denkt immer nach, bevor es antwortet. Verbessert komplexe Anfragen, dauert aber länger und kostet mehr.
+ac650c9e	Der Anbieter entscheidet, ob Zahlen, Daten und Abkürzungen vor dem Sprechen ausgeschrieben werden.
+66705ae5	Der Anbieter wählt den am besten geeigneten Videocodec.
+2ba85b24	Landschaften und Natur, mit Betonung von Laub, Himmel und Wasser.
+edfaecf9	Quad HD (2560×1440). Schärfer als Full HD; kostet mehr und dauert länger.
+9a8390cd	Quadrat mit 1024×1024. Geeignet für Symbole, Avatare und Feed-Beiträge.
+4521e53a	Quadrat mit 768×768. Geeignet für Videos im quadratischen Format.
+29db58f8	Quadrat in hoher Auflösung. Mehr Details als das Standardquadrat, mit etwas höheren Kosten.
+19e10333	Quadrat in Standardgröße. Geeignet für Symbole, Avatare und Feed-Beiträge.
+ba523940	Quadrat. Geeignet für Profilbilder, Symbole, Albumcover und Feed-Beiträge.
+f5fa33f4	Vervierfacht Breite und Höhe. Geeignet für kleine Bilder, die gedruckt oder auf einem großen Bildschirm gezeigt werden.
+b89fdf84	Hohe Qualität: mehr Detail und mehr Schärfe, mit höheren Kosten und längerer Dauer.
+c5070af9	Niedrige Qualität: schneller und günstiger. Geeignet für Tests und Entwürfe.
+ce90350b	Grundqualität (640×360). Geeignet für schnelle Tests; die günstigste Option.
+32a9d1d2	Niedrige mittlere Qualität (960×540). Geeignet für schärfere Entwürfe.
+d1ef76ae	Sehr hohe Qualität: maximales Detail, teurer und langsamer.
+3c912fe8	Maximale Qualität: das bestmögliche Ergebnis, mit den höchsten Kosten und der längsten Wartezeit.
+70901196	Mittlere Qualität: gutes Gleichgewicht zwischen Kosten, Geschwindigkeit und Detail.
+3676883c	Niedrige Standardqualität (854×480). Geeignet für Entwürfe und Tests mit geringeren Kosten.
+b9adba76	Qualität nahe an HD (1366×768 im Querformat). Gutes Gleichgewicht zwischen Qualität und Kosten.
+86429cfd	Fast quadratisch, etwas breiter als hoch. Geeignet für gedruckte Fotos und Feed-Beiträge.
+e8a88ff0	Hohes Denkvermögen: analysiert vor der Antwort mehr, für komplexe Anfragen; dauert länger und kostet mehr.
+dfe01744	Niedriges Denkvermögen: denkt vor der Antwort wenig nach; schneller und günstiger.
+09341a7b	Mittleres Denkvermögen: Gleichgewicht zwischen Qualität der Analyse, Zeit und Kosten.
+474ab08f	Minimales Denkvermögen: sehr schnelle Antwort, mit wenig Analyse. Geeignet für einfache Anfragen.
+7ab9acc0	Noch stärkerer Realismus, mit sehr vielen Details bei Haut, Stoff und Materialien.
+96acb01a	Schreibt Ihren Text mit mehr Details um, um das beste Ergebnis zu erzielen. Dauert etwas länger.
+1fc8eec2	Porträts im Look von Magazinen und professionellen Fotoshootings.
+f96f53a8	Markante Porträts, mit mehr Kontrast und Textur.
+818a7d69	Weiche Porträts, mit natürlicher Haut und wenig Härte.
+3788ae6a	Folgt dem Text der Anfrage gut und ist schnell. Geeignet für Ideen und Variationen.
+85d05cbb	Schreibt vor dem Sprechen immer aus: "12" wird zu "zwölf". Vermeidet Lesefehler bei Zahlen und Abkürzungen.
+562043eb	Hohe Datenrate. Mehr Bildqualität und größere Datei.
+8e5e75dd	Standard-Datenrate. Kleinere Datei und gute Qualität für die meisten Anwendungen.
+c2654250	Ultrabreit, das Seitenverhältnis des Kinos. Geeignet für weite Szenen und Filmlook.
+148a88d6	Verwendet Ihren Text genau so, wie er geschrieben wurde, ohne etwas hinzuzufügen.
+7c024f18	Hochformat 3:4. Geeignet für Porträts und Poster.
+c959d087	Hochformat 9:16, wie beim Smartphone. Geeignet für Stories, Reels und Shorts.
+d6f75f1a	HD im Hochformat mit 720×1280 (9:16). Geeignet für Smartphone-Videos, Reels und Stories.
+e8f85849	Hohes Hochformat, wie der Bildschirm eines modernen Smartphones im Hochformat. Geeignet für Smartphone-Videos.
+ce9eac8b	Sehr hohes Hochformat (halbe Breite). Geeignet für Plakate und vertikale Streifen.
+5d8ede50	Klassisches Hochformat. Geeignet für Porträts und Poster.
+335f8b93	Hochformat mit 1024×1536 (2:3). Geeignet für Porträts, Poster und Stories.
+8dd3a735	Smartphone-Hochformat. Geeignet für Reels, Stories, Shorts und TikTok.
+79535f7d	Porträt-Hochformat. Geeignet für Porträts, Poster und Plakate.
+e6fd8d64	Hochformat für den Feed. Geeignet für Instagram- und Social-Media-Beiträge.
+1674592b	Hochformat, etwas höher als 3:4. Geeignet für Porträts und Magazincover.
+ea35a115	MOV-Video (QuickTime). Geeignet für die professionelle Bearbeitung, vor allem in Apple-Programmen.
+4a2b074e	MP4-Video, von fast allen Programmen und Geräten geöffnet. Die sicherste Wahl für Video.
+5e4e89a6	WebM-Video, leicht und für das Internet gemacht. Einige Editoren können es nicht öffnen.
+ce197f67	Video mit {0} Sekunden. Die Kosten steigen mit der Länge.
+c21bbeff	Unkomprimiertes WAV mit 24 kHz. Originalgetreue Stimmqualität, mit großer Datei; geeignet für die Bearbeitung.
+d5c6f9cf	Unkomprimiertes WAV mit 48 kHz. Studioqualität und Standard für professionelles Video; die größte Datei.
+3629c0b2	{0} (automatisch) bis {1}
+e363faa6	Optionen laden
+57168629	Optionen des Anbieters laden
+ea127ab2	Aus Ihrem Konto
+96a4ecd6	Die Liste konnte gerade nicht abgerufen werden. Prüfen Sie, ob die Cloud und der Anbieter eingeschaltet sind und der Schlüssel gespeichert ist.
+03207349	Die Liste konnte beim Anbieter gerade nicht abgerufen werden ({0}).
+eda51b74	Der Anbieter hat keine Optionen zurückgegeben.
+07b7ea61	Optionen des Anbieters
+292a976c	Öffentlich (Anbieter)

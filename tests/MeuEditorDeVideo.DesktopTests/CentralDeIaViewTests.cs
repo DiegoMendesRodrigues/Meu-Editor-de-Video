@@ -86,6 +86,7 @@ public class CentralDeIaViewTests
     private static void SelectVideoAlfa(Setup s)
     {
         Show(s, s.Page.Catalog);
+        s.Page.Catalog.SelectedShow = s.Page.Catalog.ShowOptions[0];
         s.Page.Catalog.SelectedRow = s.Page.Catalog.Rows.Single(r => r.Model.Id == "modelo-video");
         s.Page.Catalog.Detail!.SelectedAccess = s.Page.Catalog.Detail.Row.Accesses.Single(a => a.Info.Provider.Id == "prov-alfa");
         Dispatcher.UIThread.RunJobs();
@@ -108,10 +109,12 @@ public class CentralDeIaViewTests
             Assert.Contains("Aguardando validação", Texts(s.Window));
 
             SelectVideoAlfa(s);
-            var send = ButtonNamed(s.Window, "Enviar ao provedor");
+            var send = ButtonNamed(s.Window, "Gerar vídeo");
             Assert.False(send.IsEnabled);
             Assert.Contains(Texts(s.Window), t => t.Contains("desligada"));
-            Assert.Contains("Enviado ao provedor Provedor Alfa (fictício)", Texts(s.Window));
+            // o selo "Enviado ao provedor" saiu do detalhe; o acesso aparece na caixa de seleção como "Provedor - valor"
+            Assert.DoesNotContain("Enviado ao provedor Provedor Alfa (fictício)", Texts(s.Window));
+            Assert.Contains(Texts(s.Window), t => t.StartsWith("Provedor Alfa (fictício) - ", StringComparison.Ordinal));
             Assert.Equal(0, s.Fonte.FakeProvider.Submissions);
             Assert.Empty(s.Dialogs.Disclosures);
             return 0;
@@ -174,7 +177,7 @@ public class CentralDeIaViewTests
                 VisibleButtonNamed(s.Window, "Escolher arquivo").Command!.Execute(null);
                 Dispatcher.UIThread.RunJobs();
 
-                ButtonNamed(s.Window, "Enviar ao provedor").Command!.Execute(null);
+                ButtonNamed(s.Window, "Gerar vídeo").Command!.Execute(null);
                 Dispatcher.UIThread.RunJobs();
 
                 var input = Assert.Single(Assert.Single(s.Dialogs.Disclosures).Inputs);
@@ -207,7 +210,7 @@ public class CentralDeIaViewTests
                 s.Dialogs.PickedFiles.Add(path);
                 VisibleButtonNamed(s.Window, "Escolher arquivo").Command!.Execute(null);
                 Dispatcher.UIThread.RunJobs();
-                ButtonNamed(s.Window, "Enviar ao provedor").Command!.Execute(null);
+                ButtonNamed(s.Window, "Gerar vídeo").Command!.Execute(null);
                 Dispatcher.UIThread.RunJobs();
 
                 Assert.Empty(s.Dialogs.Disclosures);
@@ -228,7 +231,7 @@ public class CentralDeIaViewTests
         Run(s =>
         {
             SelectVideoAlfa(s);
-            ButtonNamed(s.Window, "Enviar ao provedor").Command!.Execute(null);
+            ButtonNamed(s.Window, "Gerar vídeo").Command!.Execute(null);
             Dispatcher.UIThread.RunJobs();
 
             Assert.Single(s.Dialogs.Disclosures);
@@ -245,7 +248,7 @@ public class CentralDeIaViewTests
         Run(s =>
         {
             SelectVideoAlfa(s);
-            ButtonNamed(s.Window, "Enviar ao provedor").Command!.Execute(null);
+            ButtonNamed(s.Window, "Gerar vídeo").Command!.Execute(null);
             Dispatcher.UIThread.RunJobs();
 
             Assert.Equal(1, s.Fonte.FakeProvider.Submissions);
@@ -262,7 +265,7 @@ public class CentralDeIaViewTests
         Run(s =>
         {
             SelectVideoAlfa(s);
-            ButtonNamed(s.Window, "Enviar ao provedor").Command!.Execute(null);
+            ButtonNamed(s.Window, "Gerar vídeo").Command!.Execute(null);
             Dispatcher.UIThread.RunJobs();
 
             Assert.Contains(Texts(s.Window), t => t.Contains("Sem conexão com a internet"));

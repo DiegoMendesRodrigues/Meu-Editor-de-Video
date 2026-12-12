@@ -3273,7 +3273,6 @@ e84e2ca1	Modello e provider
 ba0c2101	Modello: {0}
 8fccd1a9	Modelli
 224a9822	Valuta non valida in '{0}/{1}'.
-8b3ae17e	Mostrati {0} di {1} modelli
 175c955e	Motivo del blocco
 673b38c0	Narrazione (TTS)
 997b0da0	Narrazione da testo (fittizia).
@@ -3346,7 +3345,6 @@ ed477c70	Provider Alfa (fittizio)
 dd6378cf	Provider
 622d10e8	Provider, modelli, prezzi e consumi. L'IA locale non invia nulla; il cloud solo con il tuo consenso.
 917b54f0	Quantità
-f214e93d	Numero di modelli
 d7dbc9c5	Bozza
 5b455ade	Rimuovi chiave
 9eba8e04	Rimuovi chiave API
@@ -3508,7 +3506,6 @@ de9e90ba	Il file ricevuto si trova in un collegamento a una cartella ed è stato
 4f9f9769	Il campo "{0}" non accetta file {1}; accetta: {2}.
 03f598bf	Uno dei file è cambiato dopo la tua autorizzazione. Non è stato inviato nulla al provider; controlla i file e riprova.
 2c5c9a1d	Guida del campo
-bfa8ef48	Mostra o nascondi la guida di questo campo
 58012479	Testo della guida del campo
 988e0765	Il provider ha rifiutato la chiave API.
 2258da69	Pagamento rifiutato: controlla il piano e i crediti del tuo account presso il provider.
@@ -3689,3 +3686,155 @@ afd5d3f1	Chiudi il testo e torna al monitor
 8a61b61a	Impossibile aprire il testo: 
 be8b7ee7	Il contenuto del file non è un testo valido.
 d070520e	Testo del risultato
+fd687c17	Genera immagine
+499c66d6	Genera testo
+eb3ffabf	Genera video
+809ef412	Genera audio
+4ffc9016	4K (3840×2160). La massima qualità video; è la più costosa e la più lenta.
+ccdcca6a	La videocamera avanza verso il soggetto, avvicinando la scena.
+e989b21f	La videocamera scende, come su una gru, avvicinandosi al livello del suolo.
+e914075d	La videocamera scorre verso destra, seguendo la scena di lato.
+67401455	La videocamera scorre verso sinistra, seguendo la scena di lato.
+bc0b0058	La videocamera arretra, allontanandosi dal soggetto e mostrando più scena.
+934a84ed	La videocamera sale, come su una gru, rivelando la scena dall'alto.
+95dc0638	Aggiunge dettagli al testo in modo moderato, mantenendo la direzione della richiesta.
+03322aab	Regolazione generale, adatta a qualsiasi tipo di immagine.
+da606f51	Aspetto di fotografia naturale, con texture e luce realistiche.
+a0f7ede2	Arte e illustrazione, preservando i tratti e i colori disegnati.
+01b4dd22	Scene da film e fotografia, con aspetto da fotocamera e luce naturale.
+81754d07	Circa 1000 pixel sul lato maggiore. Adatta allo schermo e al web; è la più economica.
+aa2496cd	Circa 1500 pixel sul lato maggiore. Più dettaglio di 1K, con costo intermedio.
+63b53878	Circa 2000 pixel sul lato maggiore. Adatta a schermi grandi e a stampe piccole; costa di più.
+450370dd	Circa 4000 pixel sul lato maggiore. Adatta alla stampa e ai ritagli di dettaglio; è la più costosa e la più lenta.
+6dbc0cbc	Videocamera ferma: il movimento è solo nella scena.
+b02a6929	Raddoppia la larghezza e l'altezza dell'immagine (4 volte più pixel). Ingrandimento più sicuro e veloce.
+c8864dcb	Elementi di gioco, come personaggi, oggetti e ambientazioni stilizzate.
+f64f1d84	Stile cyberpunk: città futuristica, luci al neon e atmosfera notturna.
+a926aea3	Stile di animazione giapponese: contorni marcati, occhi grandi e colori vivaci.
+0e4e928a	Stile da film d'animazione in 3D, con personaggi arrotondati e luce da studio.
+c1899121	Stile fumetto, con tratti forti e colori piatti.
+c73db468	Stile plastilina, come un'animazione stop motion con pupazzi di argilla.
+f09eb355	Stile più libero e artistico. Adatto a illustrazioni e composizioni creative.
+1d1564e5	Fascia orizzontale estrema. Uso raro: banner molto larghi e bassi.
+d45e8ff5	Fascia orizzontale larga. Adatta a banner e intestazioni.
+41867306	Fascia verticale stretta. Adatta a banner laterali e a lunghe scorrimenti.
+abe6059c	Fascia verticale estrema. Uso raro: banner molto alti e stretti.
+ed4a2d81	Chiudi la guida
+509db5e7	Fantascienza e horror, con atmosfera scura e dettagli marcati.
+134dde22	Full HD (1920×1080). Adatto alla consegna finale e agli schermi grandi; costa di più.
+edfd77d1	Sfondo pieno, senza trasparenza. È la scelta normale per foto e scene complete.
+3fb77e9e	Sfondo trasparente. Adatto a loghi, icone e ritagli da mettere sopra un'altra immagine.
+fb89dc15	H.264: si apre in quasi tutti i programmi e dispositivi. È la scelta più compatibile.
+08bc6636	H.265 (HEVC): file più piccolo a parità di qualità, ma alcuni dispositivi e programmi più vecchi non lo aprono.
+85fdf9b4	HD (1280×720). Buon equilibrio tra qualità e costo per la maggior parte degli usi.
+f556aee8	Orizzontale 16:9, quello di TV e YouTube. Adatto a copertine video e schermi di computer.
+75714ef7	Orizzontale 4:3, come le vecchie TV e i tablet. Adatto alle presentazioni.
+7e8f2cc1	HD orizzontale di 1280×720 (16:9). Adatto a video per TV e YouTube.
+8cdf708c	Orizzontale molto largo, come uno smartphone moderno in orizzontale. Adatto a video da telefono in orizzontale.
+f4caaae0	Orizzontale classico, come le vecchie TV e i tablet. Adatto a presentazioni e video tradizionali.
+8a95c22d	Orizzontale di 1536×1024 (3:2). Adatto a foto di paesaggio e copertine.
+ef42ae21	Orizzontale di TV, YouTube e computer. È il rapporto standard per i video.
+681e34da	Orizzontale fotografico, il rapporto delle fotocamere. Adatto a foto di paesaggio e di eventi.
+51ec3f5f	Orizzontale panoramico (il doppio della larghezza). Adatto a copertine e intestazioni di pagina.
+9da92ea1	Orizzontale un po' più basso del 3:2. Adatto a foto e biglietti.
+7c47a69b	Immagine compressa, con file piccolo. Adatta a foto e uso sul web; non conserva la trasparenza.
+0663c127	Immagine moderna, piccola e di buona qualità, con trasparenza. Adatta al web; alcuni programmi vecchi non la aprono.
+fa366c8d	Immagine senza perdita di qualità e con supporto alla trasparenza. Adatta alla modifica e ai loghi; il file è più grande.
+4f2f96f5	Immagini create in 3D, con superfici pulite e luce da render.
+76019a39	Immagini pulite e morbide, con meno dettaglio e meno rumore visivo.
+d58aa86e	Legge il testo esattamente come è stato scritto. Usalo quando hai già scritto numeri e sigle per esteso.
+72821660	MP3 a 22,05 kHz e 32 kbps. File molto piccolo e qualità semplice; adatto a bozze vocali.
+1c8024a8	MP3 a 44,1 kHz e 128 kbps. Qualità alta e standard della maggior parte dei servizi audio.
+c96798ff	MP3 a 44,1 kHz e 64 kbps. File piccolo e buona qualità per il parlato.
+e1a75f22	MP3 a 44,1 kHz e 96 kbps. Buona qualità per voce e tracce semplici, con file di dimensioni moderate.
+4ed4faac	Segna il tempo di ogni lettera. Adatto all'animazione del testo e a una sincronizzazione molto precisa.
+51b239cc	Segna il tempo di inizio e di fine di ogni parola. Adatto ai sottotitoli sincronizzati.
+0f54db4f	Migliora il testo con più dettagli prima di generare. Risultato più ricco, con un po' più di attesa.
+8d2bec50	Migliora il testo in modo rapido e semplice. Richiede meno tempo.
+da42a397	Mostra la guida di questo campo
+7af0730d	Motore Illusio: risultato più morbido, indicato per illustrazioni, paesaggi e ritratti.
+654197e3	Motore Sharpy: risultato più nitido e dettagliato, indicato per fotografie realistiche e prodotti.
+de1eb223	Motore Sparkle: equilibrio tra nitidezza e morbidezza, con più brillantezza e dettaglio. Adatto all'uso generale.
+b31e7c08	Moltiplica per 16 la larghezza e l'altezza. Ingrandimento estremo: il modello inventa molto dettaglio e il costo è alto.
+def44ab0	Moltiplica per 8 la larghezza e l'altezza. Può inventare dettagli; usalo su immagini molto piccole.
+85d1f4be	Non segna il tempo: restituisce solo il testo trascritto.
+f60e8efe	Livello 1: il filtro di sicurezza è il più rigido e blocca più contenuti.
+b4a0413c	Livello 2: filtro rigido. È l'impostazione consigliata per la maggior parte degli usi.
+b2b0a4a7	Livello 3: filtro un po' più permissivo.
+0665a348	Livello 4: filtro intermedio, che blocca meno contenuti.
+7c5a36e5	Livello 5: filtro permissivo, che blocca pochi contenuti.
+49559d60	Livello 6: il filtro di sicurezza è il più permissivo e blocca meno contenuti.
+7e1cfa0b	Magnific sceglie il motore più adatto all'immagine.
+40ccb1e8	La messa a fuoco passa da un elemento della scena a un altro, senza muovere la videocamera.
+07be17ec	Il modello decide lo sfondo più adatto alla richiesta.
+e0919a7b	Il modello decide se ha bisogno di ragionare prima di rispondere.
+4b50c912	Il modello sceglie la durata del video in base alla richiesta.
+4d6c299a	Il modello sceglie il rapporto e l'immagine ha circa 1000 pixel sul lato maggiore. È l'opzione più economica.
+1fa91f21	Il modello sceglie il rapporto e l'immagine ha circa 1500 pixel sul lato maggiore. Costo intermedio.
+ed2ee394	Il modello sceglie il rapporto e l'immagine ha circa 2000 pixel sul lato maggiore. Più dettaglio e costo maggiore.
+f2b4e253	Il modello sceglie il rapporto da solo, in base alla richiesta (o all'immagine inviata).
+1d0e4bcf	Il modello sceglie la qualità in base alla richiesta.
+c8e64f23	Il modello sceglie le dimensioni dell'immagine in base alla richiesta.
+b8a1d33b	Il modello risponde direttamente, senza ragionare prima. È più veloce e più economico.
+e7006495	Il modello ragiona sempre prima di rispondere. Migliora le richieste complesse, ma richiede più tempo e costa di più.
+ac650c9e	Il provider decide se scrivere per esteso numeri, date e sigle prima di parlare.
+66705ae5	Il provider sceglie il codec video più adatto.
+2ba85b24	Paesaggi e natura, con risalto di fogliame, cielo e acqua.
+edfaecf9	Quad HD (2560×1440). Più nitidezza del Full HD; costa di più e richiede più tempo.
+9a8390cd	Quadrato di 1024×1024. Adatto a icone, avatar e post del feed.
+4521e53a	Quadrato di 768×768. Adatto a video in formato quadrato.
+29db58f8	Quadrato in alta definizione. Più dettaglio del quadrato standard, con costo leggermente maggiore.
+19e10333	Quadrato in dimensione standard. Adatto a icone, avatar e post del feed.
+ba523940	Quadrato. Adatto a foto del profilo, icone, copertine di album e post del feed.
+f5fa33f4	Quadruplica la larghezza e l'altezza. Adatto a immagini piccole che verranno stampate o mostrate su schermo grande.
+b89fdf84	Qualità alta: più dettaglio e più nitidezza, con costo e tempo maggiori.
+c5070af9	Qualità bassa: più veloce e più economica. Adatta a test e bozze.
+ce90350b	Qualità di base (640×360). Adatta a test rapidi; è la più economica.
+32a9d1d2	Qualità intermedia bassa (960×540). Adatta a bozze più nitide.
+d1ef76ae	Qualità molto alta: il massimo dettaglio, più costosa e più lenta.
+3c912fe8	Qualità massima: il miglior risultato possibile, con il costo più alto e l'attesa più lunga.
+70901196	Qualità media: buon equilibrio tra costo, velocità e dettaglio.
+3676883c	Qualità standard bassa (854×480). Adatta a bozze e test con costo minore.
+b9adba76	Qualità vicina all'HD (1366×768 in formato orizzontale). Buon equilibrio tra qualità e costo.
+86429cfd	Quasi quadrato, un po' più largo che alto. Adatto a foto stampate e post del feed.
+e8a88ff0	Ragionamento alto: analizza di più prima di rispondere, per richieste complesse; richiede più tempo e costa di più.
+dfe01744	Ragionamento basso: ragiona poco prima di rispondere; è più veloce e più economico.
+09341a7b	Ragionamento medio: equilibrio tra qualità dell'analisi, tempo e costo.
+474ab08f	Ragionamento minimo: risposta molto rapida, con poca analisi. Adatto a richieste semplici.
+7ab9acc0	Realismo ancora più forte, con molto dettaglio di pelle, tessuto e materiali.
+96acb01a	Riscrive il testo con più dettagli per cercare il miglior risultato. Richiede un po' più di tempo.
+1fc8eec2	Ritratti con aspetto da rivista e da servizio fotografico professionale.
+f96f53a8	Ritratti decisi, con più contrasto e texture.
+818a7d69	Ritratti morbidi, con pelle naturale e poca durezza.
+3788ae6a	Segue bene il testo della richiesta ed è veloce. Adatto a idee e varianti.
+85d05cbb	Scrive sempre per esteso prima di parlare: "12" diventa "dodici". Evita errori di lettura di numeri e sigle.
+562043eb	Velocità di dati alta. Più qualità dell'immagine e file più grande.
+8e5e75dd	Velocità di dati standard. File più piccolo e buona qualità per la maggior parte degli usi.
+c2654250	Ultrapanoramico, il rapporto del cinema. Adatto a scene ampie e aspetto cinematografico.
+148a88d6	Usa il testo esattamente come è stato scritto, senza aggiungere nulla.
+7c024f18	Verticale 3:4. Adatto a ritratti e poster.
+c959d087	Verticale 9:16, da telefono. Adatto a Stories, Reels e Shorts.
+d6f75f1a	HD verticale di 720×1280 (9:16). Adatto a video da telefono, Reels e Stories.
+e8f85849	Verticale alto, come lo schermo di uno smartphone moderno in piedi. Adatto a video da telefono.
+ce9eac8b	Verticale molto alto (metà della larghezza). Adatto a manifesti e fasce verticali.
+5d8ede50	Verticale classico. Adatto a ritratti e poster.
+335f8b93	Verticale di 1024×1536 (2:3). Adatto a ritratti, poster e Stories.
+8dd3a735	Verticale da telefono. Adatto a Reels, Stories, Shorts e TikTok.
+79535f7d	Verticale da ritratto. Adatto a ritratti, poster e manifesti.
+e6fd8d64	Verticale per il feed. Adatto a post di Instagram e dei social network.
+1674592b	Verticale un po' più alto del 3:4. Adatto a ritratti e copertine di riviste.
+ea35a115	Video MOV (QuickTime). Adatto al montaggio professionale, soprattutto nei programmi Apple.
+4a2b074e	Video MP4, aperto da quasi tutti i programmi e dispositivi. È la scelta più sicura per il video.
+5e4e89a6	Video WebM, leggero e pensato per il web. Alcuni editor non lo aprono.
+ce197f67	Video di {0} secondi. Il costo cresce con la durata.
+c21bbeff	WAV non compresso a 24 kHz. Qualità fedele della voce, con file grande; adatto alla modifica.
+d5c6f9cf	WAV non compresso a 48 kHz. Qualità da studio e standard del video professionale; è il file più grande.
+3629c0b2	{0} (automatico) a {1}
+e363faa6	Carica le opzioni
+57168629	Carica le opzioni del provider
+ea127ab2	Dal tuo account
+96a4ecd6	Impossibile consultare l’elenco in questo momento. Verifica che il cloud e il provider siano attivi e che la chiave sia salvata.
+03207349	Impossibile consultare l’elenco presso il provider in questo momento ({0}).
+eda51b74	Il provider non ha restituito alcuna opzione.
+07b7ea61	Opzioni del provider
+292a976c	Pubblica del provider

@@ -2956,7 +2956,6 @@ e84e2ca1	Model and provider
 ba0c2101	Model: {0}
 8fccd1a9	Models
 224a9822	Invalid currency in '{0}/{1}'.
-8b3ae17e	Showing {0} of {1} models
 175c955e	Block reason
 673b38c0	Narration (TTS)
 997b0da0	Narration from text (fictitious).
@@ -3029,7 +3028,6 @@ ed477c70	Alpha Provider (fictitious)
 dd6378cf	Providers
 622d10e8	Providers, models, prices and usage. Local AI sends nothing; cloud only with your consent.
 917b54f0	Quantity
-f214e93d	Number of models
 d7dbc9c5	Draft
 5b455ade	Remove key
 9eba8e04	Remove API key
@@ -3191,7 +3189,6 @@ de9e90ba	The file received is inside a folder shortcut and was refused.
 4f9f9769	The field "{0}" does not accept {1} files; it accepts: {2}.
 03f598bf	One of the files changed after you authorized it. Nothing was sent to the provider; check the files and try again.
 2c5c9a1d	Field help
-bfa8ef48	Show or hide help for this field
 58012479	Field help text
 988e0765	The provider refused the API key.
 2258da69	Payment refused: check the plan and credits of your account with the provider.
@@ -3370,3 +3367,155 @@ afd5d3f1	Close the text and return to the monitor
 8a61b61a	Could not open the text: 
 be8b7ee7	The file content is not valid text.
 d070520e	Result text
+fd687c17	Generate image
+499c66d6	Generate text
+eb3ffabf	Generate video
+809ef412	Generate audio
+4ffc9016	4K (3840×2160). The highest video quality; it is the most expensive and the slowest.
+ccdcca6a	The camera moves forward toward the subject, bringing the scene closer.
+e989b21f	The camera lowers, like on a crane, getting closer to ground level.
+e914075d	The camera slides to the right, following the scene from the side.
+67401455	The camera slides to the left, following the scene from the side.
+bc0b0058	The camera pulls back, moving away from the subject and showing more of the scene.
+934a84ed	The camera rises, like on a crane, revealing the scene from above.
+95dc0638	Adds detail to your text in a moderate way, staying true to your request.
+03322aab	General adjustment, good for any type of image.
+da606f51	Natural photograph look, with realistic textures and light.
+a0f7ede2	Art and illustration, preserving the drawn lines and colors.
+01b4dd22	Movie and photography scenes, with a camera look and natural light.
+81754d07	About 1000 pixels on the longer side. Good for screen and web use; it is the cheapest.
+aa2496cd	About 1500 pixels on the longer side. More detail than 1K, at an intermediate cost.
+63b53878	About 2000 pixels on the longer side. Good for large screens and small prints; it costs more.
+450370dd	About 4000 pixels on the longer side. Good for printing and detail crops; it is the most expensive and the slowest.
+6dbc0cbc	Fixed camera: the movement is only in the scene.
+b02a6929	Doubles the width and height of the image (4 times more pixels). The safest and fastest upscaling.
+c8864dcb	Game elements, such as characters, items, and stylized scenery.
+f64f1d84	Cyberpunk style: futuristic city, neon lights, and a nighttime mood.
+a926aea3	Japanese animation style: bold outlines, big eyes, and vivid colors.
+0e4e928a	3D animated movie style, with rounded characters and studio lighting.
+c1899121	Comic book style, with strong lines and flat colors.
+c73db468	Clay style, like stop-motion animation with clay figures.
+f09eb355	Looser, more artistic style. Good for illustrations and creative compositions.
+1d1564e5	Extreme horizontal strip. Rarely used: very wide, short banners.
+d45e8ff5	Wide horizontal strip. Good for banners and headers.
+41867306	Narrow vertical strip. Good for side banners and long scrolling pages.
+abe6059c	Extreme vertical strip. Rarely used: very tall, narrow banners.
+ed4a2d81	Close help
+509db5e7	Science fiction and horror, with a dark atmosphere and striking details.
+134dde22	Full HD (1920×1080). Good for final delivery and large screens; it costs more.
+edfd77d1	Solid background, no transparency. This is the normal choice for photos and complete scenes.
+3fb77e9e	Transparent background. Good for logos, icons, and cutouts that will be placed over another image.
+fb89dc15	H.264: opens in almost all programs and devices. It is the most compatible choice.
+08bc6636	H.265 (HEVC): smaller file for the same quality, but some older devices and programs cannot open it.
+85fdf9b4	HD (1280×720). A good balance between quality and cost for most uses.
+f556aee8	Horizontal 16:9, used by TV and YouTube. Good for video covers and computer screens.
+75714ef7	Horizontal 4:3, like old TVs and tablets. Good for presentations.
+7e8f2cc1	Horizontal HD at 1280×720 (16:9). Good for TV and YouTube videos.
+8cdf708c	Very wide horizontal, like a modern phone held sideways. Good for landscape phone videos.
+f4caaae0	Classic horizontal, like old TVs and tablets. Good for presentations and traditional videos.
+8a95c22d	Horizontal at 1536×1024 (3:2). Good for landscape photos and covers.
+ef42ae21	Horizontal used by TV, YouTube, and computers. It is the standard video aspect ratio.
+681e34da	Horizontal photography format, the aspect ratio of photo cameras. Good for landscape and event photos.
+51ec3f5f	Panoramic horizontal (twice as wide as tall). Good for covers and page headers.
+9da92ea1	Horizontal, slightly shorter than 3:2. Good for photos and cards.
+7c47a69b	Compressed image with a small file size. Good for photos and web use; it does not keep transparency.
+0663c127	Modern, small, good-quality image with transparency. Good for the web; some older programs cannot open it.
+fa366c8d	Image with no quality loss and with transparency support. Good for editing and logos; the file is larger.
+4f2f96f5	Images made in 3D, with clean surfaces and render lighting.
+76019a39	Clean, smooth images, with less detail and less visual noise.
+d58aa86e	Reads the text exactly as written. Use it when you have already spelled out numbers and acronyms in full.
+72821660	MP3 at 22.05 kHz and 32 kbps. Very small file and basic quality; good for voice drafts.
+1c8024a8	MP3 at 44.1 kHz and 128 kbps. High quality and the standard for most audio services.
+c96798ff	MP3 at 44.1 kHz and 64 kbps. Small file and good quality for spoken voice.
+e1a75f22	MP3 at 44.1 kHz and 96 kbps. Good quality for voice and simple soundtracks, with a moderate file size.
+4ed4faac	Marks the timing of each letter. Good for text animation and very precise synchronization.
+51b239cc	Marks the start and end time of each word. Good for synchronized subtitles.
+0f54db4f	Improves your text with more detail before generating. Richer result, with a slightly longer wait.
+8d2bec50	Improves your text quickly and simply. Takes less time.
+da42a397	Show help for this field
+7af0730d	Illusio engine: smoother result, best for illustrations, landscapes, and portraits.
+654197e3	Sharpy engine: sharper, more detailed result, best for realistic photographs and products.
+de1eb223	Sparkle engine: a balance between sharpness and smoothness, with more brightness and detail. Good for general use.
+b31e7c08	Multiplies the width and height by 16. Extreme upscaling: the model invents a lot of detail, and the cost is high.
+def44ab0	Multiplies the width and height by 8. It may invent details; use it on very small images.
+85d1f4be	Does not mark timing: returns only the transcribed text.
+f60e8efe	Level 1: the safety filter is the strictest and blocks the most content.
+b4a0413c	Level 2: strict filter. It is the recommended setting for most uses.
+b2b0a4a7	Level 3: a slightly more permissive filter.
+0665a348	Level 4: intermediate filter, which blocks less content.
+7c5a36e5	Level 5: permissive filter, which blocks little content.
+49559d60	Level 6: the safety filter is the most permissive and blocks the least content.
+7e1cfa0b	Magnific chooses the engine best suited to the image.
+40ccb1e8	The focus shifts from one element of the scene to another, without moving the camera.
+07be17ec	The model decides the background best suited to your request.
+e0919a7b	The model decides whether it needs to think before answering.
+4b50c912	The model chooses the video length based on your request.
+4d6c299a	The model chooses the aspect ratio, and the image is about 1000 pixels on the longer side. It is the cheapest option.
+1fa91f21	The model chooses the aspect ratio, and the image is about 1500 pixels on the longer side. Intermediate cost.
+ed2ee394	The model chooses the aspect ratio, and the image is about 2000 pixels on the longer side. More detail and higher cost.
+f2b4e253	The model chooses the aspect ratio on its own, based on your request (or on the uploaded image).
+1d0e4bcf	The model chooses the quality based on the request.
+c8e64f23	The model chooses the image size based on your request.
+b8a1d33b	The model answers right away, without thinking first. It is faster and cheaper.
+e7006495	The model always thinks before answering. It improves complex requests, but takes longer and costs more.
+ac650c9e	The provider decides whether to spell out numbers, dates, and acronyms before speaking.
+66705ae5	The provider chooses the most suitable video codec.
+2ba85b24	Landscapes and nature, enhancing foliage, sky, and water.
+edfaecf9	Quad HD (2560×1440). Sharper than Full HD; it costs more and takes longer.
+9a8390cd	Square at 1024×1024. Good for icons, avatars, and feed posts.
+4521e53a	Square at 768×768. Good for square-format videos.
+29db58f8	High-definition square. More detail than the standard square, at a slightly higher cost.
+19e10333	Square at standard size. Good for icons, avatars, and feed posts.
+ba523940	Square. Good for profile pictures, icons, album covers, and feed posts.
+f5fa33f4	Quadruples the width and height. Good for small images that will be printed or shown on a large screen.
+b89fdf84	High quality: more detail and sharpness, with higher cost and time.
+c5070af9	Low quality: faster and cheaper. Good for tests and drafts.
+ce90350b	Basic quality (640×360). Good for quick tests; it is the cheapest.
+32a9d1d2	Low intermediate quality (960×540). Good for sharper drafts.
+d1ef76ae	Very high quality: the maximum detail, more expensive and slower.
+3c912fe8	Maximum quality: the best possible result, with the highest cost and the longest wait.
+70901196	Medium quality: a good balance between cost, speed, and detail.
+3676883c	Low standard quality (854×480). Good for drafts and tests at a lower cost.
+b9adba76	Near-HD quality (1366×768 in landscape format). A good balance between quality and cost.
+86429cfd	Almost square, slightly wider than tall. Good for printed photos and feed posts.
+e8a88ff0	High reasoning: analyzes more before answering, for complex requests; it takes longer and costs more.
+dfe01744	Low reasoning: thinks a little before answering; it is faster and cheaper.
+09341a7b	Medium reasoning: a balance between quality of analysis, time, and cost.
+474ab08f	Minimal reasoning: a very fast answer, with little analysis. Good for simple requests.
+7ab9acc0	Even stronger realism, with a lot of detail in skin, fabric, and materials.
+96acb01a	Rewrites your text with more detail to aim for the best result. Takes a little longer.
+1fc8eec2	Portraits with a magazine and professional photo shoot look.
+f96f53a8	Striking portraits, with more contrast and texture.
+818a7d69	Soft portraits, with natural skin and little harshness.
+3788ae6a	Follows the text of your request closely and is fast. Good for ideas and variations.
+85d05cbb	Always spells out before speaking: "12" becomes "twelve". Avoids misreading numbers and acronyms.
+562043eb	High data rate. Better image quality and a larger file.
+8e5e75dd	Standard data rate. Smaller file and good quality for most uses.
+c2654250	Ultra-wide, the cinema aspect ratio. Good for wide scenes and a movie look.
+148a88d6	Uses your text exactly as written, without adding anything.
+7c024f18	Vertical 3:4. Good for portraits and posters.
+c959d087	Vertical 9:16, for phones. Good for Stories, Reels, and Shorts.
+d6f75f1a	Vertical HD at 720×1280 (9:16). Good for phone videos, Reels, and Stories.
+e8f85849	Tall vertical, like the screen of a modern phone held upright. Good for phone videos.
+ce9eac8b	Very tall vertical (half the width). Good for posters and vertical strips.
+5d8ede50	Classic vertical. Good for portraits and posters.
+335f8b93	Vertical at 1024×1536 (2:3). Good for portraits, posters, and Stories.
+8dd3a735	Phone vertical. Good for Reels, Stories, Shorts, and TikTok.
+79535f7d	Portrait vertical. Good for portraits, posters, and flyers.
+e6fd8d64	Vertical for feeds. Good for Instagram and social media posts.
+1674592b	Vertical slightly taller than 3:4. Good for portraits and magazine covers.
+ea35a115	MOV video (QuickTime). Good for professional editing, especially in Apple programs.
+4a2b074e	MP4 video, opened by almost all programs and devices. It is the safest choice for video.
+5e4e89a6	WebM video, lightweight and made for the web. Some editors cannot open it.
+ce197f67	{0}-second video. The cost grows with the length.
+c21bbeff	Uncompressed WAV at 24 kHz. Faithful voice quality, with a large file; good for editing.
+d5c6f9cf	Uncompressed WAV at 48 kHz. Studio quality and the professional video standard; it is the largest file.
+3629c0b2	{0} (automatic) to {1}
+e363faa6	Load options
+57168629	Load options from the provider
+ea127ab2	From your account
+96a4ecd6	Could not fetch the list right now. Check that the cloud and the provider are turned on and that the key is saved.
+03207349	Could not fetch the list from the provider right now ({0}).
+eda51b74	The provider returned no options.
+07b7ea61	Provider options
+292a976c	Public (provider)

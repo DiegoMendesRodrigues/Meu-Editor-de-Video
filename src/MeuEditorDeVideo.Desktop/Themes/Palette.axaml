@@ -26,6 +26,7 @@
             <SolidColorBrush x:Key="Med.ClipAudio" Color="#2F7FA8" />
             <SolidColorBrush x:Key="Med.ClipText" Color="#8A5CD6" />
             <SolidColorBrush x:Key="Med.Danger" Color="#F0525F" />
+            <SolidColorBrush x:Key="Med.DangerSoft" Color="#3A1A1E" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Light">
             <SolidColorBrush x:Key="Med.Background" Color="#CFCFD6" />
@@ -46,6 +47,7 @@
             <SolidColorBrush x:Key="Med.ClipAudio" Color="#3A88B2" />
             <SolidColorBrush x:Key="Med.ClipText" Color="#8A5CD6" />
             <SolidColorBrush x:Key="Med.Danger" Color="#D93847" />
+            <SolidColorBrush x:Key="Med.DangerSoft" Color="#FDECEE" />
         </ResourceDictionary>
     </ResourceDictionary.ThemeDictionaries>
 

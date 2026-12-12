@@ -424,6 +424,41 @@ public sealed class CentralDeIaTests
     }
 
     [Fact]
+    public async Task Campo_com_opcoes_do_provedor_so_consulta_ao_clicar_e_escolher_preenche_o_campo()
+    {
+        var parameter = new CloudEndpointParameter { Name = "voice_id", Type = CloudParameterType.Text, MaxLength = 128 };
+        var calls = 0;
+        var answer = ((IReadOnlyList<ProviderFieldOption>)[new("v1", "Ana (pt-BR, female)", false), new("v2", "Minha voz", true)], (string?)null);
+        var field = new CampoViewModel(parameter, null, null, () => { calls++; return Task.FromResult(answer); });
+        Assert.True(field.CanLoadOptions);
+        Assert.Equal(0, calls); // nada é consultado ao abrir o formulário
+        Assert.False(field.HasSuggestions);
+
+        await field.LoadOptionsCommand.ExecuteAsync(null);
+        Assert.Equal(1, calls);
+        Assert.Equal(["v1", "v2"], field.Suggestions.Select(s => s.Value));
+        Assert.Equal(["Pública do provedor", "Da sua conta"], field.Suggestions.Select(s => s.Origin));
+        Assert.True(field.HasSuggestions);
+        Assert.Equal("", field.OptionsMessage);
+
+        field.SelectedSuggestion = field.Suggestions[1];
+        Assert.Equal("v2", field.Value);
+        field.Value = "digitado-a-mao"; // o campo continua aceitando outro valor
+        Assert.Equal("digitado-a-mao", field.Value);
+    }
+
+    [Fact]
+    public async Task Campo_com_opcoes_mostra_o_problema_quando_o_provedor_nao_responde_e_campo_comum_nao_oferece_o_botao()
+    {
+        var parameter = new CloudEndpointParameter { Name = "voice_id", Type = CloudParameterType.Text };
+        var field = new CampoViewModel(parameter, null, null, () => Task.FromResult(((IReadOnlyList<ProviderFieldOption>)[], (string?)"Sem conexão.")));
+        await field.LoadOptionsCommand.ExecuteAsync(null);
+        Assert.Equal("Sem conexão.", field.OptionsMessage);
+        Assert.False(field.HasSuggestions);
+        Assert.False(new CampoViewModel(parameter).CanLoadOptions);
+    }
+
+    [Fact]
     public void Campo_de_arquivo_oferece_as_midias_da_biblioteca_e_atualiza_a_lista_ao_abrir()
     {
         var parameter = new CloudEndpointParameter { Name = "imagens", Type = CloudParameterType.Asset, AssetKinds = ["image"], MaxItems = 3 };
@@ -512,6 +547,8 @@ public sealed class CentralDeIaTests
     {
         var page = new CentralDeIaViewModel(new Fixture().Service, Nav());
         var catalog = page.Catalog;
+        Assert.Equal("Habilitados", catalog.SelectedShow); // abre só com o que pode ser usado (aqui, nada: a nuvem está desligada)
+        catalog.SelectedShow = catalog.ShowOptions[0];
 
         Assert.Equal(4, catalog.Rows.Count);
         var video = catalog.Rows.Single(r => r.Model.Id == "modelo-video");
@@ -523,6 +560,8 @@ public sealed class CentralDeIaTests
         catalog.SelectedRow = catalog.Rows[0];
         Assert.NotNull(catalog.Detail?.Form);
         catalog.ClearFiltersCommand.Execute(null);
+        Assert.Equal("Habilitados", catalog.SelectedShow); // limpar os filtros volta ao padrão
+        catalog.SelectedShow = catalog.ShowOptions[0];
         Assert.Equal(4, catalog.Rows.Count);
     }
 
@@ -534,10 +573,65 @@ public sealed class CentralDeIaTests
         Assert.False(f.Service.HasAdapter(gama.Provider.Id)); // sem adaptador do provedor, nada é enviado
 
         var page = new CentralDeIaViewModel(f.Service, Nav());
+        page.Catalog.SelectedShow = page.Catalog.ShowOptions[0];
         page.Catalog.SelectedRow = page.Catalog.Rows.Single(r => r.Model.Id == "modelo-video");
         page.Catalog.Detail!.SelectedAccess = page.Catalog.Detail.Row.Accesses.Single(a => a.Info.Access.Id == "acc-video-gama");
         Assert.Null(page.Catalog.Detail.Form);
         Assert.Contains("Aguardando validação", page.Catalog.Detail.SelectedAccess!.BlockedReason);
+    }
+
+    [Fact]
+    public void Acessos_do_detalhe_vao_do_mais_barato_ao_mais_caro_e_o_inicial_e_o_mais_barato_utilizavel()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        var page = new CentralDeIaViewModel(f.Service, Nav());
+        page.Catalog.SelectedRow = page.Catalog.Rows.Single(r => r.Model.Id == "modelo-video");
+        var detail = page.Catalog.Detail!;
+        var prices = detail.OrderedAccesses.Select(a => a.Info.Price?.UnitPrice ?? decimal.MaxValue).ToList();
+        Assert.Equal(prices.Order(), prices);
+        Assert.Equal(detail.OrderedAccesses.First(a => a.CanUse), detail.SelectedAccess);
+        Assert.All(detail.OrderedAccesses, a => Assert.StartsWith(a.ProviderName + " - ", a.OptionText, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Parametros_curtos_seguidos_ficam_ate_tres_por_linha_e_texto_longo_ocupa_a_linha_inteira()
+    {
+        static CampoViewModel Campo(string nome, CloudParameterType tipo, int? maxLength = null) =>
+            new(new CloudEndpointParameter { Name = nome, Type = tipo, MaxLength = maxLength });
+        var campos = new[]
+        {
+            Campo("prompt", CloudParameterType.Text), Campo("width", CloudParameterType.Integer), Campo("height", CloudParameterType.Integer),
+            Campo("steps", CloudParameterType.Integer), Campo("formato", CloudParameterType.Choice), Campo("voice_id", CloudParameterType.Text, 64),
+            Campo("seed", CloudParameterType.Integer), Campo("negative_prompt", CloudParameterType.Text), Campo("nsfw", CloudParameterType.Boolean),
+        };
+        Assert.Equal(
+            ["prompt", "width,height,steps", "formato,voice_id,seed", "negative_prompt", "nsfw"],
+            FormularioEndpointViewModel.RowsOf(campos, 3).Select(l => string.Join(",", l.Fields.Select(f => f.Name))));
+        // painel estreito (aba IA do editor): um campo por linha
+        Assert.All(FormularioEndpointViewModel.RowsOf(campos, 1), l => Assert.Single(l.Fields));
+    }
+
+    [Theory]
+    [InlineData("image", "image")]
+    [InlineData("Vídeo", "video")]
+    [InlineData("video", "video")]
+    [InlineData("Áudio / Voz", "audio")]
+    [InlineData("language", "text")]
+    [InlineData("Texto / Roteiro", "text")]
+    [InlineData("outra", null)]
+    public void Modalidade_do_modelo_sai_das_categorias_do_catalogo(string categoria, string? esperado) =>
+        Assert.Equal(esperado, FormularioEndpointViewModel.ModalityOf([categoria]));
+
+    [Fact]
+    public void Botao_de_envio_diz_o_que_o_modelo_gera_e_o_catalogo_abre_em_habilitados()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        var page = new CentralDeIaViewModel(f.Service, Nav());
+        Assert.Equal("Habilitados", page.Catalog.SelectedShow);
+        page.Catalog.SelectedRow = page.Catalog.Rows.Single(r => r.Model.Id == "modelo-video");
+        Assert.Equal("Gerar vídeo", page.Catalog.Detail!.Form!.SubmitText);
+        page.Catalog.SelectedRow = page.Catalog.Rows.Single(r => r.Model.Id == "modelo-imagem");
+        Assert.Equal("Gerar imagem", page.Catalog.Detail!.Form?.SubmitText ?? "Gerar imagem");
     }
 
     [Fact]
@@ -607,6 +701,7 @@ public sealed class CentralDeIaTests
         Assert.Null(page.Overview.NoProviderTip);
         Assert.True(f.Service.Cloud.Enabled);
         Assert.Contains("prov-alfa", f.Service.Cloud.EnabledProviders);
+        page.Catalog.SelectedShow = page.Catalog.ShowOptions[0];
         Assert.Contains(page.Catalog.Rows, r => r.EnabledText == "Habilitado"); // modelos do provedor com chave
         Assert.Contains(page.Catalog.Rows, r => r.EnabledText == "Não habilitado"); // modelos só de provedores sem chave
 

@@ -93,7 +93,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
     partial void OnSelectedAccessChanged(AcessoViewModel? value)
     {
         if (Form is not null) Form.PropertyChanged -= OnFormChanged;
-        Form = value?.Info.Endpoint is null ? null : new FormularioEndpointViewModel(value, _servico);
+        Form = value?.Info.Endpoint is null ? null : new FormularioEndpointViewModel(value, _servico) { FieldsPerRow = 1 };
         if (Form is not null)
         {
             Form.PropertyChanged += OnFormChanged;

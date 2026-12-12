@@ -211,6 +211,29 @@ public sealed class CentralDeIaServico
         }
     }
 
+    /// <summary>Se o provedor sabe listar as opções do campo (por exemplo, as vozes da HeyGen para o <c>voice_id</c>).</summary>
+    public bool HasFieldOptions(string providerId, string parameterName) =>
+        _fonte.Providers.Find(providerId) is ICloudFieldOptionsProvider provider && provider.HasOptions(parameterName);
+
+    /// <summary>
+    /// Consulta ao provedor as opções de um campo, só quando o usuário pede (só leitura, host fixo do adaptador, nada do projeto).
+    /// Devolve a lista ou, quando não deu, a explicação para o usuário.
+    /// </summary>
+    public async Task<(IReadOnlyList<ProviderFieldOption> Items, string? Problem)> LoadFieldOptionsAsync(string providerId, string parameterName, CancellationToken ct = default)
+    {
+        if (Access(providerId) != CloudAiAccess.Allowed || _fonte.Providers.Find(providerId) is not ICloudFieldOptionsProvider provider || !provider.HasOptions(parameterName))
+            return ([], Translator.T("Não foi possível consultar a lista agora. Confira se a nuvem e o provedor estão ligados e se a chave está cadastrada."));
+        try
+        {
+            var items = await provider.GetOptionsAsync(parameterName, ct);
+            return (items, items.Count == 0 ? Translator.T("O provedor não devolveu nenhuma opção.") : null);
+        }
+        catch (CloudCallFailedException ex)
+        {
+            return ([], Translator.F("Não foi possível consultar a lista no provedor agora ({0}).", ex.Code));
+        }
+    }
+
     /// <summary>Texto "Pronto para o uso com {saldo}" da conta do provedor; explica quando o provedor não informa saldo ou ele não foi consultado.</summary>
     public string ReadyText(string providerId)
     {

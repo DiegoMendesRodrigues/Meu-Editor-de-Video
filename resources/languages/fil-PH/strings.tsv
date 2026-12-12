@@ -3275,7 +3275,6 @@ e84e2ca1	Modelo at provider
 ba0c2101	Modelo: {0}
 8fccd1a9	Mga modelo
 224a9822	Hindi valid na currency sa '{0}/{1}'.
-8b3ae17e	Ipinapakita ang {0} sa {1} na modelo
 175c955e	Dahilan ng pagharang
 673b38c0	Narration (TTS)
 997b0da0	Narration mula sa teksto (kathang-isip).
@@ -3348,7 +3347,6 @@ ed477c70	Provider Alpha (kathang-isip)
 dd6378cf	Mga provider
 622d10e8	Mga provider, modelo, presyo at pagkonsumo. Walang ipinapadala ang lokal na AI; ang cloud ay gamit lamang ang iyong pahintulot.
 917b54f0	Dami
-f214e93d	Bilang ng modelo
 d7dbc9c5	Draft
 5b455ade	Alisin ang key
 9eba8e04	Alisin ang API key
@@ -3510,7 +3508,6 @@ de9e90ba	Ang natanggap na file ay nasa loob ng shortcut ng folder at tinanggihan
 4f9f9769	Hindi tumatanggap ng {1} na file ang field na "{0}"; tumatanggap ito ng: {2}.
 03f598bf	Nagbago ang isa sa mga file matapos mo itong pahintulutan. Walang naipadala sa provider; suriin ang mga file at subukan muli.
 2c5c9a1d	Tulong sa field
-bfa8ef48	Ipakita o itago ang tulong para sa field na ito
 58012479	Teksto ng tulong sa field
 988e0765	Tinanggihan ng provider ang API key.
 2258da69	Tinanggihan ang bayad: suriin ang plano at mga credit ng iyong account sa provider.
@@ -3691,3 +3688,155 @@ afd5d3f1	Isara ang teksto at bumalik sa monitor
 8a61b61a	Hindi mabuksan ang teksto: 
 be8b7ee7	Hindi wastong teksto ang nilalaman ng file.
 d070520e	Teksto ng resulta
+fd687c17	Gumawa ng larawan
+499c66d6	Gumawa ng teksto
+eb3ffabf	Gumawa ng video
+809ef412	Gumawa ng audio
+4ffc9016	4K (3840×2160). Pinakamataas na kalidad ng video; ito ang pinakamahal at pinakamabagal.
+ccdcca6a	Lumalapit ang kamera sa paksa, at pinalalapit ang eksena.
+e989b21f	Bumababa ang kamera, parang crane, papalapit sa antas ng lupa.
+e914075d	Dumudulas ang kamera pakanan, sinusundan ang eksena mula sa gilid.
+67401455	Dumudulas ang kamera pakaliwa, sinusundan ang eksena mula sa gilid.
+bc0b0058	Umaatras ang kamera, lumalayo sa paksa at ipinapakita ang mas malaking bahagi ng eksena.
+934a84ed	Umaakyat ang kamera, parang crane, at ipinapakita ang eksena mula sa itaas.
+95dc0638	Katamtamang dinadagdagan ng detalye ang iyong teksto, habang sinusunod ang direksyon ng iyong hiling.
+03322aab	Pangkalahatang ayos, maganda para sa anumang uri ng larawan.
+da606f51	Itsura ng natural na litrato, na may makatotohanang tekstura at liwanag.
+a0f7ede2	Sining at ilustrasyon, na pinapanatili ang mga iginuhit na guhit at kulay.
+01b4dd22	Mga eksena ng pelikula at litrato, na may itsura ng kamera at natural na liwanag.
+81754d07	Humigit-kumulang 1000 pixel sa mas mahabang gilid. Maganda para sa screen at internet; ito ang pinakamura.
+aa2496cd	Humigit-kumulang 1500 pixel sa mas mahabang gilid. Mas maraming detalye kaysa 1K, na may katamtamang halaga.
+63b53878	Humigit-kumulang 2000 pixel sa mas mahabang gilid. Angkop para sa malalaking screen at maliliit na print; mas mahal.
+450370dd	Humigit-kumulang 4000 pixel sa mas mahabang gilid. Angkop para sa pag-print at pag-crop ng detalye; ito ang pinakamahal at pinakamabagal.
+6dbc0cbc	Nakatigil na kamera: ang galaw ay nasa eksena lamang.
+b02a6929	Dinodoble ang lapad at taas ng larawan (4 na beses na mas maraming pixel). Mas ligtas at mas mabilis na pagpapalaki.
+c8864dcb	Mga elemento ng laro, tulad ng mga karakter, aytem, at istilong tanawin.
+f64f1d84	Istilong cyberpunk: futuristikong lungsod, neon na ilaw, at pakiramdam ng gabi.
+a926aea3	Istilo ng Japanese animation: matitingkad na balangkas, malalaking mata, at buhay na buhay na kulay.
+0e4e928a	Istilo ng 3D animated na pelikula, na may bilugang karakter at ilaw ng studio.
+c1899121	Istilo ng comic book, na may matitingkad na guhit at patag na kulay.
+c73db468	Istilong clay, tulad ng stop motion animation na may mga manikang luwad.
+f09eb355	Mas malaya at artistikong istilo. Angkop para sa mga ilustrasyon at malikhaing komposisyon.
+1d1564e5	Sobrang habang pahalang na strip. Bihirang gamitin: para sa napakalapad at napakababang banner.
+d45e8ff5	Malapad na pahalang na strip. Angkop para sa mga banner at header.
+41867306	Makitid na patayong strip. Angkop para sa mga side banner at mahahabang scroll.
+abe6059c	Sobrang taas na patayong strip. Bihirang gamitin: para sa napakataas at napakakitid na banner.
+ed4a2d81	Isara ang tulong
+509db5e7	Science fiction at katatakutan, na may madilim na atmospera at kapansin-pansing detalye.
+134dde22	Full HD (1920×1080). Angkop para sa huling output at malalaking screen; mas mahal.
+edfd77d1	Solidong background, walang transparency. Ito ang karaniwan para sa mga litrato at kumpletong eksena.
+3fb77e9e	Transparent na background. Angkop para sa mga logo, icon, at cutout na ilalagay sa ibabaw ng ibang larawan.
+fb89dc15	H.264: nabubuksan sa halos lahat ng programa at device. Ito ang pinakakatugmang pagpipilian.
+08bc6636	H.265 (HEVC): mas maliit na file para sa parehong kalidad, pero hindi ito mabuksan ng ilang lumang device at programa.
+85fdf9b4	HD (1280×720). Magandang balanse ng kalidad at halaga para sa karamihan ng gamit.
+f556aee8	Pahalang na 16:9, ng TV at YouTube. Angkop para sa mga cover ng video at screen ng computer.
+75714ef7	Pahalang na 4:3, tulad ng mga lumang TV at tablet. Angkop para sa mga presentasyon.
+7e8f2cc1	Pahalang na HD na 1280×720 (16:9). Angkop para sa mga video ng TV at YouTube.
+8cdf708c	Sobrang lapad na pahalang, tulad ng modernong cellphone na nakahiga. Angkop para sa mga pahalang na video sa cellphone.
+f4caaae0	Klasikong pahalang, tulad ng mga lumang TV at tablet. Angkop para sa mga presentasyon at tradisyonal na video.
+8a95c22d	Pahalang na 1536×1024 (3:2). Angkop para sa mga litrato ng tanawin at cover.
+ef42ae21	Pahalang ng TV, YouTube, at computer. Ito ang karaniwang proporsyon ng video.
+681e34da	Pahalang na pang-litrato, ang proporsyon ng mga kamera. Angkop para sa mga litrato ng tanawin at ng mga okasyon.
+51ec3f5f	Pahalang na panorama (dalawang beses ang lapad). Angkop para sa mga cover at header ng pahina.
+9da92ea1	Pahalang na bahagyang mas mababa kaysa 3:2. Angkop para sa mga litrato at card.
+7c47a69b	Naka-compress na larawan, maliit ang file. Angkop para sa mga litrato at gamit sa internet; hindi nag-iimbak ng transparency.
+0663c127	Moderno at maliit na larawan na may magandang kalidad at transparency. Angkop para sa internet; hindi ito mabuksan ng ilang lumang programa.
+fa366c8d	Larawang walang pagkawala ng kalidad at may suporta sa transparency. Angkop para sa pag-edit at mga logo; mas malaki ang file.
+4f2f96f5	Mga larawang gawa sa 3D, na may malilinis na ibabaw at ilaw ng render.
+76019a39	Malilinis at malalambot na larawan, na mas kaunti ang detalye at visual noise.
+d58aa86e	Binabasa ang teksto nang eksakto sa pagkakasulat. Gamitin kapag naisulat mo na nang buo ang mga numero at akronim.
+72821660	MP3 na 22.05 kHz sa 32 kbps. Napakaliit na file at simpleng kalidad; angkop para sa mga draft ng boses.
+1c8024a8	MP3 na 44.1 kHz sa 128 kbps. Mataas na kalidad at pamantayan ng karamihan ng audio service.
+c96798ff	MP3 na 44.1 kHz sa 64 kbps. Maliit na file at magandang kalidad para sa boses na nagsasalita.
+e1a75f22	MP3 na 44.1 kHz sa 96 kbps. Magandang kalidad para sa boses at simpleng soundtrack, na katamtaman ang laki ng file.
+4ed4faac	Minamarkahan ang oras ng bawat titik. Angkop para sa animation ng teksto at napakatumpak na pag-sync.
+51b239cc	Minamarkahan ang oras ng simula at wakas ng bawat salita. Angkop para sa mga naka-sync na subtitle.
+0f54db4f	Pinapaganda ang iyong teksto sa pamamagitan ng mas maraming detalye bago gumawa. Mas mayamang resulta, na bahagyang mas matagal ang paghihintay.
+8d2bec50	Mabilis at simpleng pinapaganda ang iyong teksto. Mas kaunting oras ang ginagamit.
+da42a397	Ipakita ang tulong para sa field na ito
+7af0730d	Makinang Illusio: mas malambot na resulta, inirerekomenda para sa mga ilustrasyon, tanawin, at portrait.
+654197e3	Makinang Sharpy: mas malinaw at mas detalyadong resulta, inirerekomenda para sa makatotohanang litrato at produkto.
+de1eb223	Makinang Sparkle: balanse ng talas at lambot, na may mas maraming kinang at detalye. Angkop para sa pangkalahatang gamit.
+b31e7c08	Pinaparami ng 16 ang lapad at taas. Sukdulang pagpapalaki: maraming detalyeng iniimbento ang modelo, at mataas ang halaga.
+def44ab0	Pinaparami ng 8 ang lapad at taas. Maaaring mag-imbento ng detalye; gamitin sa napakaliliit na larawan.
+85d1f4be	Hindi minamarkahan ang oras: ibinabalik lang ang na-transcribe na teksto.
+f60e8efe	Antas 1: ang pinakamahigpit na safety filter at mas maraming nilalaman ang hinaharang.
+b4a0413c	Antas 2: mahigpit na filter. Ito ang inirerekomendang setting para sa karamihan ng gamit.
+b2b0a4a7	Antas 3: bahagyang mas maluwag na filter.
+0665a348	Antas 4: katamtamang filter, na mas kaunting nilalaman ang hinaharang.
+7c5a36e5	Antas 5: maluwag na filter, na kaunting nilalaman lang ang hinaharang.
+49559d60	Antas 6: ang pinakamaluwag na safety filter at pinakakaunting nilalaman ang hinaharang.
+7e1cfa0b	Pinipili ng Magnific ang makinang pinakaangkop sa larawan.
+40ccb1e8	Lumilipat ang pokus mula sa isang elemento ng eksena patungo sa isa pa, nang hindi ginagalaw ang kamera.
+07be17ec	Ang modelo ang magpapasya sa background na pinakaangkop sa iyong hiling.
+e0919a7b	Ang modelo ang magpapasya kung kailangan nitong mag-isip bago sumagot.
+4b50c912	Pinipili ng modelo ang haba ng video ayon sa iyong hiling.
+4d6c299a	Pinipili ng modelo ang proporsyon at humigit-kumulang 1000 pixel ang larawan sa mas mahabang gilid. Ito ang pinakamurang opsyon.
+1fa91f21	Pinipili ng modelo ang proporsyon at humigit-kumulang 1500 pixel ang larawan sa mas mahabang gilid. Katamtamang halaga.
+ed2ee394	Pinipili ng modelo ang proporsyon at humigit-kumulang 2000 pixel ang larawan sa mas mahabang gilid. Mas maraming detalye at mas mataas na halaga.
+f2b4e253	Ang modelo mismo ang pipili ng proporsyon, batay sa iyong hiling (o sa ipinadalang larawan).
+1d0e4bcf	Pinipili ng modelo ang kalidad ayon sa hiling.
+c8e64f23	Pinipili ng modelo ang laki ng larawan ayon sa iyong hiling.
+b8a1d33b	Direktang sumasagot ang modelo, nang hindi nag-iisip muna. Mas mabilis at mas mura.
+e7006495	Palaging nag-iisip muna ang modelo bago sumagot. Pinagbubuti ang mga masalimuot na hiling, pero mas matagal at mas mahal.
+ac650c9e	Ang provider ang magpapasya kung isusulat nang buo ang mga numero, petsa, at akronim bago magsalita.
+66705ae5	Pinipili ng provider ang pinakaangkop na video codec.
+2ba85b24	Mga tanawin at kalikasan, na may diin sa mga dahon, langit, at tubig.
+edfaecf9	Quad HD (2560×1440). Mas malinaw kaysa Full HD; mas mahal at mas matagal.
+9a8390cd	Parisukat na 1024×1024. Angkop para sa mga icon, avatar, at post sa feed.
+4521e53a	Parisukat na 768×768. Angkop para sa mga video na parisukat ang format.
+29db58f8	Parisukat na high definition. Mas maraming detalye kaysa karaniwang parisukat, na bahagyang mas mataas ang halaga.
+19e10333	Parisukat sa karaniwang laki. Angkop para sa mga icon, avatar, at post sa feed.
+ba523940	Parisukat. Angkop para sa mga profile photo, icon, cover ng album, at post sa feed.
+f5fa33f4	Pinaparami ng 4 ang lapad at taas. Angkop para sa maliliit na larawang ipi-print o ipapakita sa malaking screen.
+b89fdf84	Mataas na kalidad: mas maraming detalye at mas malinaw, na mas mataas ang halaga at oras.
+c5070af9	Mababang kalidad: mas mabilis at mas mura. Angkop para sa mga pagsubok at draft.
+ce90350b	Pangunahing kalidad (640×360). Angkop para sa mabilisang pagsubok; ito ang pinakamura.
+32a9d1d2	Katamtamang-mababang kalidad (960×540). Angkop para sa mas malinaw na mga draft.
+d1ef76ae	Napakataas na kalidad: pinakamaraming detalye, mas mahal at mas mabagal.
+3c912fe8	Pinakamataas na kalidad: ang pinakamagandang posibleng resulta, na pinakamataas ang halaga at pinakamatagal ang paghihintay.
+70901196	Katamtamang kalidad: magandang balanse ng halaga, bilis, at detalye.
+3676883c	Karaniwang mababang kalidad (854×480). Angkop para sa mga draft at pagsubok na mas mababa ang halaga.
+b9adba76	Kalidad na malapit sa HD (1366×768 sa pahalang na format). Magandang balanse ng kalidad at halaga.
+86429cfd	Halos parisukat, bahagyang mas malapad kaysa mataas. Angkop para sa mga naka-print na litrato at post sa feed.
+e8a88ff0	Mataas na pangangatwiran: mas masusing sinusuri bago sumagot, para sa mga masalimuot na hiling; mas matagal at mas mahal.
+dfe01744	Mababang pangangatwiran: kaunting pag-iisip bago sumagot; mas mabilis at mas mura.
+09341a7b	Katamtamang pangangatwiran: balanse ng kalidad ng pagsusuri, oras, at halaga.
+474ab08f	Minimal na pangangatwiran: napakabilis na sagot, na kaunti ang pagsusuri. Angkop para sa mga simpleng hiling.
+7ab9acc0	Mas matindi pang realismo, na may maraming detalye ng balat, tela, at materyales.
+96acb01a	Isinusulat muli ang iyong teksto na may mas maraming detalye para makuha ang pinakamagandang resulta. Bahagyang mas matagal.
+1fc8eec2	Mga portrait na parang sa magasin at propesyonal na photoshoot.
+f96f53a8	Kapansin-pansing mga portrait, na may mas mataas na contrast at tekstura.
+818a7d69	Malalambot na portrait, na may natural na balat at kaunting gaspang.
+3788ae6a	Mahusay na sumusunod sa teksto ng hiling at mabilis. Angkop para sa mga ideya at variation.
+85d05cbb	Palaging isinusulat nang buo bago magsalita: ang "12" ay nagiging "labindalawa". Iniiwasan ang mga pagkakamali sa pagbasa ng mga numero at akronim.
+562043eb	Mataas na data rate. Mas magandang kalidad ng larawan at mas malaking file.
+8e5e75dd	Karaniwang data rate. Mas maliit na file at magandang kalidad para sa karamihan ng gamit.
+c2654250	Ultra-panoramic, ang proporsyon ng sinehan. Angkop para sa malalawak na eksena at itsurang pelikula.
+148a88d6	Ginagamit ang iyong teksto nang eksakto sa pagkakasulat, nang walang idinaragdag.
+7c024f18	Patayong 3:4. Angkop para sa mga portrait at poster.
+c959d087	Patayong 9:16, ng cellphone. Angkop para sa Stories, Reels, at Shorts.
+d6f75f1a	Patayong HD na 720×1280 (9:16). Angkop para sa mga video sa cellphone, Reels, at Stories.
+e8f85849	Mataas na patayo, tulad ng screen ng modernong cellphone na nakatayo. Angkop para sa mga video sa cellphone.
+ce9eac8b	Napakataas na patayo (kalahati ng lapad). Angkop para sa mga poster at patayong strip.
+5d8ede50	Klasikong patayo. Angkop para sa mga portrait at poster.
+335f8b93	Patayong 1024×1536 (2:3). Angkop para sa mga portrait, poster, at Stories.
+8dd3a735	Patayo ng cellphone. Angkop para sa Reels, Stories, Shorts, at TikTok.
+79535f7d	Patayong portrait. Angkop para sa mga portrait, poster, at cartel.
+e6fd8d64	Patayo para sa feed. Angkop para sa mga post sa Instagram at social media.
+1674592b	Patayong bahagyang mas mataas kaysa 3:4. Angkop para sa mga portrait at cover ng magasin.
+ea35a115	MOV video (QuickTime). Angkop para sa propesyonal na pag-edit, lalo na sa mga programa ng Apple.
+4a2b074e	MP4 video, nabubuksan ng halos lahat ng programa at device. Ito ang pinakaligtas na pagpipilian para sa video.
+5e4e89a6	WebM video, magaan at ginawa para sa internet. Hindi ito mabuksan ng ilang editor.
+ce197f67	Video na {0} segundo. Tumataas ang halaga habang humahaba ang tagal.
+c21bbeff	WAV na walang compression sa 24 kHz. Tapat na kalidad ng boses, malaki ang file; angkop para sa pag-edit.
+d5c6f9cf	WAV na walang compression sa 48 kHz. Kalidad na pang-studio at pamantayan ng propesyonal na video; ito ang pinakamalaking file.
+3629c0b2	{0} (awtomatiko) hanggang {1}
+e363faa6	I-load ang mga opsyon
+57168629	I-load ang mga opsyon ng provider
+ea127ab2	Mula sa iyong account
+96a4ecd6	Hindi makuha ang listahan ngayon. Tiyaking naka-on ang cloud at ang provider at nakaimbak ang key.
+03207349	Hindi makuha ang listahan sa provider ngayon ({0}).
+eda51b74	Walang ibinalik na opsyon ang provider.
+07b7ea61	Mga opsyon ng provider
+292a976c	Pampubliko ng provider

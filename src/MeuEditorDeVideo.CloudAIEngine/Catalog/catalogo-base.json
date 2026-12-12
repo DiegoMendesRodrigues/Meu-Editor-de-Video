@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 12,
-  "updatedAt": "2026-12-07T00:00:00Z",
+  "version": 13,
+  "updatedAt": "2026-12-12T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
     {
@@ -2239,7 +2239,8 @@
         {
           "name": "nsfw_checker",
           "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "help": "Filtro de segurança do provedor, que barra imagens com conteúdo adulto ou impróprio. Ligado, a geração pode ser recusada quando o resultado for barrado; desligado, o provedor não faz essa verificação."
         }
       ],
       "status": "underEvaluation",
@@ -2312,7 +2313,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem(ns) de referência do seu computador: o modelo usa o conteúdo delas junto com o texto do pedido. Em branco, a imagem é criada só pelo texto."
         }
       ],
       "status": "underEvaluation",
@@ -2696,7 +2698,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem de partida: o modelo a transforma conforme o pedido, em vez de criar do zero. Use junto com \"strength\" para definir o quanto a imagem original deve mudar."
         }
       ],
       "constraints": [
@@ -2798,7 +2801,8 @@
         {
           "name": "settings.audio",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo. Gerar áudio pode custar mais, conforme o provedor."
         },
         {
           "name": "frameImages",
@@ -2810,7 +2814,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem(ns) usada(s) como quadro do vídeo: a primeira é o começo do vídeo e, quando o modelo aceita uma segunda, ela é o fim. Em branco, o vídeo é criado só pelo texto."
         }
       ],
       "constraints": [
@@ -3032,7 +3037,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "negative_prompt",
@@ -3051,7 +3057,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem final: o vídeo termina nela, partindo da imagem inicial."
         },
         {
           "name": "duration",
@@ -3144,7 +3151,8 @@
             "on",
             "off"
           ],
-          "default": "auto"
+          "default": "auto",
+          "help": "Define se o provedor escreve por extenso números, datas e siglas antes de falar (por exemplo, \"12\" vira \"doze\"). O que cada opção faz aparece na lista."
         }
       ],
       "validatedAt": null,
@@ -3179,7 +3187,8 @@
           "assetKinds": [
             "audio",
             "video"
-          ]
+          ],
+          "help": "Arquivo de áudio ou de vídeo do seu computador que será transcrito em texto."
         },
         {
           "name": "language_code",
@@ -3301,7 +3310,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "seed",
@@ -3395,7 +3405,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "seed",
@@ -3489,7 +3500,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "seed",
@@ -3583,7 +3595,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "seed",
@@ -3677,7 +3690,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "seed",
@@ -3811,7 +3825,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "seed",
@@ -4300,7 +4315,8 @@
             "standard",
             "fast"
           ],
-          "default": "standard"
+          "default": "standard",
+          "help": "Define como o provedor melhora o seu texto antes de gerar a imagem. O que cada opção faz aparece na lista."
         },
         {
           "name": "enable_safety_checker",
@@ -4428,7 +4444,8 @@
             "transparent",
             "opaque"
           ],
-          "default": "auto"
+          "default": "auto",
+          "help": "Define o fundo da imagem: escolhido pelo modelo, sólido ou transparente. O que cada opção faz aparece na lista."
         },
         {
           "name": "quality",
@@ -4537,7 +4554,8 @@
             "transparent",
             "opaque"
           ],
-          "default": "auto"
+          "default": "auto",
+          "help": "Define o fundo da imagem: escolhido pelo modelo, sólido ou transparente. O que cada opção faz aparece na lista."
         },
         {
           "name": "quality",
@@ -4795,7 +4813,8 @@
             "medium",
             "high"
           ],
-          "default": "medium"
+          "default": "medium",
+          "help": "Quanto o modelo \"pensa\" antes de gerar: mais raciocínio tende a seguir melhor pedidos complexos, mas demora mais e custa mais. O que cada opção faz aparece na lista."
         },
         {
           "name": "enable_web_search",
@@ -5096,7 +5115,8 @@
             "standard",
             "high"
           ],
-          "default": "standard"
+          "default": "standard",
+          "help": "Quantidade de dados por segundo do vídeo: a alta dá mais qualidade de imagem e um arquivo maior. O que cada opção faz aparece na lista."
         },
         {
           "name": "codec",
@@ -5106,7 +5126,8 @@
             "H264",
             "H265"
           ],
-          "default": "auto"
+          "default": "auto",
+          "help": "Formato de compressão do arquivo de vídeo. H.264 abre em quase tudo; H.265 gera arquivos menores. O que cada opção faz aparece na lista."
         },
         {
           "name": "output_format",
@@ -5160,7 +5181,8 @@
             "quality"
           ],
           "required": true,
-          "default": "balanced"
+          "default": "balanced",
+          "help": "Define se o modelo reescreve o seu texto com mais detalhes antes de gerar o vídeo. O que cada opção faz aparece na lista."
         },
         {
           "name": "duration",
@@ -5437,7 +5459,8 @@
         {
           "name": "audio",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo. Gerar áudio pode custar mais, conforme o provedor."
         },
         {
           "name": "enable_prompt_expansion",
@@ -5713,7 +5736,8 @@
             "clay",
             "comic",
             "cyberpunk"
-          ]
+          ],
+          "help": "Estilo visual do vídeo, como animação japonesa, 3D, massinha, quadrinhos ou cyberpunk. O que cada opção faz aparece na lista."
         },
         {
           "name": "seed",
@@ -5723,12 +5747,14 @@
         {
           "name": "generate_audio_switch",
           "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo. Gerar áudio pode custar mais, conforme o provedor."
         },
         {
           "name": "generate_multi_clip_switch",
           "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "help": "Permite que o modelo divida o vídeo em vários cortes (planos), em vez de uma única tomada contínua."
         },
         {
           "name": "thinking_type",
@@ -5737,7 +5763,8 @@
             "enabled",
             "disabled",
             "auto"
-          ]
+          ],
+          "help": "Define se o modelo pensa antes de responder ao pedido: sempre, nunca ou quando precisar. O que cada opção faz aparece na lista."
         },
         {
           "name": "enable_safety_checker",
@@ -5835,7 +5862,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem(ns) usada(s) como quadro do vídeo: a primeira é o começo do vídeo e, quando o modelo aceita uma segunda, ela é o fim. Em branco, o vídeo é criado só pelo texto."
         }
       ],
       "constraints": [
@@ -6048,7 +6076,8 @@
         {
           "name": "settings.audio",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo. Gerar áudio pode custar mais, conforme o provedor."
         },
         {
           "name": "frameImages",
@@ -6060,7 +6089,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem(ns) usada(s) como quadro do vídeo: a primeira é o começo do vídeo e, quando o modelo aceita uma segunda, ela é o fim. Em branco, o vídeo é criado só pelo texto."
         }
       ],
       "constraints": [
@@ -6149,7 +6179,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem(ns) usada(s) como quadro do vídeo: a primeira é o começo do vídeo e, quando o modelo aceita uma segunda, ela é o fim. Em branco, o vídeo é criado só pelo texto."
         }
       ],
       "constraints": [
@@ -6231,7 +6262,8 @@
         {
           "name": "settings.audio",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo. Gerar áudio pode custar mais, conforme o provedor."
         },
         {
           "name": "frameImages",
@@ -6243,7 +6275,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem(ns) usada(s) como quadro do vídeo: a primeira é o começo do vídeo e, quando o modelo aceita uma segunda, ela é o fim. Em branco, o vídeo é criado só pelo texto."
         }
       ],
       "constraints": [
@@ -6397,7 +6430,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem(ns) usada(s) como quadro do vídeo: a primeira é o começo do vídeo e, quando o modelo aceita uma segunda, ela é o fim. Em branco, o vídeo é criado só pelo texto."
         }
       ],
       "constraints": [
@@ -6603,7 +6637,8 @@
             "image/webp",
             "image/gif"
           ],
-          "maxItems": 9
+          "maxItems": 9,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir no vídeo."
         },
         {
           "name": "reference_videos",
@@ -6616,7 +6651,8 @@
             "video/quicktime",
             "video/webm"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Vídeos de referência para o modelo copiar o movimento, a câmera ou o estilo."
         },
         {
           "name": "reference_audios",
@@ -6628,7 +6664,8 @@
             "audio/mpeg",
             "audio/wav"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Áudios de referência (voz, música ou ritmo) que o modelo deve seguir no vídeo."
         }
       ],
       "validatedAt": null,
@@ -6676,7 +6713,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "aspect_ratio",
@@ -6811,7 +6849,8 @@
             "H264",
             "H265"
           ],
-          "default": "auto"
+          "default": "auto",
+          "help": "Formato de compressão do arquivo de vídeo. H.264 abre em quase tudo; H.265 gera arquivos menores. O que cada opção faz aparece na lista."
         }
       ],
       "validatedAt": null,
@@ -6882,7 +6921,8 @@
         {
           "name": "settings.audio",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo. Gerar áudio pode custar mais, conforme o provedor."
         },
         {
           "name": "frameImages",
@@ -6895,7 +6935,8 @@
             "image/png",
             "image/webp"
           ],
-          "maxItems": 2
+          "maxItems": 2,
+          "help": "Imagem(ns) usada(s) como quadro do vídeo: a primeira é o começo do vídeo e, quando o modelo aceita uma segunda, ela é o fim. Em branco, o vídeo é criado só pelo texto."
         },
         {
           "name": "referenceImages",
@@ -6908,7 +6949,8 @@
             "image/png",
             "image/webp"
           ],
-          "maxItems": 9
+          "maxItems": 9,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir no vídeo."
         },
         {
           "name": "referenceVideos",
@@ -6920,7 +6962,8 @@
             "video/mp4",
             "video/quicktime"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Vídeos de referência para o modelo copiar o movimento, a câmera ou o estilo."
         },
         {
           "name": "referenceAudios",
@@ -6932,7 +6975,8 @@
             "audio/mpeg",
             "audio/wav"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Áudios de referência (voz, música ou ritmo) que o modelo deve seguir no vídeo."
         }
       ],
       "constraints": [
@@ -7009,7 +7053,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem do primeiro quadro: o vídeo começa nela."
         },
         {
           "name": "last_frame_url",
@@ -7022,7 +7067,8 @@
             "image/png",
             "image/webp",
             "image/gif"
-          ]
+          ],
+          "help": "Imagem do último quadro: o vídeo termina nela."
         },
         {
           "name": "resolution",
@@ -7075,7 +7121,8 @@
             "image/webp",
             "image/gif"
           ],
-          "maxItems": 9
+          "maxItems": 9,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir no vídeo."
         },
         {
           "name": "reference_video_urls",
@@ -7087,7 +7134,8 @@
             "video/mp4",
             "video/quicktime"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Vídeos de referência para o modelo copiar o movimento, a câmera ou o estilo."
         },
         {
           "name": "reference_audio_urls",
@@ -7099,7 +7147,8 @@
             "audio/mpeg",
             "audio/wav"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Áudios de referência (voz, música ou ritmo) que o modelo deve seguir no vídeo."
         }
       ],
       "status": "underEvaluation",
@@ -7200,7 +7249,8 @@
             "image/webp",
             "image/heic",
             "image/heif"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "end_frame",
@@ -7214,7 +7264,8 @@
             "image/webp",
             "image/heic",
             "image/heif"
-          ]
+          ],
+          "help": "Imagem final: o vídeo termina nela, partindo da imagem inicial."
         },
         {
           "name": "resolution",
@@ -7275,7 +7326,8 @@
             "image/heic",
             "image/heif"
           ],
-          "maxItems": 9
+          "maxItems": 9,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir no vídeo."
         },
         {
           "name": "videos",
@@ -7288,7 +7340,8 @@
             "video/quicktime",
             "video/webm"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Vídeos de referência para o modelo copiar o movimento, a câmera ou o estilo."
         },
         {
           "name": "audios",
@@ -7300,7 +7353,8 @@
             "audio/mpeg",
             "audio/wav"
           ],
-          "maxItems": 3
+          "maxItems": 3,
+          "help": "Áudios de referência (voz, música ou ritmo) que o modelo deve seguir no vídeo."
         }
       ],
       "validatedAt": null,
@@ -7396,7 +7450,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "end_image_url",
@@ -7408,7 +7463,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem final: o vídeo termina nela, partindo da imagem inicial."
         },
         {
           "name": "resolution",
@@ -7470,7 +7526,8 @@
             "H264",
             "H265"
           ],
-          "default": "auto"
+          "default": "auto",
+          "help": "Formato de compressão do arquivo de vídeo. H.264 abre em quase tudo; H.265 gera arquivos menores. O que cada opção faz aparece na lista."
         }
       ],
       "validatedAt": null,
@@ -7516,7 +7573,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "resolution",
@@ -7585,7 +7643,8 @@
             "standard",
             "high"
           ],
-          "default": "standard"
+          "default": "standard",
+          "help": "Quantidade de dados por segundo do vídeo: a alta dá mais qualidade de imagem e um arquivo maior. O que cada opção faz aparece na lista."
         },
         {
           "name": "codec",
@@ -7595,7 +7654,8 @@
             "H264",
             "H265"
           ],
-          "default": "auto"
+          "default": "auto",
+          "help": "Formato de compressão do arquivo de vídeo. H.264 abre em quase tudo; H.265 gera arquivos menores. O que cada opção faz aparece na lista."
         },
         {
           "name": "output_format",
@@ -7651,7 +7711,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "duration",
@@ -7689,7 +7750,8 @@
             "image/png",
             "image/webp"
           ],
-          "maxItems": 8
+          "maxItems": 8,
+          "help": "Imagens intermediárias pelas quais o vídeo deve passar, entre a primeira e a última."
         }
       ],
       "validatedAt": null,
@@ -7735,7 +7797,8 @@
             "image/jpeg",
             "image/png",
             "image/webp"
-          ]
+          ],
+          "help": "Imagem de partida do vídeo: o modelo a anima conforme o texto do pedido."
         },
         {
           "name": "resolution",
@@ -7773,7 +7836,8 @@
         {
           "name": "audio",
           "type": "boolean",
-          "default": "true"
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo. Gerar áudio pode custar mais, conforme o provedor."
         },
         {
           "name": "enable_prompt_expansion",
@@ -8063,7 +8127,7 @@
           "name": "voice_id",
           "type": "text",
           "maxLength": 128,
-          "help": "Identificador da voz na HeyGen. Em branco, usa a voz padrão do avatar."
+          "help": "Identificador da voz na HeyGen. Clique em \"Carregar opções\" para escolher entre as vozes da sua conta e as públicas, ou cole o id. Em branco, usa a voz padrão do avatar."
         },
         {
           "name": "resolution",

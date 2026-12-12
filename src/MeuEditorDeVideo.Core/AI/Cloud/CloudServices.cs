@@ -219,6 +219,22 @@ public interface ICloudBalanceProvider
     Task<ProviderBalance?> GetBalanceAsync(CancellationToken cancellationToken);
 }
 
+/// <summary>Opção que o provedor oferece para um campo (por exemplo, uma voz da conta): o valor enviado, o texto mostrado e se pertence à conta do usuário.</summary>
+public sealed record ProviderFieldOption(string Value, string Label, bool IsOwn);
+
+/// <summary>
+/// Opcional: adaptadores de provedores cujo valor de um campo vem de uma lista da conta (como o <c>voice_id</c> da HeyGen). A consulta é só de
+/// leitura, vai ao host fixo do adaptador, não envia nada do projeto e só acontece quando o usuário pede (nunca ao abrir a tela).
+/// Falhas chegam como <see cref="CloudCallFailedException"/>.
+/// </summary>
+public interface ICloudFieldOptionsProvider
+{
+    /// <summary>Se este adaptador sabe listar as opções do campo.</summary>
+    bool HasOptions(string parameterName);
+
+    Task<IReadOnlyList<ProviderFieldOption>> GetOptionsAsync(string parameterName, CancellationToken cancellationToken);
+}
+
 /// <summary>Localiza o adaptador de um provedor.</summary>
 public interface ICloudProviderRegistry
 {
