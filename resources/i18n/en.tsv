@@ -3713,3 +3713,161 @@ d1b1bfb2	Sync the lips to an audio track
 9f17df95	Fast version: generates short music clips in a short time.
 8edf7690	HeyGen's turbo voice version: generates faster, for long texts or many requests.
 4027f22d	Free HeyGen turbo voice version: only the first 3 generations of each account are free; after that it requires one of the paid versions.
+795bf99d	Sync mouth to new audio
+ee87d9f0	Upscale
+70213ead	Animate image
+49ba5d18	Create
+840ecd5f	Create a talking avatar video
+2ba3129f	From an image or a video
+8608633e	Edit or extend a video
+3a6817d0	Edit an image you have
+2e603bc1	Sound effects
+abc45888	Isolate voice
+ff176152	Captions from audio
+4dcb9f4a	More resolution and sharpness
+b1494f00	Redo a recording with another voice
+65dc6528	Separate voice and reduce noise
+9eb83364	Lip sync
+b9f8d801	Sounds from a description
+c604b3ee	Translate and dub
+c1933aeb	Transcribe speech
+eec7aafd	Transform
+5a931d15	Transform image
+95151c33	Turn an image into a video
+b62b2bfe	Transform video
+0bc533de	Soundtrack from a description
+6a208db4	Swap voice
+7b74e1bf	An avatar speaking your text
+1f7235d0	A video in another language
+c277c1f4	Avatar video
+1e0457ef	Scheduler
+3e7cd49c	Enable image search
+c02138da	Enable web search
+87e41791	Enable prompt expansion
+41ea3799	Enable speech enhancement
+5f1e5ab4	Enable reasoning
+7e8487ae	Enable safety checker
+ca8e826d	Avatar
+89987bf1	Image search
+8f843bf1	Web search
+d1948a02	Reranking candidates
+e1848534	Codec
+3726a59d	Complexity
+e6985d19	Output compression
+c4a756f1	Auto-fix
+72c7ee23	Creativity
+8932a0ad	Language code
+bea2adcf	Disable background music
+46332f9d	Description
+3ab1aa57	Creative detail
+1c8ca638	Music length (ms)
+5c2898ae	Duration in seconds
+1a75b181	Emotion
+589350de	Image URL
+552d0f3c	Reference image URL
+a3c648cf	End image URL
+0e350f76	Start image URL
+4f9b925f	Mask URL
+bf16710b	First frame URL
+0e43605a	Video URL
+7b30b416	Audio URL
+a9861885	Last frame URL
+e01c963d	Image URLs
+039f90fb	Reference image URLs
+4d7f8710	Intermediate image URLs
+ea092930	Input URLs
+a648be1e	Reference video URLs
+5923f58d	Reference audio URLs
+9b6ff3e5	Guidance scale
+eb43b048	Guidance scale (CFG)
+aeea7822	Noise scale
+e1a84ad2	Reasoning effort
+58d23d1e	Stability
+a21a4b94	Extend prompt
+e4afd4db	Dynamic range
+ba09240f	Upscale factor
+cf418b68	Safety filter
+6dcaeda2	Output format
+2ffcd0e2	Force instrumental
+9d012727	Fractality
+e9b9b858	Grounding
+6134fe3a	Generate multiple clips
+99e2ab81	Timestamp granularity
+6cd00f9d	Input language
+ea281a59	Output language
+fad2eeb2	Annotated image
+c23d327d	Mask image
+625a79da	Background image
+af9cbe19	Source image
+c46434c4	End image
+96ffcdcb	Input images
+3dd878b7	Reference images
+20d64245	Frame images
+0e664821	Prompt strength
+05082dc1	Instrumental
+5315b513	System instruction
+3024809d	Keep original audio
+a6988663	Watermark
+292da87a	Tag audio events
+cbd52d94	Prompt enhancement
+27405e33	Bitrate mode
+599242f5	Upscale mode
+688edbe5	Prompt expansion mode
+4b51e616	Prompt enhancement mode
+c40a1a6e	Prompt optimization mode
+b25a14f2	Engine
+eab77696	Camera movement
+b1cc90c6	Output mask
+391ae6e2	Max tokens
+7d5668aa	Max output tokens
+5f327b92	Normalize text
+74a2dea7	English normalization
+7984b6ff	Reasoning level
+53ab88af	Number of speakers
+57b52901	Number of images
+1b5c05cf	Number of steps
+40e49271	Operation
+aea71c0a	Optimized for
+c5f42b44	Steps
+59e8b091	Inference steps
+bb99e612	Predict segments
+5c391238	Prompt
+f5295b1a	System prompt
+14fa9262	Magic prompt
+a49cd01f	Negative prompt
+9caa7615	Positive prompt
+7afdaf11	Aspect ratio
+92f39a85	End frame
+f3c4f61c	Start frame
+c51403a4	Quality
+e5f247d0	Refine foreground
+26aa8040	Similarity boost
+8e1f49db	Edit region
+6a029147	Remove background noise
+f15bb703	Loop playback
+d0d3213f	Target resolution
+8d741360	Operating resolution
+25b68cfb	Script
+6055274f	Similarity
+479a2545	Seed
+43c80143	Separate speakers
+8ddf8bfb	Similarity
+a11f1b87	Sound
+a0f63a63	Mask only
+401c3da1	Image size
+5cbab8ee	Task
+3b9394d4	Guidance type
+6c200c32	Reasoning type
+f855734e	Reference task type
+e23e73e4	Safety tolerance
+13714cd1	Voice tone
+512e00fe	Translate audio only
+5116f358	Adult content checker
+1f453257	Multiple scenes
+3e63c6ef	Background video
+8f1a776e	Reference videos
+30a24d1d	Reference audio
+682cdcc4	Reference audios
+443730b6	Last image
+6d970c12	This provider's key starts with "{0}". The value you typed looks like something else (such as the key ID): copy the full key, which is only shown when it is created or rotated.
+bf012c02	Loading the options

@@ -4034,3 +4034,161 @@ d1b1bfb2	Synkroniser læberne med en lyd
 9f17df95	Hurtig version: genererer korte musikstykker på kort tid.
 8edf7690	Turboversion af HeyGens stemme: genererer hurtigere, til lange tekster eller mange anmodninger.
 4027f22d	Gratis turboversion af HeyGens stemme: kun de første 3 genereringer pr. konto er gratis; derefter kræves en af de betalte versioner.
+795bf99d	Tilpas læber til ny lyd
+ee87d9f0	Opskaler
+70213ead	Animer billede
+49ba5d18	Opret
+840ecd5f	Opret video med talende avatar
+2ba3129f	Fra et billede eller en video
+8608633e	Rediger eller forlæng en video
+3a6817d0	Rediger et billede, du har
+2e603bc1	Lydeffekter
+abc45888	Isoler stemme
+ff176152	Undertekster fra lyd
+4dcb9f4a	Mere opløsning og skarphed
+b1494f00	Lav en optagelse om med en anden stemme
+65dc6528	Adskil stemmen og reducer støj
+9eb83364	Synkroniser læber
+b9f8d801	Lyde ud fra en beskrivelse
+c604b3ee	Oversæt og dubb
+c1933aeb	Transskriber tale
+eec7aafd	Transformer
+5a931d15	Transformer billede
+95151c33	Gør et billede til video
+b62b2bfe	Transformer video
+0bc533de	Musik ud fra en beskrivelse
+6a208db4	Skift stemme
+7b74e1bf	En avatar, der siger din tekst
+1f7235d0	En video på et andet sprog
+c277c1f4	Video med avatar
+1e0457ef	Planlægger
+3e7cd49c	Aktivér billedsøgning
+c02138da	Aktivér websøgning
+87e41791	Aktivér udvidelse af prompt
+41ea3799	Aktivér forbedring af tale
+5f1e5ab4	Aktivér ræsonnering
+7e8487ae	Aktivér sikkerhedskontrol
+ca8e826d	Avatar
+89987bf1	Billedsøgning
+8f843bf1	Websøgning
+d1948a02	Kandidater til omrangering
+e1848534	Codec
+3726a59d	Kompleksitet
+e6985d19	Komprimering af output
+c4a756f1	Automatisk rettelse
+72c7ee23	Kreativitet
+8932a0ad	Sprogkode
+bea2adcf	Deaktivér musikspor
+46332f9d	Beskrivelse
+3ab1aa57	Kreativ detaljegrad
+1c8ca638	Musikkens varighed (ms)
+5c2898ae	Varighed i sekunder
+1a75b181	Følelse
+589350de	Billedets adresse
+552d0f3c	Referencebilledets adresse
+a3c648cf	Slutbilledets adresse
+0e350f76	Startbilledets adresse
+4f9b925f	Maskens adresse
+bf16710b	Første billedes adresse
+0e43605a	Videoens adresse
+7b30b416	Lydens adresse
+a9861885	Sidste billedes adresse
+e01c963d	Billedernes adresser
+039f90fb	Referencebillernes adresser
+4d7f8710	Mellembillernes adresser
+ea092930	Inputadresser
+a648be1e	Referencevideoernes adresser
+5923f58d	Referencelydenes adresser
+9b6ff3e5	Guidanceskala
+eb43b048	Guidanceskala (CFG)
+aeea7822	Støjskala
+e1a84ad2	Ræsonneringsindsats
+58d23d1e	Stabilitet
+a21a4b94	Udvid prompt
+e4afd4db	Dynamisk område
+ba09240f	Forstørrelsesfaktor
+cf418b68	Sikkerhedsfilter
+6dcaeda2	Outputformat
+2ffcd0e2	Gennemtving instrumental
+9d012727	Fraktalitet
+e9b9b858	Forankring
+6134fe3a	Generér flere klip
+99e2ab81	Granularitet af tidsstempler
+6cd00f9d	Inputsprog
+ea281a59	Outputsprog
+fad2eeb2	Billede med markeringer
+c23d327d	Maskebillede
+625a79da	Baggrundsbillede
+af9cbe19	Kildebillede
+c46434c4	Slutbillede
+96ffcdcb	Inputbilleder
+3dd878b7	Referencebilleder
+20d64245	Billeder til frames
+0e664821	Promptens indflydelse
+05082dc1	Instrumental
+5315b513	Systeminstruktion
+3024809d	Behold original lyd
+a6988663	Vandmærke
+292da87a	Markér lydhændelser
+cbd52d94	Forbedring af prompt
+27405e33	Bitratetilstand
+599242f5	Opskaleringstilstand
+688edbe5	Tilstand for promptudvidelse
+4b51e616	Tilstand for promptforbedring
+c40a1a6e	Tilstand for promptoptimering
+b25a14f2	Motor
+eab77696	Kamerabevægelse
+b1cc90c6	Outputmaske
+391ae6e2	Maks. tokens
+7d5668aa	Maks. outputtokens
+5f327b92	Normalisér tekst
+74a2dea7	Normalisering af engelsk
+7984b6ff	Ræsonneringsniveau
+53ab88af	Antal talere
+57b52901	Antal billeder
+1b5c05cf	Antal trin
+40e49271	Handling
+aea71c0a	Optimeret til
+c5f42b44	Trin
+59e8b091	Inferenstrin
+bb99e612	Forudsig segmenter
+5c391238	Prompt
+f5295b1a	Systemprompt
+14fa9262	Magisk prompt
+a49cd01f	Negativ prompt
+9caa7615	Positiv prompt
+7afdaf11	Billedformat
+92f39a85	Slutframe
+f3c4f61c	Startframe
+c51403a4	Kvalitet
+e5f247d0	Forfin forgrunden
+26aa8040	Forstærkning af ligheden
+8e1f49db	Redigeringsområde
+6a029147	Fjern baggrundsstøj
+f15bb703	Gentag i loop
+d0d3213f	Målopløsning
+8d741360	Arbejdsopløsning
+25b68cfb	Manuskript
+6055274f	Lighed
+479a2545	Seed
+43c80143	Adskil talere
+8ddf8bfb	Lighed
+a11f1b87	Lyd
+a0f63a63	Kun masken
+401c3da1	Billedstørrelse
+5cbab8ee	Opgave
+3b9394d4	Guidancetype
+6c200c32	Ræsonneringstype
+f855734e	Referenceopgavetype
+e23e73e4	Sikkerhedstolerance
+13714cd1	Stemmens tone
+512e00fe	Oversæt kun lyden
+5116f358	Kontrol af voksenindhold
+1f453257	Flere scener
+3e63c6ef	Baggrundsvideo
+8f1a776e	Referencevideoer
+30a24d1d	Referencelyd
+682cdcc4	Referencelyde
+443730b6	Sidste billede
+6d970c12	Denne udbyders nøgle begynder med "{0}". Den indtastede værdi ligner noget andet (f.eks. nøgle-ID'et): kopiér den fulde nøgle, som kun vises, når den oprettes eller fornyes.
+bf012c02	Indlæser indstillingerne

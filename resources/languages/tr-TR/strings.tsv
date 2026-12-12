@@ -4034,3 +4034,161 @@ d1b1bfb2	Dudakları bir sesle eşleştir
 9f17df95	Hızlı sürüm: kısa müzik parçalarını kısa sürede üretir.
 8edf7690	HeyGen sesinin turbo sürümü: daha hızlı üretir, uzun metinler veya çok sayıda istek için.
 4027f22d	HeyGen sesinin ücretsiz turbo sürümü: her hesabın yalnızca ilk 3 üretimi ücretsizdir; sonrasında ücretli sürümlerden biri gerekir.
+795bf99d	Dudakları yeni sese uydur
+ee87d9f0	Büyüt
+70213ead	Görüntüyü canlandır
+49ba5d18	Oluştur
+840ecd5f	Konuşan avatarlı video oluştur
+2ba3129f	Görüntüden veya videodan
+8608633e	Videoyu düzenle veya uzat
+3a6817d0	Elinizdeki görüntüyü düzenleyin
+2e603bc1	Ses efektleri
+abc45888	Sesi ayır
+ff176152	Sesten altyazı
+4dcb9f4a	Daha yüksek çözünürlük ve netlik
+b1494f00	Kaydı başka bir sesle yenile
+65dc6528	Sesi ayır ve gürültüyü azalt
+9eb83364	Dudak senkronu
+b9f8d801	Açıklamadan sesler
+c604b3ee	Çevir ve dublaj yap
+c1933aeb	Konuşmayı yazıya dök
+eec7aafd	Dönüştür
+5a931d15	Görüntüyü dönüştür
+95151c33	Görüntüyü videoya dönüştür
+b62b2bfe	Videoyu dönüştür
+0bc533de	Açıklamadan fon müziği
+6a208db4	Sesi değiştir
+7b74e1bf	Metninizi okuyan bir avatar
+1f7235d0	Başka dilde bir video
+c277c1f4	Avatarlı video
+1e0457ef	Zamanlayıcı
+3e7cd49c	Görsel aramayı etkinleştir
+c02138da	Web aramasını etkinleştir
+87e41791	Prompt genişletmeyi etkinleştir
+41ea3799	Konuşma iyileştirmeyi etkinleştir
+5f1e5ab4	Akıl yürütmeyi etkinleştir
+7e8487ae	Güvenlik denetleyicisini etkinleştir
+ca8e826d	Avatar
+89987bf1	Görsel arama
+8f843bf1	Web araması
+d1948a02	Yeniden sıralama adayları
+e1848534	Codec
+3726a59d	Karmaşıklık
+e6985d19	Çıktı sıkıştırma
+c4a756f1	Otomatik düzeltme
+72c7ee23	Yaratıcılık
+8932a0ad	Dil kodu
+bea2adcf	Müzik parçasını devre dışı bırak
+46332f9d	Açıklama
+3ab1aa57	Yaratıcı ayrıntı
+1c8ca638	Müzik süresi (ms)
+5c2898ae	Saniye cinsinden süre
+1a75b181	Duygu
+589350de	Görsel adresi
+552d0f3c	Referans görsel adresi
+a3c648cf	Son görsel adresi
+0e350f76	Başlangıç görseli adresi
+4f9b925f	Maske adresi
+bf16710b	İlk kare adresi
+0e43605a	Video adresi
+7b30b416	Ses adresi
+a9861885	Son kare adresi
+e01c963d	Görsel adresleri
+039f90fb	Referans görsel adresleri
+4d7f8710	Ara görsel adresleri
+ea092930	Girdi adresleri
+a648be1e	Referans video adresleri
+5923f58d	Referans ses adresleri
+9b6ff3e5	Yönlendirme ölçeği
+eb43b048	Yönlendirme ölçeği (CFG)
+aeea7822	Gürültü ölçeği
+e1a84ad2	Akıl yürütme eforu
+58d23d1e	Kararlılık
+a21a4b94	Prompt'u uzat
+e4afd4db	Dinamik aralık
+ba09240f	Büyütme faktörü
+cf418b68	Güvenlik filtresi
+6dcaeda2	Çıktı biçimi
+2ffcd0e2	Enstrümantali zorla
+9d012727	Fraktallık
+e9b9b858	Temellendirme
+6134fe3a	Birden çok klip oluştur
+99e2ab81	Zaman damgası ayrıntı düzeyi
+6cd00f9d	Girdi dili
+ea281a59	Çıktı dili
+fad2eeb2	İşaretli görsel
+c23d327d	Maske görseli
+625a79da	Arka plan görseli
+af9cbe19	Kaynak görsel
+c46434c4	Son görsel
+96ffcdcb	Girdi görselleri
+3dd878b7	Referans görseller
+20d64245	Kare görselleri
+0e664821	Prompt etkisi
+05082dc1	Enstrümantal
+5315b513	Sistem talimatı
+3024809d	Orijinal sesi koru
+a6988663	Filigran
+292da87a	Ses olaylarını etiketle
+cbd52d94	Prompt iyileştirme
+27405e33	Bit hızı modu
+599242f5	Büyütme modu
+688edbe5	Prompt genişletme modu
+4b51e616	Prompt iyileştirme modu
+c40a1a6e	Prompt optimizasyon modu
+b25a14f2	Motor
+eab77696	Kamera hareketi
+b1cc90c6	Çıktı maskesi
+391ae6e2	Maksimum token
+7d5668aa	Maksimum çıktı tokeni
+5f327b92	Metni normalleştir
+74a2dea7	İngilizce normalleştirme
+7984b6ff	Akıl yürütme düzeyi
+53ab88af	Konuşmacı sayısı
+57b52901	Görsel sayısı
+1b5c05cf	Adım sayısı
+40e49271	İşlem
+aea71c0a	Şunun için optimize edilmiş
+c5f42b44	Adımlar
+59e8b091	Çıkarım adımları
+bb99e612	Bölümleri tahmin et
+5c391238	Prompt
+f5295b1a	Sistem prompt'u
+14fa9262	Sihirli prompt
+a49cd01f	Negatif prompt
+9caa7615	Pozitif prompt
+7afdaf11	Görsel en boy oranı
+92f39a85	Son kare
+f3c4f61c	İlk kare
+c51403a4	Kalite
+e5f247d0	Ön planı iyileştir
+26aa8040	Benzerlik artırma
+8e1f49db	Düzenleme bölgesi
+6a029147	Arka plan gürültüsünü kaldır
+f15bb703	Döngüde tekrarla
+d0d3213f	Hedef çözünürlük
+8d741360	İşlem çözünürlüğü
+25b68cfb	Senaryo
+6055274f	Yakınlık
+479a2545	Seed
+43c80143	Konuşmacıları ayır
+8ddf8bfb	Benzerlik
+a11f1b87	Ses
+a0f63a63	Yalnızca maske
+401c3da1	Görsel boyutu
+5cbab8ee	Görev
+3b9394d4	Yönlendirme türü
+6c200c32	Akıl yürütme türü
+f855734e	Referans görev türü
+e23e73e4	Güvenlik toleransı
+13714cd1	Ses tonu
+512e00fe	Yalnızca sesi çevir
+5116f358	Yetişkin içerik denetleyicisi
+1f453257	Birden çok sahne
+3e63c6ef	Arka plan videosu
+8f1a776e	Referans videolar
+30a24d1d	Referans ses
+682cdcc4	Referans sesler
+443730b6	Son görsel
+6d970c12	Bu sağlayıcının anahtarı "{0}" ile başlar. Girilen değer başka bir veri gibi görünüyor (anahtar kimliği gibi): yalnızca oluşturulduğunda veya yenilendiğinde gösterilen tam anahtarı kopyalayın.
+bf012c02	Seçenekler yükleniyor

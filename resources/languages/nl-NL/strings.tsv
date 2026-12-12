@@ -4034,3 +4034,161 @@ d1b1bfb2	Lippen synchroniseren met audio
 9f17df95	Snelle versie: genereert in korte tijd korte muziekfragmenten.
 8edf7690	Turboversie van de HeyGen-stem: genereert sneller, voor lange teksten of veel verzoeken.
 4027f22d	Gratis turboversie van de HeyGen-stem: alleen de eerste 3 generaties van elk account zijn gratis; daarna is een van de betaalde versies nodig.
+795bf99d	Lippen aanpassen aan nieuwe audio
+ee87d9f0	Opschalen
+70213ead	Afbeelding animeren
+49ba5d18	Maken
+840ecd5f	Video met pratende avatar maken
+2ba3129f	Van een afbeelding of video
+8608633e	Video bewerken of verlengen
+3a6817d0	Een eigen afbeelding bewerken
+2e603bc1	Geluidseffecten
+abc45888	Stem isoleren
+ff176152	Ondertitels uit audio
+4dcb9f4a	Meer resolutie en scherpte
+b1494f00	Opname opnieuw maken met andere stem
+65dc6528	Stem scheiden en ruis verminderen
+9eb83364	Lippen synchroniseren
+b9f8d801	Geluiden uit een beschrijving
+c604b3ee	Vertalen en nasynchroniseren
+c1933aeb	Spraak transcriberen
+eec7aafd	Transformeren
+5a931d15	Afbeelding transformeren
+95151c33	Afbeelding omzetten naar video
+b62b2bfe	Video transformeren
+0bc533de	Muziek uit een beschrijving
+6a208db4	Stem wisselen
+7b74e1bf	Een avatar die jouw tekst uitspreekt
+1f7235d0	Een video in een andere taal
+c277c1f4	Video met avatar
+1e0457ef	Scheduler
+3e7cd49c	Zoeken naar afbeeldingen inschakelen
+c02138da	Zoeken op het web inschakelen
+87e41791	Promptuitbreiding inschakelen
+41ea3799	Spraakverbetering inschakelen
+5f1e5ab4	Redeneren inschakelen
+7e8487ae	Veiligheidscontrole inschakelen
+ca8e826d	Avatar
+89987bf1	Afbeeldingen zoeken
+8f843bf1	Zoeken op het web
+d1948a02	Kandidaten voor herrangschikking
+e1848534	Codec
+3726a59d	Complexiteit
+e6985d19	Compressie van de uitvoer
+c4a756f1	Automatische correctie
+72c7ee23	Creativiteit
+8932a0ad	Taalcode
+bea2adcf	Muziekspoor uitschakelen
+46332f9d	Beschrijving
+3ab1aa57	Creatieve detaillering
+1c8ca638	Duur van de muziek (ms)
+5c2898ae	Duur in seconden
+1a75b181	Emotie
+589350de	URL van de afbeelding
+552d0f3c	URL van de referentieafbeelding
+a3c648cf	URL van de eindafbeelding
+0e350f76	URL van de beginafbeelding
+4f9b925f	URL van het masker
+bf16710b	URL van het eerste frame
+0e43605a	URL van de video
+7b30b416	URL van de audio
+a9861885	URL van het laatste frame
+e01c963d	URL's van de afbeeldingen
+039f90fb	URL's van de referentieafbeeldingen
+4d7f8710	URL's van de tussenafbeeldingen
+ea092930	Invoer-URL's
+a648be1e	URL's van de referentievideo's
+5923f58d	URL's van de referentieaudio
+9b6ff3e5	Guidance-schaal
+eb43b048	Guidance-schaal (CFG)
+aeea7822	Ruisschaal
+e1a84ad2	Redeneerinspanning
+58d23d1e	Stabiliteit
+a21a4b94	Prompt verlengen
+e4afd4db	Dynamisch bereik
+ba09240f	Vergrotingsfactor
+cf418b68	Veiligheidsfilter
+6dcaeda2	Uitvoerformaat
+2ffcd0e2	Instrumentaal afdwingen
+9d012727	Fractaliteit
+e9b9b858	Grounding
+6134fe3a	Meerdere clips genereren
+99e2ab81	Granulariteit van tijdstempels
+6cd00f9d	Invoertaal
+ea281a59	Uitvoertaal
+fad2eeb2	Afbeelding met markeringen
+c23d327d	Maskerafbeelding
+625a79da	Achtergrondafbeelding
+af9cbe19	Bronafbeelding
+c46434c4	Eindafbeelding
+96ffcdcb	Invoerafbeeldingen
+3dd878b7	Referentieafbeeldingen
+20d64245	Frameafbeeldingen
+0e664821	Promptinvloed
+05082dc1	Instrumentaal
+5315b513	Systeeminstructie
+3024809d	Originele geluid behouden
+a6988663	Watermerk
+292da87a	Audiogebeurtenissen taggen
+cbd52d94	Promptverbetering
+27405e33	Bitratemodus
+599242f5	Vergrotingsmodus
+688edbe5	Promptuitbreidingsmodus
+4b51e616	Promptverbeteringsmodus
+c40a1a6e	Promptoptimalisatiemodus
+b25a14f2	Engine
+eab77696	Camerabeweging
+b1cc90c6	Uitvoermasker
+391ae6e2	Maximaal aantal tokens
+7d5668aa	Maximaal aantal uitvoertokens
+5f327b92	Tekst normaliseren
+74a2dea7	Engelse normalisatie
+7984b6ff	Redeneerniveau
+53ab88af	Aantal sprekers
+57b52901	Aantal afbeeldingen
+1b5c05cf	Aantal stappen
+40e49271	Bewerking
+aea71c0a	Geoptimaliseerd voor
+c5f42b44	Stappen
+59e8b091	Inferentiestappen
+bb99e612	Fragmenten voorspellen
+5c391238	Prompt
+f5295b1a	Systeemprompt
+14fa9262	Magische prompt
+a49cd01f	Negatieve prompt
+9caa7615	Positieve prompt
+7afdaf11	Beeldverhouding
+92f39a85	Eindframe
+f3c4f61c	Beginframe
+c51403a4	Kwaliteit
+e5f247d0	Voorgrond verfijnen
+26aa8040	Gelijkenisversterking
+8e1f49db	Bewerkingsgebied
+6a029147	Achtergrondruis verwijderen
+f15bb703	Herhalen in een lus
+d0d3213f	Doelresolutie
+8d741360	Bewerkingsresolutie
+25b68cfb	Script
+6055274f	Gelijkenis
+479a2545	Seed
+43c80143	Sprekers scheiden
+8ddf8bfb	Similariteit
+a11f1b87	Geluid
+a0f63a63	Alleen het masker
+401c3da1	Afbeeldingsgrootte
+5cbab8ee	Taak
+3b9394d4	Type guidance
+6c200c32	Type redenering
+f855734e	Taaktype van de referentie
+e23e73e4	Veiligheidstolerantie
+13714cd1	Toonhoogte van de stem
+512e00fe	Alleen de audio vertalen
+5116f358	Filter voor inhoud voor volwassenen
+1f453257	Meerdere scènes
+3e63c6ef	Achtergrondvideo
+8f1a776e	Referentievideo's
+30a24d1d	Referentieaudio
+682cdcc4	Referentieaudio's
+443730b6	Laatste afbeelding
+6d970c12	De sleutel van deze provider begint met "{0}". De ingevoerde waarde lijkt iets anders te zijn (zoals het sleutel-ID): kopieer de volledige sleutel, die alleen wordt getoond wanneer hij wordt aangemaakt of vernieuwd.
+bf012c02	Opties laden

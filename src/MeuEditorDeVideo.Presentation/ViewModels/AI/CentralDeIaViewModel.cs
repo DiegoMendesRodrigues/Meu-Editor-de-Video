@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Core.AI.Cloud;
 using MeuEditorDeVideo.Presentation.Localization;
 using MeuEditorDeVideo.Presentation.Services;
 
@@ -184,6 +185,9 @@ public sealed partial class CentralDeIaViewModel : PageViewModel, IDisposable
 /// <summary>Atalho da visão geral: abre o catálogo já filtrado por uma capacidade.</summary>
 public sealed record AcaoRapida(string Title, string Description, string CapabilityId);
 
+/// <summary>Um grupo de ações rápidas, com o título que aparece acima dos botões.</summary>
+public sealed record GrupoDeAcoes(string Title, IReadOnlyList<AcaoRapida> Actions);
+
 public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, CentralDeIaViewModel page) : SecaoCentralDeIaViewModel(servico, page)
 {
     public override string Title => "Visão geral";
@@ -213,13 +217,39 @@ public sealed partial class VisaoGeralViewModel(CentralDeIaServico servico, Cent
     [ObservableProperty]
     public partial bool ShowSubscriptionNotice { get; set; } = true;
 
-    public IReadOnlyList<AcaoRapida> QuickActions { get; } =
+    /// <summary>As ações rápidas em três grupos (criar, transformar, voz e áudio); cada botão abre o catálogo filtrado por uma capacidade.</summary>
+    public IReadOnlyList<GrupoDeAcoes> QuickGroups { get; } =
     [
-        new("Criar vídeo", "A partir de uma descrição", Core.AI.Cloud.CloudCapabilities.TextToVideo),
-        new("Criar imagem", "A partir de uma descrição", Core.AI.Cloud.CloudCapabilities.TextToImage),
-        new("Criar roteiro", "Roteiros e textos para narração", Core.AI.Cloud.CloudCapabilities.TextGeneration),
-        new("Narração (TTS)", "Gerar voz para o vídeo", Core.AI.Cloud.CloudCapabilities.TextToSpeech),
+        new("Criar",
+        [
+            new("Criar vídeo", "A partir de uma descrição", CloudCapabilities.TextToVideo),
+            new("Criar imagem", "A partir de uma descrição", CloudCapabilities.TextToImage),
+            new("Criar roteiro", "Roteiros e textos para narração", CloudCapabilities.TextGeneration),
+            new("Narração (TTS)", "Gerar voz para o vídeo", CloudCapabilities.TextToSpeech),
+            new("Criar música", "Trilha a partir de uma descrição", CloudCapabilities.MusicGeneration),
+            new("Efeitos sonoros", "Sons a partir de uma descrição", CloudCapabilities.SoundEffects),
+            new("Vídeo com avatar", "Um avatar falando o seu texto", CloudCapabilities.AvatarGeneration),
+        ]),
+        new("Transformar",
+        [
+            new("Animar imagem", "Transformar uma imagem em vídeo", CloudCapabilities.ImageToVideo),
+            new("Transformar imagem", "Editar uma imagem que você tem", CloudCapabilities.ImageToImage),
+            new("Transformar vídeo", "Editar ou estender um vídeo", CloudCapabilities.VideoToVideo),
+            new("Ampliar", "Mais resolução e nitidez", CloudCapabilities.Upscale),
+            new("Remover fundo", "De uma imagem ou de um vídeo", CloudCapabilities.BackgroundRemoval),
+        ]),
+        new("Voz e áudio",
+        [
+            new("Transcrever fala", "Legendas a partir do áudio", CloudCapabilities.SpeechToText),
+            new("Isolar voz", "Separar a voz e reduzir o ruído", CloudCapabilities.AudioIsolation),
+            new("Trocar a voz", "Refazer uma gravação com outra voz", CloudCapabilities.VoiceConversion),
+            new("Sincronizar lábios", "Ajustar a boca a um novo áudio", CloudCapabilities.LipSync),
+            new("Traduzir e dublar", "Um vídeo em outro idioma", CloudCapabilities.VideoTranslation),
+        ]),
     ];
+
+    /// <summary>Todos os botões, na ordem dos grupos.</summary>
+    public IReadOnlyList<AcaoRapida> QuickActions => [.. QuickGroups.SelectMany(g => g.Actions)];
 
     [ObservableProperty]
     public partial string Summary { get; set; } = "";
@@ -292,10 +322,19 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
     public partial bool IsConnected { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BordaPronto), nameof(BordaParado))]
     public partial bool Enabled { get; set; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(BordaPronto), nameof(BordaParado), nameof(BordaSemChave))]
     public partial bool HasKey { get; set; }
+
+    /// <summary>Cor da borda do cartão: verde (com chave e habilitado), laranja (com chave, não habilitado) ou vermelha (sem chave).</summary>
+    public bool BordaPronto => HasKey && Enabled;
+
+    public bool BordaParado => HasKey && !Enabled;
+
+    public bool BordaSemChave => !HasKey;
 
     [ObservableProperty]
     public partial bool HasAdapter { get; set; }
@@ -338,6 +377,13 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
     private async Task SaveKeyAsync()
     {
         var key = NewKey;
+        var prefix = CentralDeIaServico.KeyPrefix(Id);
+        if (prefix.Length > 0 && !string.IsNullOrWhiteSpace(key) && !key.Trim().StartsWith(prefix, StringComparison.Ordinal))
+        {
+            // Chave errada (por exemplo o ID da chave): não grava; o campo continua preenchido para o usuário corrigir.
+            KeyMessage = Translator.F("A chave deste provedor começa com \"{0}\". O valor digitado parece ser outro dado (como o ID da chave): copie a chave completa, que só aparece quando ela é criada ou renovada.", prefix);
+            return;
+        }
         NewKey = "";
         if (!_servico.SaveKey(Id, key))
         {

@@ -391,7 +391,10 @@ public sealed partial class CampoViewModel : ObservableObject
 
     public string Name => Parameter.Name;
 
-    public string Label => Parameter.Required ? $"{Parameter.Name} *" : Parameter.Name;
+    public string Label => Parameter.Required ? $"{HelpTitle} *" : HelpTitle;
+
+    /// <summary>Nome traduzido com o original entre parênteses, mostrado no título da ajuda e no rótulo do campo.</summary>
+    public string HelpTitle => NomesDeCampos.For(Parameter.Name);
 
     public bool IsChoice => Parameter.Type == CloudParameterType.Choice;
 

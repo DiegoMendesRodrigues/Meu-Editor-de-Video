@@ -230,7 +230,7 @@ public sealed class CentralDeIaServico
         }
         catch (CloudCallFailedException ex)
         {
-            return ([], Translator.F("Não foi possível consultar a lista no provedor agora ({0}).", ex.Code));
+            return ([], Translator.F("Não foi possível consultar a lista no provedor agora ({0}).", ex.Code) + (string.IsNullOrWhiteSpace(ex.ProviderMessage) ? "" : " " + ex.ProviderMessage));
         }
     }
 
@@ -269,6 +269,12 @@ public sealed class CentralDeIaServico
         await _settings.SaveAsync(current with { CloudAi = change(current.CloudAi) });
         Raise();
     }
+
+    /// <summary>
+    /// Início que toda chave de API do provedor tem, quando o provedor documenta um (ElevenLabs: "sk_"); vazio se não houver regra.
+    /// Serve para avisar na hora do cadastro, em vez de só falhar no primeiro uso, quando o usuário cola outro dado (como o ID da chave).
+    /// </summary>
+    public static string KeyPrefix(string providerId) => providerId == "elevenlabs" ? "sk_" : "";
 
     /// <summary>Grava a chave no cofre. Devolve falso se não houver cofre. A chave não fica guardada em nenhum outro lugar.</summary>
     public bool SaveKey(string providerId, string key)
@@ -1052,6 +1058,7 @@ public static class CentralDeIaTexto
         CloudCapabilities.BackgroundRemoval => Translator.T("Remover o fundo"),
         CloudCapabilities.VoiceConversion => Translator.T("Trocar a voz de uma gravação"),
         CloudCapabilities.AudioIsolation => Translator.T("Isolar a voz e reduzir o ruído"),
+        CloudCapabilities.AvatarGeneration => Translator.T("Criar um vídeo com avatar falante"),
         CloudCapabilities.LipSync => Translator.T("Sincronizar os lábios com um áudio"),
         CloudCapabilities.VideoTranslation => Translator.T("Traduzir e dublar um vídeo"),
         CloudCapabilities.PromptGeneration => Translator.T("Criar roteiros e ideias de cena"),

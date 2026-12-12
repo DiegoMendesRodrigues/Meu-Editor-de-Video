@@ -684,6 +684,14 @@ public sealed class CentralDeIaTests
     }
 
     [Fact]
+    public void Chave_do_ElevenLabs_tem_de_comecar_com_sk_e_os_outros_provedores_nao_tem_regra()
+    {
+        Assert.Equal("sk_", CentralDeIaServico.KeyPrefix("elevenlabs"));
+        Assert.Equal("", CentralDeIaServico.KeyPrefix("prov-alfa"));
+        Assert.Equal("", CentralDeIaServico.KeyPrefix("openai"));
+    }
+
+    [Fact]
     public async Task Informar_a_chave_liga_a_nuvem_e_o_provedor_e_libera_as_telas()
     {
         var f = new Fixture(cloud: false, providerEnabled: false, key: false);

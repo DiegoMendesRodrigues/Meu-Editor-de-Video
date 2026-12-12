@@ -114,6 +114,17 @@ public sealed class CloudEndToEndTests : IDisposable
     }
 
     [FFmpegFact]
+    public void Todo_parametro_do_catalogo_real_tem_nome_traduzivel()
+    {
+        var (service, _, _) = Build();
+        var missing = service.Accesses.Where(a => a.Endpoint is not null)
+            .SelectMany(a => a.Endpoint!.Parameters.Select(p => p.Name))
+            .Where(n => NomesDeCampos.Lookup(n) is null)
+            .Distinct().Order(StringComparer.Ordinal).ToList();
+        Assert.True(missing.Count == 0, "Parâmetros sem nome em português: " + string.Join("; ", missing));
+    }
+
+    [FFmpegFact]
     public void Toda_opcao_de_toda_lista_do_catalogo_real_tem_explicacao()
     {
         var (service, _, _) = Build();

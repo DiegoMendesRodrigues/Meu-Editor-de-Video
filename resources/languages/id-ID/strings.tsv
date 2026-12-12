@@ -4034,3 +4034,161 @@ d1b1bfb2	Menyinkronkan gerak bibir dengan audio
 9f17df95	Versi cepat: menghasilkan potongan musik pendek dalam waktu singkat.
 8edf7690	Versi turbo suara HeyGen: menghasilkan lebih cepat, untuk teks panjang atau banyak permintaan.
 4027f22d	Versi turbo gratis suara HeyGen: hanya 3 generasi pertama setiap akun yang gratis; setelah itu perlu salah satu versi berbayar.
+795bf99d	Sesuaikan bibir ke audio baru
+ee87d9f0	Perbesar
+70213ead	Animasikan gambar
+49ba5d18	Buat
+840ecd5f	Buat video dengan avatar yang berbicara
+2ba3129f	Dari gambar atau video
+8608633e	Edit atau perpanjang video
+3a6817d0	Edit gambar yang Anda miliki
+2e603bc1	Efek suara
+abc45888	Isolasi suara
+ff176152	Teks dari audio
+4dcb9f4a	Resolusi dan ketajaman lebih tinggi
+b1494f00	Rekam ulang dengan suara lain
+65dc6528	Pisahkan suara dan kurangi derau
+9eb83364	Sinkronkan bibir
+b9f8d801	Suara dari deskripsi
+c604b3ee	Terjemahkan dan dubbing
+c1933aeb	Transkripsi ucapan
+eec7aafd	Ubah
+5a931d15	Ubah gambar
+95151c33	Ubah gambar menjadi video
+b62b2bfe	Ubah video
+0bc533de	Musik latar dari deskripsi
+6a208db4	Ganti suara
+7b74e1bf	Avatar yang membacakan teks Anda
+1f7235d0	Video dalam bahasa lain
+c277c1f4	Video dengan avatar
+1e0457ef	Penjadwal
+3e7cd49c	Aktifkan pencarian gambar
+c02138da	Aktifkan pencarian web
+87e41791	Aktifkan perluasan prompt
+41ea3799	Aktifkan peningkatan ucapan
+5f1e5ab4	Aktifkan penalaran
+7e8487ae	Aktifkan pemeriksa keamanan
+ca8e826d	Avatar
+89987bf1	Pencarian gambar
+8f843bf1	Pencarian web
+d1948a02	Kandidat untuk pemeringkatan ulang
+e1848534	Codec
+3726a59d	Kompleksitas
+e6985d19	Kompresi keluaran
+c4a756f1	Koreksi otomatis
+72c7ee23	Kreativitas
+8932a0ad	Kode bahasa
+bea2adcf	Nonaktifkan trek musik
+46332f9d	Deskripsi
+3ab1aa57	Detail kreatif
+1c8ca638	Durasi musik (ms)
+5c2898ae	Durasi dalam detik
+1a75b181	Emosi
+589350de	Alamat gambar
+552d0f3c	Alamat gambar referensi
+a3c648cf	Alamat gambar akhir
+0e350f76	Alamat gambar awal
+4f9b925f	Alamat masker
+bf16710b	Alamat frame pertama
+0e43605a	Alamat video
+7b30b416	Alamat audio
+a9861885	Alamat frame terakhir
+e01c963d	Daftar alamat gambar
+039f90fb	Daftar alamat gambar referensi
+4d7f8710	Daftar alamat gambar perantara
+ea092930	Alamat input
+a648be1e	Daftar alamat video referensi
+5923f58d	Daftar alamat audio referensi
+9b6ff3e5	Skala panduan
+eb43b048	Skala panduan (CFG)
+aeea7822	Skala derau
+e1a84ad2	Upaya penalaran
+58d23d1e	Stabilitas
+a21a4b94	Perpanjang prompt
+e4afd4db	Rentang dinamis
+ba09240f	Faktor pembesaran
+cf418b68	Filter keamanan
+6dcaeda2	Format keluaran
+2ffcd0e2	Paksa instrumental
+9d012727	Fraktalitas
+e9b9b858	Grounding
+6134fe3a	Buat beberapa klip
+99e2ab81	Granularitas stempel waktu
+6cd00f9d	Bahasa input
+ea281a59	Bahasa keluaran
+fad2eeb2	Gambar dengan penanda
+c23d327d	Gambar masker
+625a79da	Gambar latar
+af9cbe19	Gambar sumber
+c46434c4	Gambar akhir
+96ffcdcb	Gambar input
+3dd878b7	Gambar referensi
+20d64245	Gambar frame
+0e664821	Pengaruh prompt
+05082dc1	Instrumental
+5315b513	Instruksi sistem
+3024809d	Pertahankan suara asli
+a6988663	Watermark
+292da87a	Tandai peristiwa audio
+cbd52d94	Peningkatan prompt
+27405e33	Mode bitrate
+599242f5	Mode pembesaran
+688edbe5	Mode perluasan prompt
+4b51e616	Mode peningkatan prompt
+c40a1a6e	Mode optimasi prompt
+b25a14f2	Mesin
+eab77696	Gerakan kamera
+b1cc90c6	Masker keluaran
+391ae6e2	Token maksimum
+7d5668aa	Token keluaran maksimum
+5f327b92	Normalisasi teks
+74a2dea7	Normalisasi bahasa Inggris
+7984b6ff	Tingkat penalaran
+53ab88af	Jumlah pembicara
+57b52901	Jumlah gambar
+1b5c05cf	Jumlah langkah
+40e49271	Operasi
+aea71c0a	Dioptimalkan untuk
+c5f42b44	Langkah
+59e8b091	Langkah inferensi
+bb99e612	Prediksi segmen
+5c391238	Prompt
+f5295b1a	Prompt sistem
+14fa9262	Prompt ajaib
+a49cd01f	Prompt negatif
+9caa7615	Prompt positif
+7afdaf11	Rasio aspek gambar
+92f39a85	Frame akhir
+f3c4f61c	Frame awal
+c51403a4	Kualitas
+e5f247d0	Haluskan latar depan
+26aa8040	Penguatan kemiripan
+8e1f49db	Wilayah pengeditan
+6a029147	Hapus derau latar belakang
+f15bb703	Ulangi dalam loop
+d0d3213f	Resolusi target
+8d741360	Resolusi operasi
+25b68cfb	Naskah
+6055274f	Kemiripan
+479a2545	Seed
+43c80143	Pisahkan pembicara
+8ddf8bfb	Kesamaan
+a11f1b87	Suara
+a0f63a63	Hanya masker
+401c3da1	Ukuran gambar
+5cbab8ee	Tugas
+3b9394d4	Jenis panduan
+6c200c32	Jenis penalaran
+f855734e	Jenis tugas referensi
+e23e73e4	Toleransi keamanan
+13714cd1	Nada suara
+512e00fe	Terjemahkan audio saja
+5116f358	Pemeriksa konten dewasa
+1f453257	Beberapa adegan
+3e63c6ef	Video latar
+8f1a776e	Video referensi
+30a24d1d	Audio referensi
+682cdcc4	Beberapa audio referensi
+443730b6	Gambar terakhir
+6d970c12	Kunci penyedia ini diawali dengan "{0}". Nilai yang Anda ketik tampaknya data lain (seperti ID kunci): salin kunci lengkap, yang hanya ditampilkan saat kunci dibuat atau diperbarui.
+bf012c02	Memuat opsi

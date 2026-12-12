@@ -42,6 +42,16 @@
             <Setter Property="BorderBrush" Value="{DynamicResource Med.Danger}" />
             <Setter Property="TextElement.Foreground" Value="{DynamicResource Med.Danger}" />
         </Style>
+        <!-- Campo de texto cujas opções foram carregadas: só leitura, fundo cinza claro; a escolha é feita na lista logo abaixo -->
+        <Style Selector="TextBox.ia-somente-leitura /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource Med.PanelAlt}" />
+        </Style>
+        <Style Selector="TextBox.ia-somente-leitura:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource Med.PanelAlt}" />
+        </Style>
+        <Style Selector="TextBox.ia-somente-leitura:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource Med.PanelAlt}" />
+        </Style>
         <Style Selector="TextBlock.ia-wrap">
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
@@ -56,7 +66,7 @@
             <StackPanel VerticalAlignment="Top">
                 <!-- Cabeçalho com altura fixa (20 px), com ou sem o "?": as caixas de campos vizinhos ficam alinhadas -->
                 <Grid ColumnDefinitions="*,Auto" MinHeight="20">
-                    <TextBlock Text="{Binding Label}" FontSize="11" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Label}" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,6,0" ToolTip.Tip="{Binding Label}" />
                     <Button x:Name="BotaoAjuda" Grid.Column="1" Classes="ia-help" Content="?" Command="{Binding ToggleHelpCommand}" IsVisible="{Binding HasHelp}"
                             AutomationProperties.Name="Ajuda do campo" ToolTip.Tip="Mostrar a ajuda deste campo" />
                     <!-- A ajuda abre numa caixa sobre os outros conteúdos; fecha no botão, com Esc ou ao clicar fora -->
@@ -65,7 +75,7 @@
                         <Border Background="{DynamicResource Med.DangerSoft}" BorderBrush="{DynamicResource Med.Danger}" BorderThickness="1" CornerRadius="6" Padding="12" MaxWidth="380"
                                 BoxShadow="0 4 16 0 #40000000">
                             <StackPanel Spacing="10">
-                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding HelpTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                 <SelectableTextBlock Text="{Binding HelpText}" TextWrapping="Wrap" FontSize="12" AutomationProperties.Name="Texto de ajuda do campo" />
                                 <Button Content="Fechar" Command="{Binding ToggleHelpCommand}" HorizontalAlignment="Right" Padding="12,3"
                                         AutomationProperties.Name="Fechar a ajuda" />
@@ -73,12 +83,14 @@
                         </Border>
                     </Popup>
                 </Grid>
-                <TextBox Text="{Binding Value}" IsVisible="{Binding IsSingleLineText}" AcceptsReturn="False" AutomationProperties.Name="{Binding Name}" />
+                <TextBox Text="{Binding Value}" IsVisible="{Binding IsSingleLineText}" IsReadOnly="{Binding HasSuggestions}" Classes.ia-somente-leitura="{Binding HasSuggestions}" AcceptsReturn="False" AutomationProperties.Name="{Binding Name}" />
                 <!-- Campos cujas opções o provedor lista (vozes da HeyGen): carregadas só quando o usuário clica; o campo acima continua aceitando um valor digitado. -->
-                <StackPanel Spacing="8" IsVisible="{Binding CanLoadOptions}">
-                    <Button Content="Carregar opções" Command="{Binding LoadOptionsCommand}" IsEnabled="{Binding !IsLoadingOptions}" HorizontalAlignment="Left"
+                <StackPanel Spacing="8" Margin="0,8,0,10" IsVisible="{Binding CanLoadOptions}">
+                    <Button Content="Carregar opções" Command="{Binding LoadOptionsCommand}" IsEnabled="{Binding !IsLoadingOptions}" IsVisible="{Binding !HasSuggestions}" HorizontalAlignment="Left"
                             Padding="8,2" FontSize="11" AutomationProperties.Name="Carregar opções do provedor" />
-                    <ComboBox ItemsSource="{Binding Suggestions}" SelectedItem="{Binding SelectedSuggestion}" IsVisible="{Binding HasSuggestions}" HorizontalAlignment="Stretch"
+                    <!-- Consulta em andamento: o botão fica visível, mas desligado, e o usuário vê que precisa aguardar -->
+                    <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsLoadingOptions}" Height="4" HorizontalAlignment="Stretch" AutomationProperties.Name="Carregando as opções" />
+                    <ComboBox ItemsSource="{Binding Suggestions}" SelectedItem="{Binding SelectedSuggestion}" IsVisible="{Binding HasSuggestions}" BorderThickness="2" HorizontalAlignment="Stretch"
                               AutomationProperties.Name="Opções do provedor">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="ai:SugestaoViewModel">
@@ -101,7 +113,7 @@
                 <NumericUpDown IsVisible="{Binding IsNumeric}" Value="{Binding NumberValue}" Minimum="{Binding NumMin}" Maximum="{Binding NumMax}"
                                Increment="{Binding NumStep}" FormatString="{Binding NumFormat}" MinWidth="110" HorizontalAlignment="Stretch"
                                AutomationProperties.Name="{Binding Name}" />
-                <StackPanel IsVisible="{Binding IsAsset}" Spacing="4">
+                <StackPanel IsVisible="{Binding IsAsset}" Spacing="6" Margin="0,2,0,8">
                     <TextBlock Text="{Binding FilesText}" Classes="ia-wrap" FontSize="11" AutomationProperties.Name="Arquivos escolhidos" />
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <Button Content="Escolher arquivo…" Command="{Binding PickFilesCommand}" Padding="8,2" FontSize="11"
@@ -145,7 +157,7 @@
                 </ComboBox>
                 <CheckBox IsChecked="{Binding BoolValue}" Content="Sim" IsVisible="{Binding IsBoolean}" AutomationProperties.Name="{Binding Name}" />
                 <TextBlock Text="{Binding Hint}" Classes="med-muted ia-wrap" FontSize="10" IsVisible="{Binding Hint, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                <TextBlock Text="{Binding Error}" Classes="ia-error" FontSize="11" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock Text="{Binding Error}" Classes="ia-error ia-wrap" Margin="0,2,0,4" FontSize="11" IsVisible="{Binding Error, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
         </DataTemplate>
     </UserControl.DataTemplates>

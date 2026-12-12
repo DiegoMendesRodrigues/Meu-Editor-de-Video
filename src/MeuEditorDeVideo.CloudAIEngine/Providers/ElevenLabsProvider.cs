@@ -167,6 +167,14 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         {
             var query = $"page_size={VoicePageSize}&include_total_count=false" + (token is null ? "" : "&next_page_token=" + Uri.EscapeDataString(token));
             var response = await _api.SendAsync(HttpMethod.Get, "/v2/voices", query, null, Headers(key), key, cancellationToken).ConfigureAwait(false);
+            // Uma recusa 400 costuma ser um parâmetro opcional que a conta ou a versão da API não aceita: repete só com o tamanho da página e,
+            // se ainda assim recusar, sem nenhum parâmetro (a lista vem na ordem padrão da API).
+            if (response.Status == 400 && token is null)
+            {
+                response = await _api.SendAsync(HttpMethod.Get, "/v2/voices", $"page_size={VoicePageSize}", null, Headers(key), key, cancellationToken).ConfigureAwait(false);
+                if (response.Status == 400)
+                    response = await _api.SendAsync(HttpMethod.Get, "/v2/voices", null, null, Headers(key), key, cancellationToken).ConfigureAwait(false);
+            }
             if (response.Status != 200) throw FromResponse(response, key, ambiguousOnFailure: false);
             using var doc = ParseJson(response, ambiguous: false);
             var root = doc.RootElement;

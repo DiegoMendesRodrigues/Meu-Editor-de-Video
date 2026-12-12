@@ -3727,3 +3727,161 @@ d1b1bfb2	Lippen mit einer Audiodatei synchronisieren
 9f17df95	Schnelle Version: erzeugt kurze Musikabschnitte in kurzer Zeit.
 8edf7690	Turbo-Version der HeyGen-Stimme: erzeugt schneller, für lange Texte oder viele Anfragen.
 4027f22d	Kostenlose Turbo-Version der HeyGen-Stimme: Nur die ersten 3 Generierungen pro Konto sind kostenlos; danach ist eine der kostenpflichtigen Versionen nötig.
+795bf99d	Lippen an neuen Ton anpassen
+ee87d9f0	Hochskalieren
+70213ead	Bild animieren
+49ba5d18	Erstellen
+840ecd5f	Sprechenden Avatar erstellen
+2ba3129f	Aus Bild oder Video
+8608633e	Video bearbeiten oder verlängern
+3a6817d0	Eigenes Bild bearbeiten
+2e603bc1	Soundeffekte
+abc45888	Stimme isolieren
+ff176152	Untertitel aus Audio
+4dcb9f4a	Mehr Auflösung und Schärfe
+b1494f00	Aufnahme mit anderer Stimme neu erstellen
+65dc6528	Stimme trennen und Rauschen reduzieren
+9eb83364	Lippen synchronisieren
+b9f8d801	Sounds aus einer Beschreibung
+c604b3ee	Übersetzen und synchronisieren
+c1933aeb	Sprache transkribieren
+eec7aafd	Umwandeln
+5a931d15	Bild umwandeln
+95151c33	Bild in Video umwandeln
+b62b2bfe	Video umwandeln
+0bc533de	Musik aus einer Beschreibung
+6a208db4	Stimme tauschen
+7b74e1bf	Ein Avatar spricht Ihren Text
+1f7235d0	Ein Video in einer anderen Sprache
+c277c1f4	Video mit Avatar
+1e0457ef	Scheduler
+3e7cd49c	Bildsuche aktivieren
+c02138da	Websuche aktivieren
+87e41791	Prompt-Erweiterung aktivieren
+41ea3799	Sprachverbesserung aktivieren
+5f1e5ab4	Reasoning aktivieren
+7e8487ae	Sicherheitsprüfung aktivieren
+ca8e826d	Avatar
+89987bf1	Bildsuche
+8f843bf1	Websuche
+d1948a02	Kandidaten für Reranking
+e1848534	Codec
+3726a59d	Komplexität
+e6985d19	Ausgabekomprimierung
+c4a756f1	Automatische Korrektur
+72c7ee23	Kreativität
+8932a0ad	Sprachcode
+bea2adcf	Hintergrundmusik deaktivieren
+46332f9d	Beschreibung
+3ab1aa57	Kreative Detailtiefe
+1c8ca638	Musikdauer (ms)
+5c2898ae	Dauer in Sekunden
+1a75b181	Emotion
+589350de	Bild-URL
+552d0f3c	Referenzbild-URL
+a3c648cf	URL des Endbilds
+0e350f76	URL des Startbilds
+4f9b925f	Masken-URL
+bf16710b	URL des ersten Frames
+0e43605a	Video-URL
+7b30b416	Audio-URL
+a9861885	URL des letzten Frames
+e01c963d	Bild-URLs
+039f90fb	Referenzbild-URLs
+4d7f8710	URLs der Zwischenbilder
+ea092930	Eingabe-URLs
+a648be1e	URLs der Referenzvideos
+5923f58d	URLs der Referenzaudios
+9b6ff3e5	Guidance-Skala
+eb43b048	Guidance-Skala (CFG)
+aeea7822	Rauschskala
+e1a84ad2	Reasoning-Aufwand
+58d23d1e	Stabilität
+a21a4b94	Prompt erweitern
+e4afd4db	Dynamikumfang
+ba09240f	Hochskalierungsfaktor
+cf418b68	Sicherheitsfilter
+6dcaeda2	Ausgabeformat
+2ffcd0e2	Instrumental erzwingen
+9d012727	Fraktalität
+e9b9b858	Grounding
+6134fe3a	Mehrere Clips generieren
+99e2ab81	Zeitstempel-Granularität
+6cd00f9d	Eingabesprache
+ea281a59	Ausgabesprache
+fad2eeb2	Bild mit Markierungen
+c23d327d	Maskenbild
+625a79da	Hintergrundbild
+af9cbe19	Quellbild
+c46434c4	Endbild
+96ffcdcb	Eingabebilder
+3dd878b7	Referenzbilder
+20d64245	Bilder der Frames
+0e664821	Prompt-Einfluss
+05082dc1	Instrumental
+5315b513	Systemanweisung
+3024809d	Originalton beibehalten
+a6988663	Wasserzeichen
+292da87a	Audioereignisse markieren
+cbd52d94	Prompt-Verbesserung
+27405e33	Bitratenmodus
+599242f5	Hochskalierungsmodus
+688edbe5	Prompt-Erweiterungsmodus
+4b51e616	Prompt-Verbesserungsmodus
+c40a1a6e	Prompt-Optimierungsmodus
+b25a14f2	Engine
+eab77696	Kamerabewegung
+b1cc90c6	Ausgabemaske
+391ae6e2	Max. Tokens
+7d5668aa	Max. Ausgabe-Tokens
+5f327b92	Text normalisieren
+74a2dea7	Englisch-Normalisierung
+7984b6ff	Reasoning-Stufe
+53ab88af	Sprecheranzahl
+57b52901	Bildanzahl
+1b5c05cf	Schrittanzahl
+40e49271	Vorgang
+aea71c0a	Optimiert für
+c5f42b44	Schritte
+59e8b091	Inferenzschritte
+bb99e612	Abschnitte vorhersagen
+5c391238	Prompt
+f5295b1a	System-Prompt
+14fa9262	Magic Prompt
+a49cd01f	Negativ-Prompt
+9caa7615	Positiv-Prompt
+7afdaf11	Bildseitenverhältnis
+92f39a85	Endframe
+f3c4f61c	Startframe
+c51403a4	Qualität
+e5f247d0	Vordergrund verfeinern
+26aa8040	Ähnlichkeitsverstärkung
+8e1f49db	Bearbeitungsbereich
+6a029147	Hintergrundrauschen entfernen
+f15bb703	In Schleife wiederholen
+d0d3213f	Zielauflösung
+8d741360	Verarbeitungsauflösung
+25b68cfb	Skript
+6055274f	Ähnlichkeit
+479a2545	Seed
+43c80143	Sprecher trennen
+8ddf8bfb	Similarität
+a11f1b87	Ton
+a0f63a63	Nur die Maske
+401c3da1	Bildgröße
+5cbab8ee	Aufgabe
+3b9394d4	Guidance-Typ
+6c200c32	Reasoning-Typ
+f855734e	Referenzaufgabentyp
+e23e73e4	Sicherheitstoleranz
+13714cd1	Stimmlage
+512e00fe	Nur das Audio übersetzen
+5116f358	Prüfung auf nicht jugendfreie Inhalte
+1f453257	Mehrere Szenen
+3e63c6ef	Hintergrundvideo
+8f1a776e	Referenzvideos
+30a24d1d	Referenzaudio
+682cdcc4	Referenzaudios
+443730b6	Letztes Bild
+6d970c12	Der Schlüssel dieses Anbieters beginnt mit „{0}“. Der eingegebene Wert scheint etwas anderes zu sein (etwa die Schlüssel-ID): Kopieren Sie den vollständigen Schlüssel, der nur beim Erstellen oder Erneuern angezeigt wird.
+bf012c02	Optionen werden geladen

@@ -4034,3 +4034,161 @@ d1b1bfb2	I-sync ang mga labi sa isang audio
 9f17df95	Mabilis na bersyon: gumagawa ng maiikling bahagi ng musika sa maikling panahon.
 8edf7690	Turbo na bersyon ng boses ng HeyGen: mas mabilis gumawa, para sa mahahabang teksto o maraming kahilingan.
 4027f22d	Libreng turbo na bersyon ng boses ng HeyGen: libre lang ang unang 3 henerasyon ng bawat account; pagkatapos nito, kailangan ng isa sa mga bayad na bersyon.
+795bf99d	Iayon ang bibig sa bagong audio
+ee87d9f0	Palakihin
+70213ead	I-animate ang larawan
+49ba5d18	Lumikha
+840ecd5f	Gumawa ng video na may nagsasalitang avatar
+2ba3129f	Mula sa larawan o video
+8608633e	I-edit o pahabain ang video
+3a6817d0	I-edit ang larawang mayroon ka
+2e603bc1	Mga sound effect
+abc45888	Ihiwalay ang boses
+ff176152	Mga caption mula sa audio
+4dcb9f4a	Mas mataas na resolusyon at linaw
+b1494f00	Ulitin ang recording gamit ang ibang boses
+65dc6528	Ihiwalay ang boses at bawasan ang ingay
+9eb83364	I-sync ang labi
+b9f8d801	Mga tunog mula sa paglalarawan
+c604b3ee	Isalin at i-dub
+c1933aeb	I-transcribe ang pagsasalita
+eec7aafd	Baguhin
+5a931d15	Baguhin ang larawan
+95151c33	Gawing video ang larawan
+b62b2bfe	Baguhin ang video
+0bc533de	Musika mula sa paglalarawan
+6a208db4	Palitan ang boses
+7b74e1bf	Avatar na nagsasalita ng iyong teksto
+1f7235d0	Video sa ibang wika
+c277c1f4	Video na may avatar
+1e0457ef	Tagapag-iskedyul
+3e7cd49c	I-enable ang paghahanap ng larawan
+c02138da	I-enable ang paghahanap sa web
+87e41791	I-enable ang pagpapalawak ng prompt
+41ea3799	I-enable ang pagpapahusay ng boses
+5f1e5ab4	I-enable ang reasoning
+7e8487ae	I-enable ang safety checker
+ca8e826d	Avatar
+89987bf1	Paghahanap ng larawan
+8f843bf1	Paghahanap sa web
+d1948a02	Mga kandidato para sa reranking
+e1848534	Codec
+3726a59d	Pagiging kumplikado
+e6985d19	Compression ng output
+c4a756f1	Awtomatikong pagwawasto
+72c7ee23	Pagkamalikhain
+8932a0ad	Code ng wika
+bea2adcf	I-disable ang background music
+46332f9d	Paglalarawan
+3ab1aa57	Malikhaing detalye
+1c8ca638	Haba ng musika (ms)
+5c2898ae	Haba sa segundo
+1a75b181	Emosyon
+589350de	URL ng larawan
+552d0f3c	URL ng reference na larawan
+a3c648cf	URL ng huling larawan
+0e350f76	URL ng unang larawan
+4f9b925f	URL ng mask
+bf16710b	URL ng unang frame
+0e43605a	URL ng video
+7b30b416	URL ng audio
+a9861885	URL ng huling frame
+e01c963d	Mga URL ng larawan
+039f90fb	Mga URL ng reference na larawan
+4d7f8710	Mga URL ng intermediate na larawan
+ea092930	Mga URL ng input
+a648be1e	Mga URL ng reference na video
+5923f58d	Mga URL ng reference na audio
+9b6ff3e5	Guidance scale
+eb43b048	Guidance scale (CFG)
+aeea7822	Noise scale
+e1a84ad2	Reasoning effort
+58d23d1e	Katatagan
+a21a4b94	Palawigin ang prompt
+e4afd4db	Dynamic range
+ba09240f	Upscale factor
+cf418b68	Safety filter
+6dcaeda2	Format ng output
+2ffcd0e2	Pilitin ang instrumental
+9d012727	Fractality
+e9b9b858	Grounding
+6134fe3a	Gumawa ng maraming clip
+99e2ab81	Granularity ng timestamp
+6cd00f9d	Wika ng input
+ea281a59	Wika ng output
+fad2eeb2	Larawang may marka
+c23d327d	Larawan ng mask
+625a79da	Background na larawan
+af9cbe19	Source na larawan
+c46434c4	Huling larawan
+96ffcdcb	Mga input na larawan
+3dd878b7	Mga reference na larawan
+20d64245	Mga larawan ng frame
+0e664821	Impluwensya ng prompt
+05082dc1	Instrumental
+5315b513	System instruction
+3024809d	Panatilihin ang orihinal na tunog
+a6988663	Watermark
+292da87a	Markahan ang mga audio event
+cbd52d94	Pagpapahusay ng prompt
+27405e33	Mode ng bitrate
+599242f5	Mode ng upscale
+688edbe5	Mode ng pagpapalawak ng prompt
+4b51e616	Mode ng pagpapahusay ng prompt
+c40a1a6e	Mode ng pag-optimize ng prompt
+b25a14f2	Engine
+eab77696	Galaw ng camera
+b1cc90c6	Output mask
+391ae6e2	Maximum na token
+7d5668aa	Maximum na output token
+5f327b92	I-normalize ang teksto
+74a2dea7	Normalization ng Ingles
+7984b6ff	Antas ng reasoning
+53ab88af	Bilang ng speaker
+57b52901	Bilang ng larawan
+1b5c05cf	Bilang ng step
+40e49271	Operasyon
+aea71c0a	Naka-optimize para sa
+c5f42b44	Steps
+59e8b091	Inference steps
+bb99e612	Hulaan ang mga segment
+5c391238	Prompt
+f5295b1a	System prompt
+14fa9262	Magic prompt
+a49cd01f	Negative prompt
+9caa7615	Positive prompt
+7afdaf11	Aspect ratio ng larawan
+92f39a85	Huling frame
+f3c4f61c	Unang frame
+c51403a4	Kalidad
+e5f247d0	Pinuhin ang foreground
+26aa8040	Pagpapalakas ng pagkakahawig
+8e1f49db	Rehiyon ng pag-edit
+6a029147	Alisin ang ingay sa background
+f15bb703	I-loop
+d0d3213f	Target na resolution
+8d741360	Resolution ng operasyon
+25b68cfb	Script
+6055274f	Pagkakahawig
+479a2545	Seed
+43c80143	Paghiwalayin ang mga speaker
+8ddf8bfb	Similarity
+a11f1b87	Tunog
+a0f63a63	Mask lang
+401c3da1	Laki ng larawan
+5cbab8ee	Gawain
+3b9394d4	Uri ng guidance
+6c200c32	Uri ng reasoning
+f855734e	Uri ng reference na gawain
+e23e73e4	Tolerance sa kaligtasan
+13714cd1	Tono ng boses
+512e00fe	I-translate ang audio lang
+5116f358	Checker ng adult na nilalaman
+1f453257	Maraming eksena
+3e63c6ef	Background na video
+8f1a776e	Mga reference na video
+30a24d1d	Reference na audio
+682cdcc4	Mga reference na audio
+443730b6	Huling larawan
+6d970c12	Ang susi ng provider na ito ay nagsisimula sa "{0}". Mukhang ibang datos ang inilagay mo (tulad ng key ID): kopyahin ang kumpletong susi, na lumalabas lang kapag ito ay ginawa o pinalitan.
+bf012c02	Nilo-load ang mga opsyon

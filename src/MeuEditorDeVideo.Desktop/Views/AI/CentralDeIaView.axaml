@@ -27,15 +27,34 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <UserControl.Styles>
-        <!-- Listas de filtro: fonte 2 pt menor e caixas de seleção menores (16 px, em vez de 20). -->
+        <!-- Listas de filtro: caixa de 14 px, fonte de 12 e linhas compactas (o modelo padrão do CheckBox reserva 32 px de altura por linha). -->
         <Style Selector="CheckBox.ia-filter">
             <Setter Property="FontSize" Value="12" />
-            <Setter Property="MinHeight" Value="24" />
-            <Setter Property="Padding" Value="6,0,0,0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="Transparent" Padding="0,3">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Border x:Name="Box" Width="14" Height="14" CornerRadius="3" BorderThickness="1" VerticalAlignment="Top" Margin="0,1,0,0"
+                                    BorderBrush="{DynamicResource Med.TextMuted}" Background="Transparent">
+                                <Path x:Name="Mark" Data="M2,7 L5.5,10.5 L12,3.5" Stroke="White" StrokeThickness="1.8" IsVisible="False"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Grid.Column="1" Margin="8,0,0,0" Text="{TemplateBinding Content}" TextWrapping="Wrap" VerticalAlignment="Top" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
         </Style>
-        <Style Selector="CheckBox.ia-filter /template/ Border#NormalRectangle">
-            <Setter Property="Width" Value="16" />
-            <Setter Property="Height" Value="16" />
+        <Style Selector="CheckBox.ia-filter:pointerover /template/ Border#Box">
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Accent}" />
+        </Style>
+        <Style Selector="CheckBox.ia-filter:checked /template/ Border#Box">
+            <Setter Property="Background" Value="{DynamicResource Med.Accent}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Accent}" />
+        </Style>
+        <Style Selector="CheckBox.ia-filter:checked /template/ Path#Mark">
+            <Setter Property="IsVisible" Value="True" />
         </Style>
         <!-- Linha de tabela com destaque ao passar o mouse (Comparador): ajuda a acompanhar modelo, provedor e preço na mesma linha. -->
         <Style Selector="Border.ia-row">
@@ -63,6 +82,19 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="CornerRadius" Value="6" />
             <Setter Property="Padding" Value="12" />
+        </Style>
+        <!-- Borda de 2 px do cartão de provedor: verde (chave e habilitado), laranja (chave, não habilitado), vermelha (sem chave) -->
+        <Style Selector="Border.ia-provedor">
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="Border.ia-provedor.pronto">
+            <Setter Property="BorderBrush" Value="#2E9E5B" />
+        </Style>
+        <Style Selector="Border.ia-provedor.parado">
+            <Setter Property="BorderBrush" Value="#F08C00" />
+        </Style>
+        <Style Selector="Border.ia-provedor.sem-chave">
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Danger}" />
         </Style>
         <Style Selector="Border.ia-badge">
             <Setter Property="Background" Value="{DynamicResource Med.PanelAlt}" />
@@ -178,24 +210,33 @@
                     <TextBlock Text="{Binding SubscriptionNotice}" Classes="ia-wrap med-muted" FontSize="12" Margin="2,0,0,0" IsVisible="{Binding ShowSubscriptionNotice}"
                                AutomationProperties.Name="Aviso sobre assinaturas e APIs" />
                     <TextBlock Text="Ações rápidas" Classes="ia-title" />
-                    <ItemsControl ItemsSource="{Binding QuickActions}" AutomationProperties.Name="Ações rápidas">
-                        <ItemsControl.ItemsPanel>
-                            <ItemsPanelTemplate>
-                                <WrapPanel />
-                            </ItemsPanelTemplate>
-                        </ItemsControl.ItemsPanel>
+                    <ItemsControl ItemsSource="{Binding QuickGroups}" AutomationProperties.Name="Ações rápidas">
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="ai:AcaoRapida">
-                                <Button Width="170" Height="76" Margin="0,0,8,8" HorizontalContentAlignment="Center"
-                                        IsEnabled="{Binding $parent[ItemsControl].((ai:VisaoGeralViewModel)DataContext).HasAnyKey}"
-                                        ToolTip.Tip="{Binding $parent[ItemsControl].((ai:VisaoGeralViewModel)DataContext).NoProviderTip}" ToolTip.ShowOnDisabled="True"
-                                        Command="{Binding $parent[ItemsControl].((ai:VisaoGeralViewModel)DataContext).OpenActionCommand}" CommandParameter="{Binding}"
+                            <DataTemplate x:DataType="ai:GrupoDeAcoes">
+                                <StackPanel Spacing="6" Margin="0,0,0,8">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Classes="med-muted" />
+                                    <ItemsControl ItemsSource="{Binding Actions}" AutomationProperties.Name="{Binding Title}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="ai:AcaoRapida">
+                                                <Button Width="170" Height="76" Margin="0,0,8,8" HorizontalContentAlignment="Center"
+                                        IsEnabled="{Binding $parent[ItemsControl;1].((ai:VisaoGeralViewModel)DataContext).HasAnyKey}"
+                                        ToolTip.Tip="{Binding $parent[ItemsControl;1].((ai:VisaoGeralViewModel)DataContext).NoProviderTip}" ToolTip.ShowOnDisabled="True"
+                                        Command="{Binding $parent[ItemsControl;1].((ai:VisaoGeralViewModel)DataContext).OpenActionCommand}" CommandParameter="{Binding}"
                                         AutomationProperties.Name="{Binding Title}">
                                     <StackPanel>
                                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextAlignment="Center" HorizontalAlignment="Center" />
                                         <TextBlock Text="{Binding Description}" Classes="med-muted ia-wrap" FontSize="11" TextAlignment="Center" HorizontalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
@@ -225,7 +266,7 @@
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:ProvedorCardViewModel">
-                                <Border Classes="ia-card" AutomationProperties.Name="{Binding Name}">
+                                <Border Classes="ia-card ia-provedor" Classes.pronto="{Binding BordaPronto}" Classes.parado="{Binding BordaParado}" Classes.sem-chave="{Binding BordaSemChave}" AutomationProperties.Name="{Binding Name}">
                                     <StackPanel Spacing="6">
                                         <TextBlock Text="{Binding Name}" Classes="ia-title" TextWrapping="Wrap" />
                                         <Border Classes="ia-badge" Classes.cloud="{Binding IsConnected}">
@@ -262,7 +303,7 @@
                         <StackPanel Spacing="4">
                             <Grid ColumnDefinitions="*,Auto">
                                 <TextBlock Text="Filtros" Classes="ia-title" />
-                                <Button Grid.Column="1" Content="Limpar filtros" Command="{Binding ClearFiltersCommand}" Padding="6,1" FontSize="11"
+                                <Button Grid.Column="1" Margin="0,0,16,0" Content="Limpar filtros" Command="{Binding ClearFiltersCommand}" Padding="6,1" FontSize="11"
                                         AutomationProperties.Name="Limpar filtros" />
                             </Grid>
                             <Button Classes="ia-fold" Command="{Binding ToggleCategoryCommand}" Margin="0,8,0,0" AutomationProperties.Name="Tipo de conteúdo">

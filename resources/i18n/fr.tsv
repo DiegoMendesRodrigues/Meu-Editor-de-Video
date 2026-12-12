@@ -3714,3 +3714,161 @@ d1b1bfb2	Synchroniser les lèvres avec un audio
 9f17df95	Version rapide : génère de courts extraits de musique en peu de temps.
 8edf7690	Version turbo de la voix de HeyGen : génère plus vite, pour de longs textes ou de nombreuses demandes.
 4027f22d	Version turbo gratuite de la voix de HeyGen : seules les 3 premières générations de chaque compte sont gratuites ; ensuite, une des versions payantes est requise.
+795bf99d	Ajuster la bouche à un nouvel audio
+ee87d9f0	Agrandir
+70213ead	Animer l'image
+49ba5d18	Créer
+840ecd5f	Créer une vidéo avec avatar parlant
+2ba3129f	À partir d'une image ou d'une vidéo
+8608633e	Modifier ou prolonger une vidéo
+3a6817d0	Modifier une image que vous avez
+2e603bc1	Effets sonores
+abc45888	Isoler la voix
+ff176152	Sous-titres à partir de l'audio
+4dcb9f4a	Plus de résolution et de netteté
+b1494f00	Refaire un enregistrement avec une autre voix
+65dc6528	Séparer la voix et réduire le bruit
+9eb83364	Synchroniser les lèvres
+b9f8d801	Sons à partir d'une description
+c604b3ee	Traduire et doubler
+c1933aeb	Transcrire la parole
+eec7aafd	Transformer
+5a931d15	Transformer l'image
+95151c33	Transformer une image en vidéo
+b62b2bfe	Transformer la vidéo
+0bc533de	Bande-son à partir d'une description
+6a208db4	Changer la voix
+7b74e1bf	Un avatar qui dit votre texte
+1f7235d0	Une vidéo dans une autre langue
+c277c1f4	Vidéo avec avatar
+1e0457ef	Planificateur
+3e7cd49c	Activer la recherche d'images
+c02138da	Activer la recherche sur le web
+87e41791	Activer l'expansion du prompt
+41ea3799	Activer l'amélioration de la voix
+5f1e5ab4	Activer le raisonnement
+7e8487ae	Activer le vérificateur de sécurité
+ca8e826d	Avatar
+89987bf1	Recherche d'images
+8f843bf1	Recherche sur le web
+d1948a02	Candidats pour le reclassement
+e1848534	Codec
+3726a59d	Complexité
+e6985d19	Compression de la sortie
+c4a756f1	Correction automatique
+72c7ee23	Créativité
+8932a0ad	Code de langue
+bea2adcf	Désactiver la piste musicale
+46332f9d	Description
+3ab1aa57	Niveau de détail créatif
+1c8ca638	Durée de la musique (ms)
+5c2898ae	Durée en secondes
+1a75b181	Émotion
+589350de	URL de l'image
+552d0f3c	URL de l'image de référence
+a3c648cf	URL de l'image finale
+0e350f76	URL de l'image initiale
+4f9b925f	URL du masque
+bf16710b	URL de la première image
+0e43605a	URL de la vidéo
+7b30b416	URL de l'audio
+a9861885	URL de la dernière image
+e01c963d	URL des images
+039f90fb	URL des images de référence
+4d7f8710	URL des images intermédiaires
+ea092930	URL d'entrée
+a648be1e	URL des vidéos de référence
+5923f58d	URL des audios de référence
+9b6ff3e5	Échelle de guidage
+eb43b048	Échelle de guidage (CFG)
+aeea7822	Échelle de bruit
+e1a84ad2	Effort de raisonnement
+58d23d1e	Stabilité
+a21a4b94	Étendre le prompt
+e4afd4db	Plage dynamique
+ba09240f	Facteur d'agrandissement
+cf418b68	Filtre de sécurité
+6dcaeda2	Format de sortie
+2ffcd0e2	Forcer l'instrumental
+9d012727	Fractalité
+e9b9b858	Ancrage
+6134fe3a	Générer plusieurs clips
+99e2ab81	Granularité des horodatages
+6cd00f9d	Langue d'entrée
+ea281a59	Langue de sortie
+fad2eeb2	Image avec annotations
+c23d327d	Image du masque
+625a79da	Image d'arrière-plan
+af9cbe19	Image source
+c46434c4	Image finale
+96ffcdcb	Images d'entrée
+3dd878b7	Images de référence
+20d64245	Images des frames
+0e664821	Influence du prompt
+05082dc1	Instrumental
+5315b513	Instruction système
+3024809d	Conserver le son d'origine
+a6988663	Filigrane
+292da87a	Marquer les événements audio
+cbd52d94	Amélioration du prompt
+27405e33	Mode du débit binaire
+599242f5	Mode d'agrandissement
+688edbe5	Mode d'expansion du prompt
+4b51e616	Mode d'amélioration du prompt
+c40a1a6e	Mode d'optimisation du prompt
+b25a14f2	Moteur
+eab77696	Mouvement de caméra
+b1cc90c6	Masque de sortie
+391ae6e2	Maximum de tokens
+7d5668aa	Maximum de tokens de sortie
+5f327b92	Normaliser le texte
+74a2dea7	Normalisation de l'anglais
+7984b6ff	Niveau de raisonnement
+53ab88af	Nombre de locuteurs
+57b52901	Nombre d'images
+1b5c05cf	Nombre d'étapes
+40e49271	Opération
+aea71c0a	Optimisé pour
+c5f42b44	Étapes
+59e8b091	Étapes d'inférence
+bb99e612	Prédire les segments
+5c391238	Prompt
+f5295b1a	Prompt système
+14fa9262	Prompt magique
+a49cd01f	Prompt négatif
+9caa7615	Prompt positif
+7afdaf11	Proportions de l'image
+92f39a85	Frame final
+f3c4f61c	Frame initial
+c51403a4	Qualité
+e5f247d0	Affiner le premier plan
+26aa8040	Renforcement de la similarité
+8e1f49db	Zone de modification
+6a029147	Supprimer le bruit de fond
+f15bb703	Répéter en boucle
+d0d3213f	Résolution cible
+8d741360	Résolution de traitement
+25b68cfb	Scénario
+6055274f	Ressemblance
+479a2545	Seed
+43c80143	Séparer les locuteurs
+8ddf8bfb	Similarité
+a11f1b87	Son
+a0f63a63	Masque uniquement
+401c3da1	Taille de l'image
+5cbab8ee	Tâche
+3b9394d4	Type de guidage
+6c200c32	Type de raisonnement
+f855734e	Type de tâche de référence
+e23e73e4	Tolérance de sécurité
+13714cd1	Ton de la voix
+512e00fe	Traduire uniquement l'audio
+5116f358	Vérificateur de contenu pour adultes
+1f453257	Plusieurs scènes
+3e63c6ef	Vidéo d'arrière-plan
+8f1a776e	Vidéos de référence
+30a24d1d	Audio de référence
+682cdcc4	Audios de référence
+443730b6	Dernière image
+6d970c12	La clé de ce fournisseur commence par « {0} ». La valeur saisie semble être une autre donnée (comme l'ID de la clé) : copiez la clé complète, qui n'est affichée qu'à sa création ou à son renouvellement.
+bf012c02	Chargement des options

@@ -4032,3 +4032,161 @@ d1b1bfb2	Sincronizza le labbra con un audio
 9f17df95	Versione rapida: genera brevi brani musicali in poco tempo.
 8edf7690	Versione turbo della voce HeyGen: genera più velocemente, per testi lunghi o molte richieste.
 4027f22d	Versione turbo gratuita della voce HeyGen: solo le prime 3 generazioni di ogni account sono gratuite; poi serve una delle versioni a pagamento.
+795bf99d	Adatta le labbra a un nuovo audio
+ee87d9f0	Ingrandisci
+70213ead	Anima immagine
+49ba5d18	Crea
+840ecd5f	Crea un video con avatar parlante
+2ba3129f	Da un'immagine o da un video
+8608633e	Modifica o estendi un video
+3a6817d0	Modifica un'immagine che hai
+2e603bc1	Effetti sonori
+abc45888	Isola voce
+ff176152	Sottotitoli dall'audio
+4dcb9f4a	Più risoluzione e nitidezza
+b1494f00	Rifai una registrazione con un'altra voce
+65dc6528	Separa la voce e riduci il rumore
+9eb83364	Sincronizza labbra
+b9f8d801	Suoni da una descrizione
+c604b3ee	Traduci e doppia
+c1933aeb	Trascrivi parlato
+eec7aafd	Trasforma
+5a931d15	Trasforma immagine
+95151c33	Trasforma un'immagine in video
+b62b2bfe	Trasforma video
+0bc533de	Colonna sonora da una descrizione
+6a208db4	Cambia voce
+7b74e1bf	Un avatar che legge il tuo testo
+1f7235d0	Un video in un'altra lingua
+c277c1f4	Video con avatar
+1e0457ef	Pianificatore
+3e7cd49c	Attiva la ricerca di immagini
+c02138da	Attiva la ricerca sul web
+87e41791	Attiva l'espansione del prompt
+41ea3799	Attiva il miglioramento del parlato
+5f1e5ab4	Attiva il ragionamento
+7e8487ae	Attiva il controllo di sicurezza
+ca8e826d	Avatar
+89987bf1	Ricerca di immagini
+8f843bf1	Ricerca sul web
+d1948a02	Candidati per il reranking
+e1848534	Codec
+3726a59d	Complessità
+e6985d19	Compressione dell'output
+c4a756f1	Correzione automatica
+72c7ee23	Creatività
+8932a0ad	Codice della lingua
+bea2adcf	Disattiva la traccia musicale
+46332f9d	Descrizione
+3ab1aa57	Dettaglio creativo
+1c8ca638	Durata del brano (ms)
+5c2898ae	Durata in secondi
+1a75b181	Emozione
+589350de	URL dell'immagine
+552d0f3c	URL dell'immagine di riferimento
+a3c648cf	URL dell'immagine finale
+0e350f76	URL dell'immagine iniziale
+4f9b925f	URL della maschera
+bf16710b	URL del primo fotogramma
+0e43605a	URL del video
+7b30b416	URL dell'audio
+a9861885	URL dell'ultimo fotogramma
+e01c963d	URL delle immagini
+039f90fb	URL delle immagini di riferimento
+4d7f8710	URL delle immagini intermedie
+ea092930	URL di input
+a648be1e	URL dei video di riferimento
+5923f58d	URL degli audio di riferimento
+9b6ff3e5	Scala di guida
+eb43b048	Scala di guida (CFG)
+aeea7822	Scala del rumore
+e1a84ad2	Impegno di ragionamento
+58d23d1e	Stabilità
+a21a4b94	Estendi il prompt
+e4afd4db	Gamma dinamica
+ba09240f	Fattore di ingrandimento
+cf418b68	Filtro di sicurezza
+6dcaeda2	Formato di output
+2ffcd0e2	Forza strumentale
+9d012727	Frattalità
+e9b9b858	Grounding
+6134fe3a	Genera più clip
+99e2ab81	Granularità dei timestamp
+6cd00f9d	Lingua di input
+ea281a59	Lingua di output
+fad2eeb2	Immagine con annotazioni
+c23d327d	Immagine della maschera
+625a79da	Immagine di sfondo
+af9cbe19	Immagine di origine
+c46434c4	Immagine finale
+96ffcdcb	Immagini di input
+3dd878b7	Immagini di riferimento
+20d64245	Immagini dei fotogrammi
+0e664821	Influenza del prompt
+05082dc1	Strumentale
+5315b513	Istruzione di sistema
+3024809d	Mantieni l'audio originale
+a6988663	Filigrana
+292da87a	Contrassegna gli eventi audio
+cbd52d94	Miglioramento del prompt
+27405e33	Modalità del bitrate
+599242f5	Modalità di upscaling
+688edbe5	Modalità di espansione del prompt
+4b51e616	Modalità di miglioramento del prompt
+c40a1a6e	Modalità di ottimizzazione del prompt
+b25a14f2	Motore
+eab77696	Movimento della camera
+b1cc90c6	Maschera di output
+391ae6e2	Massimo di token
+7d5668aa	Massimo di token in output
+5f327b92	Normalizza il testo
+74a2dea7	Normalizzazione dell'inglese
+7984b6ff	Livello di ragionamento
+53ab88af	Numero di speaker
+57b52901	Numero di immagini
+1b5c05cf	Numero di passi
+40e49271	Operazione
+aea71c0a	Ottimizzato per
+c5f42b44	Passi
+59e8b091	Passi di inferenza
+bb99e612	Prevedi i segmenti
+5c391238	Prompt
+f5295b1a	Prompt di sistema
+14fa9262	Prompt magico
+a49cd01f	Prompt negativo
+9caa7615	Prompt positivo
+7afdaf11	Proporzioni dell'immagine
+92f39a85	Fotogramma finale
+f3c4f61c	Fotogramma iniziale
+c51403a4	Qualità
+e5f247d0	Rifinisci il primo piano
+26aa8040	Rafforzamento della somiglianza
+8e1f49db	Area di modifica
+6a029147	Rimuovi il rumore di fondo
+f15bb703	Ripeti in loop
+d0d3213f	Risoluzione di destinazione
+8d741360	Risoluzione dell'operazione
+25b68cfb	Sceneggiatura
+6055274f	Somiglianza
+479a2545	Seed
+43c80143	Separa gli speaker
+8ddf8bfb	Similarità
+a11f1b87	Suono
+a0f63a63	Solo la maschera
+401c3da1	Dimensione dell'immagine
+5cbab8ee	Attività
+3b9394d4	Tipo di guida
+6c200c32	Tipo di ragionamento
+f855734e	Tipo di attività di riferimento
+e23e73e4	Tolleranza di sicurezza
+13714cd1	Tono della voce
+512e00fe	Traduci solo l'audio
+5116f358	Controllo dei contenuti per adulti
+1f453257	Più scene
+3e63c6ef	Video di sfondo
+8f1a776e	Video di riferimento
+30a24d1d	Audio di riferimento
+682cdcc4	Audio di riferimento
+443730b6	Ultima immagine
+6d970c12	La chiave di questo provider inizia con "{0}". Il valore inserito sembra un altro dato (come l'ID della chiave): copia la chiave completa, che viene mostrata solo quando viene creata o rinnovata.
+bf012c02	Caricamento delle opzioni

@@ -3492,3 +3492,161 @@ d1b1bfb2	Sincronizar los labios con un audio
 9f17df95	Versión rápida: genera fragmentos cortos de música en poco tiempo.
 8edf7690	Versión turbo de la voz de HeyGen: genera más deprisa, para textos largos o muchas peticiones.
 4027f22d	Versión turbo gratuita de la voz de HeyGen: solo las 3 primeras generaciones de cada cuenta son gratis; después exige una de las versiones de pago.
+795bf99d	Ajustar la boca a un nuevo audio
+ee87d9f0	Ampliar
+70213ead	Animar imagen
+49ba5d18	Crear
+840ecd5f	Crear un video con avatar parlante
+2ba3129f	A partir de una imagen o un video
+8608633e	Editar o extender un video
+3a6817d0	Editar una imagen que tienes
+2e603bc1	Efectos de sonido
+abc45888	Aislar voz
+ff176152	Subtítulos a partir del audio
+4dcb9f4a	Más resolución y nitidez
+b1494f00	Rehacer una grabación con otra voz
+65dc6528	Separar la voz y reducir el ruido
+9eb83364	Sincronizar labios
+b9f8d801	Sonidos a partir de una descripción
+c604b3ee	Traducir y doblar
+c1933aeb	Transcribir voz
+eec7aafd	Transformar
+5a931d15	Transformar imagen
+95151c33	Convertir una imagen en video
+b62b2bfe	Transformar video
+0bc533de	Pista musical a partir de una descripción
+6a208db4	Cambiar la voz
+7b74e1bf	Un avatar que dice tu texto
+1f7235d0	Un video en otro idioma
+c277c1f4	Video con avatar
+1e0457ef	Planificador
+3e7cd49c	Activar la búsqueda de imágenes
+c02138da	Activar la búsqueda web
+87e41791	Activar la expansión del prompt
+41ea3799	Activar la mejora de la voz
+5f1e5ab4	Activar el razonamiento
+7e8487ae	Activar el verificador de seguridad
+ca8e826d	Avatar
+89987bf1	Búsqueda de imágenes
+8f843bf1	Búsqueda web
+d1948a02	Candidatos para reclasificación
+e1848534	Códec
+3726a59d	Complejidad
+e6985d19	Compresión de la salida
+c4a756f1	Corrección automática
+72c7ee23	Creatividad
+8932a0ad	Código del idioma
+bea2adcf	Desactivar la pista musical
+46332f9d	Descripción
+3ab1aa57	Detalle creativo
+1c8ca638	Duración de la música (ms)
+5c2898ae	Duración en segundos
+1a75b181	Emoción
+589350de	URL de la imagen
+552d0f3c	URL de la imagen de referencia
+a3c648cf	URL de la imagen final
+0e350f76	URL de la imagen inicial
+4f9b925f	URL de la máscara
+bf16710b	URL del primer fotograma
+0e43605a	URL del vídeo
+7b30b416	URL del audio
+a9861885	URL del último fotograma
+e01c963d	URL de las imágenes
+039f90fb	URL de las imágenes de referencia
+4d7f8710	URL de las imágenes intermedias
+ea092930	URL de entrada
+a648be1e	URL de los vídeos de referencia
+5923f58d	URL de los audios de referencia
+9b6ff3e5	Escala de guía
+eb43b048	Escala de guía (CFG)
+aeea7822	Escala de ruido
+e1a84ad2	Esfuerzo de razonamiento
+58d23d1e	Estabilidad
+a21a4b94	Ampliar el prompt
+e4afd4db	Rango dinámico
+ba09240f	Factor de ampliación
+cf418b68	Filtro de seguridad
+6dcaeda2	Formato de salida
+2ffcd0e2	Forzar instrumental
+9d012727	Fractalidad
+e9b9b858	Fundamentación
+6134fe3a	Generar varios clips
+99e2ab81	Granularidad de los tiempos
+6cd00f9d	Idioma de entrada
+ea281a59	Idioma de salida
+fad2eeb2	Imagen con marcas
+c23d327d	Imagen de la máscara
+625a79da	Imagen de fondo
+af9cbe19	Imagen de origen
+c46434c4	Imagen final
+96ffcdcb	Imágenes de entrada
+3dd878b7	Imágenes de referencia
+20d64245	Imágenes de los fotogramas
+0e664821	Influencia del prompt
+05082dc1	Instrumental
+5315b513	Instrucción del sistema
+3024809d	Mantener el sonido original
+a6988663	Marca de agua
+292da87a	Marcar eventos de audio
+cbd52d94	Mejora del prompt
+27405e33	Modo de tasa de bits
+599242f5	Modo de ampliación
+688edbe5	Modo de expansión del prompt
+4b51e616	Modo de mejora del prompt
+c40a1a6e	Modo de optimización del prompt
+b25a14f2	Motor
+eab77696	Movimiento de cámara
+b1cc90c6	Máscara de salida
+391ae6e2	Máximo de tokens
+7d5668aa	Máximo de tokens de salida
+5f327b92	Normalizar el texto
+74a2dea7	Normalización del inglés
+7984b6ff	Nivel de razonamiento
+53ab88af	Número de hablantes
+57b52901	Número de imágenes
+1b5c05cf	Número de pasos
+40e49271	Operación
+aea71c0a	Optimizado para
+c5f42b44	Pasos
+59e8b091	Pasos de inferencia
+bb99e612	Predecir fragmentos
+5c391238	Prompt
+f5295b1a	Prompt del sistema
+14fa9262	Prompt mágico
+a49cd01f	Prompt negativo
+9caa7615	Prompt positivo
+7afdaf11	Relación de aspecto de la imagen
+92f39a85	Fotograma final
+f3c4f61c	Fotograma inicial
+c51403a4	Calidad
+e5f247d0	Refinar el primer plano
+26aa8040	Refuerzo de similitud
+8e1f49db	Región de edición
+6a029147	Eliminar el ruido de fondo
+f15bb703	Repetir en bucle
+d0d3213f	Resolución de destino
+8d741360	Resolución de operación
+25b68cfb	Guion
+6055274f	Parecido
+479a2545	Semilla
+43c80143	Separar los hablantes
+8ddf8bfb	Similitud
+a11f1b87	Sonido
+a0f63a63	Solo la máscara
+401c3da1	Tamaño de la imagen
+5cbab8ee	Tarea
+3b9394d4	Tipo de guía
+6c200c32	Tipo de razonamiento
+f855734e	Tipo de tarea de referencia
+e23e73e4	Tolerancia de seguridad
+13714cd1	Tono de voz
+512e00fe	Traducir solo el audio
+5116f358	Verificador de contenido para adultos
+1f453257	Varias escenas
+3e63c6ef	Vídeo de fondo
+8f1a776e	Vídeos de referencia
+30a24d1d	Audio de referencia
+682cdcc4	Audios de referencia
+443730b6	Última imagen
+6d970c12	La clave de este proveedor empieza por "{0}". El valor escrito parece ser otro dato (como el ID de la clave): copie la clave completa, que solo se muestra cuando se crea o se renueva.
+bf012c02	Cargando las opciones
