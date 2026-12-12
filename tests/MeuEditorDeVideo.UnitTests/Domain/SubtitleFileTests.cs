@@ -337,4 +337,59 @@ public class SubtitleFileTests
             if (File.Exists(path)) File.Delete(path);
         }
     }
+
+    private const string BasicAss =
+        "[Script Info]\nTitle: Teste\n\n[V4+ Styles]\nFormat: Name, Fontname\nStyle: Default,Arial\n\n" +
+        "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" +
+        "Dialogue: 0,0:00:01.50,0:00:03.00,Default,,0,0,0,,{\\an8}Primeira, com vírgula\\NSegunda linha\n" +
+        "Comment: 0,0:00:03.00,0:00:04.00,Default,,0,0,0,,ignorada\n" +
+        "Dialogue: 0,0:01:00.00,0:01:02.25,Default,,0,0,0,,{\\i1}Terceira{\\i0}\n";
+
+    [Fact]
+    public void ASS_le_tempo_e_texto_ignorando_estilo_efeitos_e_comentarios()
+    {
+        var cues = SubtitleFile.Parse(BasicAss, SubtitleFormat.Ass);
+
+        Assert.Equal(2, cues.Count);
+        Assert.Equal(1500, ToMs(cues[0].Start));
+        Assert.Equal(3000, ToMs(cues[0].End));
+        Assert.Equal("Primeira, com vírgula\nSegunda linha", cues[0].Text);
+        Assert.Equal(60_000, ToMs(cues[1].Start));
+        Assert.Equal("Terceira", cues[1].Text);
+    }
+
+    [Fact]
+    public void ASS_sem_a_secao_Events_e_recusado_e_a_extensao_ass_e_ssa_e_reconhecida()
+    {
+        Assert.Throws<SubtitleParseException>(() => SubtitleFile.Parse("[Script Info]\nTitle: x\n", SubtitleFormat.Ass));
+        Assert.Equal(SubtitleFormat.Ass, SubtitleFile.FormatFromExtension("a.ASS"));
+        Assert.Equal(SubtitleFormat.Ass, SubtitleFile.FormatFromExtension("a.ssa"));
+    }
+
+    [Fact]
+    public void ASS_escrito_volta_igual_ao_ser_lido_e_chaves_do_texto_nao_viram_efeitos()
+    {
+        var original = new[] { new SubtitleCue(Ms(1230), Ms(4560), "Olá {mundo}\nSegunda"), new SubtitleCue(Ms(3_600_000), Ms(3_601_000), "Fim") };
+        var text = SubtitleFile.Write(original, SubtitleFormat.Ass);
+        Assert.Contains("[Events]", text);
+        var back = SubtitleFile.Parse(text, SubtitleFormat.Ass);
+
+        Assert.Equal(2, back.Count);
+        Assert.Equal(1230, ToMs(back[0].Start));
+        Assert.Equal(4560, ToMs(back[0].End));
+        Assert.Equal("Olá (mundo)\nSegunda", back[0].Text);
+        Assert.Equal(3_600_000, ToMs(back[1].Start));
+    }
+
+    [Fact]
+    public void Load_reconhece_ASS_pelo_cabecalho_quando_a_extensao_nao_diz()
+    {
+        var path = Path.Combine(Path.GetTempPath(), "legenda-" + Guid.NewGuid().ToString("N")[..8] + ".txt");
+        try
+        {
+            File.WriteAllText(path, BasicAss, new UTF8Encoding(false));
+            Assert.Equal(2, SubtitleFile.Load(path).Count);
+        }
+        finally { File.Delete(path); }
+    }
 }

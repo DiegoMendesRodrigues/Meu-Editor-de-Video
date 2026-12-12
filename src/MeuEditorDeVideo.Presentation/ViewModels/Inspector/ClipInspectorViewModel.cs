@@ -117,6 +117,64 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
         new(BlendMode.Darken, "Escurecer"), new(BlendMode.Lighten, "Clarear"), new(BlendMode.Difference, "Diferença"),
     ];
 
+    // ---------------------------------------------------------------- Track Matte
+
+    /// <summary>Como a fonte fosca decide o que aparece.</summary>
+    public IReadOnlyList<Option<TrackMatteMode>> MatteModes { get; } =
+        [new(TrackMatteMode.Alpha, "Alpha Matte"), new(TrackMatteMode.Luma, "Luma Matte")];
+
+    /// <summary>Trilhas que podem servir de fonte fosca ao clipe (visuais, exceto a dele).</summary>
+    public ObservableCollection<Option<Guid>> MatteTracks { get; } = [];
+
+    public bool HasMatteTracks => MatteTracks.Count > 0;
+
+    /// <summary>Sem nenhuma outra trilha com clipe, o recurso não tem o que usar como máscara: a tela explica como começar.</summary>
+    public bool NeedsMatteSource => !HasMatteTracks;
+
+    [ObservableProperty]
+    public partial bool MatteEnabled { get; set; }
+
+    [ObservableProperty]
+    public partial Option<Guid>? SelectedMatteTrack { get; set; }
+
+    [ObservableProperty]
+    public partial Option<TrackMatteMode>? SelectedMatteMode { get; set; }
+
+    [ObservableProperty]
+    public partial bool MatteInvert { get; set; }
+
+    partial void OnMatteEnabledChanged(bool value) => ApplyMatte();
+
+    partial void OnSelectedMatteTrackChanged(Option<Guid>? value) => ApplyMatte();
+
+    partial void OnSelectedMatteModeChanged(Option<TrackMatteMode>? value) => ApplyMatte();
+
+    partial void OnMatteInvertChanged(bool value) => ApplyMatte();
+
+    private void ApplyMatte()
+    {
+        if (_updating) return;
+        TrackMatte? matte = null;
+        if (MatteEnabled && (SelectedMatteTrack ?? MatteTracks.FirstOrDefault()) is { } source)
+            matte = new TrackMatte { SourceTrackId = source.Value, Mode = (SelectedMatteMode ?? MatteModes[0]).Value, Invert = MatteInvert };
+        UpdateClip(c => c with { Matte = matte }, matte is null ? "Desativar o Track Matte" : "Track Matte");
+    }
+
+    private void RefreshMatte(Track track, Clip clip)
+    {
+        MatteTracks.Clear();
+        if (Timeline.Sequence is { } seq)
+            foreach (var t in seq.Tracks.Where(t => t.IsVisual && t.Id != track.Id && (t.Clips.Count > 0 || t.Id == clip.Matte?.SourceTrackId)))
+                MatteTracks.Add(new Option<Guid>(t.Id, t.Name));
+        OnPropertyChanged(nameof(HasMatteTracks));
+        OnPropertyChanged(nameof(NeedsMatteSource));
+        var matte = clip.Matte is { } m && MatteTracks.Any(o => o.Value == m.SourceTrackId) ? m : null;
+        MatteEnabled = matte is not null;
+        SelectedMatteTrack = matte is not null ? MatteTracks.First(o => o.Value == matte.SourceTrackId) : MatteTracks.FirstOrDefault();
+        SelectedMatteMode = MatteModes.First(o => o.Value == (matte?.Mode ?? TrackMatteMode.Alpha));
+        MatteInvert = matte?.Invert ?? false;
+    }
+
     public IReadOnlyList<Option<double>> SpeedPresets { get; } =
     [
         new(0.25, "0,25× (câmera lenta)"), new(0.5, "0,5× (câmera lenta)"), new(0.75, "0,75×"), new(1, "1× (normal)"),
@@ -331,6 +389,7 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
             FlipHorizontal = clip.Transform.FlipHorizontal;
             FlipVertical = clip.Transform.FlipVertical;
             SelectedBlendMode = BlendModes.First(b => b.Value == clip.BlendMode);
+            RefreshMatte(track, clip);
             SelectedSpeed = SpeedPresets.FirstOrDefault(s => Math.Abs(s.Value - clip.Speed.Value) < 1e-6);
             SpeedText = clip.Speed.Value.ToString("0.##", Pt) + "×";
             FrameBlending = clip.FrameBlending;

@@ -7,7 +7,7 @@ using MeuEditorDeVideo.Domain.Time;
 namespace MeuEditorDeVideo.Core.Subtitles;
 
 /// <summary>Formatos de legenda suportados.</summary>
-public enum SubtitleFormat { Srt, Vtt }
+public enum SubtitleFormat { Srt, Vtt, Ass }
 
 /// <summary>Uma legenda: intervalo na linha do tempo e texto (linhas separadas por '\n').</summary>
 public sealed record SubtitleCue(MediaTime Start, MediaTime End, string Text);
@@ -15,7 +15,7 @@ public sealed record SubtitleCue(MediaTime Start, MediaTime End, string Text);
 /// <summary>Erro de leitura de um arquivo de legenda.</summary>
 public sealed class SubtitleParseException(string message) : Exception(message);
 
-/// <summary>Leitura e escrita de legendas SRT e WebVTT, sem dependência de interface gráfica.</summary>
+/// <summary>Leitura e escrita de legendas SRT, WebVTT e ASS/SSA (SubStation Alpha), sem dependência de interface gráfica.</summary>
 public static class SubtitleFile
 {
     private const long TicksPerMillisecond = MediaTime.TicksPerSecond / 1000;
@@ -39,6 +39,7 @@ public static class SubtitleFile
         var extension = Path.GetExtension(path);
         if (extension.Equals(".srt", StringComparison.OrdinalIgnoreCase)) return SubtitleFormat.Srt;
         if (extension.Equals(".vtt", StringComparison.OrdinalIgnoreCase)) return SubtitleFormat.Vtt;
+        if (extension.Equals(".ass", StringComparison.OrdinalIgnoreCase) || extension.Equals(".ssa", StringComparison.OrdinalIgnoreCase)) return SubtitleFormat.Ass;
         return null;
     }
 
@@ -47,6 +48,9 @@ public static class SubtitleFile
     {
         ArgumentNullException.ThrowIfNull(content);
         var text = Normalize(content);
+
+        if (format == SubtitleFormat.Ass)
+            return AssFormat.Parse(text) ?? throw new SubtitleParseException("Arquivo ASS inválido: falta a seção [Events].");
 
         if (format == SubtitleFormat.Vtt)
         {
@@ -86,7 +90,8 @@ public static class SubtitleFile
         ArgumentNullException.ThrowIfNull(path);
         var content = Decode(File.ReadAllBytes(path));
         var format = FormatFromExtension(path)
-            ?? (Normalize(content).TrimStart().StartsWith("WEBVTT", StringComparison.Ordinal) ? SubtitleFormat.Vtt : SubtitleFormat.Srt);
+            ?? (Normalize(content).TrimStart().StartsWith("WEBVTT", StringComparison.Ordinal) ? SubtitleFormat.Vtt
+                : AssFormat.LooksLikeAss(Normalize(content)) ? SubtitleFormat.Ass : SubtitleFormat.Srt);
         return Parse(content, format);
     }
 
@@ -95,6 +100,7 @@ public static class SubtitleFile
     {
         ArgumentNullException.ThrowIfNull(cues);
         var sb = new StringBuilder();
+        if (format == SubtitleFormat.Ass) return AssFormat.Write(cues);
         if (format == SubtitleFormat.Vtt) sb.Append("WEBVTT\n\n");
 
         var index = 0;
@@ -130,7 +136,7 @@ public static class SubtitleFile
     {
         ArgumentNullException.ThrowIfNull(path);
         var text = Write(cues, format);
-        if (format == SubtitleFormat.Srt) text = text.Replace("\n", "\r\n", StringComparison.Ordinal);
+        if (format is SubtitleFormat.Srt or SubtitleFormat.Ass) text = text.Replace("\n", "\r\n", StringComparison.Ordinal);
         File.WriteAllText(path, text, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
     }
 

@@ -1384,7 +1384,6 @@ b387f469	Video düzeni
 61154f2a	Altyazı
 8a86d43f	Altyazı izinde, karenin altında koyu bir kutuyla altyazı.
 4c7d57aa	Altyazılar
-626f3120	Altyazılar (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 0e873426	Altyazılar (YZ) · 
 961d7e4e	Altyazılar (YZ) · {0}
 b18667ee	Otomatik altyazılar
@@ -2554,7 +2553,6 @@ b2d4d83b	Yumuşak (giriş ve çıkış)
 dac230c4	Kenarı yumuşat
 3d407cd9	Kenarları yumuşat
 d5515f4f	Kareler arası yumuşatma
-495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 8c02a511	SubRip (.srt)
 57e96679	Alttan yukarı çık
 5224efb1	Maskeyi yukarı taşı
@@ -4201,3 +4199,22 @@ b0b9fe24	Kılavuz
 78fe9e60	YZ modeli filtresi
 9f8cb651	Ne yapmak istiyorsunuz
 063cb6d8	Etkin hiçbir model bu seçeneğe uymuyor. Başka bir seçenek belirleyin veya başka bir sağlayıcının anahtarını ekleyin.
+b2b187a3	Altyazılar (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+9041fec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass
+71ef5168	Geçersiz ASS dosyası: [Events] bölümü eksik.
+2d93770f	Manyetik zaman çizelgesini aç
+382d56c3	Manyetik zaman çizelgesi: klipler boşluk veya çakışma olmadan birbirine kenetlenir
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Matte nasıl birleştirir
+31cab861	Birleştirme yöntemi
+4020b9f2	Track Matte'i kapat
+768e536f	Matte'i ters çevir
+af9bfece	Matte'in kaplamadığı yerde klibi gösterir.
+b9257b96	İz seç
+1dfc308d	Matte kaynak izi
+88152dd0	Bu klip için başka bir izi maske olarak kullanır: metin dolguları, logo açılışları, luma geçişleri ve katmanlı efektler.
+bd79c4cd	Başka bir izi matte olarak kullan (Track Matte)
+e0634fc5	Track Matte'i kullanmak için başka bir klibi (metin, logo veya video) farklı bir ize koyun: bu klip, bu klibin maskesi olur. Özellik, maskelenecek klibe uygulanır, maske klibine değil.

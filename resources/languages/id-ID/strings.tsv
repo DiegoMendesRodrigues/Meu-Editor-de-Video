@@ -1384,7 +1384,6 @@ b387f469	Tata letak video
 61154f2a	Subtitel
 8a86d43f	Subtitel di trek subtitel, dengan kotak gelap di bagian bawah bingkai.
 4c7d57aa	Subtitel
-626f3120	Subtitel (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 0e873426	Subtitel (AI) · 
 961d7e4e	Subtitel (AI) · {0}
 b18667ee	Subtitel otomatis
@@ -2554,7 +2553,6 @@ b2d4d83b	Lembut (masuk dan keluar)
 dac230c4	Haluskan tepi
 3d407cd9	Haluskan tepi
 d5515f4f	Penghalusan antar bingkai
-495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 8c02a511	SubRip (.srt)
 57e96679	Naik dari bawah
 5224efb1	Naikkan masker
@@ -4201,3 +4199,22 @@ b0b9fe24	Panduan
 78fe9e60	Filter model AI
 9f8cb651	Apa yang ingin Anda lakukan
 063cb6d8	Tidak ada model yang diaktifkan yang cocok dengan opsi ini. Pilih opsi lain atau tambahkan kunci penyedia lain.
+b2b187a3	Subtitel (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+9041fec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass
+71ef5168	Berkas ASS tidak valid: bagian [Events] tidak ada.
+2d93770f	Aktifkan lini masa magnetis
+382d56c3	Lini masa magnetis: klip menyatu tanpa celah atau tumpang tindih
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Cara matte menyusun
+31cab861	Susun menggunakan
+4020b9f2	Nonaktifkan Track Matte
+768e536f	Balikkan matte
+af9bfece	Menampilkan klip di tempat matte tidak menutupi.
+b9257b96	Pilih trek
+1dfc308d	Trek sumber matte
+88152dd0	Menggunakan trek lain sebagai masker klip ini: isian teks, pengungkapan logo, transisi luma, dan efek berlapis.
+bd79c4cd	Gunakan trek lain sebagai matte (Track Matte)
+e0634fc5	Untuk memakai Track Matte, letakkan klip lain (teks, logo, atau video) di trek yang berbeda: klip itu menjadi masker untuk klip ini. Fitur ini diterapkan pada klip yang akan dimasker, bukan pada klip masker.

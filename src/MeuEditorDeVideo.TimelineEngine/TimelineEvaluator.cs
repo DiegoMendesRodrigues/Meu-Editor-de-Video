@@ -15,6 +15,9 @@ public readonly record struct TransitionMask(TransitionKind Kind, double Progres
 /// </summary>
 public sealed record TextLayer(string Text, int VisibleCharacters, TextFormat Format, double? Roll = null);
 
+/// <summary>Fonte fosca de uma camada no instante: a camada da trilha-fonte (nula quando não há clipe dela agora, o que equivale a uma máscara vazia), o modo e a inversão.</summary>
+public sealed record LayerMatte(VisualLayer? Source, TrackMatteMode Mode, bool Invert);
+
 /// <summary>Camada visual de um quadro: mídia (ou texto), instante de origem, transformação, opacidade e efeitos ativos.</summary>
 public sealed record VisualLayer(
     Guid ClipId,
@@ -33,6 +36,9 @@ public sealed record VisualLayer(
     public double BlendWeight { get; init; }
 
     public TransitionMask? Mask { get; init; }
+
+    /// <summary>Track Matte: a camada só aparece onde a fonte fosca cobre (ou onde não cobre, se invertido).</summary>
+    public LayerMatte? Matte { get; init; }
 
     /// <summary>Camada de texto gerado (sem mídia).</summary>
     public TextLayer? Text { get; init; }
@@ -111,9 +117,12 @@ public static class TimelineEvaluator
         var width = project.Settings.Width;
         var height = project.Settings.Height;
         var layers = new List<VisualLayer>();
+        var matteSources = MatteSourceTracks(sequence, t);
         foreach (var track in CompositionOrder(sequence))
         {
             if (track.IsHidden || (!includeSubtitles && track.Kind == TrackKind.Subtitle)) continue;
+            // A trilha usada como fonte fosca só aparece através da máscara.
+            if (matteSources.Contains(track.Id)) continue;
 
             if (ActiveTransition(track, t) is { } active)
             {
@@ -123,9 +132,30 @@ public static class TimelineEvaluator
             }
 
             if (ClipAt(track, t) is { } clip && Layer(project, track, clip, t, sequence) is { } layer)
-                layers.Add(layer);
+                layers.Add(WithMatte(project, sequence, clip, layer, t));
         }
         return new CompositionGraph(t, width, height, layers);
+    }
+
+    /// <summary>Trilhas que servem de fonte fosca a algum clipe ativo no instante (e que existem e são visuais).</summary>
+    private static HashSet<Guid> MatteSourceTracks(Sequence sequence, MediaTime t)
+    {
+        var result = new HashSet<Guid>();
+        foreach (var track in sequence.Tracks)
+        {
+            if (track.IsHidden || ClipAt(track, t) is not { Matte: { } matte, Enabled: true }) continue;
+            if (matte.SourceTrackId != track.Id && sequence.Tracks.Find(x => x.Id == matte.SourceTrackId) is { IsVisual: true }) result.Add(matte.SourceTrackId);
+        }
+        return result;
+    }
+
+    /// <summary>Anexa a fonte fosca (a camada da trilha-fonte, sem a máscara dela própria) à camada do clipe que a usa.</summary>
+    private static VisualLayer WithMatte(Project project, Sequence sequence, Clip clip, VisualLayer layer, MediaTime t)
+    {
+        if (clip.Matte is not { } matte || sequence.Tracks.Find(x => x.Id == matte.SourceTrackId) is not { IsVisual: true } source || source.Id == layer.TrackId)
+            return layer;
+        var sourceLayer = ClipAt(source, t) is { } sourceClip ? Layer(project, source, sourceClip, t, sequence) : null;
+        return layer with { Matte = new LayerMatte(sourceLayer, matte.Mode, matte.Invert) };
     }
 
     /// <summary>Transição cuja janela (centrada no corte, ou a partir do início numa entrada) contém o instante, com o progresso 0…1.</summary>

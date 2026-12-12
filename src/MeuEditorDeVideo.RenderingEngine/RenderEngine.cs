@@ -207,13 +207,13 @@ public sealed class RenderEngine(
             warnings?.Add("Não há legendas na sequência; o arquivo de legendas não foi criado.");
             return written;
         }
-        var format = settings.SubtitleFile == SubtitleFileExport.Vtt ? SubtitleFormat.Vtt : SubtitleFormat.Srt;
+        var format = settings.SubtitleFile switch { SubtitleFileExport.Vtt => SubtitleFormat.Vtt, SubtitleFileExport.Ass => SubtitleFormat.Ass, _ => SubtitleFormat.Srt };
         foreach (var (output, start, end) in parts)
         {
             var cues = entries.Where(e => e.End > start && e.Start < end)
                 .Select(e => new SubtitleCue(MediaTime.Max(e.Start, start) - start, MediaTime.Min(e.End, end) - start, e.Text))
                 .ToList();
-            var path = Path.ChangeExtension(output, format == SubtitleFormat.Vtt ? ".vtt" : ".srt");
+            var path = Path.ChangeExtension(output, format switch { SubtitleFormat.Vtt => ".vtt", SubtitleFormat.Ass => ".ass", _ => ".srt" });
             try
             {
                 SubtitleFile.Save(path, cues, format);

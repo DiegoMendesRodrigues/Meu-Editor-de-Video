@@ -1384,7 +1384,6 @@ b387f469	Layout ng video
 61154f2a	Subtitle
 8a86d43f	Subtitle sa subtitle track, na may madilim na kahon sa ibaba ng frame.
 4c7d57aa	Mga subtitle
-626f3120	Mga subtitle (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 0e873426	Mga subtitle (AI) · 
 961d7e4e	Mga subtitle (AI) · {0}
 b18667ee	Awtomatikong subtitle
@@ -2554,7 +2553,6 @@ b2d4d83b	Smooth (ease in at ease out)
 dac230c4	Palambutin ang gilid
 3d407cd9	Palambutin ang mga gilid
 d5515f4f	Frame-to-frame smoothing
-495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 8c02a511	SubRip (.srt)
 57e96679	Umakyat mula sa ibaba
 5224efb1	Itaas ang mask
@@ -4201,3 +4199,22 @@ b0b9fe24	Manwal
 78fe9e60	Filter ng mga modelo ng AI
 9f8cb651	Ano ang gusto mong gawin
 063cb6d8	Walang naka-enable na modelo na bagay sa opsyong ito. Pumili ng iba o idagdag ang susi ng ibang provider.
+b2b187a3	Mga subtitle (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+9041fec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass
+71ef5168	Di-wastong ASS file: nawawala ang seksyong [Events].
+2d93770f	I-on ang magnetikong timeline
+382d56c3	Magnetikong timeline: nagdidikit ang mga clip, walang puwang o overlap
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Paano nagko-composite ang matte
+31cab861	I-composite gamit ang
+4020b9f2	I-off ang Track Matte
+768e536f	Baligtarin ang matte
+af9bfece	Ipinapakita ang clip kung saan hindi sakop ng matte.
+b9257b96	Pumili ng track
+1dfc308d	Track ng matte
+88152dd0	Gumagamit ng ibang track bilang mask ng clip na ito: mga punô ng teksto, paglalantad ng logo, luma transition at layered na epekto.
+bd79c4cd	Gumamit ng ibang track bilang matte (Track Matte)
+e0634fc5	Para magamit ang Track Matte, maglagay ng ibang clip (teksto, logo o video) sa ibang track: ito ang magsisilbing mask ng clip na ito. Inilalapat ang feature sa clip na imamask, hindi sa mask clip.

@@ -784,7 +784,6 @@
 623e74ba	Keine Hardware-Videodekodierung: Verwenden Sie Proxys für hochauflösende Videos.
 623f2504	Wählen Sie einen Audioclip (oder ein Video mit verknüpftem Audio) in der Zeitleiste.
 62609ef1	Zu folgendes Tracking
-626f3120	Untertitel (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 6295da7b	Ungültige LUT-Größe in Zeile {0}.
 62a2eccd	Qualität automatisch auf {0} reduziert: Der Computer kam bei der Wiedergabe nicht mit.
 62b10e70	GPU-Beschleunigung
@@ -3894,3 +3893,21 @@ b0b9fe24	Handbuch
 78fe9e60	Filter der KI-Modelle
 9f8cb651	Was möchten Sie tun
 063cb6d8	Kein aktiviertes Modell passt zu dieser Option. Wählen Sie eine andere oder hinterlegen Sie den Schlüssel eines anderen Anbieters.
+b2b187a3	Untertitel (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+71ef5168	Ungültige ASS-Datei: Der Abschnitt [Events] fehlt.
+2d93770f	Magnetische Zeitleiste aktivieren
+382d56c3	Magnetische Zeitleiste: Clips rasten aneinander ein, ohne Lücken und Überlappungen
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Wie die Matte komponiert
+31cab861	Zusammensetzen mit
+4020b9f2	Track Matte ausschalten
+768e536f	Matte umkehren
+af9bfece	Zeigt den Clip dort, wo die Matte nicht deckt.
+b9257b96	Spur wählen
+1dfc308d	Spur der Matte
+88152dd0	Verwendet eine andere Spur als Maske für diesen Clip: Textfüllungen, Logo-Reveals, Luma-Übergänge und mehrschichtige Effekte.
+bd79c4cd	Andere Spur als Matte verwenden (Track Matte)
+e0634fc5	Für Track Matte legen Sie einen weiteren Clip (Text, Logo oder Video) auf eine andere Spur: Er dient als Maske für diesen Clip. Die Funktion gilt für den maskierten Clip, nicht für den Masken-Clip.

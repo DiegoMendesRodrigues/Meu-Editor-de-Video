@@ -214,7 +214,7 @@ A linha do tempo é onde o vídeo é montado da esquerda para a direita. O **cur
 ![Barra de ferramentas da linha do tempo, com o ímã de alinhamento ligado.](imagens/pt-BR/ima.jpg)
 
 - **Ímã de alinhamento** (tecla N): quando ligado, o clipe "gruda" nas bordas de outros clipes e no cursor, o que facilita encaixar as partes sem deixar espaços. O botão fica na barra de ferramentas.
-- **Edição em cascata (ripple)**: quando ligada, mover ou aparar um clipe empurra os clipes seguintes, sem deixar buracos.
+- **Edição em cascata (ripple)**: quando ligada, mover ou aparar um clipe empurra os clipes seguintes, sem deixar buracos. A **linha do tempo magnética** (botão ao lado do ripple) vai além: depois de cada edição, os clipes das trilhas de vídeo e de imagem se encaixam um no outro, sem lacunas e sem sobreposições, na ordem de início; o primeiro clipe da trilha fica onde estava, o áudio ligado a um vídeo acompanha o deslocamento (se não colidir com outro clipe) e trilhas de áudio, texto, legendas, efeitos e trilhas bloqueadas não mudam. Ao ligar, o que já está na linha do tempo é encaixado de uma vez, e **Desfazer** volta ao estado anterior.
 
 ### Trilhas
 
@@ -316,7 +316,7 @@ Esta aba reúne as configurações de movimento e tempo do clipe:
 - **3D (perspectiva)**: giro X, giro Y e profundidade, para dar sensação de profundidade ao clipe. O botão **Virar cartão 3D** faz o clipe girar como um cartão. Não é um modelo 3D completo.
 - **Animações prontas**: efeitos de movimento prontos para aplicar, como entrar pela esquerda, aparecer com zoom, Ken Burns (zoom lento), pulsar, girar, balançar, quicar e surgir e sumir.
 - **Recorte**: corta as bordas do vídeo pela esquerda, pelo topo, pela direita e pela base. Os controles só escondem as bordas; o tamanho do projeto continua o mesmo. Para o vídeo realmente ficar com o tamanho recortado, clique em **Aplicar recorte ao vídeo**: o projeto passa a ter o tamanho da área recortada, em pixels do vídeo original (uma gravação 1920×1080 sem 25% da esquerda fica com 1440×1080), a área recortada preenche o quadro e a exportação sai com essas dimensões. Textos e outros clipes acompanham. O clipe não pode estar girado nem ter keyframes de posição ou escala. Ctrl+Z desfaz.
-- **Mistura**: modo de mistura com outras camadas, como Multiplicar, Tela, Sobrepor, Luz suave, Adicionar, Escurecer, Clarear e Diferença.
+- **Mistura**: modo de mistura com outras camadas, como Multiplicar, Tela, Sobrepor, Luz suave, Adicionar, Escurecer, Clarear e Diferença. Logo abaixo, **Track Matte** usa outra trilha como fonte fosca (máscara) do clipe, para preenchimentos de texto, revelações de logotipo, transições de luma e efeitos em camadas: escolha em **Selecionar trilha** a trilha que serve de máscara (vídeo, imagem, texto ou legenda) e em **Compor usando** o modo, **Alpha Matte** (aparece onde a trilha cobre, pela transparência) ou **Luma Matte** (aparece onde a trilha é clara; o escuro some); **Inverter** mostra o clipe onde a trilha não cobre. Enquanto um clipe usa a trilha como máscara, ela não aparece sozinha, e sem clipe da trilha-fonte no instante a máscara fica vazia.
 - **Fades**: **Entrada gradual** e **Saída gradual**, de 0 a 10 segundos, para o clipe surgir e desaparecer suavemente.
 - **Velocidade**: velocidades predefinidas ou outra velocidade. Abaixo de 1×, a opção **Câmera lenta suavizada** mistura quadros vizinhos para reduzir os saltos. **Reproduzir ao contrário** mostra o clipe do fim para o começo, com o áudio vinculado também invertido (também no menu de contexto do clipe; o clipe ganha o símbolo ◀ na linha do tempo). Não vale para quadros congelados. Em vídeos longos, use proxies para a reprodução ao contrário ficar fluida.
   - **Câmera lenta por interpolação (fluxo óptico)**: abaixo de 1×, cria os quadros intermediários acompanhando o movimento, o que fica mais fluido que a simples mistura. Não precisa de modelo, mas deixa a reprodução e a exportação mais lentas.
@@ -431,8 +431,8 @@ Para reaproveitar um texto pronto (estilo, animações e duração), selecione-o
 
 Legendas são textos com horário, organizados na trilha de legenda. Para trabalhar com elas:
 
-- **Ferramentas › Importar legendas (SRT/VTT)…**: traz um arquivo de legendas pronto.
-- **Ferramentas › Exportar legendas (SRT/VTT)…**: salva as legendas do projeto como arquivo SRT ou VTT.
+- **Ferramentas › Importar legendas (SRT/VTT)…**: traz um arquivo de legendas pronto (SRT, VTT ou ASS/SSA). As legendas importadas e as geradas pela IA entram numa trilha de legendas própria, que você gerencia, estiliza, alinha e exporta à parte.
+- **Ferramentas › Exportar legendas (SRT/VTT)…**: salva as legendas do projeto como arquivo SRT, VTT ou ASS; na exportação do vídeo, o arquivo de legendas ao lado também pode ser SubStation Alpha (.ass).
 - **Ferramentas › Editor de legendas**: abre uma janela para ver e editar todas as legendas. É possível adicionar, remover e editar o texto e os horários, ir para uma legenda específica e deslocar todas de uma vez, em segundos.
 - **Gerar legendas**: cria legendas automaticamente a partir da fala. Veja a seção Inteligência artificial.
 

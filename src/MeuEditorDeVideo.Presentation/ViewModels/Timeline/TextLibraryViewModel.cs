@@ -24,7 +24,7 @@ public sealed record TextPresetItem(TextKind Kind, string Name, string Descripti
 /// </summary>
 public sealed partial class TextLibraryViewModel(TimelineViewModel timeline, IDialogService dialogs) : ObservableObject
 {
-    private const string SubtitleFilter = "Legendas (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt";
+    private const string SubtitleFilter = "Legendas (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa";
 
     public TimelineViewModel Timeline { get; } = timeline;
 
@@ -103,7 +103,7 @@ public sealed partial class TextLibraryViewModel(TimelineViewModel timeline, IDi
             Dialogs.ShowInfo("Exportar legendas", "Não há legendas na linha do tempo.");
             return;
         }
-        var path = Dialogs.PickSaveFile("Exportar legendas", "SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt", project.Name + ".srt", null);
+        var path = Dialogs.PickSaveFile("Exportar legendas", "SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass", project.Name + ".srt", null);
         if (path is null) return;
         var format = SubtitleFile.FormatFromExtension(path) ?? SubtitleFormat.Srt;
         try

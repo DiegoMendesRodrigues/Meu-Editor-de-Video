@@ -1382,7 +1382,6 @@ b387f469	Layout video
 61154f2a	Sottotitolo
 8a86d43f	Sottotitolo nella traccia dei sottotitoli, con riquadro scuro nella parte inferiore del fotogramma.
 4c7d57aa	Sottotitoli
-626f3120	Sottotitoli (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 0e873426	Sottotitoli (IA) · 
 961d7e4e	Sottotitoli (IA) · {0}
 b18667ee	Sottotitoli automatici
@@ -2552,7 +2551,6 @@ b2d4d83b	Morbido (entrata e uscita)
 dac230c4	Sfuma bordo
 3d407cd9	Sfuma bordi
 d5515f4f	Attenuazione tra fotogrammi
-495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 8c02a511	SubRip (.srt)
 57e96679	Sale dal basso
 5224efb1	Sposta maschera in alto
@@ -4199,3 +4197,22 @@ b0b9fe24	Manuale
 78fe9e60	Filtro dei modelli di IA
 9f8cb651	Cosa vuoi fare
 063cb6d8	Nessun modello abilitato è adatto a questa opzione. Scegline un'altra o registra la chiave di un altro provider.
+b2b187a3	Sottotitoli (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+9041fec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass
+71ef5168	File ASS non valido: manca la sezione [Events].
+2d93770f	Attiva la timeline magnetica
+382d56c3	Timeline magnetica: le clip si agganciano, senza vuoti né sovrapposizioni
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Come compone la fonte matte
+31cab861	Comporre usando
+4020b9f2	Disattiva Track Matte
+768e536f	Inverti la fonte matte
+af9bfece	Mostra la clip dove la fonte matte non copre.
+b9257b96	Seleziona traccia
+1dfc308d	Traccia della fonte matte
+88152dd0	Usa un'altra traccia come maschera di questa clip: riempimenti di testo, rivelazioni di logo, transizioni di luma ed effetti a livelli.
+bd79c4cd	Usa un'altra traccia come fonte matte (Track Matte)
+e0634fc5	Per usare Track Matte, metti un'altra clip (un testo, un logo o un video) su una traccia diversa: fa da maschera per questa clip. La funzione si applica alla clip mascherata, non a quella della maschera.

@@ -14,6 +14,25 @@ public enum TrackKind
     Effect,
 }
 
+/// <summary>Como a fonte fosca decide o que aparece: pelo alfa (transparência) ou pela luminância (claro aparece, escuro some).</summary>
+public enum TrackMatteMode
+{
+    Alpha,
+    Luma,
+}
+
+/// <summary>Configuração do Track Matte de um clipe.</summary>
+public sealed record TrackMatte
+{
+    /// <summary>Trilha (vídeo, imagem, texto ou legenda) cuja imagem no instante serve de máscara.</summary>
+    public required Guid SourceTrackId { get; init; }
+
+    public TrackMatteMode Mode { get; init; } = TrackMatteMode.Alpha;
+
+    /// <summary>Inverte a máscara: aparece onde a fonte não cobre.</summary>
+    public bool Invert { get; init; }
+}
+
 /// <summary>Transformações espaciais de um clipe (RF065–RF069). Posição em pixels relativa ao centro do quadro.</summary>
 public sealed record Transform
 {
@@ -143,6 +162,12 @@ public sealed record Clip
 
     /// <summary>Clipe ativo. Desativado, não aparece nem soa (multicâmera, "Desativar clipe").</summary>
     public bool Enabled { get; init; } = true;
+
+    /// <summary>
+    /// Track Matte: outra trilha serve de fonte fosca (máscara) deste clipe, por alfa ou por luminância. Nulo = sem máscara.
+    /// A trilha usada como fonte não aparece sozinha enquanto algum clipe a usa.
+    /// </summary>
+    public TrackMatte? Matte { get; init; }
 
     /// <summary>Camada de ajuste: sem mídia; os efeitos dela valem para tudo o que está abaixo na composição.</summary>
     public bool IsAdjustment { get; init; }

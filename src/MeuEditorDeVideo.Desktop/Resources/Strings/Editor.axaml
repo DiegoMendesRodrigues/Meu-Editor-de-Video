@@ -161,6 +161,7 @@
     <sys:String x:Key="Editor.Ferramenta.ModelosIA">Modelos de IAs Locais</sys:String>
     <sys:String x:Key="Editor.Ferramenta.Mixer">Mixer de áudio</sys:String>
     <sys:String x:Key="Editor.Ferramenta.Ima">Ímã de alinhamento (N)</sys:String>
+    <sys:String x:Key="Editor.Ferramenta.Magnetica">Linha do tempo magnética: os clipes se encaixam, sem lacunas nem sobreposições</sys:String>
     <sys:String x:Key="Editor.Ferramenta.Ripple">Edição em cascata (ripple)</sys:String>
     <sys:String x:Key="Editor.Ferramenta.TextoSimples">Adicionar texto simples</sys:String>
     <sys:String x:Key="Editor.Ferramenta.Desenho">Ferramentas de desenho</sys:String>

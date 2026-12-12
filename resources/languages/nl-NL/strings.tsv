@@ -1384,7 +1384,6 @@ b387f469	Indeling video
 61154f2a	Ondertitel
 8a86d43f	Ondertitel op het ondertitelspoor, met een donker vak onderaan het beeld.
 4c7d57aa	Ondertitels
-626f3120	Ondertitels (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 0e873426	Ondertitels (AI) · 
 961d7e4e	Ondertitels (AI) · {0}
 b18667ee	Automatische ondertitels
@@ -2554,7 +2553,6 @@ b2d4d83b	Zacht (in- en uitgaand)
 dac230c4	Rand vervagen
 3d407cd9	Randen vervagen
 d5515f4f	Gladstrijken tussen frames
-495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 8c02a511	SubRip (.srt)
 57e96679	Van onderaf omhoog
 5224efb1	Masker omhoog verplaatsen
@@ -4201,3 +4199,22 @@ b0b9fe24	Handleiding
 78fe9e60	Filter voor AI-modellen
 9f8cb651	Wat wil je doen
 063cb6d8	Geen ingeschakeld model past bij deze optie. Kies een andere of voeg de sleutel van een andere provider toe.
+b2b187a3	Ondertitels (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+9041fec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass
+71ef5168	Ongeldig ASS-bestand: de sectie [Events] ontbreekt.
+2d93770f	Magnetische tijdlijn inschakelen
+382d56c3	Magnetische tijdlijn: clips sluiten op elkaar aan, zonder gaten of overlappingen
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Hoe de matte samenstelt
+31cab861	Samenstellen met
+4020b9f2	Track Matte uitschakelen
+768e536f	Matte omkeren
+af9bfece	Toont de clip waar de matte niet dekt.
+b9257b96	Spoor kiezen
+1dfc308d	Spoor van de matte
+88152dd0	Gebruikt een ander spoor als masker voor deze clip: tekstvullingen, logo-onthullingen, luma-overgangen en gelaagde effecten.
+bd79c4cd	Een ander spoor als matte gebruiken (Track Matte)
+e0634fc5	Om Track Matte te gebruiken, zet je een andere clip (een tekst, een logo of een video) op een ander spoor: die dient als masker voor deze clip. De functie wordt toegepast op de clip die gemaskeerd wordt, niet op de maskerclip.

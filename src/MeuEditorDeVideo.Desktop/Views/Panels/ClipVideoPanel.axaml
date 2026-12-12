@@ -70,6 +70,26 @@
                     <ComboBox Grid.Column="1" ItemsSource="{Binding BlendModes}" SelectedItem="{Binding SelectedBlendMode}" HorizontalAlignment="Stretch"
                               AutomationProperties.Name="Modo de mistura" />
                 </Grid>
+                <!-- Track Matte: outra trilha de vídeo serve de fonte fosca (máscara) deste clipe, por alfa ou por luminância -->
+                <CheckBox Content="Track Matte" IsChecked="{Binding MatteEnabled}" IsEnabled="{Binding HasMatteTracks}" Margin="0,0,0,4"
+                          AutomationProperties.Name="Usar outra trilha como fonte fosca (Track Matte)"
+                          ToolTip.Tip="Usa outra trilha como máscara deste clipe: preenchimentos de texto, revelações de logotipo, transições de luma e efeitos em camadas." />
+                <TextBlock Text="Para usar o Track Matte, coloque outro clipe (um texto, um logotipo ou um vídeo) numa trilha diferente: ele serve de máscara para este clipe. O recurso é aplicado ao clipe que será mascarado, não ao da máscara."
+                           TextWrapping="Wrap" FontSize="11" Classes="med-muted" Margin="0,0,0,6" IsVisible="{Binding NeedsMatteSource}" />
+                <StackPanel IsVisible="{Binding MatteEnabled}" Spacing="6" Margin="0,0,0,6">
+                    <Grid ColumnDefinitions="92,*">
+                        <TextBlock Text="Selecionar trilha" Classes="ins-label" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding MatteTracks}" SelectedItem="{Binding SelectedMatteTrack}" HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="Trilha da fonte fosca" />
+                    </Grid>
+                    <Grid ColumnDefinitions="92,*">
+                        <TextBlock Text="Compor usando" Classes="ins-label" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding MatteModes}" SelectedItem="{Binding SelectedMatteMode}" HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="Como a fonte fosca compõe" />
+                    </Grid>
+                    <CheckBox Content="Inverter" IsChecked="{Binding MatteInvert}" AutomationProperties.Name="Inverter a fonte fosca"
+                              ToolTip.Tip="Mostra o clipe onde a fonte fosca não cobre." />
+                </StackPanel>
                 <ItemsControl ItemsSource="{Binding Fades}" />
 
                 <TextBlock Text="Velocidade" Classes="ins-section" />

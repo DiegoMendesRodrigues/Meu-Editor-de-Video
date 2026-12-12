@@ -337,7 +337,7 @@ public sealed partial class TimelineViewModel : ObservableObject, IDisposable
         if (_session is null) return false;
         try
         {
-            _projects.Execute(command);
+            _projects.Execute(MagneticEnabled && command is not Domain.Editing.MagneticCommand ? new Domain.Editing.MagneticCommand(command) : command);
             return true;
         }
         catch (EditRejectedException ex)
@@ -745,6 +745,17 @@ public sealed partial class TimelineViewModel : ObservableObject, IDisposable
     }
 
     [RelayCommand] private void ToggleSnap() => SnapEnabled = !SnapEnabled;
+
+    /// <summary>Linha do tempo magnética: depois de cada edição os clipes de vídeo e de imagem se encaixam, sem lacunas nem sobreposições.</summary>
+    [ObservableProperty]
+    public partial bool MagneticEnabled { get; set; }
+
+    // Ao ligar, encaixa o que já está na linha do tempo (uma entrada no histórico, que o desfazer reverte).
+    partial void OnMagneticEnabledChanged(bool value)
+    {
+        if (value && Sequence is { } sequence && !ReferenceEquals(Domain.Editing.MagneticOps.Compact(sequence), sequence))
+            Execute(new Domain.Editing.MagneticCommand(new Domain.Editing.NoOpEditCommand("Ativar a linha do tempo magnética")));
+    }
 
     partial void OnSnapEnabledChanged(bool value) => Invalidate();
 

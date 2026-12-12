@@ -69,6 +69,7 @@ public enum SubtitleFileExport
     None,
     Srt,
     Vtt,
+    Ass,
 }
 
 public sealed record ExportSettings

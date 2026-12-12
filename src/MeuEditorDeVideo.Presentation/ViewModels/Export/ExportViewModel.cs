@@ -99,7 +99,7 @@ public sealed partial class ExportViewModel : ObservableObject
     public IReadOnlyList<Choice<int>> ChannelOptions { get; } = [new(1, "Mono"), new(2, "Estéreo"), new(6, "5.1")];
 
     public IReadOnlyList<Choice<SubtitleFileExport>> SubtitleFiles { get; } =
-        [new(SubtitleFileExport.None, "Nenhum"), new(SubtitleFileExport.Srt, "SubRip (.srt)"), new(SubtitleFileExport.Vtt, "WebVTT (.vtt)")];
+        [new(SubtitleFileExport.None, "Nenhum"), new(SubtitleFileExport.Srt, "SubRip (.srt)"), new(SubtitleFileExport.Vtt, "WebVTT (.vtt)"), new(SubtitleFileExport.Ass, "SubStation Alpha (.ass)")];
 
     /// <summary>A sequência tem trilhas de legenda com conteúdo (mostra as opções de legenda).</summary>
     public bool HasSubtitles => _session.Project.MainSequence.Tracks.Exists(t => t.Kind == Domain.Model.TrackKind.Subtitle && t.Clips.Count > 0);

@@ -1384,7 +1384,6 @@ b387f469	Videolayout
 61154f2a	Undertekst
 8a86d43f	Undertekst på undertekstsporet med en mørk boks nederst i billedet.
 4c7d57aa	Undertekster
-626f3120	Undertekster (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 0e873426	Undertekster (AI) · 
 961d7e4e	Undertekster (AI) · {0}
 b18667ee	Automatiske undertekster
@@ -2554,7 +2553,6 @@ b2d4d83b	Blød (ind- og udtoning)
 dac230c4	Blødgør kant
 3d407cd9	Blødgør kanter
 d5515f4f	Udjævning mellem billeder
-495b5ec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 8c02a511	SubRip (.srt)
 57e96679	Stig op fra neden
 5224efb1	Flyt masken op
@@ -4201,3 +4199,22 @@ b0b9fe24	Manual
 78fe9e60	Filter for AI-modeller
 9f8cb651	Hvad vil du gøre
 063cb6d8	Ingen aktiveret model passer til denne mulighed. Vælg en anden, eller tilføj nøglen til en anden udbyder.
+b2b187a3	Undertekster (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+9041fec2	SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass
+71ef5168	Ugyldig ASS-fil: afsnittet [Events] mangler.
+2d93770f	Aktivér den magnetiske tidslinje
+382d56c3	Magnetisk tidslinje: klip klikker sammen uden huller eller overlap
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Sådan sammensætter mattet
+31cab861	Sammensæt med
+4020b9f2	Slå Track Matte fra
+768e536f	Invertér mattet
+af9bfece	Viser klippet, hvor mattet ikke dækker.
+b9257b96	Vælg spor
+1dfc308d	Sporet til mattet
+88152dd0	Bruger et andet spor som maske for dette klip: tekstfyld, logoafsløringer, luma-overgange og lagdelte effekter.
+bd79c4cd	Brug et andet spor som matte (Track Matte)
+e0634fc5	Hvis du vil bruge Track Matte, skal du lægge et andet klip (en tekst, et logo eller en video) på et andet spor: det fungerer som maske for dette klip. Funktionen anvendes på det klip, der maskeres, ikke på maskeklippet.

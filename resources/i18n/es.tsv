@@ -722,7 +722,6 @@
 623e74ba	Sin decodificación de vídeo por hardware: use proxies para vídeos de alta resolución.
 623f2504	Seleccione un clip de audio (o un vídeo con audio vinculado) en la línea de tiempo.
 62609ef1	Seguimiento a seguir
-626f3120	Subtítulos (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 6295da7b	Tamaño de LUT no válido en la línea {0}.
 62a2eccd	Calidad reducida automáticamente a {0}: el equipo no pudo seguir la reproducción.
 62b10e70	Aceleración por GPU
@@ -3659,3 +3658,21 @@ b0b9fe24	Manual
 78fe9e60	Filtro de modelos de IA
 9f8cb651	Qué quiere hacer
 063cb6d8	Ningún modelo habilitado sirve para esta opción. Elija otra o registre la clave de otro proveedor.
+b2b187a3	Subtítulos (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+71ef5168	Archivo ASS no válido: falta la sección [Events].
+2d93770f	Activar la línea de tiempo magnética
+382d56c3	Línea de tiempo magnética: los clips se ajustan entre sí, sin huecos ni solapamientos
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Cómo compone la fuente mate
+31cab861	Componer con
+4020b9f2	Desactivar Track Matte
+768e536f	Invertir la fuente mate
+af9bfece	Muestra el clip donde la fuente mate no cubre.
+b9257b96	Seleccionar pista
+1dfc308d	Pista de la fuente mate
+88152dd0	Usa otra pista como máscara de este clip: rellenos de texto, revelaciones de logotipo, transiciones de luma y efectos en capas.
+bd79c4cd	Usar otra pista como fuente mate (Track Matte)
+e0634fc5	Para usar Track Matte, coloque otro clip (un texto, un logotipo o un vídeo) en una pista distinta: sirve de máscara para este clip. La función se aplica al clip que será enmascarado, no al de la máscara.

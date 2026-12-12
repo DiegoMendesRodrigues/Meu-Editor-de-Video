@@ -2295,3 +2295,21 @@ b0b9fe24	Manual
 78fe9e60	Filtro dos modelos de IA
 9f8cb651	O que quer fazer
 063cb6d8	Nenhum modelo ativado serve esta opção. Escolha outra ou registe a chave de outro fornecedor.
+b2b187a3	Legendas (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+71ef5168	Ficheiro ASS inválido: falta a secção [Events].
+2d93770f	Ativar a linha do tempo magnética
+382d56c3	Linha do tempo magnética: os clipes encaixam-se, sem lacunas nem sobreposições
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Como a fonte fosca compõe
+31cab861	Compor usando
+4020b9f2	Desativar o Track Matte
+768e536f	Inverter a fonte fosca
+af9bfece	Mostra o clipe onde a fonte fosca não cobre.
+b9257b96	Selecionar pista
+1dfc308d	Pista da fonte fosca
+88152dd0	Usa outra pista como máscara deste clipe: preenchimentos de texto, revelações de logótipo, transições de luma e efeitos em camadas.
+bd79c4cd	Usar outra pista como fonte fosca (Track Matte)
+e0634fc5	Para usar o Track Matte, coloque outro clipe (um texto, um logótipo ou um vídeo) numa pista diferente: serve de máscara para este clipe. A funcionalidade aplica-se ao clipe que será mascarado, não ao da máscara.

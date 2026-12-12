@@ -780,7 +780,6 @@
 623e74ba	Pas de décodage vidéo matériel : utilisez des proxies pour les vidéos haute résolution.
 623f2504	Sélectionnez un clip audio (ou une vidéo avec audio lié) dans la timeline.
 62609ef1	Suivi à suivre
-626f3120	Sous-titres (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 6295da7b	Taille de LUT invalide à la ligne {0}.
 62a2eccd	Qualité réduite automatiquement à {0} : l'ordinateur n'a pas suivi la lecture.
 62b10e70	Accélération GPU
@@ -3881,3 +3880,21 @@ b0b9fe24	Manuel
 78fe9e60	Filtre des modèles d'IA
 9f8cb651	Que voulez-vous faire
 063cb6d8	Aucun modèle activé ne convient à cette option. Choisissez-en une autre ou enregistrez la clé d'un autre fournisseur.
+b2b187a3	Sous-titres (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+71ef5168	Fichier ASS non valide : la section [Events] est absente.
+2d93770f	Activer la timeline magnétique
+382d56c3	Timeline magnétique : les clips s'enchaînent, sans vides ni chevauchements
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	Comment la source mate compose
+31cab861	Composer avec
+4020b9f2	Désactiver le Track Matte
+768e536f	Inverser la source mate
+af9bfece	Affiche le clip là où la source mate ne couvre pas.
+b9257b96	Sélectionner la piste
+1dfc308d	Piste de la source mate
+88152dd0	Utilise une autre piste comme masque de ce clip : remplissages de texte, révélations de logo, transitions de luma et effets en couches.
+bd79c4cd	Utiliser une autre piste comme source mate (Track Matte)
+e0634fc5	Pour utiliser le Track Matte, placez un autre clip (un texte, un logo ou une vidéo) sur une autre piste : il sert de masque à ce clip. La fonction s'applique au clip masqué, pas à celui du masque.

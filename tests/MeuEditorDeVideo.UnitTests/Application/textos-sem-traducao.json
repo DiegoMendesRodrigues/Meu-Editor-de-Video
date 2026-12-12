@@ -1,5 +1,6 @@
 {
   "todos": [
+    " (API própria)",
     " (TransNetV2).",
     " Hz",
     " L{0:0.###},{1:0.###}",
@@ -140,6 +141,7 @@
     "MOV (QuickTime)",
     "MPEG-2 (.mpg)",
     "Magenta",
+    "Magnific",
     "Main",
     "Media Foundation (Windows)",
     "Meta Virtual",
@@ -199,7 +201,7 @@
     "Silero VAD 5",
     "Software\\Meu Editor de Vídeo",
     "Space",
-    "SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt",
+    "SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass)|*.ass",
     "SubRip (.srt)",
     "Svg.Skia / SkiaSharp / HarfBuzzSharp",
     "System",
@@ -303,9 +305,7 @@
     "{0}x{1}",
     "{0}×{1}",
     "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext}: {Message:lj}{NewLine}{Exception}",
-    "−∞ dB",
-    " (API própria)",
-    "Magnific"
+    "−∞ dB"
   ],
   "en": [
     "1080 × 1920 · 30 FPS · vertical 9:16",

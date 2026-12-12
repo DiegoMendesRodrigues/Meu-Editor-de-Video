@@ -33,6 +33,13 @@ public sealed class FrameRenderer(ICompositor compositor, IAiFrameProcessor? ai 
         MediaTime t, int width, int height, bool transparentBackground, bool bypassEffects, bool includeSubtitles, int depth)
     {
         var graph = TimelineEvaluator.Evaluate(project, sequence, t, includeSubtitles);
+        return RenderGraph(graph, video, project, sequence, paths, t, width, height, transparentBackground, bypassEffects, includeSubtitles, depth);
+    }
+
+    /// <summary>Renderiza um grafo de composição já avaliado (o da sequência inteira, ou o de uma camada só, usado pelo Track Matte).</summary>
+    private BgraImage RenderGraph(CompositionGraph graph, IVideoFrameSource video, Project project, Sequence sequence, IReadOnlyDictionary<Guid, string> paths,
+        MediaTime t, int width, int height, bool transparentBackground, bool bypassEffects, bool includeSubtitles, int depth)
+    {
         var layers = new List<LayerImage>(graph.Layers.Count);
         var ctx = new EffectContext(graph.Width > 0 ? (double)width / graph.Width : 1, project.Settings.FrameRate.TimeToFrame(t));
         var baseCtx = ctx;
@@ -40,6 +47,19 @@ public sealed class FrameRenderer(ICompositor compositor, IAiFrameProcessor? ai 
         {
             var layer = visual;
             ctx = WithClipTime(baseCtx, sequence, layer.ClipId, t);
+            if (layer.Matte is { } matte && !layer.IsAdjustment)
+            {
+                // Track Matte: a camada e a fonte fosca são renderizadas à parte (fundo transparente) e a máscara multiplica o alfa da camada.
+                var single = new CompositionGraph(graph.Time, graph.Width, graph.Height, [layer with { Matte = null, BlendMode = BlendMode.Normal }]);
+                var target = RenderGraph(single, video, project, sequence, paths, t, width, height, true, bypassEffects, includeSubtitles, depth);
+                BgraImage? fonte = null;
+                if (matte.Source is { } sourceLayer)
+                    fonte = RenderGraph(new CompositionGraph(graph.Time, graph.Width, graph.Height, [sourceLayer with { Matte = null }]),
+                        video, project, sequence, paths, t, width, height, true, bypassEffects, includeSubtitles, depth);
+                layers.Add(new LayerImage(layer with { Opacity = 1, Transform = Transform.Identity, MotionTrail = [], Mask = null, Matte = null },
+                    TrackMatteMath.Apply(target, fonte, matte.Mode, matte.Invert), HasAlpha: true, NativeSize: true));
+                continue;
+            }
             if (layer.Text is { } text)
             {
                 if (TextImage(layer, text, graph, width) is { } textLayer)

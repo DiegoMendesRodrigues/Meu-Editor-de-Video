@@ -782,7 +782,6 @@
 623e74ba	No hardware video decoding: use proxies for high-resolution videos.
 623f2504	Select an audio clip (or a video with linked audio) on the timeline.
 62609ef1	Tracking to follow
-626f3120	Subtitles (*.srt;*.vtt)|*.srt;*.vtt|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt
 6295da7b	Invalid LUT size on line {0}.
 62a2eccd	Quality automatically reduced to {0}: the computer could not keep up with playback.
 62b10e70	GPU acceleration
@@ -3880,3 +3879,21 @@ b0b9fe24	Manual
 78fe9e60	AI model filter
 9f8cb651	What do you want to do
 063cb6d8	No enabled model fits this option. Choose another or add the key of another provider.
+b2b187a3	Subtitles (*.srt;*.vtt;*.ass;*.ssa)|*.srt;*.vtt;*.ass;*.ssa|SubRip (*.srt)|*.srt|WebVTT (*.vtt)|*.vtt|SubStation Alpha (*.ass;*.ssa)|*.ass;*.ssa
+71ef5168	Invalid ASS file: the [Events] section is missing.
+2d93770f	Turn on the magnetic timeline
+382d56c3	Magnetic timeline: clips snap together, with no gaps or overlaps
+50e00adf	SubStation Alpha (.ass)
+c4bbef1b	Alpha Matte
+78712627	Luma Matte
+f803d0f8	Track Matte
+2614e511	How the matte composites
+31cab861	Composite using
+4020b9f2	Turn off Track Matte
+768e536f	Invert the matte
+af9bfece	Shows the clip where the matte does not cover.
+b9257b96	Select track
+1dfc308d	Matte source track
+88152dd0	Uses another track as a mask for this clip: text fills, logo reveals, luma transitions and layered effects.
+bd79c4cd	Use another track as a matte (Track Matte)
+e0634fc5	To use Track Matte, put another clip (a text, a logo or a video) on a different track: it acts as the mask for this clip. The feature is applied to the clip that will be masked, not to the mask clip.
