@@ -3980,3 +3980,31 @@ cb3cea39	video saniyesi (720p, referans + yeni bölüm)
 f6b78e50	Kalite kaybı olmadan sıkıştırılmış FLAC ses: WAV kadar sadık, daha küçük dosya.
 e6fde2fc	Sıkıştırılmış MP3 ses, hemen her program ve cihazda açılır.
 ade4d140	Sıkıştırmasız WAV ses: sadık kalite ve büyük dosya; düzenleme için uygundur.
+178178d2	Kaynak videoyu isteğinize göre düzenler, geri kalanını korur.
+8f63c779	Yeni bir görüntü oluşturmadan referans görüntünün çözünürlüğünü artırır. İstek metni kullanmaz.
+2b4ee8ee	Uzun kenarda yaklaşık 2500 piksel (yaklaşık 8 megapiksel). Çok ayrıntı, daha yüksek maliyet.
+6dc1962d	Uzun kenarda yaklaşık 3500 piksel (yaklaşık 12 megapiksel). Baskı düzeyinde ayrıntı; maliyet ve süre daha yüksek.
+a2f911f4	Düzenlemeyi bir bölgeyle sınırlamadan görüntünün tamamını dikkate alır.
+4e16e0d8	Kaynak videoyu son kareden sonra yeni bir bölümle sürdürür.
+a142b3b3	Referans görüntüler, videolar ve seslerle yönlendirilen yeni bir video oluşturur.
+920d86d5	SVG vektör görüntü: büyütüldüğünde keskin kalır. Logolar ve basit çizimler için uygundur.
+45c49b39	Web'de hiçbir şey aramaz: yalnızca modelin zaten bildiklerini kullanır. En hızlı ve en ucuz seçenektir.
+ebff3409	Model, içeriğe göre metninizi yeniden yazıp yazmayacağına karar verir.
+9e30c3d9	Model, görüntü için web'de bilgi aramasının gerekip gerekmediğine kendisi karar verir.
+71ccb484	Model, düzenlemenin değiştireceği görüntü bölgesini kendisi bulur.
+06de5b2b	Model boyutu isteğinize göre seçer.
+64581eba	Çok düşük kalite: en ucuz ve en hızlı. Yalnızca fikir denemek için uygundur.
+96cbb6e0	Üretmeden önce her zaman web'de arar. Güncel konular veya doğru olması gereken bilgiler için uygundur.
+1ba7f007	Üretmeden önce metninizi her zaman iyileştirir ve ayrıntılandırır. Kısa istekler için iyidir.
+29cd1022	görüntü 2.5K
+8e3304cc	görüntü 3.5K
+0eaf4314	2K'ya kadar görüntü, yüksek kalite
+0540666a	2K'ya kadar görüntü, düşük kalite
+bf5b703b	2K'ya kadar görüntü, çok düşük kalite
+1f187670	2K'ya kadar görüntü, orta kalite
+ab8fba71	video saniyesi 1080p (24 fps kaynak)
+f3c2ee0d	video saniyesi 4K (24 fps kaynak)
+b3d5992f	video saniyesi, kısa kenar 1080 px'e kadar
+c9458900	video saniyesi, kısa kenar 1440 px'e kadar
+171f4d86	video saniyesi, kısa kenar 2176 px'e kadar
+edec9fd2	video saniyesi, kısa kenar 720 px'e kadar

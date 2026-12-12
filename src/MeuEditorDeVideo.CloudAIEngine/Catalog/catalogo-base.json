@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 15,
+  "version": 16,
   "updatedAt": "2026-12-12T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -109,6 +109,16 @@
     {
       "id": "happyhorse",
       "name": "HappyHorse"
+    },
+    {
+      "id": "ideogram",
+      "name": "Ideogram",
+      "website": "https://ideogram.ai"
+    },
+    {
+      "id": "pruna-ai",
+      "name": "Pruna AI",
+      "website": "https://www.pruna.ai"
     }
   ],
   "providers": [
@@ -1124,6 +1134,66 @@
       "name": "GPT-Transcribe",
       "categories": [
         "audio"
+      ]
+    },
+    {
+      "id": "happy-wan-prime",
+      "manufacturerId": "alibaba",
+      "name": "Happy Wan Prime",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "ltx-shot-edit",
+      "manufacturerId": "lightricks",
+      "name": "LTX Shot Edit",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "ltx-compositing",
+      "manufacturerId": "lightricks",
+      "name": "LTX Compositing",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "ideogram-4-6",
+      "manufacturerId": "ideogram",
+      "name": "Ideogram 4.6",
+      "version": "4.6",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "ideogram-4-6-precise-edit",
+      "manufacturerId": "ideogram",
+      "name": "Ideogram 4.6 Precise Edit",
+      "version": "4.6",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "topaz-starlight-2-7",
+      "manufacturerId": "topaz-labs",
+      "name": "Topaz Starlight 2.7",
+      "version": "2.7",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "p-video-2-pro-lipsync",
+      "manufacturerId": "pruna-ai",
+      "name": "P-Video 2 Pro Lipsync",
+      "version": "2",
+      "categories": [
+        "video"
       ]
     }
   ],
@@ -3738,6 +3808,160 @@
       "pricingProfileId": "openai-gpt-transcribe",
       "availability": "underEvaluation",
       "documentationUrl": "https://developers.openai.com/api/docs/guides/speech-to-text",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-flux-3-1-video",
+      "modelId": "flux-3-1-video",
+      "providerId": "runware",
+      "providerModelId": "bfl:flux@3.1-video",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-flux-3-1-video"
+      ],
+      "pricingProfileId": "runware-flux-3-1-video",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-1-video.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-flux-3-1",
+      "modelId": "flux-3-1",
+      "providerId": "runware",
+      "providerModelId": "bfl:flux@3.1-image",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-flux-3-1"
+      ],
+      "pricingProfileId": "runware-flux-3-1",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-nano-banana-3",
+      "modelId": "nano-banana-3",
+      "providerId": "runware",
+      "providerModelId": "google:gemini-nano-banana@3",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-nano-banana-3"
+      ],
+      "pricingProfileId": "runware-nano-banana-3",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/google-gemini-nano-banana-3.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-happy-wan",
+      "modelId": "happy-wan",
+      "providerId": "runware",
+      "providerModelId": "alibaba:happywan@0",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-happy-wan"
+      ],
+      "pricingProfileId": "runware-happy-wan",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/alibaba-happywan.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-happy-wan-prime",
+      "modelId": "happy-wan-prime",
+      "providerId": "runware",
+      "providerModelId": "alibaba:happywan@prime",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-happy-wan-prime"
+      ],
+      "pricingProfileId": "runware-happy-wan-prime",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/alibaba-happywan-prime.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-ltx-shot-edit",
+      "modelId": "ltx-shot-edit",
+      "providerId": "runware",
+      "providerModelId": "lightricks:ltx@shot-edit",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-ltx-shot-edit"
+      ],
+      "pricingProfileId": "runware-ltx-shot-edit",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/lightricks-ltx-shot-edit.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-ltx-compositing",
+      "modelId": "ltx-compositing",
+      "providerId": "runware",
+      "providerModelId": "lightricks:ltx@compositing",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-ltx-compositing"
+      ],
+      "pricingProfileId": "runware-ltx-compositing",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/lightricks-ltx-compositing.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-ideogram-4-6",
+      "modelId": "ideogram-4-6",
+      "providerId": "runware",
+      "providerModelId": "ideogram:4.6@0",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-ideogram-4-6"
+      ],
+      "pricingProfileId": "runware-ideogram-4-6",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/ideogram-4-6.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-ideogram-4-6-precise-edit",
+      "modelId": "ideogram-4-6-precise-edit",
+      "providerId": "runware",
+      "providerModelId": "ideogram:4.6@precise-edit",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-image-ideogram-4-6-precise-edit"
+      ],
+      "pricingProfileId": "runware-ideogram-4-6-precise-edit",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/ideogram-4-6-precise-edit.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-topaz-starlight-2-7",
+      "modelId": "topaz-starlight-2-7",
+      "providerId": "runware",
+      "providerModelId": "topazlabs:starlight@2.7",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-topaz-starlight-2-7"
+      ],
+      "pricingProfileId": "runware-topaz-starlight-2-7",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/topazlabs-starlight-2-7.md",
+      "isEnabled": true
+    },
+    {
+      "id": "runware-p-video-2-pro-lipsync",
+      "modelId": "p-video-2-pro-lipsync",
+      "providerId": "runware",
+      "providerModelId": "prunaai:p-video@2-pro-lipsync",
+      "accessType": "aggregator",
+      "endpointIds": [
+        "runware-video-p-video-2-pro-lipsync"
+      ],
+      "pricingProfileId": "runware-p-video-2-pro-lipsync",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/prunaai-p-video-2-pro-lipsync.md",
       "isEnabled": true
     }
   ],
@@ -16948,6 +17172,1412 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create"
+    },
+    {
+      "id": "runware-video-flux-3-1-video",
+      "providerId": "runware",
+      "modelId": "flux-3-1-video",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "video-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 32768,
+          "help": "Descreva o que você quer gerar. Quanto mais específico (assunto, cenário, estilo, iluminação), melhor tende a ser o resultado. Cite as mídias de entrada como image 1, video 1, audio 1."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "help": "Largura do resultado, em pixels. Use um dos pares aceitos (por exemplo 1280x704 em 720p, 1920x1088 em 1080p). Deve ser enviada junto com a altura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "help": "Altura do resultado, em pixels. Use um dos pares aceitos (por exemplo 1280x704 em 720p, 1920x1088 em 1080p). Deve ser enviada junto com a largura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p",
+            "2k",
+            "4k"
+          ],
+          "default": "720p",
+          "help": "Tamanho e qualidade do vídeo. Resoluções maiores ficam mais nítidas e custam mais. Com mídia de entrada, segue a proporção dela. Não pode ser usada com largura/altura."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 20,
+          "help": "Duração do vídeo, em segundos (5 a 20). Em branco, o modelo escolhe pelo prompt e pelas entradas; definir a duração permite saber o custo antes."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4",
+          "help": "Formato do arquivo de vídeo gerado: MP4 (H.264) é o mais compatível; WEBM e MOV são alternativas."
+        },
+        {
+          "name": "settings.mode",
+          "type": "choice",
+          "choices": [
+            "quality",
+            "fast"
+          ],
+          "default": "quality",
+          "help": "\"quality\" dá mais qualidade e detalhe; \"fast\" é mais rápido e mais barato."
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro: o vídeo começa nela (só o primeiro quadro é aceito). Não pode ser combinada com referências."
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 8,
+          "help": "Imagens de referência (até 8, 20 MB cada) para personagens, objetos ou estilo, citadas no prompt como image 1, image 2. O aplicativo envia arquivos de até 20 MB."
+        },
+        {
+          "name": "referenceVideos",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "maxItems": 8,
+          "help": "Vídeos de referência (até 8, mp4 ou mov, 50 MB e 20 s cada). Um vídeo mais um prompt descrevendo a mudança permite editar o clipe. O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "referenceAudios",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ],
+          "maxItems": 8,
+          "help": "Áudios de referência (até 8, 20 MB e 20 s cada) para voz ou música. O aplicativo envia arquivos de até 15 MB."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution ou width/height, não os dois."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "frameImages",
+            "referenceImages"
+          ],
+          "message": "A imagem de quadro não pode ser combinada com referências."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-1-video.md"
+    },
+    {
+      "id": "runware-image-flux-3-1",
+      "providerId": "runware",
+      "modelId": "flux-3-1",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 32768,
+          "help": "Descreva o que você quer gerar. Quanto mais específico (assunto, cenário, estilo, iluminação), melhor tende a ser o resultado."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "min": 177,
+          "max": 11600,
+          "help": "Largura do resultado, em pixels. Lados de 177 a 11.600 px, proporção de 1:8 a 8:1. Deve ser enviada junto com a altura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "min": 177,
+          "max": 11600,
+          "help": "Altura do resultado, em pixels. Lados de 177 a 11.600 px, proporção de 1:8 a 8:1. Deve ser enviada junto com a largura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1K",
+            "1.5K",
+            "2K",
+            "2.5K",
+            "3.5K",
+            "4K",
+            "auto"
+          ],
+          "default": "1K",
+          "help": "Tamanho da imagem: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP; \"auto\" escolhe pelo prompt. Maior resolução custa mais. Com imagem de referência, a primeira define a proporção."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG",
+          "help": "Formato do arquivo gerado: JPG é menor e não tem transparência; PNG preserva qualidade e transparência; WEBP é compacto e aceita transparência."
+        },
+        {
+          "name": "settings.mode",
+          "type": "choice",
+          "choices": [
+            "quality",
+            "fast"
+          ],
+          "default": "quality",
+          "help": "\"quality\" dá melhor tipografia, consistência e detalhe; \"fast\" é mais barato e rápido, bom para muitas imagens."
+        },
+        {
+          "name": "settings.grounding",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "force",
+            "off"
+          ],
+          "default": "off",
+          "help": "Busca informações na web para a imagem: \"auto\" o modelo decide, \"force\" sempre busca, \"off\" não busca."
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 10,
+          "help": "Imagens de referência (1 a 10, 20 MB cada, lado mínimo de 128 px) para editar ou guiar o resultado. O aplicativo envia arquivos de até 20 MB."
+        },
+        {
+          "name": "inputs.maskImage",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/png"
+          ],
+          "help": "Máscara de edição: branco é a área a alterar e preto é preservado. Vale para a primeira imagem de referência e deve ter a mesma proporção (tolerância de 3%)."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution ou width/height, não os dois."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md"
+    },
+    {
+      "id": "runware-image-nano-banana-3",
+      "providerId": "runware",
+      "modelId": "nano-banana-3",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 45000,
+          "help": "Descreva o que você quer gerar. Quanto mais específico (assunto, cenário, estilo, iluminação), melhor tende a ser o resultado. Obrigatório, exceto no aumento de resolução (upscale)."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "min": 512,
+          "max": 2048,
+          "help": "Largura do resultado, em pixels. Entre 512 e 2048 sai como enviado; outros tamanhos devem estar na tabela de dimensões. Deve ser enviada junto com a altura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "min": 512,
+          "max": 2048,
+          "help": "Altura do resultado, em pixels. Entre 512 e 2048 sai como enviado; outros tamanhos devem estar na tabela de dimensões. Deve ser enviada junto com a largura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1K",
+            "2K",
+            "4K",
+            "8K"
+          ],
+          "help": "Tamanho da imagem. Em geração, escolha 1K a 8K; no aumento de resolução (settings.task = upscale) é obrigatória e só aceita 2K, 4K ou 8K. Maior custa mais."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP",
+            "SVG"
+          ],
+          "default": "JPG",
+          "help": "Formato do arquivo gerado: JPG é menor e não tem transparência; PNG preserva qualidade e transparência; WEBP é compacto e aceita transparência."
+        },
+        {
+          "name": "settings.task",
+          "type": "choice",
+          "choices": [
+            "upscale"
+          ],
+          "help": "\"upscale\" aumenta a resolução de uma imagem de referência (até 4x por lado) sem prompt. Em branco, gera ou edita normalmente."
+        },
+        {
+          "name": "settings.background",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "opaque",
+            "transparent"
+          ],
+          "help": "Fundo da imagem: \"transparent\" gera com transparência (use PNG, WEBP ou SVG), \"opaque\" fundo sólido, \"auto\" deixa o modelo decidir."
+        },
+        {
+          "name": "settings.thinkingLevel",
+          "type": "choice",
+          "choices": [
+            "minimal",
+            "medium",
+            "high"
+          ],
+          "default": "medium",
+          "help": "Quanto o modelo \"pensa\" antes de gerar: mais raciocínio melhora prompts complexos, mas demora e pode custar mais."
+        },
+        {
+          "name": "settings.systemPrompt",
+          "type": "text",
+          "maxLength": 50000,
+          "help": "Instrução geral de estilo aplicada a toda a geração, antes do prompt."
+        },
+        {
+          "name": "settings.webSearch",
+          "type": "boolean",
+          "help": "Permite ao modelo consultar a web ao vivo para ser fiel a fatos. Custa US$ 0,014 a mais por uso."
+        },
+        {
+          "name": "settings.imageSearch",
+          "type": "boolean",
+          "help": "Permite ao modelo buscar imagens na web como base. Custa US$ 0,014 a mais por uso."
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 14,
+          "help": "Imagens de referência (até 14, 20 MB cada) para editar ou guiar o resultado. No aumento de resolução, só 1. O aplicativo envia arquivos de até 20 MB."
+        },
+        {
+          "name": "inputs.maskImage",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/png"
+          ],
+          "help": "Máscara PNG para edição localizada: branco é a área a editar e preto é preservado; mesmas dimensões da primeira referência. Não vale em 4K/8K."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution ou width/height, não os dois."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/google-gemini-nano-banana-3.md"
+    },
+    {
+      "id": "runware-video-happy-wan",
+      "providerId": "runware",
+      "modelId": "happy-wan",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "video-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 25000,
+          "help": "Descreva o que você quer no vídeo. Cite as mídias de referência como Image 1, Video 1, Audio 1 (numeradas a partir de 1). Quanto mais específico, melhor."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "help": "Largura do resultado, em pixels. Use um dos pares aceitos, por exemplo 1920x1080, 1080x1920, 1440x1440, 1280x720. Deve ser enviada junto com a altura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "help": "Altura do resultado, em pixels. Use um dos pares aceitos, por exemplo 1920x1080, 1080x1920, 1440x1440, 1280x720. Deve ser enviada junto com a largura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Tamanho e qualidade do vídeo. Resoluções maiores ficam mais nítidas e custam mais. Não pode ser usada com largura/altura."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 45,
+          "help": "Duração do vídeo, em segundos (2 a 45). Em branco, o modelo escolhe pela descrição. Em edição, deve ficar em branco (automático)."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4",
+          "help": "Formato do arquivo de vídeo gerado: MP4 (H.264) é o mais compatível; WEBM e MOV são alternativas."
+        },
+        {
+          "name": "settings.audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo."
+        },
+        {
+          "name": "settings.operation",
+          "type": "choice",
+          "choices": [
+            "edit",
+            "extend",
+            "reference"
+          ],
+          "help": "Tipo de trabalho: \"edit\" altera o vídeo de origem, \"extend\" continua o vídeo além do fim e \"reference\" cria um clipe novo a partir das mídias de referência. Em branco, o prompt decide."
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 2,
+          "help": "Imagem(ns) de quadro: uma imagem vira o primeiro quadro; duas viram o primeiro e o último. Não pode ser combinada com referências nem com vídeo de origem."
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 50,
+          "help": "Imagens de referência (até 50) para personagens, objetos ou estilo, citadas no prompt como Image 1, Image 2 etc."
+        },
+        {
+          "name": "inputs.video",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "help": "Vídeo de origem (2 a 45 s, até 100 MB) para editar ou estender. Não pode ser combinado com vídeos de referência, largura/altura nem imagens de quadro. O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "referenceVideos",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "maxItems": 10,
+          "help": "Vídeos de referência (até 10, cada um de 2 a 45 s, até 100 MB) para movimento ou aparência. O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "referenceAudios",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ],
+          "maxItems": 10,
+          "help": "Áudios de referência (até 10, até 15 MB cada, 45 s no total) para voz ou música. O aplicativo envia arquivos de até 15 MB."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution ou width/height, não os dois."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "frameImages",
+            "referenceImages"
+          ],
+          "message": "Imagens de quadro não podem ser combinadas com imagens de referência."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/alibaba-happywan.md"
+    },
+    {
+      "id": "runware-video-happy-wan-prime",
+      "providerId": "runware",
+      "modelId": "happy-wan-prime",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "video-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 25000,
+          "help": "Descreva o que você quer no vídeo. Cite as mídias de referência como Image 1, Video 1, Audio 1 (numeradas a partir de 1). Quanto mais específico, melhor."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "help": "Largura do resultado, em pixels. Use um dos pares aceitos, por exemplo 1920x1080, 1080x1920, 1440x1440, 1280x720. Deve ser enviada junto com a altura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "help": "Altura do resultado, em pixels. Use um dos pares aceitos, por exemplo 1920x1080, 1080x1920, 1440x1440, 1280x720. Deve ser enviada junto com a largura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Tamanho e qualidade do vídeo. Resoluções maiores ficam mais nítidas e custam mais. Não pode ser usada com largura/altura."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 45,
+          "help": "Duração do vídeo, em segundos (2 a 45). Em branco, o modelo escolhe pela descrição. Em edição, deve ficar em branco (automático)."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4",
+          "help": "Formato do arquivo de vídeo gerado: MP4 (H.264) é o mais compatível; WEBM e MOV são alternativas."
+        },
+        {
+          "name": "settings.audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Gera também o áudio do vídeo (som ambiente, vozes e música). Desligado, o vídeo sai mudo."
+        },
+        {
+          "name": "settings.operation",
+          "type": "choice",
+          "choices": [
+            "edit",
+            "extend",
+            "reference"
+          ],
+          "help": "Tipo de trabalho: \"edit\" altera o vídeo de origem, \"extend\" continua o vídeo além do fim e \"reference\" cria um clipe novo a partir das mídias de referência. Em branco, o prompt decide."
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 2,
+          "help": "Imagem(ns) de quadro: uma imagem vira o primeiro quadro; duas viram o primeiro e o último. Não pode ser combinada com referências nem com vídeo de origem."
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 50,
+          "help": "Imagens de referência (até 50) para personagens, objetos ou estilo, citadas no prompt como Image 1, Image 2 etc."
+        },
+        {
+          "name": "inputs.video",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "help": "Vídeo de origem (2 a 45 s, até 100 MB) para editar ou estender. Não pode ser combinado com vídeos de referência, largura/altura nem imagens de quadro. O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "referenceVideos",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "maxItems": 10,
+          "help": "Vídeos de referência (até 10, cada um de 2 a 45 s, até 100 MB) para movimento ou aparência. O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "referenceAudios",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ],
+          "maxItems": 10,
+          "help": "Áudios de referência (até 10, até 15 MB cada, 45 s no total) para voz ou música. O aplicativo envia arquivos de até 15 MB."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "resolution",
+            "width"
+          ],
+          "message": "Use resolution ou width/height, não os dois."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "frameImages",
+            "referenceImages"
+          ],
+          "message": "Imagens de quadro não podem ser combinadas com imagens de referência."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/alibaba-happywan-prime.md"
+    },
+    {
+      "id": "runware-video-ltx-shot-edit",
+      "providerId": "runware",
+      "modelId": "ltx-shot-edit",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "video-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva a mudança mostrada nos quadros editados (por exemplo, a nova cor do objeto) e como ela deve se espalhar pelo vídeo."
+        },
+        {
+          "name": "inputs.video",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "help": "Vídeo a editar (até 200 MB, até 241 quadros, 20 a 30 fps constantes, lado maior até 1920 px). A saída mantém tamanho, taxa de quadros, duração e áudio. O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "frameImages",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 10,
+          "help": "Imagens dos quadros já editados (1 a 10, 15 MB cada), com a mesma proporção do vídeo (tolerância de 1%). O modelo propaga a mudança para o resto do vídeo. O aplicativo envia arquivos de até 20 MB."
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "min": 0.5,
+          "max": 1.5,
+          "default": "1",
+          "help": "O quanto o vídeo pode mudar: valores menores preservam mais do original; 1 é o padrão e valores até 1,5 aplicam a edição com mais força."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4",
+          "help": "Formato do arquivo de vídeo gerado: MP4 (H.264) é o mais compatível; WEBM e MOV são alternativas."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/lightricks-ltx-shot-edit.md"
+    },
+    {
+      "id": "runware-video-ltx-compositing",
+      "providerId": "runware",
+      "modelId": "ltx-compositing",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "video-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o elemento adicionado e como ele deve se integrar à cena (luz, sombra, movimento). Recomendado, embora a documentação não o marque como obrigatório."
+        },
+        {
+          "name": "inputs.video",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "help": "Vídeo com a composição bruta: o elemento já colocado de forma aproximada (até 200 MB, até 20 s, 20 a 60 fps constantes). O modelo o integra à cena e a saída mantém tamanho, taxa de quadros e áudio. O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4",
+          "help": "Formato do arquivo de vídeo gerado: MP4 (H.264) é o mais compatível; WEBM e MOV são alternativas."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/lightricks-ltx-compositing.md"
+    },
+    {
+      "id": "runware-image-ideogram-4-6",
+      "providerId": "runware",
+      "modelId": "ideogram-4-6",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 10000,
+          "help": "Descreva o que você quer gerar. Quanto mais específico (assunto, cenário, estilo, iluminação), melhor tende a ser o resultado."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "min": 256,
+          "max": 4096,
+          "help": "Largura do resultado, em pixels. Múltiplos de 32; proporção de 1:6 a 6:1. Deve ser enviada junto com a altura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "min": 256,
+          "max": 4096,
+          "help": "Altura do resultado, em pixels. Múltiplos de 32; proporção de 1:6 a 6:1. Deve ser enviada junto com a largura e não pode ser usada com \"resolution\"."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG",
+          "help": "Formato do arquivo gerado: JPG é menor e não tem transparência; PNG preserva qualidade e transparência; WEBP é compacto e aceita transparência."
+        },
+        {
+          "name": "settings.quality",
+          "type": "choice",
+          "choices": [
+            "very_low",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "medium",
+          "help": "Qualidade da imagem: \"very_low\" é a mais barata (até 4 MP), \"high\" é a mais detalhada e a mais cara."
+        },
+        {
+          "name": "settings.background",
+          "type": "choice",
+          "choices": [
+            "transparent",
+            "opaque"
+          ],
+          "help": "\"transparent\" gera com fundo transparente (use PNG ou WEBP); \"opaque\" gera fundo sólido."
+        },
+        {
+          "name": "settings.magicPrompt",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "help": "Reescrita automática do prompt: \"on\" sempre melhora o texto, \"auto\" decide pelo conteúdo, \"off\" usa o texto exatamente como escrito. Não vale com imagem de referência."
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 5,
+          "help": "Imagens de referência (até 5, 25 MB cada): a primeira é a imagem a editar e as demais guiam a edição. O aplicativo envia arquivos de até 20 MB."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresTogether",
+          "parameters": [
+            "width",
+            "height"
+          ],
+          "message": "Largura e altura precisam ser enviadas juntas."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "referenceImages",
+            "settings.magicPrompt"
+          ],
+          "message": "Imagem de referência não pode ser combinada com magicPrompt."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/ideogram-4-6.md"
+    },
+    {
+      "id": "runware-image-ideogram-4-6-precise-edit",
+      "providerId": "runware",
+      "modelId": "ideogram-4-6-precise-edit",
+      "operation": "imageInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "positivePrompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 10000,
+          "help": "Descreva em linguagem natural a edição desejada (por exemplo, trocar a cor da camisa para azul)."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "JPG",
+            "PNG",
+            "WEBP"
+          ],
+          "default": "JPG",
+          "help": "Formato do arquivo gerado: JPG é menor e não tem transparência; PNG preserva qualidade e transparência; WEBP é compacto e aceita transparência."
+        },
+        {
+          "name": "settings.quality",
+          "type": "choice",
+          "choices": [
+            "very_low",
+            "low",
+            "medium",
+            "high"
+          ],
+          "default": "medium",
+          "help": "Qualidade da edição: \"very_low\" é a mais barata, \"high\" é a mais detalhada e bem mais cara."
+        },
+        {
+          "name": "settings.editRegion",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "none"
+          ],
+          "default": "auto",
+          "help": "Onde editar: \"auto\" o modelo acha a região, \"none\" considera a imagem inteira. (A API também aceita uma caixa [x1,y1,x2,y2], não confirmada.)"
+        },
+        {
+          "name": "seedImage",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem a editar (obrigatória, até 50 MB e 8192 px por lado). A saída mantém as dimensões dela. O aplicativo envia arquivos de até 20 MB."
+        },
+        {
+          "name": "inputs.maskImage",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/png"
+          ],
+          "help": "Máscara opcional com as mesmas dimensões da imagem: branco é a área a editar e preto é preservado."
+        },
+        {
+          "name": "referenceImages",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 4,
+          "help": "Imagens de referência opcionais (até 4; até 3 se houver máscara) que guiam a edição."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/ideogram-4-6-precise-edit.md"
+    },
+    {
+      "id": "runware-video-topaz-starlight-2-7",
+      "providerId": "runware",
+      "modelId": "topaz-starlight-2-7",
+      "operation": "upscale",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "upscale",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "inputs.video",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "help": "Vídeo a melhorar (até 9000 quadros)."
+        },
+        {
+          "name": "width",
+          "type": "integer",
+          "required": true,
+          "min": 16,
+          "max": 8192,
+          "help": "Largura máxima do resultado, em pixels. Funciona como um limite: a proporção do vídeo é mantida, então a saída pode ficar mais estreita."
+        },
+        {
+          "name": "height",
+          "type": "integer",
+          "required": true,
+          "min": 16,
+          "max": 8192,
+          "help": "Altura máxima do resultado, em pixels. Funciona como um limite: a proporção é mantida, então a saída pode ficar mais baixa."
+        },
+        {
+          "name": "fps",
+          "type": "number",
+          "min": 15,
+          "max": 240,
+          "help": "Quadros por segundo da saída (15 a 240). Em branco mantém o do vídeo original; outro valor faz interpolação de quadros e custa um pouco mais."
+        },
+        {
+          "name": "settings.sharpness",
+          "type": "number",
+          "min": 1,
+          "max": 5,
+          "default": "5",
+          "help": "Nitidez do resultado: valores baixos dão aspecto mais suave e natural; 5 é o máximo."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4",
+          "help": "Formato do arquivo de vídeo gerado: MP4 (H.264) é o mais compatível; WEBM e MOV são alternativas."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/topazlabs-starlight-2-7.md"
+    },
+    {
+      "id": "runware-video-p-video-2-pro-lipsync",
+      "providerId": "runware",
+      "modelId": "p-video-2-pro-lipsync",
+      "operation": "videoInference",
+      "httpMethod": "POST",
+      "path": "/v1",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "lip-sync",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "video-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "inputs.video",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/quicktime"
+          ],
+          "help": "Vídeo de uma pessoa falando com o rosto visível (até 100 MB, de 0,9 s a 7200 s). O aplicativo envia arquivos de até 50 MB."
+        },
+        {
+          "name": "inputs.audio",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ],
+          "help": "Áudio que substitui o som do vídeo e guia os lábios (até 64 MB, de 0,9 s a 14400 s). Usado como inputs.audio na API. O aplicativo envia arquivos de até 15 MB."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "outputFormat",
+          "type": "choice",
+          "choices": [
+            "MP4",
+            "WEBM",
+            "MOV"
+          ],
+          "default": "MP4",
+          "help": "Formato do arquivo de vídeo gerado: MP4 (H.264) é o mais compatível; WEBM e MOV são alternativas."
+        },
+        {
+          "name": "settings.safetyFilter",
+          "type": "boolean",
+          "help": "Ativa o filtro de moderação opcional do provedor, que bloqueia categorias extras de conteúdo."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://runware.ai/docs/models/prunaai-p-video-2-pro-lipsync.md"
     }
   ],
   "pricingProfiles": [
@@ -20192,6 +21822,431 @@
           "conditions": "Estimativa da página de preços da OpenAI (por minuto de áudio).",
           "effectiveAt": "2026-12-12T00:00:00Z",
           "sourceUrl": "https://developers.openai.com/api/docs/pricing",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-flux-3-1-video",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.06,
+          "conditions": "Faixa de modo qualidade com texto ou imagem de entrada, em promoção de 50% até 23/12/2026 (preço cheio do 720p: US$ 0,12 por segundo; os demais preços cheios não foram confirmados). Com referências o preço é um pouco maior e o modo fast é mais barato. Áudio incluso. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-video.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.11,
+          "conditions": "Faixa de modo qualidade com texto ou imagem de entrada, em promoção de 50% até 23/12/2026 (preço cheio do 720p: US$ 0,12 por segundo; os demais preços cheios não foram confirmados). Com referências o preço é um pouco maior e o modo fast é mais barato. Áudio incluso. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-video.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-2k",
+          "unit": "segundo de vídeo 2K",
+          "unitPrice": 0.14,
+          "conditions": "Faixa de modo qualidade com texto ou imagem de entrada, em promoção de 50% até 23/12/2026 (preço cheio do 720p: US$ 0,12 por segundo; os demais preços cheios não foram confirmados). Com referências o preço é um pouco maior e o modo fast é mais barato. Áudio incluso. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-video.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.205,
+          "conditions": "Faixa de modo qualidade com texto ou imagem de entrada, em promoção de 50% até 23/12/2026 (preço cheio do 720p: US$ 0,12 por segundo; os demais preços cheios não foram confirmados). Com referências o preço é um pouco maior e o modo fast é mais barato. Áudio incluso. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-video.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-flux-3-1",
+      "metrics": [
+        {
+          "metricId": "image-1k",
+          "unit": "imagem 1K",
+          "unitPrice": 0.015,
+          "conditions": "Faixa de modo qualidade, em promoção de 50% até 17/12/2026 (preço cheio do 1K: US$ 0,03; os demais preços cheios não foram confirmados). O modo fast é mais barato. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-1-5k",
+          "unit": "imagem 1.5K",
+          "unitPrice": 0.021,
+          "conditions": "Faixa de modo qualidade, em promoção de 50% até 17/12/2026 (preço cheio do 1K: US$ 0,03; os demais preços cheios não foram confirmados). O modo fast é mais barato. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem 2K",
+          "unitPrice": 0.03,
+          "conditions": "Faixa de modo qualidade, em promoção de 50% até 17/12/2026 (preço cheio do 1K: US$ 0,03; os demais preços cheios não foram confirmados). O modo fast é mais barato. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-2-5k",
+          "unit": "imagem 2.5K",
+          "unitPrice": 0.065,
+          "conditions": "Faixa de modo qualidade, em promoção de 50% até 17/12/2026 (preço cheio do 1K: US$ 0,03; os demais preços cheios não foram confirmados). O modo fast é mais barato. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-3-5k",
+          "unit": "imagem 3.5K",
+          "unitPrice": 0.102,
+          "conditions": "Faixa de modo qualidade, em promoção de 50% até 17/12/2026 (preço cheio do 1K: US$ 0,03; os demais preços cheios não foram confirmados). O modo fast é mais barato. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k",
+          "unit": "imagem 4K",
+          "unitPrice": 0.14,
+          "conditions": "Faixa de modo qualidade, em promoção de 50% até 17/12/2026 (preço cheio do 1K: US$ 0,03; os demais preços cheios não foram confirmados). O modo fast é mais barato. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/bfl-flux-3-1-image.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-nano-banana-3",
+      "metrics": [
+        {
+          "metricId": "image-1k",
+          "unit": "imagem 1K",
+          "unitPrice": 0.0336,
+          "conditions": "Cada saída custa ao menos o preço da faixa; busca (webSearch/imageSearch) soma US$ 0,014; cada imagem de referência soma US$ 0,00168. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-nano-banana-3.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem 2K",
+          "unitPrice": 0.0504,
+          "conditions": "Cada saída custa ao menos o preço da faixa; busca (webSearch/imageSearch) soma US$ 0,014; cada imagem de referência soma US$ 0,00168. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-nano-banana-3.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k",
+          "unit": "imagem 4K",
+          "unitPrice": 0.113,
+          "conditions": "Cada saída custa ao menos o preço da faixa; busca (webSearch/imageSearch) soma US$ 0,014; cada imagem de referência soma US$ 0,00168. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-nano-banana-3.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-8k",
+          "unit": "imagem 8K",
+          "unitPrice": 0.34,
+          "conditions": "Cada saída custa ao menos o preço da faixa; busca (webSearch/imageSearch) soma US$ 0,014; cada imagem de referência soma US$ 0,00168. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/google-gemini-nano-banana-3.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-happy-wan",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.05,
+          "conditions": "Cobra por segundo de saída mais por segundo de vídeo de entrada, à mesma taxa da resolução de saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-happywan.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1,
+          "conditions": "Cobra por segundo de saída mais por segundo de vídeo de entrada, à mesma taxa da resolução de saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-happywan.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.2,
+          "conditions": "Cobra por segundo de saída mais por segundo de vídeo de entrada, à mesma taxa da resolução de saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-happywan.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-happy-wan-prime",
+      "metrics": [
+        {
+          "metricId": "second-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.068,
+          "conditions": "Mais rápido que o HappyWan. Cobra segundos de saída mais segundos de vídeo de entrada (taxa menor). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-happywan-prime.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.14,
+          "conditions": "Mais rápido que o HappyWan. Cobra segundos de saída mais segundos de vídeo de entrada (taxa menor). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-happywan-prime.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.28,
+          "conditions": "Mais rápido que o HappyWan. Cobra segundos de saída mais segundos de vídeo de entrada (taxa menor). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/alibaba-happywan-prime.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-ltx-shot-edit",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo, lado menor até 720 px",
+          "unitPrice": 0.12,
+          "conditions": "Preço por segundo de vídeo, conforme o lado menor da saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/lightricks-ltx-shot-edit.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo, lado menor até 1080 px",
+          "unitPrice": 0.17,
+          "conditions": "Preço por segundo de vídeo, conforme o lado menor da saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/lightricks-ltx-shot-edit.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-ltx-compositing",
+      "metrics": [
+        {
+          "metricId": "second-720p",
+          "unit": "segundo de vídeo, lado menor até 720 px",
+          "unitPrice": 0.2,
+          "conditions": "Preço por segundo de vídeo, conforme o lado menor da saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/lightricks-ltx-compositing.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo, lado menor até 1080 px",
+          "unitPrice": 0.4,
+          "conditions": "Preço por segundo de vídeo, conforme o lado menor da saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/lightricks-ltx-compositing.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-1440p",
+          "unit": "segundo de vídeo, lado menor até 1440 px",
+          "unitPrice": 0.8,
+          "conditions": "Preço por segundo de vídeo, conforme o lado menor da saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/lightricks-ltx-compositing.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-2176p",
+          "unit": "segundo de vídeo, lado menor até 2176 px",
+          "unitPrice": 1.6,
+          "conditions": "Preço por segundo de vídeo, conforme o lado menor da saída. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/lightricks-ltx-compositing.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-ideogram-4-6",
+      "metrics": [
+        {
+          "metricId": "image-very-low",
+          "unit": "imagem até 2K, qualidade muito baixa",
+          "unitPrice": 0.008,
+          "conditions": "Texto para imagem, imagem de até 2K; em 4K o preço dobra (muito baixa: US$ 0,008 nas duas). Com imagem de referência a qualidade média em 4K custa US$ 0,20 e a alta, US$ 0,22 (até 2K) e US$ 0,60 (4K). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-low",
+          "unit": "imagem até 2K, qualidade baixa",
+          "unitPrice": 0.03,
+          "conditions": "Texto para imagem, imagem de até 2K; em 4K o preço dobra (muito baixa: US$ 0,008 nas duas). Com imagem de referência a qualidade média em 4K custa US$ 0,20 e a alta, US$ 0,22 (até 2K) e US$ 0,60 (4K). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-medium",
+          "unit": "imagem até 2K, qualidade média",
+          "unitPrice": 0.06,
+          "conditions": "Texto para imagem, imagem de até 2K; em 4K o preço dobra (muito baixa: US$ 0,008 nas duas). Com imagem de referência a qualidade média em 4K custa US$ 0,20 e a alta, US$ 0,22 (até 2K) e US$ 0,60 (4K). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-high",
+          "unit": "imagem até 2K, qualidade alta",
+          "unitPrice": 0.1,
+          "conditions": "Texto para imagem, imagem de até 2K; em 4K o preço dobra (muito baixa: US$ 0,008 nas duas). Com imagem de referência a qualidade média em 4K custa US$ 0,20 e a alta, US$ 0,22 (até 2K) e US$ 0,60 (4K). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-ideogram-4-6-precise-edit",
+      "metrics": [
+        {
+          "metricId": "image-very-low",
+          "unit": "imagem até 2K, qualidade muito baixa",
+          "unitPrice": 0.008,
+          "conditions": "Edição de imagem de até 2K; em 4K a qualidade baixa custa US$ 0,06, a média US$ 0,20 e a alta US$ 0,60 (muito baixa: US$ 0,008). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6-precise-edit.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-low",
+          "unit": "imagem até 2K, qualidade baixa",
+          "unitPrice": 0.03,
+          "conditions": "Edição de imagem de até 2K; em 4K a qualidade baixa custa US$ 0,06, a média US$ 0,20 e a alta US$ 0,60 (muito baixa: US$ 0,008). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6-precise-edit.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-medium",
+          "unit": "imagem até 2K, qualidade média",
+          "unitPrice": 0.06,
+          "conditions": "Edição de imagem de até 2K; em 4K a qualidade baixa custa US$ 0,06, a média US$ 0,20 e a alta US$ 0,60 (muito baixa: US$ 0,008). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6-precise-edit.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "image-high",
+          "unit": "imagem até 2K, qualidade alta",
+          "unitPrice": 0.22,
+          "conditions": "Edição de imagem de até 2K; em 4K a qualidade baixa custa US$ 0,06, a média US$ 0,20 e a alta US$ 0,60 (muito baixa: US$ 0,008). Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/ideogram-4-6-precise-edit.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-topaz-starlight-2-7",
+      "metrics": [
+        {
+          "metricId": "second-1080p",
+          "unit": "segundo de vídeo 1080p (origem 24 fps)",
+          "unitPrice": 0.0394,
+          "conditions": "ESTIMATIVA: o preço é definido por trabalho pelo provedor. Origem a 24 fps; 30 fps custa US$ 0,0493 (1080p) e US$ 0,108 (4K) por segundo, 60 fps US$ 0,0986 e US$ 0,215; mudar o fps de saída soma um pouco. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/topazlabs-starlight-2-7.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        },
+        {
+          "metricId": "second-4k",
+          "unit": "segundo de vídeo 4K (origem 24 fps)",
+          "unitPrice": 0.0862,
+          "conditions": "ESTIMATIVA: o preço é definido por trabalho pelo provedor. Origem a 24 fps; 30 fps custa US$ 0,0493 (1080p) e US$ 0,108 (4K) por segundo, 60 fps US$ 0,0986 e US$ 0,215; mudar o fps de saída soma um pouco. Falhas não são cobradas.",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/topazlabs-starlight-2-7.md",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "runware-p-video-2-pro-lipsync",
+      "metrics": [
+        {
+          "metricId": "second",
+          "unit": "segundo de vídeo",
+          "unitPrice": 0.025,
+          "conditions": "Falhas não são cobradas (https://runware.ai/docs/models-api/pricing.md).",
+          "currency": "USD",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://runware.ai/docs/models/prunaai-p-video-2-pro-lipsync.md",
           "verifiedAt": "2026-12-12T00:00:00Z"
         }
       ]

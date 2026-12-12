@@ -3673,3 +3673,31 @@ cb3cea39	Sekunde Video (720p, Referenz + neuer Abschnitt)
 f6b78e50	FLAC-Audio, verlustfrei komprimiert: originalgetreu wie WAV, aber mit kleinerer Datei.
 e6fde2fc	Komprimiertes MP3-Audio, von fast allen Programmen und Geräten lesbar.
 ade4d140	Unkomprimiertes WAV-Audio: originalgetreue Qualität und große Datei; geeignet für die Bearbeitung.
+178178d2	Bearbeitet das Quellvideo nach Ihrer Anfrage und behält den Rest bei.
+8f63c779	Erhöht die Auflösung des Referenzbilds, ohne ein neues Bild zu erzeugen. Verwendet keinen Anfragetext.
+2b4ee8ee	Etwa 2500 Pixel an der langen Seite (rund 8 Megapixel). Viele Details, höhere Kosten.
+6dc1962d	Etwa 3500 Pixel an der langen Seite (rund 12 Megapixel). Druckdetail, mit höheren Kosten und längerer Dauer.
+a2f911f4	Berücksichtigt das ganze Bild, ohne die Bearbeitung auf einen Bereich zu beschränken.
+4e16e0d8	Setzt das Quellvideo nach dem letzten Bild mit einem neuen Abschnitt fort.
+a142b3b3	Erstellt ein neues Video, das von den Referenzbildern, -videos und -audios geleitet wird.
+920d86d5	SVG-Vektorbild: bleibt beim Vergrößern scharf. Geeignet für Logos und einfache Illustrationen.
+45c49b39	Sucht nichts im Web: nutzt nur, was das Modell schon weiß. Am schnellsten und günstigsten.
+ebff3409	Das Modell entscheidet je nach Inhalt, ob es Ihren Text umschreibt.
+9e30c3d9	Das Modell entscheidet selbst, ob es für das Bild Informationen im Web suchen muss.
+71ccb484	Das Modell findet selbst den Bildbereich, den die Bearbeitung ändern soll.
+06de5b2b	Das Modell wählt die Größe nach Ihrer Anfrage.
+64581eba	Sehr niedrige Qualität: die günstigste und schnellste. Nur zum Ausprobieren von Ideen.
+96cbb6e0	Sucht vor dem Erzeugen immer im Web. Geeignet für aktuelle Themen oder Fakten, die stimmen müssen.
+1ba7f007	Verbessert und ergänzt Ihren Text vor dem Erzeugen immer. Gut für kurze Anfragen.
+29cd1022	Bild 2.5K
+8e3304cc	Bild 3.5K
+0eaf4314	Bild bis 2K, hohe Qualität
+0540666a	Bild bis 2K, niedrige Qualität
+bf5b703b	Bild bis 2K, sehr niedrige Qualität
+1f187670	Bild bis 2K, mittlere Qualität
+ab8fba71	Videosekunde 1080p (Quelle mit 24 fps)
+f3c2ee0d	Videosekunde 4K (Quelle mit 24 fps)
+b3d5992f	Videosekunde, kurze Seite bis 1080 px
+c9458900	Videosekunde, kurze Seite bis 1440 px
+171f4d86	Videosekunde, kurze Seite bis 2176 px
+edec9fd2	Videosekunde, kurze Seite bis 720 px

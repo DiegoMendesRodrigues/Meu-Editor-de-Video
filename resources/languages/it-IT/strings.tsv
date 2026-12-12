@@ -3978,3 +3978,31 @@ cb3cea39	secondo di video (720p, riferimento + nuovo tratto)
 f6b78e50	Audio FLAC compresso senza perdita di qualità: fedele come il WAV, con file più piccolo.
 e6fde2fc	Audio MP3 compresso, aperto da quasi tutti i programmi e dispositivi.
 ade4d140	Audio WAV senza compressione: qualità fedele e file grande; adatto al montaggio.
+178178d2	Modifica il video di origine secondo la tua richiesta, mantenendo il resto.
+8f63c779	Aumenta la risoluzione dell'immagine di riferimento senza creare una nuova immagine. Non usa testo di richiesta.
+2b4ee8ee	Circa 2500 pixel sul lato maggiore (circa 8 megapixel). Molto dettaglio, con costo maggiore.
+6dc1962d	Circa 3500 pixel sul lato maggiore (circa 12 megapixel). Dettaglio da stampa, con costo e tempo maggiori.
+a2f911f4	Considera l'intera immagine, senza limitare la modifica a una regione.
+4e16e0d8	Prosegue il video di origine oltre l'ultimo fotogramma con un nuovo tratto.
+a142b3b3	Crea un nuovo video guidato dalle immagini, dai video e dagli audio di riferimento.
+920d86d5	Immagine vettoriale SVG: resta nitida ingrandendola. Adatta a loghi e illustrazioni semplici.
+45c49b39	Non cerca nulla sul web: usa solo ciò che il modello sa già. È il più veloce ed economico.
+ebff3409	Il modello decide se riscrivere il tuo testo, in base al contenuto.
+9e30c3d9	Il modello decide da solo se deve cercare informazioni sul web per l'immagine.
+71ccb484	Il modello trova da solo la regione dell'immagine che la modifica deve cambiare.
+06de5b2b	Il modello sceglie la dimensione in base alla tua richiesta.
+64581eba	Qualità molto bassa: la più economica e veloce. Serve solo per provare idee.
+96cbb6e0	Cerca sempre sul web prima di generare. Adatta a temi attuali o fatti che devono essere corretti.
+1ba7f007	Migliora e dettaglia sempre il tuo testo prima di generare. Buona per richieste brevi.
+29cd1022	immagine 2.5K
+8e3304cc	immagine 3.5K
+0eaf4314	immagine fino a 2K, qualità alta
+0540666a	immagine fino a 2K, qualità bassa
+bf5b703b	immagine fino a 2K, qualità molto bassa
+1f187670	immagine fino a 2K, qualità media
+ab8fba71	secondo di video 1080p (origine a 24 fps)
+f3c2ee0d	secondo di video 4K (origine a 24 fps)
+b3d5992f	secondo di video, lato minore fino a 1080 px
+c9458900	secondo di video, lato minore fino a 1440 px
+171f4d86	secondo di video, lato minore fino a 2176 px
+edec9fd2	secondo di video, lato minore fino a 720 px

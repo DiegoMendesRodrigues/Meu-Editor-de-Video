@@ -29,6 +29,9 @@ public static class ExplicacaoDeOpcoes
         if (string.IsNullOrWhiteSpace(parameter) || string.IsNullOrWhiteSpace(value)) return ("", []);
         var v = value.Trim();
         var p = parameter.Trim();
+        // Parâmetros aninhados da Runware ("settings.mode", "inputs.video"): vale o último nome.
+        var dot = p.LastIndexOf('.');
+        if (dot >= 0 && dot < p.Length - 1) p = p[(dot + 1)..];
 
         if (Cmp.Equals(p, "aspect_ratio") || Cmp.Equals(p, "ratio")) return (Ratio(v), []);
         if (Cmp.Equals(p, "duration")) return Duration(v);
@@ -38,9 +41,11 @@ public static class ExplicacaoDeOpcoes
         if (Cmp.Equals(p, "language") || Cmp.Equals(p, "language_code")) return Language(v);
         if (Cmp.Equals(p, "voice")) return Voice(v);
 
-        var key = p switch
+        var key = p.ToLowerInvariant() switch
         {
-            "reasoning_effort" or "reasoning_level" or "thinking_level" => "reasoning",
+            "reasoning_effort" or "reasoning_level" or "thinking_level" or "thinkinglevel" => "reasoning",
+            "magicprompt" => "magic_prompt",
+            "editregion" => "edit_region",
             _ => p.ToLowerInvariant(),
         };
         return (Tables.TryGetValue(key, out var table) && table.TryGetValue(v, out var text) ? text : "", []);
@@ -113,6 +118,9 @@ public static class ExplicacaoDeOpcoes
         "1k" => "Cerca de 1000 pixels no lado maior. Boa para uso na tela e na internet; é a mais barata.",
         "1.5k" => "Cerca de 1500 pixels no lado maior. Mais detalhe que 1K, com custo intermediário.",
         "2k" => "Cerca de 2000 pixels no lado maior. Serve para telas grandes e impressões pequenas; custa mais.",
+        "2.5k" => "Cerca de 2500 pixels no lado maior (por volta de 8 megapixels). Muito detalhe, com custo maior.",
+        "3.5k" => "Cerca de 3500 pixels no lado maior (por volta de 12 megapixels). Detalhe de impressão, com custo e tempo maiores.",
+        "auto" => "O modelo escolhe o tamanho conforme o seu pedido.",
         "3k" => "Cerca de 3000 pixels no lado maior (por volta de 8 megapixels). Muito detalhe, com custo e tempo maiores.",
         "4k" => "Cerca de 4000 pixels no lado maior. Serve para impressão e cortes de detalhe; é a mais cara e a mais lenta.",
         "8k" => "Cerca de 8000 pixels no lado maior. O máximo de detalhe, para impressão grande e recortes; é o mais caro e o mais lento.",
@@ -138,6 +146,7 @@ public static class ExplicacaoDeOpcoes
             ["png"] = "Imagem sem perda de qualidade e com suporte a transparência. Serve para edição e para logotipos; o arquivo é maior.",
             ["jpg"] = "Imagem comprimida, com arquivo pequeno. Serve para fotos e uso na internet; não guarda transparência.",
             ["jpeg"] = "Imagem comprimida, com arquivo pequeno. Serve para fotos e uso na internet; não guarda transparência.",
+            ["svg"] = "Imagem vetorial SVG: não perde nitidez ao ampliar. Serve para logotipos e ilustrações simples.",
             ["webp"] = "Imagem moderna, pequena e de boa qualidade, com transparência. Serve para a internet; alguns programas antigos não abrem.",
             ["mp4"] = "Vídeo MP4, aberto por quase todos os programas e aparelhos. É a escolha mais segura para vídeo.",
             ["mov"] = "Vídeo MOV (QuickTime). Serve para edição profissional, principalmente em programas da Apple.",
@@ -197,6 +206,33 @@ public static class ExplicacaoDeOpcoes
 
     private static readonly Dictionary<string, Dictionary<string, string>> Tables = new(Cmp)
     {
+        ["grounding"] = new(Cmp)
+        {
+            ["auto"] = "O modelo decide sozinho se precisa buscar informações na web para a imagem.",
+            ["force"] = "Sempre busca informações na web antes de gerar. Serve para temas atuais ou fatos que precisam estar certos.",
+            ["off"] = "Não busca nada na web: usa só o que o modelo já sabe. É o mais rápido e barato.",
+        },
+        ["task"] = new(Cmp)
+        {
+            ["upscale"] = "Aumenta a resolução da imagem de referência, sem criar uma imagem nova. Não usa texto de pedido.",
+        },
+        ["magic_prompt"] = new(Cmp)
+        {
+            ["auto"] = "O modelo decide se reescreve o seu texto, conforme o conteúdo.",
+            ["on"] = "Sempre melhora e detalha o seu texto antes de gerar. Bom para pedidos curtos.",
+            ["off"] = "Usa o seu texto exatamente como foi escrito, sem acrescentar nada.",
+        },
+        ["operation"] = new(Cmp)
+        {
+            ["edit"] = "Altera o vídeo de origem conforme o seu pedido, mantendo o resto.",
+            ["extend"] = "Continua o vídeo de origem além do último quadro, com um trecho novo.",
+            ["reference"] = "Cria um vídeo novo guiado pelas imagens, vídeos e áudios de referência.",
+        },
+        ["edit_region"] = new(Cmp)
+        {
+            ["auto"] = "O modelo encontra sozinho a região da imagem que a edição deve alterar.",
+            ["none"] = "Considera a imagem inteira, sem limitar a edição a uma região.",
+        },
         ["acceleration"] = new(Cmp)
         {
             ["none"] = "Sem aceleração: a máxima fidelidade ao pedido, com geração mais lenta e cara.",
@@ -370,6 +406,7 @@ public static class ExplicacaoDeOpcoes
         ["quality"] = new(Cmp)
         {
             ["auto"] = "O modelo escolhe a qualidade conforme o pedido.",
+            ["very_low"] = "Qualidade muito baixa: a mais barata e rápida. Serve só para testar ideias.",
             ["low"] = "Qualidade baixa: mais rápida e mais barata. Serve para testes e rascunhos.",
             ["medium"] = "Qualidade média: bom equilíbrio entre custo, velocidade e detalhe.",
             ["high"] = "Qualidade alta: mais detalhe e mais nitidez, com custo e tempo maiores.",

@@ -3438,3 +3438,31 @@ cb3cea39	segundo de vídeo (720p, referencia + nuevo tramo)
 f6b78e50	Audio FLAC comprimido sin pérdida de calidad: fiel como el WAV, con archivo más pequeño.
 e6fde2fc	Audio MP3 comprimido, que abren casi todos los programas y dispositivos.
 ade4d140	Audio WAV sin compresión: calidad fiel y archivo grande; sirve para edición.
+178178d2	Edita el vídeo de origen según tu petición, manteniendo el resto.
+8f63c779	Aumenta la resolución de la imagen de referencia sin crear una imagen nueva. No usa texto de petición.
+2b4ee8ee	Unos 2500 píxeles en el lado mayor (alrededor de 8 megapíxeles). Mucho detalle, con mayor coste.
+6dc1962d	Unos 3500 píxeles en el lado mayor (alrededor de 12 megapíxeles). Detalle de impresión, con más coste y tiempo.
+a2f911f4	Considera la imagen entera, sin limitar la edición a una región.
+4e16e0d8	Continúa el vídeo de origen más allá del último fotograma con un tramo nuevo.
+a142b3b3	Crea un vídeo nuevo guiado por las imágenes, vídeos y audios de referencia.
+920d86d5	Imagen vectorial SVG: no pierde nitidez al ampliarla. Sirve para logotipos e ilustraciones simples.
+45c49b39	No busca nada en la web: usa solo lo que el modelo ya sabe. Es lo más rápido y barato.
+ebff3409	El modelo decide si reescribe tu texto, según el contenido.
+9e30c3d9	El modelo decide por sí mismo si necesita buscar información en la web para la imagen.
+71ccb484	El modelo encuentra por sí mismo la región de la imagen que la edición debe cambiar.
+06de5b2b	El modelo elige el tamaño según tu petición.
+64581eba	Calidad muy baja: la más barata y rápida. Sirve solo para probar ideas.
+96cbb6e0	Siempre busca información en la web antes de generar. Sirve para temas actuales o datos que deben ser correctos.
+1ba7f007	Siempre mejora y detalla tu texto antes de generar. Bueno para peticiones cortas.
+29cd1022	imagen 2.5K
+8e3304cc	imagen 3.5K
+0eaf4314	imagen de hasta 2K, calidad alta
+0540666a	imagen de hasta 2K, calidad baja
+bf5b703b	imagen de hasta 2K, calidad muy baja
+1f187670	imagen de hasta 2K, calidad media
+ab8fba71	segundo de vídeo 1080p (origen a 24 fps)
+f3c2ee0d	segundo de vídeo 4K (origen a 24 fps)
+b3d5992f	segundo de vídeo, lado menor de hasta 1080 px
+c9458900	segundo de vídeo, lado menor de hasta 1440 px
+171f4d86	segundo de vídeo, lado menor de hasta 2176 px
+edec9fd2	segundo de vídeo, lado menor de hasta 720 px

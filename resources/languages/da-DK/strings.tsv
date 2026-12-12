@@ -3980,3 +3980,31 @@ cb3cea39	sekund video (720p, reference + nyt stykke)
 f6b78e50	FLAC-lyd komprimeret uden kvalitetstab: lige så trofast som WAV, med en mindre fil.
 e6fde2fc	Komprimeret MP3-lyd, som kan åbnes af næsten alle programmer og enheder.
 ade4d140	WAV-lyd uden komprimering: trofast kvalitet og stor fil; velegnet til redigering.
+178178d2	Redigerer kildevideoen efter din anmodning og bevarer resten.
+8f63c779	Øger opløsningen på referencebilledet uden at oprette et nyt billede. Bruger ingen tekst.
+2b4ee8ee	Cirka 2500 pixel på den lange side (omkring 8 megapixel). Mange detaljer, til en højere pris.
+6dc1962d	Cirka 3500 pixel på den lange side (omkring 12 megapixel). Detaljer til tryk, med højere pris og tid.
+a2f911f4	Betragter hele billedet uden at begrænse redigeringen til et område.
+4e16e0d8	Fortsætter kildevideoen efter det sidste billede med et nyt stykke.
+a142b3b3	Opretter en ny video styret af referencebilleder, -videoer og -lyd.
+920d86d5	SVG-vektorbillede: forbliver skarpt ved forstørrelse. Egnet til logoer og enkle illustrationer.
+45c49b39	Søger ikke på nettet: bruger kun det, modellen allerede ved. Det hurtigste og billigste.
+ebff3409	Modellen afgør ud fra indholdet, om din tekst skal omskrives.
+9e30c3d9	Modellen afgør selv, om den skal søge oplysninger på nettet til billedet.
+71ccb484	Modellen finder selv det område af billedet, som redigeringen skal ændre.
+06de5b2b	Modellen vælger størrelsen efter din anmodning.
+64581eba	Meget lav kvalitet: den billigste og hurtigste. Kun til at prøve idéer af.
+96cbb6e0	Søger altid på nettet før generering. Egnet til aktuelle emner eller fakta, der skal være rigtige.
+1ba7f007	Forbedrer og uddyber altid din tekst før generering. God til korte anmodninger.
+29cd1022	billede 2.5K
+8e3304cc	billede 3.5K
+0eaf4314	billede op til 2K, høj kvalitet
+0540666a	billede op til 2K, lav kvalitet
+bf5b703b	billede op til 2K, meget lav kvalitet
+1f187670	billede op til 2K, middel kvalitet
+ab8fba71	videosekund 1080p (kilde på 24 fps)
+f3c2ee0d	videosekund 4K (kilde på 24 fps)
+b3d5992f	videosekund, korteste side op til 1080 px
+c9458900	videosekund, korteste side op til 1440 px
+171f4d86	videosekund, korteste side op til 2176 px
+edec9fd2	videosekund, korteste side op til 720 px
