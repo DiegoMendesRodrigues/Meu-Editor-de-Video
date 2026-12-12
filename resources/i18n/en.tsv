@@ -3871,3 +3871,7 @@ e23e73e4	Safety tolerance
 443730b6	Last image
 6d970c12	This provider's key starts with "{0}". The value you typed looks like something else (such as the key ID): copy the full key, which is only shown when it is created or rotated.
 bf012c02	Loading the options
+c668c761	Show the properties panel
+34482963	Hide the properties panel
+b0b9fe24	Manual
+6b623668	Assistant

@@ -64,6 +64,43 @@ public class EditorViewTests
     }
 
     [Fact]
+    public void Propriedades_ocultam_para_uma_barra_de_icones_e_cada_icone_reabre_na_sua_aba()
+    {
+        Run(fx =>
+        {
+            var (window, view) = Host(fx);
+            var painel = view.FindControl<Border>("PainelPropriedades")!;
+            var barra = view.FindControl<Border>("BarraPropriedades")!;
+            // O editor abre com a barra recolhida.
+            Assert.False(painel.IsVisible);
+            Assert.True(barra.IsVisible);
+            Capture(window, "editor-propriedades-ocultas");
+
+            // Ícone da aba Efeitos (índice 7): abre o painel e seleciona a aba.
+            var icone = barra.GetVisualDescendants().OfType<Button>().Single(b => (b.Tag as string) == "7");
+            icone.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            Assert.True(painel.IsVisible);
+            Assert.False(barra.IsVisible);
+            Assert.Equal(7, view.FindControl<TabControl>("AbasPropriedades")!.SelectedIndex);
+            Assert.True(painel.Bounds.Width >= 340, painel.Bounds.Width.ToString());
+
+            // O botão do painel o oculta de novo.
+            view.FindControl<Button>("BotaoOcultarPropriedades")!.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            Assert.False(painel.IsVisible);
+            Assert.True(barra.IsVisible);
+            view.MostrarPropriedades(true);
+
+            // No modo Vídeo o painel não se oculta.
+            view.AplicarLayout("Video");
+            view.MostrarPropriedades(false);
+            Assert.True(painel.IsVisible);
+            Assert.False(view.FindControl<Button>("BotaoOcultarPropriedades")!.IsVisible);
+        });
+    }
+
+    [Fact]
     public void Editor_escuro_e_claro_desenham_biblioteca_monitor_linha_do_tempo_e_propriedades()
     {
         var paths = Run(fx =>

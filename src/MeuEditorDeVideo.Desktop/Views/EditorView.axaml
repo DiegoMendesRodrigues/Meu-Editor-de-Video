@@ -174,11 +174,11 @@
         </Style>
     </UserControl.Styles>
 
-    <Grid x:Name="GradeEditor" RowDefinitions="Auto,*,Auto,300" ColumnDefinitions="*,Auto,400,0,0">
+    <Grid x:Name="GradeEditor" RowDefinitions="Auto,*,Auto,300" ColumnDefinitions="*,Auto,400,0,0,Auto">
         <!-- 1. Barra de título: logotipo, menu, ações rápidas, projeto e Exportar.
              Fica sob a área de legenda da janela (ExtendClientArea); os botões de minimizar/maximizar/fechar são do sistema,
              à direita (Windows). Arrastar uma parte vazia da faixa move a janela. -->
-        <Border x:Name="BarraTitulo" Grid.Row="0" Grid.ColumnSpan="5" Background="{DynamicResource Med.Panel}" MinHeight="40"
+        <Border x:Name="BarraTitulo" Grid.Row="0" Grid.ColumnSpan="6" Background="{DynamicResource Med.Panel}" MinHeight="40"
                 BorderBrush="{DynamicResource Med.Border}" BorderThickness="0,0,0,1">
             <Grid x:Name="GradeBarraTitulo">
                 <Grid.ColumnDefinitions>
@@ -1294,6 +1294,11 @@
         <!-- Painel C: Propriedades (altura total, do topo até a linha do tempo) -->
         <Border x:Name="PainelPropriedades" Grid.Row="1" Grid.RowSpan="3" Grid.Column="2" Classes="med-panel editor-painel" Margin="1">
             <Grid RowDefinitions="Auto,*,Auto">
+                <!-- Oculta o painel: os ícones das abas passam para a barra à direita -->
+                <Button x:Name="BotaoOcultarPropriedades" Grid.Row="0" HorizontalAlignment="Right" Margin="0,4,6,0" Padding="8,0" MinHeight="0" Classes="med-toolbar"
+                        Click="OcultarPropriedades_Click" ToolTip.Tip="Ocultar o painel de propriedades" AutomationProperties.Name="Ocultar o painel de propriedades">
+                    <TextBlock Text="»" FontSize="16" />
+                </Button>
                 <TabControl x:Name="AbasPropriedades" Grid.Row="1" Margin="6,6,6,6" Padding="0"
                             Background="{DynamicResource Med.Panel}"
                             BorderBrush="{DynamicResource Med.Border}">
@@ -1404,6 +1409,94 @@
                       VerticalAlignment="Stretch" ResizeBehavior="PreviousAndNext" Background="{DynamicResource Med.Background}" IsVisible="False" />
         <Border x:Name="PainelAssistente" Grid.Row="1" Grid.RowSpan="3" Grid.Column="4" Classes="med-panel editor-painel" Margin="1" IsVisible="False">
             <panels:AssistantPanel x:Name="Assistente" CloseRequested="Assistente_CloseRequested" />
+        </Border>
+
+        <!-- Barra de ícones das propriedades: aparece quando o painel está oculto; clicar num ícone abre o painel naquela aba -->
+        <Border x:Name="BarraPropriedades" Grid.Row="1" Grid.RowSpan="3" Grid.Column="5" Classes="med-panel editor-painel" Margin="1" Width="68" IsVisible="False">
+            <Grid RowDefinitions="*,Auto">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="2,4">
+                <Button Classes="editor-nav barra-prop" Click="MostrarPropriedades_Click" AutomationProperties.Name="Mostrar o painel de propriedades" ToolTip.Tip="Mostrar o painel de propriedades">
+                    <TextBlock Text="«" FontSize="18" HorizontalAlignment="Center" />
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="0" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Projeto}" ToolTip.Tip="{StaticResource Editor.Propriedades.Projeto}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE7C3;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Projeto}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="1" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Midia}" ToolTip.Tip="{StaticResource Editor.Propriedades.Midia}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE8B9;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Midia}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="2" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Video}" ToolTip.Tip="{StaticResource Editor.Propriedades.Video}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE714;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Video}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="3" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Texto}" ToolTip.Tip="{StaticResource Editor.Propriedades.Texto}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE8D2;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Texto}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="4" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Composicao}" ToolTip.Tip="{StaticResource Editor.Propriedades.Composicao}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE81E;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Composicao}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="5" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.IA}" ToolTip.Tip="{StaticResource Editor.Propriedades.IA}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE99A;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.IA}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="6" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Audio}" ToolTip.Tip="{StaticResource Editor.Propriedades.Audio}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE8D6;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Audio}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="7" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Efeitos}" ToolTip.Tip="{StaticResource Editor.Propriedades.Efeitos}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE706;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Efeitos}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="8" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Cor}" ToolTip.Tip="{StaticResource Editor.Propriedades.Cor}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE790;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Cor}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Tag="9" Click="AbaPropriedades_Click" AutomationProperties.Name="{StaticResource Editor.Propriedades.Historico}" ToolTip.Tip="{StaticResource Editor.Propriedades.Historico}">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE81C;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="{StaticResource Editor.Propriedades.Historico}" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                </StackPanel>
+            </ScrollViewer>
+            <!-- Atalhos de ajuda na parte de baixo da barra: manual do usuário e assistente virtual -->
+            <StackPanel Grid.Row="1" Margin="2,4,2,8">
+                <Button Classes="editor-nav barra-prop" Foreground="{DynamicResource Med.Accent}" Click="Manual_Click" ToolTip.Tip="Manual do usuário" AutomationProperties.Name="Manual do usuário">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE82D;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="Manual" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+                <Button Classes="editor-nav barra-prop" Foreground="{DynamicResource Med.Accent}" Click="AtalhoAssistente_Click" ToolTip.Tip="Assistente virtual" AutomationProperties.Name="Assistente virtual">
+                    <StackPanel>
+                        <TextBlock Classes="med-icon" Text="&#xE99A;" FontSize="18" HorizontalAlignment="Center" />
+                        <TextBlock Text="Assistente" Margin="0,3,0,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+            </Grid>
         </Border>
     </Grid>
 </UserControl>

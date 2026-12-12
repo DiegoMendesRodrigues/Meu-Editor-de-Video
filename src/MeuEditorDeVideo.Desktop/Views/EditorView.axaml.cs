@@ -42,6 +42,7 @@ public partial class EditorView : UserControl
         AreaCentral.ColumnDefinitions[0].MinWidth = 360;
         AreaCentral.ColumnDefinitions[2].MinWidth = 400;
         GradeEditor.RowDefinitions[3].MinHeight = 200;
+        MostrarPropriedades(false); // a barra de Propriedades começa recolhida; os ícones reabrem o painel
 
         MenuRegua.PropertyChanged += (_, e) =>
         {
@@ -283,6 +284,49 @@ public partial class EditorView : UserControl
     private ColumnDefinition ColunaBiblioteca => AreaCentral.ColumnDefinitions[0];
     private RowDefinition LinhaInferior => GradeEditor.RowDefinitions[3];
 
+    private bool _propriedadesOcultas;
+
+    private void OcultarPropriedades_Click(object? sender, RoutedEventArgs e) => MostrarPropriedades(false);
+
+    private void MostrarPropriedades_Click(object? sender, RoutedEventArgs e) => MostrarPropriedades(true);
+
+    /// <summary>Clique num ícone da barra: abre o painel de Propriedades já na aba daquele ícone.</summary>
+    private void AbaPropriedades_Click(object? sender, RoutedEventArgs e)
+    {
+        // Mostra primeiro: a aba inicial ("Projeto") só se aplica quando o painel aparece, e não pode sobrepor a escolhida.
+        MostrarPropriedades(true);
+        if (sender is Button { Tag: string tag } && int.TryParse(tag, out var indice) && indice >= 0 && indice < AbasPropriedades.ItemCount)
+        {
+            AbasPropriedades.SelectedIndex = indice;
+            // Na primeira vez o painel acabou de aparecer e ainda aplica a aba inicial: repete a escolha depois do layout.
+            Dispatcher.UIThread.Post(() => AbasPropriedades.SelectedIndex = indice, DispatcherPriority.Loaded);
+        }
+    }
+
+    /// <summary>
+    /// Oculta o painel de Propriedades (os ícones das abas ficam numa barra à direita) ou o mostra de volta, com a largura que tinha.
+    /// No modo de layout Vídeo o painel não se oculta.
+    /// </summary>
+    public void MostrarPropriedades(bool mostrar)
+    {
+        if (mostrar != _propriedadesOcultas) return;
+        if (!mostrar && _modoLayout == "Video") return;
+        _propriedadesOcultas = !mostrar;
+        if (mostrar)
+        {
+            ColunaPropriedades.MinWidth = 340;
+            ColunaPropriedades.Width = _larguraPropriedades;
+        }
+        else
+        {
+            _larguraPropriedades = ColunaPropriedades.Width;
+            ColunaPropriedades.MinWidth = 0;
+            ColunaPropriedades.Width = new GridLength(0);
+        }
+        PainelPropriedades.IsVisible = DivisorPropriedades.IsVisible = mostrar;
+        BarraPropriedades.IsVisible = !mostrar;
+    }
+
     private void ModoLayout_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is MenuItem { Tag: string modo }) AplicarLayout(modo);
@@ -302,6 +346,9 @@ public partial class EditorView : UserControl
         if (desmaximizar && BotaoMaximizarMonitor.IsChecked == true) BotaoMaximizarMonitor.IsChecked = false;
         foreach (var item in MenuModoLayout.Items.OfType<MenuItem>()) item.IsChecked = (string?)item.Tag == modo;
         if (modo == _modoLayout) return;
+        // No modo Vídeo o painel de Propriedades divide a área de cima com a biblioteca: ali ele não pode ficar oculto.
+        if (modo == "Video") MostrarPropriedades(true);
+        BotaoOcultarPropriedades.IsVisible = modo != "Video";
 
         // Volta ao padrão.
         if (_modoLayout == "Video")

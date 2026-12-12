@@ -29,7 +29,7 @@ public partial class BotoesTraducaoTests
             "+ Elipse", "Abrir", "Aplicar", "Cancelar", "Continuar", "Copiar", "Duplicar", "Exportar",
             "Exportar SRT/VTT…", "Exportar…", "Girar 90° ↺", "Girar 90° ↻", "Importar SRT/VTT…", "Importar SVG…",
             "Instalar", "Instalar todos", "Localizar…", "Normalizar", "Rastrear", "Reinstalar", "Restaurar todos",
-            "Seguir", "Sincronizar", "Soltar", "Textos", "Usar", "Vídeos",
+            "Seguir", "Sincronizar", "Soltar", "Texto", "Textos", "Usar", "Vídeo", "Vídeos",
         ],
         ["pt-PT"] =
         [
@@ -48,7 +48,7 @@ public partial class BotoesTraducaoTests
             "Reduzir ruído", "Reenquadrar", "Reinstalar", "Remover", "Remover atenuação", "Remover silêncios",
             "Remover trechos sem fala", "Repetir trecho", "Restaurar todos", "Retomar", "Seguir", "Sim",
             "Sincronizar", "Soltar", "Textos", "Transições", "Usar", "Verificar integridade", "Vídeos",
-            "Virar cartão 3D",
+            "Virar cartão 3D", "Áudio", "Composição", "Histórico", "Projeto", "Texto", "Vídeo",
         ],
     };
 

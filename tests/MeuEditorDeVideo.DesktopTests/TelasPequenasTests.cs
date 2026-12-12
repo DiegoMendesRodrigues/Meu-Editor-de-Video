@@ -32,6 +32,7 @@ public class TelasPequenasTests
         var ajuste = new AjusteDeEscala { Child = view };
         var window = new Window { Width = largura, Height = altura, Content = ajuste };
         window.Show();
+        view.MostrarPropriedades(true); // o editor abre com a barra de Propriedades recolhida
         try
         {
             foreach (var assistente in new[] { false, true })
