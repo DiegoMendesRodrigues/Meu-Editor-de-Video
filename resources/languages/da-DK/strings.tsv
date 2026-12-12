@@ -3979,3 +3979,30 @@ cb3cea39	sekund video (720p, reference + nyt stykke)
 f6b78e50	FLAC-lyd komprimeret uden kvalitetstab: lige så trofast som WAV, med en mindre fil.
 e6fde2fc	Komprimeret MP3-lyd, som kan åbnes af næsten alle programmer og enheder.
 ade4d140	WAV-lyd uden komprimering: trofast kvalitet og stor fil; velegnet til redigering.
+c7d8b00c	Animerer et startbillede: videoen begynder med det og følger teksten i anmodningen.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Opretter videoen alene ud fra teksten i anmodningen.
+35a93d02	Opretter en ny video styret af referencebilleder, -videoer og -lyd (figurer, stil, stemme).
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Isoler stemmen og reducer støjen
+aece6c73	Magyar
+2e887f33	Forbedrer teksten mere omhyggeligt for et bedre resultat; er standardindstillingen og tillader lange videoer.
+8d43d204	Forbedrer teksten hurtigt og let; tillader lange videoer (over 15 s).
+24f12e6f	HeyGens standardstemmemodel: naturlig tale, med betaling efter forbrug.
+ab5d1b71	Præcis tilstand: mere tro mod originalen og med bedre finish, men tager længere tid og koster mere.
+e54287fc	Hurtig tilstand: behandler hurtigere og koster mindre; god til de fleste videoer.
+3340aa18	Omskriver teksten maksimalt for at opnå den bedste kvalitet; tager længere tid og begrænser videoen til 15 s.
+8e1f046a	Română
+d1b1bfb2	Synkroniser læberne med en lyd
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Oversæt og dub en video
+54a97fc2	Skift stemmen i en optagelse
+1d9f56dd	Bruger din tekst præcis, som den er skrevet.
+5fb76b2f	Professionel version: mere tro mod anmodningen, med højere kvalitet, og tager længere tid.
+9f17df95	Hurtig version: genererer korte musikstykker på kort tid.
+8edf7690	Turboversion af HeyGens stemme: genererer hurtigere, til lange tekster eller mange anmodninger.
+4027f22d	Gratis turboversion af HeyGens stemme: kun de første 3 genereringer pr. konto er gratis; derefter kræves en af de betalte versioner.
+aa5b7359	minut lyd

@@ -902,4 +902,25 @@ public sealed class CentralDeIaTests
     }
 
     private static INavigationService Nav() => new FakeNavigation();
+    [Fact]
+    public void Secoes_de_filtro_abrem_e_fecham_e_o_provedor_comeca_fechado()
+    {
+        var page = new CentralDeIaViewModel(new Fixture().Service, Nav());
+        var catalog = page.Catalog;
+        Assert.True(catalog.CategoryOpen);
+        Assert.True(catalog.CapabilityOpen);
+        Assert.False(catalog.ProviderOpen);
+        Assert.Equal(["\u25BE", "\u25BE", "\u25B8"], [catalog.CategoryGlyph, catalog.CapabilityGlyph, catalog.ProviderGlyph]);
+
+        catalog.ToggleProviderCommand.Execute(null);
+        catalog.ToggleCategoryCommand.Execute(null);
+        Assert.True(catalog.ProviderOpen);
+        Assert.False(catalog.CategoryOpen);
+        Assert.Equal("\u25BE", catalog.ProviderGlyph);
+        Assert.Equal("\u25B8", catalog.CategoryGlyph);
+
+        catalog.ClearFiltersCommand.Execute(null); // limpar os filtros não mexe em quais seções estão abertas
+        Assert.True(catalog.ProviderOpen);
+        Assert.False(catalog.CategoryOpen);
+    }
 }

@@ -3979,3 +3979,30 @@ cb3cea39	video saniyesi (720p, referans + yeni bölüm)
 f6b78e50	Kalite kaybı olmadan sıkıştırılmış FLAC ses: WAV kadar sadık, daha küçük dosya.
 e6fde2fc	Sıkıştırılmış MP3 ses, hemen her program ve cihazda açılır.
 ade4d140	Sıkıştırmasız WAV ses: sadık kalite ve büyük dosya; düzenleme için uygundur.
+c7d8b00c	Başlangıç görüntüsünü canlandırır: video bu görüntüden başlar ve istek metnini izler.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Videoyu yalnızca istek metninden oluşturur.
+35a93d02	Referans görüntüler, videolar ve seslerle (karakterler, stil, ses) yönlendirilen yeni bir video oluşturur.
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Sesi ayır ve gürültüyü azalt
+aece6c73	Magyar
+2e887f33	Metni daha özenle iyileştirir, daha iyi sonuç verir; varsayılan ayardır ve uzun videolara izin verir.
+8d43d204	Metni hızlı ve hafif biçimde iyileştirir; uzun videolara izin verir (15 s üzeri).
+24f12e6f	HeyGen'in standart ses modeli: doğal konuşma, kullanıma göre ücretlendirilir.
+ab5d1b71	Hassas mod: daha sadık ve daha iyi bitirilmiş, ancak daha uzun sürer ve daha pahalıdır.
+e54287fc	Hızlı mod: daha çabuk işler ve daha ucuzdur; çoğu video için uygundur.
+3340aa18	Metni en üst düzeyde yeniden yazarak en iyi kaliteyi hedefler; daha uzun sürer ve videoyu 15 s ile sınırlar.
+8e1f046a	Română
+d1b1bfb2	Dudakları bir sesle eşleştir
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Bir videoyu çevir ve dublajla
+54a97fc2	Bir kaydın sesini değiştir
+1d9f56dd	Metninizi yazıldığı gibi aynen kullanır.
+5fb76b2f	Profesyonel sürüm: isteğe daha sadık, daha kaliteli ve daha uzun sürer.
+9f17df95	Hızlı sürüm: kısa müzik parçalarını kısa sürede üretir.
+8edf7690	HeyGen sesinin turbo sürümü: daha hızlı üretir, uzun metinler veya çok sayıda istek için.
+4027f22d	HeyGen sesinin ücretsiz turbo sürümü: her hesabın yalnızca ilk 3 üretimi ücretsizdir; sonrasında ücretli sürümlerden biri gerekir.
+aa5b7359	dakika ses

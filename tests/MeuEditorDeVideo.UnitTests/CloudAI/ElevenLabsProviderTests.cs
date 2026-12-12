@@ -618,4 +618,134 @@ public sealed class ElevenLabsProviderTests : IDisposable
         var result = await Provider(new FakeHandler(_ => FakeHandler.Json(200, "{}"))).CancelAsync("video-gen_1", default);
         Assert.False(result.Confirmed);
     }
+    // ---- efeitos sonoros, música, troca de voz e isolamento --------------------------------------------------------------
+
+    private static AiJobRequest Op(string endpoint, string model, string capability, Dictionary<string, string> parameters, IReadOnlyList<AiInputAsset>? inputs = null) => new()
+    {
+        JobId = Guid.NewGuid(),
+        ProviderId = "elevenlabs",
+        EndpointId = endpoint,
+        ProviderModelId = model,
+        CapabilityId = capability,
+        Parameters = parameters,
+        Inputs = inputs ?? [],
+    };
+
+    [Fact]
+    public async Task Efeitos_sonoros_enviam_o_corpo_documentado_e_gravam_o_audio_recebido()
+    {
+        var handler = new FakeHandler(_ => Audio(Mp3));
+        var provider = Provider(handler);
+
+        var result = await provider.SubmitAsync(Op("elevenlabs-sound-effects", "eleven_text_to_sound_v2", "sound-effects",
+            new() { ["text"] = "passos na neve", ["duration_seconds"] = "4.5", ["prompt_influence"] = "0.6", ["loop"] = "true", ["output_format"] = "mp3_44100_96" }), default);
+
+        Assert.True(result.Accepted);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("/v1/sound-generation", req.Uri.AbsolutePath);
+        Assert.Equal("?output_format=mp3_44100_96", req.Uri.Query);
+        Assert.Equal(Key, req.Header("xi-api-key"));
+        using var body = JsonDocument.Parse(req.Body!);
+        Assert.Equal("eleven_text_to_sound_v2", body.RootElement.GetProperty("model_id").GetString());
+        Assert.Equal(4.5m, body.RootElement.GetProperty("duration_seconds").GetDecimal());
+        Assert.True(body.RootElement.GetProperty("loop").GetBoolean());
+
+        var file = await provider.DownloadResultAsync(result.ProviderTaskId!, Path.Combine(_paths.Root, "saida-sfx"), default);
+        Assert.EndsWith(".mp3", file.LocalPath);
+    }
+
+    [Theory]
+    [InlineData("duration_seconds", "31")]
+    [InlineData("duration_seconds", "0.1")]
+    [InlineData("prompt_influence", "1.5")]
+    [InlineData("output_format", "pcm_44100")]
+    public async Task Efeitos_sonoros_recusam_valor_fora_do_intervalo_sem_chamar_a_rede(string name, string value)
+    {
+        var handler = new FakeHandler(_ => Audio(Mp3));
+        var result = await Provider(handler).SubmitAsync(Op("elevenlabs-sound-effects", "eleven_text_to_sound_v2", "sound-effects", new() { ["text"] = "chuva", [name] = value }), default);
+        Assert.False(result.Accepted);
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact]
+    public async Task Musica_usa_so_o_prompt_o_formato_automatico_e_nao_aceita_wav()
+    {
+        var handler = new FakeHandler(_ => Audio(Mp3));
+        var provider = Provider(handler);
+
+        var ok = await provider.SubmitAsync(Op("elevenlabs-music", "music_v2_5", "music-generation",
+            new() { ["prompt"] = "piano calmo ao amanhecer", ["music_length_ms"] = "30000", ["force_instrumental"] = "true" }), default);
+        Assert.True(ok.Accepted);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("/v1/music", req.Uri.AbsolutePath);
+        Assert.Equal("", req.Uri.Query); // "auto": o provedor escolhe o formato
+        using var body = JsonDocument.Parse(req.Body!);
+        Assert.Equal("music_v2_5", body.RootElement.GetProperty("model_id").GetString());
+        Assert.Equal(30000, body.RootElement.GetProperty("music_length_ms").GetInt64());
+        Assert.False(body.RootElement.TryGetProperty("composition_plan", out _));
+
+        var wav = await provider.SubmitAsync(Op("elevenlabs-music", "music_v2", "music-generation", new() { ["prompt"] = "x", ["output_format"] = "wav_48000" }), default);
+        Assert.False(wav.Accepted);
+        Assert.Single(handler.Requests);
+    }
+
+    [Fact]
+    public async Task Troca_de_voz_envia_o_audio_em_multipart_para_a_rota_voice_changer()
+    {
+        var handler = new FakeHandler(_ => Audio(Mp3));
+        var provider = Provider(handler);
+
+        var result = await provider.SubmitAsync(Op("elevenlabs-voice-changer", "eleven_multilingual_sts_v2", "voice-conversion",
+            new() { ["voice_id"] = "voz123", ["remove_background_noise"] = "true", ["seed"] = "7" }, [Asset()]), default);
+
+        Assert.True(result.Accepted);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("/v1/voice-changer/voz123", req.Uri.AbsolutePath);
+        Assert.Contains("name=model_id", req.Body);
+        Assert.Contains("eleven_multilingual_sts_v2", req.Body);
+        Assert.Contains("name=remove_background_noise", req.Body);
+        Assert.Contains("name=audio", req.Body);
+    }
+
+    [Fact]
+    public async Task Isolamento_de_audio_envia_so_o_arquivo_e_recusa_dois_arquivos_ou_modelo_de_outra_rota()
+    {
+        var handler = new FakeHandler(_ => Audio(Wav));
+        var provider = Provider(handler);
+
+        var ok = await provider.SubmitAsync(Op("elevenlabs-audio-isolation", "audio-isolation", "audio-isolation", new(), [Asset()]), default);
+        Assert.True(ok.Accepted);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("/v1/audio-isolation", req.Uri.AbsolutePath);
+        Assert.Contains("name=audio", req.Body);
+        var file = await provider.DownloadResultAsync(ok.ProviderTaskId!, Path.Combine(_paths.Root, "saida-iso"), default);
+        Assert.EndsWith(".wav", file.LocalPath);
+
+        var two = await provider.SubmitAsync(Op("elevenlabs-audio-isolation", "audio-isolation", "audio-isolation", new(), [Asset(), Asset()]), default);
+        Assert.False(two.Accepted);
+        var wrongModel = await provider.SubmitAsync(Op("elevenlabs-music", "music_v1", "music-generation", new() { ["prompt"] = "x" }), default);
+        Assert.False(wrongModel.Accepted);
+        Assert.Single(handler.Requests);
+    }
+    [Fact]
+    public async Task Lista_as_vozes_da_conta_antes_das_da_biblioteca_seguindo_o_cursor()
+    {
+        var handler = new FakeHandler(r => r.Uri.Query.Contains("next_page_token=pag2")
+            ? FakeHandler.Json(200, """{"voices":[{"voice_id":"vozC","name":"Clone da Ana","category":"cloned","labels":{"accent":"brasileiro"}},{"voice_id":"vozA","name":"Repetida","category":"premade"}],"has_more":false}""")
+            : FakeHandler.Json(200, """{"voices":[{"voice_id":"vozA","name":"Adam","category":"premade","labels":{"gender":"male","accent":"american"}},{"voice_id":"../mau","name":"Inválida","category":"premade"}],"has_more":true,"next_page_token":"pag2"}"""));
+        var provider = Provider(handler);
+        Assert.True(provider.HasOptions("voice_id"));
+        Assert.False(provider.HasOptions("text"));
+
+        var options = await provider.GetOptionsAsync("voice_id", default);
+
+        Assert.Equal([("vozC", "Clone da Ana (brasileiro)", true), ("vozA", "Adam (male, american)", false)], options.Select(o => (o.Value, o.Label, o.IsOwn)));
+        Assert.All(handler.Requests, r =>
+        {
+            Assert.Equal("/v2/voices", r.Uri.AbsolutePath);
+            Assert.Equal(Key, r.Header("xi-api-key"));
+            Assert.Equal(HttpMethod.Get, r.Method);
+        });
+        Assert.Equal(2, handler.Requests.Count);
+    }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 14,
+  "version": 17,
   "updatedAt": "2026-12-12T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -1116,6 +1116,102 @@
       "name": "Claude Haiku 4.5",
       "categories": [
         "language"
+      ]
+    },
+    {
+      "id": "elevenlabs-music-v2-5",
+      "manufacturerId": "elevenlabs",
+      "name": "ElevenLabs Music v2.5",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "elevenlabs-music-v2",
+      "manufacturerId": "elevenlabs",
+      "name": "ElevenLabs Music v2",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "elevenlabs-voice-changer",
+      "manufacturerId": "elevenlabs",
+      "name": "ElevenLabs Voice Changer",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "elevenlabs-audio-isolation",
+      "manufacturerId": "elevenlabs",
+      "name": "ElevenLabs Audio Isolation",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "magnific-sound-effects",
+      "manufacturerId": "magnific",
+      "name": "Magnific Sound Effects",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "magnific-lyria-3",
+      "manufacturerId": "google",
+      "name": "Lyria 3 (Magnific)",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "magnific-audio-isolation",
+      "manufacturerId": "meta",
+      "name": "Magnific Audio Isolation (SAM Audio)",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "magnific-kling-2-6-pro",
+      "manufacturerId": "kuaishou",
+      "name": "Kling 2.6 Pro (Magnific)",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "heygen-tts",
+      "manufacturerId": "heygen",
+      "name": "HeyGen Voice (narração)",
+      "categories": [
+        "audio"
+      ]
+    },
+    {
+      "id": "heygen-lipsync",
+      "manufacturerId": "heygen",
+      "name": "HeyGen Lipsync (sincronizar lábios)",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "heygen-video-translation",
+      "manufacturerId": "heygen",
+      "name": "HeyGen Video Translation (traduzir e dublar)",
+      "categories": [
+        "video"
+      ]
+    },
+    {
+      "id": "heygen-video-1",
+      "manufacturerId": "heygen",
+      "name": "HeyGen Video 1",
+      "categories": [
+        "video"
       ]
     }
   ],
@@ -3717,6 +3813,180 @@
       "availability": "underEvaluation",
       "documentationUrl": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
       "isEnabled": true
+    },
+    {
+      "id": "elevenlabs-sound-effects-v2",
+      "modelId": "elevenlabs-sound-effects-v2",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_text_to_sound_v2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-sound-effects"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert",
+      "isEnabled": true,
+      "pricingProfileId": "elevenlabs-sound-effects-v2"
+    },
+    {
+      "id": "elevenlabs-music-v2-5",
+      "modelId": "elevenlabs-music-v2-5",
+      "providerId": "elevenlabs",
+      "providerModelId": "music_v2_5",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-music"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/music/compose",
+      "isEnabled": true,
+      "pricingProfileId": "elevenlabs-music-v2-5"
+    },
+    {
+      "id": "elevenlabs-music-v2",
+      "modelId": "elevenlabs-music-v2",
+      "providerId": "elevenlabs",
+      "providerModelId": "music_v2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-music"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/music/compose",
+      "isEnabled": true,
+      "pricingProfileId": "elevenlabs-music-v2"
+    },
+    {
+      "id": "elevenlabs-voice-changer",
+      "modelId": "elevenlabs-voice-changer",
+      "providerId": "elevenlabs",
+      "providerModelId": "eleven_multilingual_sts_v2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-voice-changer"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-speech/convert",
+      "isEnabled": true,
+      "pricingProfileId": "elevenlabs-voice-changer"
+    },
+    {
+      "id": "elevenlabs-audio-isolation",
+      "modelId": "elevenlabs-audio-isolation",
+      "providerId": "elevenlabs",
+      "providerModelId": "audio-isolation",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "elevenlabs-audio-isolation"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/audio-isolation/convert",
+      "isEnabled": true,
+      "pricingProfileId": "elevenlabs-audio-isolation"
+    },
+    {
+      "id": "magnific-sound-effects",
+      "modelId": "magnific-sound-effects",
+      "providerId": "magnific",
+      "providerModelId": "sound-effects",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "magnific-sound-effects"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/sound-effects",
+      "isEnabled": true
+    },
+    {
+      "id": "magnific-lyria-3",
+      "modelId": "magnific-lyria-3",
+      "providerId": "magnific",
+      "providerModelId": "lyria-3",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "magnific-lyria-3"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/music-generation/lyria-3/generate",
+      "isEnabled": true
+    },
+    {
+      "id": "magnific-audio-isolation",
+      "modelId": "magnific-audio-isolation",
+      "providerId": "magnific",
+      "providerModelId": "audio-isolation",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "magnific-audio-isolation"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/audio-isolation",
+      "isEnabled": true
+    },
+    {
+      "id": "magnific-kling-2-6-pro",
+      "modelId": "magnific-kling-2-6-pro",
+      "providerId": "magnific",
+      "providerModelId": "kling-v2-6-pro",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "magnific-kling-2-6-pro"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/image-to-video/kling-v2-6-pro",
+      "isEnabled": true
+    },
+    {
+      "id": "heygen-tts",
+      "modelId": "heygen-tts",
+      "providerId": "heygen",
+      "providerModelId": "heygen-voice-1",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "heygen-tts"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/generate-model-speech",
+      "isEnabled": true
+    },
+    {
+      "id": "heygen-lipsync",
+      "modelId": "heygen-lipsync",
+      "providerId": "heygen",
+      "providerModelId": "lipsync",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "heygen-lipsync"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-lipsync",
+      "isEnabled": true
+    },
+    {
+      "id": "heygen-video-translation",
+      "modelId": "heygen-video-translation",
+      "providerId": "heygen",
+      "providerModelId": "video-translation",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "heygen-video-translation"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-video-translation",
+      "isEnabled": true
+    },
+    {
+      "id": "heygen-video-1",
+      "modelId": "heygen-video-1",
+      "providerId": "heygen",
+      "providerModelId": "heygen-video-1",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "heygen-video-1"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-heygen-video",
+      "isEnabled": true
     }
   ],
   "endpoints": [
@@ -4703,7 +4973,7 @@
           "type": "text",
           "required": true,
           "maxLength": 64,
-          "help": "Identificador da voz na conta do provedor. Copie-o da lista de vozes do site do provedor."
+          "help": "Identificador da voz na ElevenLabs. Clique em \"Carregar opções\" para escolher entre as vozes da sua conta e da biblioteca padrão, ou cole o id copiado do site."
         },
         {
           "name": "output_format",
@@ -9703,7 +9973,7 @@
           "type": "text",
           "required": true,
           "maxLength": 128,
-          "help": "Identificador do avatar (\"look\") na sua conta da HeyGen. Copie-o do painel da HeyGen."
+          "help": "Identificador do avatar (\"look\") na HeyGen. Clique em \"Carregar opções\" para escolher entre os avatares da sua conta e os públicos, ou cole o id copiado do painel da HeyGen."
         },
         {
           "name": "script",
@@ -16878,6 +17148,983 @@
       "status": "underEvaluation",
       "documentationUrl": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio",
       "validatedAt": null
+    },
+    {
+      "id": "elevenlabs-sound-effects",
+      "providerId": "elevenlabs",
+      "operation": "soundGeneration",
+      "httpMethod": "POST",
+      "path": "/v1/sound-generation",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "audio/mpeg",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minute",
+      "capabilities": [
+        {
+          "capabilityId": "sound-effects",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "help": "Descreva o som que você quer (por exemplo, \"passos em cascalho molhado\"). Quanto mais específico, melhor o resultado."
+        },
+        {
+          "name": "duration_seconds",
+          "type": "number",
+          "min": 0.5,
+          "max": 30,
+          "help": "Duração do efeito em segundos (de 0,5 a 30). Em branco, o modelo escolhe a duração pelo texto."
+        },
+        {
+          "name": "prompt_influence",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": "0.3",
+          "help": "Quanto o modelo segue o texto ao pé da letra (0 a 1). Valores altos dão resultados mais fiéis e menos variados."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "default": "false",
+          "help": "Gera um som que se repete sem emenda perceptível, útil para ambientes e fundos."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "mp3_44100_128",
+            "mp3_44100_192",
+            "mp3_44100_96",
+            "mp3_44100_64",
+            "mp3_44100_32",
+            "mp3_24000_48",
+            "mp3_22050_32",
+            "wav_24000",
+            "wav_48000"
+          ],
+          "default": "mp3_44100_128",
+          "help": "Formato do arquivo de áudio gerado. MP3 é menor e serve para quase tudo; WAV não tem perda de qualidade. Alguns formatos exigem plano pago maior."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert"
+    },
+    {
+      "id": "elevenlabs-music",
+      "providerId": "elevenlabs",
+      "operation": "compose",
+      "httpMethod": "POST",
+      "path": "/v1/music",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "audio/mpeg",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minute",
+      "capabilities": [
+        {
+          "capabilityId": "music-generation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "help": "Descreva a música: gênero, clima, instrumentos, andamento e, se quiser, a letra. Quanto mais detalhes, mais próximo do que você imagina."
+        },
+        {
+          "name": "music_length_ms",
+          "type": "integer",
+          "min": 3000,
+          "max": 600000,
+          "help": "Duração da música em milissegundos (3.000 a 600.000, ou seja, de 3 s a 10 min). Em branco, o modelo escolhe."
+        },
+        {
+          "name": "force_instrumental",
+          "type": "boolean",
+          "default": "false",
+          "help": "Garante uma música sem vocais."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "mp3_48000_128",
+            "mp3_48000_192",
+            "mp3_48000_240",
+            "mp3_48000_320",
+            "mp3_44100_128",
+            "mp3_44100_192",
+            "mp3_44100_96",
+            "mp3_44100_64",
+            "mp3_44100_32",
+            "mp3_24000_48",
+            "mp3_22050_32"
+          ],
+          "default": "auto",
+          "help": "Formato do arquivo de áudio gerado. MP3 serve para quase tudo; WAV não tem perda de qualidade."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/music/compose"
+    },
+    {
+      "id": "elevenlabs-voice-changer",
+      "providerId": "elevenlabs",
+      "operation": "voiceChanger",
+      "httpMethod": "POST",
+      "path": "/v1/voice-changer/{voice_id}",
+      "auth": "apiKeyHeader",
+      "inputFormat": "multipart/form-data",
+      "outputFormat": "audio/mpeg",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minute",
+      "capabilities": [
+        {
+          "capabilityId": "voice-conversion",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "audio",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio"
+          ],
+          "help": "Arquivo de áudio com a fala original. A entonação e a emoção dele são mantidas; só a voz muda.",
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ]
+        },
+        {
+          "name": "voice_id",
+          "type": "text",
+          "required": true,
+          "maxLength": 64,
+          "help": "Identificador da voz de destino na ElevenLabs: a gravação enviada será refeita com essa voz. Clique em \"Carregar opções\" quando a lista estiver disponível, ou copie o id da biblioteca de vozes do site."
+        },
+        {
+          "name": "remove_background_noise",
+          "type": "boolean",
+          "default": "false",
+          "help": "Limpa o ruído de fundo do áudio de entrada antes de trocar a voz."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 4294967295,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado. Em branco, o resultado é aleatório."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "mp3_44100_128",
+            "mp3_44100_192",
+            "mp3_44100_96",
+            "mp3_44100_64",
+            "mp3_44100_32",
+            "mp3_24000_48",
+            "mp3_22050_32",
+            "wav_24000",
+            "wav_48000"
+          ],
+          "default": "mp3_44100_128",
+          "help": "Formato do arquivo de áudio gerado: MP3 gera arquivos menores; WAV mantém a qualidade sem compressão."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/speech-to-speech/convert"
+    },
+    {
+      "id": "elevenlabs-audio-isolation",
+      "providerId": "elevenlabs",
+      "operation": "audioIsolation",
+      "httpMethod": "POST",
+      "path": "/v1/audio-isolation",
+      "auth": "apiKeyHeader",
+      "inputFormat": "multipart/form-data",
+      "outputFormat": "audio/mpeg",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minute",
+      "capabilities": [
+        {
+          "capabilityId": "audio-isolation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "audio",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio"
+          ],
+          "help": "Arquivo de áudio de onde a voz será separada do ruído e de outros sons.",
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ]
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://elevenlabs.io/docs/api-reference/audio-isolation/convert"
+    },
+    {
+      "id": "magnific-sound-effects",
+      "providerId": "magnific",
+      "modelId": "magnific-sound-effects",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/v1/ai/sound-effects",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "crédito",
+      "capabilities": [
+        {
+          "capabilityId": "sound-effects",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "maxLength": 2500,
+          "help": "Descreva o efeito sonoro que você quer: o que produz o som, o ambiente e a intensidade (por exemplo, \"passos lentos em cascalho molhado, à noite\"). Quanto mais específico, mais fiel o resultado."
+        },
+        {
+          "name": "duration_seconds",
+          "type": "number",
+          "required": true,
+          "min": 0.5,
+          "max": 22,
+          "default": "5",
+          "help": "Duração do efeito, em segundos (de 0,5 a 22). Efeitos mais longos custam mais."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o efeito é criado para repetir sem corte audível no final, útil para ambientes e fundos contínuos."
+        },
+        {
+          "name": "prompt_influence",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": "0.3",
+          "help": "Quanto o modelo segue o texto ao pé da letra: valores altos seguem melhor o pedido, com menos variação; valores baixos dão mais liberdade e variedade."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/sound-effects"
+    },
+    {
+      "id": "magnific-lyria-3",
+      "providerId": "magnific",
+      "modelId": "magnific-lyria-3",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/v1/ai/music-generation/lyria-3",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "crédito",
+      "capabilities": [
+        {
+          "capabilityId": "music-generation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a música: gênero, clima, instrumentos, andamento e para que ela serve (por exemplo, \"trilha calma de piano e cordas para uma cena de amanhecer\"). Mínimo de 10 caracteres."
+        },
+        {
+          "name": "model",
+          "type": "choice",
+          "default": "clip",
+          "choices": [
+            "clip",
+            "pro"
+          ],
+          "help": "Versão do modelo de música. \"clip\" é mais rápida e gera trechos curtos; \"pro\" tem mais fidelidade ao pedido. O que cada opção faz aparece na lista."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/music-generation/lyria-3/generate"
+    },
+    {
+      "id": "magnific-audio-isolation",
+      "providerId": "magnific",
+      "modelId": "magnific-audio-isolation",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/v1/ai/audio-isolation",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "crédito",
+      "capabilities": [
+        {
+          "capabilityId": "audio-isolation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "description",
+          "type": "text",
+          "required": true,
+          "maxLength": 2500,
+          "help": "O que isolar da gravação, em uma frase (por exemplo, \"a voz da mulher\" ou \"o som do violão\"). O modelo separa só esse som do restante."
+        },
+        {
+          "name": "audio",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav",
+            "audio/flac",
+            "audio/ogg",
+            "audio/mp4"
+          ],
+          "help": "A gravação do seu computador de onde o som será separado (MP3, WAV, FLAC, OGG ou M4A). O limite de tamanho não foi confirmado pelo provedor; o aplicativo aceita até 10 MB."
+        },
+        {
+          "name": "reranking_candidates",
+          "type": "integer",
+          "min": 1,
+          "max": 8,
+          "default": "1",
+          "help": "Quantas tentativas o modelo faz antes de escolher a melhor separação (de 1 a 8): valores maiores melhoram o resultado e demoram mais."
+        },
+        {
+          "name": "predict_spans",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o modelo tenta prever os trechos em que o som pedido aparece, o que ajuda em gravações longas com silêncios."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/audio-isolation"
+    },
+    {
+      "id": "magnific-kling-2-6-pro",
+      "providerId": "magnific",
+      "modelId": "magnific-kling-2-6-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/v1/ai/image-to-video/kling-v2-6-pro",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "crédito",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2500,
+          "help": "Descreva a cena e o movimento do vídeo. Com uma imagem de partida, descreva só o que deve se mover."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png"
+          ],
+          "help": "Imagem de partida do vídeo (do seu computador, até 10 MB, ao menos 300×300 pixels). Em branco, o vídeo é criado só pelo texto."
+        },
+        {
+          "name": "duration",
+          "type": "choice",
+          "required": true,
+          "default": "5",
+          "choices": [
+            "5",
+            "10"
+          ],
+          "help": "Duração do vídeo, em segundos. 10 segundos custam mais que 5."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "default": "widescreen_16_9",
+          "choices": [
+            "widescreen_16_9",
+            "social_story_9_16",
+            "square_1_1"
+          ],
+          "help": "Proporção do vídeo: horizontal (16:9), vertical de celular (9:16) ou quadrado (1:1). Com imagem de partida, a proporção segue a imagem."
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 2500,
+          "help": "O que você NÃO quer ver no vídeo (por exemplo, \"borrado, distorcido, texto na tela\")."
+        },
+        {
+          "name": "cfg_scale",
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": "0.5",
+          "help": "Quanto o modelo segue o texto: valores altos seguem melhor o pedido, com menos criatividade; valores baixos dão mais liberdade."
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Gera também o áudio do vídeo (som ambiente e vozes). Desligado, o vídeo sai mudo; gerar áudio pode custar mais."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.magnific.com/api-reference/image-to-video/kling-v2-6-pro"
+    },
+    {
+      "id": "heygen-tts",
+      "providerId": "heygen",
+      "modelId": "heygen-tts",
+      "operation": "createVideo",
+      "httpMethod": "POST",
+      "path": "/v3/models/audio/tts",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "credit",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-speech",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "voice_id",
+          "type": "text",
+          "required": true,
+          "maxLength": 128,
+          "help": "Identificador da voz na HeyGen (uma voz pública ou um clone da sua conta). Clique em \"Carregar opções\" para escolher entre as vozes disponíveis, ou cole o id."
+        },
+        {
+          "name": "text",
+          "type": "text",
+          "required": true,
+          "maxLength": 10000,
+          "help": "O texto que será falado (de 1 a 10.000 caracteres), em texto simples. Quanto mais natural a pontuação, mais natural a fala."
+        },
+        {
+          "name": "model",
+          "type": "choice",
+          "default": "heygen-voice-1",
+          "choices": [
+            "heygen-voice-1",
+            "heygen-voice-1-turbo",
+            "heygen-voice-1-turbo-free"
+          ],
+          "help": "Versão do modelo de voz da HeyGen. O que cada opção faz aparece na lista."
+        },
+        {
+          "name": "language",
+          "type": "choice",
+          "choices": [
+            "ar",
+            "be",
+            "bg",
+            "ca",
+            "cs",
+            "da",
+            "de",
+            "el",
+            "en",
+            "es",
+            "fa",
+            "fi",
+            "fr",
+            "he",
+            "hi",
+            "hr",
+            "hu",
+            "id",
+            "it",
+            "ja",
+            "ko",
+            "mk",
+            "ms",
+            "nl",
+            "pl",
+            "pt",
+            "ro",
+            "ru",
+            "sk",
+            "sl",
+            "sr",
+            "sv",
+            "ta",
+            "th",
+            "tl",
+            "tr",
+            "uk",
+            "vi",
+            "zh"
+          ],
+          "help": "Idioma da fala (código de 2 letras). Em branco, a HeyGen detecta o idioma pelo texto. Para português, use \"pt\"."
+        },
+        {
+          "name": "apply_text_normalization",
+          "type": "choice",
+          "default": "auto",
+          "choices": [
+            "auto",
+            "on",
+            "off"
+          ],
+          "help": "Define se o provedor escreve por extenso números, datas e siglas antes de falar (por exemplo, \"12\" vira \"doze\"). O que cada opção faz aparece na lista."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "min": 0.75,
+          "max": 1.25,
+          "default": "1",
+          "help": "Velocidade da fala: 1 é o normal; valores menores falam mais devagar e maiores, mais depressa (de 0,75 a 1,25)."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 4294967295,
+          "help": "Número que fixa o sorteio da geração: com o mesmo texto, a mesma voz e o mesmo número, o resultado tende a se repetir."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/generate-model-speech"
+    },
+    {
+      "id": "heygen-lipsync",
+      "providerId": "heygen",
+      "modelId": "heygen-lipsync",
+      "operation": "createVideo",
+      "httpMethod": "POST",
+      "path": "/v3/lipsyncs",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "credit",
+      "capabilities": [
+        {
+          "capabilityId": "lip-sync",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "video",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/webm"
+          ],
+          "help": "O vídeo do seu computador cujos lábios serão ajustados à nova fala (MP4 ou WebM, até 50 MB). O arquivo é enviado à conta da HeyGen só depois do seu consentimento."
+        },
+        {
+          "name": "audio",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ],
+          "help": "O áudio do seu computador que a pessoa do vídeo vai \"falar\" (MP3 ou WAV, até 50 MB)."
+        },
+        {
+          "name": "mode",
+          "type": "choice",
+          "default": "speed",
+          "choices": [
+            "speed",
+            "precision"
+          ],
+          "help": "Qualidade da sincronização: \"speed\" é mais rápida e mais barata; \"precision\" acompanha melhor os lábios, com mais espera e custo. O que cada opção faz aparece na lista."
+        },
+        {
+          "name": "enable_speech_enhancement",
+          "type": "boolean",
+          "default": "false",
+          "help": "Melhora a clareza da fala do áudio antes de sincronizar, reduzindo ruído de fundo."
+        },
+        {
+          "name": "disable_music_track",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, remove a trilha de música do resultado e deixa só a fala."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-lipsync"
+    },
+    {
+      "id": "heygen-video-translation",
+      "providerId": "heygen",
+      "modelId": "heygen-video-translation",
+      "operation": "createVideo",
+      "httpMethod": "POST",
+      "path": "/v3/video-translations",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "credit",
+      "capabilities": [
+        {
+          "capabilityId": "video-translation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "video",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/webm"
+          ],
+          "help": "O vídeo do seu computador que será traduzido e dublado (MP4 ou WebM, até 50 MB). O arquivo é enviado à conta da HeyGen só depois do seu consentimento."
+        },
+        {
+          "name": "output_language",
+          "type": "text",
+          "required": true,
+          "maxLength": 64,
+          "help": "Idioma de saída da tradução, escrito como a HeyGen o lista (por exemplo, \"Spanish (Spain)\", \"English (United States)\" ou \"Portuguese (Brazil)\"). Uma tradução por pedido."
+        },
+        {
+          "name": "input_language",
+          "type": "text",
+          "maxLength": 64,
+          "help": "Idioma falado no vídeo original, no mesmo formato. Em branco, a HeyGen detecta sozinha."
+        },
+        {
+          "name": "mode",
+          "type": "choice",
+          "default": "speed",
+          "choices": [
+            "speed",
+            "precision"
+          ],
+          "help": "Qualidade da tradução e da dublagem: \"speed\" é mais rápida e mais barata; \"precision\" tem mais fidelidade, com mais espera e custo. O que cada opção faz aparece na lista."
+        },
+        {
+          "name": "translate_audio_only",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, entrega só o áudio traduzido, sem refazer a imagem do vídeo."
+        },
+        {
+          "name": "enable_speech_enhancement",
+          "type": "boolean",
+          "default": "false",
+          "help": "Melhora a clareza da fala antes de traduzir, reduzindo ruído de fundo."
+        },
+        {
+          "name": "disable_music_track",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, remove a trilha de música do resultado e deixa só a fala."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-video-translation"
+    },
+    {
+      "id": "heygen-video-1",
+      "providerId": "heygen",
+      "modelId": "heygen-video-1",
+      "operation": "createVideo",
+      "httpMethod": "POST",
+      "path": "/v3/models/videos",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "credit",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "mode",
+          "type": "choice",
+          "required": true,
+          "default": "text_to_video",
+          "choices": [
+            "text_to_video",
+            "image_to_video",
+            "reference_to_video"
+          ],
+          "help": "Como criar o vídeo: só pelo texto, animando uma imagem de partida, ou guiado por imagens, vídeos e áudios de referência. O que cada opção faz aparece na lista."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 16000,
+          "help": "Descreva a cena, o movimento da câmera, o estilo e o clima do vídeo. Quanto mais específico, melhor o resultado."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "default": "768p",
+          "choices": [
+            "480p",
+            "768p",
+            "1080p",
+            "2k"
+          ],
+          "help": "Resolução do vídeo. 1080p e 2k custam cerca de 3 vezes mais que 768p e, em texto e referências, pedem proporção 16:9 ou 9:16."
+        },
+        {
+          "name": "duration",
+          "type": "choice",
+          "default": "5",
+          "choices": [
+            "auto",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          "help": "Duração do vídeo, em segundos (de 5 a 30), ou \"auto\" para o modelo decidir (de 8 a 30 s). Acima de 15 s exige o aprimoramento \"turbo\" ou \"quality\". O custo cresce com a duração."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "default": "16:9",
+          "choices": [
+            "21:9",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "adaptive"
+          ],
+          "help": "Proporção do vídeo (horizontal, vertical, quadrado). Com imagem de partida ou referências, \"adaptive\" segue a imagem."
+        },
+        {
+          "name": "prompt_enhancement",
+          "type": "choice",
+          "default": "quality",
+          "choices": [
+            "turbo",
+            "quality",
+            "disabled",
+            "ultraquality"
+          ],
+          "help": "Quanto a HeyGen reescreve o seu texto para melhorar o resultado. O que cada opção faz aparece na lista."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 4294967295,
+          "help": "Número que fixa o sorteio da geração: com o mesmo pedido e o mesmo número, o resultado tende a se repetir."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png"
+          ],
+          "help": "Imagem de partida do vídeo (só no modo \"imagem para vídeo\"; até 5 MB). O vídeo começa nela."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png"
+          ],
+          "help": "Imagem final opcional (só com imagem de partida): o vídeo termina nela. Até 5 MB."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png"
+          ],
+          "maxItems": 9,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o vídeo deve seguir. Só no modo \"referências\"; até 9, de até 5 MB cada."
+        },
+        {
+          "name": "reference_videos",
+          "type": "asset",
+          "assetKinds": [
+            "video"
+          ],
+          "mediaTypes": [
+            "video/mp4",
+            "video/webm"
+          ],
+          "maxItems": 3,
+          "help": "Vídeos de referência para copiar movimento, câmera ou estilo. Só no modo \"referências\"; até 3, de até 16 MB cada (somam até 15 s com os áudios)."
+        },
+        {
+          "name": "reference_audio",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/mpeg",
+            "audio/wav"
+          ],
+          "maxItems": 3,
+          "help": "Áudios de referência (voz, música ou ritmo) que o vídeo deve seguir. Só no modo \"referências\"; até 3, de até 16 MB cada."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.heygen.com/docs/reference/create-heygen-video"
     }
   ],
   "pricingProfiles": [
@@ -20107,6 +21354,81 @@
           "currency": "USD",
           "effectiveAt": "2026-12-12T00:00:00Z",
           "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-sound-effects-v2",
+      "metrics": [
+        {
+          "metricId": "audio-minute",
+          "unit": "minuto de áudio",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "Página de preços da API da ElevenLabs (12/12/2026); a duração mínima cobrada não foi confirmada.",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-music-v2-5",
+      "metrics": [
+        {
+          "metricId": "audio-minute",
+          "unit": "minuto de áudio",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "Página de preços da API da ElevenLabs (12/12/2026); a duração mínima cobrada não foi confirmada. Não informa se o valor vale para todos os modelos de música.",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-music-v2",
+      "metrics": [
+        {
+          "metricId": "audio-minute",
+          "unit": "minuto de áudio",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "Página de preços da API da ElevenLabs (12/12/2026); a duração mínima cobrada não foi confirmada. Não informa se o valor vale para todos os modelos de música.",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-voice-changer",
+      "metrics": [
+        {
+          "metricId": "audio-minute",
+          "unit": "minuto de áudio",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "Página de preços da API da ElevenLabs (12/12/2026); a duração mínima cobrada não foi confirmada.",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-audio-isolation",
+      "metrics": [
+        {
+          "metricId": "audio-minute",
+          "unit": "minuto de áudio",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "Página de preços da API da ElevenLabs (12/12/2026); a duração mínima cobrada não foi confirmada.",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://elevenlabs.io/pricing/api",
           "verifiedAt": "2026-12-12T00:00:00Z"
         }
       ]

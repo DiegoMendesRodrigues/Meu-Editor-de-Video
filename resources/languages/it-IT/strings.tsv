@@ -3977,3 +3977,30 @@ cb3cea39	secondo di video (720p, riferimento + nuovo tratto)
 f6b78e50	Audio FLAC compresso senza perdita di qualità: fedele come il WAV, con file più piccolo.
 e6fde2fc	Audio MP3 compresso, aperto da quasi tutti i programmi e dispositivi.
 ade4d140	Audio WAV senza compressione: qualità fedele e file grande; adatto al montaggio.
+c7d8b00c	Anima un'immagine iniziale: il video parte da essa e segue il testo della richiesta.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Crea il video solo a partire dal testo della richiesta.
+35a93d02	Crea un nuovo video guidato da immagini, video e audio di riferimento (personaggi, stile, voce).
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Isola la voce e riduci il rumore
+aece6c73	Magyar
+2e887f33	Migliora il testo con più cura, per un risultato migliore; è l'impostazione predefinita e consente video lunghi.
+8d43d204	Migliora il testo in modo rapido e leggero; consente video lunghi (oltre 15 s).
+24f12e6f	Modello vocale predefinito di HeyGen: parlato naturale, con addebito a consumo.
+ab5d1b71	Modalità precisa: più fedele e con una rifinitura migliore, ma richiede più tempo e costa di più.
+e54287fc	Modalità rapida: elabora più velocemente e costa meno; adatta alla maggior parte dei video.
+3340aa18	Riscrive il testo al massimo per ottenere la migliore qualità; richiede più tempo e limita il video a 15 s.
+8e1f046a	Română
+d1b1bfb2	Sincronizza le labbra con un audio
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Traduci e doppia un video
+54a97fc2	Cambia la voce di una registrazione
+1d9f56dd	Usa il tuo testo esattamente come è stato scritto.
+5fb76b2f	Versione professionale: più fedele alla richiesta, con maggiore qualità, e richiede più tempo.
+9f17df95	Versione rapida: genera brevi brani musicali in poco tempo.
+8edf7690	Versione turbo della voce HeyGen: genera più velocemente, per testi lunghi o molte richieste.
+4027f22d	Versione turbo gratuita della voce HeyGen: solo le prime 3 generazioni di ogni account sono gratuite; poi serve una delle versioni a pagamento.
+aa5b7359	minuto di audio

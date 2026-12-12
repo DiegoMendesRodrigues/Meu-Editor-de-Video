@@ -21,6 +21,8 @@ public static class Centralizacao
         {
             // Só os botões do aplicativo: fora os de modelos de controles (rolagem, seletores) e caixas de seleção.
             if (botao.TemplatedParent is not null || botao is CheckBox or RadioButton) continue;
+            // Cabeçalho de seção recolhível (triângulo + título): alinhado à esquerda de propósito, como uma linha de lista.
+            if (botao.Classes.Contains("ia-fold")) continue;
             if (!botao.IsEffectivelyVisible || botao.Bounds.Width <= 0 || botao.Bounds.Height <= 0) continue;
 
             var partes = new List<(Control Controle, Rect Area)>();

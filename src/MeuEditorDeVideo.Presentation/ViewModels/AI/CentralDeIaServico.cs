@@ -1050,6 +1050,10 @@ public static class CentralDeIaTexto
         CloudCapabilities.SoundEffects => Translator.T("Criar efeitos sonoros"),
         CloudCapabilities.Upscale => Translator.T("Ampliar e melhorar a nitidez"),
         CloudCapabilities.BackgroundRemoval => Translator.T("Remover o fundo"),
+        CloudCapabilities.VoiceConversion => Translator.T("Trocar a voz de uma gravação"),
+        CloudCapabilities.AudioIsolation => Translator.T("Isolar a voz e reduzir o ruído"),
+        CloudCapabilities.LipSync => Translator.T("Sincronizar os lábios com um áudio"),
+        CloudCapabilities.VideoTranslation => Translator.T("Traduzir e dublar um vídeo"),
         CloudCapabilities.PromptGeneration => Translator.T("Criar roteiros e ideias de cena"),
         _ => id,
     };

@@ -3979,3 +3979,30 @@ cb3cea39	detik video (720p, referensi + potongan baru)
 f6b78e50	Audio FLAC terkompresi tanpa kehilangan kualitas: setia seperti WAV, dengan file lebih kecil.
 e6fde2fc	Audio MP3 terkompresi, bisa dibuka oleh hampir semua program dan perangkat.
 ade4d140	Audio WAV tanpa kompresi: kualitas setia dan file besar; cocok untuk penyuntingan.
+c7d8b00c	Menganimasikan gambar awal: video dimulai dari gambar itu dan mengikuti teks permintaan.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Membuat video hanya dari teks permintaan.
+35a93d02	Membuat video baru berdasarkan gambar, video, dan audio referensi (karakter, gaya, suara).
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Mengisolasi suara dan mengurangi derau
+aece6c73	Magyar
+2e887f33	Menyempurnakan teks dengan lebih cermat untuk hasil yang lebih baik; ini pengaturan bawaan dan mendukung video panjang.
+8d43d204	Menyempurnakan teks dengan cepat dan ringan; mendukung video panjang (lebih dari 15 s).
+24f12e6f	Model suara standar HeyGen: ucapan alami, dengan biaya sesuai pemakaian.
+ab5d1b71	Mode presisi: lebih akurat dan hasil akhir lebih baik, tetapi lebih lama dan lebih mahal.
+e54287fc	Mode cepat: diproses lebih cepat dan lebih murah; cocok untuk sebagian besar video.
+3340aa18	Menulis ulang teks semaksimal mungkin demi kualitas terbaik; lebih lama dan membatasi video hingga 15 s.
+8e1f046a	Română
+d1b1bfb2	Menyinkronkan gerak bibir dengan audio
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Menerjemahkan dan mengisi suara video
+54a97fc2	Mengganti suara pada sebuah rekaman
+1d9f56dd	Menggunakan teks Anda persis seperti yang ditulis.
+5fb76b2f	Versi profesional: lebih sesuai dengan permintaan, kualitas lebih baik, dan lebih lama.
+9f17df95	Versi cepat: menghasilkan potongan musik pendek dalam waktu singkat.
+8edf7690	Versi turbo suara HeyGen: menghasilkan lebih cepat, untuk teks panjang atau banyak permintaan.
+4027f22d	Versi turbo gratis suara HeyGen: hanya 3 generasi pertama setiap akun yang gratis; setelah itu perlu salah satu versi berbayar.
+aa5b7359	menit audio

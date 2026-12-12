@@ -2073,3 +2073,30 @@ cb3cea39	segundo de vídeo (720p, referência + novo trecho)
 f6b78e50	Áudio FLAC comprimido sem perda de qualidade: fiel como o WAV, com ficheiro menor.
 e6fde2fc	Áudio MP3 comprimido, aberto por quase todos os programas e aparelhos.
 ade4d140	Áudio WAV sem compressão: qualidade fiel e ficheiro grande; serve para edição.
+c7d8b00c	Anima uma imagem inicial: o vídeo começa nela e segue o texto do pedido.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Cria o vídeo apenas a partir do texto do pedido.
+35a93d02	Cria um vídeo novo orientado por imagens, vídeos e áudios de referência (personagens, estilo, voz).
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Isolar a voz e reduzir o ruído
+aece6c73	Magyar
+2e887f33	Melhora o texto com mais cuidado, para um melhor resultado; é a definição predefinida e permite vídeos longos.
+8d43d204	Melhora o texto de forma rápida e leve; permite vídeos longos (acima de 15 s).
+24f12e6f	Modelo de voz predefinido da HeyGen: fala natural, com cobrança por utilização.
+ab5d1b71	Modo preciso: mais fiel e com melhor acabamento, mas demora mais e custa mais.
+e54287fc	Modo rápido: processa mais depressa e custa menos; bom para a maioria dos vídeos.
+3340aa18	Reescreve o texto ao máximo para procurar a melhor qualidade; demora mais e limita o vídeo a 15 s.
+8e1f046a	Română
+d1b1bfb2	Sincronizar os lábios com um áudio
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Traduzir e dobrar um vídeo
+54a97fc2	Trocar a voz de uma gravação
+1d9f56dd	Utiliza o seu texto exatamente como foi escrito.
+5fb76b2f	Versão profissional: mais fiel ao pedido, com mais qualidade, e demora mais.
+9f17df95	Versão rápida: gera excertos curtos de música em pouco tempo.
+8edf7690	Versão turbo da voz da HeyGen: gera mais depressa, para textos longos ou muitos pedidos.
+4027f22d	Versão turbo gratuita da voz da HeyGen: só as 3 primeiras gerações de cada conta são gratuitas; depois exige uma das versões pagas.
+aa5b7359	minuto de áudio

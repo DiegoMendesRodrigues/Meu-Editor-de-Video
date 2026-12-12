@@ -301,6 +301,9 @@ public static class CloudCapabilities
     public const string MusicGeneration = "music-generation";
     public const string SoundEffects = "sound-effects";
     public const string Upscale = "upscale";
+    public const string VoiceConversion = "voice-conversion";
+    public const string AudioIsolation = "audio-isolation";
+    public const string VideoTranslation = "video-translation";
     public const string Storyboard = "storyboard";
     public const string PromptGeneration = "prompt-generation";
 }

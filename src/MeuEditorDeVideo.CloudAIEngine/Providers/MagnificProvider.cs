@@ -17,6 +17,10 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// cabeçalho <c>x-magnific-api-key</c>; criar <c>POST /v1/ai/image-upscaler</c> (Upscaler Criativo) ou <c>POST /v1/ai/mystic</c> com
 /// JSON → <c>{data:{task_id, status, generated:[]}}</c>; consultar <c>GET {caminho}/{task_id}</c> (status CREATED, IN_PROGRESS,
 /// COMPLETED, FAILED; URLs em <c>data.generated[]</c>). A imagem do upscaler vai em base64 no campo <c>image</c>.
+/// Em 12/12/2026 entraram, com corpo e consulta conferidos na documentação, efeitos sonoros (<c>/v1/ai/sound-effects</c>), música
+/// (<c>/v1/ai/music-generation/lyria-3</c>), isolamento de áudio (<c>/v1/ai/audio-isolation</c>, áudio em base64) e Kling 2.6 Pro
+/// (<c>/v1/ai/image-to-video/kling-v2-6-pro</c>, consulta em <c>.../kling-v2-6/{task_id}</c>, sem o "-pro"). A documentação descreve a saída
+/// de todas como "imagem" (texto copiado) e não nomeia o host dos arquivos: o tipo vem da extensão da URL e o host continua restrito.
 /// NÃO USADOS: <c>webhook_url</c> (enviaria dados a outro destino), referências de estrutura e estilo do Mystic, <c>styling</c>, remoção
 /// de fundo (URL pública, resposta síncrona), Relight, Style Transfer, Precision, Expand, vídeo e demais modelos de imagem (corpos ou
 /// caminhos de consulta não confirmados na leitura). INCERTO, a confirmar com uma conta real: não há cancelamento nem endpoint de saldo
@@ -36,18 +40,38 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
     {
         ["/v1/ai/image-upscaler"] = "upscaler",
         ["/v1/ai/mystic"] = "mystic",
+        ["/v1/ai/sound-effects"] = "sfx",
+        ["/v1/ai/music-generation/lyria-3"] = "lyria",
+        ["/v1/ai/audio-isolation"] = "isolation",
+        ["/v1/ai/image-to-video/kling-v2-6-pro"] = "kling",
     };
+
+    /// <summary>Tipos cujo caminho de consulta não é o de criação: o Kling 2.6 Pro cria em <c>kling-v2-6-pro</c> e consulta em <c>kling-v2-6</c>.</summary>
+    private static readonly Dictionary<string, string> StatusPaths = new(StringComparer.Ordinal)
+    {
+        ["kling"] = "/v1/ai/image-to-video/kling-v2-6",
+    };
+
+    /// <summary>Tipos de áudio aceitos no isolamento (base64 no JSON); o limite de tamanho é o do adaptador.</summary>
+    private static readonly HashSet<string> AudioTypes = new(StringComparer.Ordinal) { "audio/mpeg", "audio/wav", "audio/flac", "audio/ogg", "audio/mp4" };
 
     /// <summary>Únicos campos de corpo que o adaptador envia (nada de webhook, referências nem estilos).</summary>
     private static readonly HashSet<string> AllowedFields = new(StringComparer.Ordinal)
     {
         "image", "scale_factor", "optimized_for", "prompt", "creativity", "hdr", "resemblance", "fractality", "engine",
         "resolution", "aspect_ratio", "model", "creative_detailing",
+        "text", "duration_seconds", "loop", "prompt_influence",
+        "description", "audio", "reranking_candidates", "predict_spans",
+        "duration", "negative_prompt", "cfg_scale", "generate_audio",
     };
 
     public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
         "ai-statics.freepik.com",
+        // A documentação não nomeia o host dos arquivos de áudio e vídeo (só o de exemplo das imagens): os domínios da própria Magnific
+        // e da Freepik valem até um teste com chave real mostrar o host exato.
+        "*.magnific.com",
+        "*.freepik.com",
     };
 
     /// <summary>Proporções que o modelo <c>fluid</c> do Mystic aceita (documentação do POST /v1/ai/mystic).</summary>
@@ -127,7 +151,7 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
                 if (p.Type == CloudParameterType.Asset)
                 {
                     var asset = request.Inputs.FirstOrDefault(i => i.ParameterName == p.Name);
-                    if (asset is not null) body[p.Name] = await EncodeAsync(asset, kind == "upscaler" ? ScaleOf(request.Parameters) : 1, cancellationToken).ConfigureAwait(false);
+                    if (asset is not null) body[p.Name] = await EncodeAsync(asset, kind, kind == "upscaler" ? ScaleOf(request.Parameters) : 1, cancellationToken).ConfigureAwait(false);
                 }
                 else if (request.Parameters.TryGetValue(p.Name, out var raw) && !string.IsNullOrWhiteSpace(raw))
                     body[p.Name] = ProviderJson.Typed(p, raw);
@@ -184,9 +208,10 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
         return false;
     }
 
-    private static async Task<JsonNode> EncodeAsync(AiInputAsset asset, int scale, CancellationToken ct)
+    private static async Task<JsonNode> EncodeAsync(AiInputAsset asset, string kind, int scale, CancellationToken ct)
     {
-        if (asset.MediaType is not ("image/jpeg" or "image/png"))
+        var accepted = kind == "isolation" ? AudioTypes.Contains(asset.MediaType) : asset.MediaType is "image/jpeg" or "image/png";
+        if (!accepted)
             throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio.");
         if (asset.SizeBytes is <= 0 || asset.SizeBytes > MaxUploadBytes)
             throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
@@ -234,7 +259,7 @@ internal sealed partial class MagnificProvider : CloudProviderBase, IDisposable
         var parts = providerTaskId.Split('~');
         if (parts.Length != 2 || !UuidLike().IsMatch(parts[1]) || Kinds.FirstOrDefault(k => k.Value == parts[0]).Key is not { } path)
             throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de tarefa inválido.");
-        return (path, parts[1]);
+        return (StatusPaths.GetValueOrDefault(parts[0], path), parts[1]);
     }
 
     private static JsonElement Record(JsonElement root) =>
