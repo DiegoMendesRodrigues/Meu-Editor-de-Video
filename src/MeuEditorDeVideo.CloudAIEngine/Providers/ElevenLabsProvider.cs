@@ -31,13 +31,17 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// fica em memória (limitado) até o <see cref="DownloadResultAsync"/> gravá-lo. Nenhuma URL vem do usuário nem do catálogo:
 /// <c>source_url</c>/<c>cloud_storage_url</c> e <c>webhook</c> nunca são enviados. NÃO foi validado com chave real nesta fase.
 /// </summary>
-internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemoteFileCleanup, ICloudBalanceProvider, IDisposable
+internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemoteFileCleanup, ICloudBalanceProvider, ICloudFieldOptionsProvider, IDisposable
 {
     public const string Id = "elevenlabs";
     public const string ApiHost = "api.elevenlabs.io";
     public const string TextToSpeechEndpointId = "elevenlabs-text-to-speech";
     public const string SpeechToTextEndpointId = "elevenlabs-speech-to-text";
     public const string VideoEndpointId = "elevenlabs-video-flows";
+    public const string SoundEffectsEndpointId = "elevenlabs-sound-effects";
+    public const string MusicEndpointId = "elevenlabs-music";
+    public const string VoiceChangerEndpointId = "elevenlabs-voice-changer";
+    public const string AudioIsolationEndpointId = "elevenlabs-audio-isolation";
 
     /// <summary>Prefixo do id de tarefa de vídeo: distingue a tarefa assíncrona (consultada no provedor) dos resultados síncronos em memória.</summary>
     private const string VideoTaskPrefix = "video-";
@@ -141,6 +145,53 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         }
     }
 
+    // ---- vozes da conta (GET /v2/voices) -------------------------------------------------------------------------------------
+
+    private const int VoicePageSize = 100, VoiceMaxPages = 5;
+
+    public bool HasOptions(string parameterName) => string.Equals(parameterName, "voice_id", StringComparison.Ordinal);
+
+    /// <summary>
+    /// Vozes que podem ir em <c>voice_id</c>: as da conta (clonadas, geradas e profissionais) e as da biblioteca padrão, em até
+    /// <see cref="VoiceMaxPages"/> páginas de <see cref="VoicePageSize"/> (cursor <c>next_page_token</c>). Só leitura; o campo continua
+    /// aceitando qualquer id digitado.
+    /// </summary>
+    public async Task<IReadOnlyList<ProviderFieldOption>> GetOptionsAsync(string parameterName, CancellationToken cancellationToken)
+    {
+        if (!HasOptions(parameterName)) return [];
+        var key = RequireKey();
+        var own = new List<ProviderFieldOption>();
+        var library = new List<ProviderFieldOption>();
+        string? token = null;
+        for (var page = 0; page < VoiceMaxPages; page++)
+        {
+            var query = $"page_size={VoicePageSize}&include_total_count=false" + (token is null ? "" : "&next_page_token=" + Uri.EscapeDataString(token));
+            var response = await _api.SendAsync(HttpMethod.Get, "/v2/voices", query, null, Headers(key), key, cancellationToken).ConfigureAwait(false);
+            if (response.Status != 200) throw FromResponse(response, key, ambiguousOnFailure: false);
+            using var doc = ParseJson(response, ambiguous: false);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("voices", out var voices) || voices.ValueKind != JsonValueKind.Array)
+                throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A lista de vozes veio em formato inesperado.");
+            foreach (var voice in voices.EnumerateArray())
+            {
+                if (Str(voice, "voice_id") is not { } id || !VoiceIdPattern().IsMatch(id) || own.Concat(library).Any(o => o.Value == id)) continue;
+                var name = Str(voice, "name") is { Length: > 0 } n ? n.Trim() : id;
+                if (name.Length > 80) name = name[..80];
+                var details = new List<string>();
+                if (voice.TryGetProperty("labels", out var labels) && labels.ValueKind == JsonValueKind.Object)
+                    foreach (var label in new[] { "gender", "accent", "age", "use_case" })
+                        if (Str(labels, label) is { Length: > 0 and <= 40 } value) details.Add(value);
+                var isPremade = Str(voice, "category") is "premade";
+                var option = new ProviderFieldOption(id, details.Count > 0 ? $"{name} ({string.Join(", ", details)})" : name, !isPremade);
+                (isPremade ? library : own).Add(option);
+            }
+            var more = root.TryGetProperty("has_more", out var hm) && hm.ValueKind == JsonValueKind.True;
+            token = Str(root, "next_page_token");
+            if (!more || string.IsNullOrEmpty(token)) break;
+        }
+        return [.. own, .. library];
+    }
+
     // ---- envio ---------------------------------------------------------------------------------------------------------
 
     public override async Task<ProviderSubmitResult> SubmitAsync(AiJobRequest request, CancellationToken cancellationToken)
@@ -155,6 +206,10 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
                 TextToSpeechEndpointId => await SubmitSpeechAsync(request, key, cancellationToken).ConfigureAwait(false),
                 SpeechToTextEndpointId => await SubmitTranscriptionAsync(request, key, cancellationToken).ConfigureAwait(false),
                 VideoEndpointId => await SubmitVideoAsync(request, key, cancellationToken).ConfigureAwait(false),
+                SoundEffectsEndpointId => await SubmitSoundEffectsAsync(request, key, cancellationToken).ConfigureAwait(false),
+                MusicEndpointId => await SubmitMusicAsync(request, key, cancellationToken).ConfigureAwait(false),
+                VoiceChangerEndpointId => await SubmitVoiceChangerAsync(request, key, cancellationToken).ConfigureAwait(false),
+                AudioIsolationEndpointId => await SubmitAudioIsolationAsync(request, key, cancellationToken).ConfigureAwait(false),
                 _ => throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Endpoint desconhecido para este provedor."),
             };
         }
@@ -278,6 +333,138 @@ internal sealed partial class ElevenLabsProvider : CloudProviderBase, ICloudRemo
         var data = new UTF8Encoding(false).GetBytes(output.ToJsonString());
         var providerId = Str(root, "transcription_id");
         return new ProviderSubmitResult(true, Store("stt-", data, ".json", "application/json", providerId));
+    }
+
+    // ---- efeitos sonoros, música, troca de voz e isolamento (síncronos, resposta binária de áudio) ---------------------------
+
+    private static readonly HashSet<string> SoundEffectModels = new(StringComparer.Ordinal) { "eleven_text_to_sound_v2" };
+    private static readonly HashSet<string> MusicModels = new(StringComparer.Ordinal) { "music_v2", "music_v2_5" };
+    private static readonly HashSet<string> VoiceChangerModels = new(StringComparer.Ordinal) { "eleven_multilingual_sts_v2", "eleven_english_sts_v2" };
+
+    /// <summary>Formatos de saída de áudio com contêiner reconhecível (MP3 e WAV); opus e PCM bruto ficam de fora.</summary>
+    private static readonly HashSet<string> ConvertibleFormats = new(StringComparer.Ordinal)
+    {
+        "mp3_22050_32", "mp3_24000_48", "mp3_44100_32", "mp3_44100_64", "mp3_44100_96", "mp3_44100_128", "mp3_44100_192",
+        "mp3_48000_128", "mp3_48000_192", "mp3_48000_240", "mp3_48000_320", "wav_24000", "wav_48000",
+    };
+
+    private string PickFormat(IReadOnlyDictionary<string, string> p, string fallback, bool allowAuto, bool allowWav = true)
+    {
+        var format = Optional(p, "output_format") ?? fallback;
+        if (allowAuto && format == "auto") return format;
+        if (!ConvertibleFormats.Contains(format) || (!allowWav && format.StartsWith("wav_", StringComparison.Ordinal))) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Formato de saída não aceito.");
+        return format;
+    }
+
+    private static decimal Number(IReadOnlyDictionary<string, string> p, string name, decimal min, decimal max)
+    {
+        var raw = p[name];
+        if (!decimal.TryParse(raw, NumberStyles.Number, CultureInfo.InvariantCulture, out var n) || n < min || n > max)
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, $"{name} fora do intervalo.");
+        return n;
+    }
+
+    private static bool Flag(IReadOnlyDictionary<string, string> p, string name)
+    {
+        var raw = p[name];
+        return raw is "true" or "false" ? raw == "true" : throw new CloudProviderException(CloudErrorCodes.InvalidParameters, name + " precisa ser true ou false.");
+    }
+
+    /// <summary>Envia um corpo (JSON ou multipart), confere o áudio devolvido pelos bytes e o guarda para o download.</summary>
+    private async Task<ProviderSubmitResult> SendAudioAsync(string path, string format, HttpContent content, string key, string prefix, CancellationToken ct)
+    {
+        var headers = Headers(key);
+        headers["Accept"] = "*/*";
+        var query = format == "auto" ? null : "output_format=" + Uri.EscapeDataString(format);
+        var response = await SendBilledAsync(HttpMethod.Post, path, query, content, headers, key, ct).ConfigureAwait(false);
+        EnsureOk(response, key);
+        var (extension, mediaType) = SniffAudio(response.Body)
+            ?? throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta não é um arquivo de áudio reconhecido.", ambiguous: true);
+        if (format.StartsWith("wav_", StringComparison.Ordinal) && extension != ".wav" || format.StartsWith("mp3_", StringComparison.Ordinal) && extension != ".mp3")
+            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "O áudio recebido não corresponde ao formato pedido.", ambiguous: true);
+        return new ProviderSubmitResult(true, Store(prefix, response.Body, extension, mediaType));
+    }
+
+    private async Task<ProviderSubmitResult> SubmitSoundEffectsAsync(AiJobRequest request, string key, CancellationToken ct)
+    {
+        var p = request.Parameters;
+        Allow(p, "text", "duration_seconds", "prompt_influence", "loop", "output_format");
+        if (!SoundEffectModels.Contains(request.ProviderModelId)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Modelo de efeitos sonoros não aceito.");
+        var text = Required(p, "text");
+        if (text.Length > 5_000) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O texto passa do limite.");
+        var format = PickFormat(p, "mp3_44100_128", allowAuto: false);
+        var body = new JsonObject { ["text"] = text, ["model_id"] = request.ProviderModelId };
+        if (Optional(p, "duration_seconds") is not null) body["duration_seconds"] = Number(p, "duration_seconds", 0.5m, 30m);
+        if (Optional(p, "prompt_influence") is not null) body["prompt_influence"] = Number(p, "prompt_influence", 0m, 1m);
+        if (Optional(p, "loop") is not null) body["loop"] = Flag(p, "loop");
+        using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+        return await SendAudioAsync("/v1/sound-generation", format, content, key, "sfx-", ct).ConfigureAwait(false);
+    }
+
+    private async Task<ProviderSubmitResult> SubmitMusicAsync(AiJobRequest request, string key, CancellationToken ct)
+    {
+        var p = request.Parameters;
+        Allow(p, "prompt", "music_length_ms", "force_instrumental", "output_format");
+        if (!MusicModels.Contains(request.ProviderModelId)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Modelo de música não aceito.");
+        var prompt = Required(p, "prompt");
+        if (prompt.Length > 4_100) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O texto passa do limite.");
+        var format = PickFormat(p, "auto", allowAuto: true, allowWav: false); // a rota de música não tem WAV
+        // Só "prompt": sem composition_plan nem finetune_id, que levariam letras e ajustes que o formulário não oferece.
+        var body = new JsonObject { ["prompt"] = prompt, ["model_id"] = request.ProviderModelId };
+        if (Optional(p, "music_length_ms") is not null) body["music_length_ms"] = (long)Number(p, "music_length_ms", 3_000m, 600_000m);
+        if (Optional(p, "force_instrumental") is not null) body["force_instrumental"] = Flag(p, "force_instrumental");
+        using var content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+        return await SendAudioAsync("/v1/music", format, content, key, "music-", ct).ConfigureAwait(false);
+    }
+
+    private static AiInputAsset SingleAudio(AiJobRequest request)
+    {
+        var assets = request.Inputs.Where(i => i.ParameterName == "audio").ToList();
+        if (assets.Count != 1 || request.Inputs.Count != 1) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Informe exatamente um arquivo de áudio.");
+        var asset = assets[0];
+        if (!InputMediaTypes.Contains(asset.MediaType) || !asset.MediaType.StartsWith("audio/", StringComparison.Ordinal))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio.");
+        if (asset.SizeBytes is <= 0 or > MaxUploadBytes) throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
+        return asset;
+    }
+
+    private async Task<ProviderSubmitResult> SubmitVoiceChangerAsync(AiJobRequest request, string key, CancellationToken ct)
+    {
+        var p = request.Parameters;
+        Allow(p, "voice_id", "remove_background_noise", "seed", "output_format");
+        if (!VoiceChangerModels.Contains(request.ProviderModelId)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Modelo de troca de voz não aceito.");
+        var voiceId = Required(p, "voice_id");
+        if (!VoiceIdPattern().IsMatch(voiceId)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de voz inválido.");
+        var asset = SingleAudio(request);
+        var format = PickFormat(p, "mp3_44100_128", allowAuto: false);
+
+        await using var stream = asset.OpenRead();
+        using var form = new MultipartFormDataContent();
+        form.Add(new StringContent(request.ProviderModelId), "model_id");
+        if (Optional(p, "remove_background_noise") is not null) form.Add(new StringContent(Flag(p, "remove_background_noise") ? "true" : "false"), "remove_background_noise");
+        if (Optional(p, "seed") is not null) form.Add(new StringContent(((long)Number(p, "seed", 0m, 4294967295m)).ToString(CultureInfo.InvariantCulture)), "seed");
+        var file = new StreamContent(stream);
+        file.Headers.ContentType = new MediaTypeHeaderValue(asset.MediaType);
+        form.Add(file, "audio", SafeFileStem(Path.GetFileName(asset.FileName)));
+        return await SendAudioAsync("/v1/voice-changer/" + voiceId, format, form, key, "sts-", ct).ConfigureAwait(false);
+    }
+
+    private async Task<ProviderSubmitResult> SubmitAudioIsolationAsync(AiJobRequest request, string key, CancellationToken ct)
+    {
+        var p = request.Parameters;
+        Allow(p, "file_format");
+        var asset = SingleAudio(request);
+        var fileFormat = Optional(p, "file_format") ?? "other";
+        if (fileFormat is not ("other" or "pcm_s16le_16")) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "file_format inválido.");
+
+        await using var stream = asset.OpenRead();
+        using var form = new MultipartFormDataContent();
+        form.Add(new StringContent(fileFormat), "file_format");
+        var file = new StreamContent(stream);
+        file.Headers.ContentType = new MediaTypeHeaderValue(asset.MediaType);
+        form.Add(file, "audio", SafeFileStem(Path.GetFileName(asset.FileName)));
+        // A API de isolamento não tem output_format: o formato do áudio vem do provedor e é conferido pelos bytes.
+        return await SendAudioAsync("/v1/audio-isolation", "auto", form, key, "iso-", ct).ConfigureAwait(false);
     }
 
     // ---- vídeo (assíncrono) ----------------------------------------------------------------------------------------------

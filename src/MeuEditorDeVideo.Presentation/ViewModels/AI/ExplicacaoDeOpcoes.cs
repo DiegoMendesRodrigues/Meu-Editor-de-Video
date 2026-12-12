@@ -177,6 +177,9 @@ public static class ExplicacaoDeOpcoes
         ["fr"] = "Français", ["hi"] = "हिन्दी", ["id"] = "Bahasa Indonesia", ["it"] = "Italiano", ["ja"] = "日本語", ["ko"] = "한국어",
         ["nl"] = "Nederlands", ["pl"] = "Polski", ["pt"] = "Português", ["pt-BR"] = "Português (Brasil)", ["pt-PT"] = "Português (Portugal)",
         ["ru"] = "Русский", ["sv"] = "Svenska", ["th"] = "ไทย", ["tr"] = "Türkçe", ["uk"] = "Українська", ["vi"] = "Tiếng Việt", ["zh"] = "中文",
+        ["be"] = "Беларуская", ["bg"] = "Български", ["ca"] = "Català", ["cs"] = "Čeština", ["da"] = "Dansk", ["el"] = "Ελληνικά", ["fa"] = "فارسی",
+        ["fi"] = "Suomi", ["he"] = "עברית", ["hr"] = "Hrvatski", ["hu"] = "Magyar", ["mk"] = "Македонски", ["ms"] = "Bahasa Melayu", ["ro"] = "Română",
+        ["sk"] = "Slovenčina", ["sl"] = "Slovenščina", ["sr"] = "Српски", ["ta"] = "தமிழ்", ["tl"] = "Tagalog",
     };
 
     private static (string Text, object[] Args) Language(string value)
@@ -276,6 +279,11 @@ public static class ExplicacaoDeOpcoes
             ["fun"] = "Movimento mais criativo e brincalhão.",
             ["normal"] = "Movimento equilibrado, o ajuste geral.",
             ["spicy"] = "Movimento mais intenso e dinâmico.",
+            ["speed"] = "Modo rápido: processa mais depressa e custa menos; bom para a maioria dos vídeos.",
+            ["precision"] = "Modo preciso: mais fiel e com acabamento melhor, mas demora mais e custa mais.",
+            ["text_to_video"] = "Cria o vídeo só a partir do texto do pedido.",
+            ["image_to_video"] = "Anima uma imagem de partida: o vídeo começa nela e segue o texto do pedido.",
+            ["reference_to_video"] = "Cria um vídeo novo guiado por imagens, vídeos e áudios de referência (personagens, estilo, voz).",
         },
         ["omni_reference_task_type"] = new(Cmp)
         {
@@ -384,6 +392,11 @@ public static class ExplicacaoDeOpcoes
             ["General Use (Dynamic)"] = "Uso geral dinâmico: aceita a maior resolução interna (2304×2304) e adapta o recorte à imagem.",
             ["Matting"] = "Recorte de bordas finas, como cabelo e pelos, com transição suave.",
             ["Portrait"] = "Recorte pensado para pessoas e retratos.",
+            ["heygen-voice-1"] = "Modelo de voz padrão da HeyGen: fala natural, com cobrança por uso.",
+            ["heygen-voice-1-turbo"] = "Versão turbo da voz da HeyGen: gera mais depressa, para textos longos ou muitos pedidos.",
+            ["heygen-voice-1-turbo-free"] = "Versão turbo gratuita da voz da HeyGen: só as 3 primeiras gerações de cada conta são grátis; depois exige uma das versões pagas.",
+            ["clip"] = "Versão rápida: gera trechos curtos de música em pouco tempo.",
+            ["pro"] = "Versão profissional: mais fiel ao pedido, com mais qualidade, e demora mais.",
         },
         ["optimized_for"] = new(Cmp)
         {
@@ -412,6 +425,13 @@ public static class ExplicacaoDeOpcoes
             ["high"] = "Qualidade alta: mais detalhe e mais nitidez, com custo e tempo maiores.",
             ["xhigh"] = "Qualidade muito alta: o máximo de detalhe, mais caro e mais lento.",
             ["max"] = "Qualidade máxima: o melhor resultado possível, com o maior custo e a maior espera.",
+        },
+        ["prompt_enhancement"] = new(Cmp)
+        {
+            ["disabled"] = "Usa o seu texto exatamente como foi escrito.",
+            ["turbo"] = "Melhora o texto de forma rápida e leve; permite vídeos longos (acima de 15 s).",
+            ["quality"] = "Melhora o texto com mais cuidado, para um resultado melhor; é o ajuste padrão e permite vídeos longos.",
+            ["ultraquality"] = "Reescreve o texto ao máximo para buscar a melhor qualidade; demora mais e limita o vídeo a 15 s.",
         },
         ["reasoning"] = new(Cmp)
         {

@@ -3701,3 +3701,29 @@ b3d5992f	Videosekunde, kurze Seite bis 1080 px
 c9458900	Videosekunde, kurze Seite bis 1440 px
 171f4d86	Videosekunde, kurze Seite bis 2176 px
 edec9fd2	Videosekunde, kurze Seite bis 720 px
+c7d8b00c	Animiert ein Startbild: Das Video beginnt damit und folgt dem Text der Anfrage.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Erstellt das Video allein aus dem Text der Anfrage.
+35a93d02	Erstellt ein neues Video, geleitet von Referenzbildern, -videos und -audios (Figuren, Stil, Stimme).
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Isolieren Sie die Stimme und reduzieren Sie das Rauschen
+aece6c73	Magyar
+2e887f33	Verbessert den Text sorgfältiger für ein besseres Ergebnis; ist die Standardeinstellung und erlaubt lange Videos.
+8d43d204	Verbessert den Text schnell und leicht; erlaubt lange Videos (über 15 s).
+24f12e6f	Standard-Stimmmodell von HeyGen: natürliche Sprache, nutzungsabhängig berechnet.
+ab5d1b71	Präziser Modus: originalgetreuer und mit besserem Feinschliff, dauert aber länger und kostet mehr.
+e54287fc	Schneller Modus: verarbeitet schneller und kostet weniger; gut für die meisten Videos.
+3340aa18	Schreibt den Text maximal um, um die beste Qualität zu erzielen; dauert länger und begrenzt das Video auf 15 s.
+8e1f046a	Română
+d1b1bfb2	Lippen mit einer Audiodatei synchronisieren
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Ein Video übersetzen und synchronisieren
+54a97fc2	Die Stimme in einer Aufnahme austauschen
+1d9f56dd	Verwendet Ihren Text genau so, wie er geschrieben wurde.
+5fb76b2f	Profi-Version: näher an der Anfrage, mit höherer Qualität, dauert länger.
+9f17df95	Schnelle Version: erzeugt kurze Musikabschnitte in kurzer Zeit.
+8edf7690	Turbo-Version der HeyGen-Stimme: erzeugt schneller, für lange Texte oder viele Anfragen.
+4027f22d	Kostenlose Turbo-Version der HeyGen-Stimme: Nur die ersten 3 Generierungen pro Konto sind kostenlos; danach ist eine der kostenpflichtigen Versionen nötig.

@@ -352,7 +352,7 @@ public sealed class NovosProvedoresTests : IDisposable
         });
         var provider = HeyGen(handler);
         Assert.True(provider.HasOptions("voice_id"));
-        Assert.False(provider.HasOptions("avatar_id"));
+        Assert.False(provider.HasOptions("script"));
 
         var options = await provider.GetOptionsAsync("voice_id", default);
 
@@ -376,7 +376,7 @@ public sealed class NovosProvedoresTests : IDisposable
     public async Task HeyGen_vozes_param_desconhecido_nao_chama_a_rede_e_chave_recusada_lanca_falha_de_chamada()
     {
         var none = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
-        Assert.Empty(await HeyGen(none).GetOptionsAsync("avatar_id", default));
+        Assert.Empty(await HeyGen(none).GetOptionsAsync("script", default));
         Assert.Empty(none.Requests);
 
         var denied = new FakeHandler(_ => FakeHandler.Json(401, """{"error":{"code":"unauthorized","message":"x"}}"""));
@@ -384,5 +384,213 @@ public sealed class NovosProvedoresTests : IDisposable
         var noKey = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
         await Assert.ThrowsAnyAsync<CloudCallFailedException>(() => HeyGen(noKey, key: null).GetOptionsAsync("voice_id", default));
         Assert.Empty(noKey.Requests);
+    }
+    // ---- Magnific: efeitos sonoros, Kling 2.6 Pro e isolamento de áudio ------------------------------------------------------
+
+    private const string TaskUuid = "0f6c2d9e-1a2b-4c3d-8e4f-5a6b7c8d9e0f";
+
+    private static AiInputAsset Bytes(string parameter, string name, string type, int size = 4) =>
+        new(parameter, name, type, size, () => new MemoryStream(new byte[size]));
+
+    [Fact]
+    public async Task Magnific_efeitos_sonoros_enviam_o_corpo_documentado_e_consultam_no_proprio_caminho()
+    {
+        var handler = new FakeHandler(r => r.Method == HttpMethod.Post
+            ? FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{TaskUuid}}}","status":"CREATED","generated":[]}}""")
+            : FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{TaskUuid}}}","status":"IN_PROGRESS","generated":[]}}"""));
+        var provider = Magnific(handler);
+
+        var result = await provider.SubmitAsync(Request("magnific", "magnific-sound-effects", "sound-effects", "sound-effects",
+            new() { ["text"] = "trovão distante", ["duration_seconds"] = "6", ["loop"] = "true", ["prompt_influence"] = "0.5" }), default);
+
+        Assert.True(result.Accepted);
+        Assert.Equal("sfx~" + TaskUuid, result.ProviderTaskId);
+        var post = handler.Requests[0];
+        Assert.Equal("/v1/ai/sound-effects", post.Uri.AbsolutePath);
+        Assert.Equal("mg-SEGREDO-1", post.Header("x-magnific-api-key"));
+        using var body = JsonDocument.Parse(post.Body!);
+        Assert.Equal("trovão distante", body.RootElement.GetProperty("text").GetString());
+        Assert.Equal(6, body.RootElement.GetProperty("duration_seconds").GetDecimal());
+        Assert.True(body.RootElement.GetProperty("loop").GetBoolean());
+
+        var job = await provider.GetJobAsync(result.ProviderTaskId!, default);
+        Assert.Equal(AiJobStatus.Running, job.Status);
+        Assert.Equal("/v1/ai/sound-effects/" + TaskUuid, handler.Requests[1].Uri.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task Magnific_kling_cria_em_kling_v2_6_pro_e_consulta_em_kling_v2_6_sem_o_pro()
+    {
+        var handler = new FakeHandler(r => r.Method == HttpMethod.Post
+            ? FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{TaskUuid}}}","status":"CREATED","generated":[]}}""")
+            : FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{TaskUuid}}}","status":"COMPLETED","generated":["https://ai-statics.freepik.com/x/out.mp4"]}}"""));
+        var provider = Magnific(handler);
+
+        var result = await provider.SubmitAsync(Request("magnific", "magnific-kling-2-6-pro", "kling-v2-6-pro", "image-to-video",
+            new() { ["prompt"] = "ondas", ["duration"] = "5" }, [Bytes("image", "praia.png", "image/png")]), default);
+
+        Assert.True(result.Accepted);
+        Assert.Equal("/v1/ai/image-to-video/kling-v2-6-pro", handler.Requests[0].Uri.AbsolutePath);
+        using var body = JsonDocument.Parse(handler.Requests[0].Body!);
+        Assert.Equal(JsonValueKind.String, body.RootElement.GetProperty("image").ValueKind); // base64 no corpo
+        Assert.Equal("5", body.RootElement.GetProperty("duration").GetString());
+
+        var job = await provider.GetJobAsync(result.ProviderTaskId!, default);
+        Assert.Equal(AiJobStatus.Completed, job.Status);
+        Assert.Equal("/v1/ai/image-to-video/kling-v2-6/" + TaskUuid, handler.Requests[1].Uri.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task Magnific_isolamento_de_audio_envia_o_audio_em_base64_e_recusa_tipo_de_imagem()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, $$$"""{"data":{"task_id":"{{{TaskUuid}}}","status":"CREATED","generated":[]}}"""));
+        var provider = Magnific(handler);
+        var parameters = new Dictionary<string, string> { ["description"] = "a voz da apresentadora" };
+
+        var ok = await provider.SubmitAsync(Request("magnific", "magnific-audio-isolation", "audio-isolation", "audio-isolation", parameters, [Bytes("audio", "fala.mp3", "audio/mpeg")]), default);
+        Assert.True(ok.Accepted);
+        using var body = JsonDocument.Parse(handler.Requests[0].Body!);
+        Assert.Equal("a voz da apresentadora", body.RootElement.GetProperty("description").GetString());
+        Assert.Equal(JsonValueKind.String, body.RootElement.GetProperty("audio").ValueKind);
+
+        var refused = await provider.SubmitAsync(Request("magnific", "magnific-audio-isolation", "audio-isolation", "audio-isolation", parameters, [Bytes("audio", "foto.png", "image/png")]), default);
+        Assert.False(refused.Accepted);
+        Assert.Single(handler.Requests); // o tipo errado nem sai do computador
+    }
+
+    // ---- HeyGen: voz, sincronização labial, tradução e vídeo por modelo ------------------------------------------------------
+
+    [Fact]
+    public async Task HeyGen_voz_e_sincrona_e_o_resultado_vem_da_audio_url()
+    {
+        var handler = new FakeHandler(r => r.Uri.Host == "api.heygen.com"
+            ? FakeHandler.Json(200, """{"data":{"audio_url":"https://files.heygen.ai/voz.mp3","duration":3.2}}""")
+            : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent([.. "ID3"u8, 4, 0, 0, 0, 0, 0, 0, 1, 2, 3]) });
+        var provider = HeyGen(handler);
+
+        var result = await provider.SubmitAsync(Request("heygen", "heygen-tts", "heygen-voice-1", "text-to-speech",
+            new() { ["voice_id"] = "voz_abc", ["text"] = "Olá, mundo.", ["model"] = "heygen-voice-1", ["speed"] = "1.1" }), default);
+
+        Assert.True(result.Accepted);
+        Assert.StartsWith("tts~", result.ProviderTaskId);
+        var post = handler.Requests[0];
+        Assert.Equal("/v3/models/audio/tts", post.Uri.AbsolutePath);
+        using var body = JsonDocument.Parse(post.Body!);
+        Assert.Equal("voz_abc", body.RootElement.GetProperty("voice_id").GetString());
+        Assert.Equal(1.1m, body.RootElement.GetProperty("speed").GetDecimal());
+        Assert.Equal(AiJobStatus.Completed, (await provider.GetJobAsync(result.ProviderTaskId!, default)).Status);
+
+        var file = await provider.DownloadResultAsync(result.ProviderTaskId!, Path.Combine(_paths.Root, "saida-tts"), default);
+        Assert.EndsWith(".mp3", file.LocalPath);
+        Assert.True(File.Exists(file.LocalPath));
+    }
+
+    [Fact]
+    public async Task HeyGen_sincronizacao_labial_envia_os_arquivos_para_a_conta_e_cria_com_asset_id()
+    {
+        var uploads = 0;
+        var handler = new FakeHandler(r => r.Uri.AbsolutePath switch
+        {
+            "/v3/assets" => FakeHandler.Json(200, "{\"data\":{\"asset_id\":\"asset_" + ++uploads + "\",\"url\":\"https://files.heygen.ai/a\",\"mime_type\":\"video/mp4\",\"size_bytes\":4}}"),
+            "/v3/lipsyncs" when r.Method == HttpMethod.Post => FakeHandler.Json(200, """{"data":{"lipsync_id":"lip_77"}}"""),
+            _ => FakeHandler.Json(200, """{"data":{"id":"lip_77","status":"running"}}"""),
+        });
+        var provider = HeyGen(handler);
+
+        var result = await provider.SubmitAsync(Request("heygen", "heygen-lipsync", "lipsync", "lip-sync", new() { ["mode"] = "precision" },
+            [Bytes("video", "cena.mp4", "video/mp4"), Bytes("audio", "fala.mp3", "audio/mpeg")]), default);
+
+        Assert.True(result.Accepted);
+        Assert.Equal("ls~lip_77", result.ProviderTaskId);
+        Assert.Equal(["/v3/assets", "/v3/assets", "/v3/lipsyncs"], handler.Requests.Select(r => r.Uri.AbsolutePath));
+        using var body = JsonDocument.Parse(handler.Requests[2].Body!);
+        Assert.Equal("asset_id", body.RootElement.GetProperty("video").GetProperty("type").GetString());
+        Assert.Equal("asset_1", body.RootElement.GetProperty("video").GetProperty("asset_id").GetString());
+        Assert.Equal("asset_2", body.RootElement.GetProperty("audio").GetProperty("asset_id").GetString());
+        Assert.Equal("precision", body.RootElement.GetProperty("mode").GetString());
+
+        var job = await provider.GetJobAsync(result.ProviderTaskId!, default);
+        Assert.Equal(AiJobStatus.Running, job.Status);
+        Assert.Equal("/v3/lipsyncs/lip_77", handler.Requests[3].Uri.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task HeyGen_traducao_manda_um_idioma_em_output_languages_e_consulta_pelo_primeiro_id()
+    {
+        var handler = new FakeHandler(r => r.Uri.AbsolutePath switch
+        {
+            "/v3/assets" => FakeHandler.Json(200, """{"data":{"asset_id":"asset_9","url":"https://files.heygen.ai/a"}}"""),
+            "/v3/video-translations" when r.Method == HttpMethod.Post => FakeHandler.Json(200, """{"data":{"video_translation_ids":["vt_1","vt_2"]}}"""),
+            _ => FakeHandler.Json(200, """{"data":{"id":"vt_1","status":"pending"}}"""),
+        });
+        var provider = HeyGen(handler);
+
+        var result = await provider.SubmitAsync(Request("heygen", "heygen-video-translation", "video-translation", "video-translation",
+            new() { ["output_language"] = "Spanish (Spain)", ["translate_audio_only"] = "true" }, [Bytes("video", "aula.mp4", "video/mp4")]), default);
+
+        Assert.True(result.Accepted);
+        Assert.Equal("vt~vt_1", result.ProviderTaskId);
+        using var body = JsonDocument.Parse(handler.Requests[1].Body!);
+        Assert.Equal("Spanish (Spain)", Assert.Single(body.RootElement.GetProperty("output_languages").EnumerateArray()).GetString());
+        Assert.True(body.RootElement.GetProperty("translate_audio_only").GetBoolean());
+        Assert.False(body.RootElement.TryGetProperty("output_language", out _));
+        Assert.Equal(AiJobStatus.Queued, (await provider.GetJobAsync(result.ProviderTaskId!, default)).Status);
+        Assert.Equal("/v3/video-translations/vt_1", handler.Requests[2].Uri.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task HeyGen_video_por_modelo_manda_duracao_numerica_arquivos_em_base64_e_consulta_na_rota_propria()
+    {
+        var handler = new FakeHandler(r => r.Method == HttpMethod.Post
+            ? FakeHandler.Json(202, """{"data":{"video_id":"vid_55","status":"pending"}}""")
+            : FakeHandler.Json(200, """{"data":{"video_id":"vid_55","status":"cancelled"}}"""));
+        var provider = HeyGen(handler);
+
+        var result = await provider.SubmitAsync(Request("heygen", "heygen-video-1", "heygen-video-1", "image-to-video",
+            new() { ["mode"] = "image_to_video", ["prompt"] = "a câmera se aproxima", ["duration"] = "8", ["resolution"] = "768p" },
+            [Bytes("image", "capa.png", "image/png")]), default);
+
+        Assert.True(result.Accepted);
+        Assert.Equal("mv~vid_55", result.ProviderTaskId);
+        using var body = JsonDocument.Parse(handler.Requests[0].Body!);
+        Assert.Equal("heygen-video-1", body.RootElement.GetProperty("model").GetString());
+        Assert.Equal(8, body.RootElement.GetProperty("duration").GetInt32());
+        Assert.Equal("base64", body.RootElement.GetProperty("image").GetProperty("type").GetString());
+        var job = await provider.GetJobAsync(result.ProviderTaskId!, default);
+        Assert.Equal(AiJobStatus.Failed, job.Status);
+        Assert.Equal("/v3/models/videos/vid_55", handler.Requests[1].Uri.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task HeyGen_referencias_sem_imagem_nem_video_sao_recusadas_antes_de_chamar_a_rede()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(202, """{"data":{"video_id":"vid_1"}}"""));
+        var result = await HeyGen(handler).SubmitAsync(Request("heygen", "heygen-video-1", "heygen-video-1", "image-to-video",
+            new() { ["mode"] = "reference_to_video", ["prompt"] = "x" }, [Bytes("reference_audio", "voz.mp3", "audio/mpeg")]), default);
+        Assert.False(result.Accepted);
+        Assert.Empty(handler.Requests);
+    }
+    [Fact]
+    public async Task HeyGen_lista_os_avatares_da_conta_e_os_publicos_so_os_concluidos()
+    {
+        var handler = new FakeHandler(r => r.Uri.Query.Contains("ownership=private")
+            ? FakeHandler.Json(200, """{"data":[{"id":"look_meu","name":"Meu avatar","avatar_type":"digital_twin","gender":"female","status":"completed"},{"id":"look_novo","name":"Processando","status":"processing"}],"has_more":false}""")
+            : FakeHandler.Json(200, """{"data":[{"id":"look_pub","name":"Anna","avatar_type":"studio_avatar","gender":"female"},{"id":"look_meu","name":"Repetido"}],"has_more":false}"""));
+        var provider = HeyGen(handler);
+        Assert.True(provider.HasOptions("avatar_id"));
+
+        var options = await provider.GetOptionsAsync("avatar_id", default);
+
+        Assert.Equal([("look_meu", "Meu avatar (digital twin, female)", true), ("look_pub", "Anna (studio avatar, female)", false)], options.Select(o => (o.Value, o.Label, o.IsOwn)));
+        Assert.All(handler.Requests, r => Assert.Equal("/v3/avatars/looks", r.Uri.AbsolutePath));
+        Assert.Equal("hg-SEGREDO-1", handler.Requests[0].Header("X-Api-Key"));
+    }
+
+    [Fact]
+    public void Magnific_aceita_os_dominios_da_propria_magnific_e_da_freepik_no_download()
+    {
+        Assert.Contains("*.magnific.com", MagnificProvider.AllowedDownloadHosts);
+        Assert.Contains("*.freepik.com", MagnificProvider.AllowedDownloadHosts);
+        Assert.DoesNotContain("exemplo.com", MagnificProvider.AllowedDownloadHosts);
     }
 }

@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -20,8 +21,15 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// assinada e de validade limitada; <c>failure_code</c>); teste de chave e saldo <c>GET /v3/users/me</c> (carteira em USD ou
 /// créditos, ou créditos da assinatura); <c>Idempotency-Key</c> (o id do job; repetição em 24 h devolve o mesmo vídeo); erros
 /// <c>{error:{code,message}}</c>; 429 com <c>Retry-After</c>; texto até 5.000 caracteres.
-/// NÃO USADOS: <c>callback_url</c> (webhook), foto como avatar, <c>audio_url</c>, <c>output_upload</c>, tradução de vídeo, TTS e
-/// as listagens de avatares e vozes (o usuário informa o <c>avatar_id</c> e o <c>voice_id</c> copiados da conta). INCERTO: preço por
+/// Em 12/12/2026 entraram, com corpo e consulta conferidos na documentação (https://developers.heygen.com/docs/reference/...): TTS
+/// síncrono (<c>POST /v3/models/audio/tts</c> → <c>data.audio_url</c>), sincronização labial (<c>POST /v3/lipsyncs</c>, consulta
+/// <c>GET /v3/lipsyncs/{id}</c>), tradução de vídeo (<c>POST /v3/video-translations</c>, <c>GET /v3/video-translations/{id}</c>; um
+/// idioma por tarefa) e vídeo por texto, imagem ou referências (<c>POST /v3/models/videos</c>, HTTP 202, <c>GET /v3/models/videos/{id}</c>),
+/// com os arquivos do usuário enviados por <c>POST /v3/assets</c> (multipart, campo <c>file</c>) ou, no vídeo por modelo, em base64.
+/// Os ids de tarefa dessas operações levam um prefixo (<c>ls~</c>, <c>vt~</c>, <c>mv~</c>, <c>tts~</c>); o do vídeo de avatar não tem.
+/// NÃO USADOS: <c>callback_url</c> (webhook), foto como avatar, <c>audio_url</c>, <c>output_upload</c>, <c>output_uploads</c>, dicionário de
+/// pronúncia, upload direto de arquivos grandes, exclusão dos assets enviados (não há rota confirmada) e
+/// as listagens de avatares (o usuário informa o <c>avatar_id</c> copiado da conta; as vozes têm listagem própria). INCERTO: preço por
 /// operação (a página de preços é renderizada por JavaScript e não foi lida; há <c>POST /v3/pricing/estimate</c>, schema não lido);
 /// não há cancelamento documentado; os hosts de resultado vêm só dos exemplos da documentação (<c>resource2.heygen.ai</c> e
 /// <c>files.heygen.ai</c>); retenção e uso dos dados para treino em contas não Enterprise não são informados nas páginas da API
@@ -121,7 +129,7 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
 
     private const int PrivateVoicePageSize = 100, PrivateVoicePages = 3, PublicVoicePageSize = 50, PublicVoicePages = 4;
 
-    public bool HasOptions(string parameterName) => string.Equals(parameterName, "voice_id", StringComparison.Ordinal);
+    public bool HasOptions(string parameterName) => parameterName is "voice_id" or "avatar_id";
 
     /// <summary>
     /// Vozes que podem ir em <c>voice_id</c>: primeiro as da conta (<c>type=private</c>), depois as públicas da HeyGen (<c>type=public</c>), só as
@@ -133,6 +141,12 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
         if (!HasOptions(parameterName)) return [];
         var key = RequireKey();
         var options = new List<ProviderFieldOption>();
+        if (parameterName == "avatar_id")
+        {
+            await ReadLooksAsync("private", true, key, options, cancellationToken).ConfigureAwait(false);
+            await ReadLooksAsync("public", false, key, options, cancellationToken).ConfigureAwait(false);
+            return options;
+        }
         await ReadVoicesAsync("private", PrivateVoicePageSize, PrivateVoicePages, true, key, options, cancellationToken).ConfigureAwait(false);
         await ReadVoicesAsync("public", PublicVoicePageSize, PublicVoicePages, false, key, options, cancellationToken).ConfigureAwait(false);
         return options;
@@ -167,6 +181,40 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
         }
     }
 
+    private const int LookPageSize = 50, PrivateLookPages = 4, PublicLookPages = 4;
+
+    /// <summary>
+    /// Looks de avatar (<c>GET /v3/avatars/looks</c>): o <c>id</c> de cada look é o <c>avatar_id</c> do vídeo de avatar. Primeiro os da conta
+    /// (<c>ownership=private</c>, só os concluídos), depois os públicos, paginados pelo cursor <c>next_token</c>.
+    /// </summary>
+    private async Task ReadLooksAsync(string ownership, bool own, string key, List<ProviderFieldOption> options, CancellationToken ct)
+    {
+        string? token = null;
+        for (var page = 0; page < (own ? PrivateLookPages : PublicLookPages); page++)
+        {
+            var query = $"ownership={ownership}&limit={LookPageSize}" + (token is null ? "" : "&token=" + Uri.EscapeDataString(token));
+            var response = await _api.SendAsync(HttpMethod.Get, "/v3/avatars/looks", query, null, AuthHeaders(key), key, ct).ConfigureAwait(false);
+            using var doc = ProviderJson.Parse(response, key, false);
+            var root = doc.RootElement;
+            if (root.TryGetProperty("data", out var list) && list.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var look in list.EnumerateArray())
+                {
+                    if (look.ValueKind != JsonValueKind.Object || ProviderJson.Text(look, "id") is not { } id || !IdPattern().IsMatch(id)) continue;
+                    if (ProviderJson.Text(look, "status") is { } status && !string.Equals(status, "completed", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (options.Any(o => o.Value == id)) continue;
+                    var name = ProviderJson.Text(look, "name") is { Length: > 0 } n ? n.Trim() : id;
+                    if (name.Length > 80) name = name[..80];
+                    var details = new[] { ProviderJson.Text(look, "avatar_type")?.Replace('_', ' '), ProviderJson.Text(look, "gender") }.Where(d => !string.IsNullOrWhiteSpace(d)).ToList();
+                    options.Add(new ProviderFieldOption(id, details.Count > 0 ? $"{name} ({string.Join(", ", details)})" : name, own));
+                }
+            }
+            var more = root.TryGetProperty("has_more", out var hm) && hm.ValueKind == JsonValueKind.True;
+            token = ProviderJson.Text(root, "next_token");
+            if (!more || string.IsNullOrEmpty(token)) return;
+        }
+    }
+
     public override async Task<ProviderSubmitResult> SubmitAsync(AiJobRequest request, CancellationToken cancellationToken)
     {
         try
@@ -176,8 +224,9 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
             RequireProviderModelId(request.ProviderModelId);
             var endpoint = _catalog?.Current.Endpoints.FirstOrDefault(e => e.Id == request.EndpointId && e.ProviderId == Id)
                 ?? throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Endpoint desconhecido no catálogo.");
-            if (endpoint.Path != VideosPath || endpoint.HttpMethod != "POST")
+            if (endpoint.HttpMethod != "POST" || (endpoint.Path != VideosPath && !Operations.ContainsKey(endpoint.Path)))
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint do catálogo não é uma operação conhecida da HeyGen.");
+            if (endpoint.Path != VideosPath) return await SubmitOperationAsync(request, endpoint, key, cancellationToken).ConfigureAwait(false);
             if (endpoint.Parameters.Any(p => !AllowedFields.Contains(p.Name)))
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint declara um campo que o adaptador não envia.");
             if (request.Inputs.Count > 0)
@@ -206,31 +255,199 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
         }
     }
 
+    // ---- operações da v3 além do vídeo de avatar ---------------------------------------------------------------------------
+
+    private enum Op { Tts, Lipsync, Translation, ModelVideo }
+
+    private sealed record OpInfo(Op Kind, string Prefix, string StatusPath, string[] Fields);
+
+    private static readonly Dictionary<string, OpInfo> Operations = new(StringComparer.Ordinal)
+    {
+        ["/v3/models/audio/tts"] = new(Op.Tts, "tts~", "", ["voice_id", "text", "model", "language", "apply_text_normalization", "speed", "seed"]),
+        ["/v3/lipsyncs"] = new(Op.Lipsync, "ls~", "/v3/lipsyncs", ["video", "audio", "mode", "enable_speech_enhancement", "disable_music_track"]),
+        ["/v3/video-translations"] = new(Op.Translation, "vt~", "/v3/video-translations",
+            ["video", "output_language", "input_language", "mode", "translate_audio_only", "enable_speech_enhancement", "disable_music_track"]),
+        ["/v3/models/videos"] = new(Op.ModelVideo, "mv~", "/v3/models/videos",
+            ["mode", "prompt", "resolution", "duration", "aspect_ratio", "prompt_enhancement", "seed", "image", "end_image", "reference_images", "reference_videos", "reference_audio"]),
+    };
+
+    private const long MaxAssetBytes = 50L * 1024 * 1024, MaxAssetImageBytes = 32L * 1024 * 1024;
+    private const long MaxInlineImageBytes = 5L * 1024 * 1024, MaxInlineMediaBytes = 16L * 1024 * 1024;
+
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, Uri> _speech = new(StringComparer.Ordinal);
+
+    private async Task<ProviderSubmitResult> SubmitOperationAsync(AiJobRequest request, CloudEndpoint endpoint, string key, CancellationToken ct)
+    {
+        var info = Operations[endpoint.Path];
+        if (endpoint.Parameters.Any(p => !info.Fields.Contains(p.Name)))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint declara um campo que o adaptador não envia.");
+        var assetNames = endpoint.Parameters.Where(p => p.Type == CloudParameterType.Asset).Select(p => p.Name).ToHashSet(StringComparer.Ordinal);
+        if (request.Inputs.Any(i => !assetNames.Contains(i.ParameterName)))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Arquivo de entrada não aceito por este endpoint.");
+        var values = new Dictionary<string, string>(request.Parameters, StringComparer.Ordinal);
+        foreach (var input in request.Inputs) values.TryAdd(input.ParameterName, input.FileName);
+        if (CloudEndpointValidator.Validate(endpoint, values).Count > 0)
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Parâmetros não atendem ao endpoint.");
+
+        var body = new JsonObject();
+        foreach (var p in endpoint.Parameters.Where(p => p.Type != CloudParameterType.Asset))
+            if (request.Parameters.TryGetValue(p.Name, out var raw) && !string.IsNullOrWhiteSpace(raw))
+            {
+                if ((p.Name is "voice_id") && !IdPattern().IsMatch(raw)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de voz inválido.");
+                // duration do vídeo por modelo: inteiro de 5 a 30, ou o texto "auto".
+                body[p.Name] = p.Name == "duration" && int.TryParse(raw, NumberStyles.None, CultureInfo.InvariantCulture, out var seconds) ? JsonValue.Create(seconds) : ProviderJson.Typed(p, raw);
+            }
+
+        switch (info.Kind)
+        {
+            case Op.Tts:
+            {
+                if (!body.ContainsKey("voice_id") || !body.ContainsKey("text")) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Informe a voz e o texto.");
+                var data = await PostAsync("/v3/models/audio/tts", body, request, key, ct).ConfigureAwait(false);
+                if (ProviderJson.Text(data, "audio_url") is not { } raw || !Uri.TryCreate(raw, UriKind.Absolute, out var url))
+                    throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta não trouxe audio_url utilizável.", ambiguous: true);
+                while (_speech.Count >= 16) _speech.TryRemove(_speech.Keys.First(), out _);
+                var id = info.Prefix + Guid.NewGuid().ToString("N");
+                _speech[id] = url;
+                return new ProviderSubmitResult(true, id);
+            }
+            case Op.Lipsync:
+            {
+                body["video"] = await AssetRefAsync(request, "video", key, ct, required: true).ConfigureAwait(false);
+                body["audio"] = await AssetRefAsync(request, "audio", key, ct, required: true).ConfigureAwait(false);
+                var data = await PostAsync("/v3/lipsyncs", body, request, key, ct).ConfigureAwait(false);
+                return new ProviderSubmitResult(true, info.Prefix + RequireId(data, "lipsync_id"));
+            }
+            case Op.Translation:
+            {
+                body["video"] = await AssetRefAsync(request, "video", key, ct, required: true).ConfigureAwait(false);
+                if (body["output_language"] is not { } language || string.IsNullOrWhiteSpace(language.ToString())) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Informe o idioma de saída.");
+                body.Remove("output_language");
+                body["output_languages"] = new JsonArray(JsonValue.Create(language.ToString()));
+                var data = await PostAsync("/v3/video-translations", body, request, key, ct).ConfigureAwait(false);
+                if (!data.TryGetProperty("video_translation_ids", out var ids) || ids.ValueKind != JsonValueKind.Array || ids.GetArrayLength() == 0
+                    || ids[0].ValueKind != JsonValueKind.String || ids[0].GetString() is not { } first || !IdPattern().IsMatch(first))
+                    throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta não trouxe um id de tradução utilizável.", ambiguous: true);
+                return new ProviderSubmitResult(true, info.Prefix + first);
+            }
+            default:
+            {
+                var mode = body["mode"]?.ToString();
+                if (mode is not ("text_to_video" or "image_to_video" or "reference_to_video")) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Modo de geração inválido.");
+                body["model"] = "heygen-video-1";
+                if (mode == "image_to_video")
+                {
+                    body["image"] = await InlineAssetAsync(request, "image", required: true, ct).ConfigureAwait(false);
+                    if (await InlineAssetAsync(request, "end_image", required: false, ct).ConfigureAwait(false) is { } end) body["end_image"] = end;
+                }
+                else if (mode == "reference_to_video")
+                {
+                    foreach (var (name, field) in new[] { ("reference_images", "reference_images"), ("reference_videos", "reference_videos"), ("reference_audio", "reference_audio") })
+                    {
+                        var list = new JsonArray();
+                        foreach (var asset in request.Inputs.Where(i => i.ParameterName == name)) list.Add(await EncodeInlineAsync(asset, ct).ConfigureAwait(false));
+                        if (list.Count > 0) body[field] = list;
+                    }
+                    if (!body.ContainsKey("reference_images") && !body.ContainsKey("reference_videos"))
+                        throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Envie ao menos uma imagem ou um vídeo de referência.");
+                }
+                var data = await PostAsync("/v3/models/videos", body, request, key, ct).ConfigureAwait(false);
+                return new ProviderSubmitResult(true, info.Prefix + RequireId(data, "video_id"));
+            }
+        }
+    }
+
+    private static string RequireId(JsonElement data, string field) =>
+        ProviderJson.Text(data, field) is { Length: > 0 } id && IdPattern().IsMatch(id)
+            ? id : throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, $"A resposta de criação não trouxe {field} utilizável.", ambiguous: true);
+
+    private async Task<JsonElement> PostAsync(string path, JsonObject body, AiJobRequest request, string key, CancellationToken ct)
+    {
+        using var content = new StringContent(body.ToJsonString(), System.Text.Encoding.UTF8, "application/json");
+        var response = await _api.SendAsync(HttpMethod.Post, path, null, content, AuthHeaders(key, request.JobId), key, ct).ConfigureAwait(false);
+        using var doc = ProviderJson.Parse(response, key, ambiguousOnFailure: true, ErrorCode);
+        return Record(doc.RootElement).Clone();
+    }
+
+    /// <summary>Envia o arquivo à conta (<c>POST /v3/assets</c>) e devolve <c>{type:"asset_id", asset_id}</c> para o corpo da operação.</summary>
+    private async Task<JsonNode> AssetRefAsync(AiJobRequest request, string name, string key, CancellationToken ct, bool required)
+    {
+        var asset = request.Inputs.FirstOrDefault(i => i.ParameterName == name);
+        if (asset is null) return required ? throw new CloudProviderException(CloudErrorCodes.InvalidParameters, $"Envie o arquivo de '{name}'.") : null!;
+        var limit = asset.MediaType.StartsWith("image/", StringComparison.Ordinal) ? MaxAssetImageBytes : MaxAssetBytes;
+        if (asset.SizeBytes is <= 0 || asset.SizeBytes > limit) throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
+        await using var stream = asset.OpenRead();
+        using var form = new MultipartFormDataContent();
+        var file = new StreamContent(stream);
+        file.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(asset.MediaType);
+        form.Add(file, "file", string.Concat(Path.GetFileName(asset.FileName).Select(c => char.IsAsciiLetterOrDigit(c) || c is '.' or '_' or '-' ? c : '_')));
+        var response = await _api.SendAsync(HttpMethod.Post, "/v3/assets", null, form, AuthHeaders(key), key, ct).ConfigureAwait(false);
+        using var doc = ProviderJson.Parse(response, key, ambiguousOnFailure: false, ErrorCode);
+        var id = RequireId(Record(doc.RootElement), "asset_id");
+        return new JsonObject { ["type"] = "asset_id", ["asset_id"] = id };
+    }
+
+    private async Task<JsonNode?> InlineAssetAsync(AiJobRequest request, string name, bool required, CancellationToken ct)
+    {
+        var asset = request.Inputs.FirstOrDefault(i => i.ParameterName == name);
+        if (asset is null) return required ? throw new CloudProviderException(CloudErrorCodes.InvalidParameters, $"Envie o arquivo de '{name}'.") : null;
+        return await EncodeInlineAsync(asset, ct).ConfigureAwait(false);
+    }
+
+    /// <summary>Arquivo em base64 no corpo (<c>{type:"base64", media_type, data}</c>): 5 MB para imagem e 16 MB para vídeo e áudio, como na documentação.</summary>
+    private static async Task<JsonNode> EncodeInlineAsync(AiInputAsset asset, CancellationToken ct)
+    {
+        var isImage = asset.MediaType.StartsWith("image/", StringComparison.Ordinal);
+        if (asset.MediaType is not ("image/png" or "image/jpeg" or "video/mp4" or "video/webm" or "audio/mpeg" or "audio/wav"))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Tipo de arquivo não aceito para envio.");
+        var limit = isImage ? MaxInlineImageBytes : MaxInlineMediaBytes;
+        if (asset.SizeBytes is <= 0 || asset.SizeBytes > limit) throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que o limite de envio.");
+        await using var stream = asset.OpenRead();
+        using var memory = new MemoryStream();
+        await stream.CopyToAsync(memory, ct).ConfigureAwait(false);
+        if (memory.Length > limit) throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo maior que o limite de envio.");
+        return new JsonObject { ["type"] = "base64", ["media_type"] = asset.MediaType, ["data"] = Convert.ToBase64String(memory.GetBuffer(), 0, (int)memory.Length) };
+    }
+
+    /// <summary>Separa o prefixo do tipo de tarefa e devolve a operação (<c>null</c> = vídeo de avatar, sem prefixo).</summary>
+    private static (OpInfo? Info, string Id) SplitTask(string providerTaskId)
+    {
+        foreach (var info in Operations.Values)
+            if (providerTaskId.StartsWith(info.Prefix, StringComparison.Ordinal)) return (info, providerTaskId[info.Prefix.Length..]);
+        return (null, providerTaskId);
+    }
+
     /// <summary>Documentação: 402 = créditos ou limite de uso esgotados (sem código no mapa geral, que já o trata como cobrança).</summary>
     private static string? ErrorCode(int status) => status == 410 ? CloudErrorCodes.NotFound : null;
 
     public override async Task<ProviderJobSnapshot> GetJobAsync(string providerTaskId, CancellationToken cancellationToken)
     {
         var key = RequireKey();
-        using var doc = await FetchAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false);
+        var (info, id) = SplitTask(providerTaskId);
+        if (info?.Kind == Op.Tts)
+            return _speech.ContainsKey(providerTaskId) ? new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null)
+                : throw new CloudProviderException(CloudErrorCodes.NotFound, "Resultado não encontrado (envio síncrono não sobrevive a reinício).");
+        using var doc = await FetchAsync(info, id, key, cancellationToken).ConfigureAwait(false);
         var record = Record(doc.RootElement);
         switch (ProviderJson.Text(record, "status"))
         {
             case "pending" or "waiting": return new ProviderJobSnapshot(AiJobStatus.Queued, null, null, null);
             case "completed": return new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, null, null);
+            case "cancelled": return new ProviderJobSnapshot(AiJobStatus.Failed, null, null, CloudErrorCodes.GenerationFailed);
             case "failed":
                 // O motivo do provedor (failure_message) não sobe à interface; só o código fixo.
                 var rejected = ProviderJson.Text(record, "failure_code") is "moderation_rejected" or "content_policy_violation";
                 Logger?.LogInformation("HeyGen: vídeo falhou ({Rejected}).", rejected ? "recusado pela moderação" : "falha de geração");
                 return new ProviderJobSnapshot(AiJobStatus.Failed, null, null, rejected ? CloudErrorCodes.Refused : CloudErrorCodes.GenerationFailed);
-            default: return new ProviderJobSnapshot(AiJobStatus.Running, null, null, null); // processing e qualquer outro: continuar consultando
+            default: return new ProviderJobSnapshot(AiJobStatus.Running, null, null, null); // processing, running e qualquer outro: continuar consultando
         }
     }
 
-    private async Task<JsonDocument> FetchAsync(string videoId, string key, CancellationToken ct)
+    private async Task<JsonDocument> FetchAsync(OpInfo? info, string id, string key, CancellationToken ct)
     {
-        if (!IdPattern().IsMatch(videoId)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de tarefa inválido.");
-        var response = await _api.SendAsync(HttpMethod.Get, VideosPath + "/" + Uri.EscapeDataString(videoId), null, null, AuthHeaders(key), key, ct).ConfigureAwait(false);
+        if (!IdPattern().IsMatch(id)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de tarefa inválido.");
+        var basePath = info is null ? VideosPath : info.StatusPath;
+        var response = await _api.SendAsync(HttpMethod.Get, basePath + "/" + Uri.EscapeDataString(id), null, null, AuthHeaders(key), key, ct).ConfigureAwait(false);
         var doc = ProviderJson.Parse(response, key, false, ErrorCode);
         if (ProviderJson.Text(Record(doc.RootElement), "status") is not { } status || !StatusPattern().IsMatch(status))
         {
@@ -250,16 +467,26 @@ internal sealed partial class HeyGenProvider : CloudProviderBase, ICloudBalanceP
     public override async Task<ProviderResult> DownloadResultAsync(string providerTaskId, string destinationDirectory, CancellationToken cancellationToken)
     {
         var key = RequireKey();
+        var (info, id) = SplitTask(providerTaskId);
         Uri url;
-        using (var doc = await FetchAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false))
+        if (info?.Kind == Op.Tts)
         {
+            url = _speech.TryGetValue(providerTaskId, out var stored) ? stored : throw new CloudProviderException(CloudErrorCodes.NotFound, "Resultado não encontrado.");
+        }
+        else
+        {
+            using var doc = await FetchAsync(info, id, key, cancellationToken).ConfigureAwait(false);
             var record = Record(doc.RootElement);
             if (ProviderJson.Text(record, "status") != "completed") throw new CloudProviderException(CloudErrorCodes.NotReady, "A geração ainda não foi concluída no provedor.");
-            url = ProviderJson.Text(record, "video_url") is { } raw && Uri.TryCreate(raw, UriKind.Absolute, out var parsed)
-                ? parsed : throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "Tarefa concluída sem video_url utilizável.");
+            // A tradução só de áudio (translate_audio_only) não traz vídeo: usa o audio_url.
+            var raw = ProviderJson.Text(record, "video_url") ?? (info?.Kind == Op.Translation ? ProviderJson.Text(record, "audio_url") : null);
+            url = raw is not null && Uri.TryCreate(raw, UriKind.Absolute, out var parsed)
+                ? parsed : throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "Tarefa concluída sem url de resultado utilizável.");
         }
-        // O vídeo vem de uma URL assinada, sem credencial (a chave só vai ao host fixo da API).
-        return await ProviderJson.DownloadAsync(_handler, url, AllowedDownloadHosts, destinationDirectory, "heygen", providerTaskId, _options, MaxResultBytes, cancellationToken).ConfigureAwait(false);
+        // O arquivo vem de uma URL assinada, sem credencial (a chave só vai ao host fixo da API).
+        var result = await ProviderJson.DownloadAsync(_handler, url, AllowedDownloadHosts, destinationDirectory, "heygen", providerTaskId, _options, MaxResultBytes, cancellationToken).ConfigureAwait(false);
+        if (info?.Kind == Op.Tts) _speech.TryRemove(providerTaskId, out _);
+        return result;
     }
 
     [GeneratedRegex(@"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")]

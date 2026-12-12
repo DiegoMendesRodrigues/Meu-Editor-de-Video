@@ -4008,3 +4008,29 @@ b3d5992f	segundo ng video, maikling gilid hanggang 1080 px
 c9458900	segundo ng video, maikling gilid hanggang 1440 px
 171f4d86	segundo ng video, maikling gilid hanggang 2176 px
 edec9fd2	segundo ng video, maikling gilid hanggang 720 px
+c7d8b00c	Ina-animate ang panimulang larawan: nagsisimula ang video sa larawang iyon at sinusunod ang teksto ng kahilingan.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Gumagawa ng video mula lang sa teksto ng kahilingan.
+35a93d02	Gumagawa ng bagong video na ginagabayan ng mga larawan, video, at audio na sanggunian (mga karakter, istilo, boses).
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Ihiwalay ang boses at bawasan ang ingay
+aece6c73	Magyar
+2e887f33	Mas maingat na pinapahusay ang teksto para sa mas magandang resulta; ito ang default na setting at pinapayagan ang mahahabang video.
+8d43d204	Mabilis at magaan na pinapahusay ang teksto; pinapayagan ang mahahabang video (lampas 15 s).
+24f12e6f	Karaniwang modelo ng boses ng HeyGen: natural na pananalita, na may singil ayon sa paggamit.
+ab5d1b71	Tumpak na mode: mas tapat at mas maayos ang kinalabasan, pero mas matagal at mas mahal.
+e54287fc	Mabilis na mode: mas mabilis ang proseso at mas mura; maganda para sa karamihan ng mga video.
+3340aa18	Muling isinusulat nang husto ang teksto para sa pinakamagandang kalidad; mas matagal at nililimitahan ang video sa 15 s.
+8e1f046a	Română
+d1b1bfb2	I-sync ang mga labi sa isang audio
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Isalin at i-dub ang isang video
+54a97fc2	Palitan ang boses sa isang recording
+1d9f56dd	Ginagamit ang iyong teksto nang eksakto sa pagkakasulat.
+5fb76b2f	Propesyonal na bersyon: mas tapat sa kahilingan, mas mataas ang kalidad, at mas matagal.
+9f17df95	Mabilis na bersyon: gumagawa ng maiikling bahagi ng musika sa maikling panahon.
+8edf7690	Turbo na bersyon ng boses ng HeyGen: mas mabilis gumawa, para sa mahahabang teksto o maraming kahilingan.
+4027f22d	Libreng turbo na bersyon ng boses ng HeyGen: libre lang ang unang 3 henerasyon ng bawat account; pagkatapos nito, kailangan ng isa sa mga bayad na bersyon.

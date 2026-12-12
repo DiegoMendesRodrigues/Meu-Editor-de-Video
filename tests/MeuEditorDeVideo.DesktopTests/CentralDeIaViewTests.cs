@@ -1,11 +1,14 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI.Cloud;
+using MeuEditorDeVideo.Desktop.Controls;
 using MeuEditorDeVideo.Desktop.Views.AI;
 using MeuEditorDeVideo.Desktop.Views.Dialogs;
 using MeuEditorDeVideo.DesktopTests.Support;
@@ -93,6 +96,76 @@ public class CentralDeIaViewTests
         var form = s.Page.Catalog.Detail.Form!;
         form.Fields.Single(f => f.Name == "prompt").Value = "Uma praia ao amanhecer";
         Dispatcher.UIThread.RunJobs();
+    }
+
+    [Fact]
+    public void Comparador_alinha_as_colunas_de_todas_as_linhas_mesmo_quando_so_uma_tem_o_selo_de_menor_preco()
+    {
+        Run(s =>
+        {
+            Show(s, s.Page.Comparer);
+            s.Window.Show();
+            Dispatcher.UIThread.RunJobs();
+            // Cada linha é um Grid de quatro colunas: a posição do provedor e a do preço têm de ser as mesmas em todas elas.
+            var linhas = s.Window.GetVisualDescendants().OfType<Grid>().Where(g => g.IsEffectivelyVisible && g.ColumnDefinitions.Count == 4 && g.Children.Count == 4).ToList();
+            Assert.True(linhas.Count >= 2, "o comparador precisa ter ao menos duas linhas");
+            foreach (var coluna in new[] { 1, 2 })
+            {
+                var posicoes = linhas.Select(g => g.Children[coluna].TranslatePoint(default, s.Window)!.Value.X).Distinct().Count();
+                Assert.Equal(1, posicoes);
+            }
+            return 0;
+        });
+    }
+
+    [Fact]
+    public void Provedores_mostram_sempre_quatro_cartoes_por_linha_ocupando_a_largura_toda()
+    {
+        Run(s =>
+        {
+            foreach (var largura in new[] { 1000d, 1400d, 1900d })
+            {
+                s.Window.Width = largura;
+                Show(s, s.Page.Providers);
+                s.Window.Show();
+                Dispatcher.UIThread.RunJobs();
+                var painel = s.Window.GetVisualDescendants().OfType<ColunasIguaisPanel>().Single();
+                var cartoes = painel.Children.OfType<Control>().ToList();
+                Assert.True(cartoes.Count >= 2, "são precisos ao menos dois provedores");
+                // Cada coluna mede um quarto da largura (menos o espaço entre elas), qualquer que seja a largura da janela, e os cartões
+                // da primeira linha ficam lado a lado, na mesma altura.
+                var esperada = (painel.Bounds.Width - 3 * painel.Spacing) / 4;
+                Assert.All(cartoes, c => Assert.InRange(c.Bounds.Width, esperada - 1, esperada + 1));
+                Assert.Single(cartoes.Select(c => Math.Round(c.Bounds.Y)).Distinct());
+                Assert.InRange(cartoes[1].Bounds.X - cartoes[0].Bounds.Right, painel.Spacing - 1, painel.Spacing + 1);
+            }
+            return 0;
+        });
+    }
+
+    [Fact]
+    public void Comparador_destaca_a_linha_sob_o_mouse()
+    {
+        Run(s =>
+        {
+            Show(s, s.Page.Comparer);
+            s.Window.Show();
+            Dispatcher.UIThread.RunJobs();
+            var linhas = s.Window.GetVisualDescendants().OfType<Border>().Where(b => b.Classes.Contains("ia-row") && b.IsEffectivelyVisible).ToList();
+            Assert.True(linhas.Count >= 2, "o comparador precisa ter ao menos duas linhas");
+
+            var linha = linhas[0];
+            var antes = (linha.Background as ISolidColorBrush)?.Color;
+            ((IPseudoClasses)linha.Classes).Set(":pointerover", true); // o mesmo estado que o mouse produz
+            Dispatcher.UIThread.RunJobs();
+            var sobMouse = (linha.Background as ISolidColorBrush)?.Color;
+
+            Assert.NotNull(sobMouse);
+            Assert.NotEqual(antes, sobMouse);
+            Assert.NotEqual(Colors.Transparent, sobMouse); // só a linha sob o mouse é destacada
+            Assert.Equal(antes, (linhas[1].Background as ISolidColorBrush)?.Color);
+            return 0;
+        });
     }
 
     [Fact]

@@ -139,6 +139,40 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
 
     public ObservableCollection<FiltroItem> ProviderFilters { get; }
 
+    // ---- seções de filtro que o usuário abre e fecha pelo triângulo (Provedor começa fechada) ----
+
+    [ObservableProperty]
+    public partial bool CategoryOpen { get; set; } = true;
+
+    [ObservableProperty]
+    public partial bool CapabilityOpen { get; set; } = true;
+
+    [ObservableProperty]
+    public partial bool ProviderOpen { get; set; }
+
+    public string CategoryGlyph => Glyph(CategoryOpen);
+
+    public string CapabilityGlyph => Glyph(CapabilityOpen);
+
+    public string ProviderGlyph => Glyph(ProviderOpen);
+
+    private static string Glyph(bool open) => open ? "\u25BE" : "\u25B8";
+
+    partial void OnCategoryOpenChanged(bool value) => OnPropertyChanged(nameof(CategoryGlyph));
+
+    partial void OnCapabilityOpenChanged(bool value) => OnPropertyChanged(nameof(CapabilityGlyph));
+
+    partial void OnProviderOpenChanged(bool value) => OnPropertyChanged(nameof(ProviderGlyph));
+
+    [RelayCommand]
+    private void ToggleCategory() => CategoryOpen = !CategoryOpen;
+
+    [RelayCommand]
+    private void ToggleCapability() => CapabilityOpen = !CapabilityOpen;
+
+    [RelayCommand]
+    private void ToggleProvider() => ProviderOpen = !ProviderOpen;
+
     public ObservableCollection<FiltroItem> CategoryFilters { get; }
 
     public ObservableCollection<FiltroItem> CapabilityFilters { get; }

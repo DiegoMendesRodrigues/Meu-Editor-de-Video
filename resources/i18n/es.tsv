@@ -3466,3 +3466,29 @@ b3d5992f	segundo de vídeo, lado menor de hasta 1080 px
 c9458900	segundo de vídeo, lado menor de hasta 1440 px
 171f4d86	segundo de vídeo, lado menor de hasta 2176 px
 edec9fd2	segundo de vídeo, lado menor de hasta 720 px
+c7d8b00c	Anima una imagen inicial: el vídeo empieza en ella y sigue el texto de la petición.
+7b6e9ac2	Bahasa Melayu
+d4e0c715	Català
+af3e5d10	Crea el vídeo solo a partir del texto de la petición.
+35a93d02	Crea un vídeo nuevo guiado por imágenes, vídeos y audios de referencia (personajes, estilo, voz).
+a52aee83	Dansk
+bb92ffa3	Hrvatski
+c5839530	Aislar la voz y reducir el ruido
+aece6c73	Magyar
+2e887f33	Mejora el texto con más cuidado, para un mejor resultado; es el ajuste predeterminado y permite vídeos largos.
+8d43d204	Mejora el texto de forma rápida y ligera; permite vídeos largos (más de 15 s).
+24f12e6f	Modelo de voz estándar de HeyGen: habla natural, con cobro por uso.
+ab5d1b71	Modo preciso: más fiel y con mejor acabado, pero tarda más y cuesta más.
+e54287fc	Modo rápido: procesa más deprisa y cuesta menos; bueno para la mayoría de los vídeos.
+3340aa18	Reescribe el texto al máximo para buscar la mejor calidad; tarda más y limita el vídeo a 15 s.
+8e1f046a	Română
+d1b1bfb2	Sincronizar los labios con un audio
+5b852d8b	Suomi
+605eac30	Tagalog
+21778045	Traducir y doblar un vídeo
+54a97fc2	Cambiar la voz de una grabación
+1d9f56dd	Usa tu texto exactamente como lo escribiste.
+5fb76b2f	Versión profesional: más fiel a la petición, con más calidad, y tarda más.
+9f17df95	Versión rápida: genera fragmentos cortos de música en poco tiempo.
+8edf7690	Versión turbo de la voz de HeyGen: genera más deprisa, para textos largos o muchas peticiones.
+4027f22d	Versión turbo gratuita de la voz de HeyGen: solo las 3 primeras generaciones de cada cuenta son gratis; después exige una de las versiones de pago.

@@ -27,6 +27,36 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <UserControl.Styles>
+        <!-- Listas de filtro: fonte 2 pt menor e caixas de seleção menores (16 px, em vez de 20). -->
+        <Style Selector="CheckBox.ia-filter">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="MinHeight" Value="24" />
+            <Setter Property="Padding" Value="6,0,0,0" />
+        </Style>
+        <Style Selector="CheckBox.ia-filter /template/ Border#NormalRectangle">
+            <Setter Property="Width" Value="16" />
+            <Setter Property="Height" Value="16" />
+        </Style>
+        <!-- Linha de tabela com destaque ao passar o mouse (Comparador): ajuda a acompanhar modelo, provedor e preço na mesma linha. -->
+        <Style Selector="Border.ia-row">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="Margin" Value="-6,0" />
+        </Style>
+        <Style Selector="Border.ia-row:pointerover">
+            <Setter Property="Background" Value="{DynamicResource Med.PanelHover}" />
+        </Style>
+        <Style Selector="Button.ia-fold">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0,6" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+        </Style>
+        <Style Selector="Button.ia-fold:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
         <Style Selector="Border.ia-card">
             <Setter Property="Background" Value="{DynamicResource Med.Panel}" />
             <Setter Property="BorderBrush" Value="{DynamicResource Med.Border}" />
@@ -186,15 +216,16 @@
                     <Border Classes="ia-notice" IsVisible="{Binding SecretStoreUnavailable}">
                         <TextBlock Text="{Binding SecretStoreNotice}" Classes="ia-wrap" AutomationProperties.Name="Cofre de credenciais indisponível" />
                     </Border>
+                    <!-- Sempre 4 cartões por linha, repartindo a largura inteira (sem sobra à direita, qualquer que seja a largura da tela). -->
                     <ItemsControl ItemsSource="{Binding Cards}" AutomationProperties.Name="Provedores">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <WrapPanel />
+                                <ctl:ColunasIguaisPanel Columns="4" Spacing="12" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:ProvedorCardViewModel">
-                                <Border Classes="ia-card" Width="300" Margin="0,0,10,10" AutomationProperties.Name="{Binding Name}">
+                                <Border Classes="ia-card" AutomationProperties.Name="{Binding Name}">
                                     <StackPanel Spacing="6">
                                         <TextBlock Text="{Binding Name}" Classes="ia-title" TextWrapping="Wrap" />
                                         <Border Classes="ia-badge" Classes.cloud="{Binding IsConnected}">
@@ -234,27 +265,42 @@
                                 <Button Grid.Column="1" Content="Limpar filtros" Command="{Binding ClearFiltersCommand}" Padding="6,1" FontSize="11"
                                         AutomationProperties.Name="Limpar filtros" />
                             </Grid>
-                            <TextBlock Text="Tipo de conteúdo" FontWeight="SemiBold" Margin="0,8,0,0" />
-                            <ItemsControl ItemsSource="{Binding CategoryFilters}" AutomationProperties.Name="Filtro de categoria">
+                            <Button Classes="ia-fold" Command="{Binding ToggleCategoryCommand}" Margin="0,8,0,0" AutomationProperties.Name="Tipo de conteúdo">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="{Binding CategoryGlyph}" FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Text="Tipo de conteúdo" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding CategoryFilters}" IsVisible="{Binding CategoryOpen}" AutomationProperties.Name="Filtro de categoria">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="ai:FiltroItem">
-                                        <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
+                                        <CheckBox Classes="ia-filter" IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <TextBlock Text="O que o modelo faz" FontWeight="SemiBold" Margin="0,8,0,0" />
-                            <ItemsControl ItemsSource="{Binding CapabilityFilters}" AutomationProperties.Name="Filtro de capacidade">
+                            <Button Classes="ia-fold" Command="{Binding ToggleCapabilityCommand}" Margin="0,8,0,0" AutomationProperties.Name="O que o modelo faz">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="{Binding CapabilityGlyph}" FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Text="O que o modelo faz" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding CapabilityFilters}" IsVisible="{Binding CapabilityOpen}" AutomationProperties.Name="Filtro de capacidade">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="ai:FiltroItem">
-                                        <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
+                                        <CheckBox Classes="ia-filter" IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <TextBlock Text="Provedor" FontWeight="SemiBold" Margin="0,8,0,0" />
-                            <ItemsControl ItemsSource="{Binding ProviderFilters}" AutomationProperties.Name="Filtro de provedor">
+                            <Button Classes="ia-fold" Command="{Binding ToggleProviderCommand}" Margin="0,8,0,0" AutomationProperties.Name="Provedor">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <TextBlock Text="{Binding ProviderGlyph}" FontSize="14" VerticalAlignment="Center" />
+                                    <TextBlock Text="Provedor" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding ProviderFilters}" IsVisible="{Binding ProviderOpen}" AutomationProperties.Name="Filtro de provedor">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate x:DataType="ai:FiltroItem">
-                                        <CheckBox IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
+                                        <CheckBox Classes="ia-filter" IsChecked="{Binding IsChecked}" Content="{Binding Label}" AutomationProperties.Name="{Binding Name}" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
@@ -347,7 +393,9 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <TextBlock Text="{Binding Empty}" Classes="ia-wrap med-muted" />
-                    <ItemsControl ItemsSource="{Binding Groups}" AutomationProperties.Name="Preços por unidade">
+                    <!-- A coluna do selo "Menor preço" é compartilhada por todas as linhas (SharedSizeGroup): sem isso, só as linhas com o selo
+                         reservavam a largura dele e as colunas de modelo, provedor e preço mudavam de posição de uma linha para outra. -->
+                    <ItemsControl ItemsSource="{Binding Groups}" Grid.IsSharedSizeScope="True" AutomationProperties.Name="Preços por unidade">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:GrupoDePreco">
                                 <Border Classes="ia-card" Margin="0,0,0,8">
@@ -356,12 +404,20 @@
                                         <ItemsControl ItemsSource="{Binding Rows}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate x:DataType="ai:LinhaDePreco">
-                                                    <Grid ColumnDefinitions="2*,2*,2*,Auto" AutomationProperties.Name="{Binding Provider}">
-                                                        <TextBlock Text="{Binding Model}" />
-                                                        <TextBlock Grid.Column="1" Text="{Binding Provider}" Classes="med-muted" />
-                                                        <TextBlock Grid.Column="2" Text="{Binding PriceText}" />
-                                                        <TextBlock Grid.Column="3" Text="Menor preço" Classes="med-accent" IsVisible="{Binding IsCheapest}" />
+                                                    <Border Classes="ia-row">
+                                                    <Grid AutomationProperties.Name="{Binding Provider}">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="2*" />
+                                                            <ColumnDefinition Width="Auto" SharedSizeGroup="MenorPreco" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Text="{Binding Model}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="1" Text="{Binding Provider}" Classes="med-muted" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="2" Text="{Binding PriceText}" VerticalAlignment="Center" />
+                                                        <TextBlock Grid.Column="3" Text="Menor preço" Classes="med-accent" VerticalAlignment="Center" IsVisible="{Binding IsCheapest}" />
                                                     </Grid>
+                                                    </Border>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
@@ -550,10 +606,16 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
                     </StackPanel>
+                    <!-- Registros em duas colunas, na ordem de leitura (da esquerda para a direita e depois para baixo), para aproveitar a largura. -->
                     <ItemsControl ItemsSource="{Binding Entries}" AutomationProperties.Name="Consumo">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2" Margin="0,0,-8,0" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
                             <DataTemplate x:DataType="ai:UsoRegistro">
-                                <Border Classes="ia-card" Margin="0,0,0,6">
+                                <Border Classes="ia-card" Margin="0,0,8,6">
                                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
                                         <TextBlock Text="{Binding WhenText}" Classes="med-muted" VerticalAlignment="Center" AutomationProperties.Name="Data e hora da tarefa" />
                                         <TextBlock Grid.Column="1" Text="{Binding LeftText}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding LeftText}" VerticalAlignment="Center" />
