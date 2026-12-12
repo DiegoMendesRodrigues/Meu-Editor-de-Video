@@ -376,4 +376,95 @@ public sealed class OpenAiProviderTests : IDisposable
         Assert.DoesNotContain(Key, rejected.SafeErrorCode ?? "");
         Assert.DoesNotContain(_log.Messages, m => m.Contains(Key, StringComparison.Ordinal));
     }
+
+    // ---- transcrição de áudio ----
+
+    private static AiJobRequest Stt(string model = "gpt-transcribe", Dictionary<string, string>? parameters = null, AiInputAsset? asset = null) => new()
+    {
+        JobId = Guid.NewGuid(),
+        ProviderId = "openai",
+        EndpointId = "openai-audio-transcriptions",
+        ProviderModelId = model,
+        CapabilityId = "speech-to-text",
+        Parameters = parameters ?? new Dictionary<string, string>(),
+        Inputs = [asset ?? new AiInputAsset("file", "entrevista final.mp3", "audio/mpeg", 4, () => new MemoryStream([1, 2, 3, 4]))],
+    };
+
+    [Fact]
+    public async Task Transcricao_envia_multipart_ao_host_fixo_e_entrega_o_texto_em_txt()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, """{"text":"Olá, mundo.","languages":[{"code":"pt"}],"usage":{"type":"duration","seconds":3}}"""));
+        var provider = Provider(handler);
+        var submit = await provider.SubmitAsync(Stt(parameters: new() { ["language"] = "PT", ["prompt"] = "Esri, ArcGIS" }), default);
+
+        Assert.True(submit.Accepted);
+        var req = Assert.Single(handler.Requests);
+        Assert.Equal("api.openai.com", req.Uri.Host);
+        Assert.Equal("/v1/audio/transcriptions", req.Uri.AbsolutePath);
+        Assert.Equal("Bearer " + Key, req.Header("Authorization"));
+        Assert.Contains("name=model", req.Body!);
+        Assert.Contains("gpt-transcribe", req.Body);
+        Assert.Contains("name=response_format", req.Body);
+        Assert.Contains("name=\"languages[]\"", req.Body);
+        Assert.DoesNotContain("name=language\r", req.Body);
+        Assert.Contains("filename=entrevista_final.mp3", req.Body!.Replace("\"", ""));
+        Assert.Contains("Esri, ArcGIS", req.Body);
+        Assert.DoesNotContain("name=stream", req.Body);
+
+        var result = await provider.DownloadResultAsync(submit.ProviderTaskId!, Path.Combine(_paths.Root, "stt"), default);
+        Assert.EndsWith(".txt", result.LocalPath);
+        Assert.StartsWith("text/plain", result.DeclaredMediaType);
+        Assert.Equal("Olá, mundo.", await File.ReadAllTextAsync(result.LocalPath));
+    }
+
+    [Theory]
+    [InlineData("gpt-transcribe", "temperature", "0")]
+    [InlineData("gpt-transcribe", "language", "portugues-do-brasil")]
+    [InlineData("gpt-transcribe", "response_format", "srt")]
+    [InlineData("gpt-transcribe", "stream", "true")]
+    [InlineData("gpt-transcribe", "prompt", "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")]
+    [InlineData("whisper-1", "language", "pt")]
+    [InlineData("gpt-4o-transcribe-diarize", "language", "pt")]
+    public async Task Parametros_invalidos_de_transcricao_nao_chegam_a_rede(string model, string name, string value)
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
+        var submit = await Provider(handler).SubmitAsync(Stt(model, new() { [name] = value }), default);
+        Assert.False(submit.Accepted);
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact]
+    public async Task Arquivo_grande_ou_de_tipo_nao_aceito_nao_chega_a_rede()
+    {
+        var handler = new FakeHandler(_ => FakeHandler.Json(200, "{}"));
+        var provider = Provider(handler);
+        var big = new AiInputAsset("file", "a.mp3", "audio/mpeg", OpenAiProvider.MaxTranscriptionBytes + 1, () => new MemoryStream([1]));
+        var mov = new AiInputAsset("file", "a.mov", "video/quicktime", 4, () => new MemoryStream([1]));
+        var wrongField = new AiInputAsset("audio", "a.mp3", "audio/mpeg", 4, () => new MemoryStream([1]));
+        Assert.Equal(CloudErrorCodes.TooLarge, (await provider.SubmitAsync(Stt(asset: big), default)).SafeErrorCode);
+        Assert.False((await provider.SubmitAsync(Stt(asset: mov), default)).Accepted);
+        Assert.False((await provider.SubmitAsync(Stt(asset: wrongField), default)).Accepted);
+        Assert.False((await provider.SubmitAsync(Stt("modelo-inventado"), default)).Accepted);
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact]
+    public async Task Transcricao_vazia_vira_falha_e_esquema_inesperado_e_ambiguo()
+    {
+        var provider = Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"text":"  "}""")));
+        var submit = await provider.SubmitAsync(Stt(), default);
+        Assert.Equal(AiJobStatus.Failed, (await provider.GetJobAsync(submit.ProviderTaskId!, default)).Status);
+
+        var odd = Provider(new FakeHandler(_ => FakeHandler.Json(200, """{"nada":1}""")));
+        await Assert.ThrowsAsync<CloudProviderException>(() => odd.SubmitAsync(Stt(), default));
+    }
+
+    [Fact]
+    public async Task Erro_de_credito_na_transcricao_e_cobranca()
+    {
+        var provider = Provider(new FakeHandler(_ => FakeHandler.Json(429, """{"error":{"message":"x","type":"insufficient_quota","code":"insufficient_quota"}}""")));
+        var submit = await provider.SubmitAsync(Stt(), default);
+        Assert.False(submit.Accepted);
+        Assert.Equal(CloudErrorCodes.Billing, submit.SafeErrorCode);
+    }
 }

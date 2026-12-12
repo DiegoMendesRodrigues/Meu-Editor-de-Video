@@ -377,10 +377,10 @@
         <!-- ============ Simulador de custos ============ -->
         <DataTemplate DataType="ai:SimuladorViewModel">
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                <StackPanel Spacing="10" Margin="0,12,12,12" MaxWidth="640" HorizontalAlignment="Left" x:DataType="ai:SimuladorViewModel">
+                <StackPanel Spacing="10" Margin="0,12,12,12" HorizontalAlignment="Stretch" x:DataType="ai:SimuladorViewModel">
                     <TextBlock Text="Simulador de custos" Classes="ia-title" />
                     <TextBlock Text="Estime o custo antes de enviar. Nada é enviado nesta tela." Classes="ia-wrap med-muted" />
-                    <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" MinWidth="320" AutomationProperties.Name="Modelo e provedor"
+                    <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" MinWidth="320" HorizontalAlignment="Stretch" AutomationProperties.Name="Modelo e provedor"
                               IsEnabled="{Binding HasAnyKey}" ToolTip.Tip="{Binding NoProviderTip}" ToolTip.ShowOnDisabled="True">
                         <ComboBox.ItemTemplate>
                             <DataTemplate x:DataType="ai:AcessoInfo">

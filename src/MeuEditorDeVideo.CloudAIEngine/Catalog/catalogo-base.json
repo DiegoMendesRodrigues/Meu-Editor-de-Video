@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 14,
+  "version": 15,
   "updatedAt": "2026-12-12T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -1116,6 +1116,14 @@
       "name": "Claude Haiku 4.5",
       "categories": [
         "language"
+      ]
+    },
+    {
+      "id": "gpt-transcribe",
+      "manufacturerId": "openai",
+      "name": "GPT-Transcribe",
+      "categories": [
+        "audio"
       ]
     }
   ],
@@ -3716,6 +3724,20 @@
       "pricingProfileId": "anthropic-claude-haiku-4-5",
       "availability": "underEvaluation",
       "documentationUrl": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
+      "isEnabled": true
+    },
+    {
+      "id": "openai-gpt-transcribe",
+      "modelId": "gpt-transcribe",
+      "providerId": "openai",
+      "providerModelId": "gpt-transcribe",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "openai-audio-transcriptions"
+      ],
+      "pricingProfileId": "openai-gpt-transcribe",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/docs/guides/speech-to-text",
       "isEnabled": true
     }
   ],
@@ -16878,6 +16900,54 @@
       "status": "underEvaluation",
       "documentationUrl": "https://docs.kie.ai/market/bytedance/seed-audio-1-5-text-to-audio",
       "validatedAt": null
+    },
+    {
+      "id": "openai-audio-transcriptions",
+      "providerId": "openai",
+      "operation": "audio.transcriptions",
+      "httpMethod": "POST",
+      "path": "/v1/audio/transcriptions",
+      "auth": "bearerToken",
+      "inputFormat": "multipart/form-data",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minute",
+      "capabilities": [
+        {
+          "capabilityId": "speech-to-text",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "file",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio",
+            "video"
+          ],
+          "help": "Arquivo de áudio (ou vídeo) do seu computador que será transcrito em texto. Formatos aceitos: flac, mp3, mp4, m4a, ogg, wav e webm; tamanho máximo de 25 MB (para arquivos maiores, use um formato mais compacto ou divida o arquivo)."
+        },
+        {
+          "name": "language",
+          "type": "text",
+          "maxLength": 8,
+          "help": "Idioma falado, em código de 2 letras: pt (português), en (inglês), es (espanhol), fr (francês)… Informar melhora a precisão e a velocidade; em branco, o modelo detecta sozinho."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 500,
+          "help": "Texto de apoio com nomes próprios, siglas ou o assunto, para o modelo acertar a grafia. Deve estar no idioma do áudio. Em branco, nada é enviado."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://developers.openai.com/api/reference/resources/audio/subresources/transcriptions/methods/create"
     }
   ],
   "pricingProfiles": [
@@ -20107,6 +20177,21 @@
           "currency": "USD",
           "effectiveAt": "2026-12-12T00:00:00Z",
           "sourceUrl": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "openai-gpt-transcribe",
+      "metrics": [
+        {
+          "metricId": "stt-per-minute",
+          "unit": "minuto de áudio",
+          "unitPrice": 0.0045,
+          "currency": "USD",
+          "conditions": "Estimativa da página de preços da OpenAI (por minuto de áudio).",
+          "effectiveAt": "2026-12-12T00:00:00Z",
+          "sourceUrl": "https://developers.openai.com/api/docs/pricing",
           "verifiedAt": "2026-12-12T00:00:00Z"
         }
       ]

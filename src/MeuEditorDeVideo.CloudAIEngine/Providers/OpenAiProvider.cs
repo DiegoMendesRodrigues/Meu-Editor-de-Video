@@ -4,6 +4,8 @@ using System.Globalization;
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Net.Http.Headers;
+using System.Text.RegularExpressions;
 using MeuEditorDeVideo.CloudAIEngine.Http;
 using MeuEditorDeVideo.Core.AI.Cloud;
 using Microsoft.Extensions.Logging;
@@ -11,8 +13,10 @@ using Microsoft.Extensions.Logging;
 namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 
 /// <summary>
-/// Adaptador da API da OpenAI: geração de texto (<c>POST /v1/responses</c>) e de imagem (<c>POST /v1/images/generations</c>),
-/// ambas operações SÍNCRONAS. FONTES (documentação oficial, consultada em 05/12/2026):
+/// Adaptador da API da OpenAI: geração de texto (<c>POST /v1/responses</c>), de imagem (<c>POST /v1/images/generations</c>) e
+/// transcrição de áudio (<c>POST /v1/audio/transcriptions</c>, multipart, até 25 MB; guia speech-to-text e referência da API,
+/// consultados em 12/12/2026), todas operações SÍNCRONAS. Só o modelo <c>gpt-transcribe</c> é aceito.
+/// A transcrição sempre pede <c>json</c> e entrega TEXTO (.txt); <c>srt</c>/<c>vtt</c>/<c>verbose_json</c> não são pedidos. FONTES (documentação oficial, consultada em 05/12/2026):
 /// https://developers.openai.com/api/reference/overview (Bearer, <c>x-request-id</c>, <c>X-Client-Request-Id</c>, base v1),
 /// https://developers.openai.com/api/docs/guides/error-codes (401, 403, 429 com variantes de crédito/limite de gasto, 500, 503),
 /// https://developers.openai.com/api/reference/resources/responses/methods/create (corpo, <c>store</c> padrão true, saída
@@ -29,7 +33,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// <c>usage</c> do objeto de resposta não puderam ser lidos por inteiro na página (que é muito grande), e a página de preços
 /// não traz preço por imagem. NÃO foi validado com chave real nesta fase.
 /// </summary>
-internal sealed class OpenAiProvider : CloudProviderBase, IDisposable
+internal sealed partial class OpenAiProvider : CloudProviderBase, IDisposable
 {
     public const string Id = "openai";
     public const string ApiHost = "api.openai.com";
@@ -52,6 +56,22 @@ internal sealed class OpenAiProvider : CloudProviderBase, IDisposable
         "insufficient_quota", "credit_balance_exhausted", "organization_spend_limit_exceeded", "project_spend_limit_exceeded",
         "api_key_spend_limit_exceeded", "organization_usage_limit_exceeded",
     };
+
+    /// <summary>Limite do arquivo enviado à transcrição (guia speech-to-text: "Files can be up to 25 MB").</summary>
+    public const long MaxTranscriptionBytes = 25L * 1024 * 1024;
+    private const int MaxTranscriptionPromptChars = 500;
+    private const int MaxSegments = 20_000;
+
+    /// <summary>Tipo de mídia aceito para envio e a extensão que a API reconhece (flac, mp3, mp4, m4a, ogg, wav, webm).</summary>
+    private static readonly Dictionary<string, string> TranscriptionMediaTypes = new(StringComparer.Ordinal)
+    {
+        ["audio/mpeg"] = ".mp3", ["audio/wav"] = ".wav", ["audio/x-wav"] = ".wav", ["audio/mp4"] = ".m4a", ["audio/x-m4a"] = ".m4a",
+        ["audio/flac"] = ".flac", ["audio/ogg"] = ".ogg", ["audio/webm"] = ".webm", ["video/mp4"] = ".mp4", ["video/webm"] = ".webm",
+    };
+
+    private const string ModelTranscribe = "gpt-transcribe";
+    [GeneratedRegex("^[A-Za-z]{2,3}(-[A-Za-z]{2})?$")]
+    private static partial Regex LanguagePattern();
 
     private sealed record StoredResult(byte[] Bytes, string MediaType, string Extension, string? ErrorCode);
 
@@ -104,6 +124,7 @@ internal sealed class OpenAiProvider : CloudProviderBase, IDisposable
             {
                 CloudCapabilities.TextGeneration or CloudCapabilities.PromptGeneration => await SubmitTextAsync(request, key, cancellationToken).ConfigureAwait(false),
                 CloudCapabilities.TextToImage => await SubmitImageAsync(request, key, cancellationToken).ConfigureAwait(false),
+                CloudCapabilities.SpeechToText => await SubmitTranscriptionAsync(request, key, cancellationToken).ConfigureAwait(false),
                 _ => throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Capacidade não suportada por este adaptador."),
             };
         }
@@ -211,6 +232,68 @@ internal sealed class OpenAiProvider : CloudProviderBase, IDisposable
         "webp" => b.Length > 12 && b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F' && b[8] == 'W' && b[9] == 'E' && b[10] == 'B' && b[11] == 'P',
         _ => false,
     };
+
+    // ---- transcrição (Audio API, multipart) -----------------------------------------------------------------------------
+
+    private async Task<ProviderSubmitResult> SubmitTranscriptionAsync(AiJobRequest request, string key, CancellationToken ct)
+    {
+        var model = request.ProviderModelId;
+        if (model != ModelTranscribe) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Modelo de transcrição não aceito.");
+        var p = request.Parameters;
+        foreach (var name in p.Keys)
+            if (name is not ("language" or "prompt"))
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Parâmetro não aceito por este modelo.");
+
+        if (request.Inputs.Count != 1 || request.Inputs[0].ParameterName != "file")
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Informe exatamente um arquivo de áudio ou vídeo.");
+        var asset = request.Inputs[0];
+        if (!TranscriptionMediaTypes.TryGetValue(asset.MediaType, out var extension))
+            throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Formato de arquivo não aceito (use flac, mp3, mp4, m4a, ogg, wav ou webm).");
+        if (asset.SizeBytes is <= 0 or > MaxTranscriptionBytes)
+            throw new CloudProviderException(CloudErrorCodes.TooLarge, "Arquivo vazio ou maior que 25 MB, o limite da transcrição.");
+
+        var fields = new List<(string Name, string Value)> { ("model", model), ("response_format", "json") };
+        if (Text(p, "language") is { } lang)
+        {
+            if (!LanguagePattern().IsMatch(lang)) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Código de idioma inválido.");
+            // gpt-transcribe usa a lista "languages[]" (e "language" nunca vai junto).
+            fields.Add(("languages[]", lang.ToLowerInvariant()));
+        }
+        if (Text(p, "prompt") is { } prompt)
+        {
+            if (prompt.Length > MaxTranscriptionPromptChars) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O texto de apoio é maior que o limite.");
+            fields.Add(("prompt", prompt));
+        }
+        await using var stream = asset.OpenRead();
+        using var form = new MultipartFormDataContent();
+        foreach (var (name, value) in fields) form.Add(new StringContent(value), name);
+        var file = new StreamContent(stream);
+        file.Headers.ContentType = new MediaTypeHeaderValue(asset.MediaType);
+        var stem = SafeFileStem(Path.GetFileNameWithoutExtension(asset.FileName));
+        form.Add(file, "file", (stem.Length == 0 ? "audio" : stem) + extension);
+
+        // Só o arquivo escolhido e estes campos fixos saem do computador; sem "stream".
+        var response = await PostFormAsync("/v1/audio/transcriptions", form, request.JobId, key, ct).ConfigureAwait(false);
+        using var doc = response;
+        var root = doc.RootElement;
+        if (root.ValueKind != JsonValueKind.Object || Str(root, "text") is not { } text)
+            throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta não é uma transcrição.", ambiguous: true);
+
+        var result = text;
+        var taskId = "stt_" + Guid.NewGuid().ToString("N");
+        if (string.IsNullOrWhiteSpace(result)) return Store(taskId, new StoredResult([], "text/plain", ".txt", CloudErrorCodes.GenerationFailed));
+        return Store(taskId, new StoredResult(new UTF8Encoding(false).GetBytes(result.Trim()), "text/plain; charset=utf-8", ".txt", null));
+    }
+
+    private static string? Text(IReadOnlyDictionary<string, string> p, string name) =>
+        p.TryGetValue(name, out var v) && !string.IsNullOrWhiteSpace(v) ? v.Trim() : null;
+
+    private async Task<JsonDocument> PostFormAsync(string path, HttpContent content, Guid jobId, string key, CancellationToken ct)
+    {
+        var response = await _api.SendAsync(HttpMethod.Post, path, null, content, Headers(key, jobId), key, ct).ConfigureAwait(false);
+        if (response.Status != 200) throw FromResponse(response, key, ambiguousOnFailure: true);
+        return ParseJson(response, ambiguous: true);
+    }
 
     // ---- consulta, cancelamento, download -------------------------------------------------------------------------------
 
