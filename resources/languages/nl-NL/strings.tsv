@@ -3840,3 +3840,142 @@ ea127ab2	Van je account
 eda51b74	De aanbieder gaf geen opties terug.
 07b7ea61	Opties van de aanbieder
 292a976c	Openbaar van de aanbieder
+6d6c4af6	1.000 tekens
+7224096a	1.000 tekens (vanaf)
+48d7b6d4	1x: verbetert de kwaliteit zonder de afbeelding groter te maken.
+2d579913	2x: verdubbelt de breedte en hoogte van de afbeelding.
+7f81698c	4x: verviervoudigt de breedte en hoogte; het duurst en het langzaamst.
+a42ab5a1	5 seconden video (720p)
+42b04279	De spraak is in het {0}. Kies de taal van de tekst zodat de uitspraak klopt.
+e5417e56	APG: adaptieve sturing, die in de meeste gevallen een goed resultaat geeft.
+bdf31794	Hoge versnelling: genereert sneller, maar kan wat kwaliteit kosten.
+75300383	Standaardversnelling: balans tussen snelheid en kwaliteit.
+3f0c9b03	Adam
+3bc51062	Alice
+f5ecd820	Schaalt de afbeelding op naar de gekozen doelresolutie.
+069c45d4	Vergroten en scherper maken
+11b87126	Bahasa Indonesia
+e51783b4	Bill
+5714e047	Brian
+b70deada	CFG*: variant van de klassieke sturing, die de tekst anders kan volgen. Voor gevorderde gebruikers.
+8bf44e66	CFG: klassieke sturing op basis van de tekst, eenvoudiger.
+8eef460b	Callum
+ff9a12eb	Ongeveer 3000 pixels aan de lange zijde (circa 8 megapixel). Veel detail, met hogere kosten en een langere wachttijd.
+6fb34a47	Ongeveer 8000 pixels aan de lange zijde. Maximaal detail, voor groot drukwerk en uitsneden; het duurst en het langzaamst.
+6e81b125	Charlie
+9ae4bc0e	Chris
+e3dd8199	Maakt een nieuwe video op basis van de referenties (personages, stijl, stem).
+98afe686	Geluidseffecten maken
+7297db81	Daniel
+6507d6ef	Bewerkt de referentievideo volgens het verzoek.
+4cb39c1b	Eric
+d3b018a7	Español (España)
+3d4f4234	Español (México)
+7e1b004d	Vrolijke, levendige spraak.
+0b735cc7	Spraak vol angst, trillend en gespannen.
+3f5f274c	Spraak vol walging of minachting.
+14720d05	Spraak vol verrassing, met meer toonvariatie.
+b1ce6892	Boze spraak, met meer kracht.
+d98a446c	Droevige, bedrukte spraak.
+aef01f9e	General Use (Dynamic)
+917d1c9b	General Use (Heavy)
+1b391022	General Use (Light 2K)
+0ee0556b	General Use (Light)
+3d28271e	George
+a47341be	HDR: meer helderheid en contrast, komt alleen goed uit de verf op compatibele schermen; vereist een hoge resolutie en kost meer.
+a0fef9d6	Harry
+3e35c543	Zeer breed liggend formaat (drie keer de hoogte). Geschikt voor banners en koppen.
+b02cb4ea	Geanimeerde GIF-afbeelding, licht en overal te openen; heeft weinig kleuren en is niet geschikt voor video van hoge kwaliteit.
+4d1f3d09	Afbeelding van ongeveer 1000 pixels aan de lange zijde: de goedkoopste en snelste.
+0c10c464	Afbeelding van ongeveer 1500 pixels aan de lange zijde: meer detail, met gemiddelde kosten.
+93b09f93	Afbeelding van ongeveer 2000 pixels aan de lange zijde: meer detail en hogere kosten.
+0a4f2428	Afbeelding van ongeveer 3000 pixels aan de lange zijde (circa 8 megapixel): veel detail, met hogere kosten en een langere wachttijd.
+432a99a1	Italiano
+fb338e53	Jessica
+f0b8649d	Laura
+2c7b6821	Liam
+059f727a	Lily
+3a3575fb	MP3 van {0} kHz op {1} kbps. Hoe hoger de bitrate, hoe beter de kwaliteit en hoe groter het bestand.
+6f52240e	Matilda
+951bc562	Matting
+de6d4702	Evenwichtige beweging, de algemene instelling.
+52a5720b	Creatievere en speelsere beweging.
+55e8479c	Intensere en dynamischere beweging.
+44776a76	Vermenigvuldigt de afbeeldingsgrootte met de gekozen factor.
+5de42a34	Euler-methode: sneller.
+bca5edbb	Heun-methode: kan meer kwaliteit geven, met meer wachttijd.
+8d5ee19e	Nederlands
+640dbf56	Het model bepaalt hoe de referenties worden gebruikt, op basis van het verzoek.
+105084f6	De provider herkent de taal aan de tekst.
+0f43ae73	De provider kiest het bestandsformaat op basis van het verzoek.
+17b823ec	Breed panorama. Geschikt voor omslagen, banners en paginakoppen.
+e806c662	Plant veel vooruit: verbetert de opmaak bij zeer gedetailleerde verzoeken, met iets meer wachttijd.
+51cfc2bf	Plant weinig vooraf: sneller, goed voor eenvoudige verzoeken.
+8aaccda2	Plant iets meer: verbetert de opmaak bij verzoeken met meerdere elementen.
+a5989ca1	Polski
+f71094c3	Portrait
+99d23685	Geeft voorrang aan kwaliteit: het beste resultaat, langzamer en duurder.
+42477192	Geeft voorrang aan snelheid: sneller en goedkoper, goed voor concepten.
+930bb9f7	Verlengt de referentievideo met een nieuw fragment.
+2801062f	4K-kwaliteit (2160p): maximaal detail, het langzaamst en het duurst.
+ddd375d3	Standaardkwaliteit (720p): sneller en goedkoper.
+7c6e8434	Professionele kwaliteit (1080p): meer detail, langzamer en duurder.
+56642c03	Uitsnede van fijne randen, zoals haar en vacht, met een zachte overgang.
+9df22939	Uitsnede bedoeld voor mensen en portretten.
+2fe25105	Herschrijft je tekst op een lichte manier: genereert veel sneller, maar volgt complexe verzoeken minder goed.
+280fb031	Herschrijft je tekst volledig voor het genereren: volgt lange en complexe verzoeken beter.
+422b4a8f	Achtergrond verwijderen
+e91988b6	Interne resolutie van 1024×1024: de snelste; goed voor kleine afbeeldingen.
+43e3ff1c	Interne resolutie van 2048×2048: nauwkeurigere randen bij grote afbeeldingen, langzamer.
+dd7fd1fb	Interne resolutie van 2304×2304: de nauwkeurigste, alleen zinvol met de variant "General Use (Dynamic)".
+07f18967	River
+893b1f8f	Roger
+4b399c0d	SDR: gewoon dynamisch bereik, speelt op elk scherm af.
+7e8c729e	Sarah
+dd30718d	Geen versnelling: maximale trouw aan het verzoek, met langzamere en duurdere generatie.
+48c85ec4	Svenska
+d07504da	Alleen het masker van de uitsnede, in zwart-wit (matte), in plaats van de afbeelding met verwijderde achtergrond. Handig om te combineren in een editor.
+2438be17	Samplefrequentie van {0} kHz. Hogere waarden geven getrouwer geluid en grotere bestanden.
+690829f8	Tiếng Việt
+e3463756	Neutrale toon, zonder emotie.
+0f8b5cb2	Türkçe
+79095255	Algemeen gebruik dynamisch: ondersteunt de hoogste interne resolutie (2304×2304) en past de uitsnede aan de afbeelding aan.
+7e8070b8	Algemeen gebruik, lichte versie voor grote afbeeldingen (tot 2K).
+70ac7cde	Algemeen gebruik, lichte versie: snelle uitsnede voor de meeste afbeeldingen.
+d922809b	Algemeen gebruik, zware versie: nauwkeurigere en langzamere uitsnede.
+707f6225	Zeer hoog staand formaat (een derde van de breedte). Geschikt voor posters en verticale banners.
+1f06357e	Zeer hoog staand formaat, zoals een uitgerekende staande telefoon. Geschikt voor schermvullende video's voor telefoons.
+0941322c	Stem "{0}" uit de standaardbibliotheek van ElevenLabs (de catalogus identificeert hem alleen met de code). Beluister de voorbeelden op de website van ElevenLabs om te kiezen.
+02b41226	Kant-en-klare stem "{0}" van de provider. De catalogus beschrijft niet elke stem: probeer er een paar om degene te kiezen die bij je video past.
+6cef4ccc	Will
+007fa979	fragment van 30 seconden
+862d377b	afbeelding (1K/2K/4K/8K)
+17546f36	afbeelding (1k)
+fa5e6543	afbeelding (1k, kwaliteit low)
+df613a88	afbeelding (1k, zonder invoerafbeelding)
+546272e0	afbeelding (2k)
+abc8f6db	opgeschaalde afbeelding (2K/4K/8K)
+477bdf1d	begonnen minuut muziek
+4a61ac84	per 1.000 tekens
+e3c42ef1	per afbeelding
+404bd9bb	per afbeelding (1K/2K; 4K kost het dubbele)
+35808f0d	per megapixel
+27564b07	per megapixel uitvoer
+77af94d6	per miljoen tokens uitvoerafbeelding
+28f34eb2	per minuut audio
+0c50e073	per seconde video 720p
+3b4c6ab8	per seconde video 720p/1080p met audio
+0c68a101	per seconde video 768p
+1762a21a	per seconde audio
+284c246d	seconde video
+42d63002	seconde video (1080p)
+81e9dd87	seconde video (720p)
+8265fc4e	seconde video (720p, invoer + uitvoer)
+b7958bc4	seconde video (720p, quality)
+cb3cea39	seconde video (720p, referentie + nieuw fragment)
+3ee76032	seconde video (720p, zonder referentievideo)
+9f6a9e5d	seconde video (768p)
+1f937ff4	seconde audio (vanaf)
+f6b78e50	FLAC-audio zonder kwaliteitsverlies gecomprimeerd: net zo getrouw als WAV, met een kleiner bestand.
+e6fde2fc	Gecomprimeerde MP3-audio, te openen met bijna alle programma's en apparaten.
+ade4d140	WAV-audio zonder compressie: getrouwe kwaliteit en groot bestand; geschikt voor bewerking.

@@ -299,6 +299,8 @@ public static class CloudCapabilities
     public const string SpeechToText = "speech-to-text";
     public const string TextToSpeech = "text-to-speech";
     public const string MusicGeneration = "music-generation";
+    public const string SoundEffects = "sound-effects";
+    public const string Upscale = "upscale";
     public const string Storyboard = "storyboard";
     public const string PromptGeneration = "prompt-generation";
 }

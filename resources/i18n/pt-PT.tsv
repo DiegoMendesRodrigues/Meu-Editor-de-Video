@@ -1934,3 +1934,142 @@ ea127ab2	Da sua conta
 eda51b74	O fornecedor não devolveu nenhuma opção.
 07b7ea61	Opções do fornecedor
 292a976c	Pública do fornecedor
+6d6c4af6	1.000 caracteres
+7224096a	1.000 caracteres (a partir de)
+48d7b6d4	1x: melhora a qualidade sem aumentar o tamanho da imagem.
+2d579913	2x: duplica a largura e a altura da imagem.
+7f81698c	4x: quadruplica a largura e a altura; é o mais caro e o mais lento.
+a42ab5a1	5 segundos de vídeo (720p)
+42b04279	A fala é em {0}. Escolha o idioma do texto para a pronúncia sair correta.
+e5417e56	APG: orientação adaptativa, que costuma dar bons resultados na maioria dos casos.
+bdf31794	Aceleração alta: gera mais depressa, podendo perder um pouco de qualidade.
+75300383	Aceleração padrão: equilíbrio entre velocidade e qualidade.
+3f0c9b03	Adam
+3bc51062	Alice
+f5ecd820	Amplia a imagem até à resolução de destino escolhida.
+069c45d4	Ampliar e melhorar a nitidez
+11b87126	Bahasa Indonesia
+e51783b4	Bill
+5714e047	Brian
+b70deada	CFG*: variação da orientação clássica, que pode seguir o texto de outra forma. Para utilizadores avançados.
+8bf44e66	CFG: orientação clássica pelo texto, mais simples.
+8eef460b	Callum
+ff9a12eb	Cerca de 3000 píxeis no lado maior (por volta de 8 megapíxeis). Muito detalhe, com custo e tempo maiores.
+6fb34a47	Cerca de 8000 píxeis no lado maior. O máximo de detalhe, para impressão grande e recortes; é o mais caro e o mais lento.
+6e81b125	Charlie
+9ae4bc0e	Chris
+e3dd8199	Cria um vídeo novo guiado pelas referências (personagens, estilo, voz).
+98afe686	Criar efeitos sonoros
+7297db81	Daniel
+6507d6ef	Edita o vídeo de referência conforme o pedido.
+4cb39c1b	Eric
+d3b018a7	Español (España)
+3d4f4234	Español (México)
+7e1b004d	Fala alegre e animada.
+0b735cc7	Fala com medo, trémula e tensa.
+3f5f274c	Fala de nojo ou desprezo.
+14720d05	Fala de surpresa, com mais variação de tom.
+b1ce6892	Fala irritada, com mais força.
+d98a446c	Fala triste e abatida.
+aef01f9e	General Use (Dynamic)
+917d1c9b	General Use (Heavy)
+1b391022	General Use (Light 2K)
+0ee0556b	General Use (Light)
+3d28271e	George
+a47341be	HDR: mais brilho e contraste, só aparece bem em ecrãs compatíveis; exige resolução alta e custa mais.
+a0fef9d6	Harry
+3e35c543	Horizontal muito largo (o triplo da largura). Serve para faixas e cabeçalhos.
+b02cb4ea	Imagem animada GIF, leve e aberta em qualquer lado; tem poucas cores e não serve para vídeo de qualidade.
+4d1f3d09	Imagem de cerca de 1000 píxeis no lado maior: a mais barata e rápida.
+0c10c464	Imagem de cerca de 1500 píxeis no lado maior: mais detalhe, com custo intermédio.
+93b09f93	Imagem de cerca de 2000 píxeis no lado maior: mais detalhe e custo maior.
+0a4f2428	Imagem de cerca de 3000 píxeis no lado maior (por volta de 8 megapíxeis): muito detalhe, com custo e tempo maiores.
+432a99a1	Italiano
+fb338e53	Jessica
+f0b8649d	Laura
+2c7b6821	Liam
+059f727a	Lily
+3a3575fb	MP3 de {0} kHz a {1} kbps. Quanto maior a taxa, melhor a qualidade e maior o ficheiro.
+6f52240e	Matilda
+951bc562	Matting
+de6d4702	Movimento equilibrado, a definição geral.
+52a5720b	Movimento mais criativo e brincalhão.
+55e8479c	Movimento mais intenso e dinâmico.
+44776a76	Multiplica o tamanho da imagem pelo fator escolhido.
+5de42a34	Método Euler: mais rápido.
+bca5edbb	Método Heun: pode dar mais qualidade, com mais espera.
+8d5ee19e	Nederlands
+640dbf56	O modelo decide como usar as referências, conforme o pedido.
+105084f6	O fornecedor deteta o idioma pelo texto.
+0f43ae73	O fornecedor escolhe o formato do ficheiro conforme o pedido.
+17b823ec	Panorâmico largo. Serve para capas, faixas e cabeçalhos de página.
+e806c662	Planeia bastante: melhora o esquema de pedidos muito detalhados, com um pouco mais de espera.
+51cfc2bf	Planeia pouco antes de desenhar: mais rápido, bom para pedidos simples.
+8aaccda2	Planeia um pouco mais: melhora o esquema de pedidos com vários elementos.
+a5989ca1	Polski
+f71094c3	Portrait
+99d23685	Prioriza a qualidade: o melhor resultado, mais lento e mais caro.
+42477192	Prioriza a velocidade: mais rápido e barato, bom para rascunhos.
+930bb9f7	Prolonga o vídeo de referência com um novo trecho.
+2801062f	Qualidade 4K (2160p): o máximo de detalhe, a mais lenta e a mais cara.
+ddd375d3	Qualidade padrão (720p): mais rápida e barata.
+7c6e8434	Qualidade profissional (1080p): mais detalhe, mais lenta e mais cara.
+56642c03	Recorte de contornos finos, como cabelo e pelos, com transição suave.
+9df22939	Recorte pensado para pessoas e retratos.
+2fe25105	Reescreve o seu texto de forma ligeira: gera muito mais depressa e segue menos os pedidos complexos.
+280fb031	Reescreve o seu texto por completo antes de gerar: segue melhor pedidos longos e complexos.
+422b4a8f	Remover o fundo
+e91988b6	Resolução interna de 1024×1024: a mais rápida; boa para imagens pequenas.
+43e3ff1c	Resolução interna de 2048×2048: contornos mais precisos em imagens grandes, mais lenta.
+dd7fd1fb	Resolução interna de 2304×2304: a mais precisa, só vale a pena com a variante "General Use (Dynamic)".
+07f18967	River
+893b1f8f	Roger
+4b399c0d	SDR: gama dinâmica comum, que reproduz em qualquer ecrã.
+7e8c729e	Sarah
+dd30718d	Sem aceleração: a máxima fidelidade ao pedido, com geração mais lenta e cara.
+48c85ec4	Svenska
+d07504da	Só a máscara do recorte, a preto e branco (matte), em vez da imagem com o fundo removido. Serve para compor num editor.
+2438be17	Taxa de amostragem de {0} kHz. Valores maiores dão som mais fiel e ficheiros maiores.
+690829f8	Tiếng Việt
+e3463756	Tom neutro, sem carga emocional.
+0f8b5cb2	Türkçe
+79095255	Uso geral dinâmico: aceita a maior resolução interna (2304×2304) e adapta o recorte à imagem.
+7e8070b8	Uso geral, versão leve para imagens grandes (até 2K).
+70ac7cde	Uso geral, versão leve: recorte rápido para a maioria das imagens.
+d922809b	Uso geral, versão pesada: recorte mais preciso e mais lento.
+707f6225	Vertical muito alto (um terço da largura). Serve para cartazes e faixas verticais.
+1f06357e	Vertical muito alto, como um telemóvel alongado na vertical. Serve para vídeos de telemóvel em ecrã inteiro.
+0941322c	Voz "{0}" da biblioteca padrão da ElevenLabs (o catálogo identifica-a apenas pelo código). Ouça as amostras no site da ElevenLabs para escolher.
+02b41226	Voz pronta "{0}" do fornecedor. O catálogo não descreve cada voz: experimente algumas para escolher a que combina com o seu vídeo.
+6cef4ccc	Will
+007fa979	faixa de 30 segundos
+862d377b	imagem (1K/2K/4K/8K)
+17546f36	imagem (1k)
+fa5e6543	imagem (1k, qualidade low)
+df613a88	imagem (1k, sem imagem de entrada)
+546272e0	imagem (2k)
+abc8f6db	imagem ampliada (2K/4K/8K)
+477bdf1d	minuto iniciado de música
+4a61ac84	por 1.000 caracteres
+e3c42ef1	por imagem
+404bd9bb	por imagem (1K/2K; 4K custa o dobro)
+35808f0d	por megapíxel
+27564b07	por megapíxel de saída
+77af94d6	por milhão de tokens de imagem de saída
+28f34eb2	por minuto de áudio
+0c50e073	por segundo de vídeo 720p
+3b4c6ab8	por segundo de vídeo 720p/1080p com áudio
+0c68a101	por segundo de vídeo 768p
+1762a21a	por segundo de áudio
+284c246d	segundo de vídeo
+42d63002	segundo de vídeo (1080p)
+81e9dd87	segundo de vídeo (720p)
+8265fc4e	segundo de vídeo (720p, entrada + saída)
+b7958bc4	segundo de vídeo (720p, quality)
+cb3cea39	segundo de vídeo (720p, referência + novo trecho)
+3ee76032	segundo de vídeo (720p, sem vídeo de referência)
+9f6a9e5d	segundo de vídeo (768p)
+1f937ff4	segundo de áudio (a partir de)
+f6b78e50	Áudio FLAC comprimido sem perda de qualidade: fiel como o WAV, com ficheiro menor.
+e6fde2fc	Áudio MP3 comprimido, aberto por quase todos os programas e aparelhos.
+ade4d140	Áudio WAV sem compressão: qualidade fiel e ficheiro grande; serve para edição.

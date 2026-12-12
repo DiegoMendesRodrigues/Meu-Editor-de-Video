@@ -3840,3 +3840,142 @@ ea127ab2	Dari akun Anda
 eda51b74	Penyedia tidak mengembalikan opsi apa pun.
 07b7ea61	Opsi penyedia
 292a976c	Publik milik penyedia
+6d6c4af6	1.000 karakter
+7224096a	1.000 karakter (mulai dari)
+48d7b6d4	1x: meningkatkan kualitas tanpa memperbesar ukuran gambar.
+2d579913	2x: menggandakan lebar dan tinggi gambar.
+7f81698c	4x: melipatempatkan lebar dan tinggi; paling mahal dan paling lambat.
+a42ab5a1	5 detik video (720p)
+42b04279	Ucapan dalam bahasa {0}. Pilih bahasa teks agar pengucapannya benar.
+e5417e56	APG: panduan adaptif, yang biasanya memberi hasil bagus dalam sebagian besar kasus.
+bdf31794	Akselerasi tinggi: menghasilkan lebih cepat, tetapi kualitas bisa sedikit berkurang.
+75300383	Akselerasi standar: keseimbangan antara kecepatan dan kualitas.
+3f0c9b03	Adam
+3bc51062	Alice
+f5ecd820	Memperbesar gambar hingga resolusi target yang dipilih.
+069c45d4	Perbesar dan pertajam
+11b87126	Bahasa Indonesia
+e51783b4	Bill
+5714e047	Brian
+b70deada	CFG*: variasi panduan klasik, yang bisa mengikuti teks dengan cara lain. Untuk pengguna tingkat lanjut.
+8bf44e66	CFG: panduan klasik berdasarkan teks, lebih sederhana.
+8eef460b	Callum
+ff9a12eb	Sekitar 3000 piksel pada sisi terpanjang (sekitar 8 megapiksel). Detail banyak, dengan biaya dan waktu lebih besar.
+6fb34a47	Sekitar 8000 piksel pada sisi terpanjang. Detail maksimal, untuk cetak besar dan potongan; paling mahal dan paling lambat.
+6e81b125	Charlie
+9ae4bc0e	Chris
+e3dd8199	Membuat video baru berdasarkan referensi (karakter, gaya, suara).
+98afe686	Buat efek suara
+7297db81	Daniel
+6507d6ef	Mengedit video referensi sesuai permintaan.
+4cb39c1b	Eric
+d3b018a7	Español (España)
+3d4f4234	Español (México)
+7e1b004d	Ucapan ceria dan bersemangat.
+0b735cc7	Ucapan penuh ketakutan, gemetar, dan tegang.
+3f5f274c	Ucapan jijik atau menghina.
+14720d05	Ucapan terkejut, dengan variasi nada lebih banyak.
+b1ce6892	Ucapan marah, dengan tenaga lebih besar.
+d98a446c	Ucapan sedih dan lesu.
+aef01f9e	General Use (Dynamic)
+917d1c9b	General Use (Heavy)
+1b391022	General Use (Light 2K)
+0ee0556b	General Use (Light)
+3d28271e	George
+a47341be	HDR: lebih terang dan kontras, hanya tampil baik di layar yang kompatibel; membutuhkan resolusi tinggi dan biayanya lebih besar.
+a0fef9d6	Harry
+3e35c543	Horizontal sangat lebar (tiga kali lebarnya). Cocok untuk spanduk dan header.
+b02cb4ea	Gambar animasi GIF, ringan dan bisa dibuka di mana saja; warnanya sedikit dan tidak cocok untuk video berkualitas.
+4d1f3d09	Gambar sekitar 1000 piksel pada sisi terpanjang: yang paling murah dan cepat.
+0c10c464	Gambar sekitar 1500 piksel pada sisi terpanjang: lebih detail, dengan biaya menengah.
+93b09f93	Gambar sekitar 2000 piksel pada sisi terpanjang: lebih detail dan biaya lebih besar.
+0a4f2428	Gambar sekitar 3000 piksel pada sisi terpanjang (sekitar 8 megapiksel): detail banyak, dengan biaya dan waktu lebih besar.
+432a99a1	Italiano
+fb338e53	Jessica
+f0b8649d	Laura
+2c7b6821	Liam
+059f727a	Lily
+3a3575fb	MP3 {0} kHz pada {1} kbps. Semakin tinggi bitrate, semakin baik kualitas dan semakin besar file.
+6f52240e	Matilda
+951bc562	Matting
+de6d4702	Gerakan seimbang, pengaturan umum.
+52a5720b	Gerakan yang lebih kreatif dan ceria.
+55e8479c	Gerakan yang lebih intens dan dinamis.
+44776a76	Mengalikan ukuran gambar dengan faktor yang dipilih.
+5de42a34	Metode Euler: lebih cepat.
+bca5edbb	Metode Heun: bisa memberi kualitas lebih baik, dengan waktu tunggu lebih lama.
+8d5ee19e	Nederlands
+640dbf56	Model menentukan cara menggunakan referensi, sesuai permintaan.
+105084f6	Penyedia mendeteksi bahasa dari teks.
+0f43ae73	Penyedia memilih format file sesuai permintaan.
+17b823ec	Panorama lebar. Cocok untuk sampul, spanduk, dan header halaman.
+e806c662	Merencanakan banyak: meningkatkan tata letak untuk permintaan yang sangat detail, dengan waktu tunggu sedikit lebih lama.
+51cfc2bf	Merencanakan sedikit sebelum menggambar: lebih cepat, bagus untuk permintaan sederhana.
+8aaccda2	Merencanakan sedikit lebih banyak: meningkatkan tata letak untuk permintaan dengan beberapa elemen.
+a5989ca1	Polski
+f71094c3	Portrait
+99d23685	Mengutamakan kualitas: hasil terbaik, lebih lambat dan lebih mahal.
+42477192	Mengutamakan kecepatan: lebih cepat dan murah, bagus untuk draf.
+930bb9f7	Memperpanjang video referensi dengan potongan baru.
+2801062f	Kualitas 4K (2160p): detail maksimal, paling lambat dan paling mahal.
+ddd375d3	Kualitas standar (720p): lebih cepat dan murah.
+7c6e8434	Kualitas profesional (1080p): lebih detail, lebih lambat dan lebih mahal.
+56642c03	Pemotongan tepi halus, seperti rambut dan bulu, dengan transisi yang lembut.
+9df22939	Pemotongan yang dirancang untuk orang dan potret.
+2fe25105	Menulis ulang teks Anda secara ringan: menghasilkan jauh lebih cepat, tetapi kurang mengikuti permintaan yang kompleks.
+280fb031	Menulis ulang teks Anda sepenuhnya sebelum dibuat: lebih baik mengikuti permintaan yang panjang dan kompleks.
+422b4a8f	Hapus latar belakang
+e91988b6	Resolusi internal 1024×1024: yang tercepat; bagus untuk gambar kecil.
+43e3ff1c	Resolusi internal 2048×2048: tepi lebih akurat pada gambar besar, lebih lambat.
+dd7fd1fb	Resolusi internal 2304×2304: yang paling akurat, hanya berguna dengan varian "General Use (Dynamic)".
+07f18967	River
+893b1f8f	Roger
+4b399c0d	SDR: rentang dinamis biasa, bisa diputar di layar apa pun.
+7e8c729e	Sarah
+dd30718d	Tanpa akselerasi: paling setia pada permintaan, dengan pembuatan lebih lambat dan mahal.
+48c85ec4	Svenska
+d07504da	Hanya mask hasil pemotongan, hitam putih (matte), bukan gambar dengan latar belakang yang dihapus. Berguna untuk dikomposisikan di editor.
+2438be17	Frekuensi sampling {0} kHz. Nilai lebih tinggi menghasilkan suara lebih akurat dan file lebih besar.
+690829f8	Tiếng Việt
+e3463756	Nada netral, tanpa muatan emosi.
+0f8b5cb2	Türkçe
+79095255	Penggunaan umum dinamis: mendukung resolusi internal tertinggi (2304×2304) dan menyesuaikan pemotongan dengan gambar.
+7e8070b8	Penggunaan umum, versi ringan untuk gambar besar (hingga 2K).
+70ac7cde	Penggunaan umum, versi ringan: pemotongan cepat untuk sebagian besar gambar.
+d922809b	Penggunaan umum, versi berat: pemotongan lebih akurat dan lebih lambat.
+707f6225	Vertikal sangat tinggi (sepertiga lebarnya). Cocok untuk poster dan spanduk vertikal.
+1f06357e	Vertikal sangat tinggi, seperti ponsel yang dipanjangkan dan berdiri. Cocok untuk video ponsel layar penuh.
+0941322c	Suara "{0}" dari pustaka standar ElevenLabs (katalog hanya mengenalinya lewat kode). Dengarkan contohnya di situs ElevenLabs untuk memilih.
+02b41226	Suara siap pakai "{0}" dari penyedia. Katalog tidak menjelaskan setiap suara: coba beberapa untuk memilih yang cocok dengan video Anda.
+6cef4ccc	Will
+007fa979	trek 30 detik
+862d377b	gambar (1K/2K/4K/8K)
+17546f36	gambar (1k)
+fa5e6543	gambar (1k, kualitas low)
+df613a88	gambar (1k, tanpa gambar masukan)
+546272e0	gambar (2k)
+abc8f6db	gambar yang diperbesar (2K/4K/8K)
+477bdf1d	menit musik yang dimulai
+4a61ac84	per 1.000 karakter
+e3c42ef1	per gambar
+404bd9bb	per gambar (1K/2K; 4K dua kali lipat)
+35808f0d	per megapiksel
+27564b07	per megapiksel keluaran
+77af94d6	per juta token gambar keluaran
+28f34eb2	per menit audio
+0c50e073	per detik video 720p
+3b4c6ab8	per detik video 720p/1080p dengan audio
+0c68a101	per detik video 768p
+1762a21a	per detik audio
+284c246d	detik video
+42d63002	detik video (1080p)
+81e9dd87	detik video (720p)
+8265fc4e	detik video (720p, masukan + keluaran)
+b7958bc4	detik video (720p, quality)
+cb3cea39	detik video (720p, referensi + potongan baru)
+3ee76032	detik video (720p, tanpa video referensi)
+9f6a9e5d	detik video (768p)
+1f937ff4	detik audio (mulai dari)
+f6b78e50	Audio FLAC terkompresi tanpa kehilangan kualitas: setia seperti WAV, dengan file lebih kecil.
+e6fde2fc	Audio MP3 terkompresi, bisa dibuka oleh hampir semua program dan perangkat.
+ade4d140	Audio WAV tanpa kompresi: kualitas setia dan file besar; cocok untuk penyuntingan.

@@ -15,32 +15,35 @@ public static class ExplicacaoDeOpcoes
     /// <summary>Explicação traduzida da opção <paramref name="value"/> do campo <paramref name="parameter"/>; vazia se não houver.</summary>
     public static string For(string parameter, string value)
     {
-        var text = Lookup(parameter, value);
+        var (text, args) = Resolve(parameter, value);
         if (text.Length == 0) return "";
-        // A duração é o único texto com número: "{0}" leva os segundos depois de traduzido.
-        return text.Contains("{0}") && int.TryParse(value.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var seconds)
-            ? Translator.F(text, seconds)
-            : Translator.T(text);
+        return args.Length > 0 ? Translator.F(text, args) : Translator.T(text);
     }
 
     /// <summary>Explicação em pt-BR (a língua de origem, antes de traduzir).</summary>
-    internal static string Lookup(string parameter, string value)
+    internal static string Lookup(string parameter, string value) => Resolve(parameter, value).Text;
+
+    /// <summary>Texto-modelo em pt-BR e os valores que entram nos "{0}" dele (duração, taxa de amostragem, idioma, nome da voz).</summary>
+    private static (string Text, object[] Args) Resolve(string parameter, string value)
     {
-        if (string.IsNullOrWhiteSpace(parameter) || string.IsNullOrWhiteSpace(value)) return "";
+        if (string.IsNullOrWhiteSpace(parameter) || string.IsNullOrWhiteSpace(value)) return ("", []);
         var v = value.Trim();
         var p = parameter.Trim();
 
-        if (Cmp.Equals(p, "aspect_ratio")) return Ratio(v);
+        if (Cmp.Equals(p, "aspect_ratio") || Cmp.Equals(p, "ratio")) return (Ratio(v), []);
         if (Cmp.Equals(p, "duration")) return Duration(v);
-        if (Cmp.Equals(p, "resolution")) return Resolution(v);
-        if (Cmp.Equals(p, "output_format") || Cmp.Equals(p, "outputFormat")) return Format(v);
+        if (Cmp.Equals(p, "resolution") || Cmp.Equals(p, "target_resolution")) return (Resolution(v), []);
+        if (Cmp.Equals(p, "output_format") || Cmp.Equals(p, "outputFormat") || Cmp.Equals(p, "format")) return Format(v);
+        if (Cmp.Equals(p, "sample_rate")) return SampleRate(v);
+        if (Cmp.Equals(p, "language") || Cmp.Equals(p, "language_code")) return Language(v);
+        if (Cmp.Equals(p, "voice")) return Voice(v);
 
         var key = p switch
         {
             "reasoning_effort" or "reasoning_level" or "thinking_level" => "reasoning",
             _ => p.ToLowerInvariant(),
         };
-        return Tables.TryGetValue(key, out var table) && table.TryGetValue(v, out var text) ? text : "";
+        return (Tables.TryGetValue(key, out var table) && table.TryGetValue(v, out var text) ? text : "", []);
     }
 
     // ------------------------------------------------------------------ proporção
@@ -59,12 +62,15 @@ public static class ExplicacaoDeOpcoes
     {
         ["1:1"] = "Quadrado. Serve para fotos de perfil, ícones, capas de álbum e publicações de feed.",
         ["1:2"] = "Vertical bem alto (metade da largura). Serve para cartazes e faixas verticais.",
+        ["1:3"] = "Vertical bem alto (um terço da largura). Serve para cartazes e banners verticais.",
         ["1:4"] = "Faixa vertical estreita. Serve para banners laterais e rolagens longas.",
         ["1:8"] = "Faixa vertical extrema. Uso raro: banners muito altos e estreitos.",
         ["2:1"] = "Horizontal panorâmico (o dobro da largura). Serve para capas e cabeçalhos de página.",
         ["2:3"] = "Vertical de retrato. Serve para retratos, pôsteres e cartazes.",
         ["3:2"] = "Horizontal de fotografia, a proporção das câmeras fotográficas. Serve para fotos de paisagem e de eventos.",
         ["3:4"] = "Vertical clássico. Serve para retratos e pôsteres.",
+        ["3:1"] = "Horizontal bem largo (o triplo da largura). Serve para banners e cabeçalhos.",
+        ["5:2"] = "Panorâmico largo. Serve para capas, faixas e cabeçalhos de página.",
         ["4:1"] = "Faixa horizontal larga. Serve para banners e cabeçalhos.",
         ["4:3"] = "Horizontal clássico, como as TVs antigas e os tablets. Serve para apresentações e vídeos tradicionais.",
         ["4:5"] = "Vertical para feed. Serve para publicações de Instagram e redes sociais.",
@@ -73,6 +79,7 @@ public static class ExplicacaoDeOpcoes
         ["7:5"] = "Horizontal um pouco mais baixo que 3:2. Serve para fotos e cartões.",
         ["8:1"] = "Faixa horizontal extrema. Uso raro: banners muito largos e baixos.",
         ["9:16"] = "Vertical de celular. Serve para Reels, Stories, Shorts e TikTok.",
+        ["9:21"] = "Vertical muito alto, como um celular alongado em pé. Serve para vídeos de celular em tela cheia.",
         ["9:20"] = "Vertical alto, como a tela de um celular moderno em pé. Serve para vídeos de celular.",
         ["16:9"] = "Horizontal de TV, YouTube e computador. É a proporção padrão de vídeo.",
         ["20:9"] = "Horizontal bem largo, como um celular moderno deitado. Serve para vídeos de celular na horizontal.",
@@ -81,12 +88,13 @@ public static class ExplicacaoDeOpcoes
 
     // ------------------------------------------------------------------ duração
 
-    private static string Duration(string value)
+    private static (string Text, object[] Args) Duration(string value)
     {
-        if (Cmp.Equals(value, "auto")) return "O modelo escolhe a duração do vídeo conforme o seu pedido.";
-        return int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var n) && n > 0
-            ? "Vídeo de {0} segundos. O custo cresce com a duração."
-            : "";
+        if (Cmp.Equals(value, "auto")) return ("O modelo escolhe a duração do vídeo conforme o seu pedido.", []);
+        var digits = value.TrimEnd('s', 'S');
+        return int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var n) && n > 0
+            ? ("Vídeo de {0} segundos. O custo cresce com a duração.", [n])
+            : ("", []);
     }
 
     // ------------------------------------------------------------------ resolução
@@ -105,37 +113,168 @@ public static class ExplicacaoDeOpcoes
         "1k" => "Cerca de 1000 pixels no lado maior. Boa para uso na tela e na internet; é a mais barata.",
         "1.5k" => "Cerca de 1500 pixels no lado maior. Mais detalhe que 1K, com custo intermediário.",
         "2k" => "Cerca de 2000 pixels no lado maior. Serve para telas grandes e impressões pequenas; custa mais.",
+        "3k" => "Cerca de 3000 pixels no lado maior (por volta de 8 megapixels). Muito detalhe, com custo e tempo maiores.",
         "4k" => "Cerca de 4000 pixels no lado maior. Serve para impressão e cortes de detalhe; é a mais cara e a mais lenta.",
+        "8k" => "Cerca de 8000 pixels no lado maior. O máximo de detalhe, para impressão grande e recortes; é o mais caro e o mais lento.",
         _ => "",
     };
 
     // ------------------------------------------------------------------ formato de saída
 
-    private static string Format(string value)
+    private static (string Text, object[] Args) Format(string value)
     {
         var v = value.ToLowerInvariant();
-        return v switch
-        {
-            "png" => "Imagem sem perda de qualidade e com suporte a transparência. Serve para edição e para logotipos; o arquivo é maior.",
-            "jpg" or "jpeg" => "Imagem comprimida, com arquivo pequeno. Serve para fotos e uso na internet; não guarda transparência.",
-            "webp" => "Imagem moderna, pequena e de boa qualidade, com transparência. Serve para a internet; alguns programas antigos não abrem.",
-            "mp4" => "Vídeo MP4, aberto por quase todos os programas e aparelhos. É a escolha mais segura para vídeo.",
-            "mov" => "Vídeo MOV (QuickTime). Serve para edição profissional, principalmente em programas da Apple.",
-            "webm" => "Vídeo WebM, leve e feito para a internet. Alguns editores não abrem.",
-            "mp3_22050_32" => "MP3 de 22,05 kHz a 32 kbps. Arquivo bem pequeno e qualidade simples; serve para rascunhos de voz.",
-            "mp3_44100_64" => "MP3 de 44,1 kHz a 64 kbps. Arquivo pequeno e qualidade boa para voz falada.",
-            "mp3_44100_96" => "MP3 de 44,1 kHz a 96 kbps. Qualidade boa para voz e trilhas simples, com arquivo moderado.",
-            "mp3_44100_128" => "MP3 de 44,1 kHz a 128 kbps. Qualidade alta e padrão da maioria dos serviços de áudio.",
-            "wav_24000" => "WAV sem compressão a 24 kHz. Qualidade fiel da voz, com arquivo grande; serve para edição.",
-            "wav_48000" => "WAV sem compressão a 48 kHz. Qualidade de estúdio e padrão de vídeo profissional; é o arquivo maior.",
-            _ => "",
-        };
+        // mp3_<taxa em Hz>_<kbps>: o ElevenLabs lista cada combinação.
+        var parts = v.Split('_');
+        if (parts is ["mp3", var hz, var kbps] && int.TryParse(hz, NumberStyles.None, CultureInfo.InvariantCulture, out var rate)
+            && int.TryParse(kbps, NumberStyles.None, CultureInfo.InvariantCulture, out var bitrate) && !Fixed.ContainsKey(v))
+            return ("MP3 de {0} kHz a {1} kbps. Quanto maior a taxa, melhor a qualidade e maior o arquivo.",
+                [(rate / 1000.0).ToString("0.##", CultureInfo.CurrentCulture), bitrate]);
+        return (Fixed.TryGetValue(v, out var text) ? text : "", []);
     }
+
+    private static readonly Dictionary<string, string> Fixed = new(StringComparer.Ordinal)
+    {
+            ["png"] = "Imagem sem perda de qualidade e com suporte a transparência. Serve para edição e para logotipos; o arquivo é maior.",
+            ["jpg"] = "Imagem comprimida, com arquivo pequeno. Serve para fotos e uso na internet; não guarda transparência.",
+            ["jpeg"] = "Imagem comprimida, com arquivo pequeno. Serve para fotos e uso na internet; não guarda transparência.",
+            ["webp"] = "Imagem moderna, pequena e de boa qualidade, com transparência. Serve para a internet; alguns programas antigos não abrem.",
+            ["mp4"] = "Vídeo MP4, aberto por quase todos os programas e aparelhos. É a escolha mais segura para vídeo.",
+            ["mov"] = "Vídeo MOV (QuickTime). Serve para edição profissional, principalmente em programas da Apple.",
+            ["webm"] = "Vídeo WebM, leve e feito para a internet. Alguns editores não abrem.",
+            ["mp3_22050_32"] = "MP3 de 22,05 kHz a 32 kbps. Arquivo bem pequeno e qualidade simples; serve para rascunhos de voz.",
+            ["mp3_44100_64"] = "MP3 de 44,1 kHz a 64 kbps. Arquivo pequeno e qualidade boa para voz falada.",
+            ["mp3_44100_96"] = "MP3 de 44,1 kHz a 96 kbps. Qualidade boa para voz e trilhas simples, com arquivo moderado.",
+            ["mp3_44100_128"] = "MP3 de 44,1 kHz a 128 kbps. Qualidade alta e padrão da maioria dos serviços de áudio.",
+            ["wav_24000"] = "WAV sem compressão a 24 kHz. Qualidade fiel da voz, com arquivo grande; serve para edição.",
+            ["wav_48000"] = "WAV sem compressão a 48 kHz. Qualidade de estúdio e padrão de vídeo profissional; é o arquivo maior.",
+        ["auto"] = "O provedor escolhe o formato do arquivo conforme o pedido.",
+        ["gif"] = "Imagem animada GIF, leve e aberta em qualquer lugar; tem poucas cores e não serve para vídeo de qualidade.",
+        ["matte"] = "Só a máscara do recorte, em preto e branco (matte), em vez da imagem com o fundo removido. Serve para compor em um editor.",
+        ["mp3"] = "Áudio MP3 comprimido, aberto por quase todos os programas e aparelhos.",
+        ["wav"] = "Áudio WAV sem compressão: qualidade fiel e arquivo grande; serve para edição.",
+        ["flac"] = "Áudio FLAC comprimido sem perda de qualidade: fiel como o WAV, com arquivo menor.",
+    };
+
+    private static (string Text, object[] Args) SampleRate(string value) =>
+        int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var hz) && hz > 0
+            ? ("Taxa de amostragem de {0} kHz. Valores maiores dão som mais fiel e arquivos maiores.", [(hz / 1000.0).ToString("0.##", CultureInfo.CurrentCulture)])
+            : ("", []);
+
+    private static readonly Dictionary<string, string> LanguageNames = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["ar"] = "العربية", ["ar-AE"] = "العربية (الإمارات)", ["ar-EG"] = "العربية (مصر)", ["ar-SA"] = "العربية (السعودية)", ["bn"] = "বাংলা",
+        ["de"] = "Deutsch", ["en"] = "English", ["es"] = "Español", ["es-ES"] = "Español (España)", ["es-MX"] = "Español (México)",
+        ["fr"] = "Français", ["hi"] = "हिन्दी", ["id"] = "Bahasa Indonesia", ["it"] = "Italiano", ["ja"] = "日本語", ["ko"] = "한국어",
+        ["nl"] = "Nederlands", ["pl"] = "Polski", ["pt"] = "Português", ["pt-BR"] = "Português (Brasil)", ["pt-PT"] = "Português (Portugal)",
+        ["ru"] = "Русский", ["sv"] = "Svenska", ["th"] = "ไทย", ["tr"] = "Türkçe", ["uk"] = "Українська", ["vi"] = "Tiếng Việt", ["zh"] = "中文",
+    };
+
+    private static (string Text, object[] Args) Language(string value)
+    {
+        if (Cmp.Equals(value, "auto")) return ("O provedor detecta o idioma pelo texto.", []);
+        return LanguageNames.TryGetValue(value, out var name) ? ("A fala é em {0}. Escolha o idioma do texto para a pronúncia sair correta.", [name]) : ("", []);
+    }
+
+    /// <summary>Vozes prontas da biblioteca padrão da ElevenLabs, que o catálogo identifica só pelo código.</summary>
+    private static readonly Dictionary<string, string> ElevenLabsVoices = new(StringComparer.Ordinal)
+    {
+        ["CwhRBWXzGAHq8TQ4Fs17"] = "Roger", ["EXAVITQu4vr4xnSDxMaL"] = "Sarah", ["FGY2WhTYpPnrIDTdsKH5"] = "Laura", ["IKne3meq5aSn9XLyUdCD"] = "Charlie",
+        ["JBFqnCBsd6RMkjVDRZzb"] = "George", ["N2lVS1w4EtoT3dr4eOWO"] = "Callum", ["SAz9YHcvj6GT2YYXdXww"] = "River", ["SOYHLrjzK2X1ezoPC6cr"] = "Harry",
+        ["TX3LPaxmHKxFdv7VOQHJ"] = "Liam", ["Xb7hH8MSUJpSbSDYk0k2"] = "Alice", ["XrExE9yKIg1WjnnlVkGX"] = "Matilda", ["bIHbv24MWmeRgasZH58o"] = "Will",
+        ["cgSgspJ2msm6clMCkdW9"] = "Jessica", ["cjVigY5qzO86Huf0OWal"] = "Eric", ["iP95p4xoKVk53GoZ742B"] = "Chris", ["nPczCjzI2devNBz1zQrb"] = "Brian",
+        ["onwK4e9ZLuTAKqWW03F9"] = "Daniel", ["pFZP5JQG7iQjIQuC4Bku"] = "Lily", ["pNInz6obpgDQGcFmaJgB"] = "Adam", ["pqHfZKP75CvOlQylNhV4"] = "Bill",
+    };
+
+    private static (string Text, object[] Args) Voice(string value) =>
+        ElevenLabsVoices.TryGetValue(value, out var name)
+            ? ("Voz \"{0}\" da biblioteca padrão da ElevenLabs (o catálogo a identifica só pelo código). Ouça as amostras no site da ElevenLabs para escolher.", [name])
+            : value.Length <= 24 && value.All(char.IsAsciiLetterOrDigit)
+                ? ("Voz pronta \"{0}\" do provedor. O catálogo não descreve cada voz: experimente algumas para escolher a que combina com o seu vídeo.", [value])
+                : ("", []);
 
     // ------------------------------------------------------------------ demais listas
 
     private static readonly Dictionary<string, Dictionary<string, string>> Tables = new(Cmp)
     {
+        ["acceleration"] = new(Cmp)
+        {
+            ["none"] = "Sem aceleração: a máxima fidelidade ao pedido, com geração mais lenta e cara.",
+            ["regular"] = "Aceleração padrão: equilíbrio entre velocidade e qualidade.",
+            ["high"] = "Aceleração alta: gera mais rápido, podendo perder um pouco de qualidade.",
+        },
+        ["complexity"] = new(Cmp)
+        {
+            ["low"] = "Planeja pouco antes de desenhar: mais rápido, bom para pedidos simples.",
+            ["medium"] = "Planeja um pouco mais: melhora o layout de pedidos com vários elementos.",
+            ["high"] = "Planeja bastante: melhora o layout de pedidos muito detalhados, com um pouco mais de espera.",
+        },
+        ["dynamic_range"] = new(Cmp)
+        {
+            ["sdr"] = "SDR: faixa dinâmica comum, que toca em qualquer tela.",
+            ["hdr"] = "HDR: mais brilho e contraste, só aparece bem em telas compatíveis; exige resolução alta e custa mais.",
+        },
+        ["emotion"] = new(Cmp)
+        {
+            ["neutral"] = "Tom neutro, sem carga emocional.",
+            ["happy"] = "Fala alegre e animada.",
+            ["sad"] = "Fala triste e abatida.",
+            ["angry"] = "Fala irritada, com mais força.",
+            ["fearful"] = "Fala com medo, trêmula e tensa.",
+            ["disgusted"] = "Fala de nojo ou desprezo.",
+            ["surprised"] = "Fala de surpresa, com mais variação de tom.",
+        },
+        ["guidance_type"] = new(Cmp)
+        {
+            ["apg"] = "APG: orientação adaptativa, que costuma dar bom resultado na maioria dos casos.",
+            ["cfg"] = "CFG: orientação clássica pelo texto, mais simples.",
+            ["cfg_star"] = "CFG*: variação da orientação clássica, que pode seguir o texto de outro jeito. Para usuários avançados.",
+        },
+        ["mode"] = new(Cmp)
+        {
+            ["quality"] = "Prioriza a qualidade: o melhor resultado, mais lento e mais caro.",
+            ["fast"] = "Prioriza a velocidade: mais rápido e barato, bom para rascunhos.",
+            ["std"] = "Qualidade padrão (720p): mais rápida e barata.",
+            ["pro"] = "Qualidade profissional (1080p): mais detalhe, mais lenta e mais cara.",
+            ["4K"] = "Qualidade 4K (2160p): o máximo de detalhe, a mais lenta e a mais cara.",
+            ["fun"] = "Movimento mais criativo e brincalhão.",
+            ["normal"] = "Movimento equilibrado, o ajuste geral.",
+            ["spicy"] = "Movimento mais intenso e dinâmico.",
+        },
+        ["omni_reference_task_type"] = new(Cmp)
+        {
+            ["auto"] = "O modelo decide como usar as referências, conforme o pedido.",
+            ["reference"] = "Cria um vídeo novo guiado pelas referências (personagens, estilo, voz).",
+            ["edit"] = "Edita o vídeo de referência conforme o pedido.",
+            ["extend"] = "Prolonga o vídeo de referência com um novo trecho.",
+        },
+        ["operating_resolution"] = new(Cmp)
+        {
+            ["1024x1024"] = "Resolução interna de 1024×1024: a mais rápida; boa para imagens pequenas.",
+            ["2048x2048"] = "Resolução interna de 2048×2048: bordas mais precisas em imagens grandes, mais lenta.",
+            ["2304x2304"] = "Resolução interna de 2304×2304: a mais precisa, só vale com a variante \"General Use (Dynamic)\".",
+        },
+        ["prompt_optimization_mode"] = new(Cmp)
+        {
+            ["standard"] = "Reescreve o seu texto por completo antes de gerar: segue melhor pedidos longos e complexos.",
+            ["fast"] = "Reescreve o seu texto de forma leve: gera bem mais rápido e segue menos os pedidos complexos.",
+        },
+        ["scheduler"] = new(Cmp)
+        {
+            ["euler"] = "Método Euler: mais rápido.",
+            ["heun"] = "Método Heun: pode dar mais qualidade, com mais espera.",
+        },
+        ["upscale_factor"] = new(Cmp)
+        {
+            ["1"] = "1x: melhora a qualidade sem aumentar o tamanho da imagem.",
+            ["2"] = "2x: dobra a largura e a altura da imagem.",
+            ["4"] = "4x: quadruplica a largura e a altura; é o mais caro e o mais lento.",
+        },
+        ["upscale_mode"] = new(Cmp)
+        {
+            ["factor"] = "Multiplica o tamanho da imagem pelo fator escolhido.",
+            ["target"] = "Amplia a imagem até a resolução-alvo escolhida.",
+        },
         ["apply_text_normalization"] = new(Cmp)
         {
             ["auto"] = "O provedor decide se escreve por extenso números, datas e siglas antes de falar.",
@@ -203,6 +342,12 @@ public static class ExplicacaoDeOpcoes
             ["zen"] = "Imagens limpas e suaves, com menos detalhe e menos ruído visual.",
             ["flexible"] = "Estilo mais livre e artístico. Serve para ilustrações e composições criativas.",
             ["editorial_portraits"] = "Retratos com aparência de revista e de ensaio fotográfico profissional.",
+            ["General Use (Light)"] = "Uso geral, versão leve: recorte rápido para a maioria das imagens.",
+            ["General Use (Light 2K)"] = "Uso geral, versão leve para imagens grandes (até 2K).",
+            ["General Use (Heavy)"] = "Uso geral, versão pesada: recorte mais preciso e mais lento.",
+            ["General Use (Dynamic)"] = "Uso geral dinâmico: aceita a maior resolução interna (2304×2304) e adapta o recorte à imagem.",
+            ["Matting"] = "Recorte de bordas finas, como cabelo e pelos, com transição suave.",
+            ["Portrait"] = "Recorte pensado para pessoas e retratos.",
         },
         ["optimized_for"] = new(Cmp)
         {
@@ -257,6 +402,10 @@ public static class ExplicacaoDeOpcoes
         ["size"] = new(Cmp)
         {
             ["auto"] = "O modelo escolhe o tamanho da imagem conforme o seu pedido.",
+            ["1k"] = "Imagem de cerca de 1000 pixels no lado maior: a mais barata e rápida.",
+            ["1.5k"] = "Imagem de cerca de 1500 pixels no lado maior: mais detalhe, com custo intermediário.",
+            ["2k"] = "Imagem de cerca de 2000 pixels no lado maior: mais detalhe e custo maior.",
+            ["3k"] = "Imagem de cerca de 3000 pixels no lado maior (por volta de 8 megapixels): muito detalhe, com custo e tempo maiores.",
             ["1024x1024"] = "Quadrado de 1024×1024. Serve para ícones, avatares e publicações de feed.",
             ["1024x1536"] = "Vertical de 1024×1536 (2:3). Serve para retratos, pôsteres e Stories.",
             ["1536x1024"] = "Horizontal de 1536×1024 (3:2). Serve para fotos de paisagem e capas.",

@@ -1047,6 +1047,9 @@ public static class CentralDeIaTexto
         CloudCapabilities.SpeechToText => Translator.T("Transcrever uma fala em texto (legendas)"),
         CloudCapabilities.TextToSpeech => Translator.T("Criar uma narração a partir de um texto"),
         CloudCapabilities.MusicGeneration => Translator.T("Criar música"),
+        CloudCapabilities.SoundEffects => Translator.T("Criar efeitos sonoros"),
+        CloudCapabilities.Upscale => Translator.T("Ampliar e melhorar a nitidez"),
+        CloudCapabilities.BackgroundRemoval => Translator.T("Remover o fundo"),
         CloudCapabilities.PromptGeneration => Translator.T("Criar roteiros e ideias de cena"),
         _ => id,
     };

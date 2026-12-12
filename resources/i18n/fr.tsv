@@ -3520,3 +3520,142 @@ ea127ab2	De votre compte
 eda51b74	Le fournisseur n’a renvoyé aucune option.
 07b7ea61	Options du fournisseur
 292a976c	Publique du fournisseur
+6d6c4af6	1 000 caractères
+7224096a	1 000 caractères (à partir de)
+48d7b6d4	1x : améliore la qualité sans agrandir l'image.
+2d579913	2x : double la largeur et la hauteur de l'image.
+7f81698c	4x : quadruple la largeur et la hauteur ; c'est le plus coûteux et le plus lent.
+a42ab5a1	5 secondes de vidéo (720p)
+42b04279	La voix parle en {0}. Choisissez la langue du texte pour une prononciation correcte.
+e5417e56	APG : guidage adaptatif, qui donne en général de bons résultats dans la plupart des cas.
+bdf31794	Accélération élevée : génère plus vite, avec une légère perte de qualité possible.
+75300383	Accélération standard : équilibre entre vitesse et qualité.
+3f0c9b03	Adam
+3bc51062	Alice
+f5ecd820	Agrandit l'image jusqu'à la résolution cible choisie.
+069c45d4	Agrandir et améliorer la netteté
+11b87126	Bahasa Indonesia
+e51783b4	Bill
+5714e047	Brian
+b70deada	CFG* : variante du guidage classique, qui peut suivre le texte différemment. Pour utilisateurs avancés.
+8bf44e66	CFG : guidage classique par le texte, plus simple.
+8eef460b	Callum
+ff9a12eb	Environ 3000 pixels sur le grand côté (autour de 8 mégapixels). Beaucoup de détails, avec un coût et un temps plus élevés.
+6fb34a47	Environ 8000 pixels sur le grand côté. Le maximum de détails, pour les grands tirages et les recadrages ; c'est le plus coûteux et le plus lent.
+6e81b125	Charlie
+9ae4bc0e	Chris
+e3dd8199	Crée une nouvelle vidéo guidée par les références (personnages, style, voix).
+98afe686	Créer des effets sonores
+7297db81	Daniel
+6507d6ef	Modifie la vidéo de référence selon la demande.
+4cb39c1b	Eric
+d3b018a7	Español (España)
+3d4f4234	Español (México)
+7e1b004d	Voix joyeuse et enjouée.
+0b735cc7	Voix apeurée, tremblante et tendue.
+3f5f274c	Voix de dégoût ou de mépris.
+14720d05	Voix surprise, avec plus de variations de ton.
+b1ce6892	Voix irritée, plus appuyée.
+d98a446c	Voix triste et abattue.
+aef01f9e	General Use (Dynamic)
+917d1c9b	General Use (Heavy)
+1b391022	General Use (Light 2K)
+0ee0556b	General Use (Light)
+3d28271e	George
+a47341be	HDR : plus de luminosité et de contraste, s'affiche bien uniquement sur les écrans compatibles ; exige une haute résolution et coûte plus cher.
+a0fef9d6	Harry
+3e35c543	Format horizontal très large (trois fois la largeur). Convient aux bannières et aux en-têtes.
+b02cb4ea	Image animée GIF, légère et lisible partout ; peu de couleurs, ne convient pas à une vidéo de qualité.
+4d1f3d09	Image d'environ 1000 pixels sur le grand côté : la moins chère et la plus rapide.
+0c10c464	Image d'environ 1500 pixels sur le grand côté : plus de détails, pour un coût intermédiaire.
+93b09f93	Image d'environ 2000 pixels sur le grand côté : plus de détails et un coût plus élevé.
+0a4f2428	Image d'environ 3000 pixels sur le grand côté (autour de 8 mégapixels) : beaucoup de détails, avec un coût et un temps plus élevés.
+432a99a1	Italiano
+fb338e53	Jessica
+f0b8649d	Laura
+2c7b6821	Liam
+059f727a	Lily
+3a3575fb	MP3 à {0} kHz et {1} kbps. Plus le débit est élevé, meilleure est la qualité et plus le fichier est volumineux.
+6f52240e	Matilda
+951bc562	Matting
+de6d4702	Mouvement équilibré, le réglage général.
+52a5720b	Mouvement plus créatif et plus joueur.
+55e8479c	Mouvement plus intense et plus dynamique.
+44776a76	Multiplie la taille de l'image par le facteur choisi.
+5de42a34	Méthode Euler : plus rapide.
+bca5edbb	Méthode Heun : peut donner plus de qualité, avec plus d'attente.
+8d5ee19e	Nederlands
+640dbf56	Le modèle décide comment utiliser les références, selon la demande.
+105084f6	Le fournisseur détecte la langue à partir du texte.
+0f43ae73	Le fournisseur choisit le format du fichier selon la demande.
+17b823ec	Format panoramique large. Convient aux couvertures, bandeaux et en-têtes de page.
+e806c662	Planifie beaucoup : améliore la mise en page des demandes très détaillées, avec un peu plus d'attente.
+51cfc2bf	Planifie peu avant de dessiner : plus rapide, adapté aux demandes simples.
+8aaccda2	Planifie un peu plus : améliore la mise en page des demandes comportant plusieurs éléments.
+a5989ca1	Polski
+f71094c3	Portrait
+99d23685	Privilégie la qualité : le meilleur résultat, plus lent et plus coûteux.
+42477192	Privilégie la vitesse : plus rapide et moins cher, idéal pour les brouillons.
+930bb9f7	Prolonge la vidéo de référence avec une nouvelle séquence.
+2801062f	Qualité 4K (2160p) : le maximum de détails, la plus lente et la plus coûteuse.
+ddd375d3	Qualité standard (720p) : plus rapide et moins chère.
+7c6e8434	Qualité professionnelle (1080p) : plus de détails, plus lente et plus coûteuse.
+56642c03	Détourage des contours fins, comme les cheveux et les poils, avec une transition douce.
+9df22939	Détourage conçu pour les personnes et les portraits.
+2fe25105	Réécrit votre texte de façon légère : génère bien plus vite et suit moins bien les demandes complexes.
+280fb031	Réécrit entièrement votre texte avant de générer : suit mieux les demandes longues et complexes.
+422b4a8f	Supprimer l'arrière-plan
+e91988b6	Résolution interne de 1024×1024 : la plus rapide ; adaptée aux petites images.
+43e3ff1c	Résolution interne de 2048×2048 : contours plus précis sur les grandes images, plus lente.
+dd7fd1fb	Résolution interne de 2304×2304 : la plus précise, utile uniquement avec la variante "General Use (Dynamic)".
+07f18967	River
+893b1f8f	Roger
+4b399c0d	SDR : plage dynamique standard, lisible sur tous les écrans.
+7e8c729e	Sarah
+dd30718d	Sans accélération : fidélité maximale à la demande, avec une génération plus lente et plus coûteuse.
+48c85ec4	Svenska
+d07504da	Uniquement le masque du détourage, en noir et blanc (matte), au lieu de l'image sans arrière-plan. Utile pour composer dans un éditeur.
+2438be17	Fréquence d'échantillonnage de {0} kHz. Des valeurs plus élevées donnent un son plus fidèle et des fichiers plus volumineux.
+690829f8	Tiếng Việt
+e3463756	Ton neutre, sans charge émotionnelle.
+0f8b5cb2	Türkçe
+79095255	Usage général dynamique : accepte la plus haute résolution interne (2304×2304) et adapte le détourage à l'image.
+7e8070b8	Usage général, version légère pour les grandes images (jusqu'à 2K).
+70ac7cde	Usage général, version légère : détourage rapide pour la plupart des images.
+d922809b	Usage général, version lourde : détourage plus précis et plus lent.
+707f6225	Format vertical très haut (un tiers de la largeur). Convient aux affiches et aux bannières verticales.
+1f06357e	Format vertical très haut, comme un téléphone allongé en position verticale. Convient aux vidéos de téléphone en plein écran.
+0941322c	Voix "{0}" de la bibliothèque standard d'ElevenLabs (le catalogue ne l'identifie que par son code). Écoutez les échantillons sur le site d'ElevenLabs pour choisir.
+02b41226	Voix prête à l'emploi "{0}" du fournisseur. Le catalogue ne décrit pas chaque voix : essayez-en quelques-unes pour trouver celle qui convient à votre vidéo.
+6cef4ccc	Will
+007fa979	piste de 30 secondes
+862d377b	image (1K/2K/4K/8K)
+17546f36	image (1k)
+fa5e6543	image (1k, qualité low)
+df613a88	image (1k, sans image d'entrée)
+546272e0	image (2k)
+abc8f6db	image agrandie (2K/4K/8K)
+477bdf1d	minute de musique commencée
+4a61ac84	pour 1 000 caractères
+e3c42ef1	par image
+404bd9bb	par image (1K/2K ; la 4K coûte le double)
+35808f0d	par mégapixel
+27564b07	par mégapixel en sortie
+77af94d6	par million de jetons d'image en sortie
+28f34eb2	par minute d'audio
+0c50e073	par seconde de vidéo 720p
+3b4c6ab8	par seconde de vidéo 720p/1080p avec audio
+0c68a101	par seconde de vidéo 768p
+1762a21a	par seconde d'audio
+284c246d	seconde de vidéo
+42d63002	seconde de vidéo (1080p)
+81e9dd87	seconde de vidéo (720p)
+8265fc4e	seconde de vidéo (720p, entrée + sortie)
+b7958bc4	seconde de vidéo (720p, quality)
+cb3cea39	seconde de vidéo (720p, référence + nouvelle séquence)
+3ee76032	seconde de vidéo (720p, sans vidéo de référence)
+9f6a9e5d	seconde de vidéo (768p)
+1f937ff4	seconde d'audio (à partir de)
+f6b78e50	Audio FLAC compressé sans perte de qualité : fidèle comme le WAV, avec un fichier plus petit.
+e6fde2fc	Audio MP3 compressé, lisible par presque tous les logiciels et appareils.
+ade4d140	Audio WAV sans compression : qualité fidèle et fichier volumineux ; adapté au montage.

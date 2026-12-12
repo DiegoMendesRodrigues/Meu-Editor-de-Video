@@ -3840,3 +3840,142 @@ ea127ab2	Mula sa iyong account
 eda51b74	Walang ibinalik na opsyon ang provider.
 07b7ea61	Mga opsyon ng provider
 292a976c	Pampubliko ng provider
+6d6c4af6	1,000 character
+7224096a	1,000 character (simula sa)
+48d7b6d4	1x: pinapaganda ang kalidad nang hindi pinalalaki ang larawan.
+2d579913	2x: dinodoble ang lapad at taas ng larawan.
+7f81698c	4x: ginagawang apat na beses ang lapad at taas; ito ang pinakamahal at pinakamabagal.
+a42ab5a1	5 segundo ng video (720p)
+42b04279	Ang pagsasalita ay sa {0}. Piliin ang wika ng teksto para tama ang bigkas.
+e5417e56	APG: adaptive na gabay, na kadalasang nagbibigay ng magandang resulta sa karamihan ng kaso.
+bdf31794	Mataas na acceleration: mas mabilis ang pag-generate, pero maaaring bumaba nang kaunti ang kalidad.
+75300383	Karaniwang acceleration: balanse ng bilis at kalidad.
+3f0c9b03	Adam
+3bc51062	Alice
+f5ecd820	Pinalalaki ang larawan hanggang sa napiling target na resolution.
+069c45d4	Palakihin at pagandahin ang talas
+11b87126	Bahasa Indonesia
+e51783b4	Bill
+5714e047	Brian
+b70deada	CFG*: bersyon ng klasikong gabay na maaaring sumunod sa teksto sa ibang paraan. Para sa mga advanced na user.
+8bf44e66	CFG: klasikong gabay ng teksto, mas simple.
+8eef460b	Callum
+ff9a12eb	Humigit-kumulang 3000 pixel sa mas mahabang gilid (mga 8 megapixel). Maraming detalye, mas mataas ang gastos at tagal.
+6fb34a47	Humigit-kumulang 8000 pixel sa mas mahabang gilid. Pinakamaraming detalye, para sa malalaking print at crop; pinakamahal at pinakamabagal.
+6e81b125	Charlie
+9ae4bc0e	Chris
+e3dd8199	Gumagawa ng bagong video na ginagabayan ng mga reference (karakter, istilo, boses).
+98afe686	Gumawa ng sound effect
+7297db81	Daniel
+6507d6ef	Ine-edit ang reference na video ayon sa hiling.
+4cb39c1b	Eric
+d3b018a7	Español (España)
+3d4f4234	Español (México)
+7e1b004d	Masaya at masiglang pagsasalita.
+0b735cc7	Pagsasalitang takot, nanginginig at tensyonado.
+3f5f274c	Pagsasalita ng pandidiri o paghamak.
+14720d05	Pagsasalita ng pagkagulat, na may mas maraming pagbabago ng tono.
+b1ce6892	Galit na pagsasalita, mas madiin.
+d98a446c	Malungkot at matamlay na pagsasalita.
+aef01f9e	General Use (Dynamic)
+917d1c9b	General Use (Heavy)
+1b391022	General Use (Light 2K)
+0ee0556b	General Use (Light)
+3d28271e	George
+a47341be	HDR: mas maliwanag at mas matingkad ang contrast, maganda lang tingnan sa mga compatible na screen; nangangailangan ng mataas na resolution at mas mahal.
+a0fef9d6	Harry
+3e35c543	Napakalapad na pahalang (tatlong beses ang lapad). Angkop para sa mga banner at header.
+b02cb4ea	Animated na larawang GIF, magaan at nabubuksan kahit saan; kaunti ang kulay at hindi angkop para sa de-kalidad na video.
+4d1f3d09	Larawang humigit-kumulang 1000 pixel sa mas mahabang gilid: pinakamura at pinakamabilis.
+0c10c464	Larawang humigit-kumulang 1500 pixel sa mas mahabang gilid: mas maraming detalye, katamtaman ang gastos.
+93b09f93	Larawang humigit-kumulang 2000 pixel sa mas mahabang gilid: mas maraming detalye at mas mataas ang gastos.
+0a4f2428	Larawang humigit-kumulang 3000 pixel sa mas mahabang gilid (mga 8 megapixel): maraming detalye, mas mataas ang gastos at tagal.
+432a99a1	Italiano
+fb338e53	Jessica
+f0b8649d	Laura
+2c7b6821	Liam
+059f727a	Lily
+3a3575fb	MP3 na {0} kHz sa {1} kbps. Habang mas mataas ang rate, mas maganda ang kalidad at mas malaki ang file.
+6f52240e	Matilda
+951bc562	Matting
+de6d4702	Balanseng galaw, ang pangkalahatang setting.
+52a5720b	Mas malikhain at mapaglarong galaw.
+55e8479c	Mas matindi at dinamikong galaw.
+44776a76	Pinararami ang laki ng larawan ayon sa napiling factor.
+5de42a34	Paraang Euler: mas mabilis.
+bca5edbb	Paraang Heun: maaaring mas maganda ang kalidad, pero mas matagal.
+8d5ee19e	Nederlands
+640dbf56	Ang modelo ang magpapasya kung paano gagamitin ang mga reference, ayon sa hiling.
+105084f6	Awtomatikong nakikita ng provider ang wika mula sa teksto.
+0f43ae73	Pinipili ng provider ang format ng file ayon sa hiling.
+17b823ec	Malapad na panoramic. Angkop para sa mga cover, banner at header ng pahina.
+e806c662	Maraming pagpaplano: pinapaganda ang layout ng mga napakadetalyadong hiling, bahagyang mas matagal.
+51cfc2bf	Kaunting pagpaplano bago gumuhit: mas mabilis, mainam para sa mga simpleng hiling.
+8aaccda2	Medyo mas maraming pagpaplano: pinapaganda ang layout ng mga hiling na maraming elemento.
+a5989ca1	Polski
+f71094c3	Portrait
+99d23685	Inuuna ang kalidad: pinakamagandang resulta, mas mabagal at mas mahal.
+42477192	Inuuna ang bilis: mas mabilis at mas mura, mainam para sa mga draft.
+930bb9f7	Pinahahaba ang reference na video gamit ang bagong bahagi.
+2801062f	Kalidad na 4K (2160p): pinakamaraming detalye, pinakamabagal at pinakamahal.
+ddd375d3	Karaniwang kalidad (720p): mas mabilis at mas mura.
+7c6e8434	Propesyonal na kalidad (1080p): mas maraming detalye, mas mabagal at mas mahal.
+56642c03	Pag-cutout ng manipis na gilid, tulad ng buhok at balahibo, na may malambot na transition.
+9df22939	Cutout na idinisenyo para sa mga tao at portrait.
+2fe25105	Magaan na isinusulat muli ang teksto mo: mas mabilis ang pag-generate pero mas hindi nasusunod ang mga kumplikadong hiling.
+280fb031	Ganap na isinusulat muli ang teksto mo bago mag-generate: mas nasusunod ang mahahaba at kumplikadong hiling.
+422b4a8f	Alisin ang background
+e91988b6	Internal na resolution na 1024×1024: pinakamabilis; mainam para sa maliliit na larawan.
+43e3ff1c	Internal na resolution na 2048×2048: mas tumpak na mga gilid sa malalaking larawan, mas mabagal.
+dd7fd1fb	Internal na resolution na 2304×2304: pinakatumpak, sulit lang sa variant na "General Use (Dynamic)".
+07f18967	River
+893b1f8f	Roger
+4b399c0d	SDR: karaniwang dynamic range, tumutugtog sa anumang screen.
+7e8c729e	Sarah
+dd30718d	Walang acceleration: pinakamataas na pagsunod sa hiling, mas mabagal at mas mahal ang pag-generate.
+48c85ec4	Svenska
+d07504da	Mask lang ng cutout, itim at puti (matte), sa halip na larawang inalisan ng background. Angkop para sa pag-compose sa isang editor.
+2438be17	Sampling rate na {0} kHz. Ang mas mataas na halaga ay nagbibigay ng mas tapat na tunog at mas malalaking file.
+690829f8	Tiếng Việt
+e3463756	Neutral na tono, walang emosyon.
+0f8b5cb2	Türkçe
+79095255	Dynamic na pangkalahatang gamit: tumatanggap ng pinakamataas na internal na resolution (2304×2304) at inaangkop ang cutout sa larawan.
+7e8070b8	Pangkalahatang gamit, magaan na bersyon para sa malalaking larawan (hanggang 2K).
+70ac7cde	Pangkalahatang gamit, magaan na bersyon: mabilis na cutout para sa karamihan ng larawan.
+d922809b	Pangkalahatang gamit, mabigat na bersyon: mas tumpak na cutout, mas mabagal.
+707f6225	Napakataas na patayo (isang katlo ng lapad). Angkop para sa mga poster at patayong banner.
+1f06357e	Napakataas na patayo, parang pahabang cellphone na nakatayo. Angkop para sa full-screen na video sa cellphone.
+0941322c	Boses na "{0}" mula sa karaniwang library ng ElevenLabs (code lang ang pagkakakilanlan nito sa catalog). Pakinggan ang mga sample sa site ng ElevenLabs para makapili.
+02b41226	Handa nang boses na "{0}" ng provider. Hindi inilalarawan ng catalog ang bawat boses: subukan ang ilan para mahanap ang babagay sa video mo.
+6cef4ccc	Will
+007fa979	30-segundong track
+862d377b	larawan (1K/2K/4K/8K)
+17546f36	larawan (1k)
+fa5e6543	larawan (1k, kalidad na low)
+df613a88	larawan (1k, walang input na larawan)
+546272e0	larawan (2k)
+abc8f6db	pinalaking larawan (2K/4K/8K)
+477bdf1d	nasimulang minuto ng musika
+4a61ac84	bawat 1,000 character
+e3c42ef1	bawat larawan
+404bd9bb	bawat larawan (1K/2K; doble ang presyo ng 4K)
+35808f0d	bawat megapixel
+27564b07	bawat megapixel ng output
+77af94d6	bawat milyong token ng output na larawan
+28f34eb2	bawat minuto ng audio
+0c50e073	bawat segundo ng 720p na video
+3b4c6ab8	bawat segundo ng 720p/1080p na video na may audio
+0c68a101	bawat segundo ng 768p na video
+1762a21a	bawat segundo ng audio
+284c246d	segundo ng video
+42d63002	segundo ng video (1080p)
+81e9dd87	segundo ng video (720p)
+8265fc4e	segundo ng video (720p, input + output)
+b7958bc4	segundo ng video (720p, quality)
+cb3cea39	segundo ng video (720p, reference + bagong bahagi)
+3ee76032	segundo ng video (720p, walang reference na video)
+9f6a9e5d	segundo ng video (768p)
+1f937ff4	segundo ng audio (simula sa)
+f6b78e50	FLAC na audio na naka-compress nang walang pagkawala ng kalidad: tapat tulad ng WAV, mas maliit ang file.
+e6fde2fc	Naka-compress na MP3 na audio, nabubuksan ng halos lahat ng programa at device.
+ade4d140	WAV na audio na walang compression: tapat na kalidad at malaking file; angkop para sa pag-edit.

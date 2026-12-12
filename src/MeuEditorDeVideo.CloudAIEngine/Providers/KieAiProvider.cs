@@ -127,8 +127,9 @@ internal sealed class KieAiProvider : CloudProviderBase, ICloudBalanceProvider, 
                     if (assets.Count == 0) continue;
                     var urls = new List<string>();
                     foreach (var asset in assets) urls.Add(await UploadAsync(asset, key, cancellationToken).ConfigureAwait(false));
-                    // Convenção da Kie: parâmetros terminados em "_urls" são listas; os demais recebem uma URL.
-                    if (p.Name.EndsWith("_urls", StringComparison.Ordinal)) inputObject[p.Name] = new JsonArray(urls.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
+                    // Convenção da Kie: parâmetros terminados em "_urls" são listas; os demais recebem uma URL. Um campo que o catálogo declara com
+                    // vários arquivos (maxItems > 1), como o image_input do Nano Banana, também é lista.
+                    if (p.Name.EndsWith("_urls", StringComparison.Ordinal) || p.MaxItems > 1) inputObject[p.Name] = new JsonArray(urls.Select(u => (JsonNode)JsonValue.Create(u)!).ToArray());
                     else inputObject[p.Name] = urls[0];
                 }
                 else if (request.Parameters.TryGetValue(p.Name, out var raw) && !string.IsNullOrWhiteSpace(raw))

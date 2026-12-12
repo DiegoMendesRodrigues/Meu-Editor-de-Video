@@ -3519,3 +3519,142 @@ ea127ab2	From your account
 eda51b74	The provider returned no options.
 07b7ea61	Provider options
 292a976c	Public (provider)
+6d6c4af6	1,000 characters
+7224096a	1,000 characters (starting at)
+48d7b6d4	1x: improves quality without increasing the image size.
+2d579913	2x: doubles the width and height of the image.
+7f81698c	4x: quadruples the width and height; it is the most expensive and the slowest.
+a42ab5a1	5 seconds of video (720p)
+42b04279	The speech is in {0}. Choose the text language so the pronunciation comes out right.
+e5417e56	APG: adaptive guidance, which usually gives good results in most cases.
+bdf31794	High acceleration: generates faster, possibly losing a bit of quality.
+75300383	Standard acceleration: a balance between speed and quality.
+3f0c9b03	Adam
+3bc51062	Alice
+f5ecd820	Enlarges the image to the chosen target resolution.
+069c45d4	Upscale and sharpen
+11b87126	Bahasa Indonesia
+e51783b4	Bill
+5714e047	Brian
+b70deada	CFG*: a variation of classic guidance that may follow the text differently. For advanced users.
+8bf44e66	CFG: classic text guidance, simpler.
+8eef460b	Callum
+ff9a12eb	About 3000 pixels on the longer side (around 8 megapixels). Lots of detail, with higher cost and time.
+6fb34a47	About 8000 pixels on the longer side. The maximum detail, for large prints and crops; it is the most expensive and the slowest.
+6e81b125	Charlie
+9ae4bc0e	Chris
+e3dd8199	Creates a new video guided by the references (characters, style, voice).
+98afe686	Create sound effects
+7297db81	Daniel
+6507d6ef	Edits the reference video according to the request.
+4cb39c1b	Eric
+d3b018a7	Español (España)
+3d4f4234	Español (México)
+7e1b004d	Cheerful, lively speech.
+0b735cc7	Speech with fear, trembling and tense.
+3f5f274c	Speech of disgust or contempt.
+14720d05	Speech of surprise, with more variation in tone.
+b1ce6892	Angry speech, with more force.
+d98a446c	Sad, downcast speech.
+aef01f9e	General Use (Dynamic)
+917d1c9b	General Use (Heavy)
+1b391022	General Use (Light 2K)
+0ee0556b	General Use (Light)
+3d28271e	George
+a47341be	HDR: more brightness and contrast, only looks right on compatible screens; requires high resolution and costs more.
+a0fef9d6	Harry
+3e35c543	Very wide horizontal (three times the width). Good for banners and headers.
+b02cb4ea	Animated GIF image, lightweight and opens anywhere; it has few colors and is not suitable for quality video.
+4d1f3d09	Image of about 1000 pixels on the longer side: the cheapest and fastest.
+0c10c464	Image of about 1500 pixels on the longer side: more detail, at an intermediate cost.
+93b09f93	Image of about 2000 pixels on the longer side: more detail and higher cost.
+0a4f2428	Image of about 3000 pixels on the longer side (around 8 megapixels): lots of detail, with higher cost and time.
+432a99a1	Italiano
+fb338e53	Jessica
+f0b8649d	Laura
+2c7b6821	Liam
+059f727a	Lily
+3a3575fb	MP3 at {0} kHz and {1} kbps. The higher the bitrate, the better the quality and the larger the file.
+6f52240e	Matilda
+951bc562	Matting
+de6d4702	Balanced motion, the general setting.
+52a5720b	More creative and playful motion.
+55e8479c	More intense and dynamic motion.
+44776a76	Multiplies the image size by the chosen factor.
+5de42a34	Euler method: faster.
+bca5edbb	Heun method: may give higher quality, with a longer wait.
+8d5ee19e	Nederlands
+640dbf56	The model decides how to use the references, according to the request.
+105084f6	The provider detects the language from the text.
+0f43ae73	The provider chooses the file format according to the request.
+17b823ec	Wide panoramic. Good for covers, strips and page headers.
+e806c662	Plans a lot: improves the layout of very detailed requests, with a slightly longer wait.
+51cfc2bf	Plans little before drawing: faster, good for simple requests.
+8aaccda2	Plans a bit more: improves the layout of requests with several elements.
+a5989ca1	Polski
+f71094c3	Portrait
+99d23685	Prioritizes quality: the best result, slower and more expensive.
+42477192	Prioritizes speed: faster and cheaper, good for drafts.
+930bb9f7	Extends the reference video with a new segment.
+2801062f	4K quality (2160p): the maximum detail, the slowest and the most expensive.
+ddd375d3	Standard quality (720p): faster and cheaper.
+7c6e8434	Professional quality (1080p): more detail, slower and more expensive.
+56642c03	Cutout of fine edges, such as hair and fur, with a smooth transition.
+9df22939	Cutout designed for people and portraits.
+2fe25105	Lightly rewrites your text: generates much faster and follows complex requests less closely.
+280fb031	Fully rewrites your text before generating: follows long, complex requests better.
+422b4a8f	Remove background
+e91988b6	Internal resolution of 1024×1024: the fastest; good for small images.
+43e3ff1c	Internal resolution of 2048×2048: more precise edges on large images, slower.
+dd7fd1fb	Internal resolution of 2304×2304: the most precise, only worthwhile with the "General Use (Dynamic)" variant.
+07f18967	River
+893b1f8f	Roger
+4b399c0d	SDR: standard dynamic range, which plays on any screen.
+7e8c729e	Sarah
+dd30718d	No acceleration: the highest fidelity to the request, with slower and more expensive generation.
+48c85ec4	Svenska
+d07504da	Only the cutout mask, in black and white (matte), instead of the image with the background removed. Useful for compositing in an editor.
+2438be17	Sampling rate of {0} kHz. Higher values give more faithful sound and larger files.
+690829f8	Tiếng Việt
+e3463756	Neutral tone, with no emotional charge.
+0f8b5cb2	Türkçe
+79095255	Dynamic general use: accepts the highest internal resolution (2304×2304) and adapts the cutout to the image.
+7e8070b8	General use, light version for large images (up to 2K).
+70ac7cde	General use, light version: fast cutout for most images.
+d922809b	General use, heavy version: more precise and slower cutout.
+707f6225	Very tall vertical (one third of the width). Good for posters and vertical banners.
+1f06357e	Very tall vertical, like an elongated phone held upright. Good for full-screen phone videos.
+0941322c	"{0}" voice from ElevenLabs' standard library (the catalog identifies it only by its code). Listen to the samples on the ElevenLabs website to choose.
+02b41226	Ready-made "{0}" voice from the provider. The catalog does not describe each voice: try a few to pick the one that fits your video.
+6cef4ccc	Will
+007fa979	30-second track
+862d377b	image (1K/2K/4K/8K)
+17546f36	image (1k)
+fa5e6543	image (1k, low quality)
+df613a88	image (1k, no input image)
+546272e0	image (2k)
+abc8f6db	upscaled image (2K/4K/8K)
+477bdf1d	started minute of music
+4a61ac84	per 1,000 characters
+e3c42ef1	per image
+404bd9bb	per image (1K/2K; 4K costs double)
+35808f0d	per megapixel
+27564b07	per output megapixel
+77af94d6	per million output image tokens
+28f34eb2	per minute of audio
+0c50e073	per second of 720p video
+3b4c6ab8	per second of 720p/1080p video with audio
+0c68a101	per second of 768p video
+1762a21a	per second of audio
+284c246d	second of video
+42d63002	second of video (1080p)
+81e9dd87	second of video (720p)
+8265fc4e	second of video (720p, input + output)
+b7958bc4	second of video (720p, quality)
+cb3cea39	second of video (720p, reference + new segment)
+3ee76032	second of video (720p, no reference video)
+9f6a9e5d	second of video (768p)
+1f937ff4	second of audio (starting at)
+f6b78e50	FLAC audio compressed with no loss of quality: faithful like WAV, with a smaller file.
+e6fde2fc	Compressed MP3 audio, opened by almost all programs and devices.
+ade4d140	Uncompressed WAV audio: faithful quality and a large file; good for editing.
