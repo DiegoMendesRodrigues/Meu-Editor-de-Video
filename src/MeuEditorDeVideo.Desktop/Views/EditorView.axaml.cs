@@ -648,7 +648,7 @@ public partial class EditorView : UserControl
                 // O catálogo (instalação do modelo pelo aviso do painel) não é serviço: é criado como na janela de modelos.
                 var catalogo = ActivatorUtilities.CreateInstance<ModelCatalogViewModel>(services);
                 _assistente = ActivatorUtilities.CreateInstance<AssistantViewModel>(services, catalogo);
-                _assistente.OpenSectionRequested += (_, section) => HelpWindow.ShowFor(OwnerWindow, section.Title);
+                _assistente.OpenSectionRequested += (_, section) => HelpWindow.ShowFor(OwnerWindow, section.ManualTopic ?? section.Title);
                 Assistente.DataContext = _assistente;
             }
             ColunaDivisorAssistente.Width = GridLength.Auto;

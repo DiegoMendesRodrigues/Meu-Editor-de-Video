@@ -39,8 +39,12 @@ public static class EditorComposition
             Path.Combine(sp.GetRequiredService<IAppPaths>().LocalData, "modelos-baixados"),
             sp.GetService<ILogger<AIEngine.Models.CatalogModelInstaller>>()));
         // Assistente virtual: a base de conhecimento são os manuais instalados na pasta "ajuda" do aplicativo.
-        services.AddSingleton<Core.Help.IHelpKnowledgeBase>(_ =>
-            new Application.Help.ManualKnowledgeBase(Path.Combine(AppContext.BaseDirectory, "ajuda")));
+        // Além do manual, o assistente conhece as IAs: o catálogo da Central de IA (provedores, modelos, preços) e os modelos locais.
+        services.AddSingleton<Core.Help.IHelpExtraKnowledge>(sp => new Application.Help.AiHelpKnowledge(
+            () => sp.GetService<ViewModels.AI.ICentralDeIaFonte>()?.Catalog,
+            () => AIEngine.Models.ModelCatalog.Load().EntriesForCurrentOs));
+        services.AddSingleton<Core.Help.IHelpKnowledgeBase>(sp =>
+            new Application.Help.ManualKnowledgeBase(Path.Combine(AppContext.BaseDirectory, "ajuda"), sp.GetRequiredService<Core.Help.IHelpExtraKnowledge>()));
 
         services.AddSingleton<INavigationService, NavigationService>();
         services.AddSingleton<UpdateCheckService>();

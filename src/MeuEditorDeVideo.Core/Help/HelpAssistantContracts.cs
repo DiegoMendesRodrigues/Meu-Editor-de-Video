@@ -10,10 +10,21 @@ namespace MeuEditorDeVideo.Core.Help;
 /// <param name="Chapter">Título do capítulo (<c>##</c>) que contém a seção; igual a <paramref name="Title"/> no próprio capítulo.</param>
 /// <param name="Level">2 para capítulo, 3 para seção.</param>
 /// <param name="Text">Texto da seção em Markdown, sem a linha do título.</param>
-public sealed record HelpSection(string Language, int Line, int Level, string Chapter, string Title, string Text)
+/// <param name="ManualTopic">Título do tópico do manual que explica o assunto, para "abrir no manual" quando a seção não vem do manual
+/// (as seções geradas do catálogo de IAs têm <paramref name="Line"/> negativa); nulo nas seções do próprio manual.</param>
+public sealed record HelpSection(string Language, int Line, int Level, string Chapter, string Title, string Text, string? ManualTopic = null)
 {
     /// <summary>Caminho mostrado como fonte: "Capítulo › Seção" (ou só o capítulo).</summary>
     public string Breadcrumb => Level <= 2 || Chapter == Title ? Title : $"{Chapter} › {Title}";
+}
+
+/// <summary>
+/// Conhecimento extra do assistente, além do manual: seções montadas dos dados do próprio aplicativo (catálogo da Central de IA e
+/// modelos locais), no idioma pedido. Entram na mesma busca do manual.
+/// </summary>
+public interface IHelpExtraKnowledge
+{
+    IReadOnlyList<HelpSection> Sections(string language);
 }
 
 /// <summary>Seção encontrada pela busca, com a pontuação de relevância (maior = mais relevante).</summary>

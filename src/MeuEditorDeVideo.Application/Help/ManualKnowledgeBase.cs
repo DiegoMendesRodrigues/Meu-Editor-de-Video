@@ -13,7 +13,7 @@ namespace MeuEditorDeVideo.Application.Help;
 /// "legenda/legendas", "exportar/exportação" e "remove/removing" sem dicionário nem modelo de IA. O título da seção
 /// pesa mais que o texto. Cada idioma é lido uma vez, na primeira busca.
 /// </summary>
-public sealed class ManualKnowledgeBase(string folder) : IHelpKnowledgeBase
+public sealed class ManualKnowledgeBase(string folder, IHelpExtraKnowledge? extra = null) : IHelpKnowledgeBase
 {
     private const double K1 = 1.2;
     private const double B = 0.75;
@@ -65,11 +65,13 @@ public sealed class ManualKnowledgeBase(string folder) : IHelpKnowledgeBase
     }
 
     private Index IndexFor(string language) =>
-        _indexes.GetOrAdd(string.IsNullOrEmpty(language) ? "pt-BR" : language, lang => Build(lang, ManualPath(lang)));
+        _indexes.GetOrAdd(string.IsNullOrEmpty(language) ? "pt-BR" : language, lang => Build(lang, ManualPath(lang), extra));
 
-    private static Index Build(string language, string path)
+    private static Index Build(string language, string path, IHelpExtraKnowledge? extra)
     {
         var sections = File.Exists(path) ? Parse(language, File.ReadAllText(path)) : [];
+        // Seções geradas do catálogo de IAs (Central de IA e modelos locais): entram na mesma busca, depois das do manual.
+        if (extra is not null) sections = [.. sections, .. extra.Sections(language)];
         var frequencies = new Dictionary<string, int>[sections.Count];
         var lengths = new int[sections.Count];
         var df = new Dictionary<string, int>(StringComparer.Ordinal);

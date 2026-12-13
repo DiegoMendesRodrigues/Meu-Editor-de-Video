@@ -97,7 +97,7 @@ public sealed class HelpAssistantService(IHelpKnowledgeBase knowledge, IHelpAnsw
         IReadOnlyList<HelpExchange> history)
     {
         var text = Texts(language);
-        var messages = new List<HelpChatMessage> { new(HelpChatRole.System, text.System) };
+        var messages = new List<HelpChatMessage> { new(HelpChatRole.System, text.System + " " + AiNote(language)) };
         foreach (var exchange in history.TakeLast(HistoryExchanges))
         {
             messages.Add(new(HelpChatRole.User, exchange.Question));
@@ -121,6 +121,19 @@ public sealed class HelpAssistantService(IHelpKnowledgeBase knowledge, IHelpAnsw
         messages.Add(new(HelpChatRole.User, user));
         return messages;
     }
+
+    /// <summary>
+    /// Os trechos também trazem o catálogo das IAs (Central de IA e IAs locais: provedores, modelos, o que fazem, preços). Para
+    /// comparar ou recomendar, o modelo deve usar só os números e nomes dos trechos.
+    /// </summary>
+    private static string AiNote(string language) => language switch
+    {
+        "en" => "The excerpts may include the AI catalog (cloud providers, models, what they do, prices, local AIs). To compare or recommend AIs, use only the names and figures in the excerpts, and say when a price is not listed.",
+        "es" => "Los fragmentos pueden incluir el catálogo de IAs (proveedores en la nube, modelos, qué hacen, precios, IAs locales). Para comparar o recomendar IAs, usa solo los nombres y cifras de los fragmentos y di cuando un precio no figure.",
+        "fr" => "Les extraits peuvent inclure le catalogue des IA (fournisseurs cloud, modèles, ce qu'ils font, prix, IA locales). Pour comparer ou recommander des IA, utilise uniquement les noms et chiffres des extraits et dis quand un prix n'est pas indiqué.",
+        "de" => "Die Auszüge können den KI-Katalog enthalten (Cloud-Anbieter, Modelle, was sie können, Preise, lokale KI). Zum Vergleichen oder Empfehlen nutze nur Namen und Zahlen aus den Auszügen und sage, wenn ein Preis nicht angegeben ist.",
+        _ => "Os trechos podem incluir o catálogo das IAs (provedores na nuvem, modelos, o que fazem, preços, IAs locais). Para comparar ou recomendar IAs, use apenas os nomes e valores dos trechos e diga quando um preço não estiver informado.",
+    };
 
     private static string Trim(string text, int max) => text.Length <= max ? text : text[..max].TrimEnd() + " …";
 
