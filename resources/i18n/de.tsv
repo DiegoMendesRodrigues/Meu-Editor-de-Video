@@ -2209,7 +2209,6 @@ d6a7cb8d	Frage an den Assistenten
 07ef34b8	Vorgeschlagene Fragen
 6b288621	Fragen Sie nach einer beliebigen Funktion des Programms oder zur Videobearbeitung. Zum Beispiel:
 31213b1e	Welche Qualität sollte ich beim Exportieren verwenden?
-34db3a15	Antwortet anhand des Handbuchs, ohne Internet.
 30f9d184	Ungültiger SHA-256 für '{0}' ({1}).
 a811c9b4	Ungültige Größe für '{0}' ({1}).
 2576a6be	Eine LUT dieses Projekts liegt auf einem anderen Computer im Netzwerk und wurde deaktiviert, weil das Projekt aus dem Internet stammt. Aktivieren Sie den Effekt im Bereich Eigenschaften, wenn Sie der Herkunft des Projekts vertrauen.
@@ -4149,3 +4148,4 @@ bbc0b42e	Objekt entfernen (KI)
 87cc83d0	Objektentfernung (Hintergrund auffüllen)
 b98a7c72	Geht zum ersten Bild des nächsten Takes und schaltet den intelligenten Pinsel ein, mit einer Markierung dort, wo das Objekt war
 20c1fd42	advimman/lama big-lama (ONNX-Export Carve/LaMa-ONNX)
+86cc55e5	Antwortet anhand des Handbuchs und des KI-Katalogs, ohne Internet.

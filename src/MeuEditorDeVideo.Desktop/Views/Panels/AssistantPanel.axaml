@@ -64,7 +64,7 @@
                        VerticalAlignment="Center" Margin="0,0,8,0" />
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="Assistente virtual" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Med.Text}" />
-                <TextBlock Text="Responde com base no manual, sem internet." FontSize="11" Foreground="{DynamicResource Med.TextMuted}"
+                <TextBlock Text="Responde com base no manual e no catálogo de IAs, sem internet." FontSize="11" Foreground="{DynamicResource Med.TextMuted}"
                            TextWrapping="Wrap" />
             </StackPanel>
         </DockPanel>

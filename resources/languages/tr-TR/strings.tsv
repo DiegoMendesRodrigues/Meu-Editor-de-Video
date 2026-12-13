@@ -2333,7 +2333,6 @@ fb8c80e2	Oynatma
 742773f3	Çözünürlük
 ab6ca17a	Önizleme çözünürlüğü
 cd883163	Proje çözünürlüğü ve kare hızı; tüm parametreleri serbestçe ayarlayın.
-34db3a15	Kılavuza dayanarak internet olmadan yanıtlar.
 9b94de36	Varsayılan şablonları geri yükle
 3d1dd24d	Monitörü geri yükle
 ae9f4b28	Varsayılana dön
@@ -4456,3 +4455,4 @@ bbc0b42e	Nesneyi kaldır (YZ)
 87cc83d0	Nesne kaldırma (arka planı doldurma)
 b98a7c72	Sonraki planın ilk karesine gider ve akıllı fırçayı açar; nesnenin olduğu yeri zaten işaretler
 20c1fd42	advimman/lama big-lama (ONNX dışa aktarımı Carve/LaMa-ONNX)
+86cc55e5	Kılavuza ve YZ kataloğuna dayanarak, internetsiz yanıt verir.

@@ -3335,7 +3335,7 @@
  "Resolução interna de 1024×1024: a mais rápida; boa para imagens pequenas.",
  "Resolução interna de 2048×2048: bordas mais precisas em imagens grandes, mais lenta.",
  "Resolução interna de 2304×2304: a mais precisa, só vale com a variante \"General Use (Dynamic)\".",
- "Responde com base no manual, sem internet.",
+ "Responde com base no manual e no catálogo de IAs, sem internet.",
  "Restaurar modelos padrão",
  "Restaurar o monitor",
  "Restaurar padrão",

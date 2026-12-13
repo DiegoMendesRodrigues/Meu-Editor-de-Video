@@ -2333,7 +2333,6 @@ fb8c80e2	Playback
 742773f3	Resolution
 ab6ca17a	Resolution ng preview
 cd883163	Resolution at frame rate ng proyekto; malayang i-adjust ang lahat ng parameter.
-34db3a15	Sumasagot batay sa manual, nang walang internet.
 9b94de36	Ibalik ang mga default na template
 3d1dd24d	Ibalik ang monitor
 ae9f4b28	Ibalik sa default
@@ -4456,3 +4455,4 @@ bbc0b42e	Alisin ang bagay (AI)
 87cc83d0	Pag-alis ng bagay (pagpuno ng background)
 b98a7c72	Pumupunta sa unang frame ng susunod na shot at binubuksan ang matalinong brush, na minamarkahan na kung nasaan ang bagay
 20c1fd42	advimman/lama big-lama (ONNX export Carve/LaMa-ONNX)
+86cc55e5	Sumasagot batay sa manwal at sa katalogo ng mga AI, walang internet.

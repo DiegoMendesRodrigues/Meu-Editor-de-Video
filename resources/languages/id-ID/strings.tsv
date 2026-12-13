@@ -2333,7 +2333,6 @@ fb8c80e2	Pemutaran
 742773f3	Resolusi
 ab6ca17a	Resolusi pratinjau
 cd883163	Resolusi dan frame rate proyek; atur semua parameter secara bebas.
-34db3a15	Menjawab berdasarkan manual, tanpa internet.
 9b94de36	Pulihkan templat standar
 3d1dd24d	Pulihkan monitor
 ae9f4b28	Pulihkan standar
@@ -4456,3 +4455,4 @@ bbc0b42e	Hapus objek (AI)
 87cc83d0	Penghapusan objek (pengisian latar belakang)
 b98a7c72	Pergi ke bingkai pertama adegan berikutnya dan menyalakan kuas cerdas, sudah menandai tempat objek berada
 20c1fd42	advimman/lama big-lama (ekspor ONNX Carve/LaMa-ONNX)
+86cc55e5	Menjawab berdasarkan manual dan katalog AI, tanpa internet.

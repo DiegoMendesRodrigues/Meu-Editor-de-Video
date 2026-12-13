@@ -47,6 +47,29 @@ public class AiHelpKnowledgeTests
         Assert.Contains(sections, s => s.Title.Replace(" :", ":").StartsWith(compareTitle.Replace(" :", ":")));
     }
 
+    private static string DocumentationFolder()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "MeuEditorDeVideo.sln"))) dir = dir.Parent;
+        return Path.Combine(dir!.FullName, "documentation");
+    }
+
+    [Theory]
+    [InlineData("qual modelo gera vídeo a partir de texto e quanto custa em cada provedor?", "Texto para vídeo")]
+    [InlineData("compare os modelos de imagem para imagem e os preços", "Imagem para imagem")]
+    [InlineData("qual IA local reduz o ruído da voz?", "GTCRN")]
+    [InlineData("IA local ou IA na nuvem, qual escolher?", "IA local")]
+    public void Com_o_manual_de_verdade_as_perguntas_sobre_IAs_trazem_a_secao_do_catalogo_entre_as_primeiras(string question, string expected)
+    {
+        var kb = new ManualKnowledgeBase(DocumentationFolder(), new AiHelpKnowledge(() => Catalog, () => [Local("gtcrn", "GTCRN", "Reduz o ruído da voz.")]));
+        var hits = kb.Search(question, "pt-BR", HelpAssistantService.ContextSections);
+        var extra = hits.Where(h => h.Section.Line < 0).ToList();
+        Assert.True(extra.Count > 0, "nenhuma seção do catálogo entre as primeiras: " + string.Join(" | ", hits.Select(h => h.Section.Title)));
+        Assert.Contains(extra, h => (h.Section.Title + h.Section.Text).Contains(expected, StringComparison.OrdinalIgnoreCase));
+        // Pergunta sobre "qual modelo faz X": a comparação da tarefa vem à frente das seções de cada modelo.
+        if (question.StartsWith("qual modelo gera vídeo")) Assert.True(hits[0].Section.Title.StartsWith("Comparação de modelos para: Texto para vídeo"), string.Join(" | ", hits.Select(h => h.Section.Title + " " + Math.Round(h.Score, 1))) + "\nTXT0: " + hits[0].Section.Text[..Math.Min(700, hits[0].Section.Text.Length)]);
+    }
+
     [Fact]
     public void A_busca_do_assistente_acha_precos_comparacoes_e_ias_locais()
     {

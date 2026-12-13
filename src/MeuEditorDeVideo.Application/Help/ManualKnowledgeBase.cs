@@ -19,6 +19,7 @@ public sealed class ManualKnowledgeBase(string folder, IHelpExtraKnowledge? extr
     private const double B = 0.75;
     private const int ShortStem = 4, LongStem = 7;
     private const int TitleWeight = 3;
+    private const double ExtraBoost = 1.7;
 
     private readonly ConcurrentDictionary<string, Index> _indexes = new(StringComparer.OrdinalIgnoreCase);
 
@@ -51,12 +52,16 @@ public sealed class ManualKnowledgeBase(string folder, IHelpExtraKnowledge? extr
             for (var i = 0; i < scores.Length; i++)
             {
                 if (!index.Frequencies[i].TryGetValue(term, out var tf)) continue;
-                var norm = K1 * (1 - B + B * index.Lengths[i] / index.AverageLength);
+                // Seções geradas curtas (poucos modelos numa tarefa) não ganham pela brevidade: contam com pelo menos o tamanho médio.
+                var length = index.Sections[i].Line < 0 ? Math.Max(index.Lengths[i], index.AverageLength) : index.Lengths[i];
+                var norm = K1 * (1 - B + B * length / index.AverageLength);
                 scores[i] += idf * tf * (K1 + 1) / (tf + norm);
             }
         }
+        // As seções geradas do catálogo de IAs (Line negativa) são densas em nomes, preços e tarefas; o manual repete os mesmos termos em
+        // muitas seções e as ganharia por volume. O reforço faz uma pergunta sobre modelos, preços ou IAs locais achar a seção do catálogo.
         return scores
-            .Select((s, i) => new HelpSearchHit(index.Sections[i], s))
+            .Select((s, i) => new HelpSearchHit(index.Sections[i], index.Sections[i].Line < 0 ? s * ExtraBoost * index.Sections[i].Boost : s))
             .Where(h => h.Score > 0)
             .OrderByDescending(h => h.Score)
             .ThenBy(h => h.Section.Line)
@@ -182,7 +187,7 @@ public sealed class ManualKnowledgeBase(string folder, IHelpExtraKnowledge? extr
         "eu", "me", "meu", "minha", "meus", "minhas", "voce", "seu", "sua", "seus", "suas", "ele", "ela", "isso", "isto", "esse",
         "essa", "este", "esta", "ao", "aos", "ja", "nao", "sim", "mais", "muito", "tem", "ter", "ha", "foi", "ser", "sao", "e",
         "esta", "estao", "faco", "fazer", "faz", "posso", "pode", "consigo", "quero", "preciso", "devo", "da", "dar", "tambem",
-        "so", "ate", "entre", "sobre", "programa", "editor", "alguma", "algum", "cada", "todo", "toda", "todos", "todas", "lhe",
+        "so", "ate", "entre", "sobre", "programa", "editor", "alguma", "algum", "cada", "todo", "toda", "todos", "todas", "lhe", "partir", "quanto", "quantos",
         // español
         "el", "la", "los", "las", "un", "una", "del", "al", "en", "con", "por", "para", "que", "como", "cual", "cuando", "donde",
         "yo", "mi", "mis", "tu", "su", "sus", "es", "son", "hay", "hago", "puedo", "quiero", "necesito", "lo", "le", "les", "y",

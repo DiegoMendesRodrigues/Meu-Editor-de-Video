@@ -2195,7 +2195,6 @@ d6a7cb8d	Question à l'assistant
 07ef34b8	Questions suggérées
 6b288621	Posez une question sur une fonction du logiciel ou sur le montage vidéo. Par exemple :
 31213b1e	Quelle qualité utiliser pour exporter ?
-34db3a15	Répond d'après le manuel, sans internet.
 30f9d184	SHA-256 invalide pour '{0}' ({1}).
 a811c9b4	Taille invalide pour '{0}' ({1}).
 2576a6be	Une LUT de ce projet se trouve sur un autre ordinateur du réseau et a été désactivée, car le projet vient d'Internet. Activez l'effet dans le panneau Propriétés si vous faites confiance à l'origine du projet.
@@ -4136,3 +4135,4 @@ bbc0b42e	Supprimer l'objet (IA)
 87cc83d0	Suppression d'objets (remplissage du fond)
 b98a7c72	Va à la première image du plan suivant et active le pinceau intelligent, en marquant déjà où se trouvait l'objet
 20c1fd42	advimman/lama big-lama (export ONNX Carve/LaMa-ONNX)
+86cc55e5	Répond d'après le manuel et le catalogue des IA, sans internet.

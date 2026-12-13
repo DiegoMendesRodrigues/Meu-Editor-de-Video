@@ -23,8 +23,8 @@ public sealed class AiHelpKnowledge(Func<CloudCatalog?> cloud, Func<IReadOnlyLis
         var l = AiHelpLabels.For(language);
         var list = new List<HelpSection>();
         var line = LineBase;
-        void Add(string chapter, string title, string text, string topic) =>
-            list.Add(new HelpSection(language, line--, 3, chapter, title, text.Trim(), topic));
+        void Add(string chapter, string title, string text, string topic, double boost = 1) =>
+            list.Add(new HelpSection(language, line--, 3, chapter, title, text.Trim(), topic, boost));
 
         var catalog = cloud();
         IReadOnlyList<ModelCatalogEntry> entries;
@@ -118,7 +118,8 @@ public sealed class AiHelpKnowledge(Func<CloudCatalog?> cloud, Func<IReadOnlyLis
                 t.AppendLine($"{l.CompareModelsFor}: {name}. {name}.");
                 foreach (var byModel in perModel.Skip(b * ChunkSize).Take(ChunkSize))
                     t.AppendLine($"- {models[byModel.Key].Name}: {string.Join(" / ", byModel.OrderBy(x => providers[x.Access.ProviderId].Name).Select(x => $"{providers[x.Access.ProviderId].Name} ({FirstPrice(x.Access)})"))}.");
-                Add(chapterCloud, $"{l.CompareModelsFor}: {name}{(blocks > 1 ? $" ({b + 1}/{blocks})" : "")}", t.ToString(), l.TopicCloud);
+                // A comparação da tarefa pesa mais que as seções de cada modelo (que repetem o nome da tarefa): a pergunta "qual modelo faz X" começa por ela.
+                Add(chapterCloud, $"{l.CompareModelsFor}: {name}{(blocks > 1 ? $" ({b + 1}/{blocks})" : "")}", t.ToString(), l.TopicCloud, b == 0 ? 2.4 : 1.5);
             }
         }
         return list;

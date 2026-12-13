@@ -2194,7 +2194,6 @@ d6a7cb8d	Question for the assistant
 07ef34b8	Suggested questions
 6b288621	Ask about any feature of the program or about video editing. For example:
 31213b1e	What quality should I use to export?
-34db3a15	Answers based on the manual, without internet.
 30f9d184	Invalid SHA-256 for '{0}' ({1}).
 a811c9b4	Invalid size for '{0}' ({1}).
 2576a6be	A LUT in this project is on another computer on the network and was turned off because the project came from the internet. Turn the effect on in the Properties panel if you trust where the project came from.
@@ -4135,3 +4134,4 @@ bbc0b42e	Remove object (AI)
 87cc83d0	Object removal (background fill)
 b98a7c72	Goes to the first frame of the next shot and turns on the smart brush, already marking where the object was
 20c1fd42	advimman/lama big-lama (ONNX export Carve/LaMa-ONNX)
+86cc55e5	Answers from the manual and the AI catalog, without internet.

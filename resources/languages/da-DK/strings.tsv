@@ -2333,7 +2333,6 @@ fb8c80e2	Afspilning
 742773f3	Opløsning
 ab6ca17a	Forhåndsvisningens opløsning
 cd883163	Projektets opløsning og billedfrekvens; justér alle parametre frit.
-34db3a15	Svarer ud fra manualen, uden internet.
 9b94de36	Gendan standardskabeloner
 3d1dd24d	Gendan monitoren
 ae9f4b28	Gendan standard
@@ -4456,3 +4455,4 @@ bbc0b42e	Fjern objekt (AI)
 87cc83d0	Fjernelse af objekter (udfyldning af baggrund)
 b98a7c72	Går til det første billede i næste optagelse og slår det intelligente penselværktøj til, med et punkt hvor objektet var
 20c1fd42	advimman/lama big-lama (ONNX-eksport Carve/LaMa-ONNX)
+86cc55e5	Svarer ud fra manualen og AI-kataloget, uden internet.

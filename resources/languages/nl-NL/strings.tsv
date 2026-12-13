@@ -2333,7 +2333,6 @@ fb8c80e2	Afspelen
 742773f3	Resolutie
 ab6ca17a	Resolutie van het voorbeeld
 cd883163	Resolutie en framesnelheid van het project; pas alle parameters vrij aan.
-34db3a15	Antwoordt op basis van de handleiding, zonder internet.
 9b94de36	Standaardsjablonen herstellen
 3d1dd24d	Monitor herstellen
 ae9f4b28	Standaard herstellen
@@ -4456,3 +4455,4 @@ bbc0b42e	Object verwijderen (AI)
 87cc83d0	Objectverwijdering (achtergrond opvullen)
 b98a7c72	Gaat naar het eerste beeld van de volgende opname en zet de slimme penseel aan, al met een markering waar het object was
 20c1fd42	advimman/lama big-lama (ONNX-export Carve/LaMa-ONNX)
+86cc55e5	Antwoordt op basis van de handleiding en de AI-catalogus, zonder internet.

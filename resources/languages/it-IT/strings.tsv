@@ -2331,7 +2331,6 @@ fb8c80e2	Riproduzione
 742773f3	Risoluzione
 ab6ca17a	Risoluzione dell'anteprima
 cd883163	Risoluzione e frequenza fotogrammi del progetto; regola liberamente tutti i parametri.
-34db3a15	Risponde in base al manuale, senza internet.
 9b94de36	Ripristina modelli predefiniti
 3d1dd24d	Ripristina il monitor
 ae9f4b28	Ripristina predefinito
@@ -4454,3 +4453,4 @@ bbc0b42e	Rimuovi oggetto (IA)
 87cc83d0	Rimozione di oggetti (riempimento dello sfondo)
 b98a7c72	Va al primo fotogramma dell'inquadratura successiva e attiva il pennello intelligente, già con un punto dove si trovava l'oggetto
 20c1fd42	advimman/lama big-lama (esportazione ONNX Carve/LaMa-ONNX)
+86cc55e5	Risponde in base al manuale e al catalogo delle IA, senza internet.

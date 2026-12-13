@@ -2553,3 +2553,4 @@ bbc0b42e	Remover objeto (IA)
 87cc83d0	Remoção de objetos (preenchimento do fundo)
 b98a7c72	Vai à primeira imagem do plano seguinte e liga o pincel inteligente, já a marcar onde o objeto estava
 20c1fd42	advimman/lama big-lama (exportação ONNX Carve/LaMa-ONNX)
+86cc55e5	Responde com base no manual e no catálogo de IAs, sem internet.
