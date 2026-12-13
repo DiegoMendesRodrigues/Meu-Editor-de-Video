@@ -10,7 +10,7 @@ namespace MeuEditorDeVideo.ImageEngine.Effects;
 /// texturas externas. A animação usa o instante dentro do clipe (<see cref="EffectContext.ClipTime"/>), então o mesmo
 /// quadro sempre sai igual na prévia e na exportação.
 /// </summary>
-internal static class VideoFx
+internal static partial class VideoFx
 {
     private delegate (double X, double Y) Map(int x, int y);
 
@@ -50,6 +50,13 @@ internal static class VideoFx
             V.Timer => Timer(px, w, h, style, (int)Math.Round(Value(e, "position")), Value(e, "size") / 100, ColorOf(e), t, dur),
             V.Opener => Reveal(px, w, h, style, t / Math.Max(0.05, Value(e, "duration"))),
             V.Ending => Reveal(px, w, h, style, (dur - t) / Math.Max(0.05, Value(e, "duration"))),
+            V.Cinema => Cinema(px, w, h, style, amount, ts, Seed(e)),
+            V.Lighting => Lighting(px, w, h, style, amount, ts, Seed(e), Value(e, "x") / 100, Value(e, "y") / 100),
+            V.Digital => Digital(px, w, h, style, amount, ts, Seed(e)),
+            V.Ambient => Ambient(px, w, h, style, amount, Value(e, "size") / 100, ts, Value(e, "wind") / 100, Value(e, "opacity") / 100, Seed(e)),
+            V.Camera => Camera(px, w, h, style, amount, ts, Value(e, "angle") * Math.PI / 180, Value(e, "x") / 100, Value(e, "y") / 100, Seed(e)),
+            V.Compose => Compose(px, w, h, style, amount, Value(e, "size") / 100, ColorOf(e), t),
+            V.Artistic => Artistic(px, w, h, style, amount, Value(e, "size") / 100, ColorOf(e), t),
             _ => px,
         };
     }

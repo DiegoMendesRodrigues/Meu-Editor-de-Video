@@ -43,8 +43,24 @@ public enum ParameterKind
 public sealed record EffectParameter(string Key, string Label, ParameterKind Kind, double Min = 0, double Max = 100, double Default = 0,
     string Unit = "", IReadOnlyList<string>? Options = null, (double R, double G, double B)? DefaultColor = null);
 
+/// <param name="Family">Família da biblioteca de efeitos (<see cref="EffectFamilies"/>); vazia nos efeitos básicos mais antigos.</param>
 public sealed record EffectDefinition(string Type, string Name, string Description, EffectCategory Category,
-    IReadOnlyList<EffectParameter> Parameters, bool UsesResource = false, bool AffectsAlpha = false);
+    IReadOnlyList<EffectParameter> Parameters, bool UsesResource = false, bool AffectsAlpha = false, string Family = "");
+
+/// <summary>Famílias do catálogo visual (também são as categorias das galerias de efeitos prontos).</summary>
+public static class EffectFamilies
+{
+    public const string ColorImage = "Cor e imagem";
+    public const string Cinematic = "Cinematográficos";
+    public const string Lighting = "Iluminação";
+    public const string Glitch = "Distorção e glitch";
+    public const string Ambient = "Partículas e ambiente";
+    public const string Camera = "Movimento e câmera";
+    public const string Compose = "Composição";
+    public const string Artistic = "Transformação visual";
+
+    public static IReadOnlyList<string> All { get; } = [ColorImage, Cinematic, Lighting, Glitch, Ambient, Camera, Compose, Artistic];
+}
 
 /// <summary>
 /// Catálogo de efeitos (§10): definição dos parâmetros usada pela interface e pelo processamento de imagem.
@@ -106,6 +122,18 @@ public static class EffectCatalog
     public const string Noise = "fx.noise";
     public const string Posterize = "fx.posterize";
     public const string Glow = "fx.glow";
+
+    /// <summary>Duotone: mapeia a luminância entre uma cor das sombras e uma dos realces.</summary>
+    public const string Duotone = "fx.duotone";
+
+    /// <summary>Isolar cor: mantém uma faixa de matiz e dessatura o resto.</summary>
+    public const string ColorIsolate = "fx.colorisolate";
+
+    /// <summary>Tilt-shift: faixa nítida com desfoque gradual acima e abaixo (efeito miniatura).</summary>
+    public const string TiltShift = "fx.tiltshift";
+
+    /// <summary>Foco suave: véu luminoso e levemente desfocado sobre a imagem.</summary>
+    public const string SoftFocus = "fx.softfocus";
     public const string ChromaKey = "key.chroma";
     public const string EdgeRefine = "edgeRefine";
     public const string AiBackground = "ai.background";
@@ -197,6 +225,34 @@ public static class EffectCatalog
             new("radius", "Raio", ParameterKind.Slider, 1, 100, 20, " px"),
             new("threshold", "Limiar", ParameterKind.Slider, 0, 100, 60, "%"),
         ]),
+
+        new(Duotone, "Duotone", "Pinta as sombras e os realces com duas cores à sua escolha, como num cartaz de duas tintas.", EffectCategory.Color,
+        [
+            new("amount", "Intensidade", ParameterKind.Slider, 0, 100, 100, "%"),
+            new("shadow", "Cor das sombras", ParameterKind.Color, DefaultColor: (0.07, 0.05, 0.32)),
+            new("light", "Cor dos realces", ParameterKind.Color, DefaultColor: (1.0, 0.62, 0.25)),
+            new("contrast", "Contraste", ParameterKind.Slider, -50, 50, 0),
+        ], Family: EffectFamilies.ColorImage),
+        new(ColorIsolate, "Isolar cor", "Mantém só uma faixa de cor (por exemplo, o vermelho) e deixa o resto em preto e branco.", EffectCategory.Color,
+        [
+            new("hue", "Cor a manter (matiz)", ParameterKind.Slider, 0, 360, 0, "°"),
+            new("range", "Largura da faixa", ParameterKind.Slider, 5, 180, 35, "°"),
+            new("softness", "Suavidade da transição", ParameterKind.Slider, 0, 100, 40, "%"),
+            new("amount", "Dessaturar o resto", ParameterKind.Slider, 0, 100, 100, "%"),
+        ], Family: EffectFamilies.ColorImage),
+        new(TiltShift, "Tilt-shift", "Deixa uma faixa nítida e desfoca gradualmente o resto, como uma maquete em miniatura.", EffectCategory.Stylize,
+        [
+            new("blur", "Desfoque", ParameterKind.Slider, 0, 100, 12, " px"),
+            new("position", "Posição da faixa nítida", ParameterKind.Slider, 0, 100, 50, "%"),
+            new("size", "Altura da faixa nítida", ParameterKind.Slider, 5, 90, 25, "%"),
+            new("angle", "Inclinação", ParameterKind.Slider, -90, 90, 0, "°"),
+            new("saturation", "Realçar as cores", ParameterKind.Slider, 0, 100, 20, "%"),
+        ], Family: EffectFamilies.ColorImage),
+        new(SoftFocus, "Foco suave", "Véu luminoso e levemente desfocado, que suaviza detalhes e dá um ar sonhador.", EffectCategory.Stylize,
+        [
+            new("amount", "Intensidade", ParameterKind.Slider, 0, 100, 50, "%"),
+            new("radius", "Raio", ParameterKind.Slider, 1, 100, 10, " px"),
+        ], Family: EffectFamilies.ColorImage),
 
         new(ChromaKey, "Chroma key", "Remove o fundo verde, azul ou de outra cor (RF112–RF118).", EffectCategory.Key,
         [
@@ -468,6 +524,8 @@ public static class EffectCatalog
             VoiceChanger => Value(e, "mix") <= 0 || (VoiceSettings(e) is var v && Math.Abs(v.Pitch) < 1e-9 && v.Robot <= 0),
             CameraTrack => Value(e, "autocrop") <= 0 && Value(e, "shake") <= 0 && Value(e, "bgblur") <= 0,
             Blur => Value(e, "radius") <= 0,
+            Duotone or ColorIsolate or SoftFocus => Value(e, "amount") <= 0,
+            TiltShift => Value(e, "blur") <= 0,
             EdgeRefine => Math.Abs(Value(e, "choke")) < 0.5 && Value(e, "feather") < 0.5 && Value(e, "decontaminate") <= 0,
             Equalizer => new[] { "lowGain", "midGain", "highGain", "lowcut" }.All(k => Math.Abs(Value(e, k)) < 1e-9),
             Denoise or Telephone => Value(e, e.Type == Denoise ? "amount" : "intensity") <= 0,

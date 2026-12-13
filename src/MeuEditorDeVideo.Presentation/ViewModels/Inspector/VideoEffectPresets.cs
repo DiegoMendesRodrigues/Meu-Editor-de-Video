@@ -31,7 +31,8 @@ public static class VideoEffectPresets
     public static IReadOnlyList<string> Categories { get; } =
     [
         "Tendências", "Aberturas", "Encerramentos", "Amor", "Festa", "Borda", "Destaque", "Distorção", "Falha digital", "Cintilação",
-        "Grunge", "Lupa", "Luz", "Retrô", "Tremido", "Slides", "Tela dividida", "Temporizador", "Visor", Utilities,
+        "Grunge", "Lupa", "Luz", "Retrô", "Tremido", "Slides", "Tela dividida", "Temporizador", "Visor",
+        .. EffectFamilies.All, Utilities,
     ];
 
     private static EffectInstance Fx(string type, int style, params (string Key, double Value)[] values)
@@ -42,6 +43,13 @@ public static class VideoEffectPresets
     }
 
     private static EffectInstance Colored(EffectInstance e, double r, double g, double b) => EffectCatalog.WithColor(e, "color", r, g, b);
+
+    /// <summary>Efeito sem estilo (tipos fx.* do catálogo visual) com valores escolhidos.</summary>
+    private static EffectInstance Plain(string type, params (string Key, double Value)[] values) =>
+        values.Aggregate(EffectCatalog.Create(type), (e, v) => EffectCatalog.WithValue(e, v.Key, v.Value));
+
+    private static EffectInstance Duo(double sr, double sg, double sb, double lr, double lg, double lb) =>
+        EffectCatalog.WithColor(EffectCatalog.WithColor(Plain(EffectCatalog.Duotone), "shadow", sr, sg, sb), "light", lr, lg, lb);
 
     private static VideoEffectPreset P(string id, string category, string name, Func<EffectInstance> one, double time = 1.2) =>
         new(id, category, name, () => [one()], time);
@@ -171,6 +179,68 @@ public static class VideoEffectPresets
 
         // Visor
         ..Styles("visor", "Visor", V.Viewfinder, ["Câmera gravando", "Celular", "Mira", "Visão noturna", "Binóculo", "Câmera de segurança", "Foco automático"], 0.3),
+
+        // Cor e imagem
+        P("cor.duotone.laranja", EffectFamilies.ColorImage, "Duotone azul e laranja", () => Plain(EffectCatalog.Duotone)),
+        P("cor.duotone.rosa", EffectFamilies.ColorImage, "Duotone roxo e rosa", () => Duo(0.15, 0.02, 0.35, 1, 0.45, 0.75)),
+        P("cor.duotone.verde", EffectFamilies.ColorImage, "Duotone verde e amarelo", () => Duo(0.02, 0.2, 0.15, 0.95, 0.95, 0.4)),
+        P("cor.duotone.vermelho", EffectFamilies.ColorImage, "Duotone vermelho e preto", () => Duo(0.04, 0, 0.02, 1, 0.22, 0.15)),
+        P("cor.isolar.vermelho", EffectFamilies.ColorImage, "Isolar o vermelho", () => Plain(EffectCatalog.ColorIsolate, ("hue", 0), ("range", 30))),
+        P("cor.isolar.laranja", EffectFamilies.ColorImage, "Isolar o laranja", () => Plain(EffectCatalog.ColorIsolate, ("hue", 32), ("range", 25))),
+        P("cor.isolar.turquesa", EffectFamilies.ColorImage, "Isolar o turquesa", () => Plain(EffectCatalog.ColorIsolate, ("hue", 172), ("range", 30))),
+        P("cor.isolar.azul", EffectFamilies.ColorImage, "Isolar o azul", () => Plain(EffectCatalog.ColorIsolate, ("hue", 205), ("range", 45))),
+        P("cor.tiltshift", EffectFamilies.ColorImage, "Tilt-shift (miniatura)", () => Plain(EffectCatalog.TiltShift, ("blur", 16), ("saturation", 35))),
+        P("cor.foco", EffectFamilies.ColorImage, "Foco suave", () => Plain(EffectCatalog.SoftFocus, ("amount", 75), ("radius", 22))),
+        P("cor.sonhador", EffectFamilies.ColorImage, "Sonhador", () => [Plain(EffectCatalog.SoftFocus, ("amount", 85), ("radius", 18)), Plain(EffectCatalog.Glow, ("amount", 35))]),
+
+        // Cinematográficos
+        P("cinema.graofino", EffectFamilies.Cinematic, "Grão de filme", () => Fx(V.Cinema, 0, ("amount", 45))),
+        P("cinema.graogrosso", EffectFamilies.Cinematic, "Grão pesado", () => Fx(V.Cinema, 0, ("amount", 90))),
+        P("cinema.queima", EffectFamilies.Cinematic, "Queima de filme", () => Fx(V.Cinema, 1, ("amount", 80)), 1.5),
+        P("cinema.anamorfico", EffectFamilies.Cinematic, "Anamórfico", () => Fx(V.Cinema, 2, ("amount", 100))),
+        P("cinema.bokeh", EffectFamilies.Cinematic, "Bokeh das luzes", () => Fx(V.Cinema, 3, ("amount", 90))),
+        P("cinema.aberracao", EffectFamilies.Cinematic, "Aberração cromática", () => Fx(V.Cinema, 4, ("amount", 80))),
+        P("cinema.look", EffectFamilies.Cinematic, "Look de cinema", () => [Fx(V.Cinema, 2, ("amount", 45)), Fx(V.Cinema, 0, ("amount", 30)), Plain(EffectCatalog.Vignette, ("amount", 45))]),
+
+        // Iluminação
+        P("luzes.raios", EffectFamilies.Lighting, "Raios de luz", () => Fx(V.Lighting, 0, ("amount", 85))),
+        P("luzes.varredura", EffectFamilies.Lighting, "Varredura de luz", () => Fx(V.Lighting, 1, ("amount", 80)), 1.5),
+        P("luzes.flash", EffectFamilies.Lighting, "Flash", () => Fx(V.Lighting, 2, ("amount", 80)), 0.5),
+        P("luzes.pulso", EffectFamilies.Lighting, "Pulso de luz", () => Fx(V.Lighting, 3, ("amount", 70)), 0.35),
+
+        // Distorção e glitch
+        P("sinal.ruido", EffectFamilies.Glitch, "Ruído digital", () => Fx(V.Digital, 0, ("amount", 70))),
+        P("sinal.interferencia", EffectFamilies.Glitch, "Interferência de sinal", () => Fx(V.Digital, 1, ("amount", 70))),
+        P("sinal.tubo", EffectFamilies.Glitch, "Tela de tubo", () => Fx(V.Digital, 2, ("amount", 80))),
+        P("sinal.corrupcao", EffectFamilies.Glitch, "Corrupção de dados", () => Fx(V.Digital, 3, ("amount", 80))),
+        P("sinal.perdido", EffectFamilies.Glitch, "Sinal perdido", () => [Fx(V.Digital, 1, ("amount", 80)), Fx(V.Digital, 0, ("amount", 60))]),
+
+        // Partículas e ambiente
+        P("ambiente.poeira", EffectFamilies.Ambient, "Poeira flutuante", () => Fx(V.Ambient, 0, ("amount", 70), ("size", 170))),
+        P("ambiente.nevoa", EffectFamilies.Ambient, "Névoa", () => Fx(V.Ambient, 1, ("amount", 90))),
+        P("ambiente.fumaca", EffectFamilies.Ambient, "Fumaça", () => Fx(V.Ambient, 2, ("amount", 90))),
+        P("ambiente.faiscas", EffectFamilies.Ambient, "Faíscas", () => Fx(V.Ambient, 3, ("amount", 70), ("size", 180))),
+        P("ambiente.brasas", EffectFamilies.Ambient, "Brasas", () => Fx(V.Ambient, 4, ("amount", 70), ("size", 180))),
+        P("ambiente.glitter", EffectFamilies.Ambient, "Glitter", () => Fx(V.Ambient, 5, ("amount", 70), ("size", 180))),
+        P("ambiente.folhas", EffectFamilies.Ambient, "Folhas caindo", () => Fx(V.Ambient, 6, ("amount", 50), ("size", 220))),
+        P("ambiente.outono", EffectFamilies.Ambient, "Outono com vento", () => [Fx(V.Ambient, 6, ("amount", 70), ("size", 220), ("wind", 60)), Fx(V.Ambient, 0, ("amount", 30), ("size", 160), ("wind", 60))]),
+
+        // Movimento e câmera
+        P("camera.movimento", EffectFamilies.Camera, "Desfoque de movimento", () => Fx(V.Camera, 0, ("amount", 70))),
+        P("camera.zoom", EffectFamilies.Camera, "Desfoque de zoom", () => Fx(V.Camera, 1, ("amount", 70))),
+        P("camera.dolly", EffectFamilies.Camera, "Dolly zoom", () => Fx(V.Camera, 2, ("amount", 80)), 1.5),
+        P("camera.mao", EffectFamilies.Camera, "Câmera na mão", () => Fx(V.Camera, 3, ("amount", 70))),
+        P("camera.rastros", EffectFamilies.Camera, "Rastros de movimento", () => Fx(V.Camera, 4, ("amount", 70))),
+        P("camera.velocidade", EffectFamilies.Camera, "Linhas de velocidade", () => Fx(V.Camera, 5, ("amount", 70))),
+
+        // Composição
+        P("composicao.cantos", EffectFamilies.Compose, "Cantos arredondados", () => Fx(V.Compose, 0, ("amount", 60))),
+        P("composicao.reflexo", EffectFamilies.Compose, "Reflexo na água", () => Fx(V.Compose, 1, ("amount", 70))),
+        P("composicao.moldura", EffectFamilies.Compose, "Moldura dupla", () => Fx(V.Compose, 2, ("amount", 80))),
+        P("composicao.dourada", EffectFamilies.Compose, "Moldura dourada", () => Colored(Fx(V.Compose, 2, ("amount", 90)), 0.92, 0.75, 0.3)),
+
+        // Transformação visual
+        ..Styles("estilo", EffectFamilies.Artistic, V.Artistic, ["Desenho animado", "Esboço a lápis", "Quadrinhos", "Contorno neon", "Silhueta", "Câmera térmica", "Holograma", "Raio-X", "Aquarela", "Pintura a óleo"], 1.2, ("amount", 90)),
     ];
 
     public static VideoEffectPreset? Find(string key) => All.FirstOrDefault(p => p.Key == key);

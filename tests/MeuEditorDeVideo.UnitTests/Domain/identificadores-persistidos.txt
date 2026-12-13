@@ -64,7 +64,9 @@ efeito color.whitebalance
 efeito edgeRefine
 efeito fx.audioviz
 efeito fx.blur
+efeito fx.colorisolate
 efeito fx.denoise
+efeito fx.duotone
 efeito fx.glow
 efeito fx.grayscale
 efeito fx.invert
@@ -75,15 +77,24 @@ efeito fx.posterize
 efeito fx.reframe360
 efeito fx.sepia
 efeito fx.sharpen
+efeito fx.softfocus
+efeito fx.tiltshift
 efeito fx.vignette
 efeito key.chroma
+efeito vfx.ambient
+efeito vfx.artistic
 efeito vfx.border
+efeito vfx.camera
+efeito vfx.cinema
+efeito vfx.compose
+efeito vfx.digital
 efeito vfx.distort
 efeito vfx.ending
 efeito vfx.flicker
 efeito vfx.glitch
 efeito vfx.grunge
 efeito vfx.light
+efeito vfx.lighting
 efeito vfx.magnify
 efeito vfx.opener
 efeito vfx.particles
@@ -312,8 +323,16 @@ parametro fx.audioviz height
 parametro fx.audioviz opacity
 parametro fx.audioviz style
 parametro fx.blur radius
+parametro fx.colorisolate amount
+parametro fx.colorisolate hue
+parametro fx.colorisolate range
+parametro fx.colorisolate softness
 parametro fx.denoise detail
 parametro fx.denoise strength
+parametro fx.duotone amount
+parametro fx.duotone contrast
+parametro fx.duotone light
+parametro fx.duotone shadow
 parametro fx.glow amount
 parametro fx.glow radius
 parametro fx.glow threshold
@@ -331,6 +350,13 @@ parametro fx.reframe360 roll
 parametro fx.reframe360 yaw
 parametro fx.sepia intensity
 parametro fx.sharpen amount
+parametro fx.softfocus amount
+parametro fx.softfocus radius
+parametro fx.tiltshift angle
+parametro fx.tiltshift blur
+parametro fx.tiltshift position
+parametro fx.tiltshift saturation
+parametro fx.tiltshift size
 parametro fx.vignette amount
 parametro fx.vignette size
 parametro key.chroma background
@@ -342,9 +368,39 @@ parametro key.chroma softness
 parametro key.chroma spill
 parametro key.chroma tolerance
 parametro key.chroma transparency
+parametro vfx.ambient amount
+parametro vfx.ambient opacity
+parametro vfx.ambient seed
+parametro vfx.ambient size
+parametro vfx.ambient speed
+parametro vfx.ambient style
+parametro vfx.ambient wind
+parametro vfx.artistic amount
+parametro vfx.artistic color
+parametro vfx.artistic size
+parametro vfx.artistic style
 parametro vfx.border color
 parametro vfx.border size
 parametro vfx.border style
+parametro vfx.camera amount
+parametro vfx.camera angle
+parametro vfx.camera seed
+parametro vfx.camera speed
+parametro vfx.camera style
+parametro vfx.camera x
+parametro vfx.camera y
+parametro vfx.cinema amount
+parametro vfx.cinema seed
+parametro vfx.cinema speed
+parametro vfx.cinema style
+parametro vfx.compose amount
+parametro vfx.compose color
+parametro vfx.compose size
+parametro vfx.compose style
+parametro vfx.digital amount
+parametro vfx.digital seed
+parametro vfx.digital speed
+parametro vfx.digital style
 parametro vfx.distort amount
 parametro vfx.distort speed
 parametro vfx.distort style
@@ -361,6 +417,12 @@ parametro vfx.grunge style
 parametro vfx.light amount
 parametro vfx.light speed
 parametro vfx.light style
+parametro vfx.lighting amount
+parametro vfx.lighting seed
+parametro vfx.lighting speed
+parametro vfx.lighting style
+parametro vfx.lighting x
+parametro vfx.lighting y
 parametro vfx.magnify amount
 parametro vfx.magnify style
 parametro vfx.magnify x

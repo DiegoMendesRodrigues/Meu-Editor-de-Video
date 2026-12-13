@@ -17,7 +17,7 @@ public readonly record struct EffectContext(double PixelScale, long Frame, doubl
 /// é alterada (pode estar em cache no decodificador). Efeitos são aplicados em ordem (RF088); falhas de recurso
 /// (ex.: LUT ausente) fazem o efeito ser ignorado, sem interromper a reprodução/exportação.
 /// </summary>
-public static class EffectProcessor
+public static partial class EffectProcessor
 {
     /// <returns>Imagem processada e se ela passou a ter transparência.</returns>
     public static (BgraImage Image, bool AlphaChanged) Apply(BgraImage source, IReadOnlyList<EffectInstance> effects, EffectContext ctx)
@@ -57,7 +57,14 @@ public static class EffectProcessor
                         Reframe360Aspects[Math.Clamp((int)Math.Round(Value(e, "aspect")), 0, Reframe360Aspects.Length - 1)]);
                     break;
                 case VideoDenoise: DenoiseFx(px, w, h, Value(e, "strength") / 100, Value(e, "detail") / 100, ctx.PixelScale); break;
-                case var t when VideoFx.Handles(t): px = VideoFx.Apply(px, w, h, e, ctx); break;
+                case Duotone: DuotoneFx(px, e); break;
+                case ColorIsolate: ColorIsolateFx(px, e); break;
+                case TiltShift: TiltShiftFx(px, w, h, e, ctx.PixelScale); break;
+                case SoftFocus: SoftFocusFx(px, w, h, Value(e, "amount") / 100, Value(e, "radius") * ctx.PixelScale); break;
+                case var t when VideoFx.Handles(t):
+                    px = VideoFx.Apply(px, w, h, e, ctx);
+                    alpha |= VideoFx.MakesTransparent(e);
+                    break;
                 case EdgeRefine:
                     px = EdgeRefiner.Apply(new BgraImage(w, h, px), Value(e, "choke") * ctx.PixelScale, Value(e, "feather") * ctx.PixelScale,
                         Value(e, "decontaminate") / 100).Pixels;
@@ -837,7 +844,7 @@ public static class EffectProcessor
         return a;
     }
 
-    private static void BoxHorizontal(byte[] src, byte[] dst, int w, int h, int r)
+    internal static void BoxHorizontal(byte[] src, byte[] dst, int w, int h, int r)
     {
         Parallel.For(0, h, y =>
         {
