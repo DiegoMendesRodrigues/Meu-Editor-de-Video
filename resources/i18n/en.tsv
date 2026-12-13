@@ -3979,3 +3979,23 @@ b8c7172a	Color palettes (one click)
 73054078	 (enhanced).png
 55908a53	Enhance image (upscale with AI)
 fb88d107	Ready · {0}
+d3b3a035	Adds an equalizer and reverb to the clip; move Beautification to adjust instantly.
+d47b5858	Adds noise reduction, an equalizer and a compressor to the clip; move Clarity and Richness to adjust instantly.
+f4978701	Adjust voice enhancement
+0375fbba	Adjust voice beautification
+f28b98e6	Enhance voice
+fe7d4183	Clarity
+929c7ace	Voice clarity
+4c2098ad	Gives the voice warmth, brightness and a short reverb, also in real time and editable.
+c07edc59	Beautification
+89d72792	Voice beautification
+f87bc998	Beautify voice
+e138ad62	Reduces noise and enhances the voice with real-time effects added to the clip's stack: no audio file is rewritten and everything stays editable in the Effects tab. The AI noise reduction above is applied once.
+c8aa47ed	Remove enhancement
+0450b370	Remove beautification
+2d74b0a4	Remove voice enhancement
+697b95a8	Remove voice beautification
+2bebd9c9	Richness
+fd953a1d	Voice richness
+5ca1e4f5	Voice enhanced with real-time effects. Move Clarity and Richness to adjust, or edit in the Effects tab.
+c244b640	Voice beautified with real-time effects. Move Beautification to adjust, or edit in the Effects tab.

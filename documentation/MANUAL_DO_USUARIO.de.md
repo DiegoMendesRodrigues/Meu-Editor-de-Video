@@ -552,6 +552,8 @@ Die Erkennung läuft auf dem Prozessor und dauert für ein 10-minütiges Video e
 
 - **Stimme mit KI isolieren**: trennt die Stimme von der Umgebung. Das Programm erstellt zwei neue Spuren, eine mit der Stimme und eine mit der Umgebung.
 - **Rauschen mit KI reduzieren**: verringert das Hintergrundrauschen mit der gewählten **Stärke der Rauschunterdrückung**. Nützlich für Aufnahmen mit Rauschen oder Brummen.
+- **Stimme verbessern**: fügt dem Effektstapel des Audioclips Rauschminderung, einen Equalizer (Bassabsenkung und Präsenz) und einen Kompressor hinzu, bereits abgestimmt. Die Regler **Klarheit** und **Fülle** (0 bis 100) passen die Effekte sofort während der Wiedergabe an. Es wird keine Audiodatei neu geschrieben, und die Effekte bleiben auf der Registerkarte **Effekte** bearbeitbar; **Verbesserung entfernen** nimmt alle auf einmal heraus.
+- **Stimme verschönern**: gibt der Stimme Wärme, Brillanz und einen kurzen Hall, ebenfalls in Echtzeit, mit dem Regler **Verschönerung** (0 bis 100) und der Schaltfläche **Verschönerung entfernen**. Die KI-Rauschminderung (GTCRN) bleibt ein Schritt, der den Abschnitt verarbeitet und einmal angewendet wird; Verbesserung und Verschönerung sind Echtzeiteffekte.
 
 Diese Vorgänge verwenden den Ton des Clips so, wie er in der Zeitleiste klingt. Die Option **Originalton stummschalten** verhindert, dass der alte Ton zusammen mit dem neuen zu hören ist.
 

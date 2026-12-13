@@ -4303,3 +4303,23 @@ b8c7172a	Farvepaletter (ét klik)
 73054078	 (forbedret).png
 55908a53	Forbedr billede (forstør med AI)
 fb88d107	Klar · {0}
+d3b3a035	Tilføjer equalizer og rumklang til klippet; flyt Forskønnelse for at justere med det samme.
+d47b5858	Tilføjer støjreduktion, equalizer og kompressor til klippet; flyt Klarhed og Fylde for at justere med det samme.
+f4978701	Juster stemmeforbedringen
+0375fbba	Juster stemmeforskønnelsen
+f28b98e6	Forbedr stemmen
+fe7d4183	Klarhed
+929c7ace	Stemmens klarhed
+4c2098ad	Giver stemmen varme, glans og en kort rumklang, også i realtid og redigerbar.
+c07edc59	Forskønnelse
+89d72792	Stemmeforskønnelse
+f87bc998	Forskøn stemmen
+e138ad62	Reducerer støj og fremhæver stemmen med realtidseffekter, der føjes til klippets stak: ingen lydfil omskrives, og alt kan stadig redigeres under fanen Effekter. AI-støjreduktionen ovenfor anvendes én gang.
+c8aa47ed	Fjern forbedring
+0450b370	Fjern forskønnelse
+2d74b0a4	Fjern stemmeforbedringen
+697b95a8	Fjern stemmeforskønnelsen
+2bebd9c9	Fylde
+fd953a1d	Stemmens fylde
+5ca1e4f5	Stemmen er forbedret med realtidseffekter. Flyt Klarhed og Fylde for at justere, eller rediger under fanen Effekter.
+c244b640	Stemmen er forskønnet med realtidseffekter. Flyt Forskønnelse for at justere, eller rediger under fanen Effekter.

@@ -3758,3 +3758,23 @@ b8c7172a	Paletas de color (un clic)
 73054078	 (mejorada).png
 55908a53	Mejorar imagen (ampliar con IA)
 fb88d107	Listo · {0}
+d3b3a035	Añade un ecualizador y reverberación al clip; mueva Embellecimiento para ajustar al instante.
+d47b5858	Añade reducción de ruido, un ecualizador y un compresor al clip; mueva Claridad y Riqueza para ajustar al instante.
+f4978701	Ajustar la mejora de la voz
+0375fbba	Ajustar el embellecimiento de la voz
+f28b98e6	Mejorar la voz
+fe7d4183	Claridad
+929c7ace	Claridad de la voz
+4c2098ad	Da calidez, brillo y una reverberación corta a la voz, también en tiempo real y editable.
+c07edc59	Embellecimiento
+89d72792	Embellecimiento de la voz
+f87bc998	Embellecer la voz
+e138ad62	Reduce el ruido y realza la voz con efectos en tiempo real, añadidos a la pila del clip: no se reescribe ningún archivo de audio y todo sigue siendo editable en la pestaña Efectos. La reducción de ruido por IA, arriba, se aplica una vez.
+c8aa47ed	Quitar la mejora
+0450b370	Quitar el embellecimiento
+2d74b0a4	Quitar la mejora de la voz
+697b95a8	Quitar el embellecimiento de la voz
+2bebd9c9	Riqueza
+fd953a1d	Riqueza de la voz
+5ca1e4f5	Voz mejorada con efectos en tiempo real. Mueva Claridad y Riqueza para ajustar, o edite en la pestaña Efectos.
+c244b640	Voz embellecida con efectos en tiempo real. Mueva Embellecimiento para ajustar, o edite en la pestaña Efectos.

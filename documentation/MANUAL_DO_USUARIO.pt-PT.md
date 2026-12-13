@@ -552,6 +552,8 @@ O reconhecimento é executado no processador, e leva cerca de 4 minutos para um 
 
 - **Isolar voz com IA**: separa a voz do ambiente. O programa cria duas faixas novas, uma com a voz e outra com o ambiente.
 - **Reduzir ruído com IA**: diminui o ruído de fundo, com a **Intensidade da redução de ruído** escolhida. Útil para gravações com chiado ou zumbido.
+- **Aprimorar voz**: acrescenta à pilha do clipe de áudio redução de ruído, equalizador (corte de graves e presença) e compressor, já calibrados. Os controlos **Clareza** e **Riqueza** (0 a 100) ajustam os efeitos na hora, durante a reprodução. Nenhum ficheiro de áudio é reescrito, e os efeitos continuam editáveis no separador **Efeitos**; **Remover aprimoramento** tira todos de uma vez.
+- **Embelezar voz**: dá calor, brilho e uma reverberação curta à voz, também em tempo real, com o controlo **Embelezamento** (0 a 100) e o botão **Remover embelezamento**. A redução de ruído por IA (GTCRN) continua a ser um passo que processa o trecho e se aplica uma vez; o aprimoramento e o embelezamento são efeitos em tempo real.
 
 Essas operações são feitas com o áudio do clipe, do jeito que ele soa na linha temporal. A marcação **Silenciar o áudio original** evita ouvir o som antigo junto com o novo.
 

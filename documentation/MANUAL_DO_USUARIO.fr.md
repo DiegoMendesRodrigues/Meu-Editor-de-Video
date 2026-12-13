@@ -552,6 +552,8 @@ La reconnaissance s'exécute sur le processeur et prend environ 4 minutes pour u
 
 - **Isoler la voix par IA** : sépare la voix de l'ambiance. Le programme crée deux nouvelles pistes, l'une avec la voix et l'autre avec l'ambiance.
 - **Réduire le bruit par IA** : diminue le bruit de fond, avec l'**Intensité de la réduction du bruit** choisie. Utile pour les enregistrements avec souffle ou bourdonnement.
+- **Améliorer la voix** : ajoute à la pile du clip audio une réduction de bruit, un égaliseur (coupure des graves et présence) et un compresseur, déjà calibrés. Les commandes **Clarté** et **Richesse** (0 à 100) règlent les effets instantanément, pendant la lecture. Aucun fichier audio n'est réécrit, et les effets restent modifiables dans l'onglet **Effets** ; **Retirer l'amélioration** les supprime tous d'un coup.
+- **Embellir la voix** : donne à la voix de la chaleur, de la brillance et une courte réverbération, également en temps réel, avec la commande **Embellissement** (0 à 100) et le bouton **Retirer l'embellissement**. La réduction de bruit par IA (GTCRN) reste une étape qui traite le passage et s'applique une seule fois ; l'amélioration et l'embellissement sont des effets en temps réel.
 
 Ces opérations utilisent l'audio du clip tel qu'il sonne dans la timeline. L'option **Couper l'audio d'origine** évite d'entendre l'ancien son en même temps que le nouveau.
 

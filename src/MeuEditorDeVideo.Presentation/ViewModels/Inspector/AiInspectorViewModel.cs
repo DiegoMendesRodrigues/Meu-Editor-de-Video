@@ -146,7 +146,8 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     public partial bool IsImage { get; set; }
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(GenerateSubtitlesCommand), nameof(IsolateVoiceCommand), nameof(DenoiseCommand), nameof(RemoveSilenceCommand))]
+    [NotifyCanExecuteChangedFor(nameof(GenerateSubtitlesCommand), nameof(IsolateVoiceCommand), nameof(DenoiseCommand), nameof(RemoveSilenceCommand),
+        nameof(EnhanceVoiceCommand), nameof(BeautifyVoiceCommand), nameof(RemoveVoiceEnhanceCommand), nameof(RemoveVoiceBeautyCommand))]
     public partial bool HasAudio { get; set; }
 
     [ObservableProperty]
@@ -324,7 +325,8 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     [NotifyCanExecuteChangedFor(nameof(RemoveBackgroundCommand), nameof(PrecomputeMattesCommand), nameof(TrackPersonCommand),
         nameof(GenerateSubtitlesCommand), nameof(IsolateVoiceCommand), nameof(DenoiseCommand), nameof(RemoveSilenceCommand),
         nameof(DetectScenesCommand), nameof(EnhanceImageCommand), nameof(UpscaleVideoCommand), nameof(InstallUpscaleModelCommand), nameof(CancelCommand), nameof(ReframeProjectCommand),
-        nameof(TextToSpeechCommand), nameof(AnalyzeMediaCommand), nameof(MatchColorCommand), nameof(AutoColorCommand), nameof(ApplyColorPaletteCommand), nameof(InstallEnhancerModelCommand))]
+        nameof(TextToSpeechCommand), nameof(AnalyzeMediaCommand), nameof(MatchColorCommand), nameof(AutoColorCommand), nameof(ApplyColorPaletteCommand), nameof(InstallEnhancerModelCommand),
+        nameof(EnhanceVoiceCommand), nameof(BeautifyVoiceCommand), nameof(RemoveVoiceEnhanceCommand), nameof(RemoveVoiceBeautyCommand))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty]
@@ -381,6 +383,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             IsVideo = visualAsset?.Kind == MediaKind.Video;
             IsImage = visualAsset?.Kind == MediaKind.Image;
             HasAudio = audio is not null;
+            SyncVoiceControls(audio?.Clip);
             RefreshUpscale(visualAsset);
 
             var effect = visual is { } v ? v.Clip.Effects.FirstOrDefault(e => e.Type == EffectCatalog.AiBackground) : null;
@@ -593,6 +596,124 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             });
             Status = $"{clips.Count} legendas geradas. Revise o texto em Ferramentas › Editor de legendas.";
         });
+    }
+
+    // ---------------------------------------------------------------- aprimorar e embelezar a voz (efeitos em tempo real)
+
+    /// <summary>Clareza da voz (0 a 100): redução de ruído, corte de graves e presença.</summary>
+    [ObservableProperty]
+    public partial double VoiceClarity { get; set; } = VoiceEnhancement.DefaultClarity;
+
+    /// <summary>Riqueza da voz (0 a 100): corpo nos graves e brilho nos agudos.</summary>
+    [ObservableProperty]
+    public partial double VoiceRichness { get; set; } = VoiceEnhancement.DefaultRichness;
+
+    /// <summary>Embelezamento da voz (0 a 100): calor, brilho e uma reverberação curta.</summary>
+    [ObservableProperty]
+    public partial double VoiceBeauty { get; set; } = VoiceEnhancement.DefaultBeauty;
+
+    /// <summary>Os efeitos do "Aprimorar voz" estão na pilha do clipe de áudio selecionado.</summary>
+    [ObservableProperty]
+    public partial bool VoiceEnhanceApplied { get; set; }
+
+    /// <summary>Os efeitos do "Embelezar voz" estão na pilha do clipe de áudio selecionado.</summary>
+    [ObservableProperty]
+    public partial bool VoiceBeautyApplied { get; set; }
+
+    public string VoiceClarityDisplay => VoiceClarity.ToString("0", Pt);
+    public string VoiceRichnessDisplay => VoiceRichness.ToString("0", Pt);
+    public string VoiceBeautyDisplay => VoiceBeauty.ToString("0", Pt);
+
+    partial void OnVoiceClarityChanged(double value)
+    {
+        OnPropertyChanged(nameof(VoiceClarityDisplay));
+        LiveUpdateVoice(enhance: true);
+    }
+
+    partial void OnVoiceRichnessChanged(double value)
+    {
+        OnPropertyChanged(nameof(VoiceRichnessDisplay));
+        LiveUpdateVoice(enhance: true);
+    }
+
+    partial void OnVoiceBeautyChanged(double value)
+    {
+        OnPropertyChanged(nameof(VoiceBeautyDisplay));
+        LiveUpdateVoice(enhance: false);
+    }
+
+    private bool CanChangeVoiceEffects() => !IsBusy && HasAudio;
+
+    /// <summary>Aplica uma alteração de efeitos aos clipes de áudio selecionados numa edição só; arrastar um controle junta os passos no histórico.</summary>
+    private void ChangeVoiceEffects(Func<Clip, Clip> change, string description, string? mergeKey)
+    {
+        var clips = AudioClips();
+        if (clips.Count == 0) return;
+        var commands = clips.Select(c => (IEditCommand)new UpdateClipCommand(Timeline.SequenceId, c.Id, change, description,
+            mergeKey is null ? null : mergeKey + c.Id)).ToList();
+        Timeline.Execute(commands.Count == 1 ? commands[0] : new CompositeCommand(description, commands));
+    }
+
+    /// <summary>Move um controle: com o conjunto já na pilha, os efeitos acompanham em tempo real (mesma etapa no histórico).</summary>
+    private void LiveUpdateVoice(bool enhance)
+    {
+        if (_updating || IsBusy) return;
+        if (enhance && VoiceEnhanceApplied)
+        {
+            double clarity = VoiceClarity, richness = VoiceRichness;
+            ChangeVoiceEffects(c => VoiceEnhancement.HasEnhance(c) ? VoiceEnhancement.WithEnhance(c, clarity, richness) : c,
+                "Ajustar o aprimoramento da voz", "voz-aprimorar:");
+        }
+        else if (!enhance && VoiceBeautyApplied)
+        {
+            double beauty = VoiceBeauty;
+            ChangeVoiceEffects(c => VoiceEnhancement.HasBeauty(c) ? VoiceEnhancement.WithBeauty(c, beauty) : c,
+                "Ajustar o embelezamento da voz", "voz-embelezar:");
+        }
+    }
+
+    /// <summary>
+    /// Aprimorar voz: acrescenta à pilha do clipe redução de ruído, equalizador (corte de graves e presença) e compressor, já
+    /// calibrados pela clareza e pela riqueza. Nada é reescrito no arquivo de áudio: os efeitos rodam em tempo real e continuam
+    /// editáveis na aba Efeitos. A redução de ruído por IA (GTCRN) é o botão "Reduzir ruído", que se aplica uma vez.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanChangeVoiceEffects))]
+    private void EnhanceVoice()
+    {
+        double clarity = VoiceClarity, richness = VoiceRichness;
+        ChangeVoiceEffects(c => VoiceEnhancement.WithEnhance(c, clarity, richness), "Aprimorar voz", null);
+        Status = "Voz aprimorada com efeitos em tempo real. Mova Clareza e Riqueza para ajustar ou edite na aba Efeitos.";
+    }
+
+    /// <summary>Embelezar voz: calor, brilho e uma reverberação curta, em tempo real e editáveis, no nível escolhido.</summary>
+    [RelayCommand(CanExecute = nameof(CanChangeVoiceEffects))]
+    private void BeautifyVoice()
+    {
+        var beauty = VoiceBeauty;
+        ChangeVoiceEffects(c => VoiceEnhancement.WithBeauty(c, beauty), "Embelezar voz", null);
+        Status = "Voz embelezada com efeitos em tempo real. Mova Embelezamento para ajustar ou edite na aba Efeitos.";
+    }
+
+    [RelayCommand(CanExecute = nameof(CanChangeVoiceEffects))]
+    private void RemoveVoiceEnhance() =>
+        ChangeVoiceEffects(c => VoiceEnhancement.Remove(c, VoiceEnhancement.EnhanceTag), "Remover o aprimoramento da voz", null);
+
+    [RelayCommand(CanExecute = nameof(CanChangeVoiceEffects))]
+    private void RemoveVoiceBeauty() =>
+        ChangeVoiceEffects(c => VoiceEnhancement.Remove(c, VoiceEnhancement.BeautyTag), "Remover o embelezamento da voz", null);
+
+    /// <summary>Lê da pilha do clipe de áudio os conjuntos aplicados e põe os controles nos mesmos valores (sem mexer nos efeitos).</summary>
+    private void SyncVoiceControls(Clip? audio)
+    {
+        VoiceEnhanceApplied = audio is not null && VoiceEnhancement.HasEnhance(audio);
+        VoiceBeautyApplied = audio is not null && VoiceEnhancement.HasBeauty(audio);
+        if (audio is null) return;
+        if (VoiceEnhancement.ReadEnhance(audio) is { } e)
+        {
+            if (Math.Abs(VoiceClarity - e.Clarity) >= 1) VoiceClarity = e.Clarity;
+            if (Math.Abs(VoiceRichness - e.Richness) >= 1) VoiceRichness = e.Richness;
+        }
+        if (VoiceEnhancement.ReadBeauty(audio) is { } b && Math.Abs(VoiceBeauty - b) >= 1) VoiceBeauty = b;
     }
 
     // ---------------------------------------------------------------- voz (RF127, RF159, RF160)

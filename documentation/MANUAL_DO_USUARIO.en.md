@@ -552,6 +552,8 @@ Recognition runs on the processor and takes about 4 minutes for a 10-minute vide
 
 - **Isolate voice with AI**: separates the voice from the ambience. The program creates two new tracks, one with the voice and another with the ambience.
 - **Reduce noise with AI**: reduces background noise, with the chosen **Noise reduction intensity**. Useful for recordings with hiss or hum.
+- **Enhance voice**: adds noise reduction, an equalizer (bass cut and presence) and a compressor, already calibrated, to the audio clip's stack. The **Clarity** and **Richness** controls (0 to 100) adjust the effects instantly, during playback. No audio file is rewritten, and the effects stay editable in the **Effects** tab; **Remove enhancement** takes them all off at once.
+- **Beautify voice**: gives the voice warmth, brightness and a short reverb, also in real time, with the **Beautification** control (0 to 100) and the **Remove beautification** button. The AI noise reduction (GTCRN) is still a step that processes the section and is applied once; enhancement and beautification are real-time effects.
 
 These operations use the clip's audio as it sounds on the timeline. The **Mute the original audio** option avoids hearing the old sound together with the new one.
 

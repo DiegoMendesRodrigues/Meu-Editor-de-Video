@@ -188,6 +188,39 @@
                     <Button Content="Reduzir ruído" Command="{Binding DenoiseCommand}" Classes="ai-button"
                             AutomationProperties.Name="Reduzir ruído com IA" />
 
+                    <Border Classes="ins-secao"><TextBlock Text="Aprimorar voz" Classes="ins-section" /></Border>
+                    <TextBlock Text="Reduz o ruído e realça a voz com efeitos em tempo real, acrescentados à pilha do clipe: nenhum arquivo de áudio é reescrito e tudo continua editável na aba Efeitos. A redução de ruído por IA, acima, é aplicada uma vez."
+                               Classes="ai-status" />
+                    <DockPanel Margin="0,0,0,4">
+                        <TextBlock Text="Clareza" Classes="ins-label" Width="92" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding VoiceClarityDisplay}" Width="40" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Med.Text}" />
+                        <Slider Minimum="0" Maximum="100" Value="{Binding VoiceClarity}" AutomationProperties.Name="Clareza da voz" />
+                    </DockPanel>
+                    <DockPanel Margin="0,0,0,4">
+                        <TextBlock Text="Riqueza" Classes="ins-label" Width="92" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding VoiceRichnessDisplay}" Width="40" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Med.Text}" />
+                        <Slider Minimum="0" Maximum="100" Value="{Binding VoiceRichness}" AutomationProperties.Name="Riqueza da voz" />
+                    </DockPanel>
+                    <Button Content="Aprimorar voz" Command="{Binding EnhanceVoiceCommand}" Classes="ai-button"
+                            AutomationProperties.Name="Aprimorar voz"
+                            ToolTip.Tip="Acrescenta redução de ruído, equalizador e compressor ao clipe; mova Clareza e Riqueza para ajustar na hora." />
+                    <Button Content="Remover aprimoramento" Command="{Binding RemoveVoiceEnhanceCommand}" Classes="ai-button"
+                            IsVisible="{Binding VoiceEnhanceApplied}" AutomationProperties.Name="Remover o aprimoramento da voz" />
+
+                    <Border Classes="ins-secao"><TextBlock Text="Embelezar voz" Classes="ins-section" /></Border>
+                    <TextBlock Text="Dá calor, brilho e uma reverberação curta à voz, também em tempo real e editável."
+                               Classes="ai-status" />
+                    <DockPanel Margin="0,0,0,4">
+                        <TextBlock Text="Embelezamento" Classes="ins-label" Width="92" />
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding VoiceBeautyDisplay}" Width="40" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Med.Text}" />
+                        <Slider Minimum="0" Maximum="100" Value="{Binding VoiceBeauty}" AutomationProperties.Name="Embelezamento da voz" />
+                    </DockPanel>
+                    <Button Content="Embelezar voz" Command="{Binding BeautifyVoiceCommand}" Classes="ai-button"
+                            AutomationProperties.Name="Embelezar voz"
+                            ToolTip.Tip="Acrescenta equalizador e reverberação ao clipe; mova Embelezamento para ajustar na hora." />
+                    <Button Content="Remover embelezamento" Command="{Binding RemoveVoiceBeautyCommand}" Classes="ai-button"
+                            IsVisible="{Binding VoiceBeautyApplied}" AutomationProperties.Name="Remover o embelezamento da voz" />
+
                     <Border Classes="ins-secao"><TextBlock Text="Silêncios" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding VadStatus}" Classes="ai-status" />
                     <DockPanel Margin="0,0,0,4">

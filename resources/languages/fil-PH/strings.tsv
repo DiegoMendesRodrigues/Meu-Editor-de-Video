@@ -4300,3 +4300,23 @@ b8c7172a	Mga paleta ng kulay (isang click)
 73054078	 (pinahusay).png
 55908a53	Pagandahin ang larawan (palakihin gamit ang AI)
 fb88d107	Handa · {0}
+d3b3a035	Nagdaragdag ng equalizer at reverb sa clip; igalaw ang Pagpapaganda para agad mag-adjust.
+d47b5858	Nagdaragdag ng noise reduction, equalizer at compressor sa clip; igalaw ang Linaw at Lalim para agad mag-adjust.
+f4978701	I-adjust ang pagpapahusay ng boses
+0375fbba	I-adjust ang pagpapaganda ng boses
+f28b98e6	Pahusayin ang boses
+fe7d4183	Linaw
+929c7ace	Linaw ng boses
+4c2098ad	Binibigyan ang boses ng init, ningning at maikling reverb, real-time din at puwedeng i-edit.
+c07edc59	Pagpapaganda
+89d72792	Pagpapaganda ng boses
+f87bc998	Pagandahin ang boses
+e138ad62	Binabawasan ang ingay at pinapahusay ang boses gamit ang mga real-time na epekto na idinaragdag sa stack ng clip: walang audio file na muling isinusulat at nananatiling puwedeng i-edit ang lahat sa tab na Mga Epekto. Ang AI na pagbabawas ng ingay sa itaas ay isang beses lang inilalapat.
+c8aa47ed	Alisin ang pagpapahusay
+0450b370	Alisin ang pagpapaganda
+2d74b0a4	Alisin ang pagpapahusay ng boses
+697b95a8	Alisin ang pagpapaganda ng boses
+2bebd9c9	Lalim
+fd953a1d	Lalim ng boses
+5ca1e4f5	Napahusay ang boses gamit ang mga real-time na epekto. Igalaw ang Linaw at Lalim para mag-adjust, o mag-edit sa tab na Mga Epekto.
+c244b640	Napaganda ang boses gamit ang mga real-time na epekto. Igalaw ang Pagpapaganda para mag-adjust, o mag-edit sa tab na Mga Epekto.
