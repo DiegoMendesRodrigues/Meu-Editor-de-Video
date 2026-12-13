@@ -99,10 +99,13 @@ Step by step, silent installation, uninstalling and the development environment 
 - **Auto reframe** to 9:16, 1:1, 4:5 or 16:9, following the face, the body or the center of the frame.
 - Effects with thumbnails: blur, sharpen, vignette, grain, **chroma key**, **edge refine**, **360° reframe**, **lens
   correction**, **video denoise**, **audio visualizer** and more; before/after comparison on the monitor.
-- Color: **presets**, color adjustments, white balance, **curves**, **color wheels**, **3D LUTs (.cube)**, **HSL** per
+- Color: **automatic color correction**, **one-click color palettes**, **presets**, color adjustments, white balance, **curves**, **color wheels**, **3D LUTs (.cube)**, **HSL** per
   color range, **HDR** and **color match** between clips.
 - **Masks** (rectangle, ellipse, freehand, with shape keyframes), effect-only masks, **motion tracking** and
   **stabilization**.
+- **Smart masks** (local AI, SAM 2.1): the **Smart brush** draws an object's mask with a few clicks, **Track object**
+  makes it follow the object through the video (it stops by itself at a scene cut and shows an estimated time), and
+  **Use the object** blurs the background, turns it black and white, isolates the object or limits color and effects to it.
 - Graphic elements (shapes and SVG), **text** with templates (title, lower third, rolling credits), custom fonts,
   in and out animations and saved titles.
 - **Transitions** between clips.
@@ -113,6 +116,9 @@ Step by step, silent installation, uninstalling and the development environment 
 - Volume keyframes, fades, **loudness normalization** (EBU R128), **silence removal**, **beat markers** and **cut
   videos to the beat**, **sync by audio** and **auto ducking** of music under speech.
 - Effects: equalizer, compressor, noise reduction, echo, reverb, telephone/radio, distortion and **voice changer**.
+- **Enhance voice** and **Beautify voice** as real-time effects (the original audio is never rewritten), four ready-made
+  **scenarios** (outdoor vlog, group interview, indoor voice-over, voice with background music) calibrated by measuring the
+  clip's audio, optional AI noise reduction and **voice and music separation**.
 
 ### Artificial intelligence (local)
 
@@ -121,6 +127,10 @@ Step by step, silent installation, uninstalling and the development environment 
 - **Generate subtitles** from speech (Whisper), **voice isolation** and **noise reduction** (GTCRN), **remove
   non-speech parts** (Silero VAD), **scene detection** (TransNetV2), 2× **image enhancement** (Swin2SR) and face
   **retouching** with beauty, makeup and face blur (MediaPipe Face Mesh V2).
+- **Automatic color correction** and **one-click color palettes** (no model needed), **image enhancement** also with
+  Real-ESRGAN and APISR (4×) and **video upscaling (4×)**, with the model recommended for your graphics card and memory
+  and an estimated time.
+- **Smart masks** (SAM 2.1 Tiny): object selection with a brush and tracking of the object through the video.
 - **Virtual assistant** (Help › Virtual assistant, Shift+F1): answers questions about the program and video editing
   from the manual, in the interface language. With the optional **Phi-4-mini** model installed, it writes the answer
   in natural language and cites the manual section; without it, it shows the sections found.
@@ -158,7 +168,7 @@ Step by step, silent installation, uninstalling and the development environment 
 | Video and audio | FFmpeg 9 (shared build) via FFmpeg.AutoGen 9 (decoding, encoding and muxing); the `ffmpeg` tool records the screen (gdigrab and DirectShow on Windows, x11grab on Linux) |
 | Audio playback | SDL3 (Linux) and NAudio 2.2 (WASAPI, Windows), master clock of the preview |
 | Image and vision | OpenCvSharp 4.13 (tracking and stabilization), SkiaSharp 4 and HarfBuzz (text and shapes), Svg.Skia 5.2 (SVG), custom CPU compositor (2.5D) |
-| AI | ONNX Runtime 1.24 with DirectML (Windows GPU) or CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR; Whisper.net 1.9 (subtitles) |
+| AI | ONNX Runtime 1.24 with DirectML (Windows GPU) or CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR, Real-ESRGAN, APISR, SAM 2.1 Tiny; Whisper.net 1.9 (subtitles) |
 | Virtual assistant | Knowledge base of the six manuals with local BM25 search; ONNX Runtime GenAI 0.14 (DirectML on Windows, CPU elsewhere) with Phi-4-mini-instruct int4 |
 | Project format | `.med` (ZIP with `manifest.json` and `project.json`, versioned with migrations), time in *flicks* (`long`) |
 | Languages | Translation of the visual tree at load time (`Translator`, one `.tsv` file per language) |

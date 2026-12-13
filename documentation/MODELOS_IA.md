@@ -28,7 +28,9 @@ Todos os recursos de inteligência artificial rodam **somente no computador do u
 | Reduzir ruído (com intensidade) | RF160 | `SpeechEnhancement` | GTCRN |
 | Remover trechos sem fala | RF165 | `VoiceActivity` | Silero VAD 5 |
 | Detectar cenas → marcadores (e dividir o clipe) | RF161 | `SceneDetection` | TransNetV2; sem modelo, comparação de histogramas |
-| Melhorar imagem (ampliar fotos 2×) | RF164 | `ImageEnhancement` | Swin2SR leve 2× |
+| Melhorar imagem (ampliar fotos 2× ou 4×) | RF164 | `ImageEnhancement` | Swin2SR leve 2×; também Real-ESRGAN e APISR (4×) |
+| Ampliar vídeo (4×, aba IA Local) | — | `VideoUpscaling` | Real-ESRGAN rápido ou completo, APISR (recomendado conforme placa de vídeo e memória) |
+| Pincel inteligente e acompanhar o objeto no vídeo (Composição › Máscaras) | — | `InteractiveSegmentation` | SAM 2.1 Tiny (5 grafos ONNX, exportação da comunidade) |
 | Retocar: beleza e maquiagem (aba Vídeo) | — | `FaceLandmarks` | Face Mesh V2 (MediaPipe, 478 pontos) |
 | Assistente virtual: respostas em linguagem natural (Ajuda › Assistente virtual); sem o modelo, mostra as seções do manual | — | `HelpAssistant` | Phi-4-mini-instruct ONNX int4 (DirectML no Windows; versão CPU no Linux) |
 
@@ -140,6 +142,10 @@ O teste `Catalogo_do_repositorio_e_valido_e_tem_licencas` valida o catálogo. O 
 | Silero VAD 5 | 2,2 MB | — |
 | TransNetV2 | 29,8 MB | — |
 | Swin2SR leve 2× | 7,7 MB | — |
+| Real-ESRGAN rápido 4× (geral) | 2,3 MB | — |
+| Real-ESRGAN completo 4× | 64 MB | — |
+| APISR 4× (anime e animação) | 6,2 MB | — |
+| SAM 2.1 Tiny (6 arquivos: codificador, decodificador, atenção e codificador de memória, `pointer_tpos` e `constants.json`) | 181 MB | — |
 | Face Mesh V2 | 4,7 MB | — |
 | Phi-4-mini-instruct (10 arquivos: `model.onnx`, `model.onnx.data`, tokenizador e configuração) | 3,2 GB | — |
 
@@ -158,6 +164,10 @@ O teste `Catalogo_do_repositorio_e_valido_e_tem_licencas` valida o catálogo. O 
 | `silero_vad.onnx` | github.com/snakers4/silero-vad | MIT |
 | `transnetv2.onnx` | github.com/elya5/transnetv2 (TransNetV2 de Tomáš Souček) | MIT |
 | `swin2sr-x2.onnx` | huggingface.co/Xenova/swin2SR-lightweight-x2-64 | Apache-2.0 |
+| `RealESR_Gx4_fp16.onnx` | huggingface.co/FuryTMP/RealESR_Gx4_fp16 (Real-ESRGAN general-x4v3) | BSD-3-Clause |
+| `real_esrgan_x4.onnx` | huggingface.co/SceneWorks/real-esrgan-onnx (Real-ESRGAN x4plus) | BSD-3-Clause |
+| `model.onnx` (APISR) | huggingface.co/Xenova/4x_APISR_GRL_GAN_generator-onnx | GPL-3.0 |
+| `vision_encoder.onnx` e demais grafos do SAM 2.1 Tiny | huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx (SAM 2.1 da Meta) | Apache-2.0 |
 | `face_landmarks.onnx` | huggingface.co/fernandotonon/QtMeshEditor-facemesh-onnx (MediaPipe Face Mesh V2 do Google) | Apache-2.0 |
 
 O Phi-4-mini (vários arquivos, `extraFiles` no catálogo) não é gerado por `Build-ModelPackages.ps1`: instale-o pelo

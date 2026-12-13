@@ -126,6 +126,9 @@ licença em `resources\ai-models\licencas\`. Detalhes e uso em [MODELOS_IA.md](M
 | TransNetV2 | Tomáš Souček (ONNX: elya5/transnetv2) | MIT | Detecção de cenas |
 | Swin2SR leve 2× | mv-lab/swin2sr (ONNX: Xenova/swin2SR-lightweight-x2-64) | Apache-2.0 | Melhoria de imagem |
 | Face Mesh V2 | Google MediaPipe (ONNX: fernandotonon/QtMeshEditor-facemesh-onnx) | Apache-2.0 | Retocar: beleza e maquiagem |
+| Real-ESRGAN general-x4v3 e x4plus (4×) | xinntao/Real-ESRGAN (ONNX: FuryTMP/RealESR_Gx4_fp16 e SceneWorks/real-esrgan-onnx) | BSD-3-Clause | Melhoria de imagem e ampliação de vídeo (4×) |
+| APISR GRL (4×, anime e animação) | Kiteretsu77/APISR (ONNX: Xenova/4x_APISR_GRL_GAN_generator-onnx) | GPL-3.0 | Melhoria de imagem e ampliação de vídeo (4×) |
+| SAM 2.1 Tiny (5 grafos ONNX, 181 MB) | Meta AI (exportação da comunidade: square-zero-labs/sam2.1-tiny-video-onnx, revisão fixada) | Apache-2.0 | Pincel inteligente e acompanhamento do objeto no vídeo |
 | Phi-4-mini-instruct (ONNX int4 para DirectML, 3,2 GB) | Microsoft (microsoft/Phi-4-mini-instruct-onnx) | MIT | Assistente virtual: respostas em linguagem natural |
 
 ## Ferramentas de compilação do instalador (não fazem parte do aplicativo)

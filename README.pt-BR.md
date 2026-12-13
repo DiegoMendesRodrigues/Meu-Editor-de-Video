@@ -100,10 +100,13 @@ estão em [Observações por sistema](#observações-por-sistema).
 - Efeitos com miniaturas: desfoque, nitidez, vinheta, granulado, **chroma key**, **refinar bordas**, **reenquadrar
   360°**, **correção de lente**, **redução de ruído de vídeo**, **visualizador de áudio** e outros; comparação
   antes/depois no monitor.
-- Cor: **predefinições**, ajustes de cor, balanço de branco, **curvas**, **rodas de cor**, **LUT 3D (.cube)**, **HSL**
+- Cor: **correção automática de cor**, **paletas de cor de um clique**, **predefinições**, ajustes de cor, balanço de branco, **curvas**, **rodas de cor**, **LUT 3D (.cube)**, **HSL**
   por faixa de cor, **HDR** e **combinar cor** entre clipes.
 - **Máscaras** (retângulo, elipse, livre, com forma-chave), máscaras só para efeitos, **rastreamento de movimento** e
   **estabilização**.
+- **Máscaras inteligentes** (IA local, SAM 2.1): o **Pincel inteligente** desenha a máscara de um objeto com alguns
+  cliques, **Acompanhar objeto** faz a máscara seguir o objeto no vídeo (para sozinho num corte de cena e mostra o tempo
+  estimado) e **Usar o objeto** desfoca o fundo, deixa o fundo em preto e branco, isola o objeto ou limita cor e efeitos a ele.
 - Elementos gráficos (formas e SVG), **textos** com modelos (título, tarja, créditos rolantes), fontes próprias,
   animações de entrada e saída e títulos salvos.
 - **Transições** entre clipes.
@@ -114,6 +117,9 @@ estão em [Observações por sistema](#observações-por-sistema).
 - Keyframes de volume, fades, **normalização de loudness** (EBU R128), **remover silêncios**, **marcar batidas** e
   **cortar vídeos nas batidas**, **sincronizar pelo áudio** e **atenuação automática** da música sob a fala.
 - Efeitos: equalizador, compressor, redução de ruído, eco, reverberação, telefone/rádio, distorção e **mudar a voz**.
+- **Aprimorar voz** e **Embelezar voz** como efeitos em tempo real (o áudio original nunca é reescrito), quatro
+  **cenários** prontos (vlog externo, entrevista em grupo, locução em ambiente interno, voz com música de fundo)
+  calibrados pela medição do áudio do clipe, redução de ruído por IA opcional e **separação de voz e música**.
 
 ### Inteligência artificial (local)
 
@@ -122,6 +128,10 @@ estão em [Observações por sistema](#observações-por-sistema).
 - **Gerar legendas** a partir da fala (Whisper), **isolar voz** e **reduzir ruído** (GTCRN), **remover trechos sem
   fala** (Silero VAD), **detectar cenas** (TransNetV2), **melhorar imagem** 2× (Swin2SR) e **retocar** rostos com
   beleza, maquiagem e desfoque (MediaPipe Face Mesh V2).
+- **Correção automática de cor** e **paletas de cor de um clique** (sem modelo), **melhoria de imagem** também com
+  Real-ESRGAN e APISR (4×) e **ampliação de vídeo (4×)**, com o modelo recomendado para a sua placa de vídeo e memória e
+  tempo estimado.
+- **Máscaras inteligentes** (SAM 2.1 Tiny): seleção de objetos com um pincel e acompanhamento do objeto no vídeo.
 - **Assistente virtual** (Ajuda › Assistente virtual, Shift+F1): responde dúvidas sobre o programa e a edição de vídeo
   a partir do manual, no idioma da interface. Com o modelo opcional **Phi-4-mini** instalado, escreve a resposta em
   linguagem natural e cita a seção do manual; sem ele, mostra as seções encontradas.
@@ -160,7 +170,7 @@ estão em [Observações por sistema](#observações-por-sistema).
 | Vídeo e áudio | FFmpeg 9 (build compartilhado) via FFmpeg.AutoGen 9 (decodificação, codificação e mux); a ferramenta `ffmpeg` grava a tela (gdigrab e DirectShow no Windows, x11grab no Linux) |
 | Reprodução de áudio | SDL3 (Linux) e NAudio 2.2 (WASAPI, Windows), relógio mestre da pré-visualização |
 | Imagem e visão | OpenCvSharp 4.13 (rastreamento e estabilização), SkiaSharp 4 e HarfBuzz (texto e formas), Svg.Skia 5.2 (SVG), compositor próprio em CPU (2.5D) |
-| IA | ONNX Runtime 1.24 com DirectML (GPU no Windows) ou CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR; Whisper.net 1.9 (legendas) |
+| IA | ONNX Runtime 1.24 com DirectML (GPU no Windows) ou CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR, Real-ESRGAN, APISR, SAM 2.1 Tiny; Whisper.net 1.9 (legendas) |
 | Assistente virtual | Base de conhecimento dos seis manuais com busca BM25 local; ONNX Runtime GenAI 0.14 (DirectML no Windows, CPU nos demais) com Phi-4-mini-instruct int4 |
 | Formato de projeto | `.med` (ZIP com `manifest.json` e `project.json`, versionado com migrações), tempo em *flicks* (`long`) |
 | Idiomas | Tradução da árvore visual em tempo de carga (`Translator`, arquivos `.tsv` por idioma) |
