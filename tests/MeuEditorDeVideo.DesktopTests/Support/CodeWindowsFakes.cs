@@ -20,6 +20,14 @@ public sealed class FakeScreenRecorder : IScreenRecorder
 
     public ScreenRecordingOptions? Started { get; private set; }
 
+    /// <summary>A gravação de mentira aceita o zoom do atalho.</summary>
+    public bool ZoomSupported { get; init; } = true;
+
+    /// <summary>Quantas vezes o zoom foi alternado.</summary>
+    public int ZoomToggles { get; private set; }
+
+    internal void ZoomToggled() => ZoomToggles++;
+
     public IReadOnlyList<ScreenArea> Screens() =>
     [
         new ScreenArea(1, 0, 0, 1920, 1080, true),
@@ -38,12 +46,23 @@ public sealed class FakeScreenRecorder : IScreenRecorder
     public Task<IScreenRecording> StartAsync(ScreenRecordingOptions options, CancellationToken ct = default)
     {
         Started = options;
-        return Task.FromResult<IScreenRecording>(new FakeRecording(options.OutputPath));
+        return Task.FromResult<IScreenRecording>(new FakeRecording(options.OutputPath, this));
     }
 
-    private sealed class FakeRecording(string path) : IScreenRecording
+    private sealed class FakeRecording(string path, FakeScreenRecorder owner) : IScreenRecording
     {
         private readonly DateTime _start = DateTime.UtcNow;
+        private bool _zoom;
+
+        public bool SupportsZoom => owner.ZoomSupported;
+
+        public bool IsZoomOn => _zoom;
+
+        public bool ToggleZoom()
+        {
+            owner.ZoomToggled();
+            return _zoom = !_zoom;
+        }
 
         public TimeSpan Elapsed => DateTime.UtcNow - _start;
 

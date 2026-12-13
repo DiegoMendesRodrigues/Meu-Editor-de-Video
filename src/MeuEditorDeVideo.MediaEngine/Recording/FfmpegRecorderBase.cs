@@ -33,15 +33,32 @@ public abstract class FfmpegRecorderBase : IScreenRecorder
 
     protected static string MissingExecutableMessage => $"O {FFmpegPlatform.CliName(FFmpegPlatform.Current)} não foi encontrado na pasta do aplicativo.";
 
+    /// <summary>Argumentos do ffmpeg e, se o programa captura a tela por conta própria, a fonte dos quadros.</summary>
+    protected sealed record PreparedRecording(IReadOnlyList<string> Args, IScreenFeed? Feed = null);
+
+    /// <summary>Como <see cref="PrepareAsync"/>, mas o sistema pode devolver também uma fonte de quadros própria (zoom do atalho).</summary>
+    protected virtual async Task<PreparedRecording> PrepareFeedAsync(ScreenRecordingOptions options, CancellationToken ct) =>
+        new(await PrepareAsync(options, ct));
+
     public async Task<IScreenRecording> StartAsync(ScreenRecordingOptions options, CancellationToken ct = default)
     {
         var exe = Executable() ?? throw new InvalidOperationException(MissingExecutableMessage);
-        var args = await PrepareAsync(options, ct);
-        var dir = Path.GetDirectoryName(options.OutputPath);
-        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
-        var process = Process.Start(NewStartInfo(exe, args, redirectInput: true))
+        var prepared = await PrepareFeedAsync(options, ct);
+        Process? process = null;
+        try
+        {
+            var dir = Path.GetDirectoryName(options.OutputPath);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            process = Process.Start(NewStartInfo(exe, prepared.Args, redirectInput: true))
                       ?? throw new InvalidOperationException("Não foi possível iniciar a gravação.");
-        var recording = new Recording(process, options.OutputPath, Describe);
+        }
+        catch
+        {
+            prepared.Feed?.Dispose();
+            throw;
+        }
+        var recording = new Recording(process, options.OutputPath, Describe, prepared.Feed);
+        prepared.Feed?.Start();
         // Erros de dispositivo aparecem logo: espera um pouco para avisar já no início.
         await Task.WhenAny(process.WaitForExitAsync(ct), Task.Delay(1500, ct));
         if (process.HasExited)
@@ -117,12 +134,14 @@ public abstract class FfmpegRecorderBase : IScreenRecorder
         private readonly Stopwatch _clock = Stopwatch.StartNew();
         private readonly StringBuilder _log = new();
         private readonly Task _drain;
+        private readonly IScreenFeed? _feed;
 
-        public Recording(Process process, string output, Func<string, string> describe)
+        public Recording(Process process, string output, Func<string, string> describe, IScreenFeed? feed = null)
         {
             _process = process;
             _output = output;
             _describe = describe;
+            _feed = feed;
             _drain = Task.Run(async () =>
             {
                 while (await process.StandardError.ReadLineAsync() is { } line)
@@ -140,9 +159,17 @@ public abstract class FfmpegRecorderBase : IScreenRecorder
 
         public bool IsRunning => !_process.HasExited;
 
+        public bool SupportsZoom => _feed is not null;
+
+        public bool IsZoomOn => _feed?.IsZoomOn ?? false;
+
+        public bool ToggleZoom() => _feed?.ToggleZoom() ?? false;
+
         public async Task<string> StopAsync()
         {
             _clock.Stop();
+            // Fecha o canal dos quadros antes de pedir o fim ao ffmpeg: a entrada de vídeo termina limpa.
+            if (_feed is not null) await Task.Run(_feed.Stop);
             if (!_process.HasExited)
             {
                 try
@@ -164,6 +191,7 @@ public abstract class FfmpegRecorderBase : IScreenRecorder
 
         public async ValueTask DisposeAsync()
         {
+            _feed?.Dispose();
             if (!_process.HasExited)
             {
                 try { _process.Kill(entireProcessTree: true); }

@@ -40,6 +40,7 @@ public partial class SettingsWindow : Window
         RebuildShortcutGroups();
         // O campo do atalho captura a combinação pressionada: o evento é interceptado na descida, antes do TextBox.
         AddHandler(KeyDownEvent, Atalho_PreviewKeyDown, RoutingStrategies.Tunnel);
+        AddHandler(KeyUpEvent, Atalho_PreviewKeyUp, RoutingStrategies.Tunnel);
         Opened += async (_, _) =>
         {
             await viewModel.RefreshHardwareAsync();
@@ -76,6 +77,18 @@ public partial class SettingsWindow : Window
         if (e.Source is not TextBox { DataContext: ShortcutItemViewModel item }) return;
         if (e.Key == Key.Tab) return; // navegação entre campos
         e.Handled = true;
+        _modifiers.KeyDown(e.Key.ToMed(), e.KeyModifiers.ToMed());
         if (SettingsViewModel.Capture(e.Key.ToMed(), e.KeyModifiers.ToMed()) is { } chord) item.Assign(chord);
+    }
+
+    private readonly ModifierOnlyCapture _modifiers = new();
+
+    /// <summary>O atalho do zoom da gravação aceita só modificadores (Ctrl+Alt): vale ao soltar, sem outra tecla no meio.</summary>
+    private void Atalho_PreviewKeyUp(object? sender, KeyEventArgs e)
+    {
+        if (e.Source is not TextBox { DataContext: ShortcutItemViewModel item }) return;
+        if (e.Key == Key.Tab) return;
+        e.Handled = true;
+        if (_modifiers.KeyUp(e.Key.ToMed()) is { } chord && item.AcceptsModifierOnly) item.Assign(chord);
     }
 }

@@ -14,9 +14,15 @@ public readonly record struct KeyChord(MedKey Key, MedModifiers Modifiers)
         if (Modifiers.HasFlag(MedModifiers.Control)) parts.Add("Ctrl");
         if (Modifiers.HasFlag(MedModifiers.Shift)) parts.Add("Shift");
         if (Modifiers.HasFlag(MedModifiers.Alt)) parts.Add("Alt");
-        parts.Add(Key.ToString());
+        if (Key != MedKey.None) parts.Add(Key.ToString());
         return string.Join("+", parts);
     }
+
+    /// <summary>
+    /// Só modificadores, sem tecla (ex.: "Ctrl+Alt"): vale como um toque nos modificadores, sem apertar outra tecla. Só o atalho
+    /// global do zoom da gravação usa isso (<see cref="ShortcutCatalog.RecordingZoom"/>).
+    /// </summary>
+    public bool IsModifierOnly => Key == MedKey.None && Modifiers != MedModifiers.None;
 
     /// <summary>Texto exibido ao usuário (pt-BR): "Ctrl+Shift+S", "Espaço", "Shift+←".</summary>
     public string Display
@@ -27,7 +33,7 @@ public readonly record struct KeyChord(MedKey Key, MedModifiers Modifiers)
             if (Modifiers.HasFlag(MedModifiers.Control)) parts.Add("Ctrl");
             if (Modifiers.HasFlag(MedModifiers.Shift)) parts.Add("Shift");
             if (Modifiers.HasFlag(MedModifiers.Alt)) parts.Add("Alt");
-            parts.Add(KeyName(Key));
+            if (Key != MedKey.None) parts.Add(KeyName(Key));
             return string.Join("+", parts);
         }
     }
@@ -62,6 +68,14 @@ public readonly record struct KeyChord(MedKey Key, MedModifiers Modifiers)
         var mods = MedModifiers.None;
         var parts = text.Split('+', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length == 0) return false;
+        // Só modificadores ("Ctrl+Alt"): combinação sem tecla.
+        if (parts.Length >= 2 && !text.TrimEnd().EndsWith('+') && parts.All(p => p.ToLowerInvariant() is "ctrl" or "control" or "shift" or "alt"))
+        {
+            foreach (var part in parts)
+                mods |= part.ToLowerInvariant() switch { "shift" => MedModifiers.Shift, "alt" => MedModifiers.Alt, _ => MedModifiers.Control };
+            chord = new KeyChord(MedKey.None, mods);
+            return true;
+        }
         foreach (var part in parts[..^1])
         {
             switch (part.ToLowerInvariant())
@@ -98,7 +112,7 @@ public static class ShortcutCatalog
         Split = "linha.dividir", Delete = "linha.excluir", RippleDelete = "linha.excluirFechando", Copy = "linha.copiar", Cut = "linha.recortar",
         Paste = "linha.colar", Duplicate = "linha.duplicar", SelectAll = "linha.selecionarTudo", Group = "linha.agrupar", Ungroup = "linha.desagrupar",
         Marker = "linha.marcador", Snap = "linha.ima", ZoomIn = "linha.aproximar", ZoomOut = "linha.afastar", ZoomFit = "linha.ajustar",
-        StopRecording = "gravacao.parar", CloseRecording = "gravacao.fechar",
+        StopRecording = "gravacao.parar", CloseRecording = "gravacao.fechar", RecordingZoom = "gravacao.zoom",
         Camera1 = "multicam.1", Camera2 = "multicam.2", Camera3 = "multicam.3", Camera4 = "multicam.4";
 
     public static IReadOnlyList<ShortcutAction> All { get; } =
@@ -141,6 +155,9 @@ public static class ShortcutCatalog
         new(ZoomIn, "Aproximar", "Linha do tempo", "Ctrl+OemPlus", "Ctrl+Add"),
         new(ZoomOut, "Afastar", "Linha do tempo", "Ctrl+OemMinus", "Ctrl+Subtract"),
         new(ZoomFit, "Ajustar à janela", "Linha do tempo", "Shift+Z"),
+
+        // Atalho global da gravação de tela: padrão é um toque em Ctrl+Alt, sem outra tecla (veja IsModifierOnly).
+        new(RecordingZoom, "Zoom durante a gravação de tela", "Zoom da gravação de tela", "Ctrl+Alt"),
 
         new(Camera1, "Multicâmera: câmera 1", "Linha do tempo", "Alt+D1"),
         new(Camera2, "Multicâmera: câmera 2", "Linha do tempo", "Alt+D2"),

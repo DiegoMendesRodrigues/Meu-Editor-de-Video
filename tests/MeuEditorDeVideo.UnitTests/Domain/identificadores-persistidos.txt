@@ -3,6 +3,7 @@ atalho app.assistente
 atalho app.configuracoes
 atalho editar.desfazer
 atalho editar.refazer
+atalho gravacao.zoom
 atalho linha.afastar
 atalho linha.agrupar
 atalho linha.ajustar

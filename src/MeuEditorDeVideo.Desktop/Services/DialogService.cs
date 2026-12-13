@@ -135,7 +135,7 @@ public sealed class DialogService : IDialogService
 
     public ScreenRecordingResult? RecordScreen(IScreenRecorder recorder, string outputPath)
     {
-        var window = new ScreenRecordWindow(recorder, outputPath);
+        var window = new ScreenRecordWindow(recorder, outputPath, App.Services?.GetService(typeof(MeuEditorDeVideo.Presentation.Services.ShortcutService)) as MeuEditorDeVideo.Presentation.Services.ShortcutService);
         return DialogHost.ShowModal(window) == true && window.RecordedPath is { } path ? new ScreenRecordingResult(path, window.InsertOnTimeline) : null;
     }
 

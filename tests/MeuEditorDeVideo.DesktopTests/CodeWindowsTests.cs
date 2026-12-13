@@ -7,7 +7,9 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.Updates;
+using MeuEditorDeVideo.Desktop.Services;
 using MeuEditorDeVideo.Desktop.Views.Dialogs;
+using MeuEditorDeVideo.Presentation.Input;
 using MeuEditorDeVideo.DesktopTests.Support;
 
 namespace MeuEditorDeVideo.DesktopTests;
@@ -292,6 +294,92 @@ public class CodeWindowsTests
             Assert.Equal("C:\\Vídeos\\Gravação.mp4", w.RecordedPath);
             Assert.True(w.InsertOnTimeline);
         });
+    }
+
+    [Fact]
+    public void Gravar_tela_mostra_o_resumo_das_teclas_antes_de_gravar()
+    {
+        Ui.Run(() =>
+        {
+            var w = new ScreenRecordWindow(new FakeScreenRecorder(), "C:\\Vídeos\\Gravação.mp4") { CountdownSeconds = 0 };
+            w.Show();
+            Pump(() => Btn(w, "Gravar").IsEnabled);
+            var texts = w.GetVisualDescendants().OfType<TextBlock>().Select(t => t.Text).ToList();
+            Assert.Contains("Teclas de atalho da gravação", texts);
+            Assert.Contains("Parar a gravação", texts);
+            Assert.Contains("F10", texts);
+            Assert.Contains("Ligar ou desligar o zoom", texts);
+            Assert.Contains("Ctrl+Alt", texts);
+            var named = w.GetVisualDescendants().OfType<Control>()
+                .Select(c => Avalonia.Automation.AutomationProperties.GetName(c)).ToList();
+            Assert.Contains(named, n => n is not null && n.StartsWith("Parar a gravação: F10.", StringComparison.Ordinal));
+            Assert.Contains(named, n => n is not null && n.StartsWith("Ligar ou desligar o zoom: Ctrl+Alt.", StringComparison.Ordinal));
+            AssertPng(Ui.Capture(w, "gravar-tela-atalhos"));
+            w.Close();
+        });
+    }
+
+    private sealed class RecordingHotkeys : IGlobalHotkey
+    {
+        public List<(MedKey Key, MedModifiers Modifiers, Action Pressed)> Registered { get; } = [];
+
+        public bool IsGlobal => true;
+
+        public IDisposable Register(MedKey key, Action pressed) => Register(key, MedModifiers.None, pressed);
+
+        public IDisposable Register(MedKey key, MedModifiers modifiers, Action pressed)
+        {
+            Registered.Add((key, modifiers, pressed));
+            return new Handle(() => Registered.RemoveAll(r => r.Pressed == pressed));
+        }
+
+        private sealed class Handle(Action dispose) : IDisposable
+        {
+            public void Dispose() => dispose();
+        }
+    }
+
+    [Fact]
+    public void Gravar_tela_registra_o_atalho_do_zoom_so_durante_a_gravacao_e_alterna_o_zoom()
+    {
+        if (!OperatingSystem.IsWindows()) return; // o zoom da gravação existe só no Windows nesta versão
+        var previous = GlobalHotkeys.Current;
+        var hotkeys = new RecordingHotkeys();
+        GlobalHotkeys.Current = hotkeys;
+        try
+        {
+            Ui.Run(() =>
+            {
+                var recorder = new FakeScreenRecorder();
+                var w = new ScreenRecordWindow(recorder, "C:\\Vídeos\\Gravação.mp4") { CountdownSeconds = 0 };
+                w.Show();
+                var record = Btn(w, "Gravar");
+                Pump(() => record.IsEnabled);
+                Assert.Empty(hotkeys.Registered);
+
+                Click(record);
+                Pump(() => (string?)record.Content == "Parar");
+                Assert.Contains(hotkeys.Registered, r => r.Key == MedKey.F10);
+                var zoom = Assert.Single(hotkeys.Registered, r => r.Key == MedKey.None);
+                Assert.Equal(MedModifiers.Control | MedModifiers.Alt, zoom.Modifiers);
+
+                zoom.Pressed();
+                Pump(() => recorder.ZoomToggles == 1);
+                Assert.True(w.IsZoomOn);
+                Assert.Contains("zoom ligado", w.Title);
+                zoom.Pressed();
+                Pump(() => recorder.ZoomToggles == 2);
+                Assert.False(w.IsZoomOn);
+
+                w.KeyPress(Key.F10, RawInputModifiers.None, PhysicalKey.F10, null);
+                Pump(() => !w.IsVisible);
+                Assert.Empty(hotkeys.Registered);
+            });
+        }
+        finally
+        {
+            GlobalHotkeys.Current = previous;
+        }
     }
 
     [Fact]

@@ -1,4 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using MeuEditorDeVideo.Presentation.Input;
+
 namespace MeuEditorDeVideo.Desktop.Services;
 
 /// <summary>
@@ -14,6 +16,14 @@ public interface IGlobalHotkey
     /// <summary>Registra a tecla. Descarte o resultado para remover o atalho.</summary>
     /// <exception cref="InvalidOperationException">A tecla já está em uso por outro programa (mensagem para o usuário).</exception>
     IDisposable Register(MedKey key, Action pressed);
+
+    /// <summary>
+    /// Registra uma combinação: <paramref name="key"/> com exatamente os <paramref name="modifiers"/> apertados. Com
+    /// <see cref="MedKey.None"/> a combinação são só os modificadores (ex.: Ctrl+Alt), reconhecidos como um toque sem outra
+    /// tecla no meio (<see cref="ModifierTapDetector"/>).
+    /// </summary>
+    /// <exception cref="InvalidOperationException">A combinação já está em uso por outro programa (mensagem para o usuário).</exception>
+    IDisposable Register(MedKey key, MedModifiers modifiers, Action pressed);
 }
 
 /// <summary>Implementação sem efeito: nenhum atalho global é registrado.</summary>
@@ -22,6 +32,8 @@ public sealed class NoGlobalHotkey : IGlobalHotkey
     public bool IsGlobal => false;
 
     public IDisposable Register(MedKey key, Action pressed) => new Registration();
+
+    public IDisposable Register(MedKey key, MedModifiers modifiers, Action pressed) => new Registration();
 
     private sealed class Registration : IDisposable
     {

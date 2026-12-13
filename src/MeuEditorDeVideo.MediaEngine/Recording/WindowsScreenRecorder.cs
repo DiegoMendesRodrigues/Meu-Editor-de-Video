@@ -33,6 +33,19 @@ public sealed partial class WindowsScreenRecorder : FfmpegRecorderBase
         return Task.FromResult(BuildArguments(options, options.Area?.Width ?? VirtualScreenWidth()));
     }
 
+    /// <summary>
+    /// Com a tela, o próprio programa captura os quadros (<see cref="WindowsScreenFeed"/>) para poder aplicar o zoom do atalho
+    /// e o cursor ampliado no arquivo gravado; só webcam e microfone seguem pelo caminho antigo do ffmpeg.
+    /// </summary>
+    protected override Task<PreparedRecording> PrepareFeedAsync(ScreenRecordingOptions options, CancellationToken ct)
+    {
+        if (!options.Screen) return base.PrepareFeedAsync(options, ct);
+        if (options.Window is { } window) options = options with { Area = PrepareWindow(window, options.Area), Window = null };
+        var (x, y, w, h) = options.Area is { } a ? (a.X, a.Y, a.Width, a.Height) : VirtualScreen();
+        var feed = new WindowsScreenFeed((x, y, w, h), options.FrameRate, options.ShowCursor);
+        return Task.FromResult(new PreparedRecording(RecordingCommandLines.BuildWindowsFeed(options, feed.Width, feed.Height, feed.PipePath), feed));
+    }
+
     /// <summary>Argumentos do ffmpeg: entradas (tela, webcam, microfone), sobreposição da webcam e codificação.</summary>
     public static IReadOnlyList<string> BuildArguments(ScreenRecordingOptions o, int screenWidth) => RecordingCommandLines.BuildWindows(o, screenWidth);
 
