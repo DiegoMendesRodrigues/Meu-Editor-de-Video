@@ -1520,7 +1520,6 @@ c17a983d	S'applique à la coupe avant le clip sélectionné.
 c1b2f978	 · teinte
 c23c0fb4	Nouvelle version disponible
 c2440898	Nom du modèle
-c2544121	Lorsque vous cliquez sur Enregistrer, le programme est réduit et l'enregistrement démarre après un compte à rebours de 5 secondes. Pour arrêter, appuyez sur F10.
 c2553487	Activer la stabilisation
 c260f7a0	Nouveau projet
 c29337f0	Une image figée ne peut pas être lue à l'envers.
@@ -4140,3 +4139,204 @@ b867a13b	Le suivi de ce masque se termine à {0} s, mais le clip va jusqu'à {1}
 671328f0	Picsart-AI-Research/MI-GAN, générateur 512 × 512 (export ONNX FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Supprimer l'objet nécessite un modèle de remplissage (MI-GAN), qui s'exécute sur cet ordinateur, de préférence sur la carte graphique.
 487366e7	Supprime des objets des photos et des vidéos : remplit la zone du masque avec l'arrière-plan qui se trouve probablement derrière. Entrée fixe de 512 × 512, s'exécute uniquement sur le processeur. Alternative plus lente à MI-GAN ; si les deux sont installés, MI-GAN est utilisé.
+9574287a	La clé API (API Key) se crée dans la console Model Studio, dans la même région et le même Workspace que ceux choisis ci-dessus. Les clés de régions différentes sont indépendantes : conservez une clé par région. La clé est enregistrée uniquement dans le coffre d'identifiants du système et n'est plus affichée ; l'application refuse la même clé dans deux régions.
+198b6814	La clé n'a pas l'autorisation ou la limite d'utilisation a été atteinte.
+2b3223f6	La région a refusé la clé ou le Workspace. Vérifiez qu'ils appartiennent à cette région.
+c460846e	Aberration chromatique
+6e2b258e	L'accès '{0}' répète une région.
+d2483845	L'accès '{0}' a une région non valide '{1}'.
+68946dd0	Aide sur la clé API
+2f569f3d	Aide sur la région
+56fb85bc	Aide sur le Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Hauteur de la bande nette
+0d2b7ca6	Ambiance
+e0ecee0b	Zoome de 25 %, double la taille du curseur et suit la souris. Un nouvel appui revient à la normale.
+08926f23	Anamorphique
+c28bb304	Après un clic sur Enregistrer, le programme est réduit et l'enregistrement démarre après un compte à rebours de 5 secondes.
+91feca05	Look cinéma : grain de film, brûlure de pellicule, anamorphique, bokeh des lumières et aberration chromatique.
+022300c5	Appuyez puis relâchez, sans autre touche entre-temps : zoome de 25 %, double la taille du curseur et suit la souris. Un nouvel appui revient à la normale.
+9552b9cb	Aquarelle
+173eee22	Bokeh des lumières
+1c672adf	Braises
+03a0775c	Coins arrondis avec transparence, reflet dans l'eau et double cadre.
+c0bfa6e4	Capture d'écran
+2e3cde64	Clé API de la région
+683bef02	Clé API de cette région (enregistrée uniquement dans le coffre du système)
+7e6ab265	Cinématographiques
+5fba238c	Collez la clé API de cette région
+3e290b0d	Connectée : la région a accepté la clé.
+1f19cb77	Configurez la clé et le Workspace de la région choisie dans Fournisseurs avant l'envoi.
+478e9663	Contour néon
+52300acf	Couleur (néon, hologramme et silhouette)
+732cadee	Couleur à conserver (teinte)
+41d56a54	Couleur du cadre
+1b272405	Couleur des ombres
+ba5a5e82	Couleur des hautes lumières
+ae9c0f5a	Couleur et image
+eb266f00	Corruption de données
+2dac6085	Identifiant enregistré, mais la région a refusé la clé ou le Workspace. Vérifiez qu'ils appartiennent tous deux à cette région.
+1086b233	Identifiant enregistré, mais la région n'a pas pu être validée pour le moment.
+9e7a1f25	Identifiant enregistré ; pas encore validé pendant cette session.
+29026d36	Ctrl+Alt
+78848eba	Caméra fixe
+3d90b333	Caméra à l'épaule
+60ac350e	Caméra thermique
+897beb52	Définissez une touche dans Paramètres › Raccourcis.
+421d8c4e	Laisse une bande nette et floute progressivement le reste, comme une maquette miniature.
+6b7a02fc	Dessin animé
+82d74418	Flou de zoom
+d79e876f	Désaturer le reste
+8fbb010d	Direction du mouvement
+70bf9c0f	Distorsion d'écran
+27dec156	Distorsion et glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Duotone bleu et orange
+8e1d27bc	Duotone violet et rose
+f25f6d94	Duotone vert et jaune
+635b730e	Duotone rouge et noir
+8c424973	Adresse de la région
+f3afbf8a	Adresse de la région : {0}
+3145d5f9	Adresse utilisée : {0}
+8e6226fd	Adresse : {0}
+abe7534d	Croquis au crayon
+b3273426	Cette clé est déjà enregistrée pour une autre région. Les clés de régions différentes sont indépendantes : utilisez la clé créée dans cette région.
+bc2eadb8	Ce modèle n'est pas disponible dans la région choisie.
+5a45e7cd	Style artistique
+74fec269	Ex. : ID du workspace de la région
+feb4b1a2	Défauts de signal : bruit numérique, interférences, écran cathodique bombé et corruption de données.
+714ce50f	Étincelles
+d2a36946	Fermer l'aide sur la clé API
+e1d5b6d6	Fermer l'aide sur la région
+8601457e	Fermer l'aide sur le Workspace ID
+ade2488b	Flou doux
+67cfe326	Feuilles qui tombent
+4cff4c6d	Francfort, Allemagne (code eu-central-1) : région d'Europe. Choisissez-la si les données doivent rester en Europe.
+80ca2b91	Fumée
+3a9bd016	Paillettes
+dfafc147	Enregistrer l'écran — zoom activé
+590a1c59	Grain de film
+f0d12c95	Gros grain
+6ba5d630	Enregistrer la région et valider la connexion
+8b11df21	Enregistrer et valider
+600102ba	Hologramme
+63aa355b	Hong Kong (code cn-hongkong) : région de Hong Kong, qui exige un Workspace créé dans cette région.
+48cef74e	Éclairage
+8cf421f8	Image initiale
+8448302c	Inclinaison
+18408c82	Indiquez le Workspace ID de cette région (lettres, chiffres et tirets uniquement).
+5491b1e6	Interférence de signal
+62f1c496	Isoler la couleur
+73f894f0	Isoler le bleu
+38d2167b	Isoler l'orange
+68992b3e	Isoler le turquoise
+7c576ee9	Isoler le rouge
+03c4eb2c	Largeur de la bande
+cfe04f00	Activer ou désactiver le zoom
+b1c86077	Lignes de vitesse
+b752bf8f	Look cinéma
+60bd4fa7	Lumière animée : rayons issus des zones claires, balayage de lumière, flash et pulsation de lumière.
+2372e3c7	Ne garde qu'une plage de couleur (par exemple le rouge) et laisse le reste en noir et blanc.
+e324f95b	Message de la région
+21f45953	Modèles de la région
+87df8125	Modèles disponibles dans cette région ({0}) : {1}
+cc9f2846	Modèles dans cette région ({0}) : {1}
+efaca3bb	Mode hors pointe
+9a933026	Cadre doré
+4c1c6940	Double cadre
+4bf85b25	Afficher comment obtenir la clé
+d8dd4f54	Afficher où trouver le Workspace ID
+233dd570	Afficher les codes et explications des régions
+45010ff9	Mouvement et caméra
+03278bb7	Mouvements et flous de caméra : flou de mouvement et de zoom, dolly zoom, caméra à l'épaule, traînées et lignes de vitesse.
+f131d102	Aucun modèle du catalogue dans cette région.
+1ffb2442	Sur ce système, cela ne fonctionne que si la fenêtre du programme est au premier plan.
+0b81fa31	Sur ce système, cela ne fonctionne que si la fenêtre du programme est au premier plan ; ou cliquez sur Arrêter.
+bd982577	Impossible de joindre la région pour le moment. Vérifiez la connexion.
+d5693e51	Brume
+7b3e3dae	Alibaba sépare les ressources par région : la clé API, les modèles activés et l'adresse doivent appartenir à la MÊME région, et une clé d'une région ne fonctionne pas dans une autre. Choisissez la région dans laquelle vous avez créé le Workspace. L'application choisit seule la bonne adresse ; vous ne saisissez aucune adresse.
+f136ddd8	Alibaba sépare les ressources par région : clé, Workspace et modèles appartiennent toujours à la même région. Vous choisissez la région ; l'application associe la bonne adresse.
+eb688294	Le Workspace ID identifie votre espace de travail dans Alibaba Cloud Model Studio et constitue la première partie de l'adresse de l'API. Pour le trouver, ouvrez la console Model Studio, accédez à Gestion des Workspaces (Workspace Management) dans la région choisie et copiez l'ID du workspace ; s'il n'y en a pas encore, créez-en un à cet endroit, en choisissant la région. Utilisez uniquement des lettres, des chiffres et des tirets. Tokyo et Hong Kong exigent un Workspace propre ; le Workspace d'une région n'est pas valable dans une autre.
+1581b9b6	Le zoom n'est pas encore disponible sur ce système.
+dd76ff48	Origine de la lumière (horizontale)
+bc54f4db	Origine de la lumière (verticale)
+fe166961	Les images sont plus petites que width × height.
+24e78829	Automne venteux
+51808298	Arrêter l'enregistrement
+2dfe1834	Particules et ambiance
+49b193f9	Particules et atmosphère : poussière, brume, fumée, étincelles, braises, paillettes et feuilles qui tombent.
+a8c18343	Pékin, Chine continentale (code cn-beijing) : compte, clé et Workspace distincts de ceux des régions internationales.
+1dc56bde	Colore les ombres et les hautes lumières avec deux couleurs de votre choix, comme sur une affiche à deux encres.
+92cdd930	Peinture à l'huile
+d608eebf	Poussière en suspension
+beefce7f	Position de la bande nette
+2daa83d0	Première image
+3e1b24b6	Pulsation de lumière
+8eb9edbd	Bande dessinée
+684b806a	Brûlure de pellicule
+c8df19e8	Traînées de mouvement
+3bd473d3	Rehausser les couleurs
+0bdbdc8e	Reflet dans l'eau
+1433152b	Région
+850bb7d9	Région inconnue.
+e9321a5b	Région du fournisseur
+09fc11c5	Région supprimée : la clé et le Workspace ont été effacés du coffre.
+deb7fa66	Région {0} connectée. L'identifiant a été enregistré dans le coffre du système.
+880ec219	Régions configurées
+5a28d0ff	Régions de ce fournisseur
+c13d2a4a	Supprimer la région
+d0e9e649	Bruit numérique
+644919a2	Seed (modifie le tirage)
+1bee29f6	Silhouette
+5c71b600	Signal numérique
+9e23e90a	Signal perdu
+56474e3d	Singapour (code ap-southeast-1) : région internationale d'Alibaba, la plus utilisée hors de Chine, avec le plus grand nombre de modèles Wan.
+a8f2b7c8	Onirique
+5c87f595	Taille (reflet et cadre)
+99a52c05	Raccourcis clavier de l'enregistrement
+344d3041	Écran cathodique
+afeb436d	Texte d'aide sur la clé API
+18a3a785	Texte d'aide sur la région
+ab10f2e0	Texte d'aide sur le Workspace ID
+0113dd83	Tilt-shift (miniature)
+65759c1c	Type de plan
+24502d88	Transforme la vidéo : dessin animé, croquis, bande dessinée, contour néon, silhouette, thermique, hologramme, rayons X, aquarelle ou huile.
+0019a73b	Transformation visuelle
+ebc31008	Trait et détail
+fa78b5df	Tokyo, Japon (code ap-northeast-1) : région du Japon, qui exige un Workspace créé dans cette région.
+fb478477	Un seul plan continu, sans coupes.
+a95246af	Fonctionne avec le programme réduit.
+9ca9c5bc	Validation de la région
+404848c9	Valider
+20434b83	Valider la région
+932673df	Balayage de lumière
+4e8dca28	Vent (gauche ↔ droite)
+a43151d5	Vidu
+1069b433	Virginie, États-Unis (code us-east-1) : région des États-Unis. Choisissez-la si les données doivent rester aux États-Unis.
+f8d783aa	Plusieurs plans (changements de caméra) dans la même vidéo. Ne fonctionne qu'avec l'expansion du prompt activée.
+8fe0a5e6	Voile lumineux et légèrement flou, qui adoucit les détails et donne un air onirique.
+ef73a4c1	Vidéo horizontale 16:9 en 1080P Full HD (1920×1080). Plus nette, plus longue et plus coûteuse.
+1f3b026a	Vidéo horizontale 16:9 en 720P (1280×720). Bon équilibre entre qualité et coût.
+72100c2c	Vidéo horizontale 4:3 en 1080P (1632×1248). Plus nette, plus longue et plus coûteuse.
+faf3a6bf	Vidéo horizontale 4:3 en 720P (1088×832).
+af118f81	Vidéo carrée 1:1 en 1080P (1440×1440). Plus nette, plus longue et plus coûteuse.
+4465ca24	Vidéo carrée 1:1 en 720P (960×960). Convient aux fils des réseaux sociaux.
+b5cc5dcb	Vidéo verticale 3:4 en 1080P (1248×1632). Plus nette, plus longue et plus coûteuse.
+1ddca0b7	Vidéo verticale 3:4 en 720P (832×1088).
+fab972c6	Vidéo verticale 9:16 en 1080P (1080×1920). Plus nette, plus longue et plus coûteuse.
+49b62b28	Vidéo verticale 9:16 en 720P (720×1280). Convient aux Reels, Stories et Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace : {0}
+c1b71ff2	Zoom de l'enregistrement d'écran
+12d8e7d1	Zoom pendant l'enregistrement d'écran
+5d7e2171	seconde de vidéo 1080P
+fbd0c149	seconde de vidéo 1080P avec audio
+c898d896	seconde de vidéo 1080P sans audio
+c87b866b	seconde de vidéo 480P
+11f1d8ea	seconde de vidéo 540p
+5029a494	seconde de vidéo 720P
+d92ecd20	seconde de vidéo 720P avec audio
+ac8c95df	seconde de vidéo 720P sans audio
+57fadc75	Dernière image
+16babae5	● Enregistrement  {0}  ·  zoom activé   (appuyez sur F10 ou cliquez sur Arrêter pour terminer)

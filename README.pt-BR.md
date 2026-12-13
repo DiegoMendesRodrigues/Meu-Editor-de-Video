@@ -94,6 +94,8 @@ estão em [Observações por sistema](#observações-por-sistema).
 
 ### Imagem, cor e composição
 
+- **Novos efeitos visuais** em oito famílias (cor e imagem, cinematográficos, iluminação, distorção e glitch, partículas e ambiente, movimento de câmera, composição, transformação visual): 11 tipos de efeito com 59 predefinições prontas, determinísticos por uma **semente**, para o monitor e a exportação darem o mesmo resultado.
+
 - Posição, escala, rotação, opacidade, **perspectiva 2.5D**, modos de mistura e keyframes em todas as propriedades.
 - **Recorte** e **Aplicar recorte ao vídeo** (o projeto e a exportação passam a ter o tamanho recortado).
 - **Reenquadrar automaticamente** para 9:16, 1:1, 4:5 ou 16:9, acompanhando o rosto, o corpo ou o centro do quadro.
@@ -142,6 +144,8 @@ estão em [Observações por sistema](#observações-por-sistema).
   Rodam na placa de vídeo (DirectML no Windows) ou no processador (Linux).
 
 ### Gravação e exportação
+
+- **Zoom na gravação de tela** (Windows): um toque em **Ctrl+Alt** amplia a tela gravada em 25 %, dobra o cursor e acompanha o mouse; outro toque volta ao normal. A janela de gravação mostra os atalhos antes de começar.
 
 - **Gravar tela, webcam e microfone** ao mesmo tempo, com escolha do monitor, webcam num canto, contagem regressiva e
   **F10** para parar. No Linux a tela é gravada no Xorg (X11); no Wayland a gravação de tela fica indisponível, e a

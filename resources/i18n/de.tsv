@@ -1529,7 +1529,6 @@ c17a983d	Gilt für den Schnitt vor dem ausgewählten Clip.
 c1b2f978	 · Farbton
 c23c0fb4	Neue Version verfügbar
 c2440898	Vorlagenname
-c2544121	Beim Klick auf Aufnehmen wird das Programm minimiert und die Aufnahme beginnt nach einem 5-Sekunden-Countdown. Zum Beenden F10 drücken.
 c2553487	Stabilisierung aktivieren
 c260f7a0	Neues Projekt
 c29337f0	Ein Standbild kann nicht rückwärts abgespielt werden.
@@ -4153,3 +4152,204 @@ b867a13b	Die Verfolgung dieser Maske endet bei {0} s, der Clip läuft aber bis {
 671328f0	Picsart-AI-Research/MI-GAN, 512-×-512-Generator (ONNX-Export FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Zum Entfernen des Objekts wird ein Füllmodell (MI-GAN) benötigt, das auf diesem Computer läuft, möglichst auf der Grafikkarte.
 487366e7	Entfernt Objekte aus Fotos und Videos: füllt den Maskenbereich mit dem Hintergrund, der vermutlich dahinter liegt. Feste Eingabe von 512 × 512, läuft nur auf dem Prozessor. Langsamere Alternative zu MI-GAN; sind beide installiert, wird MI-GAN verwendet.
+9574287a	Der API-Schlüssel (API Key) wird in der Model-Studio-Konsole erstellt, in derselben Region und demselben Workspace wie oben gewählt. Schlüssel verschiedener Regionen sind unabhängig voneinander: Bewahren Sie pro Region einen Schlüssel auf. Der Schlüssel wird nur im Anmeldedatentresor des Systems gespeichert und nicht erneut angezeigt; die App lehnt denselben Schlüssel in zwei Regionen ab.
+198b6814	Der Schlüssel hat keine Berechtigung oder das Nutzungslimit wurde erreicht.
+2b3223f6	Die Region hat den Schlüssel oder den Workspace abgelehnt. Prüfen Sie, ob beide zu dieser Region gehören.
+c460846e	Chromatische Aberration
+6e2b258e	Zugang '{0}' wiederholt eine Region.
+d2483845	Zugang '{0}' hat die ungültige Region '{1}'.
+68946dd0	Hilfe zum API-Schlüssel
+2f569f3d	Hilfe zur Region
+56fb85bc	Hilfe zur Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Höhe des scharfen Streifens
+0d2b7ca6	Ambiente
+e0ecee0b	Vergrößert um 25 %, verdoppelt den Mauszeiger und folgt der Maus. Erneut gedrückt, geht es zurück zum Normalzustand.
+08926f23	Anamorph
+c28bb304	Nach einem Klick auf Aufnehmen wird das Programm minimiert und die Aufnahme beginnt nach einem Countdown von 5 Sekunden.
+91feca05	Kino-Look: Filmkorn, Filmbrand, Anamorph, Lichter-Bokeh und chromatische Aberration.
+022300c5	Drücken und loslassen, ohne eine andere Taste dazwischen: vergrößert um 25 %, verdoppelt den Mauszeiger und folgt der Maus. Erneut gedrückt, geht es zurück zum Normalzustand.
+9552b9cb	Aquarell
+173eee22	Lichter-Bokeh
+1c672adf	Glut
+03a0775c	Abgerundete Ecken mit Transparenz, Wasserspiegelung und Doppelrahmen.
+c0bfa6e4	Bildschirmaufnahme
+2e3cde64	API-Schlüssel der Region
+683bef02	API-Schlüssel dieser Region (nur im Systemtresor gespeichert)
+7e6ab265	Filmisch
+5fba238c	Fügen Sie den API-Schlüssel dieser Region ein
+3e290b0d	Verbunden: Die Region hat den Schlüssel akzeptiert.
+1f19cb77	Konfigurieren Sie vor dem Senden den Schlüssel und den Workspace der gewählten Region unter Anbieter.
+478e9663	Neonkontur
+52300acf	Farbe (Neon, Hologramm und Silhouette)
+732cadee	Beizubehaltende Farbe (Farbton)
+41d56a54	Rahmenfarbe
+1b272405	Farbe der Schatten
+ba5a5e82	Farbe der Lichter
+ae9c0f5a	Farbe und Bild
+eb266f00	Datenkorruption
+2dac6085	Zugangsdaten gespeichert, aber die Region hat den Schlüssel oder den Workspace abgelehnt. Prüfen Sie, ob beide zu dieser Region gehören.
+1086b233	Zugangsdaten gespeichert, aber die Region konnte gerade nicht validiert werden.
+9e7a1f25	Zugangsdaten gespeichert; in dieser Sitzung noch nicht validiert.
+29026d36	Ctrl+Alt
+78848eba	Feste Kamera
+3d90b333	Handkamera
+60ac350e	Wärmebildkamera
+897beb52	Legen Sie eine Taste unter Einstellungen › Tastenkürzel fest.
+421d8c4e	Lässt einen scharfen Streifen stehen und verwischt den Rest allmählich, wie bei einem Miniaturmodell.
+6b7a02fc	Zeichentrick
+82d74418	Zoom-Unschärfe
+d79e876f	Rest entsättigen
+8fbb010d	Bewegungsrichtung
+70bf9c0f	Bildschirmverzerrung
+27dec156	Verzerrung und Glitch
+7fcfdf91	Dolly-Zoom
+27e78e7e	Duotone
+cefbd559	Duotone Blau und Orange
+8e1d27bc	Duotone Violett und Rosa
+f25f6d94	Duotone Grün und Gelb
+635b730e	Duotone Rot und Schwarz
+8c424973	Adresse der Region
+f3afbf8a	Adresse der Region: {0}
+3145d5f9	Verwendete Adresse: {0}
+8e6226fd	Adresse: {0}
+abe7534d	Bleistiftskizze
+b3273426	Dieser Schlüssel ist bereits für eine andere Region gespeichert. Schlüssel verschiedener Regionen sind unabhängig voneinander: Verwenden Sie den in dieser Region erstellten Schlüssel.
+bc2eadb8	Dieses Modell ist in der gewählten Region nicht verfügbar.
+5a45e7cd	Künstlerischer Stil
+74fec269	Z. B.: Workspace-ID der Region
+feb4b1a2	Signalstörungen: digitales Rauschen, Interferenz, gewölbter Röhrenbildschirm und Datenkorruption.
+714ce50f	Funken
+d2a36946	Hilfe zum API-Schlüssel schließen
+e1d5b6d6	Hilfe zur Region schließen
+8601457e	Hilfe zur Workspace ID schließen
+ade2488b	Weichzeichner-Glanz
+67cfe326	Fallende Blätter
+4cff4c6d	Frankfurt, Deutschland (Code eu-central-1): Region in Europa. Wählen Sie sie, wenn die Daten in Europa bleiben müssen.
+80ca2b91	Rauch
+3a9bd016	Glitzer
+dfafc147	Bildschirm aufnehmen — Zoom aktiv
+590a1c59	Filmkorn
+f0d12c95	Grobes Korn
+6ba5d630	Region speichern und Verbindung validieren
+8b11df21	Speichern und validieren
+600102ba	Hologramm
+63aa355b	Hongkong (Code cn-hongkong): Region Hongkong, die einen darin erstellten Workspace erfordert.
+48cef74e	Beleuchtung
+8cf421f8	Startbild
+8448302c	Neigung
+18408c82	Geben Sie die Workspace ID dieser Region ein (nur Buchstaben, Zahlen und Bindestrich).
+5491b1e6	Signalinterferenz
+62f1c496	Farbe isolieren
+73f894f0	Blau isolieren
+38d2167b	Orange isolieren
+68992b3e	Türkis isolieren
+7c576ee9	Rot isolieren
+03c4eb2c	Breite des Streifens
+cfe04f00	Zoom ein- oder ausschalten
+b1c86077	Geschwindigkeitslinien
+b752bf8f	Kino-Look
+60bd4fa7	Animiertes Licht: Strahlen von den hellen Bereichen aus, Lichtdurchlauf, Blitz und Lichtpuls.
+2372e3c7	Behält nur einen Farbbereich (zum Beispiel Rot) und lässt den Rest in Schwarzweiß.
+e324f95b	Meldung der Region
+21f45953	Modelle der Region
+87df8125	In dieser Region verfügbare Modelle ({0}): {1}
+cc9f2846	Modelle in dieser Region ({0}): {1}
+efaca3bb	Nebenzeit-Modus
+9a933026	Goldrahmen
+4c1c6940	Doppelrahmen
+4bf85b25	Anzeigen, wie man den Schlüssel erhält
+d8dd4f54	Anzeigen, wo man die Workspace ID findet
+233dd570	Codes und Erklärungen der Regionen anzeigen
+45010ff9	Bewegung und Kamera
+03278bb7	Kamerabewegungen und -unschärfen: Bewegungs- und Zoom-Unschärfe, Dolly-Zoom, Handkamera, Spuren und Geschwindigkeitslinien.
+f131d102	Kein Modell des Katalogs in dieser Region.
+1ffb2442	Auf diesem System gilt es nur, wenn das Programmfenster im Vordergrund ist.
+0b81fa31	Auf diesem System gilt es nur, wenn das Programmfenster im Vordergrund ist; oder klicken Sie auf Stopp.
+bd982577	Die Region ist gerade nicht erreichbar. Prüfen Sie die Verbindung.
+d5693e51	Nebel
+7b3e3dae	Alibaba trennt die Ressourcen nach Region: API-Schlüssel, aktivierte Modelle und Adresse müssen aus DERSELBEN Region stammen, und ein Schlüssel einer Region funktioniert in einer anderen nicht. Wählen Sie die Region, in der Sie den Workspace erstellt haben. Die App wählt die richtige Adresse selbst; Sie geben keine Adresse ein.
+f136ddd8	Alibaba trennt die Ressourcen nach Region: Schlüssel, Workspace und Modelle gehören immer zur selben Region. Sie wählen die Region; die richtige Adresse ordnet die App zu.
+eb688294	Die Workspace ID identifiziert Ihren Arbeitsbereich in Alibaba Cloud Model Studio und ist der erste Teil der API-Adresse. Um sie zu finden, öffnen Sie die Model-Studio-Konsole, rufen Sie in der gewählten Region die Workspace-Verwaltung (Workspace Management) auf und kopieren Sie die Workspace-ID; falls noch keiner vorhanden ist, erstellen Sie dort einen und wählen dabei die Region. Verwenden Sie nur Buchstaben, Zahlen und Bindestrich. Tokio und Hongkong erfordern einen eigenen Workspace; der Workspace einer Region gilt nicht in einer anderen.
+1581b9b6	Der Zoom ist auf diesem System noch nicht verfügbar.
+dd76ff48	Lichtquelle (horizontal)
+bc54f4db	Lichtquelle (vertikal)
+fe166961	Die Bilder sind kleiner als width × height.
+24e78829	Windiger Herbst
+51808298	Aufnahme beenden
+2dfe1834	Partikel und Ambiente
+49b193f9	Partikel und Atmosphäre: Staub, Nebel, Rauch, Funken, Glut, Glitzer und fallende Blätter.
+a8c18343	Peking, Festlandchina (Code cn-beijing): Konto, Schlüssel und Workspace getrennt von den internationalen Regionen.
+1dc56bde	Färbt Schatten und Lichter mit zwei Farben Ihrer Wahl, wie auf einem Plakat in zwei Druckfarben.
+92cdd930	Ölgemälde
+d608eebf	Schwebender Staub
+beefce7f	Position des scharfen Streifens
+2daa83d0	Erstes Bild
+3e1b24b6	Lichtpuls
+8eb9edbd	Comic
+684b806a	Filmbrand
+c8df19e8	Bewegungsspuren
+3bd473d3	Farben hervorheben
+0bdbdc8e	Wasserspiegelung
+1433152b	Region
+850bb7d9	Unbekannte Region.
+e9321a5b	Region des Anbieters
+09fc11c5	Region entfernt: Der Schlüssel und der Workspace wurden aus dem Tresor gelöscht.
+deb7fa66	Region {0} verbunden. Die Zugangsdaten wurden im Systemtresor gespeichert.
+880ec219	Konfigurierte Regionen
+5a28d0ff	Regionen dieses Anbieters
+c13d2a4a	Region entfernen
+d0e9e649	Digitales Rauschen
+644919a2	Seed (ändert die Zufallsverteilung)
+1bee29f6	Silhouette
+5c71b600	Digitales Signal
+9e23e90a	Signal verloren
+56474e3d	Singapur (Code ap-southeast-1): internationale Region von Alibaba, die am häufigsten außerhalb Chinas genutzte, mit den meisten Wan-Modellen.
+a8f2b7c8	Verträumt
+5c87f595	Größe (Spiegelung und Rahmen)
+99a52c05	Tastenkürzel der Aufnahme
+344d3041	Röhrenbildschirm
+afeb436d	Hilfetext zum API-Schlüssel
+18a3a785	Hilfetext zur Region
+ab10f2e0	Hilfetext zur Workspace ID
+0113dd83	Tilt-Shift (Miniatur)
+65759c1c	Einstellungstyp
+24502d88	Verwandelt das Video: Zeichentrick, Skizze, Comic, Neonkontur, Silhouette, Wärmebild, Hologramm, Röntgen, Aquarell oder Öl.
+0019a73b	Visuelle Verwandlung
+ebc31008	Strich und Detail
+fa78b5df	Tokio, Japan (Code ap-northeast-1): Region in Japan, die einen darin erstellten Workspace erfordert.
+fb478477	Eine einzige durchgehende Einstellung, ohne Schnitte.
+a95246af	Gilt bei minimiertem Programm.
+9ca9c5bc	Region wird validiert
+404848c9	Validieren
+20434b83	Region validieren
+932673df	Lichtdurchlauf
+4e8dca28	Wind (links ↔ rechts)
+a43151d5	Vidu
+1069b433	Virginia, USA (Code us-east-1): Region in den Vereinigten Staaten. Wählen Sie sie, wenn die Daten in den USA bleiben müssen.
+f8d783aa	Mehrere Einstellungen (Kameraschnitte) im selben Video. Gilt nur, wenn die Prompt-Erweiterung eingeschaltet ist.
+8fe0a5e6	Leuchtender, leicht weicher Schleier, der Details glättet und einen verträumten Look verleiht.
+ef73a4c1	Horizontales 16:9-Video in 1080P Full HD (1920×1080). Schärfer, dauert länger und kostet mehr.
+1f3b026a	Horizontales 16:9-Video in 720P (1280×720). Gutes Gleichgewicht zwischen Qualität und Kosten.
+72100c2c	Horizontales 4:3-Video in 1080P (1632×1248). Schärfer, dauert länger und kostet mehr.
+faf3a6bf	Horizontales 4:3-Video in 720P (1088×832).
+af118f81	Quadratisches 1:1-Video in 1080P (1440×1440). Schärfer, dauert länger und kostet mehr.
+4465ca24	Quadratisches 1:1-Video in 720P (960×960). Geeignet für Social-Media-Feeds.
+b5cc5dcb	Vertikales 3:4-Video in 1080P (1248×1632). Schärfer, dauert länger und kostet mehr.
+1ddca0b7	Vertikales 3:4-Video in 720P (832×1088).
+fab972c6	Vertikales 9:16-Video in 1080P (1080×1920). Schärfer, dauert länger und kostet mehr.
+49b62b28	Vertikales 9:16-Video in 720P (720×1280). Geeignet für Reels, Stories und Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Zoom der Bildschirmaufnahme
+12d8e7d1	Zoom während der Bildschirmaufnahme
+5d7e2171	Sekunde Video in 1080P
+fbd0c149	Sekunde Video in 1080P mit Audio
+c898d896	Sekunde Video in 1080P ohne Audio
+c87b866b	Sekunde Video in 480P
+11f1d8ea	Sekunde Video in 540p
+5029a494	Sekunde Video in 720P
+d92ecd20	Sekunde Video in 720P mit Audio
+ac8c95df	Sekunde Video in 720P ohne Audio
+57fadc75	Letztes Bild
+16babae5	● Aufnahme  {0}  ·  Zoom aktiv   (F10 drücken oder auf Stopp klicken, um zu beenden)

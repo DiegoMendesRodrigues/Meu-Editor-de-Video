@@ -341,7 +341,6 @@ e4ce7c09	Önceki
 3a386c75	Hareket analizi
 ea267171	Ses analizi
 788210bc	Kaydet'e tıkladığınızda program simge durumuna küçültülür ve 5 saniyelik geri sayımdan sonra kayıt başlar. Kaydı durdurmak için programı yeniden açın (görev çubuğundan ya da Dock'tan) ve Durdur'a tıklayın.
-c2544121	Kaydet'e tıkladığınızda program simge durumuna küçültülür ve 5 saniyelik geri sayımdan sonra kayıt başlar. Kaydı durdurmak için F10'a basın.
 008a9fe4	Yükleme sırasında uygulama model dosyalarını resmi kaynaklardan (huggingface.co ve github.com) indirir, 
 da2f8d8f	Yükleme sırasında uygulama model dosyalarını resmi kaynaklardan (huggingface.co ve github.com), sabit adreslerden indirir ve her birinin SHA-256 imzasını denetler. Verileriniz hiçbir şekilde gönderilmez: videolar, sesler ve projeler yalnızca bu bilgisayarda kalır. Oluşturulan .medmodel paketleri saklanır ve internet bağlantısı olmayan başka bir bilgisayara yüklemek için kopyalanabilir.
 d0f790ac	Kaydettiğinizde program yeni dilde yeniden başlar ve kaydedilen projeyi yeniden açar.
@@ -4460,3 +4459,204 @@ b867a13b	Bu maskenin izlenmesi {0} sn'de bitiyor, ancak klip {1} sn'ye kadar sü
 671328f0	Picsart-AI-Research/MI-GAN, 512 × 512 üretici (ONNX dışa aktarımı FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Nesneyi kaldırmak, bu bilgisayarda, tercihen ekran kartında çalışan bir doldurma modeli (MI-GAN) gerektirir.
 487366e7	Fotoğraflardan ve videolardan nesneleri kaldırır: maske alanını, büyük olasılıkla arkasında bulunan arka planla doldurur. Sabit 512 × 512 giriş, yalnızca işlemcide çalışır. MI-GAN'a göre daha yavaş alternatif; ikisi de kuruluysa MI-GAN kullanılır.
+9574287a	API anahtarı (API Key), Model Studio konsolunda, yukarıda seçilen bölgede ve aynı Workspace içinde oluşturulur. Farklı bölgelerin anahtarları birbirinden bağımsızdır: bölge başına bir anahtar saklayın. Anahtar yalnızca sistemin kimlik bilgisi kasasında saklanır ve bir daha gösterilmez; uygulama aynı anahtarı iki bölgede kabul etmez.
+198b6814	Anahtarın izni yok veya kullanım sınırına ulaşıldı.
+2b3223f6	Bölge anahtarı veya Workspace'i reddetti. İkisinin de bu bölgeye ait olup olmadığını kontrol edin.
+c460846e	Kromatik sapma
+6e2b258e	'{0}' erişimi bir bölgeyi tekrarlıyor.
+d2483845	'{0}' erişiminin '{1}' bölgesi geçersiz.
+68946dd0	API anahtarı yardımı
+2f569f3d	Bölge yardımı
+56fb85bc	Workspace ID yardımı
+3d5dc278	Alibaba
+fcae8d15	Net şeridin yüksekliği
+0d2b7ca6	Ortam
+e0ecee0b	%25 büyütür, imleci ikiye katlar ve fareyi izler. Tekrar basınca normale döner.
+08926f23	Anamorfik
+c28bb304	Kaydet'e tıkladığınızda program simge durumuna küçültülür ve kayıt 5 saniyelik geri sayımdan sonra başlar.
+91feca05	Sinema görünümü: film greni, film yanığı, anamorfik, ışık bokeh'i ve kromatik sapma.
+022300c5	Araya başka tuş girmeden basıp bırakın: %25 büyütür, imleci ikiye katlar ve fareyi izler. Tekrar basınca normale döner.
+9552b9cb	Suluboya
+173eee22	Işık bokeh'i
+1c672adf	Kor
+03a0775c	Saydamlıklı yuvarlatılmış köşeler, sudaki yansıma ve çift çerçeve.
+c0bfa6e4	Ekran yakalama
+2e3cde64	Bölgenin API anahtarı
+683bef02	Bu bölgenin API anahtarı (yalnızca sistem kasasında saklanır)
+7e6ab265	Sinematik
+5fba238c	Bu bölgenin API anahtarını yapıştırın
+3e290b0d	Bağlandı: bölge anahtarı kabul etti.
+1f19cb77	Göndermeden önce Sağlayıcılar bölümünde seçilen bölgenin anahtarını ve Workspace'ini ayarlayın.
+478e9663	Neon kontur
+52300acf	Renk (neon, hologram ve siluet)
+732cadee	Korunacak renk (ton)
+41d56a54	Çerçeve rengi
+1b272405	Gölge rengi
+ba5a5e82	Parlak vurgu rengi
+ae9c0f5a	Renk ve görüntü
+eb266f00	Veri bozulması
+2dac6085	Kimlik bilgisi saklandı, ancak bölge anahtarı veya Workspace'i reddetti. İkisinin de bu bölgeye ait olup olmadığını kontrol edin.
+1086b233	Kimlik bilgisi saklandı, ancak bölge şu anda doğrulanamadı.
+9e7a1f25	Kimlik bilgisi saklandı; bu oturumda henüz doğrulanmadı.
+29026d36	Ctrl+Alt
+78848eba	Sabit kamera
+3d90b333	El kamerası
+60ac350e	Termal kamera
+897beb52	Ayarlar › Kısayollar bölümünde bir tuş belirleyin.
+421d8c4e	Net bir şerit bırakır ve geri kalanı kademeli olarak bulanıklaştırır, tıpkı minyatür bir maket gibi.
+6b7a02fc	Çizgi film
+82d74418	Yakınlaştırma bulanıklığı
+d79e876f	Geri kalanın rengini soldur
+8fbb010d	Hareket yönü
+70bf9c0f	Ekran bozulması
+27dec156	Bozulma ve glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Mavi ve turuncu duotone
+8e1d27bc	Mor ve pembe duotone
+f25f6d94	Yeşil ve sarı duotone
+635b730e	Kırmızı ve siyah duotone
+8c424973	Bölge adresi
+f3afbf8a	Bölge adresi: {0}
+3145d5f9	Kullanılan adres: {0}
+8e6226fd	Adres: {0}
+abe7534d	Kurşun kalem eskiz
+b3273426	Bu anahtar zaten başka bir bölge için saklanmış. Farklı bölgelerin anahtarları birbirinden bağımsızdır: bu bölgede oluşturduğunuz anahtarı kullanın.
+bc2eadb8	Bu model seçilen bölgede kullanılamıyor.
+5a45e7cd	Sanatsal stil
+74fec269	Örn.: bölgenin workspace kimliği
+feb4b1a2	Sinyal hataları: dijital gürültü, parazit, kavisli tüplü ekran ve veri bozulması.
+714ce50f	Kıvılcımlar
+d2a36946	API anahtarı yardımını kapat
+e1d5b6d6	Bölge yardımını kapat
+8601457e	Workspace ID yardımını kapat
+ade2488b	Yumuşak odak
+67cfe326	Düşen yapraklar
+4cff4c6d	Frankfurt, Almanya (kod eu-central-1): Avrupa bölgesi. Verilerin Avrupa'da kalması gerekiyorsa bunu seçin.
+80ca2b91	Duman
+3a9bd016	Glitter
+dfafc147	Ekranı kaydet — yakınlaştırma açık
+590a1c59	Film greni
+f0d12c95	Kalın gren
+6ba5d630	Bölgeyi sakla ve bağlantıyı doğrula
+8b11df21	Sakla ve doğrula
+600102ba	Hologram
+63aa355b	Hong Kong (kod cn-hongkong): Hong Kong bölgesi, burada oluşturulmuş bir Workspace gerektirir.
+48cef74e	Aydınlatma
+8cf421f8	Başlangıç görüntüsü
+8448302c	Eğim
+18408c82	Bu bölgenin Workspace ID'sini girin (yalnızca harf, rakam ve tire).
+5491b1e6	Sinyal paraziti
+62f1c496	Rengi izole et
+73f894f0	Maviyi izole et
+38d2167b	Turuncuyu izole et
+68992b3e	Turkuazı izole et
+7c576ee9	Kırmızıyı izole et
+03c4eb2c	Şeridin genişliği
+cfe04f00	Yakınlaştırmayı aç veya kapat
+b1c86077	Hız çizgileri
+b752bf8f	Sinema görünümü
+60bd4fa7	Hareketli ışık: aydınlık alanlardan çıkan ışınlar, ışık taraması, flaş ve ışık darbesi.
+2372e3c7	Yalnızca bir renk aralığını (örneğin kırmızıyı) korur ve geri kalanı siyah beyaz bırakır.
+e324f95b	Bölge iletisi
+21f45953	Bölgenin modelleri
+87df8125	Bu bölgede kullanılabilen modeller ({0}): {1}
+cc9f2846	Bu bölgedeki modeller ({0}): {1}
+efaca3bb	Yoğun olmayan saat modu
+9a933026	Altın çerçeve
+4c1c6940	Çift çerçeve
+4bf85b25	Anahtarın nasıl alınacağını göster
+d8dd4f54	Workspace ID'nin nerede bulunacağını göster
+233dd570	Bölge kodlarını ve açıklamalarını göster
+45010ff9	Hareket ve kamera
+03278bb7	Kamera hareketleri ve bulanıklıkları: hareket ve yakınlaştırma bulanıklığı, dolly zoom, el kamerası, izler ve hız çizgileri.
+f131d102	Bu bölgede katalogdan model yok.
+1ffb2442	Bu sistemde yalnızca program penceresi ön plandayken geçerlidir.
+0b81fa31	Bu sistemde yalnızca program penceresi ön plandayken geçerlidir; ya da Durdur'a tıklayın.
+bd982577	Bölgeyle şu anda iletişim kurulamadı. Bağlantınızı kontrol edin.
+d5693e51	Sis
+7b3e3dae	Alibaba kaynakları bölgeye göre ayırır: API anahtarı, etkinleştirilmiş modeller ve adres AYNI bölgeye ait olmalıdır; bir bölgenin anahtarı başka bir bölgede çalışmaz. Workspace'i oluşturduğunuz bölgeyi seçin. Uygulama doğru adresi kendisi seçer; herhangi bir adres yazmanız gerekmez.
+f136ddd8	Alibaba kaynakları bölgeye göre ayırır: anahtar, Workspace ve modeller her zaman aynı bölgeye aittir. Bölgeyi siz seçersiniz; doğru adresi uygulama ilişkilendirir.
+eb688294	Workspace ID, Alibaba Cloud Model Studio'daki çalışma alanınızı tanımlar ve API adresinin ilk bölümüdür. Bulmak için Model Studio konsoluna girin, seçilen bölgede Workspace Yönetimi'ni (Workspace Management) açın ve workspace kimliğini kopyalayın; henüz yoksa orada bölgeyi seçerek oluşturun. Yalnızca harf, rakam ve tire kullanın. Tokyo ve Hong Kong kendi Workspace'inizi gerektirir; bir bölgenin Workspace'i başka bir bölgede geçerli değildir.
+1581b9b6	Yakınlaştırma bu sistemde henüz kullanılamıyor.
+dd76ff48	Işık kaynağı (yatay)
+bc54f4db	Işık kaynağı (dikey)
+fe166961	Kareler width × height değerinden küçük.
+24e78829	Rüzgarlı sonbahar
+51808298	Kaydı durdur
+2dfe1834	Parçacıklar ve ortam
+49b193f9	Parçacıklar ve atmosfer: toz, sis, duman, kıvılcım, kor, glitter ve düşen yapraklar.
+a8c18343	Pekin, Çin anakarası (kod cn-beijing): hesap, anahtar ve Workspace uluslararası bölgelerden ayrıdır.
+1dc56bde	Gölgeleri ve parlak vurguları seçtiğiniz iki renkle boyar, iki mürekkepli bir afiş gibi.
+92cdd930	Yağlıboya
+d608eebf	Süzülen toz
+beefce7f	Net şeridin konumu
+2daa83d0	İlk kare
+3e1b24b6	Işık darbesi
+8eb9edbd	Çizgi roman
+684b806a	Film yanığı
+c8df19e8	Hareket izleri
+3bd473d3	Renkleri öne çıkar
+0bdbdc8e	Sudaki yansıma
+1433152b	Bölge
+850bb7d9	Bilinmeyen bölge.
+e9321a5b	Sağlayıcının bölgesi
+09fc11c5	Bölge kaldırıldı: anahtar ve Workspace kasadan silindi.
+deb7fa66	{0} bölgesi bağlandı. Kimlik bilgisi sistem kasasında saklandı.
+880ec219	Yapılandırılmış bölgeler
+5a28d0ff	Bu sağlayıcının bölgeleri
+c13d2a4a	Bölgeyi kaldır
+d0e9e649	Dijital gürültü
+644919a2	Seed (rastgeleliği değiştirir)
+1bee29f6	Siluet
+5c71b600	Dijital sinyal
+9e23e90a	Sinyal kaybı
+56474e3d	Singapur (kod ap-southeast-1): Alibaba'nın uluslararası bölgesi, Çin dışında en çok kullanılanı ve en fazla Wan modeline sahip olanı.
+a8f2b7c8	Hayalperest
+5c87f595	Boyut (yansıma ve çerçeve)
+99a52c05	Kaydın kısayol tuşları
+344d3041	Tüplü ekran
+afeb436d	API anahtarı yardım metni
+18a3a785	Bölge yardım metni
+ab10f2e0	Workspace ID yardım metni
+0113dd83	Tilt-shift (minyatür)
+65759c1c	Çekim türü
+24502d88	Videoyu dönüştürür: çizgi film, eskiz, çizgi roman, neon kontur, siluet, termal, hologram, röntgen, suluboya veya yağlıboya.
+0019a73b	Görsel dönüşüm
+ebc31008	Çizgi ve ayrıntı
+fa78b5df	Tokyo, Japonya (kod ap-northeast-1): Japonya bölgesi, burada oluşturulmuş bir Workspace gerektirir.
+fb478477	Kesintisiz tek bir çekim, kesme yok.
+a95246af	Program simge durumundayken de geçerlidir.
+9ca9c5bc	Bölge doğrulanıyor
+404848c9	Doğrula
+20434b83	Bölgeyi doğrula
+932673df	Işık taraması
+4e8dca28	Rüzgar (sol ↔ sağ)
+a43151d5	Vidu
+1069b433	Virginia, ABD (kod us-east-1): Amerika Birleşik Devletleri bölgesi. Verilerin ABD'de kalması gerekiyorsa bunu seçin.
+f8d783aa	Aynı videoda birden çok çekim (kamera kesmeleri). Yalnızca istem genişletme açıkken geçerlidir.
+8fe0a5e6	Detayları yumuşatan ve hayalperest bir hava veren, parlak ve hafif bulanık bir perde.
+ef73a4c1	1080P Full HD (1920×1080) yatay 16:9 video. Daha net, daha uzun sürer ve daha pahalıdır.
+1f3b026a	720P (1280×720) yatay 16:9 video. Kalite ve maliyet arasında iyi bir denge.
+72100c2c	1080P (1632×1248) yatay 4:3 video. Daha net, daha uzun sürer ve daha pahalıdır.
+faf3a6bf	720P (1088×832) yatay 4:3 video.
+af118f81	1080P (1440×1440) kare 1:1 video. Daha net, daha uzun sürer ve daha pahalıdır.
+4465ca24	720P (960×960) kare 1:1 video. Sosyal medya akışları için uygundur.
+b5cc5dcb	1080P (1248×1632) dikey 3:4 video. Daha net, daha uzun sürer ve daha pahalıdır.
+1ddca0b7	720P (832×1088) dikey 3:4 video.
+fab972c6	1080P (1080×1920) dikey 9:16 video. Daha net, daha uzun sürer ve daha pahalıdır.
+49b62b28	720P (720×1280) dikey 9:16 video. Reels, Stories ve Shorts için uygundur.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Ekran kaydı yakınlaştırması
+12d8e7d1	Ekran kaydı sırasında yakınlaştırma
+5d7e2171	1080P video saniyesi
+fbd0c149	Sesli 1080P video saniyesi
+c898d896	Sessiz 1080P video saniyesi
+c87b866b	480P video saniyesi
+11f1d8ea	540p video saniyesi
+5029a494	720P video saniyesi
+d92ecd20	Sesli 720P video saniyesi
+ac8c95df	Sessiz 720P video saniyesi
+57fadc75	Son kare
+16babae5	● Kaydediliyor  {0}  ·  yakınlaştırma açık   (bitirmek için F10'a basın veya Durdur'a tıklayın)

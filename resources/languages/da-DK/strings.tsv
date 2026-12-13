@@ -341,7 +341,6 @@ e4ce7c09	Forrige
 3a386c75	Bevægelsesanalyse
 ea267171	Lydanalyse
 788210bc	Når du klikker på Optag, minimeres programmet, og optagelsen starter efter en nedtælling på 5 sekunder. For at stoppe optagelsen skal du åbne programmet igen (fra proceslinjen eller Dock) og klikke på Stop.
-c2544121	Når du klikker på Optag, minimeres programmet, og optagelsen starter efter en nedtælling på 5 sekunder. For at stoppe optagelsen skal du trykke på F10.
 008a9fe4	Ved installation downloader programmet modelfilerne fra de officielle kilder (huggingface.co og github.com), på 
 da2f8d8f	Ved installation downloader programmet modelfilerne fra de officielle kilder (huggingface.co og github.com), på faste adresser, og kontrollerer SHA-256-signaturen for hver fil. Ingen af dine data sendes: videoer, lyd og projekter bliver kun på denne computer. De genererede .medmodel-pakker gemmes og kan kopieres til installation på en anden computer uden internet.
 d0f790ac	Når du gemmer, genstarter programmet med det nye sprog og genåbner det gemte projekt.
@@ -4460,3 +4459,204 @@ b867a13b	Sporingen af denne maske slutter ved {0} s, men klippet varer til {1} s
 671328f0	Picsart-AI-Research/MI-GAN, generator på 512 × 512 (ONNX-eksport FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Fjernelse af objektet kræver en udfyldningsmodel (MI-GAN), som kører på denne computer, helst på grafikkortet.
 487366e7	Fjerner objekter fra fotos og videoer: udfylder maskens område med den baggrund, der sandsynligvis er bagved. Fast input på 512 × 512, kører kun på processoren. Langsommere alternativ til MI-GAN; hvis begge er installeret, bruges MI-GAN.
+9574287a	API-nøglen (API Key) oprettes i Model Studio-konsollen, i samme region og samme Workspace som valgt ovenfor. Nøgler fra forskellige regioner er uafhængige: gem én nøgle pr. region. Nøglen gemmes kun i systemets legitimationslager og vises ikke igen; programmet afviser den samme nøgle i to regioner.
+198b6814	Nøglen har ikke tilladelse, eller forbrugsgrænsen er nået.
+2b3223f6	Regionen afviste nøglen eller Workspace. Kontrollér, at de hører til denne region.
+c460846e	Kromatisk aberration
+6e2b258e	Adgang '{0}' gentager en region.
+d2483845	Adgang '{0}' har en ugyldig region '{1}'.
+68946dd0	Hjælp til API-nøgle
+2f569f3d	Hjælp til region
+56fb85bc	Hjælp til Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Højde på det skarpe bånd
+0d2b7ca6	Stemning
+e0ecee0b	Forstørrer 25 %, fordobler markøren og følger musen. Igen, og det går tilbage til normalt.
+08926f23	Anamorfisk
+c28bb304	Når du klikker på Optag, minimeres programmet, og optagelsen starter efter en nedtælling på 5 sekunder.
+91feca05	Biograflook: filmkorn, filmbrand, anamorfisk, lys-bokeh og kromatisk aberration.
+022300c5	Tryk og slip uden en anden tast imellem: forstørrer 25 %, fordobler markøren og følger musen. Igen, og det går tilbage til normalt.
+9552b9cb	Akvarel
+173eee22	Lys-bokeh
+1c672adf	Gløder
+03a0775c	Afrundede hjørner med gennemsigtighed, vandrefleksion og dobbelt ramme.
+c0bfa6e4	Skærmbillede
+2e3cde64	API-nøgle til regionen
+683bef02	API-nøgle til denne region (gemmes kun i systemets legitimationslager)
+7e6ab265	Filmiske
+5fba238c	Indsæt API-nøglen til denne region
+3e290b0d	Forbundet: regionen accepterede nøglen.
+1f19cb77	Indstil nøglen og Workspace for den valgte region under Udbydere, før du sender.
+478e9663	Neonkontur
+52300acf	Farve (neon, hologram og silhuet)
+732cadee	Farve der bevares (nuance)
+41d56a54	Rammefarve
+1b272405	Skyggernes farve
+ba5a5e82	Højlysenes farve
+ae9c0f5a	Farve og billede
+eb266f00	Datakorruption
+2dac6085	Legitimationsoplysningerne er gemt, men regionen afviste nøglen eller Workspace. Kontrollér, at begge hører til denne region.
+1086b233	Legitimationsoplysningerne er gemt, men regionen kunne ikke valideres lige nu.
+9e7a1f25	Legitimationsoplysningerne er gemt; endnu ikke valideret i denne session.
+29026d36	Ctrl+Alt
+78848eba	Fast kamera
+3d90b333	Håndholdt kamera
+60ac350e	Termisk kamera
+897beb52	Angiv en tast under Indstillinger › Genveje.
+421d8c4e	Efterlader et skarpt bånd og slører gradvist resten, som en miniaturemodel.
+6b7a02fc	Tegnefilm
+82d74418	Zoomsløring
+d79e876f	Affarv resten
+8fbb010d	Bevægelsesretning
+70bf9c0f	Skærmforvrængning
+27dec156	Forvrængning og glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Duotone blå og orange
+8e1d27bc	Duotone lilla og pink
+f25f6d94	Duotone grøn og gul
+635b730e	Duotone rød og sort
+8c424973	Regionens adresse
+f3afbf8a	Regionens adresse: {0}
+3145d5f9	Anvendt adresse: {0}
+8e6226fd	Adresse: {0}
+abe7534d	Blyantsskitse
+b3273426	Denne nøgle er allerede gemt til en anden region. Nøgler fra forskellige regioner er uafhængige: brug den nøgle, der er oprettet i denne region.
+bc2eadb8	Denne model er ikke tilgængelig i den valgte region.
+5a45e7cd	Kunstnerisk stil
+74fec269	F.eks.: regionens workspace-ID
+feb4b1a2	Signalfejl: digital støj, interferens, krum billedrørsskærm og datakorruption.
+714ce50f	Gnister
+d2a36946	Luk hjælpen til API-nøgle
+e1d5b6d6	Luk hjælpen til region
+8601457e	Luk hjælpen til Workspace ID
+ade2488b	Blød fokus
+67cfe326	Faldende blade
+4cff4c6d	Frankfurt, Tyskland (kode eu-central-1): region i Europa. Vælg den, hvis dataene skal blive i Europa.
+80ca2b91	Røg
+3a9bd016	Glitter
+dfafc147	Optag skærm — zoom aktiveret
+590a1c59	Filmkorn
+f0d12c95	Groft korn
+6ba5d630	Gem regionen og valider forbindelsen
+8b11df21	Gem og valider
+600102ba	Hologram
+63aa355b	Hongkong (kode cn-hongkong): region i Hongkong, som kræver et Workspace oprettet dér.
+48cef74e	Belysning
+8cf421f8	Startbillede
+8448302c	Hældning
+18408c82	Angiv Workspace ID for denne region (kun bogstaver, tal og bindestreg).
+5491b1e6	Signalinterferens
+62f1c496	Isolér farve
+73f894f0	Isolér blå
+38d2167b	Isolér orange
+68992b3e	Isolér turkis
+7c576ee9	Isolér rød
+03c4eb2c	Bredde på båndet
+cfe04f00	Slå zoom til eller fra
+b1c86077	Hastighedslinjer
+b752bf8f	Biograflook
+60bd4fa7	Animeret lys: stråler fra de lyse områder, lysfejning, blitz og lyspuls.
+2372e3c7	Bevarer kun et farveområde (f.eks. rødt) og gør resten sort-hvidt.
+e324f95b	Regionens besked
+21f45953	Regionens modeller
+87df8125	Modeller tilgængelige i denne region ({0}): {1}
+cc9f2846	Modeller i denne region ({0}): {1}
+efaca3bb	Off-peak-tilstand
+9a933026	Gylden ramme
+4c1c6940	Dobbelt ramme
+4bf85b25	Vis, hvordan man får nøglen
+d8dd4f54	Vis, hvor man finder Workspace ID
+233dd570	Vis regionernes koder og forklaringer
+45010ff9	Bevægelse og kamera
+03278bb7	Kamerabevægelser og -sløring: bevægelses- og zoomsløring, dolly zoom, håndholdt kamera, spor og hastighedslinjer.
+f131d102	Ingen model fra kataloget i denne region.
+1ffb2442	På dette system virker det kun, når programmets vindue er i forgrunden.
+0b81fa31	På dette system virker det kun, når programmets vindue er i forgrunden; eller klik på Stop.
+bd982577	Kunne ikke kontakte regionen lige nu. Kontrollér forbindelsen.
+d5693e51	Tåge
+7b3e3dae	Alibaba adskiller ressourcerne efter region: API-nøglen, de aktiverede modeller og adressen skal høre til SAMME region, og en nøgle fra én region virker ikke i en anden. Vælg den region, hvor du oprettede Workspace. Programmet vælger selv den rigtige adresse; du skal ikke skrive nogen adresse.
+f136ddd8	Alibaba adskiller ressourcerne efter region: nøgle, Workspace og modeller hører altid til samme region. Du vælger regionen; programmet knytter den rigtige adresse til den.
+eb688294	Workspace ID identificerer dit arbejdsområde i Alibaba Cloud Model Studio og er den første del af API-adressen. For at finde det skal du gå ind i Model Studio-konsollen, åbne Workspace-administration (Workspace Management) i den valgte region og kopiere workspace-ID'et; hvis der endnu ikke er et, så opret det dér og vælg regionen. Brug kun bogstaver, tal og bindestreg. Tokyo og Hongkong kræver et eget Workspace; en regions Workspace gælder ikke i en anden.
+1581b9b6	Zoom er endnu ikke tilgængelig på dette system.
+dd76ff48	Lyskilde (vandret)
+bc54f4db	Lyskilde (lodret)
+fe166961	Billederne er mindre end width × height.
+24e78829	Efterår med vind
+51808298	Stop optagelsen
+2dfe1834	Partikler og stemning
+49b193f9	Partikler og atmosfære: støv, tåge, røg, gnister, gløder, glitter og faldende blade.
+a8c18343	Beijing, Fastlandskina (kode cn-beijing): konto, nøgle og Workspace adskilt fra de internationale regioner.
+1dc56bde	Farver skygger og højlys med to farver efter eget valg, som på en tofarvet plakat.
+92cdd930	Oliemaleri
+d608eebf	Svævende støv
+beefce7f	Det skarpe bånds position
+2daa83d0	Første billede
+3e1b24b6	Lyspuls
+8eb9edbd	Tegneserie
+684b806a	Filmbrand
+c8df19e8	Bevægelsesspor
+3bd473d3	Fremhæv farverne
+0bdbdc8e	Vandrefleksion
+1433152b	Region
+850bb7d9	Ukendt region.
+e9321a5b	Udbyderens region
+09fc11c5	Region fjernet: nøglen og Workspace er slettet fra lageret.
+deb7fa66	Region {0} forbundet. Legitimationsoplysningerne er gemt i systemets legitimationslager.
+880ec219	Konfigurerede regioner
+5a28d0ff	Denne udbyders regioner
+c13d2a4a	Fjern regionen
+d0e9e649	Digital støj
+644919a2	Seed (ændrer tilfældigheden)
+1bee29f6	Silhuet
+5c71b600	Digitalt signal
+9e23e90a	Mistet signal
+56474e3d	Singapore (kode ap-southeast-1): Alibabas internationale region, den mest brugte uden for Kina, med flest Wan-modeller.
+a8f2b7c8	Drømmende
+5c87f595	Størrelse (refleksion og ramme)
+99a52c05	Genvejstaster til optagelsen
+344d3041	Billedrørsskærm
+afeb436d	Hjælpetekst til API-nøgle
+18a3a785	Hjælpetekst til region
+ab10f2e0	Hjælpetekst til Workspace ID
+0113dd83	Tilt-shift (miniature)
+65759c1c	Type optagelse
+24502d88	Forvandler videoen: tegnefilm, skitse, tegneserie, neonkontur, silhuet, termisk, hologram, røntgen, akvarel eller olie.
+0019a73b	Visuel forvandling
+ebc31008	Streg og detaljer
+fa78b5df	Tokyo, Japan (kode ap-northeast-1): region i Japan, som kræver et Workspace oprettet dér.
+fb478477	Én sammenhængende optagelse uden klip.
+a95246af	Virker, når programmet er minimeret.
+9ca9c5bc	Validerer regionen
+404848c9	Valider
+20434b83	Valider regionen
+932673df	Lysfejning
+4e8dca28	Vind (venstre ↔ højre)
+a43151d5	Vidu
+1069b433	Virginia, USA (kode us-east-1): region i USA. Vælg den, hvis dataene skal blive i USA.
+f8d783aa	Flere optagelser (kameraklip) i samme video. Virker kun, når promptudvidelse er slået til.
+8fe0a5e6	Lysende, let sløret slør, der blødgør detaljer og giver et drømmende udtryk.
+ef73a4c1	Vandret 16:9-video i 1080P Full HD (1920×1080). Skarpere, tager længere tid og koster mere.
+1f3b026a	Vandret 16:9-video i 720P (1280×720). God balance mellem kvalitet og pris.
+72100c2c	Vandret 4:3-video i 1080P (1632×1248). Skarpere, tager længere tid og koster mere.
+faf3a6bf	Vandret 4:3-video i 720P (1088×832).
+af118f81	Kvadratisk 1:1-video i 1080P (1440×1440). Skarpere, tager længere tid og koster mere.
+4465ca24	Kvadratisk 1:1-video i 720P (960×960). Velegnet til feeds på sociale medier.
+b5cc5dcb	Lodret 3:4-video i 1080P (1248×1632). Skarpere, tager længere tid og koster mere.
+1ddca0b7	Lodret 3:4-video i 720P (832×1088).
+fab972c6	Lodret 9:16-video i 1080P (1080×1920). Skarpere, tager længere tid og koster mere.
+49b62b28	Lodret 9:16-video i 720P (720×1280). Velegnet til Reels, Stories og Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Zoom i skærmoptagelsen
+12d8e7d1	Zoom under skærmoptagelse
+5d7e2171	sekund video i 1080P
+fbd0c149	sekund video i 1080P med lyd
+c898d896	sekund video i 1080P uden lyd
+c87b866b	sekund video i 480P
+11f1d8ea	sekund video i 540p
+5029a494	sekund video i 720P
+d92ecd20	sekund video i 720P med lyd
+ac8c95df	sekund video i 720P uden lyd
+57fadc75	Sidste billede
+16babae5	● Optager  {0}  ·  zoom aktiveret   (tryk på F10 eller klik på Stop for at afslutte)

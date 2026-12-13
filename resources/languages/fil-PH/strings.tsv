@@ -341,7 +341,6 @@ e4ce7c09	Nakaraan
 3a386c75	Motion analysis
 ea267171	Audio analysis
 788210bc	Kapag pinindot mo ang I-record, ima-minimize ang programa at magsisimula ang recording pagkatapos ng 5 segundong countdown. Para ihinto ang recording, buksan muli ang programa (mula sa taskbar o sa Dock) at i-click ang Ihinto.
-c2544121	Kapag pinindot mo ang I-record, ima-minimize ang programa at magsisimula ang recording pagkatapos ng 5 segundong countdown. Para ihinto ang recording, pindutin ang F10.
 008a9fe4	Habang nag-i-install, dina-download ng app ang mga model file mula sa opisyal na pinagmulan (huggingface.co at github.com), sa 
 da2f8d8f	Habang nag-i-install, dina-download ng app ang mga model file mula sa opisyal na pinagmulan (huggingface.co at github.com), sa mga nakapirming address, at chine-check ang SHA-256 signature ng bawat isa. Walang data mo ang ipinapadala: mga video, audio at proyekto ay nananatili lang sa computer na ito. Ang mga nabuong .medmodel package ay itinatago at maaaring kopyahin para i-install sa ibang computer na walang internet.
 d0f790ac	Kapag nag-save, magre-restart ang programa sa bagong wika at muling bubuksan ang na-save na proyekto.
@@ -4460,3 +4459,204 @@ b867a13b	Natatapos ang pagsubaybay sa mask na ito sa {0} s, pero hanggang {1} s 
 671328f0	Picsart-AI-Research/MI-GAN, 512 × 512 na generator (ONNX export FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Kailangan ng modelong pampuno (MI-GAN) para alisin ang bagay, na tumatakbo sa computer na ito, mas mabuti sa graphics card.
 487366e7	Nag-aalis ng mga bagay sa mga larawan at video: pinupunan ang bahagi ng mask ng background na malamang na nasa likod nito. Nakapirming input na 512 × 512, tumatakbo lang sa processor. Mas mabagal na alternatibo sa MI-GAN; kung parehong naka-install, MI-GAN ang gagamitin.
+9574287a	Ang API key ay ginagawa sa console ng Model Studio, sa parehong rehiyon at parehong Workspace na pinili sa itaas. Hiwa-hiwalay ang mga key ng magkakaibang rehiyon: mag-save ng isang key para sa bawat rehiyon. Sa credential vault lang ng system sine-save ang key at hindi na ito ipinapakita muli; tinatanggihan ng app ang parehong key sa dalawang rehiyon.
+198b6814	Walang pahintulot ang key o naabot na ang limitasyon sa paggamit.
+2b3223f6	Tinanggihan ng rehiyon ang key o ang Workspace. Tiyaking sa rehiyong ito ang mga ito.
+c460846e	Chromatic aberration
+6e2b258e	Inuulit ng access na '{0}' ang isang rehiyon.
+d2483845	Ang access na '{0}' ay may di-wastong rehiyon na '{1}'.
+68946dd0	Tulong sa API key
+2f569f3d	Tulong sa rehiyon
+56fb85bc	Tulong sa Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Taas ng malinaw na guhit
+0d2b7ca6	Atmospera
+e0ecee0b	Nag-zoom ng 25 %, dinodoble ang cursor at sinusundan ang mouse. Muli, babalik sa normal.
+08926f23	Anamorphic
+c28bb304	Kapag nag-click ka sa I-record, mami-minimize ang programa at magsisimula ang pag-record pagkatapos ng 5 segundong countdown.
+91feca05	Hitsura ng sine: film grain, film burn, anamorphic, bokeh ng mga ilaw at chromatic aberration.
+022300c5	Pindutin at bitawan, nang walang ibang key sa pagitan: nag-zoom ng 25 %, dinodoble ang cursor at sinusundan ang mouse. Muli, babalik sa normal.
+9552b9cb	Watercolor
+173eee22	Bokeh ng mga ilaw
+1c672adf	Baga
+03a0775c	Mga bilugang sulok na may transparency, repleksyon sa tubig at dobleng frame.
+c0bfa6e4	Screenshot
+2e3cde64	API key ng rehiyon
+683bef02	API key ng rehiyong ito (sa vault lang ng system sine-save)
+7e6ab265	Cinematic
+5fba238c	I-paste ang API key ng rehiyong ito
+3e290b0d	Nakakonekta: tinanggap ng rehiyon ang key.
+1f19cb77	I-configure ang key at ang Workspace ng napiling rehiyon sa Mga provider bago magpadala.
+478e9663	Neon outline
+52300acf	Kulay (neon, hologram at silhouette)
+732cadee	Kulay na pananatilihin (hue)
+41d56a54	Kulay ng frame
+1b272405	Kulay ng mga anino
+ba5a5e82	Kulay ng mga highlight
+ae9c0f5a	Kulay at larawan
+eb266f00	Data corruption
+2dac6085	Na-save ang credential, ngunit tinanggihan ng rehiyon ang key o ang Workspace. Tiyaking sa rehiyong ito ang dalawa.
+1086b233	Na-save ang credential, ngunit hindi ma-validate ang rehiyon sa ngayon.
+9e7a1f25	Na-save ang credential; hindi pa na-validate sa session na ito.
+29026d36	Ctrl+Alt
+78848eba	Nakapirming camera
+3d90b333	Handheld camera
+60ac350e	Thermal camera
+897beb52	Magtakda ng key sa Mga setting › Mga shortcut.
+421d8c4e	Nag-iiwan ng malinaw na guhit at unti-unting binlur ang natitira, parang miniature na modelo.
+6b7a02fc	Cartoon
+82d74418	Zoom blur
+d79e876f	I-desaturate ang natitira
+8fbb010d	Direksyon ng galaw
+70bf9c0f	Distortion ng screen
+27dec156	Distortion at glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Duotone asul at orange
+8e1d27bc	Duotone lila at pink
+f25f6d94	Duotone berde at dilaw
+635b730e	Duotone pula at itim
+8c424973	Address ng rehiyon
+f3afbf8a	Address ng rehiyon: {0}
+3145d5f9	Address na ginamit: {0}
+8e6226fd	Address: {0}
+abe7534d	Sketch na lapis
+b3273426	Naka-save na ang key na ito para sa ibang rehiyon. Hiwa-hiwalay ang mga key ng magkakaibang rehiyon: gamitin ang key na ginawa sa rehiyong ito.
+bc2eadb8	Hindi available ang modelong ito sa napiling rehiyon.
+5a45e7cd	Artistikong estilo
+74fec269	Hal.: workspace ID ng rehiyon
+feb4b1a2	Mga sira sa signal: digital noise, interference, kurbadong tube screen at data corruption.
+714ce50f	Mga kislap
+d2a36946	Isara ang tulong sa API key
+e1d5b6d6	Isara ang tulong sa rehiyon
+8601457e	Isara ang tulong sa Workspace ID
+ade2488b	Malambot na focus
+67cfe326	Mga nalalagas na dahon
+4cff4c6d	Frankfurt, Alemanya (code eu-central-1): rehiyon ng Europa. Piliin ito kung kailangang manatili sa Europa ang data.
+80ca2b91	Usok
+3a9bd016	Glitter
+dfafc147	I-record ang screen — naka-on ang zoom
+590a1c59	Film grain
+f0d12c95	Magaspang na grain
+6ba5d630	I-save ang rehiyon at i-validate ang koneksyon
+8b11df21	I-save at i-validate
+600102ba	Hologram
+63aa355b	Hong Kong (code cn-hongkong): rehiyon ng Hong Kong, na nangangailangan ng Workspace na ginawa roon.
+48cef74e	Ilaw
+8cf421f8	Panimulang larawan
+8448302c	Tilt
+18408c82	Ilagay ang Workspace ID ng rehiyong ito (mga letra, numero at gitling lang).
+5491b1e6	Interference ng signal
+62f1c496	Ihiwalay ang kulay
+73f894f0	Ihiwalay ang asul
+38d2167b	Ihiwalay ang orange
+68992b3e	Ihiwalay ang turquoise
+7c576ee9	Ihiwalay ang pula
+03c4eb2c	Lapad ng guhit
+cfe04f00	I-on o i-off ang zoom
+b1c86077	Mga speed line
+b752bf8f	Hitsura ng sine
+60bd4fa7	Animated na ilaw: mga sinag mula sa maliliwanag na bahagi, light sweep, flash at pulso ng ilaw.
+2372e3c7	Pinananatili lang ang isang hanay ng kulay (halimbawa, ang pula) at ginagawang itim at puti ang natitira.
+e324f95b	Mensahe ng rehiyon
+21f45953	Mga modelo ng rehiyon
+87df8125	Mga modelong available sa rehiyong ito ({0}): {1}
+cc9f2846	Mga modelo sa rehiyong ito ({0}): {1}
+efaca3bb	Off-peak mode
+9a933026	Gintong frame
+4c1c6940	Dobleng frame
+4bf85b25	Ipakita kung paano kunin ang key
+d8dd4f54	Ipakita kung saan makikita ang Workspace ID
+233dd570	Ipakita ang mga code at paliwanag ng mga rehiyon
+45010ff9	Galaw at camera
+03278bb7	Mga galaw at blur ng camera: motion blur at zoom blur, dolly zoom, handheld camera, mga bakas at speed line.
+f131d102	Walang modelo ng catalog sa rehiyong ito.
+1ffb2442	Sa system na ito, gumagana lang ito kapag nasa harapan ang window ng programa.
+0b81fa31	Sa system na ito, gumagana lang ito kapag nasa harapan ang window ng programa; o i-click ang Ihinto.
+bd982577	Hindi makontak ang rehiyon sa ngayon. Suriin ang koneksyon.
+d5693e51	Ambon
+7b3e3dae	Pinaghihiwalay ng Alibaba ang mga resource ayon sa rehiyon: ang API key, ang mga naka-enable na modelo at ang address ay kailangang mula sa PAREHONG rehiyon, at hindi gumagana sa ibang rehiyon ang key ng isang rehiyon. Piliin ang rehiyon kung saan mo ginawa ang Workspace. Ang app na mismo ang pipili ng tamang address; hindi ka magta-type ng anumang address.
+f136ddd8	Pinaghihiwalay ng Alibaba ang mga resource ayon sa rehiyon: ang key, Workspace at mga modelo ay laging mula sa iisang rehiyon. Ikaw ang pipili ng rehiyon; ang app ang nag-uugnay ng tamang address.
+eb688294	Kinikilala ng Workspace ID ang iyong workspace sa Alibaba Cloud Model Studio at ito ang unang bahagi ng address ng API. Para mahanap ito, pumasok sa console ng Model Studio, buksan ang Workspace Management sa napiling rehiyon at kopyahin ang ID ng workspace; kung wala pa, gumawa ng isa roon, at piliin ang rehiyon. Mga letra, numero at gitling lang ang gamitin. Kailangan ng sariling Workspace ang Tokyo at Hong Kong; hindi gumagana sa ibang rehiyon ang Workspace ng isang rehiyon.
+1581b9b6	Hindi pa available ang zoom sa system na ito.
+dd76ff48	Pinagmulan ng ilaw (pahalang)
+bc54f4db	Pinagmulan ng ilaw (patayo)
+fe166961	Mas maliit ang mga frame kaysa sa width × height.
+24e78829	Taglagas na may hangin
+51808298	Ihinto ang pag-record
+2dfe1834	Mga particle at atmospera
+49b193f9	Mga particle at atmospera: alikabok, ambon, usok, kislap, baga, glitter at nalalagas na dahon.
+a8c18343	Beijing, mainland China (code cn-beijing): hiwalay na account, key at Workspace mula sa mga internasyonal na rehiyon.
+1dc56bde	Kinukulayan ang mga anino at highlight ng dalawang kulay na pipiliin mo, parang poster na dalawang tinta.
+92cdd930	Oil painting
+d608eebf	Lumulutang na alikabok
+beefce7f	Posisyon ng malinaw na guhit
+2daa83d0	Unang frame
+3e1b24b6	Pulso ng ilaw
+8eb9edbd	Komiks
+684b806a	Film burn
+c8df19e8	Mga bakas ng galaw
+3bd473d3	Pagandahin ang mga kulay
+0bdbdc8e	Repleksyon sa tubig
+1433152b	Rehiyon
+850bb7d9	Hindi kilalang rehiyon.
+e9321a5b	Rehiyon ng provider
+09fc11c5	Inalis ang rehiyon: binura mula sa vault ang key at ang Workspace.
+deb7fa66	Nakakonekta ang rehiyong {0}. Na-save ang credential sa vault ng system.
+880ec219	Mga naka-configure na rehiyon
+5a28d0ff	Mga rehiyon ng provider na ito
+c13d2a4a	Alisin ang rehiyon
+d0e9e649	Digital noise
+644919a2	Seed (binabago ang random na resulta)
+1bee29f6	Silhouette
+5c71b600	Digital na signal
+9e23e90a	Nawalang signal
+56474e3d	Singapore (code ap-southeast-1): internasyonal na rehiyon ng Alibaba, ang pinakaginagamit sa labas ng China, na may pinakamaraming modelong Wan.
+a8f2b7c8	Mapangarapin
+5c87f595	Laki (repleksyon at frame)
+99a52c05	Mga shortcut key ng pag-record
+344d3041	Tube screen
+afeb436d	Teksto ng tulong sa API key
+18a3a785	Teksto ng tulong sa rehiyon
+ab10f2e0	Teksto ng tulong sa Workspace ID
+0113dd83	Tilt-shift (miniature)
+65759c1c	Uri ng shot
+24502d88	Binabago ang video: cartoon, sketch, komiks, neon outline, silhouette, thermal, hologram, X-ray, watercolor o oil.
+0019a73b	Visual na pagbabago
+ebc31008	Guhit at detalye
+fa78b5df	Tokyo, Japan (code ap-northeast-1): rehiyon ng Japan, na nangangailangan ng Workspace na ginawa roon.
+fb478477	Isang tuloy-tuloy na shot, walang putol.
+a95246af	Gumagana kapag naka-minimize ang programa.
+9ca9c5bc	Binabalidate ang rehiyon
+404848c9	I-validate
+20434b83	I-validate ang rehiyon
+932673df	Light sweep
+4e8dca28	Hangin (kaliwa ↔ kanan)
+a43151d5	Vidu
+1069b433	Virginia, USA (code us-east-1): rehiyon ng Estados Unidos. Piliin ito kung kailangang manatili sa US ang data.
+f8d783aa	Maraming shot (putol ng camera) sa iisang video. Gumagana lang kapag naka-on ang prompt expansion.
+8fe0a5e6	Maliwanag at bahagyang malabong belo na nagpapalambot ng mga detalye at nagbibigay ng mapangarapin na dating.
+ef73a4c1	Pahalang na 16:9 na video sa 1080P Full HD (1920×1080). Mas malinaw, mas matagal at mas mahal.
+1f3b026a	Pahalang na 16:9 na video sa 720P (1280×720). Magandang balanse ng kalidad at presyo.
+72100c2c	Pahalang na 4:3 na video sa 1080P (1632×1248). Mas malinaw, mas matagal at mas mahal.
+faf3a6bf	Pahalang na 4:3 na video sa 720P (1088×832).
+af118f81	Parisukat na 1:1 na video sa 1080P (1440×1440). Mas malinaw, mas matagal at mas mahal.
+4465ca24	Parisukat na 1:1 na video sa 720P (960×960). Angkop para sa mga feed ng social media.
+b5cc5dcb	Patayong 3:4 na video sa 1080P (1248×1632). Mas malinaw, mas matagal at mas mahal.
+1ddca0b7	Patayong 3:4 na video sa 720P (832×1088).
+fab972c6	Patayong 9:16 na video sa 1080P (1080×1920). Mas malinaw, mas matagal at mas mahal.
+49b62b28	Patayong 9:16 na video sa 720P (720×1280). Angkop para sa Reels, Stories at Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Zoom ng pag-record ng screen
+12d8e7d1	Zoom habang nagre-record ng screen
+5d7e2171	segundo ng video sa 1080P
+fbd0c149	segundo ng video sa 1080P na may audio
+c898d896	segundo ng video sa 1080P na walang audio
+c87b866b	segundo ng video sa 480P
+11f1d8ea	segundo ng video sa 540p
+5029a494	segundo ng video sa 720P
+d92ecd20	segundo ng video sa 720P na may audio
+ac8c95df	segundo ng video sa 720P na walang audio
+57fadc75	Huling frame
+16babae5	● Nagre-record  {0}  ·  naka-on ang zoom   (pindutin ang F10 o i-click ang Ihinto para tapusin)

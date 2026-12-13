@@ -29,7 +29,7 @@ SKIP_RELATIVE = (os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Providers'), os
 LOWER_WORDS = ('animada', 'clipe', 'completa', 'decodificar', 'dedicada', 'desconhecida', 'desconhecido', 'efeito', 'elipse',
                'fala', 'horizontal', 'imagem', 'integrada/compartilhada', 'invertida', 'livre', 'pessoa', 'quadrado', 'rastreada', 'semitons', 'trecho',
                'trechos', 'trilha', 'vazio', 'vertical')
-IGNORED = {'{0}-{1}-{2:yyyyMMdd-HHmmss}.mp4', 'Vc', 'Vc{0}', 'Auto,*', 'Command', 'Contents', 'Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace'}
+IGNORED = {'\\\\.\\pipe\\{0}', 'carte graph', 'med-tela-{0}', 'placa de video', '{0}-{1}-{2:yyyyMMdd-HHmmss}.mp4', 'Vc', 'Vc{0}', 'Auto,*', 'Command', 'Contents', 'Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace'}
 XAML_ATTRS = ('Text', 'Content', 'Header', 'ToolTip', 'Title', 'AutomationProperties.Name', 'AutomationProperties.HelpText',
               'Tag', 'Description', 'Label', 'PlaceholderText', 'ToolTip.Tip', 'Watermark')
 LOG_CALL = re.compile(r'\b(Log(Information|Warning|Error|Debug|Trace|Critical)|_logger\.\w+|logger\.\w+|Debug\.\w+|Trace\.\w+)\s*\($')

@@ -341,7 +341,6 @@ e4ce7c09	Sebelumnya
 3a386c75	Analisis gerakan
 ea267171	Analisis audio
 788210bc	Saat Anda mengklik Rekam, program diminimalkan dan perekaman dimulai setelah hitung mundur 5 detik. Untuk menghentikan perekaman, buka lagi program (dari taskbar atau Dock) lalu klik Berhenti.
-c2544121	Saat Anda mengklik Rekam, program diminimalkan dan perekaman dimulai setelah hitung mundur 5 detik. Untuk menghentikan perekaman, tekan F10.
 008a9fe4	Saat memasang, aplikasi mengunduh berkas model dari sumber resmi (huggingface.co dan github.com), di 
 da2f8d8f	Saat memasang, aplikasi mengunduh berkas model dari sumber resmi (huggingface.co dan github.com), di alamat tetap, dan memeriksa tanda tangan SHA-256 masing-masing. Tidak ada data Anda yang dikirim: video, audio, dan proyek tetap hanya di komputer ini. Paket .medmodel yang dibuat disimpan dan dapat disalin untuk dipasang di komputer lain tanpa internet.
 d0f790ac	Saat menyimpan, program dimulai ulang dengan bahasa baru dan membuka kembali proyek yang disimpan.
@@ -4460,3 +4459,204 @@ b867a13b	Pelacakan masker ini berakhir pada {0} dtk, tetapi klip berlangsung sam
 671328f0	Picsart-AI-Research/MI-GAN, generator 512 × 512 (ekspor ONNX FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Menghapus objek memerlukan model pengisi (MI-GAN), yang berjalan di komputer ini, sebaiknya di kartu grafis.
 487366e7	Menghapus objek dari foto dan video: mengisi area masker dengan latar belakang yang kemungkinan ada di belakangnya. Masukan tetap 512 × 512, hanya berjalan di prosesor. Alternatif yang lebih lambat dari MI-GAN; jika keduanya terpasang, MI-GAN yang dipakai.
+9574287a	A kunci API (API Key) dibuat di konsol Model Studio, di wilayah dan Workspace yang sama dengan yang dipilih di atas. Kunci dari wilayah berbeda bersifat independen: simpan satu kunci per wilayah. Kunci hanya disimpan di brankas kredensial sistem dan tidak ditampilkan lagi; aplikasi menolak kunci yang sama di dua wilayah.
+198b6814	Kunci tidak memiliki izin atau batas penggunaan telah tercapai.
+2b3223f6	Wilayah menolak kunci atau Workspace. Periksa apakah keduanya berasal dari wilayah ini.
+c460846e	Aberasi kromatik
+6e2b258e	Akses '{0}' mengulang sebuah wilayah.
+d2483845	Akses '{0}' memiliki wilayah tidak valid '{1}'.
+68946dd0	Bantuan kunci API
+2f569f3d	Bantuan wilayah
+56fb85bc	Bantuan Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Tinggi pita tajam
+0d2b7ca6	Suasana
+e0ecee0b	Memperbesar 25 %, menggandakan kursor, dan mengikuti mouse. Tekan lagi untuk kembali normal.
+08926f23	Anamorfik
+c28bb304	Saat Anda mengeklik Rekam, program diminimalkan dan perekaman dimulai setelah hitung mundur 5 detik.
+91feca05	Tampilan sinema: butiran film, film terbakar, anamorfik, bokeh cahaya, dan aberasi kromatik.
+022300c5	Tekan dan lepas tanpa tombol lain di antaranya: memperbesar 25 %, menggandakan kursor, dan mengikuti mouse. Tekan lagi untuk kembali normal.
+9552b9cb	Cat air
+173eee22	Bokeh cahaya
+1c672adf	Bara api
+03a0775c	Sudut membulat dengan transparansi, pantulan di air, dan bingkai ganda.
+c0bfa6e4	Tangkapan layar
+2e3cde64	Kunci API wilayah
+683bef02	Kunci API wilayah ini (disimpan hanya di brankas sistem)
+7e6ab265	Sinematik
+5fba238c	Tempel kunci API wilayah ini
+3e290b0d	Terhubung: wilayah menerima kunci.
+1f19cb77	Atur kunci dan Workspace wilayah yang dipilih di Penyedia sebelum mengirim.
+478e9663	Kontur neon
+52300acf	Warna (neon, hologram, dan siluet)
+732cadee	Warna yang dipertahankan (rona)
+41d56a54	Warna bingkai
+1b272405	Warna bayangan
+ba5a5e82	Warna sorotan
+ae9c0f5a	Warna dan gambar
+eb266f00	Kerusakan data
+2dac6085	Kredensial tersimpan, tetapi wilayah menolak kunci atau Workspace. Periksa apakah keduanya berasal dari wilayah ini.
+1086b233	Kredensial tersimpan, tetapi wilayah tidak dapat divalidasi sekarang.
+9e7a1f25	Kredensial tersimpan; belum divalidasi di sesi ini.
+29026d36	Ctrl+Alt
+78848eba	Kamera diam
+3d90b333	Kamera genggam
+60ac350e	Kamera termal
+897beb52	Tetapkan sebuah tombol di Pengaturan › Pintasan.
+421d8c4e	Menyisakan satu pita tajam dan mengaburkan sisanya secara bertahap, seperti maket miniatur.
+6b7a02fc	Kartun
+82d74418	Blur zoom
+d79e876f	Kurangi saturasi sisanya
+8fbb010d	Arah gerakan
+70bf9c0f	Distorsi layar
+27dec156	Distorsi dan glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Duotone biru dan oranye
+8e1d27bc	Duotone ungu dan merah muda
+f25f6d94	Duotone hijau dan kuning
+635b730e	Duotone merah dan hitam
+8c424973	Alamat wilayah
+f3afbf8a	Alamat wilayah: {0}
+3145d5f9	Alamat yang digunakan: {0}
+8e6226fd	Alamat: {0}
+abe7534d	Sketsa pensil
+b3273426	Kunci ini sudah disimpan untuk wilayah lain. Kunci dari wilayah berbeda bersifat independen: gunakan kunci yang dibuat di wilayah ini.
+bc2eadb8	Model ini tidak tersedia di wilayah yang dipilih.
+5a45e7cd	Gaya artistik
+74fec269	Mis.: ID workspace wilayah
+feb4b1a2	Gangguan sinyal: derau digital, interferensi, layar tabung melengkung, dan kerusakan data.
+714ce50f	Percikan api
+d2a36946	Tutup bantuan kunci API
+e1d5b6d6	Tutup bantuan wilayah
+8601457e	Tutup bantuan Workspace ID
+ade2488b	Fokus lembut
+67cfe326	Daun berguguran
+4cff4c6d	Frankfurt, Jerman (kode eu-central-1): wilayah Eropa. Pilih jika data harus tetap berada di Eropa.
+80ca2b91	Asap
+3a9bd016	Glitter
+dfafc147	Rekam layar — zoom aktif
+590a1c59	Butiran film
+f0d12c95	Butiran tebal
+6ba5d630	Simpan wilayah dan validasi koneksi
+8b11df21	Simpan dan validasi
+600102ba	Hologram
+63aa355b	Hong Kong (kode cn-hongkong): wilayah Hong Kong, yang memerlukan Workspace yang dibuat di sana.
+48cef74e	Pencahayaan
+8cf421f8	Gambar awal
+8448302c	Kemiringan
+18408c82	Masukkan Workspace ID wilayah ini (hanya huruf, angka, dan tanda hubung).
+5491b1e6	Interferensi sinyal
+62f1c496	Isolasi warna
+73f894f0	Isolasi biru
+38d2167b	Isolasi oranye
+68992b3e	Isolasi turkuois
+7c576ee9	Isolasi merah
+03c4eb2c	Lebar pita
+cfe04f00	Aktifkan atau nonaktifkan zoom
+b1c86077	Garis kecepatan
+b752bf8f	Tampilan sinema
+60bd4fa7	Cahaya beranimasi: sinar dari area terang, sapuan cahaya, kilatan, dan denyut cahaya.
+2372e3c7	Mempertahankan hanya satu rentang warna (misalnya merah) dan membuat sisanya hitam putih.
+e324f95b	Pesan wilayah
+21f45953	Model wilayah
+87df8125	Model yang tersedia di wilayah ini ({0}): {1}
+cc9f2846	Model di wilayah ini ({0}): {1}
+efaca3bb	Mode di luar jam sibuk
+9a933026	Bingkai emas
+4c1c6940	Bingkai ganda
+4bf85b25	Tampilkan cara mendapatkan kunci
+d8dd4f54	Tampilkan di mana menemukan Workspace ID
+233dd570	Tampilkan kode dan penjelasan wilayah
+45010ff9	Gerakan dan kamera
+03278bb7	Gerakan dan blur kamera: blur gerak dan zoom, dolly zoom, kamera genggam, jejak, dan garis kecepatan.
+f131d102	Tidak ada model katalog di wilayah ini.
+1ffb2442	Di sistem ini hanya berlaku saat jendela program berada di latar depan.
+0b81fa31	Di sistem ini hanya berlaku saat jendela program berada di latar depan; atau klik Berhenti.
+bd982577	Tidak dapat menghubungi wilayah sekarang. Periksa koneksi Anda.
+d5693e51	Kabut tipis
+7b3e3dae	Alibaba memisahkan sumber daya per wilayah: kunci API, model yang diaktifkan, dan alamat harus berasal dari wilayah YANG SAMA, dan kunci dari satu wilayah tidak berfungsi di wilayah lain. Pilih wilayah tempat Anda membuat Workspace. Aplikasi memilih alamat yang benar secara otomatis; Anda tidak perlu mengetik alamat apa pun.
+f136ddd8	Alibaba memisahkan sumber daya per wilayah: kunci, Workspace, dan model selalu berasal dari wilayah yang sama. Anda memilih wilayah; alamat yang benar dikaitkan oleh aplikasi.
+eb688294	Workspace ID mengidentifikasi ruang kerja Anda di Alibaba Cloud Model Studio dan merupakan bagian pertama dari alamat API. Untuk menemukannya, masuk ke konsol Model Studio, buka Manajemen Workspace (Workspace Management) di wilayah yang dipilih, dan salin ID workspace; jika belum ada, buat di sana dengan memilih wilayah. Gunakan hanya huruf, angka, dan tanda hubung. Tokyo dan Hong Kong memerlukan Workspace sendiri; Workspace satu wilayah tidak berlaku di wilayah lain.
+1581b9b6	Zoom belum tersedia di sistem ini.
+dd76ff48	Sumber cahaya (horizontal)
+bc54f4db	Sumber cahaya (vertikal)
+fe166961	Frame lebih kecil dari width × height.
+24e78829	Musim gugur berangin
+51808298	Hentikan perekaman
+2dfe1834	Partikel dan suasana
+49b193f9	Partikel dan atmosfer: debu, kabut tipis, asap, percikan api, bara, glitter, dan daun berguguran.
+a8c18343	Beijing, Tiongkok daratan (kode cn-beijing): akun, kunci, dan Workspace terpisah dari wilayah internasional.
+1dc56bde	Mewarnai bayangan dan sorotan dengan dua warna pilihan Anda, seperti poster dua tinta.
+92cdd930	Lukisan cat minyak
+d608eebf	Debu melayang
+beefce7f	Posisi pita tajam
+2daa83d0	Frame pertama
+3e1b24b6	Denyut cahaya
+8eb9edbd	Komik
+684b806a	Film terbakar
+c8df19e8	Jejak gerakan
+3bd473d3	Pertegas warna
+0bdbdc8e	Pantulan di air
+1433152b	Wilayah
+850bb7d9	Wilayah tidak dikenal.
+e9321a5b	Wilayah penyedia
+09fc11c5	Wilayah dihapus: kunci dan Workspace dihapus dari brankas.
+deb7fa66	Wilayah {0} terhubung. Kredensial disimpan di brankas sistem.
+880ec219	Wilayah yang dikonfigurasi
+5a28d0ff	Wilayah penyedia ini
+c13d2a4a	Hapus wilayah
+d0e9e649	Derau digital
+644919a2	Seed (mengubah pengacakan)
+1bee29f6	Siluet
+5c71b600	Sinyal digital
+9e23e90a	Sinyal hilang
+56474e3d	Singapura (kode ap-southeast-1): wilayah internasional Alibaba, yang paling banyak digunakan di luar Tiongkok, dengan jumlah model Wan terbanyak.
+a8f2b7c8	Melamun
+5c87f595	Ukuran (pantulan dan bingkai)
+99a52c05	Tombol pintas perekaman
+344d3041	Layar tabung
+afeb436d	Teks bantuan kunci API
+18a3a785	Teks bantuan wilayah
+ab10f2e0	Teks bantuan Workspace ID
+0113dd83	Tilt-shift (miniatur)
+65759c1c	Jenis shot
+24502d88	Mengubah video: kartun, sketsa, komik, kontur neon, siluet, termal, hologram, sinar-X, cat air, atau minyak.
+0019a73b	Transformasi visual
+ebc31008	Garis dan detail
+fa78b5df	Tokyo, Jepang (kode ap-northeast-1): wilayah Jepang, yang memerlukan Workspace yang dibuat di sana.
+fb478477	Satu shot berkelanjutan, tanpa potongan.
+a95246af	Berlaku dengan program diminimalkan.
+9ca9c5bc	Memvalidasi wilayah
+404848c9	Validasi
+20434b83	Validasi wilayah
+932673df	Sapuan cahaya
+4e8dca28	Angin (kiri ↔ kanan)
+a43151d5	Vidu
+1069b433	Virginia, AS (kode us-east-1): wilayah Amerika Serikat. Pilih jika data harus tetap berada di AS.
+f8d783aa	Beberapa shot (potongan kamera) dalam video yang sama. Hanya berlaku dengan perluasan prompt aktif.
+8fe0a5e6	Tabir cahaya yang lembut dan sedikit buram, yang melunakkan detail dan memberi kesan melamun.
+ef73a4c1	Video horizontal 16:9 dalam 1080P Full HD (1920×1080). Lebih tajam, lebih lama, dan lebih mahal.
+1f3b026a	Video horizontal 16:9 dalam 720P (1280×720). Keseimbangan yang baik antara kualitas dan biaya.
+72100c2c	Video horizontal 4:3 dalam 1080P (1632×1248). Lebih tajam, lebih lama, dan lebih mahal.
+faf3a6bf	Video horizontal 4:3 dalam 720P (1088×832).
+af118f81	Video persegi 1:1 dalam 1080P (1440×1440). Lebih tajam, lebih lama, dan lebih mahal.
+4465ca24	Video persegi 1:1 dalam 720P (960×960). Cocok untuk feed media sosial.
+b5cc5dcb	Video vertikal 3:4 dalam 1080P (1248×1632). Lebih tajam, lebih lama, dan lebih mahal.
+1ddca0b7	Video vertikal 3:4 dalam 720P (832×1088).
+fab972c6	Video vertikal 9:16 dalam 1080P (1080×1920). Lebih tajam, lebih lama, dan lebih mahal.
+49b62b28	Video vertikal 9:16 dalam 720P (720×1280). Cocok untuk Reels, Stories, dan Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Zoom perekaman layar
+12d8e7d1	Zoom saat merekam layar
+5d7e2171	detik video 1080P
+fbd0c149	detik video 1080P dengan audio
+c898d896	detik video 1080P tanpa audio
+c87b866b	detik video 480P
+11f1d8ea	detik video 540p
+5029a494	detik video 720P
+d92ecd20	detik video 720P dengan audio
+ac8c95df	detik video 720P tanpa audio
+57fadc75	Frame terakhir
+16babae5	● Merekam  {0}  ·  zoom aktif   (tekan F10 atau klik Berhenti untuk mengakhiri)

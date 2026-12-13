@@ -1517,7 +1517,6 @@ c17a983d	Applies to the cut before the selected clip.
 c1b2f978	 · hue
 c23c0fb4	New version available
 c2440898	Template name
-c2544121	When you click Record, the program is minimized and recording starts after a 5-second countdown. To stop recording, press F10.
 c2553487	Enable stabilization
 c260f7a0	New project
 c29337f0	A freeze frame cannot be played in reverse.
@@ -4139,3 +4138,204 @@ b867a13b	The tracking of this mask ends at {0} s, but the clip runs to {1} s. Af
 671328f0	Picsart-AI-Research/MI-GAN, 512 × 512 generator (ONNX export FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Removing the object needs a fill model (MI-GAN), which runs on this computer, preferably on the graphics card.
 487366e7	Removes objects from photos and videos: fills the mask area with the background that probably lies behind it. Fixed 512 × 512 input, runs only on the processor. Slower alternative to MI-GAN; if both are installed, MI-GAN is used.
+9574287a	The API key is created in the Model Studio console, in the same region and Workspace chosen above. Keys from different regions are independent: keep one key per region. The key is stored only in the system credential vault and is not shown again; the app rejects the same key in two regions.
+198b6814	The key lacks permission or the usage limit was reached.
+2b3223f6	The region rejected the key or the Workspace. Check that both belong to this region.
+c460846e	Chromatic aberration
+6e2b258e	Access '{0}' repeats a region.
+d2483845	Access '{0}' has an invalid region '{1}'.
+68946dd0	API key help
+2f569f3d	Region help
+56fb85bc	Workspace ID help
+3d5dc278	Alibaba
+fcae8d15	Height of the sharp band
+0d2b7ca6	Ambience
+e0ecee0b	Expands by 25%, doubles the cursor and follows the mouse. Again, it returns to normal.
+08926f23	Anamorphic
+c28bb304	When you click Record, the program is minimized and recording starts after a 5-second countdown.
+91feca05	Cinema look: film grain, film burn, anamorphic, light bokeh and chromatic aberration.
+022300c5	Press and release, with no other key in between: expands by 25%, doubles the cursor and follows the mouse. Again, it returns to normal.
+9552b9cb	Watercolor
+173eee22	Light bokeh
+1c672adf	Embers
+03a0775c	Rounded corners with transparency, water reflection and double frame.
+c0bfa6e4	Screen capture
+2e3cde64	Region API key
+683bef02	API key for this region (stored only in the system vault)
+7e6ab265	Cinematic
+5fba238c	Paste the API key for this region
+3e290b0d	Connected: the region accepted the key.
+1f19cb77	Set the key and Workspace for the chosen region in Providers before sending.
+478e9663	Neon outline
+52300acf	Color (neon, hologram and silhouette)
+732cadee	Color to keep (hue)
+41d56a54	Frame color
+1b272405	Shadow color
+ba5a5e82	Highlight color
+ae9c0f5a	Color and image
+eb266f00	Data corruption
+2dac6085	Credential stored, but the region rejected the key or the Workspace. Check that both belong to this region.
+1086b233	Credential stored, but the region could not be validated right now.
+9e7a1f25	Credential stored; not yet validated in this session.
+29026d36	Ctrl+Alt
+78848eba	Fixed camera
+3d90b333	Handheld camera
+60ac350e	Thermal camera
+897beb52	Set a key in Settings › Shortcuts.
+421d8c4e	Leaves a sharp band and gradually blurs the rest, like a miniature model.
+6b7a02fc	Cartoon
+82d74418	Zoom blur
+d79e876f	Desaturate the rest
+8fbb010d	Direction of movement
+70bf9c0f	Screen distortion
+27dec156	Distortion and glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Blue and orange duotone
+8e1d27bc	Purple and pink duotone
+f25f6d94	Green and yellow duotone
+635b730e	Red and black duotone
+8c424973	Region address
+f3afbf8a	Region address: {0}
+3145d5f9	Address used: {0}
+8e6226fd	Address: {0}
+abe7534d	Pencil sketch
+b3273426	This key is already stored for another region. Keys from different regions are independent: use the key created in this region.
+bc2eadb8	This model is not available in the chosen region.
+5a45e7cd	Artistic style
+74fec269	E.g.: the region's workspace ID
+feb4b1a2	Signal faults: digital noise, interference, curved CRT screen and data corruption.
+714ce50f	Sparks
+d2a36946	Close the API key help
+e1d5b6d6	Close the region help
+8601457e	Close the Workspace ID help
+ade2488b	Soft focus
+67cfe326	Falling leaves
+4cff4c6d	Frankfurt, Germany (code eu-central-1): Europe region. Choose it if your data must stay in Europe.
+80ca2b91	Smoke
+3a9bd016	Glitter
+dfafc147	Record screen — zoom on
+590a1c59	Film grain
+f0d12c95	Heavy grain
+6ba5d630	Store the region and validate the connection
+8b11df21	Store and validate
+600102ba	Hologram
+63aa355b	Hong Kong (code cn-hongkong): Hong Kong region, which requires a Workspace created in it.
+48cef74e	Lighting
+8cf421f8	Start image
+8448302c	Tilt
+18408c82	Enter the Workspace ID for this region (letters, numbers and hyphens only).
+5491b1e6	Signal interference
+62f1c496	Isolate color
+73f894f0	Isolate blue
+38d2167b	Isolate orange
+68992b3e	Isolate turquoise
+7c576ee9	Isolate red
+03c4eb2c	Band width
+cfe04f00	Turn zoom on or off
+b1c86077	Speed lines
+b752bf8f	Cinema look
+60bd4fa7	Animated light: rays from bright areas, light sweep, flash and light pulse.
+2372e3c7	Keeps only one color range (for example, red) and leaves the rest in black and white.
+e324f95b	Region message
+21f45953	Region models
+87df8125	Models available in this region ({0}): {1}
+cc9f2846	Models in this region ({0}): {1}
+efaca3bb	Off-peak mode
+9a933026	Golden frame
+4c1c6940	Double frame
+4bf85b25	Show how to get the key
+d8dd4f54	Show where to find the Workspace ID
+233dd570	Show the region codes and explanations
+45010ff9	Motion and camera
+03278bb7	Camera movements and blurs: motion and zoom blur, dolly zoom, handheld camera, trails and speed lines.
+f131d102	No catalog model in this region.
+1ffb2442	On this system it only works with the program window in the foreground.
+0b81fa31	On this system it only works with the program window in the foreground; or click Stop.
+bd982577	Could not reach the region right now. Check your connection.
+d5693e51	Mist
+7b3e3dae	Alibaba separates resources by region: the API key, the enabled models and the address must all be from the SAME region, and a key from one region does not work in another. Choose the region where you created the Workspace. The app picks the right address by itself; you do not type any address.
+f136ddd8	Alibaba separates resources by region: key, Workspace and models always belong to the same region. You choose the region; the app associates the right address.
+eb688294	The Workspace ID identifies your workspace in Alibaba Cloud Model Studio and is the first part of the API address. To find it, sign in to the Model Studio console, open Workspace Management in the chosen region and copy the workspace ID; if there is none yet, create one there, choosing the region. Use only letters, numbers and hyphens. Tokyo and Hong Kong require their own Workspace; a region's Workspace is not valid in another.
+1581b9b6	Zoom is not yet available on this system.
+dd76ff48	Light source (horizontal)
+bc54f4db	Light source (vertical)
+fe166961	The frames are smaller than width × height.
+24e78829	Windy autumn
+51808298	Stop recording
+2dfe1834	Particles and ambience
+49b193f9	Particles and atmosphere: dust, mist, smoke, sparks, embers, glitter and falling leaves.
+a8c18343	Beijing, mainland China (code cn-beijing): account, key and Workspace separate from the international regions.
+1dc56bde	Paints the shadows and highlights with two colors of your choice, like a two-ink poster.
+92cdd930	Oil painting
+d608eebf	Floating dust
+beefce7f	Position of the sharp band
+2daa83d0	First frame
+3e1b24b6	Light pulse
+8eb9edbd	Comics
+684b806a	Film burn
+c8df19e8	Motion trails
+3bd473d3	Enhance colors
+0bdbdc8e	Water reflection
+1433152b	Region
+850bb7d9	Unknown region.
+e9321a5b	Provider region
+09fc11c5	Region removed: the key and the Workspace were deleted from the vault.
+deb7fa66	Region {0} connected. The credential was stored in the system vault.
+880ec219	Configured regions
+5a28d0ff	This provider's regions
+c13d2a4a	Remove the region
+d0e9e649	Digital noise
+644919a2	Seed (changes the draw)
+1bee29f6	Silhouette
+5c71b600	Digital signal
+9e23e90a	Signal lost
+56474e3d	Singapore (code ap-southeast-1): Alibaba's international region, the most used outside China, with the largest number of Wan models.
+a8f2b7c8	Dreamy
+5c87f595	Size (reflection and frame)
+99a52c05	Recording shortcut keys
+344d3041	CRT screen
+afeb436d	API key help text
+18a3a785	Region help text
+ab10f2e0	Workspace ID help text
+0113dd83	Tilt-shift (miniature)
+65759c1c	Shot type
+24502d88	Transforms the video: cartoon, sketch, comics, neon outline, silhouette, thermal, hologram, X-ray, watercolor or oil.
+0019a73b	Visual transformation
+ebc31008	Stroke and detail
+fa78b5df	Tokyo, Japan (code ap-northeast-1): Japan region, which requires a Workspace created in it.
+fb478477	A single continuous shot, with no cuts.
+a95246af	Works with the program minimized.
+9ca9c5bc	Validating the region
+404848c9	Validate
+20434b83	Validate the region
+932673df	Light sweep
+4e8dca28	Wind (left ↔ right)
+a43151d5	Vidu
+1069b433	Virginia, USA (code us-east-1): United States region. Choose it if your data must stay in the US.
+f8d783aa	Multiple shots (camera cuts) in the same video. Only works with prompt expansion turned on.
+8fe0a5e6	A luminous, slightly blurred veil that softens details and gives a dreamy look.
+ef73a4c1	Horizontal 16:9 video in 1080P Full HD (1920×1080). Sharper, takes longer and costs more.
+1f3b026a	Horizontal 16:9 video in 720P (1280×720). Good balance between quality and cost.
+72100c2c	Horizontal 4:3 video in 1080P (1632×1248). Sharper, takes longer and costs more.
+faf3a6bf	Horizontal 4:3 video in 720P (1088×832).
+af118f81	Square 1:1 video in 1080P (1440×1440). Sharper, takes longer and costs more.
+4465ca24	Square 1:1 video in 720P (960×960). Suits social media feeds.
+b5cc5dcb	Vertical 3:4 video in 1080P (1248×1632). Sharper, takes longer and costs more.
+1ddca0b7	Vertical 3:4 video in 720P (832×1088).
+fab972c6	Vertical 9:16 video in 1080P (1080×1920). Sharper, takes longer and costs more.
+49b62b28	Vertical 9:16 video in 720P (720×1280). Suits Reels, Stories and Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Screen recording zoom
+12d8e7d1	Zoom during screen recording
+5d7e2171	second of 1080P video
+fbd0c149	second of 1080P video with audio
+c898d896	second of 1080P video without audio
+c87b866b	second of 480P video
+11f1d8ea	second of 540p video
+5029a494	second of 720P video
+d92ecd20	second of 720P video with audio
+ac8c95df	second of 720P video without audio
+57fadc75	Last frame
+16babae5	● Recording  {0}  ·  zoom on   (press F10 or click Stop to finish)

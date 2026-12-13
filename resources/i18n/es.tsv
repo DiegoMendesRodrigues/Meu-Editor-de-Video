@@ -1392,7 +1392,6 @@ c17a983d	Se aplica al corte antes del clip seleccionado.
 c1b2f978	 · tono
 c23c0fb4	Nueva versión disponible
 c2440898	Nombre de la plantilla
-c2544121	Al hacer clic en Grabar, el programa se minimiza y la grabación comienza tras una cuenta atrás de 5 segundos. Para detenerla, pulse F10.
 c2553487	Activar estabilización
 c260f7a0	Nuevo proyecto
 c29337f0	Un fotograma congelado no se puede reproducir al revés.
@@ -3918,3 +3917,204 @@ b867a13b	El seguimiento de esta máscara termina en {0} s, pero el clip llega ha
 671328f0	Picsart-AI-Research/MI-GAN, generador de 512 × 512 (exportación ONNX FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Eliminar el objeto necesita un modelo de relleno (MI-GAN), que se ejecuta en este equipo, preferiblemente en la tarjeta gráfica.
 487366e7	Elimina objetos de fotos y vídeos: rellena el área de la máscara con el fondo que probablemente hay detrás. Entrada fija de 512 × 512, se ejecuta solo en el procesador. Alternativa más lenta a MI-GAN; si están instalados los dos, se usa MI-GAN.
+9574287a	La clave de API (API Key) se crea en la consola de Model Studio, en la misma región y el mismo Workspace elegidos arriba. Las claves de regiones distintas son independientes: guarde una clave por región. La clave se guarda solo en el almacén de credenciales del sistema y no se vuelve a mostrar; la aplicación rechaza la misma clave en dos regiones.
+198b6814	La clave no tiene permiso o se alcanzó el límite de uso.
+2b3223f6	La región rechazó la clave o el Workspace. Compruebe que son de esta región.
+c460846e	Aberración cromática
+6e2b258e	El acceso '{0}' repite una región.
+d2483845	El acceso '{0}' tiene una región no válida '{1}'.
+68946dd0	Ayuda de la clave de API
+2f569f3d	Ayuda de la región
+56fb85bc	Ayuda del Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Altura de la franja nítida
+0d2b7ca6	Ambiente
+e0ecee0b	Amplía un 25 %, duplica el cursor y sigue el ratón. De nuevo, vuelve a la normalidad.
+08926f23	Anamórfico
+c28bb304	Al hacer clic en Grabar, el programa se minimiza y la grabación empieza tras una cuenta atrás de 5 segundos.
+91feca05	Aspecto de cine: grano de película, quemadura de película, anamórfico, bokeh de las luces y aberración cromática.
+022300c5	Pulse y suelte, sin otra tecla en medio: amplía un 25 %, duplica el cursor y sigue el ratón. De nuevo, vuelve a la normalidad.
+9552b9cb	Acuarela
+173eee22	Bokeh de las luces
+1c672adf	Brasas
+03a0775c	Esquinas redondeadas con transparencia, reflejo en el agua y marco doble.
+c0bfa6e4	Captura de pantalla
+2e3cde64	Clave de API de la región
+683bef02	Clave de API de esta región (guardada solo en el almacén del sistema)
+7e6ab265	Cinematográficos
+5fba238c	Pegue la clave de API de esta región
+3e290b0d	Conectada: la región aceptó la clave.
+1f19cb77	Configure la clave y el Workspace de la región elegida en Proveedores antes de enviar.
+478e9663	Contorno neón
+52300acf	Color (neón, holograma y silueta)
+732cadee	Color que mantener (matiz)
+41d56a54	Color del marco
+1b272405	Color de las sombras
+ba5a5e82	Color de las luces altas
+ae9c0f5a	Color e imagen
+eb266f00	Corrupción de datos
+2dac6085	Credencial guardada, pero la región rechazó la clave o el Workspace. Compruebe que ambos son de esta región.
+1086b233	Credencial guardada, pero no se pudo validar la región ahora.
+9e7a1f25	Credencial guardada; aún no validada en esta sesión.
+29026d36	Ctrl+Alt
+78848eba	Cámara fija
+3d90b333	Cámara en mano
+60ac350e	Cámara térmica
+897beb52	Defina una tecla en Configuración › Atajos.
+421d8c4e	Deja una franja nítida y desenfoca gradualmente el resto, como una maqueta en miniatura.
+6b7a02fc	Dibujo animado
+82d74418	Desenfoque de zoom
+d79e876f	Desaturar el resto
+8fbb010d	Dirección del movimiento
+70bf9c0f	Distorsión de pantalla
+27dec156	Distorsión y glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Duotone azul y naranja
+8e1d27bc	Duotone morado y rosa
+f25f6d94	Duotone verde y amarillo
+635b730e	Duotone rojo y negro
+8c424973	Dirección de la región
+f3afbf8a	Dirección de la región: {0}
+3145d5f9	Dirección usada: {0}
+8e6226fd	Dirección: {0}
+abe7534d	Boceto a lápiz
+b3273426	Esta clave ya está guardada para otra región. Las claves de regiones distintas son independientes: use la clave creada en esta región.
+bc2eadb8	Este modelo no está disponible en la región elegida.
+5a45e7cd	Estilo artístico
+74fec269	Ej.: ID del workspace de la región
+feb4b1a2	Fallos de señal: ruido digital, interferencia, pantalla de tubo curva y corrupción de datos.
+714ce50f	Chispas
+d2a36946	Cerrar la ayuda de la clave de API
+e1d5b6d6	Cerrar la ayuda de la región
+8601457e	Cerrar la ayuda del Workspace ID
+ade2488b	Enfoque suave
+67cfe326	Hojas cayendo
+4cff4c6d	Fráncfort, Alemania (código eu-central-1): región de Europa. Elíjala si los datos deben permanecer en Europa.
+80ca2b91	Humo
+3a9bd016	Glitter
+dfafc147	Grabar pantalla — zoom activado
+590a1c59	Grano de película
+f0d12c95	Grano pesado
+6ba5d630	Guardar la región y validar la conexión
+8b11df21	Guardar y validar
+600102ba	Holograma
+63aa355b	Hong Kong (código cn-hongkong): región de Hong Kong, que exige un Workspace creado en ella.
+48cef74e	Iluminación
+8cf421f8	Imagen inicial
+8448302c	Inclinación
+18408c82	Indique el Workspace ID de esta región (solo letras, números y guion).
+5491b1e6	Interferencia de señal
+62f1c496	Aislar color
+73f894f0	Aislar el azul
+38d2167b	Aislar el naranja
+68992b3e	Aislar el turquesa
+7c576ee9	Aislar el rojo
+03c4eb2c	Ancho de la franja
+cfe04f00	Activar o desactivar el zoom
+b1c86077	Líneas de velocidad
+b752bf8f	Aspecto de cine
+60bd4fa7	Luz animada: rayos desde las zonas claras, barrido de luz, destello y pulso de luz.
+2372e3c7	Mantiene solo una franja de color (por ejemplo, el rojo) y deja el resto en blanco y negro.
+e324f95b	Mensaje de la región
+21f45953	Modelos de la región
+87df8125	Modelos disponibles en esta región ({0}): {1}
+cc9f2846	Modelos en esta región ({0}): {1}
+efaca3bb	Modo fuera de pico
+9a933026	Marco dorado
+4c1c6940	Marco doble
+4bf85b25	Mostrar cómo obtener la clave
+d8dd4f54	Mostrar dónde encontrar el Workspace ID
+233dd570	Mostrar los códigos y explicaciones de las regiones
+45010ff9	Movimiento y cámara
+03278bb7	Movimientos y desenfoques de cámara: desenfoque de movimiento y de zoom, dolly zoom, cámara en mano, estelas y líneas de velocidad.
+f131d102	Ningún modelo del catálogo en esta región.
+1ffb2442	En este sistema solo funciona con la ventana del programa en primer plano.
+0b81fa31	En este sistema solo funciona con la ventana del programa en primer plano; o haga clic en Detener.
+bd982577	No se pudo contactar con la región ahora. Compruebe la conexión.
+d5693e51	Neblina
+7b3e3dae	Alibaba separa los recursos por región: la clave de API, los modelos habilitados y la dirección deben ser de la MISMA región, y una clave de una región no funciona en otra. Elija la región en la que creó el Workspace. La aplicación elige sola la dirección correcta; usted no escribe ninguna dirección.
+f136ddd8	Alibaba separa los recursos por región: clave, Workspace y modelos son siempre de la misma región. Usted elige la región; la aplicación asocia la dirección correcta.
+eb688294	El Workspace ID identifica su espacio de trabajo en Alibaba Cloud Model Studio y es la primera parte de la dirección de la API. Para encontrarlo, entre en la consola de Model Studio, abra Gestión de Workspaces (Workspace Management) en la región elegida y copie el ID del workspace; si aún no hay uno, créelo allí, eligiendo la región. Use solo letras, números y guion. Tokio y Hong Kong exigen un Workspace propio; el Workspace de una región no vale en otra.
+1581b9b6	El zoom aún no está disponible en este sistema.
+dd76ff48	Origen de la luz (horizontal)
+bc54f4db	Origen de la luz (vertical)
+fe166961	Los fotogramas son menores que width × height.
+24e78829	Otoño con viento
+51808298	Detener la grabación
+2dfe1834	Partículas y ambiente
+49b193f9	Partículas y atmósfera: polvo, neblina, humo, chispas, brasas, glitter y hojas cayendo.
+a8c18343	Pekín, China continental (código cn-beijing): cuenta, clave y Workspace separados de las regiones internacionales.
+1dc56bde	Pinta las sombras y las luces altas con dos colores a su elección, como en un cartel de dos tintas.
+92cdd930	Pintura al óleo
+d608eebf	Polvo flotante
+beefce7f	Posición de la franja nítida
+2daa83d0	Primer fotograma
+3e1b24b6	Pulso de luz
+8eb9edbd	Cómic
+684b806a	Quemadura de película
+c8df19e8	Estelas de movimiento
+3bd473d3	Realzar los colores
+0bdbdc8e	Reflejo en el agua
+1433152b	Región
+850bb7d9	Región desconocida.
+e9321a5b	Región del proveedor
+09fc11c5	Región eliminada: la clave y el Workspace se borraron del almacén.
+deb7fa66	Región {0} conectada. La credencial se guardó en el almacén del sistema.
+880ec219	Regiones configuradas
+5a28d0ff	Regiones de este proveedor
+c13d2a4a	Eliminar la región
+d0e9e649	Ruido digital
+644919a2	Semilla (cambia el sorteo)
+1bee29f6	Silueta
+5c71b600	Señal digital
+9e23e90a	Señal perdida
+56474e3d	Singapur (código ap-southeast-1): región internacional de Alibaba, la más usada fuera de China, con el mayor número de modelos Wan.
+a8f2b7c8	Soñador
+5c87f595	Tamaño (reflejo y marco)
+99a52c05	Teclas de atajo de la grabación
+344d3041	Pantalla de tubo
+afeb436d	Texto de ayuda de la clave de API
+18a3a785	Texto de ayuda de la región
+ab10f2e0	Texto de ayuda del Workspace ID
+0113dd83	Tilt-shift (miniatura)
+65759c1c	Tipo de plano
+24502d88	Transforma el vídeo: dibujo animado, boceto, cómic, contorno neón, silueta, térmico, holograma, rayos X, acuarela u óleo.
+0019a73b	Transformación visual
+ebc31008	Trazo y detalle
+fa78b5df	Tokio, Japón (código ap-northeast-1): región de Japón, que exige un Workspace creado en ella.
+fb478477	Un único plano continuo, sin cortes.
+a95246af	Funciona con el programa minimizado.
+9ca9c5bc	Validando la región
+404848c9	Validar
+20434b83	Validar la región
+932673df	Barrido de luz
+4e8dca28	Viento (izquierda ↔ derecha)
+a43151d5	Vidu
+1069b433	Virginia, EE. UU. (código us-east-1): región de Estados Unidos. Elíjala si los datos deben permanecer en EE. UU.
+f8d783aa	Varios planos (cortes de cámara) en el mismo vídeo. Solo funciona con la expansión del prompt activada.
+8fe0a5e6	Velo luminoso y ligeramente desenfocado, que suaviza los detalles y da un aire soñador.
+ef73a4c1	Vídeo horizontal 16:9 en 1080P Full HD (1920×1080). Más nítido, tarda más y cuesta más.
+1f3b026a	Vídeo horizontal 16:9 en 720P (1280×720). Buen equilibrio entre calidad y coste.
+72100c2c	Vídeo horizontal 4:3 en 1080P (1632×1248). Más nítido, tarda más y cuesta más.
+faf3a6bf	Vídeo horizontal 4:3 en 720P (1088×832).
+af118f81	Vídeo cuadrado 1:1 en 1080P (1440×1440). Más nítido, tarda más y cuesta más.
+4465ca24	Vídeo cuadrado 1:1 en 720P (960×960). Sirve para feeds de redes sociales.
+b5cc5dcb	Vídeo vertical 3:4 en 1080P (1248×1632). Más nítido, tarda más y cuesta más.
+1ddca0b7	Vídeo vertical 3:4 en 720P (832×1088).
+fab972c6	Vídeo vertical 9:16 en 1080P (1080×1920). Más nítido, tarda más y cuesta más.
+49b62b28	Vídeo vertical 9:16 en 720P (720×1280). Sirve para Reels, Stories y Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Zoom de la grabación de pantalla
+12d8e7d1	Zoom durante la grabación de pantalla
+5d7e2171	segundo de vídeo 1080P
+fbd0c149	segundo de vídeo 1080P con audio
+c898d896	segundo de vídeo 1080P sin audio
+c87b866b	segundo de vídeo 480P
+11f1d8ea	segundo de vídeo 540p
+5029a494	segundo de vídeo 720P
+d92ecd20	segundo de vídeo 720P con audio
+ac8c95df	segundo de vídeo 720P sin audio
+57fadc75	Último fotograma
+16babae5	● Grabando  {0}  ·  zoom activado   (pulse F10 o haga clic en Detener para terminar)

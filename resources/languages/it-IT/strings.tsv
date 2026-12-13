@@ -339,7 +339,6 @@ e4ce7c09	Precedente
 3a386c75	Analisi del movimento
 ea267171	Analisi audio
 788210bc	Quando fai clic su Registra, il programma viene ridotto a icona e la registrazione inizia dopo un conto alla rovescia di 5 secondi. Per fermare la registrazione, riapri il programma (dalla barra delle applicazioni o dal Dock) e fai clic su Interrompi.
-c2544121	Quando fai clic su Registra, il programma viene ridotto a icona e la registrazione inizia dopo un conto alla rovescia di 5 secondi. Per fermare la registrazione, premi F10.
 008a9fe4	Durante l'installazione, l'applicazione scarica i file dei modelli dalle origini ufficiali (huggingface.co e github.com), in 
 da2f8d8f	Durante l'installazione, l'applicazione scarica i file dei modelli dalle origini ufficiali (huggingface.co e github.com), a indirizzi fissi, e verifica la firma SHA-256 di ciascuno. Nessun tuo dato viene inviato: video, audio e progetti restano solo su questo computer. I pacchetti .medmodel generati vengono conservati e possono essere copiati per l'installazione su un altro computer senza internet.
 d0f790ac	Al salvataggio, il programma si riavvia nella nuova lingua e riapre il progetto salvato.
@@ -4458,3 +4457,204 @@ b867a13b	Il tracciamento di questa maschera termina a {0} s, ma la clip arriva f
 671328f0	Picsart-AI-Research/MI-GAN, generatore 512 × 512 (esportazione ONNX FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Rimuovere l'oggetto richiede un modello di riempimento (MI-GAN), che funziona su questo computer, preferibilmente sulla scheda video.
 487366e7	Rimuove oggetti da foto e video: riempie l'area della maschera con lo sfondo che probabilmente si trova dietro. Ingresso fisso di 512 × 512, funziona solo sul processore. Alternativa più lenta a MI-GAN; se sono installati entrambi, si usa MI-GAN.
+9574287a	La chiave API (API Key) si crea nella console di Model Studio, nella stessa regione e nello stesso Workspace scelti sopra. Le chiavi di regioni diverse sono indipendenti: conserva una chiave per regione. La chiave viene salvata solo nell'archivio delle credenziali del sistema e non viene mostrata di nuovo; l'app rifiuta la stessa chiave in due regioni.
+198b6814	La chiave non ha il permesso o il limite di utilizzo è stato raggiunto.
+2b3223f6	La regione ha rifiutato la chiave o il Workspace. Verifica che appartengano a questa regione.
+c460846e	Aberrazione cromatica
+6e2b258e	L'accesso '{0}' ripete una regione.
+d2483845	L'accesso '{0}' ha una regione non valida '{1}'.
+68946dd0	Guida alla chiave API
+2f569f3d	Guida alla regione
+56fb85bc	Guida al Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Altezza della fascia nitida
+0d2b7ca6	Atmosfera
+e0ecee0b	Ingrandisce del 25 %, raddoppia il cursore e segue il mouse. Premi di nuovo per tornare normale.
+08926f23	Anamorfico
+c28bb304	Quando fai clic su Registra, il programma viene ridotto a icona e la registrazione inizia dopo un conto alla rovescia di 5 secondi.
+91feca05	Aspetto cinematografico: grana della pellicola, pellicola bruciata, anamorfico, bokeh delle luci e aberrazione cromatica.
+022300c5	Premi e rilascia, senza altri tasti in mezzo: ingrandisce del 25 %, raddoppia il cursore e segue il mouse. Premi di nuovo per tornare normale.
+9552b9cb	Acquerello
+173eee22	Bokeh delle luci
+1c672adf	Braci
+03a0775c	Angoli arrotondati con trasparenza, riflesso sull'acqua e doppia cornice.
+c0bfa6e4	Cattura schermo
+2e3cde64	Chiave API della regione
+683bef02	Chiave API di questa regione (salvata solo nell'archivio del sistema)
+7e6ab265	Cinematografici
+5fba238c	Incolla la chiave API di questa regione
+3e290b0d	Connessa: la regione ha accettato la chiave.
+1f19cb77	Configura la chiave e il Workspace della regione scelta in Provider prima di inviare.
+478e9663	Contorno neon
+52300acf	Colore (neon, ologramma e silhouette)
+732cadee	Colore da mantenere (tonalità)
+41d56a54	Colore della cornice
+1b272405	Colore delle ombre
+ba5a5e82	Colore delle luci
+ae9c0f5a	Colore e immagine
+eb266f00	Corruzione dei dati
+2dac6085	Credenziale salvata, ma la regione ha rifiutato la chiave o il Workspace. Verifica che entrambi appartengano a questa regione.
+1086b233	Credenziale salvata, ma non è stato possibile convalidare la regione ora.
+9e7a1f25	Credenziale salvata; non ancora convalidata in questa sessione.
+29026d36	Ctrl+Alt
+78848eba	Camera fissa
+3d90b333	Camera a mano
+60ac350e	Camera termica
+897beb52	Definisci un tasto in Impostazioni › Scorciatoie.
+421d8c4e	Lascia una fascia nitida e sfoca gradualmente il resto, come in un plastico in miniatura.
+6b7a02fc	Cartone animato
+82d74418	Sfocatura zoom
+d79e876f	Desatura il resto
+8fbb010d	Direzione del movimento
+70bf9c0f	Distorsione dello schermo
+27dec156	Distorsione e glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Duotone blu e arancione
+8e1d27bc	Duotone viola e rosa
+f25f6d94	Duotone verde e giallo
+635b730e	Duotone rosso e nero
+8c424973	Indirizzo della regione
+f3afbf8a	Indirizzo della regione: {0}
+3145d5f9	Indirizzo usato: {0}
+8e6226fd	Indirizzo: {0}
+abe7534d	Schizzo a matita
+b3273426	Questa chiave è già salvata per un'altra regione. Le chiavi di regioni diverse sono indipendenti: usa la chiave creata in questa regione.
+bc2eadb8	Questo modello non è disponibile nella regione scelta.
+5a45e7cd	Stile artistico
+74fec269	Es.: ID del workspace della regione
+feb4b1a2	Disturbi del segnale: rumore digitale, interferenza, schermo a tubo curvo e corruzione dei dati.
+714ce50f	Scintille
+d2a36946	Chiudi la guida alla chiave API
+e1d5b6d6	Chiudi la guida alla regione
+8601457e	Chiudi la guida al Workspace ID
+ade2488b	Messa a fuoco morbida
+67cfe326	Foglie che cadono
+4cff4c6d	Francoforte, Germania (codice eu-central-1): regione dell'Europa. Scegli questa se i dati devono restare in Europa.
+80ca2b91	Fumo
+3a9bd016	Glitter
+dfafc147	Registra schermo — zoom attivo
+590a1c59	Grana della pellicola
+f0d12c95	Grana pesante
+6ba5d630	Salva la regione e convalida la connessione
+8b11df21	Salva e convalida
+600102ba	Ologramma
+63aa355b	Hong Kong (codice cn-hongkong): regione di Hong Kong, che richiede un Workspace creato al suo interno.
+48cef74e	Illuminazione
+8cf421f8	Immagine iniziale
+8448302c	Inclinazione
+18408c82	Indica il Workspace ID di questa regione (solo lettere, numeri e trattino).
+5491b1e6	Interferenza del segnale
+62f1c496	Isola colore
+73f894f0	Isola il blu
+38d2167b	Isola l'arancione
+68992b3e	Isola il turchese
+7c576ee9	Isola il rosso
+03c4eb2c	Larghezza della fascia
+cfe04f00	Attiva o disattiva lo zoom
+b1c86077	Linee di velocità
+b752bf8f	Look cinematografico
+60bd4fa7	Luce animata: raggi dalle aree chiare, scansione di luce, flash e impulso di luce.
+2372e3c7	Mantiene solo una gamma di colore (per esempio il rosso) e lascia il resto in bianco e nero.
+e324f95b	Messaggio della regione
+21f45953	Modelli della regione
+87df8125	Modelli disponibili in questa regione ({0}): {1}
+cc9f2846	Modelli in questa regione ({0}): {1}
+efaca3bb	Modalità fuori picco
+9a933026	Cornice dorata
+4c1c6940	Cornice doppia
+4bf85b25	Mostra come ottenere la chiave
+d8dd4f54	Mostra dove trovare il Workspace ID
+233dd570	Mostra i codici e le spiegazioni delle regioni
+45010ff9	Movimento e camera
+03278bb7	Movimenti e sfocature di camera: sfocatura di movimento e di zoom, dolly zoom, camera a mano, scie e linee di velocità.
+f131d102	Nessun modello del catalogo in questa regione.
+1ffb2442	Su questo sistema vale solo con la finestra del programma in primo piano.
+0b81fa31	Su questo sistema vale solo con la finestra del programma in primo piano; oppure fai clic su Interrompi.
+bd982577	Impossibile contattare la regione ora. Controlla la connessione.
+d5693e51	Foschia
+7b3e3dae	Alibaba separa le risorse per regione: la chiave API, i modelli abilitati e l'indirizzo devono essere della STESSA regione, e una chiave di una regione non funziona in un'altra. Scegli la regione in cui hai creato il Workspace. L'app sceglie da sola l'indirizzo giusto; non devi digitare alcun indirizzo.
+f136ddd8	Alibaba separa le risorse per regione: chiave, Workspace e modelli sono sempre della stessa regione. Tu scegli la regione; l'indirizzo giusto viene associato dall'app.
+eb688294	Il Workspace ID identifica il tuo spazio di lavoro in Alibaba Cloud Model Studio ed è la prima parte dell'indirizzo dell'API. Per trovarlo, accedi alla console di Model Studio, apri Gestione dei Workspace (Workspace Management) nella regione scelta e copia l'ID del workspace; se non ne esiste ancora uno, crealo lì, scegliendo la regione. Usa solo lettere, numeri e trattino. Tokyo e Hong Kong richiedono un Workspace proprio; il Workspace di una regione non vale in un'altra.
+1581b9b6	Lo zoom non è ancora disponibile su questo sistema.
+dd76ff48	Origine della luce (orizzontale)
+bc54f4db	Origine della luce (verticale)
+fe166961	I fotogrammi sono più piccoli di width × height.
+24e78829	Autunno ventoso
+51808298	Interrompi la registrazione
+2dfe1834	Particelle e atmosfera
+49b193f9	Particelle e atmosfera: polvere, foschia, fumo, scintille, braci, glitter e foglie che cadono.
+a8c18343	Pechino, Cina continentale (codice cn-beijing): account, chiave e Workspace separati dalle regioni internazionali.
+1dc56bde	Colora ombre e luci con due colori a tua scelta, come in un manifesto a due inchiostri.
+92cdd930	Pittura a olio
+d608eebf	Polvere fluttuante
+beefce7f	Posizione della fascia nitida
+2daa83d0	Primo fotogramma
+3e1b24b6	Impulso di luce
+8eb9edbd	Fumetto
+684b806a	Pellicola bruciata
+c8df19e8	Scie di movimento
+3bd473d3	Esalta i colori
+0bdbdc8e	Riflesso sull'acqua
+1433152b	Regione
+850bb7d9	Regione sconosciuta.
+e9321a5b	Regione del provider
+09fc11c5	Regione rimossa: la chiave e il Workspace sono stati eliminati dall'archivio.
+deb7fa66	Regione {0} connessa. La credenziale è stata salvata nell'archivio del sistema.
+880ec219	Regioni configurate
+5a28d0ff	Regioni di questo provider
+c13d2a4a	Rimuovi la regione
+d0e9e649	Rumore digitale
+644919a2	Seed (cambia il sorteggio)
+1bee29f6	Silhouette
+5c71b600	Segnale digitale
+9e23e90a	Segnale perso
+56474e3d	Singapore (codice ap-southeast-1): regione internazionale di Alibaba, la più usata fuori dalla Cina, con il maggior numero di modelli Wan.
+a8f2b7c8	Sognante
+5c87f595	Dimensione (riflesso e cornice)
+99a52c05	Tasti di scelta rapida della registrazione
+344d3041	Schermo a tubo
+afeb436d	Testo di aiuto della chiave API
+18a3a785	Testo di aiuto della regione
+ab10f2e0	Testo di aiuto del Workspace ID
+0113dd83	Tilt-shift (miniatura)
+65759c1c	Tipo di inquadratura
+24502d88	Trasforma il video: cartone animato, schizzo, fumetto, contorno neon, silhouette, termico, ologramma, raggi X, acquerello o olio.
+0019a73b	Trasformazione visiva
+ebc31008	Tratto e dettaglio
+fa78b5df	Tokyo, Giappone (codice ap-northeast-1): regione del Giappone, che richiede un Workspace creato al suo interno.
+fb478477	Un'unica inquadratura continua, senza stacchi.
+a95246af	Vale con il programma ridotto a icona.
+9ca9c5bc	Convalida della regione
+404848c9	Convalida
+20434b83	Convalida la regione
+932673df	Scansione di luce
+4e8dca28	Vento (sinistra ↔ destra)
+a43151d5	Vidu
+1069b433	Virginia, USA (codice us-east-1): regione degli Stati Uniti. Scegli questa se i dati devono restare negli USA.
+f8d783aa	Più inquadrature (stacchi di camera) nello stesso video. Vale solo con l'espansione del prompt attiva.
+8fe0a5e6	Velo luminoso e leggermente sfocato, che ammorbidisce i dettagli e dà un tocco sognante.
+ef73a4c1	Video orizzontale 16:9 in 1080P Full HD (1920×1080). Più nitido, richiede più tempo e costa di più.
+1f3b026a	Video orizzontale 16:9 in 720P (1280×720). Buon equilibrio tra qualità e costo.
+72100c2c	Video orizzontale 4:3 in 1080P (1632×1248). Più nitido, richiede più tempo e costa di più.
+faf3a6bf	Video orizzontale 4:3 in 720P (1088×832).
+af118f81	Video quadrato 1:1 in 1080P (1440×1440). Più nitido, richiede più tempo e costa di più.
+4465ca24	Video quadrato 1:1 in 720P (960×960). Adatto ai feed dei social.
+b5cc5dcb	Video verticale 3:4 in 1080P (1248×1632). Più nitido, richiede più tempo e costa di più.
+1ddca0b7	Video verticale 3:4 in 720P (832×1088).
+fab972c6	Video verticale 9:16 in 1080P (1080×1920). Più nitido, richiede più tempo e costa di più.
+49b62b28	Video verticale 9:16 in 720P (720×1280). Adatto a Reels, Stories e Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Zoom della registrazione dello schermo
+12d8e7d1	Zoom durante la registrazione dello schermo
+5d7e2171	secondo di video 1080P
+fbd0c149	secondo di video 1080P con audio
+c898d896	secondo di video 1080P senza audio
+c87b866b	secondo di video 480P
+11f1d8ea	secondo di video 540p
+5029a494	secondo di video 720P
+d92ecd20	secondo di video 720P con audio
+ac8c95df	secondo di video 720P senza audio
+57fadc75	Ultimo fotogramma
+16babae5	● Registrazione  {0}  ·  zoom attivo   (premi F10 o fai clic su Interrompi per terminare)

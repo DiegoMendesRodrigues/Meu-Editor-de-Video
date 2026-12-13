@@ -94,6 +94,8 @@ Step by step, silent installation, uninstalling and the development environment 
 
 ### Image, color and compositing
 
+- **New visual effects** in eight families (color and image, cinematic, lighting, distortion and glitch, particles and ambience, camera motion, compositing, artistic transformation): 11 effect types with 59 ready-made presets, deterministic through a **seed** so the preview and the export match.
+
 - Position, scale, rotation, opacity, **2.5D perspective**, blend modes and keyframes on every property.
 - **Crop** and **Apply crop to video** (the project and the export take the cropped size).
 - **Auto reframe** to 9:16, 1:1, 4:5 or 16:9, following the face, the body or the center of the frame.
@@ -141,6 +143,8 @@ Step by step, silent installation, uninstalling and the development environment 
   run on the graphics card (DirectML on Windows) or on the CPU (Linux).
 
 ### Recording and export
+
+- **Zoom while recording the screen** (Windows): a tap on **Ctrl+Alt** zooms the recorded screen by 25 %, doubles the cursor and follows the mouse; another tap goes back. The recording window lists the shortcuts before you start.
 
 - **Record screen, webcam and microphone** at the same time, choosing the monitor, with the webcam in a corner, a
   countdown and **F10** to stop. On Linux the screen is recorded under Xorg (X11); on Wayland, screen recording is

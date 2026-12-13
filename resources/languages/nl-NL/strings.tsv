@@ -341,7 +341,6 @@ e4ce7c09	Vorige
 3a386c75	Bewegingsanalyse
 ea267171	Audio-analyse
 788210bc	Wanneer je op Opnemen klikt, wordt het programma geminimaliseerd en start de opname na een aftelling van 5 seconden. Om de opname te stoppen open je het programma weer (via de taakbalk of het Dock) en klik je op Stoppen.
-c2544121	Wanneer je op Opnemen klikt, wordt het programma geminimaliseerd en start de opname na een aftelling van 5 seconden. Om de opname te stoppen, druk je op F10.
 008a9fe4	Bij het installeren downloadt de app de modelbestanden van de officiële bronnen (huggingface.co en github.com), in 
 da2f8d8f	Bij het installeren downloadt de app de modelbestanden van de officiële bronnen (huggingface.co en github.com), op vaste adressen, en controleert de SHA-256-handtekening van elk bestand. Er worden geen gegevens van jou verzonden: video's, audio en projecten blijven alleen op deze computer. De gegenereerde .medmodel-pakketten worden bewaard en kunnen naar een andere computer zonder internet worden gekopieerd om te installeren.
 d0f790ac	Bij het opslaan start het programma opnieuw in de nieuwe taal en opent het opgeslagen project opnieuw.
@@ -4460,3 +4459,204 @@ b867a13b	Het volgen van dit masker eindigt bij {0} s, maar de clip loopt tot {1}
 671328f0	Picsart-AI-Research/MI-GAN, generator van 512 × 512 (ONNX-export FreeHugsForRobots/ps-inpaint-migan)
 e035105b	Het verwijderen van het object vereist een vulmodel (MI-GAN), dat op deze computer draait, bij voorkeur op de videokaart.
 487366e7	Verwijdert objecten uit foto's en video's: vult het maskergebied met de achtergrond die er waarschijnlijk achter zit. Vaste invoer van 512 × 512, draait alleen op de processor. Tragere variant van MI-GAN; als beide zijn geïnstalleerd, wordt MI-GAN gebruikt.
+9574287a	De API-sleutel (API Key) maak je aan in de Model Studio-console, in dezelfde regio en dezelfde Workspace als hierboven gekozen. Sleutels van verschillende regio's zijn onafhankelijk: bewaar één sleutel per regio. De sleutel wordt alleen in de referentiekluis van het systeem bewaard en niet opnieuw getoond; de app weigert dezelfde sleutel in twee regio's.
+198b6814	De sleutel heeft geen toestemming of de gebruikslimiet is bereikt.
+2b3223f6	De regio heeft de sleutel of de Workspace geweigerd. Controleer of ze bij deze regio horen.
+c460846e	Chromatische aberratie
+6e2b258e	Toegang '{0}' herhaalt een regio.
+d2483845	Toegang '{0}' heeft een ongeldige regio '{1}'.
+68946dd0	Help bij de API-sleutel
+2f569f3d	Help bij de regio
+56fb85bc	Help bij de Workspace ID
+3d5dc278	Alibaba
+fcae8d15	Hoogte van de scherpe strook
+0d2b7ca6	Omgeving
+e0ecee0b	Zoomt 25 % in, verdubbelt de cursor en volgt de muis. Opnieuw indrukken om terug te keren naar normaal.
+08926f23	Anamorfisch
+c28bb304	Als je op Opnemen klikt, wordt het programma geminimaliseerd en begint de opname na een aftelling van 5 seconden.
+91feca05	Filmlook: filmkorrel, filmbrand, anamorfisch, bokeh van lichten en chromatische aberratie.
+022300c5	Druk en laat los, zonder andere toets ertussen: zoomt 25 % in, verdubbelt de cursor en volgt de muis. Opnieuw indrukken om terug te keren naar normaal.
+9552b9cb	Aquarel
+173eee22	Bokeh van lichten
+1c672adf	Gloeiende kolen
+03a0775c	Afgeronde hoeken met transparantie, spiegeling in water en dubbele lijst.
+c0bfa6e4	Schermopname
+2e3cde64	API-sleutel van de regio
+683bef02	API-sleutel van deze regio (alleen bewaard in de systeemkluis)
+7e6ab265	Filmisch
+5fba238c	Plak de API-sleutel van deze regio
+3e290b0d	Verbonden: de regio heeft de sleutel geaccepteerd.
+1f19cb77	Stel de sleutel en de Workspace van de gekozen regio in bij Aanbieders voordat je verzendt.
+478e9663	Neoncontour
+52300acf	Kleur (neon, hologram en silhouet)
+732cadee	Te behouden kleur (tint)
+41d56a54	Kleur van de lijst
+1b272405	Kleur van de schaduwen
+ba5a5e82	Kleur van de hooglichten
+ae9c0f5a	Kleur en beeld
+eb266f00	Datacorruptie
+2dac6085	Referentie bewaard, maar de regio heeft de sleutel of de Workspace geweigerd. Controleer of beide bij deze regio horen.
+1086b233	Referentie bewaard, maar de regio kon nu niet worden gevalideerd.
+9e7a1f25	Referentie bewaard; nog niet gevalideerd in deze sessie.
+29026d36	Ctrl+Alt
+78848eba	Vaste camera
+3d90b333	Handcamera
+60ac350e	Warmtecamera
+897beb52	Stel een toets in via Instellingen › Sneltoetsen.
+421d8c4e	Laat een scherpe strook staan en vervaagt de rest geleidelijk, zoals bij een maquette.
+6b7a02fc	Tekenfilm
+82d74418	Zoomvervaging
+d79e876f	Rest desatureren
+8fbb010d	Bewegingsrichting
+70bf9c0f	Schermvervorming
+27dec156	Vervorming en glitch
+7fcfdf91	Dolly zoom
+27e78e7e	Duotone
+cefbd559	Duotone blauw en oranje
+8e1d27bc	Duotone paars en roze
+f25f6d94	Duotone groen en geel
+635b730e	Duotone rood en zwart
+8c424973	Adres van de regio
+f3afbf8a	Adres van de regio: {0}
+3145d5f9	Gebruikt adres: {0}
+8e6226fd	Adres: {0}
+abe7534d	Potloodschets
+b3273426	Deze sleutel is al bewaard voor een andere regio. Sleutels van verschillende regio's zijn onafhankelijk: gebruik de sleutel die in deze regio is aangemaakt.
+bc2eadb8	Dit model is niet beschikbaar in de gekozen regio.
+5a45e7cd	Artistieke stijl
+74fec269	Bijv.: Workspace-ID van de regio
+feb4b1a2	Signaalstoringen: digitale ruis, interferentie, gebogen buisscherm en datacorruptie.
+714ce50f	Vonken
+d2a36946	Sluit de help bij de API-sleutel
+e1d5b6d6	Sluit de help bij de regio
+8601457e	Sluit de help bij de Workspace ID
+ade2488b	Zachte focus
+67cfe326	Vallende bladeren
+4cff4c6d	Frankfurt, Duitsland (code eu-central-1): regio in Europa. Kies deze als de gegevens in Europa moeten blijven.
+80ca2b91	Rook
+3a9bd016	Glitter
+dfafc147	Scherm opnemen — zoom aan
+590a1c59	Filmkorrel
+f0d12c95	Zware korrel
+6ba5d630	Regio bewaren en verbinding valideren
+8b11df21	Bewaren en valideren
+600102ba	Hologram
+63aa355b	Hong Kong (code cn-hongkong): regio Hongkong, die een daar aangemaakte Workspace vereist.
+48cef74e	Verlichting
+8cf421f8	Beginbeeld
+8448302c	Kanteling
+18408c82	Geef de Workspace ID van deze regio op (alleen letters, cijfers en koppelteken).
+5491b1e6	Signaalinterferentie
+62f1c496	Kleur isoleren
+73f894f0	Blauw isoleren
+38d2167b	Oranje isoleren
+68992b3e	Turquoise isoleren
+7c576ee9	Rood isoleren
+03c4eb2c	Breedte van de strook
+cfe04f00	Zoom aan- of uitzetten
+b1c86077	Snelheidslijnen
+b752bf8f	Filmlook
+60bd4fa7	Geanimeerd licht: stralen vanuit de lichte delen, lichtveeg, flits en lichtpuls.
+2372e3c7	Behoudt slechts één kleurbereik (bijvoorbeeld rood) en laat de rest in zwart-wit.
+e324f95b	Bericht van de regio
+21f45953	Modellen van de regio
+87df8125	Beschikbare modellen in deze regio ({0}): {1}
+cc9f2846	Modellen in deze regio ({0}): {1}
+efaca3bb	Daluurmodus
+9a933026	Gouden lijst
+4c1c6940	Dubbele lijst
+4bf85b25	Toon hoe je de sleutel krijgt
+d8dd4f54	Toon waar je de Workspace ID vindt
+233dd570	Toon de codes en uitleg van de regio's
+45010ff9	Beweging en camera
+03278bb7	Camerabewegingen en -vervagingen: bewegings- en zoomvervaging, dolly zoom, handcamera, sporen en snelheidslijnen.
+f131d102	Geen model uit de catalogus in deze regio.
+1ffb2442	Op dit systeem werkt het alleen als het programmavenster op de voorgrond staat.
+0b81fa31	Op dit systeem werkt het alleen als het programmavenster op de voorgrond staat; of klik op Stoppen.
+bd982577	Kan de regio nu niet bereiken. Controleer de verbinding.
+d5693e51	Nevel
+7b3e3dae	Alibaba scheidt de bronnen per regio: de API-sleutel, de ingeschakelde modellen en het adres moeten uit DEZELFDE regio komen, en een sleutel van de ene regio werkt niet in een andere. Kies de regio waarin je de Workspace hebt aangemaakt. De app kiest zelf het juiste adres; je hoeft geen adres in te typen.
+f136ddd8	Alibaba scheidt de bronnen per regio: sleutel, Workspace en modellen horen altijd bij dezelfde regio. Jij kiest de regio; het juiste adres wordt door de app gekoppeld.
+eb688294	De Workspace ID identificeert je werkruimte in Alibaba Cloud Model Studio en is het eerste deel van het API-adres. Om hem te vinden, ga je naar de Model Studio-console, open je Workspacebeheer (Workspace Management) in de gekozen regio en kopieer je de workspace-ID; als er nog geen is, maak je er daar een aan en kies je de regio. Gebruik alleen letters, cijfers en koppelteken. Tokio en Hongkong vereisen een eigen Workspace; de Workspace van een regio geldt niet in een andere.
+1581b9b6	Zoom is op dit systeem nog niet beschikbaar.
+dd76ff48	Lichtbron (horizontaal)
+bc54f4db	Lichtbron (verticaal)
+fe166961	De frames zijn kleiner dan width × height.
+24e78829	Winderige herfst
+51808298	Opname stoppen
+2dfe1834	Deeltjes en omgeving
+49b193f9	Deeltjes en atmosfeer: stof, nevel, rook, vonken, gloeiende kolen, glitter en vallende bladeren.
+a8c18343	Peking, Vasteland-China (code cn-beijing): account, sleutel en Workspace gescheiden van de internationale regio's.
+1dc56bde	Kleurt schaduwen en hooglichten met twee kleuren naar keuze, zoals op een tweekleurenposter.
+92cdd930	Olieverfschilderij
+d608eebf	Zwevend stof
+beefce7f	Positie van de scherpe strook
+2daa83d0	Eerste frame
+3e1b24b6	Lichtpuls
+8eb9edbd	Strip
+684b806a	Filmbrand
+c8df19e8	Bewegingssporen
+3bd473d3	Kleuren accentueren
+0bdbdc8e	Spiegeling in water
+1433152b	Regio
+850bb7d9	Onbekende regio.
+e9321a5b	Regio van de aanbieder
+09fc11c5	Regio verwijderd: de sleutel en de Workspace zijn uit de kluis gewist.
+deb7fa66	Regio {0} verbonden. De referentie is in de systeemkluis bewaard.
+880ec219	Geconfigureerde regio's
+5a28d0ff	Regio's van deze aanbieder
+c13d2a4a	Regio verwijderen
+d0e9e649	Digitale ruis
+644919a2	Seed (verandert de loting)
+1bee29f6	Silhouet
+5c71b600	Digitaal signaal
+9e23e90a	Signaal verloren
+56474e3d	Singapore (code ap-southeast-1): internationale regio van Alibaba, de meest gebruikte buiten China, met het grootste aantal Wan-modellen.
+a8f2b7c8	Dromerig
+5c87f595	Grootte (spiegeling en lijst)
+99a52c05	Sneltoetsen voor de opname
+344d3041	Buisscherm
+afeb436d	Helptekst bij de API-sleutel
+18a3a785	Helptekst bij de regio
+ab10f2e0	Helptekst bij de Workspace ID
+0113dd83	Tilt-shift (miniatuur)
+65759c1c	Type opname
+24502d88	Transformeert de video: tekenfilm, schets, strip, neoncontour, silhouet, thermisch, hologram, röntgen, aquarel of olieverf.
+0019a73b	Visuele transformatie
+ebc31008	Lijn en detail
+fa78b5df	Tokio, Japan (code ap-northeast-1): regio Japan, die een daar aangemaakte Workspace vereist.
+fb478477	Eén doorlopende opname, zonder sneden.
+a95246af	Werkt met het programma geminimaliseerd.
+9ca9c5bc	Regio valideren
+404848c9	Valideren
+20434b83	Regio valideren
+932673df	Lichtveeg
+4e8dca28	Wind (links ↔ rechts)
+a43151d5	Vidu
+1069b433	Virginia, VS (code us-east-1): regio van de Verenigde Staten. Kies deze als de gegevens in de VS moeten blijven.
+f8d783aa	Meerdere opnamen (camerasneden) in dezelfde video. Werkt alleen als de promptuitbreiding aan staat.
+8fe0a5e6	Lichtgevende, licht vervaagde sluier die details verzacht en een dromerige sfeer geeft.
+ef73a4c1	Horizontale video 16:9 in 1080P Full HD (1920×1080). Scherper, duurt langer en kost meer.
+1f3b026a	Horizontale video 16:9 in 720P (1280×720). Goede balans tussen kwaliteit en kosten.
+72100c2c	Horizontale video 4:3 in 1080P (1632×1248). Scherper, duurt langer en kost meer.
+faf3a6bf	Horizontale video 4:3 in 720P (1088×832).
+af118f81	Vierkante video 1:1 in 1080P (1440×1440). Scherper, duurt langer en kost meer.
+4465ca24	Vierkante video 1:1 in 720P (960×960). Geschikt voor socialemediafeeds.
+b5cc5dcb	Verticale video 3:4 in 1080P (1248×1632). Scherper, duurt langer en kost meer.
+1ddca0b7	Verticale video 3:4 in 720P (832×1088).
+fab972c6	Verticale video 9:16 in 1080P (1080×1920). Scherper, duurt langer en kost meer.
+49b62b28	Verticale video 9:16 in 720P (720×1280). Geschikt voor Reels, Stories en Shorts.
+889d8929	Workspace ID
+738edbfc	Workspace: {0}
+c1b71ff2	Zoom bij schermopname
+12d8e7d1	Zoom tijdens schermopname
+5d7e2171	seconde video 1080P
+fbd0c149	seconde video 1080P met audio
+c898d896	seconde video 1080P zonder audio
+c87b866b	seconde video 480P
+11f1d8ea	seconde video 540p
+5029a494	seconde video 720P
+d92ecd20	seconde video 720P met audio
+ac8c95df	seconde video 720P zonder audio
+57fadc75	Laatste frame
+16babae5	● Opnemen  {0}  ·  zoom aan   (druk op F10 of klik op Stoppen om te beëindigen)
