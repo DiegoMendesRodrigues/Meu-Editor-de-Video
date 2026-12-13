@@ -4445,10 +4445,8 @@ b8bedcc4	Bagay
 4607ea2d	Pinupunan ang bahagi ng mask, sa bawat frame ng clip, ng background na malamang na nasa likod ng bagay
 e7b3665e	Punan ang bahagi ng mask na "{0}" sa {1} frame ng background na malamang na nasa likod nito?\n\nTinatayang oras: {2}. Tumatakbo ang gawain sa computer na ito, frame por frame, at abala ang editor hanggang matapos (maaari mong kanselahin). Papalitan ng bagong video ang video ng clip; ibabalik ng Undo ang orihinal.
 e4d91bd9	Progreso ng gawain ng bagay
-476bf1d4	Nag-aalis ng mga bagay sa mga larawan at video: pinupunan ang bahagi ng mask ng background na malamang na nasa likod nito. Nakapirming input na 512 × 512, tumatakbo sa processor.
 203efdb7	Inaalis ang bagay…
 5ae3c689	Alisin ang bagay
-0ceb6e0b	Kailangan ng modelong LaMa para alisin ang bagay, na tumatakbo sa computer na ito.
 7415e761	Alisin ang bagay
 019d81f8	Alisin ang bagay (Komposisyon › Mga Mask › Gamitin ang bagay)
 bbc0b42e	Alisin ang bagay (AI)
@@ -4456,3 +4454,9 @@ bbc0b42e	Alisin ang bagay (AI)
 b98a7c72	Pumupunta sa unang frame ng susunod na shot at binubuksan ang matalinong brush, na minamarkahan na kung nasaan ang bagay
 20c1fd42	advimman/lama big-lama (ONNX export Carve/LaMa-ONNX)
 86cc55e5	Sumasagot batay sa manwal at sa katalogo ng mga AI, walang internet.
+7e6d3b8c	Nag-aalis ng mga bagay sa mga larawan at video: pinupunan ang bahagi ng mask ng background na malamang na nasa likod nito. Maliit na modelong ginawang mabilis: tumatakbo sa graphics card (DirectML) at sa processor. Ito ang modelong ginagamit bilang default sa Alisin ang bagay.
+e55e6dd9	MI-GAN (mag-alis ng bagay, mabilis)
+b867a13b	Natatapos ang pagsubaybay sa mask na ito sa {0} s, pero hanggang {1} s ang clip. Pagkatapos nito ay tumitigil ang mask at maaaring hindi matakpan ang bagay: mananatili ang natitirang video kung ano ito.\n\nPunan pa rin? Para matakpan ang buong clip, kanselahin at gamitin ang Sundan ang bagay (o Ituloy sa susunod na shot).
+671328f0	Picsart-AI-Research/MI-GAN, 512 × 512 na generator (ONNX export FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Kailangan ng modelong pampuno (MI-GAN) para alisin ang bagay, na tumatakbo sa computer na ito, mas mabuti sa graphics card.
+487366e7	Nag-aalis ng mga bagay sa mga larawan at video: pinupunan ang bahagi ng mask ng background na malamang na nasa likod nito. Nakapirming input na 512 × 512, tumatakbo lang sa processor. Mas mabagal na alternatibo sa MI-GAN; kung parehong naka-install, MI-GAN ang gagamitin.

@@ -13,8 +13,9 @@ namespace MeuEditorDeVideo.AIEngine.Vision;
 /// <summary>
 /// Remoção de objeto do vídeo com o LaMa (preenchimento de imagem): o FFmpeg decodifica os quadros, em cada um a área do objeto é
 /// preenchida pelo modelo (num recorte de 512 × 512 em volta do objeto, com a borda misturada ao resto do quadro) e o FFmpeg
-/// codifica o resultado (H.264) com o áudio original. O modelo tem entrada fixa de 512 × 512 e roda na CPU (a conversão FFT do LaMa
-/// não é aceita pelo DirectML).
+/// codifica o resultado (H.264) com o áudio original. Os modelos têm entrada fixa de 512 × 512: o MI-GAN (preferido, 28 MB) roda na GPU
+/// (DirectML) em cerca de 0,04 s por quadro; o LaMa, se estiver instalado, só roda na CPU (a conversão FFT dele não é aceita pelo
+/// DirectML) em cerca de 1,6 s por quadro.
 /// </summary>
 public sealed class VideoInpaintService(IModelRegistry registry, OnnxSessionFactory sessions, IFfmpegCli ffmpeg) : IVideoInpaintService
 {
@@ -24,7 +25,10 @@ public sealed class VideoInpaintService(IModelRegistry registry, OnnxSessionFact
 
     public bool IsAvailable => ffmpeg.Path is not null && Installed() is not null;
 
-    public double EstimatedSecondsPerFrame => 1.6;
+    /// <summary>Tempo por quadro conforme o modelo instalado e o dispositivo (medido: MI-GAN 0,04 s na GPU e 0,45 s na CPU; LaMa 1,6 s na CPU).</summary>
+    public double EstimatedSecondsPerFrame => Installed() is { } m && m.Manifest.Id.Contains("migan", StringComparison.OrdinalIgnoreCase)
+        ? (m.Manifest.Gpu && sessions.Effective == AiDevice.Gpu ? 0.15 : 0.55)
+        : 1.6;
 
     public Task InpaintAsync(InpaintJob job, IProgress<double>? progress = null, CancellationToken cancellationToken = default) =>
         Task.Run(() => Run(job, progress, cancellationToken), cancellationToken);
@@ -111,25 +115,7 @@ public sealed class VideoInpaintService(IModelRegistry registry, OnnxSessionFact
         Cv2.Resize(image, small, new Size(Side, Side), 0, 0, InterpolationFlags.Area);
         Cv2.Resize(maskCrop, smallMask, new Size(Side, Side), 0, 0, InterpolationFlags.Nearest);
 
-        var x = new DenseTensor<float>([1, 3, Side, Side]);
-        var m = new DenseTensor<float>([1, 1, Side, Side]);
-        for (var y = 0; y < Side; y++)
-            for (var xx = 0; xx < Side; xx++)
-            {
-                var p = small.At<Vec3b>(y, xx);
-                x[0, 0, y, xx] = p.Item2 / 255f;
-                x[0, 1, y, xx] = p.Item1 / 255f;
-                x[0, 2, y, xx] = p.Item0 / 255f;
-                m[0, 0, y, xx] = smallMask.At<byte>(y, xx) > 0 ? 1f : 0f;
-            }
-        using var run = session.Run([
-            NamedOnnxValue.CreateFromTensor("image", x),
-            NamedOnnxValue.CreateFromTensor("mask", m)]);
-        var o = run.First().AsTensor<float>();
-        using var filled = new Mat(Side, Side, MatType.CV_8UC3);
-        for (var y = 0; y < Side; y++)
-            for (var xx = 0; xx < Side; xx++)
-                filled.Set(y, xx, new Vec3b((byte)Math.Clamp(o[0, 2, y, xx], 0, 255), (byte)Math.Clamp(o[0, 1, y, xx], 0, 255), (byte)Math.Clamp(o[0, 0, y, xx], 0, 255)));
+        using var filled = session.InputMetadata.Count == 1 ? RunMiGan(session, small, smallMask) : RunLama(session, small, smallMask);
         using var back = new Mat();
         Cv2.Resize(filled, back, new Size(side, side), 0, 0, InterpolationFlags.Cubic);
 
@@ -146,6 +132,58 @@ public sealed class VideoInpaintService(IModelRegistry registry, OnnxSessionFact
                 var src = back.At<Vec3b>(y, xx);
                 image.Set(y, xx, new Vec3b((byte)(dst.Item0 + (src.Item0 - dst.Item0) * a), (byte)(dst.Item1 + (src.Item1 - dst.Item1) * a), (byte)(dst.Item2 + (src.Item2 - dst.Item2) * a)));
             }
+    }
+
+    /// <summary>LaMa: entradas "image" (RGB 0…1) e "mask" (1 = buraco); a saída vem em 0…255.</summary>
+    private static Mat RunLama(InferenceSession session, Mat small, Mat smallMask)
+    {
+        var x = new DenseTensor<float>([1, 3, Side, Side]);
+        var m = new DenseTensor<float>([1, 1, Side, Side]);
+        for (var y = 0; y < Side; y++)
+            for (var xx = 0; xx < Side; xx++)
+            {
+                var p = small.At<Vec3b>(y, xx);
+                x[0, 0, y, xx] = p.Item2 / 255f;
+                x[0, 1, y, xx] = p.Item1 / 255f;
+                x[0, 2, y, xx] = p.Item0 / 255f;
+                m[0, 0, y, xx] = smallMask.At<byte>(y, xx) > 0 ? 1f : 0f;
+            }
+        using var run = session.Run([
+            NamedOnnxValue.CreateFromTensor("image", x),
+            NamedOnnxValue.CreateFromTensor("mask", m)]);
+        var o = run.First().AsTensor<float>();
+        var filled = new Mat(Side, Side, MatType.CV_8UC3);
+        for (var y = 0; y < Side; y++)
+            for (var xx = 0; xx < Side; xx++)
+                filled.Set(y, xx, new Vec3b((byte)Math.Clamp(o[0, 2, y, xx], 0, 255), (byte)Math.Clamp(o[0, 1, y, xx], 0, 255), (byte)Math.Clamp(o[0, 0, y, xx], 0, 255)));
+        return filled;
+    }
+
+    /// <summary>
+    /// MI-GAN (gerador de 512 × 512): uma entrada de 4 canais, a máscara do que é conhecido menos 0,5 e a imagem em −1…1 com o
+    /// buraco zerado; a saída vem em −1…1.
+    /// </summary>
+    private static Mat RunMiGan(InferenceSession session, Mat small, Mat smallMask)
+    {
+        var t = new DenseTensor<float>([1, 4, Side, Side]);
+        for (var y = 0; y < Side; y++)
+            for (var xx = 0; xx < Side; xx++)
+            {
+                var known = smallMask.At<byte>(y, xx) > 0 ? 0f : 1f;
+                var p = small.At<Vec3b>(y, xx);
+                t[0, 0, y, xx] = known - 0.5f;
+                t[0, 1, y, xx] = (p.Item2 / 127.5f - 1f) * known;
+                t[0, 2, y, xx] = (p.Item1 / 127.5f - 1f) * known;
+                t[0, 3, y, xx] = (p.Item0 / 127.5f - 1f) * known;
+            }
+        using var run = session.Run([NamedOnnxValue.CreateFromTensor(session.InputMetadata.Keys.First(), t)]);
+        var o = run.First().AsTensor<float>();
+        var filled = new Mat(Side, Side, MatType.CV_8UC3);
+        byte C(int k, int y, int xx) => (byte)Math.Clamp((o[0, k, y, xx] * 0.5f + 0.5f) * 255f, 0, 255);
+        for (var y = 0; y < Side; y++)
+            for (var xx = 0; xx < Side; xx++)
+                filled.Set(y, xx, new Vec3b(C(2, y, xx), C(1, y, xx), C(0, y, xx)));
+        return filled;
     }
 
     private static Process Start(string exe, IEnumerable<string> args, bool redirectOut, bool redirectIn)

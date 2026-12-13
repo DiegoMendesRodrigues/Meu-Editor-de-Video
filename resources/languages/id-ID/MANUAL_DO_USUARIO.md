@@ -97,6 +97,12 @@ Setelah membuat atau membuka proyek, layar pengeditan akan muncul. Layar ini ter
 
 > Saat nama proyek tampil dengan tanda "● belum disimpan", ada perubahan yang belum tersimpan. Gunakan **Berkas › Simpan** atau Ctrl+S.
 
+### Ciutkan dan buka panel Properti
+
+![Panel Properti diciutkan: hanya strip ikon tab, di sebelah kanan.](imagens/en/painel-recolhido.jpg)
+
+Panel Properti di sebelah kanan dapat diciutkan: sebagai gantinya muncul strip sempit yang hanya berisi ikon tab dan, di bawah, pintasan **Manual pengguna** dan **Asisten virtual**. Program dimulai dengan cara ini. Klik **»** di kanan atas panel yang terbuka untuk menciutkannya, **«** di atas strip untuk membukanya lagi, atau ikon sebuah tab untuk membuka panel langsung pada tab itu.
+
 ### Menu
 
 ![Menu Alat terbuka di bilah menu editor.](imagens/en/menus.jpg)

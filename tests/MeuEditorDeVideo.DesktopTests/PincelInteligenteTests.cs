@@ -580,4 +580,17 @@ public class PincelInteligenteTests
             File.Delete(file);
         }
     }
+
+    [Fact]
+    public void Remover_objeto_avisa_quando_o_acompanhamento_termina_antes_do_fim_do_clipe()
+    {
+        var pts = System.Collections.Immutable.ImmutableList.Create(new MaskPoint(0.1, 0.1), new MaskPoint(0.2, 0.1), new MaskPoint(0.2, 0.2));
+        MaskShapeKey Key(double seconds) => new(MediaTime.FromSecondsApprox(seconds), pts);
+        var curta = new Mask { Id = Guid.NewGuid(), Keys = [Key(0), Key(2.5)] };
+        var inteira = new Mask { Id = Guid.NewGuid(), Keys = [Key(0), Key(4.9)] };
+        var duracao = MediaTime.FromSeconds(5);
+        Assert.Equal(2.5, CompositionInspectorViewModel.TrackedUntil(curta, duracao)!.Value.TotalSeconds, 3);
+        Assert.Null(CompositionInspectorViewModel.TrackedUntil(inteira, duracao));
+        Assert.Null(CompositionInspectorViewModel.TrackedUntil(new Mask { Id = Guid.NewGuid() }, duracao)); // máscara parada: nada a avisar
+    }
 }

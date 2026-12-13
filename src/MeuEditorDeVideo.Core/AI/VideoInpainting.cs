@@ -11,7 +11,7 @@ namespace MeuEditorDeVideo.Core.AI;
 public sealed record InpaintJob(string InputPath, string OutputPath, int Width, int Height, double Fps, double StartSeconds, double DurationSeconds,
     Func<double, IReadOnlyList<MaskPoint>?> MaskAt);
 
-/// <summary>Remoção de objeto do vídeo por IA (LaMa): gera um novo arquivo, quadro a quadro, com o áudio original.</summary>
+/// <summary>Remoção de objeto do vídeo por IA (MI-GAN ou LaMa): gera um novo arquivo, quadro a quadro, com o áudio original.</summary>
 public interface IVideoInpaintService
 {
     /// <summary>O modelo de preenchimento está instalado e o FFmpeg está disponível.</summary>

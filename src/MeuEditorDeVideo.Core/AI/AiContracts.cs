@@ -39,7 +39,7 @@ public enum ModelCapability
     /// <summary>Seleção inteligente de objetos (SAM 2): o pincel cria a máscara de qualquer objeto e a acompanha no vídeo.</summary>
     InteractiveSegmentation,
 
-    /// <summary>Remoção de objetos (LaMa): preenche a área de uma máscara com o fundo que provavelmente existe atrás dela.</summary>
+    /// <summary>Remoção de objetos (MI-GAN ou LaMa): preenche a área de uma máscara com o fundo que provavelmente existe atrás dela.</summary>
     Inpainting,
 }
 

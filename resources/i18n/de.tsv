@@ -4138,10 +4138,8 @@ b8bedcc4	Objekt
 4607ea2d	Füllt den Maskenbereich in allen Bildern des Clips mit dem Hintergrund, der vermutlich hinter dem Objekt liegt
 e7b3665e	Den Bereich der Maske „{0}“ in {1} Bildern mit dem Hintergrund füllen, der vermutlich dahinter liegt?\n\nGeschätzte Zeit: {2}. Die Arbeit läuft auf diesem Computer, Bild für Bild, und der Editor bleibt bis zum Ende beschäftigt (Sie können abbrechen). Das neue Video ersetzt das des Clips; Rückgängig kehrt zum Original zurück.
 e4d91bd9	Fortschritt der Objektaufgabe
-476bf1d4	Entfernt Objekte aus Fotos und Videos: füllt den Maskenbereich mit dem Hintergrund, der vermutlich dahinter liegt. Feste Eingabe von 512 × 512, läuft auf dem Prozessor.
 203efdb7	Objekt wird entfernt…
 5ae3c689	Objekt entfernen
-0ceb6e0b	Zum Entfernen des Objekts wird das LaMa-Modell benötigt, das auf diesem Computer läuft.
 7415e761	Objekt entfernen
 019d81f8	Objekt entfernen (Komposition › Masken › Objekt verwenden)
 bbc0b42e	Objekt entfernen (KI)
@@ -4149,3 +4147,9 @@ bbc0b42e	Objekt entfernen (KI)
 b98a7c72	Geht zum ersten Bild des nächsten Takes und schaltet den intelligenten Pinsel ein, mit einer Markierung dort, wo das Objekt war
 20c1fd42	advimman/lama big-lama (ONNX-Export Carve/LaMa-ONNX)
 86cc55e5	Antwortet anhand des Handbuchs und des KI-Katalogs, ohne Internet.
+7e6d3b8c	Entfernt Objekte aus Fotos und Videos: füllt den Maskenbereich mit dem Hintergrund, der vermutlich dahinter liegt. Kleines Modell, auf Geschwindigkeit ausgelegt: läuft auf der Grafikkarte (DirectML) und auch auf dem Prozessor. Es ist das Standardmodell von Objekt entfernen.
+e55e6dd9	MI-GAN (Objekte entfernen, schnell)
+b867a13b	Die Verfolgung dieser Maske endet bei {0} s, der Clip läuft aber bis {1} s. Danach bleibt die Maske stehen, und das Objekt wird möglicherweise nicht abgedeckt: Der Rest des Videos bliebe unverändert.\n\nTrotzdem füllen? Um den ganzen Clip abzudecken, abbrechen und Objekt verfolgen (oder Im nächsten Take fortfahren) verwenden.
+671328f0	Picsart-AI-Research/MI-GAN, 512-×-512-Generator (ONNX-Export FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Zum Entfernen des Objekts wird ein Füllmodell (MI-GAN) benötigt, das auf diesem Computer läuft, möglichst auf der Grafikkarte.
+487366e7	Entfernt Objekte aus Fotos und Videos: füllt den Maskenbereich mit dem Hintergrund, der vermutlich dahinter liegt. Feste Eingabe von 512 × 512, läuft nur auf dem Prozessor. Langsamere Alternative zu MI-GAN; sind beide installiert, wird MI-GAN verwendet.

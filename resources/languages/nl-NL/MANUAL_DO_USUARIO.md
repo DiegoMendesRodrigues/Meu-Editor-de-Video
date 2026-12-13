@@ -97,6 +97,12 @@ Na het maken of openen van een project verschijnt het bewerkingsscherm. Het is v
 
 > Wanneer de projectnaam de markering "● niet opgeslagen" toont, zijn er wijzigingen die nog niet zijn weggeschreven. Gebruik **Bestand › Opslaan** of Ctrl+S.
 
+### Het paneel Eigenschappen samenvouwen en openen
+
+![Ingeklapt paneel Eigenschappen: alleen de strook met tabbladpictogrammen, rechts.](imagens/en/painel-recolhido.jpg)
+
+Het paneel Eigenschappen aan de rechterkant kan ingeklapt blijven: in plaats daarvan verschijnt een smalle strook met alleen de pictogrammen van de tabbladen en onderaan de snelkoppelingen **Gebruikershandleiding** en **Virtuele assistent**. Het programma start zo. Klik op **»** rechtsboven in het geopende paneel om het in te klappen, op **«** bovenaan de strook om het weer te openen, of op het pictogram van een tabblad om het paneel direct op dat tabblad te openen.
+
 ### Menu's
 
 ![Menu Hulpmiddelen geopend in de menubalk van de editor.](imagens/en/menus.jpg)

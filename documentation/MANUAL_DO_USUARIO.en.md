@@ -15,7 +15,7 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 - **Consent for every send, cost limits and Usage history:** you see what will be sent, control how much you spend and follow usage by period and by provider.
 - **Tasks and Test viewer:** follow the generation, cancel when the provider allows it, and watch and listen to the result before deciding what to do with it.
 - **Results library:** each finished result is downloaded only once to the Library folder, with a thumbnail, filters and buttons to insert it into the project.
-- **Remote AI in the editor:** the **AI** tab of the editor library sends requests to remote AIs using the selected clip and your media, and places the result in the project library and on the timeline automatically.
+- **Remote AI in the editor:** the **Remote AI** tab of the Properties panel sends requests to remote AIs using the selected clip and your media, and places the result in the project library and on the timeline automatically.
 - **Local AI Models:** the **Tools › Local AI Models** menu manages the models that run on your computer, which keep working without internet.
 
 **Next version (in development): local AI for color, voice, upscaling and masks.** Everything runs on your computer; nothing is sent to the internet.
@@ -24,7 +24,8 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 - **Upscale video (4×):** enlarges the clip's range with the model chosen for your computer (graphics card or processor), with an estimated time.
 - **Voice:** **Enhance voice** and **Beautify voice** in real time, ready-made scenarios calibrated by the clip's audio, AI noise reduction and voice and music separation. The original audio stays on the timeline, on a muted track.
 - **Smart masks:** the **Smart brush** draws an object's mask with a few clicks; **Track object** makes the mask follow the object through the video (and stops by itself at a scene cut); **Use the object** applies color, blur or black and white only to the object or only to the background.
-- **Remove object, object color and own layer:** with a mask, **Remove the object** (LaMa) fills the gap with the background, **Correct the object's color** corrects only its color and **Object on its own layer** takes it to a track above. Tracking gained **Continue in the next shot** and a more accurate time estimate.
+- **Remove object, object color and own layer:** with a mask, **Remove the object** (MI-GAN) fills the gap with the background, **Correct the object's color** corrects only its color and **Object on its own layer** takes it to a track above. Tracking gained **Continue in the next shot** and a more accurate time estimate.
+- **Faster and safer Remove object:** the MI-GAN model (about 27 MB) fills the background on the graphics card, in about 0.04 s per frame, and the program warns you when the mask tracking ends before the end of the clip. The **Virtual assistant** also opens inside the AI Center.
 - The **Virtual assistant** now also answers about the AIs: AI Center providers, models, prices and comparisons, and the local AIs.
 - A blue line separates the sections of the Properties tabs, and long tasks show a progress notice at the top of the panel.
 
@@ -32,7 +33,7 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 
 - The AI model download retries on its own after a network failure and explains what to do when the file is no longer online.
 - The speech window (captions and voice) now opens with the interface language and includes French and German.
-- The **Filters**, **Effects** and **Color** galleries show thumbnails made from real video frames, and the **AI** tab shows the result of **Remove background**.
+- The **Filters**, **Effects** and **Color** galleries show thumbnails made from real video frames, and the **Local AI** tab shows the result of **Remove background**.
 - Six more languages can be installed from the website (Italian, Indonesian, Turkish, Tagalog, Dutch and Danish), with the manual in the same language.
 - The program runs on Windows 11 and Linux (Debian 12 or newer, Ubuntu 22.04 or newer), with packages for Debian and Ubuntu, Fedora and Arch Linux.
 - Fixed the error when closing the editor, and texts and translations were reviewed in the six languages.
@@ -102,12 +103,22 @@ After you create or open a project, the editing screen appears. It is divided in
 ![Editing window: library, monitor, Properties panel and timeline.](imagens/en/edicao.jpg)
 
 - **Top bar** (at the top of the window): on the left, the **File**, **Edit**, **View**, **Project**, **Tools** and **Help** menus and the **Save**, **Undo** and **Redo** buttons; in the center, the project name; on the right, **Theme**, **Render queue**, **Export** and the buttons to minimize, maximize and close the window. Drag the bar to move the window and double-click it to maximize or restore.
-- **Media library** (on the left): at the top are the tabs Media Library, Videos, Images, Audio, Graphic Elements, Texts, Transitions, Effects, Color and AI. Hover over a tab to see its full name. Imported media appears in a grid, with thumbnail and duration.
+- **Media library** (on the left): at the top are the tabs Media Library, Videos, Images, Audio, Graphic Elements, Texts, Transitions, Effects and Color. Hover over a tab to see its full name. Imported media appears in a grid, with thumbnail and duration.
 - **Preview** (center, top): shows the result of the video. At the top are the preview resolution, the Proxy button and the **Maximize monitor** button, which makes the preview cover the library and the timeline (the Properties panel stays visible; click again to restore); at the bottom, the position bar (drag to go to any point), the play, pause and frame-by-frame buttons, the volume, frame capture (saves the current frame as PNG or JPEG, at the project resolution; also in **File › Export current frame…**) and full screen.
-- **Properties** (on the right): shows the information and settings of the selected item. It is divided into tabs: **Project** (resolution, frame rate, duration, number of media and clips, file), **Media**, **Video**, **Text**, **Composition**, **AI**, **Audio**, **Effects**, **Color** and **History**. In the bottom-right corner, the **User manual** and **Virtual assistant** shortcuts open the help with one click.
+- **Properties** (on the right): shows the information and settings of the selected item. It is divided into tabs: **Project** (resolution, frame rate, duration, number of media and clips, file), **Media**, **Video**, **Text**, **Composition**, **Local AI**, **Remote AI**, **Audio**, **Effects**, **Color** and **History**. In the bottom-right corner, the **User manual** and **Virtual assistant** shortcuts open the help with one click.
 - **Timeline** (at the bottom): where you assemble the video. Each horizontal row is a track. There is a toolbar right above it.
 
 > When the project name shows the "● not saved" mark, there are changes that have not been saved yet. Use **File › Save** or Ctrl+S.
+
+### Collapse and open the Properties panel
+
+![Collapsed Properties panel: only the strip of tab icons, on the right.](imagens/en/painel-recolhido.jpg)
+
+The Properties panel, on the right, can be collapsed: in its place appears a narrow strip with just the tab icons (Project, Media, Video, Text, Composition, Local AI, Remote AI, Audio, Effects, Color, History) and, at the bottom, the **User manual** and **Virtual assistant** shortcuts. The program starts this way, and with the panel collapsed the preview and the timeline get more room.
+
+- **Collapse:** with the panel open, click the **»** button at its top right. (In the **Video** layout mode the panel does not collapse.)
+- **Open again:** click the **«** button at the top of the strip; the panel returns with the width it had.
+- **Open straight on a tab:** click the icon of the tab you want (for example, **Color**) and the panel opens on it. **User manual** and **Virtual assistant** open the help without expanding the panel.
 
 ### Menus
 
@@ -123,7 +134,7 @@ After you create or open a project, the editing screen appears. It is divided in
   - **Ruler**: rulers in video pixels at the top and left of the image.
 - **Project**: package media into the project, **auto reframe**, **save as template**, **adjustment layer**, **compound clip**, **split screen**, **multicam** and locate missing media (see [Adjustment layers, compound clips, split screen and multicam](#adjustment-layers-compound-clips-split-screen-and-multicam)).
   - **Save as template…** stores a copy of the saved project in your templates. **File › New from template…** picks a template (yours or from a pack), asks where to save the new project and opens the copy; the template stays intact.
-  - **Auto reframe…** changes the project format (9:16 for Reels, TikTok and Shorts; 1:1; 4:5; 16:9) and repositions every video and image clip to cover the new frame. In **Follow**, choose **Face**, **Full body** or **Frame center**. To follow the person, the program uses the background removal model and creates position keyframes, which you can adjust later in the Video tab. Texts stay as they are. Progress appears in the **AI** tab, and everything is undone with a single Ctrl+Z.
+  - **Auto reframe…** changes the project format (9:16 for Reels, TikTok and Shorts; 1:1; 4:5; 16:9) and repositions every video and image clip to cover the new frame. In **Follow**, choose **Face**, **Full body** or **Frame center**. To follow the person, the program uses the background removal model and creates position keyframes, which you can adjust later in the Video tab. Texts stay as they are. Progress appears in the **Local AI** tab, and everything is undone with a single Ctrl+Z.
 - **Tools**: audio mixer, subtitle editor, import and export subtitles, **text to speech**, **analyze media**, **record screen, webcam and microphone**, **content packs**, AI models and settings.
   - **Record screen, webcam and microphone…** records the desktop, a webcam in a corner of the screen and the sound of a microphone, all at the same time, into an MP4 file. With more than one monitor, choose in **Screen to record** which screen to record (or all of them). Then, in **What to record**, choose **Entire screen** or **A single window**; in the latter case, choose in **Window to record** one of the windows open on the chosen screen (minimized windows are not listed; keep it open and visible while recording). The webcam takes one tenth of the width of the recorded screen. When you click **Record**, the program is minimized and a 5, 4, 3, 2, 1 countdown appears in the center of the screen before recording starts. To stop, press **F10** (it works with any program in the foreground); the program comes back. The recording goes to the **Recordings** folder (next to the project or in Videos › Meu Editor de Vídeo), enters the library (Recordings category) and, if the option is checked, the timeline at the playhead. Without the screen, it records only the webcam. On Linux with Wayland, the screen cannot be recorded and F10 only works with the program in the foreground.
   - **Content packs…** installs, exports and removes packs of stickers, titles and project templates (.medpack files). A pack is a ZIP with the folders `figurinhas` (PNG, GIF, WebP, JPEG or SVG), `titulos` (.medtitle) and `modelos` (.med) and, optionally, a `pacote.json` with the name (for example `{"nome": "Summer Party"}`). Items you save yourself go into the **My items** pack; use **Export…** to share it.
@@ -343,7 +354,7 @@ This tab gathers the clip's motion and timing settings:
   - **Shake**: camera shake around the target.
   - **Blurred background**: blurs everything that is not the person.
 
-  Tracking uses the same person cutout model as the **AI** tab (install it in **AI Models** if you do not have it yet). Without the model or without a person in the frame, the camera stays in the center and the background is not blurred. The effect also appears in the list of applied effects in the **Effects** tab.
+  Tracking uses the same person cutout model as the **Local AI** tab (install it in **AI Models** if you do not have it yet). Without the model or without a person in the frame, the camera stays in the center and the background is not blurred. The effect also appears in the list of applied effects in the **Effects** tab.
 - **Retouch**: retouching of the person's face, frame by frame. Click **Beauty**, **Makeup** or **Blur faces** to add the effect to the clip; the settings appear right below.
   - **Blur faces**: finds the face in each frame and hides it with **Blur**, **Pixelate** or **Black bar**. Adjust the **Intensity** and the **Area size**. Works with one face per frame.
   - **Beauty**: **Skin · smooth** and **Skin · brighten**, **Expression lines** and **Under-eye bags** (smooth those areas), and shape adjustments: **Face · slim**, **Eyes · enlarge**, **Nose · slim**, **Mouth · size** and **Eyebrows · raise** (negative values do the opposite).
@@ -390,7 +401,7 @@ Below, in **Color tools** (and in the **Color** section of the library), are the
 - **HDR**: HDR look, which recovers shadows and highlights and strengthens details. It has intensity, shadows, highlights, detail and vibrance.
 - **Night view**: improves videos shot at night. In **Dark**, it brightens shadows and restores detail without blowing out lights; in **Well-lit**, it reduces noise and tames very bright signs and street lamps. It has scene type, intensity, reduce noise and protect highlights.
 - **Correct color automatically** and **Color palettes**: in the **Local AI** tab, in the **Color** section, the **Correct color automatically** button analyzes a few frames of the clip and adds a **Color adjustments** effect with exposure, contrast, color cast and saturation already corrected (no AI model, only on this computer); if the color is already balanced, nothing changes. Below, the **Color palettes** (Black and white, Cinema, Warm, Cool and others) apply a style in one click. The values stay editable in the **Color** tab, and **Undo** (Ctrl+Z) reverts everything.
-- **Match color**: matches the color and contrast of one clip to another's. Select the clip and use **Match color with previous clip** in the **AI** tab: the program compares three frames of each clip and creates the effect, with gain and offset per channel. Adjust the **Intensity** for a middle ground.
+- **Match color**: matches the color and contrast of one clip to another's. Select the clip and use **Match color with previous clip** in the **Local AI** tab: the program compares three frames of each clip and creates the effect, with gain and offset per channel. Adjust the **Intensity** for a middle ground.
 
 
 ![IA Local tab, Color section: Correct color automatically, one-click color palettes and Match color with previous clip.](imagens/en/ia-local-cor.jpg)
@@ -404,7 +415,7 @@ These features are in the **Composition** tab. They work for videos, images, tex
 - **Masks**: create a shape with **+ Rectangle**, **+ Ellipse** or **+ Freehand** (points, with Ctrl+click in the monitor). The mask crops what is visible of the clip. You can add, subtract or intersect masks, invert the mask and feather the outline.
 - **Smart brush**: under **+ Smart brush**, brush over any object on the monitor (a person, a hat, a car) and the AI draws its mask instantly. Click or drag to include; **Alt+click** or right-click excludes what was wrongly included. **Enter** (or **Accept**, on the bar over the monitor) creates the mask, **Esc** cancels and **Backspace** undoes the last point. The resulting mask is an ordinary free mask: adjust its points, feather, inversion and shape key like any other. The frame used is the one at the cursor, and moving the cursor cancels the brush. If the smart selection model (SAM 2, about 190 MB) is not installed yet, the section itself shows the **Install the smart selection model** button. Everything runs on this computer.
 - **Track the object in the video**: with a free mask selected, under **Track the object in the video** choose the **Direction** (cursor to end, to start, or whole clip) and the **Mode** (Fast, Balanced or Precise) and click **Track object**. The mask follows the object and gains shape keys. To correct it, adjust the shape on a frame and track again from there. With a graphics card it takes about 0.2 s per processed frame; on the CPU, about 2 s. The tracking shows the estimated time before it starts and stops by itself at a scene cut (the mask is not changed from there on). If the object disappears at a scene cut, tracking stops there; **Continue in the next shot** moves the cursor to the first frame of the next shot and turns on the smart brush, already with a point where the object was, so you can mark the object again and track from there. The estimated time adjusts to the time measured in the last tracking, without counting the model loading.
-- **Use the object**: with a mask selected, the buttons **Color only on the object**, **Blur the background**, **Black-and-white background** and **Isolate the object** combine the mask (the Invert and Color mask options) with an effect in a single edit, and the tracked mask keeps working along the video. The clip's effects then apply only inside (or only outside) the mask. Three more buttons: **Correct the object's color** analyzes only the object's pixels (following the animated mask) and applies the color correction to it in one click; **Object on its own layer** copies the object to a new track above the clip, so you can move, rotate, enlarge or apply effects to it without touching the background; and **Remove the object** fills the mask area, in every frame of the clip, with the background that probably lies behind it (the LaMa model, installed with the button that appears right there; it runs on the processor, about 1.6 s per frame, and the estimated time is shown before it starts). The new video replaces the clip's video, without the mask, and **Undo** returns to the original.
+- **Use the object**: with a mask selected, the buttons **Color only on the object**, **Blur the background**, **Black-and-white background** and **Isolate the object** combine the mask (the Invert and Color mask options) with an effect in a single edit, and the tracked mask keeps working along the video. The clip's effects then apply only inside (or only outside) the mask. Three more buttons: **Correct the object's color** analyzes only the object's pixels (following the animated mask) and applies the color correction to it in one click; **Object on its own layer** copies the object to a new track above the clip, so you can move, rotate, enlarge or apply effects to it without touching the background; and **Remove the object** fills the mask area, in every frame of the clip, with the background that probably lies behind it (MI-GAN model, installed with the button that appears right there; it runs on the graphics card, about 0.04 s per frame (on the processor, about 0.5 s), and the estimated time is shown before it starts; if the mask tracking ends before the end of the clip, the program warns you. The slower LaMa model, processor only, is still accepted if already installed). The new video replaces the clip's video, without the mask, and **Undo** returns to the original.
 - **Color mask (effects only)**: when checked, the mask does not crop the clip; it limits color correction and effects to its area (for example, brighten only the face or blur only a license plate). The feathered edge of the mask makes the transition.
 - **Shape key**: with the **◇ Shape key** button, the mask changes shape over time.
 - **Motion tracking**: mark an object in the monitor, click **Track** and the program follows that object. Another clip can then **Follow** the motion, with the **Follow** option. Use **Release** to turn it off.
@@ -414,6 +425,12 @@ These features are in the **Composition** tab. They work for videos, images, tex
 ![Smart brush on the monitor: the object's outline appears instantly, with the Undo point, Accept and Cancel bar below the video.](imagens/en/mascaras-pincel.jpg)
 
 ![Composition tab: Use the object (Color only on the object, Blur the background, Black-and-white background, Isolate the object) and Track the object in the video, with direction, mode and estimated time.](imagens/en/mascaras-acompanhar.jpg)
+
+![Composition tab, Masks section: **+ Smart brush**, **+ Rectangle**, **+ Ellipse** and **+ Freehand**, the mask in the list and the buttons to edit it, add a shape key and remove it.](imagens/en/mascaras-formas.jpg)
+
+![Composition tab: blend, follow, invert, color mask (effects only), smooth outline, feather edge, contract/expand and opacity.](imagens/en/mascaras-ajustes.jpg)
+
+![Composition tab: Motion tracking, Follow motion and Stabilization.](imagens/en/rastreamento.jpg)
 
 ### Graphic elements and shapes
 
@@ -509,11 +526,11 @@ The effects are applied in the order in which they appear in the **Applied audio
 
 ## Artificial intelligence
 
-![AI section of the library and the Artificial intelligence tab of the properties.](imagens/en/ia.jpg)
+![Local AI tab of the properties, with Background and people, Scenes and Color.](imagens/en/ia.jpg)
 
 The artificial intelligence features described in this section run only on your computer. No video, audio, image or text is sent to the internet. Cloud AI is a separate, optional feature, turned off by default: see **AI Center (cloud AI)**, the next topic.
 
-The features are in the **AI** tab of the properties, when you select a clip on the timeline. The **AI** section of the library summarizes the features and has the **Manage AI models…** button, which opens the model manager.
+The features are in the **Local AI** tab of the properties, when you select a clip on the timeline. The local models are managed in **Tools › Local AI Models**. The **Remote AI** tab (Properties panel, on the right) is for remote AIs: choose a model of the enabled providers, use the clip selected on the timeline and the media of the Library tab as inputs, and send; the request asks for your consent.
 
 ### Required models
 
@@ -537,7 +554,7 @@ Each feature uses an AI model. The **Remove background** model comes with the pr
 | Upscale video 4× (anime) | APISR | Yes, about 6 MB | CPU or GPU |
 | Retouch (beauty and makeup) and blur faces | Face Mesh V2 | Yes, about 5 MB | CPU only |
 | Smart brush and object tracking | SAM 2.1 Tiny | Yes, about 181 MB | CPU or GPU |
-| Remove object | LaMa | Yes, about 198 MB | CPU only |
+| Remove object | MI-GAN (LaMa) | Yes, about 27 MB (LaMa: 198 MB) | CPU or GPU |
 | Virtual assistant (natural-language answers) | Phi-4-mini-instruct | Yes, about 3.2 GB | CPU or GPU |
 
 Scene detection works even without the TransNetV2 model, by comparing the video's images. In that case, accuracy is lower.
@@ -550,7 +567,7 @@ Speech recognition (subtitles) uses Silero VAD to find the parts with speech. Wh
 
 ![Artificial intelligence tab, with Remove background at the top.](imagens/en/remover-fundo.jpg)
 
-Separates the person from the background and makes the background transparent, or replaces it with something else. Use it in the **AI** tab, with **Remove background with AI**. The image above the button shows the result: the person cut out, over the checkerboard that stands for transparency.
+Separates the person from the background and makes the background transparent, or replaces it with something else. Use it in the **Local AI** tab, with **Remove background with AI**. The image above the button shows the result: the person cut out, over the checkerboard that stands for transparency.
 
 - **New background**: choose **Transparent**, **Solid color**, **Blur** or **Image or video from the library**. In the last case, choose the file in **Background media**.
 - **Keep**: keep the person (foreground) or the background, to remove the person.
@@ -564,9 +581,11 @@ Use **Track person with AI** to create a tracking of the person. Then, in the **
 
 ### Generate subtitles
 
+![Local AI tab, Automatic captions section: the speech language and the Generate captions button.](imagens/en/ia-local-legendas.jpg)
+
 Creates subtitles automatically from the clip's speech.
 
-1. Select the clip and go to the **AI** tab.
+1. Select the clip and go to the **Local AI** tab.
 2. In **Speech language**, choose Portuguese, English, Spanish, French, German or automatic language. The list already has the interface language selected.
 3. Click **Generate subtitles with AI**.
 4. The subtitles appear on the subtitle track. Review them in the **Subtitle editor**.
@@ -574,6 +593,8 @@ Creates subtitles automatically from the clip's speech.
 Recognition runs on the processor and takes about 4 minutes for a 10-minute video. Follow the progress in the tab's progress bar.
 
 ### Isolate voice and reduce noise
+
+![Local AI tab, Voice section: mute the original audio, isolate the voice and reduce noise, with the intensity.](imagens/en/ia-local-isolar-voz.jpg)
 
 - **Isolate voice with AI**: separates the voice from the ambience. The program creates two new tracks, one with the voice and another with the ambience.
 - **Reduce noise with AI**: reduces background noise, with the chosen **Noise reduction intensity**. Useful for recordings with hiss or hum.
@@ -595,16 +616,16 @@ Finds the parts without speech and removes them from the clip. Use **Minimum pau
 
 Searches for scene changes in the video and creates a marker on each one.
 
-1. Select the clip and go to the **AI** tab.
+1. Select the clip and go to the **Local AI** tab.
 2. Adjust the scene **Sensitivity**. The higher it is, the more scenes are found.
 3. Check **Split the clip at each scene** if you want the clip to be cut at each scene.
 4. Click **Detect scenes**.
 
 ### Enhance image
 
-Enlarges a photo 2× by reconstructing details. Select the image, go to the **AI** tab and click **Enhance image with AI**. If the model is not installed yet, the **Install the image enhancement model** button appears in the same tab. The clip starts using the new image. To return to the original, use **Undo**. Without the Swin2SR model, the feature uses one of the video upscaling models already installed (Real-ESRGAN or APISR): photos up to 2 megapixels come out 4× larger, and larger ones come out 2×.
+Enlarges a photo 2× by reconstructing details. Select the image, go to the **Local AI** tab and click **Enhance image with AI**. If the model is not installed yet, the **Install the image enhancement model** button appears in the same tab. The clip starts using the new image. To return to the original, use **Undo**. Without the Swin2SR model, the feature uses one of the video upscaling models already installed (Real-ESRGAN or APISR): photos up to 2 megapixels come out 4× larger, and larger ones come out 2×.
 
-Enlarges the video clip's section 4× by reconstructing details, and generates a new video (with the original audio) that the clip then uses; to return to the original, use **Undo**. Select the clip, go to the **AI** tab, **Upscale video (4×)** section, choose the model and click **Upscale video**. The application evaluates your computer (graphics card, memory) and suggests the most suitable model, with a time estimate: **Real-ESRGAN fast** is for ordinary videos and computers without a dedicated card; **Real-ESRGAN full** gives the best fidelity on real videos but needs a dedicated graphics card; **APISR** is for anime and cartoons. The **Limit to 4K** option reduces the result to 3840 × 2160 when 4× would exceed it. The work runs on this computer, frame by frame, and can be cancelled.
+Enlarges the video clip's section 4× by reconstructing details, and generates a new video (with the original audio) that the clip then uses; to return to the original, use **Undo**. Select the clip, go to the **Local AI** tab, **Upscale video (4×)** section, choose the model and click **Upscale video**. The application evaluates your computer (graphics card, memory) and suggests the most suitable model, with a time estimate: **Real-ESRGAN fast** is for ordinary videos and computers without a dedicated card; **Real-ESRGAN full** gives the best fidelity on real videos but needs a dedicated graphics card; **APISR** is for anime and cartoons. The **Limit to 4K** option reduces the result to 3840 × 2160 when 4× would exceed it. The work runs on this computer, frame by frame, and can be cancelled.
 
 
 ![Local AI tab: Upscale video (4×), with the model recommended for this computer, the estimated time and the install button.](imagens/en/ia-local-ampliar.jpg)
@@ -615,7 +636,7 @@ While an AI feature is running, a progress bar appears. Click **Cancel AI proces
 
 ### Virtual assistant
 
-Answers questions about the program and about video editing based on this manual, in the program's language and without internet. Open it from **Help › Virtual assistant** (Shift+F1): the panel appears on the right of the editor. Type the question and press Enter (Shift+Enter starts a new line); with no conversation, the panel suggests a few questions.
+Answers questions about the program and about video editing based on this manual, in the program's language and without internet. Open it from **Help › Virtual assistant** (Shift+F1): the panel appears on the right of the editor. Type the question and press Enter (Shift+Enter starts a new line); with no conversation, the panel suggests a few questions. The assistant also opens inside the AI Center, with the **Virtual assistant** button.
 
 ![Virtual assistant answering a question, with the manual section shown.](imagens/en/assistente.jpg)
 
@@ -627,7 +648,7 @@ Answers questions about the program and about video editing based on this manual
 
 ## AI Center (cloud AI)
 
-The **AI Center** brings together, in one place, the AI that runs on your computer and the cloud AI. Open it from **Tools › AI Center**. Cloud AI is **optional and turned off**: as long as you do not turn it on, nothing leaves your computer, and the editor and all the AI features described above work normally, even without internet.
+The **AI Center** brings together, in one place, the AI that runs on your computer and the cloud AI. Open it from **Tools › AI Center**. Cloud AI is **optional and turned off**: as long as you do not turn it on, nothing leaves your computer, and the editor and all the AI features described above work normally, even without internet. The **Virtual assistant** button, at the right end of the Center's tab strip, opens the assistant in a panel on the right, over the content; it answers from the manual and the AI catalog.
 
 ![Overview of the Remote and Cloud AI Center, with the provider, the month's spending and the quick actions.](imagens/en/central-visao-geral.jpg)
 
@@ -681,9 +702,9 @@ The **Usage history** lists each operation with the date and time, the model, th
 
 ### Remote AI in the editor
 
-The **AI** section of the editor library (left panel) sends requests to remote AIs without leaving editing. Choose a model among those of the enabled providers, use as input the clip selected on the timeline (the whole file) or media from the Library tab, write the request and send. The send asks for your consent and also appears in the Center (Tasks, Usage history and Library). When the task finishes, the result is downloaded, goes into the project library on its own and is placed on the timeline, and the editor tells you so; **Review in monitor** shows the result in the monitor, and **Insert on timeline** takes it to the project. **Undo** reverts the insertion.
+The **Remote AI** tab of the Properties panel (on the right) sends requests to remote AIs without leaving editing. Choose a model among those of the enabled providers, use as input the clip selected on the timeline (the whole file) or media from the Library tab, write the request and send. The send asks for your consent and also appears in the Center (Tasks, Usage history and Library). When the task finishes, the result is downloaded, goes into the project library on its own and is placed on the timeline, and the editor tells you so; **Review in monitor** shows the result in the monitor, and **Insert on timeline** takes it to the project. **Undo** reverts the insertion.
 
-![AI section of the editor library, with a video model chosen and the request.](imagens/en/ia-remota-editor.jpg)
+![Remote AI tab of the properties, with a video model chosen and the request.](imagens/en/ia-remota-editor.jpg)
 
 ### Example: video and image with remote AI
 

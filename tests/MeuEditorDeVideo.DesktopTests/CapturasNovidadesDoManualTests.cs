@@ -236,6 +236,19 @@ public class CapturasNovidadesDoManualTests
             Assert.True(fx.Editor.AiInspector!.HasAudio, $"Sem áudio: audioClip={audioClip}, clipes de áudio={string.Join(',', timeline.Sequence!.Tracks.Where(t => t.Kind == TrackKind.Audio).Select(t => t.Clips.Count))}, seleção={timeline.Selection.Count}");
             IrParaSecao(window, "Voz");
             Salvar(window, abas, saida, "ia-local-voz");
+            // Trechos curtos: a janela baixa mostra só a seção e a faixa de abas (sem o branco embaixo).
+            window.Height = 560;
+            Pump();
+            IrParaSecao(window, "Voz");
+            Salvar(window, abas, saida, "ia-local-isolar-voz");
+            timeline.Select(clip, additive: false);
+            Pump();
+            IrParaSecao(window, "Legendas automáticas");
+            Salvar(window, abas, saida, "ia-local-legendas");
+            window.Height = 1700;
+            Pump();
+            timeline.Select(clip, additive: false);
+            Pump();
 
             // Máscaras: pincel inteligente no monitor, depois acompanhar e usar o objeto.
             timeline.Select(clip, additive: false);
@@ -262,11 +275,35 @@ public class CapturasNovidadesDoManualTests
             Pump();
             IrParaSecao(window, "Usar o objeto");
             Salvar(window, abas, saida, "mascaras-acompanhar");
+            window.Height = 760;
+            Pump();
+            IrParaSecao(window, "Máscaras");
+            Salvar(window, abas, saida, "mascaras-formas");
+            IrParaSecao(window, "Combinação");
+            Salvar(window, abas, saida, "mascaras-ajustes");
+            IrParaSecao(window, "Rastreamento de movimento");
+            Salvar(window, abas, saida, "rastreamento");
         }
         finally
         {
             window.Close();
         }
+    }
+
+    /// <summary>Tira a faixa vazia do fim da imagem (a cor do canto inferior esquerdo), deixando uma margem.</summary>
+    private static SKBitmap AparaBranco(SKBitmap imagem)
+    {
+        var fundo = imagem.GetPixel(2, imagem.Height - 2);
+        bool Igual(SKColor c) => Math.Abs(c.Red - fundo.Red) < 8 && Math.Abs(c.Green - fundo.Green) < 8 && Math.Abs(c.Blue - fundo.Blue) < 8;
+        var ultima = 0;
+        for (var y = imagem.Height - 1; y >= 0 && ultima == 0; y--)
+            for (var x = 0; x < imagem.Width; x += 2)
+                if (!Igual(imagem.GetPixel(x, y))) { ultima = y; break; }
+        var altura = Math.Min(imagem.Height, ultima + 24);
+        if (altura >= imagem.Height - 4) return imagem.Copy();
+        var r = new SKBitmap(imagem.Width, altura);
+        imagem.ExtractSubset(r, new SKRectI(0, 0, imagem.Width, altura));
+        return r;
     }
 
     /// <summary>Captura a janela e grava um JPG de até 1400 px de largura, recortado na região do controle (ou a janela inteira).</summary>
@@ -285,6 +322,9 @@ public class CapturasNovidadesDoManualTests
             recorte = new SKBitmap(r.Width, r.Height);
             origem.ExtractSubset(recorte, r);
         }
+        var aparado = AparaBranco(recorte);
+        recorte.Dispose();
+        recorte = aparado;
         using (recorte)
         {
             var largura = Math.Min(recorte.Width, LarguraMaxima);

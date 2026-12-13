@@ -135,7 +135,7 @@
                                         AutomationProperties.Name="Remover o objeto" ToolTip.Tip="Preenche a área da máscara, em todos os quadros do clipe, com o fundo que provavelmente existe atrás do objeto" />
                             </WrapPanel>
                             <StackPanel IsVisible="{Binding InpaintNeedsInstall}" Margin="0,0,0,6">
-                                <TextBlock Classes="ins-label" TextWrapping="Wrap" Text="Remover o objeto precisa do modelo LaMa, que roda neste computador." />
+                                <TextBlock Classes="ins-label" TextWrapping="Wrap" Text="Remover o objeto precisa de um modelo de preenchimento (MI-GAN), que roda neste computador, de preferência na placa de vídeo." />
                                 <Button Content="{Binding InpaintInstallText}" Command="{Binding InstallInpaintModelCommand}" Classes="ins-small" Margin="0,4,0,0"
                                         AutomationProperties.Name="Instalar o modelo de remoção de objetos" />
                                 <ProgressBar Minimum="0" Maximum="100" Value="{Binding InpaintInstallProgress}" IsVisible="{Binding IsInstallingInpaint}" Height="8" Margin="0,4,0,0"

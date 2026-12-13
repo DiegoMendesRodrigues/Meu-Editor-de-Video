@@ -261,13 +261,38 @@
     ]
   },
   {
+    "file": "migan-512-generator.onnx",
+    "id": "migan-inpaint",
+    "name": "MI-GAN (remover objetos, rápido)",
+    "version": "2.0",
+    "source": "Picsart-AI-Research/MI-GAN, gerador de 512 × 512 (exportação ONNX FreeHugsForRobots/ps-inpaint-migan)",
+    "capability": "Inpainting",
+    "purpose": "Remove objetos de fotos e vídeos: preenche a área da máscara com o fundo que provavelmente existe atrás dela. Modelo pequeno, feito para ser rápido: roda na placa de vídeo (DirectML) e também no processador. É o modelo usado por padrão em Remover objeto.",
+    "features": [
+      "Remover objeto (Composição › Máscaras › Usar o objeto)"
+    ],
+    "license": "MIT",
+    "licenseFile": "migan.txt",
+    "memoryMb": 400,
+    "gpu": true,
+    "parameters": {
+      "entrada": "512 × 512 px (recorte em volta do objeto)",
+      "dispositivo": "placa de vídeo ou processador",
+      "velocidade": "cerca de 0,04 s por quadro na placa de vídeo e 0,45 s no processador"
+    },
+    "dependsOn": [],
+    "url": "https://huggingface.co/FreeHugsForRobots/ps-inpaint-migan/resolve/42eef60d02d0736f0edf7574ebbeba6802d9f533/migan-512-generator.onnx",
+    "sha256": "40b78086443a1104b6aa47b19f91fd8679857ae1583e3730d72d6298f1a232f6",
+    "sizeBytes": 28098112
+  },
+  {
     "file": "lama_fp32.onnx",
     "id": "lama-inpaint",
     "name": "LaMa (remover objetos)",
     "version": "1.0",
     "source": "advimman/lama big-lama (exportação ONNX Carve/LaMa-ONNX)",
     "capability": "Inpainting",
-    "purpose": "Remove objetos de fotos e vídeos: preenche a área da máscara com o fundo que provavelmente existe atrás dela. Entrada fixa de 512 × 512, roda no processador.",
+    "purpose": "Remove objetos de fotos e vídeos: preenche a área da máscara com o fundo que provavelmente existe atrás dela. Entrada fixa de 512 × 512, roda só no processador. Alternativa mais lenta ao MI-GAN; se os dois estiverem instalados, vale o MI-GAN.",
     "features": [
       "Remover objeto (Composição › Máscaras › Usar o objeto)"
     ],

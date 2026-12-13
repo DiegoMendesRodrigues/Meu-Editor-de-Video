@@ -4443,10 +4443,8 @@ b8bedcc4	Oggetto
 4607ea2d	Riempie l'area della maschera, in tutti i fotogrammi della clip, con lo sfondo che probabilmente c'è dietro l'oggetto
 e7b3665e	Riempire l'area della maschera "{0}" in {1} fotogrammi con lo sfondo che probabilmente c'è dietro?\n\nTempo stimato: {2}. Il lavoro viene eseguito su questo computer, fotogramma per fotogramma, e l'editor resta occupato fino alla fine (puoi annullare). Il nuovo video sostituisce quello della clip; Annulla torna all'originale.
 e4d91bd9	Avanzamento dell'attività dell'oggetto
-476bf1d4	Rimuove oggetti da foto e video: riempie l'area della maschera con lo sfondo che probabilmente c'è dietro. Ingresso fisso di 512 × 512, funziona sul processore.
 203efdb7	Rimozione dell'oggetto…
 5ae3c689	Rimuovi l'oggetto
-0ceb6e0b	La rimozione dell'oggetto richiede il modello LaMa, che funziona su questo computer.
 7415e761	Rimuovi oggetto
 019d81f8	Rimuovi oggetto (Composizione › Maschere › Usa l'oggetto)
 bbc0b42e	Rimuovi oggetto (IA)
@@ -4454,3 +4452,9 @@ bbc0b42e	Rimuovi oggetto (IA)
 b98a7c72	Va al primo fotogramma dell'inquadratura successiva e attiva il pennello intelligente, già con un punto dove si trovava l'oggetto
 20c1fd42	advimman/lama big-lama (esportazione ONNX Carve/LaMa-ONNX)
 86cc55e5	Risponde in base al manuale e al catalogo delle IA, senza internet.
+7e6d3b8c	Rimuove oggetti da foto e video: riempie l'area della maschera con lo sfondo che probabilmente si trova dietro. Modello piccolo, fatto per essere veloce: funziona sulla scheda video (DirectML) e anche sul processore. È il modello usato per impostazione predefinita in Rimuovi oggetto.
+e55e6dd9	MI-GAN (rimuovi oggetti, veloce)
+b867a13b	Il tracciamento di questa maschera termina a {0} s, ma la clip arriva fino a {1} s. Dopo, la maschera resta ferma e l'oggetto potrebbe non essere coperto: il resto del video resterebbe com'è.\n\nRiempire comunque? Per coprire tutta la clip, annulla e usa Traccia oggetto (o Continua nell'inquadratura successiva).
+671328f0	Picsart-AI-Research/MI-GAN, generatore 512 × 512 (esportazione ONNX FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Rimuovere l'oggetto richiede un modello di riempimento (MI-GAN), che funziona su questo computer, preferibilmente sulla scheda video.
+487366e7	Rimuove oggetti da foto e video: riempie l'area della maschera con lo sfondo che probabilmente si trova dietro. Ingresso fisso di 512 × 512, funziona solo sul processore. Alternativa più lenta a MI-GAN; se sono installati entrambi, si usa MI-GAN.

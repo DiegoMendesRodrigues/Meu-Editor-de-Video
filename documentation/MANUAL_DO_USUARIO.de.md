@@ -15,7 +15,7 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 - **Zustimmung bei jedem Senden, Kostenlimits und Verbrauchsverlauf:** Sie sehen, was gesendet wird, kontrollieren Ihre Ausgaben und verfolgen den Verbrauch nach Zeitraum und Anbieter.
 - **Aufgaben und Test-Viewer:** Verfolgen Sie die Erzeugung, brechen Sie ab, wenn der Anbieter es erlaubt, und sehen und hören Sie das Ergebnis an, bevor Sie entscheiden, was Sie damit tun.
 - **Ergebnisbibliothek:** Jedes abgeschlossene Ergebnis wird nur einmal in den Ordner Library heruntergeladen, mit Miniaturbild, Filtern und Schaltflächen zum Einfügen ins Projekt.
-- **Remote-KI im Editor:** Die Registerkarte **KI** der Editor-Bibliothek sendet Anfragen an die Remote-KIs, mit dem ausgewählten Clip und Ihren Medien, und legt das Ergebnis automatisch in der Projektbibliothek und auf der Zeitleiste ab.
+- **Remote-KI im Editor:** Die Registerkarte **Remote-KI** des Eigenschaften-Panels sendet Anfragen an die Remote-KIs, mit dem ausgewählten Clip und Ihren Medien, und legt das Ergebnis automatisch in der Projektbibliothek und auf der Zeitleiste ab.
 - **Lokale KI-Modelle:** Das Menü **Werkzeuge › Lokale KI-Modelle** verwaltet die Modelle, die auf Ihrem Computer laufen und weiterhin ohne Internet funktionieren.
 
 **Nächste Version (in Entwicklung): lokale KI für Farbe, Stimme, Vergrößerung und Masken.** Alles läuft auf Ihrem Computer; nichts wird ins Internet gesendet.
@@ -24,7 +24,8 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 - **Video hochskalieren (4×):** vergrößert den Clipabschnitt mit dem für Ihren Computer gewählten Modell (Grafikkarte oder Prozessor), mit geschätzter Zeit.
 - **Stimme:** **Stimme verbessern** und **Stimme verschönern** in Echtzeit, fertige Szenarien nach dem Ton des Clips kalibriert, KI-Rauschreduzierung und Trennung von Stimme und Musik. Der Originalton bleibt auf der Zeitleiste, auf einer stummgeschalteten Spur.
 - **Intelligente Masken:** Der **Intelligente Pinsel** zeichnet die Maske eines Objekts mit wenigen Klicks; **Objekt verfolgen** lässt die Maske dem Objekt im Video folgen (und hält an einem Szenenschnitt von selbst an); **Objekt verwenden** wendet Farbe, Unschärfe oder Schwarzweiß nur auf das Objekt oder nur auf den Hintergrund an.
-- **Objekt entfernen, Objektfarbe und eigene Ebene:** Mit einer Maske füllt **Objekt entfernen** (LaMa) die Lücke mit dem Hintergrund, **Farbe des Objekts korrigieren** korrigiert nur dessen Farbe und **Objekt auf eigener Ebene** bringt es auf eine Spur darüber. Die Verfolgung bekam **Im nächsten Take fortfahren** und eine genauere Zeitschätzung.
+- **Objekt entfernen, Objektfarbe und eigene Ebene:** Mit einer Maske füllt **Objekt entfernen** (MI-GAN) die Lücke mit dem Hintergrund, **Farbe des Objekts korrigieren** korrigiert nur dessen Farbe und **Objekt auf eigener Ebene** bringt es auf eine Spur darüber. Die Verfolgung bekam **Im nächsten Take fortfahren** und eine genauere Zeitschätzung.
+- **Schnelleres und sichereres Objekt entfernen:** Das MI-GAN-Modell (etwa 27 MB) füllt den Hintergrund auf der Grafikkarte, in etwa 0,04 s pro Bild, und das Programm warnt, wenn die Verfolgung der Maske vor dem Ende des Clips endet. Der **Virtuelle Assistent** öffnet sich auch in der KI-Zentrale.
 - Der **Virtuelle Assistent** antwortet jetzt auch zu den KI: Anbieter, Modelle, Preise und Vergleiche der KI-Zentrale sowie die lokale KI.
 - Eine blaue Linie trennt die Abschnitte der Reiter von Eigenschaften, und lange Aufgaben zeigen oben im Bereich einen Fortschrittshinweis.
 
@@ -32,7 +33,7 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 
 - Der Download der KI-Modelle versucht es nach einem Netzwerkfehler von selbst erneut und erklärt, was zu tun ist, wenn die Datei nicht mehr online ist.
 - Das Sprachfenster (Untertitel und Stimme) übernimmt die Sprache der Oberfläche und enthält Französisch und Deutsch.
-- Die Galerien **Filter**, **Effekte** und **Farbe** zeigen Miniaturbilder aus echten Videobildern, und die Registerkarte **KI** zeigt das Ergebnis von **Hintergrund entfernen**.
+- Die Galerien **Filter**, **Effekte** und **Farbe** zeigen Miniaturbilder aus echten Videobildern, und die Registerkarte **Lokale KI** zeigt das Ergebnis von **Hintergrund entfernen**.
 - Sechs weitere Sprachen können von der Website installiert werden (Italienisch, Indonesisch, Türkisch, Tagalog, Niederländisch und Dänisch), mit dem Handbuch in derselben Sprache.
 - Das Programm läuft unter Windows 11 und Linux (Debian 12 oder neuer, Ubuntu 22.04 oder neuer), mit Paketen für Debian und Ubuntu, Fedora und Arch Linux.
 - Der Fehler beim Schließen des Editors wurde behoben, und Texte und Übersetzungen in den sechs Sprachen wurden überarbeitet.
@@ -102,12 +103,22 @@ Nachdem Sie ein Projekt erstellt oder geöffnet haben, erscheint der Bearbeitung
 ![Bearbeitungsfenster: Bibliothek, Monitor, Eigenschaften-Bereich und Zeitleiste.](imagens/de/edicao.jpg)
 
 - **Obere Leiste** (oben im Fenster): links die Menüs **Datei**, **Bearbeiten**, **Ansicht**, **Projekt**, **Werkzeuge** und **Hilfe** sowie die Schaltflächen **Speichern**, **Rückgängig** und **Wiederholen**; in der Mitte der Projektname; rechts **Design**, **Render-Warteschlange**, **Exportieren** und die Schaltflächen zum Minimieren, Maximieren und Schließen des Fensters. Ziehen Sie die Leiste, um das Fenster zu verschieben, und doppelklicken Sie darauf, um es zu maximieren oder wiederherzustellen.
-- **Medienbibliothek** (links): Oben befinden sich die Registerkarten Medienbibliothek, Videos, Bilder, Audio, Grafikelemente, Texte, Übergänge, Effekte, Farbe und KI. Bewegen Sie die Maus über eine Registerkarte, um den vollständigen Namen zu sehen. Importierte Medien erscheinen in einem Raster mit Miniaturbild und Dauer.
+- **Medienbibliothek** (links): Oben befinden sich die Registerkarten Medienbibliothek, Videos, Bilder, Audio, Grafikelemente, Texte, Übergänge, Effekte und Farbe. Bewegen Sie die Maus über eine Registerkarte, um den vollständigen Namen zu sehen. Importierte Medien erscheinen in einem Raster mit Miniaturbild und Dauer.
 - **Vorschau** (Mitte oben): zeigt das Ergebnis des Videos. Oben befinden sich die Vorschauauflösung, die Schaltfläche Proxy und die Schaltfläche **Monitor maximieren**, mit der die Vorschau Bibliothek und Zeitleiste überdeckt (das Eigenschaftenfeld bleibt sichtbar; klicken Sie erneut, um wiederherzustellen); unten die Positionsleiste (ziehen, um zu einer beliebigen Stelle zu springen), die Schaltflächen für Wiedergabe, Pause und Einzelbild, die Lautstärke, die Bildaufnahme (speichert das aktuelle Bild als PNG oder JPEG in Projektauflösung; auch unter **Datei › Aktuelles Bild exportieren…**) und der Vollbildmodus.
-- **Eigenschaften** (rechts): zeigt die Informationen und Einstellungen des ausgewählten Elements. Sie sind in Registerkarten aufgeteilt: **Projekt** (Auflösung, Bildrate, Dauer, Anzahl der Medien und Clips, Datei), **Medium**, **Video**, **Text**, **Komposition**, **KI**, **Audio**, **Effekte**, **Farbe** und **Verlauf**. Unten rechts öffnen die Verknüpfungen **Benutzerhandbuch** und **Virtueller Assistent** die Hilfe mit einem Klick.
+- **Eigenschaften** (rechts): zeigt die Informationen und Einstellungen des ausgewählten Elements. Sie sind in Registerkarten aufgeteilt: **Projekt** (Auflösung, Bildrate, Dauer, Anzahl der Medien und Clips, Datei), **Medium**, **Video**, **Text**, **Komposition**, **Lokale KI**, **Remote-KI**, **Audio**, **Effekte**, **Farbe** und **Verlauf**. Unten rechts öffnen die Verknüpfungen **Benutzerhandbuch** und **Virtueller Assistent** die Hilfe mit einem Klick.
 - **Zeitleiste** (unten): Hier setzen Sie das Video zusammen. Jede horizontale Zeile ist eine Spur. Direkt darüber befindet sich eine Symbolleiste.
 
 > Wenn der Projektname die Markierung „● nicht gespeichert“ trägt, gibt es Änderungen, die noch nicht gespeichert wurden. Verwenden Sie **Datei › Speichern** oder Strg+S.
+
+### Das Eigenschaften-Panel einklappen und öffnen
+
+![Eingeklapptes Eigenschaften-Panel: nur die Leiste mit den Symbolen der Registerkarten, rechts.](imagens/de/painel-recolhido.jpg)
+
+Das Eigenschaften-Panel rechts kann eingeklappt bleiben: An seiner Stelle erscheint eine schmale Leiste nur mit den Symbolen der Registerkarten (Projekt, Medium, Video, Text, Komposition, Lokale KI, Remote-KI, Audio, Effekte, Farbe, Verlauf) und unten den Verknüpfungen **Benutzerhandbuch** und **Virtueller Assistent**. Das Programm startet so, und bei eingeklapptem Panel gewinnen Vorschau und Zeitleiste Platz.
+
+- **Einklappen:** Klicken Sie bei geöffnetem Panel oben rechts auf die Schaltfläche **»**. (Im Layoutmodus **Video** lässt sich das Panel nicht einklappen.)
+- **Wieder öffnen:** Klicken Sie oben in der Leiste auf die Schaltfläche **«**; das Panel erscheint wieder in seiner früheren Breite.
+- **Direkt auf einer Registerkarte öffnen:** Klicken Sie auf das Symbol der gewünschten Registerkarte (zum Beispiel **Farbe**), und das Panel öffnet sich darauf. **Benutzerhandbuch** und **Virtueller Assistent** öffnen die Hilfe, ohne das Panel zu erweitern.
 
 ### Menüs
 
@@ -123,7 +134,7 @@ Nachdem Sie ein Projekt erstellt oder geöffnet haben, erscheint der Bearbeitung
   - **Lineal**: Lineale in Videopixeln oben und links vom Bild.
 - **Projekt**: Medien ins Projekt einpacken, **automatisch neu ausrichten**, **als Vorlage speichern**, **Einstellungsebene**, **verschachtelter Clip**, **geteilter Bildschirm**, **Multikamera** und fehlende Medien suchen (siehe [Einstellungsebenen, verschachtelte Clips, geteilter Bildschirm und Multikamera](#einstellungsebenen-verschachtelte-clips-geteilter-bildschirm-und-multikamera)).
   - **Als Vorlage speichern…** legt eine Kopie des gespeicherten Projekts in Ihren Vorlagen ab. **Datei › Neu aus Vorlage…** wählt eine Vorlage (Ihre eigene oder aus einem Paket), fragt, wo das neue Projekt gespeichert werden soll, und öffnet die Kopie; die Vorlage bleibt unverändert.
-  - **Automatisch neu ausrichten…** ändert das Format des Projekts (9:16 für Reels, TikTok und Shorts; 1:1; 4:5; 16:9) und positioniert jeden Video- und Bildclip neu, sodass er das neue Bild ausfüllt. Wählen Sie unter **Verfolgen** **Gesicht**, **Ganzer Körper** oder **Bildmitte**. Um die Person zu verfolgen, verwendet das Programm das Modell zur Hintergrundentfernung und erstellt Positions-Keyframes, die Sie später auf der Registerkarte Video anpassen können. Texte bleiben unverändert. Der Fortschritt erscheint auf der Registerkarte **KI**, und alles lässt sich mit einem einzigen Strg+Z rückgängig machen.
+  - **Automatisch neu ausrichten…** ändert das Format des Projekts (9:16 für Reels, TikTok und Shorts; 1:1; 4:5; 16:9) und positioniert jeden Video- und Bildclip neu, sodass er das neue Bild ausfüllt. Wählen Sie unter **Verfolgen** **Gesicht**, **Ganzer Körper** oder **Bildmitte**. Um die Person zu verfolgen, verwendet das Programm das Modell zur Hintergrundentfernung und erstellt Positions-Keyframes, die Sie später auf der Registerkarte Video anpassen können. Texte bleiben unverändert. Der Fortschritt erscheint auf der Registerkarte **Lokale KI**, und alles lässt sich mit einem einzigen Strg+Z rückgängig machen.
 - **Werkzeuge**: Audiomixer, Untertitel-Editor, Untertitel importieren und exportieren, **Text zu Sprache**, **Medien analysieren**, **Bildschirm, Webcam und Mikrofon aufnehmen**, **Inhaltspakete**, KI-Modelle und Einstellungen.
   - **Bildschirm, Webcam und Mikrofon aufnehmen…** nimmt den Desktop, eine Webcam in einer Bildschirmecke und den Ton eines Mikrofons gleichzeitig in eine MP4-Datei auf. Bei mehreren Monitoren wählen Sie unter **Aufzunehmender Bildschirm**, welcher Bildschirm aufgenommen wird (oder alle). Wählen Sie dann unter **Was aufnehmen** entweder **Ganzer Bildschirm** oder **Nur ein Fenster**; im zweiten Fall wählen Sie unter **Aufzunehmendes Fenster** eines der auf dem gewählten Bildschirm geöffneten Fenster (minimierte Fenster werden nicht angezeigt; lassen Sie es während der Aufnahme geöffnet und sichtbar). Die Webcam nimmt ein Zehntel der Breite des aufgenommenen Bildschirms ein. Wenn Sie auf **Aufnehmen** klicken, wird das Programm minimiert, und vor dem Start der Aufnahme erscheint in der Bildschirmmitte ein Countdown 5, 4, 3, 2, 1. Zum Beenden drücken Sie **F10** (funktioniert mit jedem Programm im Vordergrund); das Programm erscheint wieder. Die Aufnahme landet im Ordner **Aufnahmen** (neben dem Projekt oder unter Videos › Meu Editor de Vídeo), in der Bibliothek (Kategorie Aufnahmen) und, wenn die Option aktiviert ist, an der Abspielposition in der Zeitleiste. Ohne Bildschirm wird nur die Webcam aufgenommen. Unter Linux mit Wayland kann der Bildschirm nicht aufgenommen werden, und F10 funktioniert nur, wenn das Programm im Vordergrund ist.
   - **Inhaltspakete…** installiert, exportiert und entfernt Pakete mit Stickern, Titeln und Projektvorlagen (.medpack-Dateien). Ein Paket ist ein ZIP mit den Ordnern `figurinhas` (PNG, GIF, WebP, JPEG oder SVG), `titulos` (.medtitle) und `modelos` (.med) und optional einer `pacote.json` mit dem Namen (zum Beispiel `{"nome": "Sommerfest"}`). Elemente, die Sie selbst speichern, landen im Paket **Meine Elemente**; verwenden Sie **Exportieren…**, um es zu teilen.
@@ -343,7 +354,7 @@ Diese Registerkarte bündelt die Bewegungs- und Zeiteinstellungen des Clips:
   - **Wackeln**: Kamerawackeln um das Ziel herum.
   - **Unscharfer Hintergrund**: macht alles unscharf, was nicht die Person ist.
 
-  Die Verfolgung verwendet dasselbe Personen-Freistellungsmodell wie die Registerkarte **KI** (installieren Sie es unter **KI-Modelle**, falls noch nicht vorhanden). Ohne das Modell oder ohne Person im Bild bleibt die Kamera in der Mitte und der Hintergrund wird nicht unscharf. Der Effekt erscheint auch in der Liste der angewendeten Effekte auf der Registerkarte **Effekte**.
+  Die Verfolgung verwendet dasselbe Personen-Freistellungsmodell wie die Registerkarte **Lokale KI** (installieren Sie es unter **KI-Modelle**, falls noch nicht vorhanden). Ohne das Modell oder ohne Person im Bild bleibt die Kamera in der Mitte und der Hintergrund wird nicht unscharf. Der Effekt erscheint auch in der Liste der angewendeten Effekte auf der Registerkarte **Effekte**.
 - **Retuschieren**: Retusche des Gesichts der Person, Bild für Bild. Klicken Sie auf **Schönheit**, **Make-up** oder **Gesichter unkenntlich machen**, um den Effekt zum Clip hinzuzufügen; die Einstellungen erscheinen direkt darunter.
   - **Gesichter unkenntlich machen**: findet das Gesicht in jedem Bild und verdeckt es mit **Weichzeichnen**, **Verpixeln** oder **Schwarzer Balken**. Stellen Sie **Intensität** und **Bereichsgröße** ein. Funktioniert mit einem Gesicht pro Bild.
   - **Schönheit**: **Haut · glätten** und **Haut · aufhellen**, **Mimikfalten** und **Tränensäcke** (glätten diese Bereiche) sowie Formanpassungen: **Gesicht · schmaler**, **Augen · vergrößern**, **Nase · schmaler**, **Mund · Größe** und **Augenbrauen · anheben** (negative Werte bewirken das Gegenteil).
@@ -390,7 +401,7 @@ Darunter, unter **Farbwerkzeuge** (und im Bereich **Farbe** der Bibliothek), bef
 - **HDR**: HDR-Look, der Tiefen und Lichter zurückholt und Details verstärkt. Mit Intensität, Tiefen, Lichtern, Details und Dynamik.
 - **Nachtsicht**: verbessert nachts aufgenommene Videos. Bei **Dunkel** werden Schatten aufgehellt und Details wiederhergestellt, ohne Lichter auszubrennen; bei **Gut beleuchtet** werden Rauschen und sehr helle Leuchtschilder und Laternen reduziert. Mit Szenentyp, Intensität, Rauschen reduzieren und Lichter schützen.
 - **Farbe automatisch korrigieren** und **Farbpaletten**: Auf der Registerkarte **Lokale KI** im Abschnitt **Farbe** analysiert die Schaltfläche **Farbe automatisch korrigieren** einige Bilder des Clips und fügt einen Effekt **Farbanpassungen** mit bereits korrigierter Belichtung, Kontrast, Farbstich und Sättigung hinzu (ohne KI-Modell, nur auf diesem Computer); ist die Farbe bereits ausgewogen, ändert sich nichts. Darunter wenden die **Farbpaletten** (Schwarzweiß, Kino, Warm, Kalt und weitere) mit einem Klick einen Stil an. Die Werte bleiben auf der Registerkarte **Farbe** bearbeitbar, und **Rückgängig** (Strg+Z) macht alles rückgängig.
-- **Farbe angleichen**: gleicht Farbe und Kontrast eines Clips an die eines anderen an. Wählen Sie den Clip aus und verwenden Sie auf der Registerkarte **KI** die Option **Farbe an vorherigen Clip angleichen**: Das Programm vergleicht drei Bilder jedes Clips und erstellt den Effekt mit Verstärkung und Versatz pro Kanal. Stellen Sie die **Intensität** für einen Mittelweg ein.
+- **Farbe angleichen**: gleicht Farbe und Kontrast eines Clips an die eines anderen an. Wählen Sie den Clip aus und verwenden Sie auf der Registerkarte **Lokale KI** die Option **Farbe an vorherigen Clip angleichen**: Das Programm vergleicht drei Bilder jedes Clips und erstellt den Effekt mit Verstärkung und Versatz pro Kanal. Stellen Sie die **Intensität** für einen Mittelweg ein.
 
 
 ![Reiter Lokale KI, Abschnitt Farbe: Farbe automatisch korrigieren, Farbpaletten mit einem Klick und Farbe an vorherigen Clip angleichen.](imagens/de/ia-local-cor.jpg)
@@ -404,7 +415,7 @@ Diese Funktionen befinden sich auf der Registerkarte **Komposition**. Sie funkti
 - **Masken**: Erstellen Sie eine Form mit **+ Rechteck**, **+ Ellipse** oder **+ Frei** (Punkte, mit Strg+Klick im Monitor). Die Maske beschneidet, was vom Clip sichtbar ist. Sie können Masken addieren, subtrahieren oder schneiden, die Maske umkehren und die Kontur weichzeichnen.
 - **Intelligenter Pinsel**: Streichen Sie unter **+ Intelligenter Pinsel** im Monitor mit dem Pinsel über ein beliebiges Objekt (eine Person, einen Hut, ein Auto), und die KI zeichnet sofort dessen Maske. Klicken oder ziehen schließt ein; **Alt+Klick** oder Rechtsklick schließt Überflüssiges aus. **Eingabe** (oder **Übernehmen** in der Leiste über dem Monitor) erstellt die Maske, **Esc** bricht ab und **Rücktaste** macht den letzten Punkt rückgängig. Die erstellte Maske ist eine gewöhnliche freie Maske: Passen Sie Punkte, Weichzeichnung, Umkehrung und Formschlüssel wie bei den anderen an. Verwendet wird das Bild am Cursor; ein Bewegen des Cursors bricht den Pinsel ab. Ist das Modell für die intelligente Auswahl (SAM 2, etwa 190 MB) noch nicht installiert, zeigt der Abschnitt selbst die Schaltfläche **Modell für die intelligente Auswahl installieren**. Alles läuft auf diesem Computer.
 - **Objekt im Video verfolgen**: Wählen Sie bei ausgewählter freier Maske unter **Objekt im Video verfolgen** die **Richtung** (Cursor bis Ende, bis Anfang oder ganzer Clip) und den **Modus** (Schnell, Ausgewogen oder Genau) und klicken Sie auf **Objekt verfolgen**. Die Maske folgt dem Objekt und erhält Formschlüssel. Zum Korrigieren die Form in einem Bild anpassen und von dort erneut verfolgen. Mit Grafikkarte dauert es etwa 0,2 s pro verarbeitetem Bild, mit dem Prozessor etwa 2 s. Die Verfolgung zeigt vor dem Start die geschätzte Zeit und hält an einem Szenenschnitt von selbst an (ab dort wird die Maske nicht verändert). Verschwindet das Objekt an einem Szenenschnitt, hält die Verfolgung dort an; **Im nächsten Take fortfahren** setzt den Cursor auf das erste Bild des nächsten Takes und schaltet den intelligenten Pinsel ein, schon mit einem Punkt dort, wo das Objekt war, damit Sie das Objekt neu markieren und von dort verfolgen. Die geschätzte Zeit passt sich der bei der letzten Verfolgung gemessenen Zeit an, ohne das Laden des Modells.
-- **Objekt verwenden**: Bei ausgewählter Maske verbinden die Schaltflächen **Farbe nur auf dem Objekt**, **Hintergrund weichzeichnen**, **Hintergrund in Schwarzweiß** und **Objekt freistellen** die Maske (Optionen Umkehren und Farbmaske) mit einem Effekt in einem einzigen Bearbeitungsschritt, und die verfolgte Maske gilt weiter im ganzen Video. Die Effekte des Clips gelten dann nur innerhalb (oder nur außerhalb) der Maske. Drei weitere Schaltflächen: **Farbe des Objekts korrigieren** analysiert nur die Pixel des Objekts (der animierten Maske folgend) und wendet die Farbkorrektur mit einem Klick darauf an; **Objekt auf eigener Ebene** kopiert das Objekt auf eine neue Spur über dem Clip, damit Sie es verschieben, drehen, vergrößern oder mit Effekten versehen können, ohne den Hintergrund anzutasten; und **Objekt entfernen** füllt den Maskenbereich in allen Bildern des Clips mit dem Hintergrund, der vermutlich dahinter liegt (LaMa-Modell, das über die Schaltfläche an Ort und Stelle installiert wird; es läuft auf dem Prozessor, etwa 1,6 s pro Bild, und die geschätzte Zeit wird vor dem Start angezeigt). Das neue Video ersetzt das des Clips, ohne die Maske, und **Rückgängig** kehrt zum Original zurück.
+- **Objekt verwenden**: Bei ausgewählter Maske verbinden die Schaltflächen **Farbe nur auf dem Objekt**, **Hintergrund weichzeichnen**, **Hintergrund in Schwarzweiß** und **Objekt freistellen** die Maske (Optionen Umkehren und Farbmaske) mit einem Effekt in einem einzigen Bearbeitungsschritt, und die verfolgte Maske gilt weiter im ganzen Video. Die Effekte des Clips gelten dann nur innerhalb (oder nur außerhalb) der Maske. Drei weitere Schaltflächen: **Farbe des Objekts korrigieren** analysiert nur die Pixel des Objekts (der animierten Maske folgend) und wendet die Farbkorrektur mit einem Klick darauf an; **Objekt auf eigener Ebene** kopiert das Objekt auf eine neue Spur über dem Clip, damit Sie es verschieben, drehen, vergrößern oder mit Effekten versehen können, ohne den Hintergrund anzutasten; und **Objekt entfernen** füllt den Maskenbereich in allen Bildern des Clips mit dem Hintergrund, der vermutlich dahinter liegt (MI-GAN-Modell, das über die Schaltfläche an Ort und Stelle installiert wird; es läuft auf der Grafikkarte, etwa 0,04 s pro Bild (auf dem Prozessor etwa 0,5 s), und die geschätzte Zeit wird vor dem Start angezeigt; endet die Verfolgung der Maske vor dem Ende des Clips, warnt das Programm. Das langsamere LaMa-Modell, nur auf dem Prozessor, wird weiter akzeptiert, wenn es schon installiert ist). Das neue Video ersetzt das des Clips, ohne die Maske, und **Rückgängig** kehrt zum Original zurück.
 - **Farbmaske (nur Effekte)**: Wenn aktiviert, beschneidet die Maske den Clip nicht; sie begrenzt Farbkorrektur und Effekte auf ihren Bereich (zum Beispiel nur das Gesicht aufhellen oder nur ein Nummernschild unscharf machen). Der weiche Rand der Maske bildet den Übergang.
 - **Formschlüssel**: Mit der Schaltfläche **◇ Formschlüssel** ändert die Maske im Lauf der Zeit ihre Form.
 - **Bewegungsverfolgung**: Markieren Sie ein Objekt im Monitor, klicken Sie auf **Verfolgen**, und das Programm folgt diesem Objekt. Ein anderer Clip kann dann mit der Option **Folgen** der Bewegung **folgen**. Verwenden Sie **Lösen**, um es auszuschalten.
@@ -414,6 +425,12 @@ Diese Funktionen befinden sich auf der Registerkarte **Komposition**. Sie funkti
 ![Intelligenter Pinsel im Monitor: Die Kontur des Objekts erscheint sofort, mit der Leiste Punkt rückgängig, Übernehmen und Abbrechen unter dem Video.](imagens/de/mascaras-pincel.jpg)
 
 ![Reiter Komposition: Objekt verwenden (Farbe nur auf dem Objekt, Hintergrund weichzeichnen, Hintergrund in Schwarzweiß, Objekt freistellen) und Objekt im Video verfolgen, mit Richtung, Modus und geschätzter Zeit.](imagens/de/mascaras-acompanhar.jpg)
+
+![Registerkarte Komposition, Abschnitt Masken: **+ Intelligenter Pinsel**, **+ Rechteck**, **+ Ellipse** und **+ Frei**, die Maske in der Liste und die Schaltflächen zum Bearbeiten, für Formschlüssel und zum Entfernen.](imagens/de/mascaras-formas.jpg)
+
+![Registerkarte Komposition: Mischmodus, Folgen, Umkehren, Farbmaske (nur Effekte), weiche Kontur, Rand weichzeichnen, Verkleinern/Erweitern und Deckkraft.](imagens/de/mascaras-ajustes.jpg)
+
+![Registerkarte Komposition: Bewegungsverfolgung, Bewegung folgen und Stabilisierung.](imagens/de/rastreamento.jpg)
 
 ### Grafikelemente und Formen
 
@@ -509,11 +526,11 @@ Die Effekte werden in der Reihenfolge angewendet, in der sie in der Liste **Ange
 
 ## Künstliche Intelligenz
 
-![KI-Bereich der Bibliothek und die Registerkarte Künstliche Intelligenz der Eigenschaften.](imagens/de/ia.jpg)
+![Registerkarte Lokale KI der Eigenschaften, mit Hintergrund und Personen, Szenen und Farbe.](imagens/de/ia.jpg)
 
 Die Funktionen der künstlichen Intelligenz, die in diesem Abschnitt beschrieben sind, laufen ausschließlich auf Ihrem Computer. Weder Video noch Audio, Bild oder Text wird ins Internet gesendet. Die Cloud-KI ist eine eigene, optionale Funktion, die standardmäßig ausgeschaltet ist: Siehe **KI-Zentrale (Cloud-KI)**, das nächste Thema.
 
-Die Funktionen befinden sich auf der Registerkarte **KI** der Eigenschaften, wenn Sie einen Clip in der Zeitleiste auswählen. Der Bereich **KI** der Bibliothek fasst die Funktionen zusammen und enthält die Schaltfläche **KI-Modelle verwalten…**, die die Modellverwaltung öffnet.
+Die Funktionen befinden sich auf der Registerkarte **Lokale KI** der Eigenschaften, wenn Sie einen Clip in der Zeitleiste auswählen. Die lokalen Modelle werden unter **Werkzeuge › Lokale KI-Modelle** verwaltet. Die Registerkarte **Remote-KI** (Eigenschaften-Panel, rechts) ist für die Remote-KIs: Wählen Sie ein Modell der aktivierten Anbieter, verwenden Sie den in der Zeitleiste ausgewählten Clip und die Medien der Registerkarte Bibliothek als Eingaben und senden Sie; die Anfrage fragt nach Ihrer Zustimmung.
 
 ### Benötigte Modelle
 
@@ -537,7 +554,7 @@ Jede Funktion verwendet ein KI-Modell. Das Modell für **Hintergrund entfernen**
 | Video 4× hochskalieren (Anime) | APISR | Ja, etwa 6 MB | CPU oder GPU |
 | Retuschieren (Schönheit und Make-up) und Gesichter unkenntlich machen | Face Mesh V2 | Ja, etwa 5 MB | Nur CPU |
 | Intelligenter Pinsel und Objektverfolgung | SAM 2.1 Tiny | Ja, etwa 181 MB | CPU oder GPU |
-| Objekt entfernen | LaMa | Ja, etwa 198 MB | Nur CPU |
+| Objekt entfernen | MI-GAN (LaMa) | Ja, etwa 27 MB (LaMa: 198 MB) | CPU oder GPU |
 | Virtueller Assistent (Antworten in natürlicher Sprache) | Phi-4-mini-instruct | Ja, etwa 3,2 GB | CPU oder GPU |
 
 Die Szenenerkennung funktioniert auch ohne das Modell TransNetV2, indem die Bilder des Videos verglichen werden. In diesem Fall ist die Genauigkeit geringer.
@@ -550,7 +567,7 @@ Die Spracherkennung (Untertitel) verwendet Silero VAD, um die Abschnitte mit Spr
 
 ![Registerkarte Künstliche Intelligenz mit Hintergrund entfernen oben.](imagens/de/remover-fundo.jpg)
 
-Trennt die Person vom Hintergrund und macht den Hintergrund transparent oder ersetzt ihn durch etwas anderes. Verwenden Sie auf der Registerkarte **KI** die Option **Hintergrund mit KI entfernen**. Das Bild über der Schaltfläche zeigt das Ergebnis: die freigestellte Person auf dem Schachbrettmuster, das die Transparenz anzeigt.
+Trennt die Person vom Hintergrund und macht den Hintergrund transparent oder ersetzt ihn durch etwas anderes. Verwenden Sie auf der Registerkarte **Lokale KI** die Option **Hintergrund mit KI entfernen**. Das Bild über der Schaltfläche zeigt das Ergebnis: die freigestellte Person auf dem Schachbrettmuster, das die Transparenz anzeigt.
 
 - **Neuer Hintergrund**: Wählen Sie **Transparent**, **Volltonfarbe**, **Weichzeichnen** oder **Bild oder Video aus der Bibliothek**. Im letzten Fall wählen Sie die Datei unter **Hintergrundmedium**.
 - **Beibehalten**: Behalten Sie die Person (Vordergrund) oder den Hintergrund, um die Person zu entfernen.
@@ -564,9 +581,11 @@ Verwenden Sie **Person mit KI verfolgen**, um eine Verfolgung der Person zu erst
 
 ### Untertitel erzeugen
 
+![Registerkarte Lokale KI, Abschnitt Automatische Untertitel: die Sprache der Rede und die Schaltfläche Untertitel erzeugen.](imagens/de/ia-local-legendas.jpg)
+
 Erstellt Untertitel automatisch aus der Sprache des Clips.
 
-1. Wählen Sie den Clip aus und gehen Sie zur Registerkarte **KI**.
+1. Wählen Sie den Clip aus und gehen Sie zur Registerkarte **Lokale KI**.
 2. Wählen Sie unter **Sprache der Aufnahme** Portugiesisch, Englisch, Spanisch, Französisch, Deutsch oder die automatische Sprache. Die Liste hat die Sprache der Oberfläche bereits ausgewählt.
 3. Klicken Sie auf **Untertitel mit KI erzeugen**.
 4. Die Untertitel erscheinen auf der Untertitelspur. Überprüfen Sie sie im **Untertitel-Editor**.
@@ -574,6 +593,8 @@ Erstellt Untertitel automatisch aus der Sprache des Clips.
 Die Erkennung läuft auf dem Prozessor und dauert für ein 10-minütiges Video etwa 4 Minuten. Verfolgen Sie den Fortschritt in der Fortschrittsleiste der Registerkarte.
 
 ### Stimme isolieren und Rauschen reduzieren
+
+![Registerkarte Lokale KI, Abschnitt Stimme: Originalton stummschalten, Stimme isolieren und Rauschen reduzieren, mit der Intensität.](imagens/de/ia-local-isolar-voz.jpg)
 
 - **Stimme mit KI isolieren**: trennt die Stimme von der Umgebung. Das Programm erstellt zwei neue Spuren, eine mit der Stimme und eine mit der Umgebung.
 - **Rauschen mit KI reduzieren**: verringert das Hintergrundrauschen mit der gewählten **Stärke der Rauschunterdrückung**. Nützlich für Aufnahmen mit Rauschen oder Brummen.
@@ -595,16 +616,16 @@ Findet die Abschnitte ohne Sprache und entfernt sie aus dem Clip. Legen Sie mit 
 
 Sucht nach Szenenwechseln im Video und erstellt an jedem einen Marker.
 
-1. Wählen Sie den Clip aus und gehen Sie zur Registerkarte **KI**.
+1. Wählen Sie den Clip aus und gehen Sie zur Registerkarte **Lokale KI**.
 2. Stellen Sie die **Empfindlichkeit** der Szenen ein. Je höher, desto mehr Szenen werden gefunden.
 3. Aktivieren Sie **Clip an jeder Szene teilen**, wenn der Clip an jeder Szene geschnitten werden soll.
 4. Klicken Sie auf **Szenen erkennen**.
 
 ### Bild verbessern
 
-Vergrößert ein Foto um 2× und rekonstruiert dabei Details. Wählen Sie das Bild aus, gehen Sie zur Registerkarte **KI** und klicken Sie auf **Bild mit KI verbessern**. Der Clip verwendet nun das neue Bild. Um zum Original zurückzukehren, verwenden Sie **Rückgängig**. Ohne das Modell Swin2SR nutzt die Funktion eines der bereits installierten Video-Vergrößerungsmodelle (Real-ESRGAN oder APISR): Fotos bis 2 Megapixel werden 4× größer, größere 2×.
+Vergrößert ein Foto um 2× und rekonstruiert dabei Details. Wählen Sie das Bild aus, gehen Sie zur Registerkarte **Lokale KI** und klicken Sie auf **Bild mit KI verbessern**. Der Clip verwendet nun das neue Bild. Um zum Original zurückzukehren, verwenden Sie **Rückgängig**. Ohne das Modell Swin2SR nutzt die Funktion eines der bereits installierten Video-Vergrößerungsmodelle (Real-ESRGAN oder APISR): Fotos bis 2 Megapixel werden 4× größer, größere 2×.
 
-Vergrößert den Abschnitt des Videoclips um 4× und rekonstruiert dabei Details; es entsteht ein neues Video (mit dem Originalton), das der Clip anschließend verwendet; um zum Original zurückzukehren, verwenden Sie **Rückgängig**. Wählen Sie den Clip aus, gehen Sie zur Registerkarte **KI**, Abschnitt **Video hochskalieren (4×)**, wählen Sie das Modell und klicken Sie auf **Video hochskalieren**. Die Anwendung prüft Ihren Computer (Grafikkarte, Speicher) und empfiehlt das passende Modell samt Zeitschätzung: **Real-ESRGAN schnell** eignet sich für normale Videos und Computer ohne dedizierte Karte; **Real-ESRGAN vollständig** bietet die beste Treue bei echten Videos, erfordert aber eine dedizierte Grafikkarte; **APISR** ist für Anime und Zeichentrick. Die Option **Auf 4K begrenzen** reduziert das Ergebnis auf 3840 × 2160, wenn 4× darüber läge. Die Arbeit läuft auf diesem Computer, Bild für Bild, und kann abgebrochen werden.
+Vergrößert den Abschnitt des Videoclips um 4× und rekonstruiert dabei Details; es entsteht ein neues Video (mit dem Originalton), das der Clip anschließend verwendet; um zum Original zurückzukehren, verwenden Sie **Rückgängig**. Wählen Sie den Clip aus, gehen Sie zur Registerkarte **Lokale KI**, Abschnitt **Video hochskalieren (4×)**, wählen Sie das Modell und klicken Sie auf **Video hochskalieren**. Die Anwendung prüft Ihren Computer (Grafikkarte, Speicher) und empfiehlt das passende Modell samt Zeitschätzung: **Real-ESRGAN schnell** eignet sich für normale Videos und Computer ohne dedizierte Karte; **Real-ESRGAN vollständig** bietet die beste Treue bei echten Videos, erfordert aber eine dedizierte Grafikkarte; **APISR** ist für Anime und Zeichentrick. Die Option **Auf 4K begrenzen** reduziert das Ergebnis auf 3840 × 2160, wenn 4× darüber läge. Die Arbeit läuft auf diesem Computer, Bild für Bild, und kann abgebrochen werden.
 
 
 ![Reiter Lokale KI: Video hochskalieren (4×), mit dem für den Computer empfohlenen Modell, der geschätzten Zeit und der Schaltfläche zum Installieren des Modells.](imagens/de/ia-local-ampliar.jpg)
@@ -615,7 +636,7 @@ Während eine KI-Funktion läuft, erscheint eine Fortschrittsleiste. Klicken Sie
 
 ### Virtueller Assistent
 
-Beantwortet Fragen zum Programm und zur Videobearbeitung anhand dieses Handbuchs, in der Sprache des Programms und ohne Internet. Öffnen Sie ihn über **Hilfe › Virtueller Assistent** (Umschalt+F1): Der Bereich erscheint rechts im Editor. Geben Sie die Frage ein und drücken Sie die Eingabetaste (Umschalt+Eingabe fügt eine Zeile ein); ohne Unterhaltung schlägt der Bereich einige Fragen vor.
+Beantwortet Fragen zum Programm und zur Videobearbeitung anhand dieses Handbuchs, in der Sprache des Programms und ohne Internet. Öffnen Sie ihn über **Hilfe › Virtueller Assistent** (Umschalt+F1): Der Bereich erscheint rechts im Editor. Geben Sie die Frage ein und drücken Sie die Eingabetaste (Umschalt+Eingabe fügt eine Zeile ein); ohne Unterhaltung schlägt der Bereich einige Fragen vor. Der Assistent öffnet sich auch in der KI-Zentrale, über die Schaltfläche **Virtueller Assistent**.
 
 ![Virtueller Assistent beantwortet eine Frage und nennt den Abschnitt des Handbuchs.](imagens/de/assistente.jpg)
 
@@ -627,7 +648,7 @@ Beantwortet Fragen zum Programm und zur Videobearbeitung anhand dieses Handbuchs
 
 ## KI-Zentrale (Cloud-KI)
 
-Die **KI-Zentrale** vereint an einem Ort die KI, die auf Ihrem Computer läuft, und die Cloud-KI. Öffnen Sie sie unter **Werkzeuge › KI-Zentrale**. Die Cloud-KI ist **optional und ausgeschaltet**: Solange Sie sie nicht einschalten, verlässt nichts Ihren Computer, und der Editor sowie alle oben beschriebenen KI-Funktionen arbeiten normal, auch ohne Internet.
+Die **KI-Zentrale** vereint an einem Ort die KI, die auf Ihrem Computer läuft, und die Cloud-KI. Öffnen Sie sie unter **Werkzeuge › KI-Zentrale**. Die Cloud-KI ist **optional und ausgeschaltet**: Solange Sie sie nicht einschalten, verlässt nichts Ihren Computer, und der Editor sowie alle oben beschriebenen KI-Funktionen arbeiten normal, auch ohne Internet. Die Schaltfläche **Virtueller Assistent** am rechten Ende der Registerleiste der Zentrale öffnet den Assistenten in einem Panel rechts, über dem Inhalt; er antwortet anhand des Handbuchs und des KI-Katalogs.
 
 ![Übersicht der Zentrale für Remote- und Cloud-KI, mit Anbieter, Monatsausgaben und Schnellaktionen.](imagens/de/central-visao-geral.jpg)
 
@@ -681,9 +702,9 @@ Der **Verbrauchsverlauf** listet jeden Vorgang mit Datum und Uhrzeit, Modell, An
 
 ### Remote-KI im Editor
 
-Der Bereich **KI** der Editor-Bibliothek (linkes Panel) sendet Anfragen an die Remote-KIs, ohne die Bearbeitung zu verlassen. Wählen Sie ein Modell unter denen der aktivierten Anbieter, verwenden Sie als Eingabe den auf der Zeitleiste gewählten Clip (die ganze Datei) oder Medien der Registerkarte Bibliothek, schreiben Sie die Anfrage und senden Sie. Das Senden verlangt Ihre Zustimmung und erscheint auch in der Zentrale (Aufgaben, Verbrauchsverlauf und Bibliothek). Wenn die Aufgabe abgeschlossen ist, wird das Ergebnis heruntergeladen, gelangt von selbst in die Projektbibliothek und wird auf der Zeitleiste abgelegt, und der Editor meldet das; **Im Monitor prüfen** zeigt das Ergebnis im Monitor, und **Auf der Zeitleiste einfügen** übernimmt es ins Projekt. **Rückgängig** macht das Einfügen rückgängig.
+Die Registerkarte **Remote-KI** des Eigenschaften-Panels (rechts) sendet Anfragen an die Remote-KIs, ohne die Bearbeitung zu verlassen. Wählen Sie ein Modell unter denen der aktivierten Anbieter, verwenden Sie als Eingabe den auf der Zeitleiste gewählten Clip (die ganze Datei) oder Medien der Registerkarte Bibliothek, schreiben Sie die Anfrage und senden Sie. Das Senden verlangt Ihre Zustimmung und erscheint auch in der Zentrale (Aufgaben, Verbrauchsverlauf und Bibliothek). Wenn die Aufgabe abgeschlossen ist, wird das Ergebnis heruntergeladen, gelangt von selbst in die Projektbibliothek und wird auf der Zeitleiste abgelegt, und der Editor meldet das; **Im Monitor prüfen** zeigt das Ergebnis im Monitor, und **Auf der Zeitleiste einfügen** übernimmt es ins Projekt. **Rückgängig** macht das Einfügen rückgängig.
 
-![Bereich KI der Editor-Bibliothek, mit einem gewählten Videomodell und der Anfrage.](imagens/de/ia-remota-editor.jpg)
+![Registerkarte Remote-KI der Eigenschaften, mit einem gewählten Videomodell und der Anfrage.](imagens/de/ia-remota-editor.jpg)
 
 ### Beispiel: Video und Bild mit Remote-KI
 

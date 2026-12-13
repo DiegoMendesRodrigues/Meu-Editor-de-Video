@@ -79,9 +79,14 @@ public class ObjetoNoVideoTests
     private static double Param(EffectInstance e, string key) => e.Parameters.TryGetValue(key, out var v) ? Convert.ToDouble(v, System.Globalization.CultureInfo.InvariantCulture) : 0;
 
     [ModelFact("lama_fp32.onnx")]
-    public void Lama_preenche_a_area_da_mascara_com_o_fundo_e_deixa_o_resto_intocado()
+    public void Lama_preenche_a_area_da_mascara_com_o_fundo_e_deixa_o_resto_intocado() => PreencheAAreaDaMascara("lama_fp32.onnx");
+
+    [ModelFact("migan-512-generator.onnx")]
+    public void MiGan_preenche_a_area_da_mascara_com_o_fundo_e_deixa_o_resto_intocado() => PreencheAAreaDaMascara("migan-512-generator.onnx");
+
+    private static void PreencheAAreaDaMascara(string modelFile)
     {
-        var path = TestModels.Require("lama_fp32.onnx");
+        var path = TestModels.Require(modelFile);
         using var session = OnnxSessionFactory.CreateCpu(path);
         // Fundo em degradê horizontal com um quadrado vermelho no meio: depois do preenchimento, o vermelho some.
         const int w = 640, h = 360;

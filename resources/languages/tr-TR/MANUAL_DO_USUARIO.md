@@ -97,6 +97,12 @@ Bir projeyi oluşturduktan veya açtıktan sonra düzenleme ekranı görünür. 
 
 > Proje adı **● kaydedilmedi** işaretiyle göründüğünde, henüz kaydedilmemiş değişiklikler vardır. **Dosya › Kaydet** ya da Ctrl+S kullanın.
 
+### Özellikler panelini daraltma ve açma
+
+![Daraltılmış Özellikler paneli: yalnızca sekme simgeleri şeridi, sağda.](imagens/en/painel-recolhido.jpg)
+
+Sağdaki Özellikler paneli daraltılmış kalabilir: yerinde yalnızca sekme simgelerinden oluşan dar bir şerit ve altta **Kullanım kılavuzu** ve **Sanal asistan** kısayolları görünür. Program böyle açılır. Daraltmak için açık panelin sağ üstündeki **»** düğmesine, yeniden açmak için şeridin üstündeki **«** düğmesine tıklayın; ya da bir sekmenin simgesine tıklayarak paneli doğrudan o sekmede açın.
+
 ### Menüler
 
 ![Düzenleyicinin menü çubuğunda açık Araçlar menüsü.](imagens/en/menus.jpg)

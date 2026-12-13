@@ -4445,10 +4445,8 @@ b8bedcc4	Objekt
 4607ea2d	Udfylder maskens område i alle billeder i klippet med den baggrund, der sandsynligvis er bag objektet
 e7b3665e	Udfylde området for masken "{0}" i {1} billeder med den baggrund, der sandsynligvis er bagved?\n\nEstimeret tid: {2}. Arbejdet kører på denne computer, billede for billede, og editoren er optaget, til det er færdigt (du kan annullere). Den nye video erstatter klippets video; Fortryd vender tilbage til originalen.
 e4d91bd9	Objektopgavens fremdrift
-476bf1d4	Fjerner objekter fra fotos og videoer: udfylder maskens område med den baggrund, der sandsynligvis er bagved. Fast input på 512 × 512, kører på processoren.
 203efdb7	Fjerner objektet…
 5ae3c689	Fjern objektet
-0ceb6e0b	Fjernelse af objektet kræver LaMa-modellen, som kører på denne computer.
 7415e761	Fjern objekt
 019d81f8	Fjern objekt (Komposition › Masker › Brug objektet)
 bbc0b42e	Fjern objekt (AI)
@@ -4456,3 +4454,9 @@ bbc0b42e	Fjern objekt (AI)
 b98a7c72	Går til det første billede i næste optagelse og slår det intelligente penselværktøj til, med et punkt hvor objektet var
 20c1fd42	advimman/lama big-lama (ONNX-eksport Carve/LaMa-ONNX)
 86cc55e5	Svarer ud fra manualen og AI-kataloget, uden internet.
+7e6d3b8c	Fjerner objekter fra fotos og videoer: udfylder maskens område med den baggrund, der sandsynligvis er bagved. Lille model bygget til at være hurtig: kører på grafikkortet (DirectML) og også på processoren. Det er standardmodellen i Fjern objekt.
+e55e6dd9	MI-GAN (fjern objekter, hurtig)
+b867a13b	Sporingen af denne maske slutter ved {0} s, men klippet varer til {1} s. Derefter står masken stille, og objektet bliver måske ikke dækket: resten af videoen ville forblive uændret.\n\nUdfyld alligevel? For at dække hele klippet skal du annullere og bruge Følg objekt (eller Fortsæt i næste optagelse).
+671328f0	Picsart-AI-Research/MI-GAN, generator på 512 × 512 (ONNX-eksport FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Fjernelse af objektet kræver en udfyldningsmodel (MI-GAN), som kører på denne computer, helst på grafikkortet.
+487366e7	Fjerner objekter fra fotos og videoer: udfylder maskens område med den baggrund, der sandsynligvis er bagved. Fast input på 512 × 512, kører kun på processoren. Langsommere alternativ til MI-GAN; hvis begge er installeret, bruges MI-GAN.

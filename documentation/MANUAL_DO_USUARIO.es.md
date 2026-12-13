@@ -15,7 +15,7 @@ Los textos en **negrita** son nombres de menús, botones y opciones. El símbolo
 - **Consentimiento en cada envío, límites de costo e Historial de consumo:** usted ve lo que se enviará, controla cuánto gasta y sigue el consumo por período y por proveedor.
 - **Tareas y Visor de pruebas:** siga la generación, cancele cuando el proveedor lo permita y vea y escuche el resultado antes de decidir qué hacer con él.
 - **Biblioteca de resultados:** cada resultado terminado se descarga una sola vez a la carpeta Library, con miniatura, filtros y botones para insertarlo en el proyecto.
-- **IA remota en el editor:** la pestaña **IA** de la biblioteca del editor envía solicitudes a las IAs remotas usando el clip seleccionado y sus medios, y coloca el resultado automáticamente en la biblioteca del proyecto y en la línea de tiempo.
+- **IA remota en el editor:** la pestaña **IA remota** del panel de Propiedades envía solicitudes a las IAs remotas usando el clip seleccionado y sus medios, y coloca el resultado automáticamente en la biblioteca del proyecto y en la línea de tiempo.
 - **Modelos de IAs locales:** el menú **Herramientas › Modelos de IAs locales** gestiona los modelos que se ejecutan en su equipo, que siguen funcionando sin internet.
 
 **Próxima versión (en desarrollo): IA local para color, voz, ampliación y máscaras.** Todo se ejecuta en su equipo; no se envía nada a internet.
@@ -24,7 +24,8 @@ Los textos en **negrita** son nombres de menús, botones y opciones. El símbolo
 - **Ampliar vídeo (4×):** amplía el tramo del clip con el modelo elegido para su equipo (tarjeta gráfica o procesador), con tiempo estimado.
 - **Voz:** **Mejorar la voz** y **Embellecer la voz** en tiempo real, escenarios listos calibrados por el audio del clip, reducción de ruido con IA y separación de voz y música. El audio original sigue en la línea de tiempo, en una pista silenciada.
 - **Máscaras inteligentes:** el **Pincel inteligente** dibuja la máscara de un objeto con unos clics; **Seguir objeto** hace que la máscara siga al objeto en el vídeo (y se detiene sola en un corte de escena); **Usar el objeto** aplica color, desenfoque o blanco y negro solo al objeto o solo al fondo.
-- **Eliminar objeto, color del objeto y capa propia:** con una máscara, **Eliminar el objeto** (LaMa) rellena el hueco con el fondo, **Corregir el color del objeto** corrige solo su color y **Objeto en capa propia** lo lleva a una pista superior. El seguimiento ganó **Continuar en el plano siguiente** y una estimación de tiempo más exacta.
+- **Eliminar objeto, color del objeto y capa propia:** con una máscara, **Eliminar el objeto** (MI-GAN) rellena el hueco con el fondo, **Corregir el color del objeto** corrige solo su color y **Objeto en capa propia** lo lleva a una pista superior. El seguimiento ganó **Continuar en el plano siguiente** y una estimación de tiempo más exacta.
+- **Eliminar objeto, más rápido y más seguro:** el modelo MI-GAN (unos 27 MB) rellena el fondo en la tarjeta gráfica, en unos 0,04 s por fotograma, y el programa avisa cuando el seguimiento de la máscara termina antes del final del clip. El **Asistente virtual** también se abre dentro del Centro de IA.
 - El **Asistente virtual** ahora también responde sobre las IAs: proveedores, modelos, precios y comparaciones de la Central de IA y las IAs locales.
 - Una línea azul separa las secciones de las pestañas de Propiedades, y las tareas largas muestran un aviso de progreso en la parte superior del panel.
 
@@ -32,7 +33,7 @@ Los textos en **negrita** son nombres de menús, botones y opciones. El símbolo
 
 - La descarga de los modelos de IA vuelve a intentarlo sola tras un fallo de red y explica qué hacer cuando el archivo ya no está disponible.
 - La ventana de voz (subtítulos y voz) ya viene con el idioma de la interfaz e incluye francés y alemán.
-- Las galerías de **Filtros**, **Efectos** y **Color** muestran miniaturas hechas con fotogramas de vídeo reales, y la pestaña **IA** muestra el resultado de **Quitar fondo**.
+- Las galerías de **Filtros**, **Efectos** y **Color** muestran miniaturas hechas con fotogramas de vídeo reales, y la pestaña **IA local** muestra el resultado de **Quitar fondo**.
 - Se pueden instalar seis idiomas más desde el sitio web (italiano, indonesio, turco, tagalo, neerlandés y danés), con el manual en el mismo idioma.
 - El programa funciona en Windows 11 y en Linux (Debian 12 o más reciente, Ubuntu 22.04 o más reciente), con paquetes para Debian y Ubuntu, Fedora y Arch Linux.
 - Se corrigió el error al cerrar el editor, y se revisaron textos y traducciones en los seis idiomas.
@@ -102,12 +103,22 @@ Después de crear o abrir un proyecto, aparece la pantalla de edición. Está di
 ![Ventana de edición: biblioteca, monitor, panel Propiedades y línea de tiempo.](imagens/es/edicao.jpg)
 
 - **Barra superior** (arriba de la ventana): a la izquierda, los menús **Archivo**, **Editar**, **Ver**, **Proyecto**, **Herramientas** y **Ayuda** y los botones **Guardar**, **Deshacer** y **Rehacer**; en el centro, el nombre del proyecto; a la derecha, **Tema**, **Cola de renderizado**, **Exportar** y los botones para minimizar, maximizar y cerrar la ventana. Arrastre la barra para mover la ventana y haga doble clic en ella para maximizar o restaurar.
-- **Biblioteca de medios** (a la izquierda): arriba están las pestañas Biblioteca de medios, Vídeos, Imágenes, Audios, Elementos gráficos, Textos, Transiciones, Efectos, Color e IA. Pase el ratón sobre una pestaña para ver el nombre completo. Los medios importados aparecen en una cuadrícula, con miniatura y duración.
+- **Biblioteca de medios** (a la izquierda): arriba están las pestañas Biblioteca de medios, Vídeos, Imágenes, Audios, Elementos gráficos, Textos, Transiciones, Efectos y Color. Pase el ratón sobre una pestaña para ver el nombre completo. Los medios importados aparecen en una cuadrícula, con miniatura y duración.
 - **Vista previa** (en el centro, arriba): muestra el resultado del vídeo. Arriba están la resolución de la vista previa, el botón Proxy y el botón **Maximizar el monitor**, que hace que la vista previa cubra la biblioteca y la línea de tiempo (el panel Propiedades sigue visible; haga clic de nuevo para restaurar); abajo, la barra de posición (arrástrela para ir a cualquier punto), los botones de reproducir, pausar y avanzar fotograma a fotograma, el volumen, la captura de fotograma (guarda el fotograma actual en PNG o JPEG, a la resolución del proyecto; también en **Archivo › Exportar fotograma actual…**) y la pantalla completa.
-- **Propiedades** (a la derecha): muestra la información y la configuración del elemento seleccionado. Está dividida en pestañas: **Proyecto** (resolución, frecuencia de fotogramas, duración, cantidad de medios y clips, archivo), **Medio**, **Vídeo**, **Texto**, **Composición**, **IA**, **Audio**, **Efectos**, **Color** e **Historial**. En la esquina inferior derecha, los accesos **Manual del usuario** y **Asistente virtual** abren la ayuda con un clic.
+- **Propiedades** (a la derecha): muestra la información y la configuración del elemento seleccionado. Está dividida en pestañas: **Proyecto** (resolución, frecuencia de fotogramas, duración, cantidad de medios y clips, archivo), **Medio**, **Vídeo**, **Texto**, **Composición**, **IA local**, **IA remota**, **Audio**, **Efectos**, **Color** e **Historial**. En la esquina inferior derecha, los accesos **Manual del usuario** y **Asistente virtual** abren la ayuda con un clic.
 - **Línea de tiempo** (abajo): donde monta el vídeo. Cada fila horizontal es una pista. Hay una barra de herramientas justo encima.
 
 > Cuando el nombre del proyecto aparece con la marca "● sin guardar", hay cambios que todavía no se han guardado. Use **Archivo › Guardar** o Ctrl+S.
+
+### Contraer y abrir el panel de Propiedades
+
+![Panel de Propiedades contraído: solo la franja de iconos de las pestañas, a la derecha.](imagens/es/painel-recolhido.jpg)
+
+El panel de Propiedades, a la derecha, puede quedar contraído: en su lugar aparece una franja estrecha solo con los iconos de las pestañas (Proyecto, Medio, Vídeo, Texto, Composición, IA local, IA remota, Audio, Efectos, Color, Historial) y, abajo, los accesos **Manual del usuario** y **Asistente virtual**. El programa se abre así, y con el panel contraído la vista previa y la línea de tiempo ganan espacio.
+
+- **Contraer:** con el panel abierto, haga clic en el botón **»** de su esquina superior derecha. (En el modo de diseño **Vídeo** el panel no se contrae.)
+- **Abrir de nuevo:** haga clic en el botón **«** de la parte superior de la franja; el panel vuelve con el ancho que tenía.
+- **Abrir directamente en una pestaña:** haga clic en el icono de la pestaña que quiere (por ejemplo, **Color**) y el panel se abre en ella. **Manual del usuario** y **Asistente virtual** abren la ayuda sin expandir el panel.
 
 ### Menús
 
@@ -123,7 +134,7 @@ Después de crear o abrir un proyecto, aparece la pantalla de edición. Está di
   - **Regla**: reglas en píxeles del vídeo arriba y a la izquierda de la imagen.
 - **Proyecto**: empaquetar medios en el proyecto, **reencuadrar automáticamente**, **guardar como plantilla**, **capa de ajuste**, **clip compuesto**, **pantalla dividida**, **multicámara** y localizar medios ausentes (vea [Capas de ajuste, clips compuestos, pantalla dividida y multicámara](#capas-de-ajuste-clips-compuestos-pantalla-dividida-y-multicámara)).
   - **Guardar como plantilla…** guarda una copia del proyecto guardado en sus plantillas. **Archivo › Nuevo a partir de plantilla…** elige una plantilla (suya o de un paquete), pregunta dónde guardar el proyecto nuevo y abre la copia; la plantilla queda intacta.
-  - **Reencuadrar automáticamente…** cambia el formato del proyecto (9:16 para Reels, TikTok y Shorts; 1:1; 4:5; 16:9) y recoloca cada clip de vídeo e imagen para cubrir el nuevo encuadre. En **Seguir**, elija **Cara**, **Cuerpo entero** o **Centro del encuadre**. Para seguir a la persona, el programa usa el modelo de eliminación de fondo y crea fotogramas clave de posición, que puede ajustar después en la pestaña Vídeo. Los textos quedan como están. El progreso aparece en la pestaña **IA**, y todo se deshace con un solo Ctrl+Z.
+  - **Reencuadrar automáticamente…** cambia el formato del proyecto (9:16 para Reels, TikTok y Shorts; 1:1; 4:5; 16:9) y recoloca cada clip de vídeo e imagen para cubrir el nuevo encuadre. En **Seguir**, elija **Cara**, **Cuerpo entero** o **Centro del encuadre**. Para seguir a la persona, el programa usa el modelo de eliminación de fondo y crea fotogramas clave de posición, que puede ajustar después en la pestaña Vídeo. Los textos quedan como están. El progreso aparece en la pestaña **IA local**, y todo se deshace con un solo Ctrl+Z.
 - **Herramientas**: mezclador de audio, editor de subtítulos, importar y exportar subtítulos, **texto a voz**, **analizar medios**, **grabar pantalla, webcam y micrófono**, **paquetes de contenido**, modelos de IA y configuración.
   - **Grabar pantalla, webcam y micrófono…** graba el escritorio, una webcam en una esquina de la pantalla y el sonido de un micrófono, todo a la vez, en un archivo MP4. Con más de un monitor, elija en **Pantalla a grabar** qué pantalla grabar (o todas). Después, en **Qué grabar**, elija **Pantalla completa** o **Solo una ventana**; en ese caso, elija en **Ventana a grabar** una de las ventanas abiertas en la pantalla elegida (las ventanas minimizadas no aparecen; manténgala abierta y visible durante la grabación). La webcam ocupa una décima parte del ancho de la pantalla grabada. Al hacer clic en **Grabar**, el programa se minimiza y aparece una cuenta atrás 5, 4, 3, 2, 1 en el centro de la pantalla antes de empezar a grabar. Para detener, pulse **F10** (funciona con cualquier programa en primer plano); el programa vuelve a aparecer. La grabación va a la carpeta **Grabaciones** (junto al proyecto o en Vídeos › Meu Editor de Vídeo), entra en la biblioteca (categoría Grabaciones) y, si la opción está marcada, en la línea de tiempo en el cursor. Sin la pantalla, graba solo la webcam. En Linux con Wayland, la pantalla no se puede grabar y F10 solo funciona con el programa en primer plano.
   - **Paquetes de contenido…** instala, exporta y elimina paquetes de pegatinas, títulos y plantillas de proyecto (archivos .medpack). Un paquete es un ZIP con las carpetas `figurinhas` (PNG, GIF, WebP, JPEG o SVG), `titulos` (.medtitle) y `modelos` (.med) y, opcionalmente, un `pacote.json` con el nombre (por ejemplo `{"nome": "Fiesta de verano"}`). Los elementos que usted guarda quedan en el paquete **Mis elementos**; use **Exportar…** para compartirlo.
@@ -343,7 +354,7 @@ Esta pestaña reúne la configuración de movimiento y tiempo del clip:
   - **Agitar**: temblor de cámara alrededor del objetivo.
   - **Fondo desenfocado**: desenfoca todo lo que no es la persona.
 
-  El seguimiento usa el mismo modelo de recorte de persona que la pestaña **IA** (instálelo en **Modelos de IA** si aún no lo tiene). Sin el modelo o sin persona en el encuadre, la cámara se queda en el centro y el fondo no se desenfoca. El efecto también aparece en la lista de efectos aplicados de la pestaña **Efectos**.
+  El seguimiento usa el mismo modelo de recorte de persona que la pestaña **IA local** (instálelo en **Modelos de IA** si aún no lo tiene). Sin el modelo o sin persona en el encuadre, la cámara se queda en el centro y el fondo no se desenfoca. El efecto también aparece en la lista de efectos aplicados de la pestaña **Efectos**.
 - **Retocar**: retoque del rostro de la persona, fotograma a fotograma. Haga clic en **Belleza**, **Maquillaje** o **Difuminar rostros** para añadir el efecto al clip; los ajustes aparecen justo debajo.
   - **Difuminar rostros**: encuentra el rostro en cada fotograma y lo oculta con **Desenfoque**, **Pixelar** o **Franja negra**. Ajuste la **Intensidad** y el **Tamaño del área**. Funciona con un rostro por fotograma.
   - **Belleza**: **Piel · suavizar** y **Piel · aclarar**, **Líneas de expresión** y **Bolsas bajo los ojos** (suavizan esas zonas), y ajustes de forma: **Rostro · afinar**, **Ojos · agrandar**, **Nariz · afinar**, **Boca · tamaño** y **Cejas · levantar** (los valores negativos hacen lo contrario).
@@ -390,7 +401,7 @@ Debajo, en **Herramientas de color** (y en la sección **Color** de la bibliotec
 - **HDR**: aspecto HDR, que recupera sombras y luces y refuerza los detalles. Tiene intensidad, sombras, luces, detalles e intensidad del color.
 - **Visión nocturna**: mejora los vídeos grabados de noche. En **Oscura**, aclara las sombras y recupera detalles sin quemar las luces; en **Iluminada**, reduce el ruido y controla letreros y farolas muy brillantes. Tiene tipo de escena, intensidad, reducir ruido y proteger las luces altas.
 - **Corregir el color automáticamente** y **Paletas de color**: en la pestaña **IA Local**, en la sección **Color**, el botón **Corregir el color automáticamente** analiza algunos fotogramas del clip y añade un efecto **Ajustes de color** con exposición, contraste, dominante de color y saturación ya corregidos (sin modelo de IA, solo en este equipo); si el color ya está equilibrado, no se cambia nada. Debajo, las **Paletas de color** (Blanco y negro, Cine, Cálido, Frío y otras) aplican un estilo con un clic. Los valores siguen siendo editables en la pestaña **Color**, y **Deshacer** (Ctrl+Z) lo revierte todo.
-- **Igualar color**: iguala el color y el contraste de un clip con los de otro. Seleccione el clip y use **Igualar color con el clip anterior** en la pestaña **IA**: el programa compara tres fotogramas de cada clip y crea el efecto, con ganancia y desplazamiento por canal. Ajuste la **Intensidad** para un término medio.
+- **Igualar color**: iguala el color y el contraste de un clip con los de otro. Seleccione el clip y use **Igualar color con el clip anterior** en la pestaña **IA local**: el programa compara tres fotogramas de cada clip y crea el efecto, con ganancia y desplazamiento por canal. Ajuste la **Intensidad** para un término medio.
 
 
 ![Pestaña IA local, sección Color: Corregir el color automáticamente, paletas de color con un clic y Igualar color con el clip anterior.](imagens/es/ia-local-cor.jpg)
@@ -404,7 +415,7 @@ Estas funciones están en la pestaña **Composición**. Sirven para vídeos, im�
 - **Máscaras**: cree una forma con **+ Rectángulo**, **+ Elipse** o **+ Libre** (puntos, con Ctrl+clic en el monitor). La máscara recorta lo que se ve del clip. Puede sumar, restar o intersecar máscaras, invertir la máscara y suavizar el contorno.
 - **Pincel inteligente**: en **+ Pincel inteligente**, pase el pincel sobre cualquier objeto en el monitor (una persona, un sombrero, un coche) y la IA dibuja su máscara al instante. Haga clic o arrastre para incluir; **Alt+clic** o botón derecho excluye lo que sobró. **Intro** (o **Aceptar**, en la barra sobre el monitor) crea la máscara, **Esc** cancela y **Retroceso** deshace el último punto. La máscara creada es una máscara libre normal: ajuste los puntos, el suavizado, la inversión y el fotograma clave de forma como en las demás. El fotograma usado es el del cursor, y mover el cursor cancela el pincel. Si el modelo de selección inteligente (SAM 2, unos 190 MB) aún no está instalado, la propia sección muestra el botón **Instalar el modelo de selección inteligente**. Todo se ejecuta en este equipo.
 - **Seguir el objeto en el vídeo**: con una máscara libre seleccionada, en **Seguir el objeto en el vídeo** elija el **Sentido** (del cursor al final, al inicio, o clip entero) y el **Modo** (Rápido, Equilibrado o Preciso) y haga clic en **Seguir objeto**. La máscara sigue al objeto y obtiene fotogramas clave de forma. Para corregir, ajuste la forma en un fotograma y vuelva a seguir desde ahí. Con tarjeta gráfica tarda unos 0,2 s por fotograma procesado; con el procesador, unos 2 s. El seguimiento muestra el tiempo estimado antes de empezar y se detiene solo en un corte de escena (desde ahí la máscara no se modifica). Si el objeto desaparece en un corte de escena, el seguimiento se detiene ahí; **Continuar en el plano siguiente** lleva el cursor al primer fotograma del plano siguiente y activa el pincel inteligente, ya con un punto donde estaba el objeto, para que marque el objeto de nuevo y siga desde ahí. El tiempo estimado se ajusta al tiempo medido en el último seguimiento, sin contar la carga del modelo.
-- **Usar el objeto**: con una máscara seleccionada, los botones **Color solo en el objeto**, **Desenfocar el fondo**, **Fondo en blanco y negro** y **Aislar el objeto** combinan la máscara (opciones Invertir y Máscara de color) con un efecto en una sola edición, y la máscara seguida sigue valiendo a lo largo del vídeo. Los efectos del clip pasan a valer solo dentro (o solo fuera) de la máscara. Tres botones más: **Corregir el color del objeto** analiza solo los píxeles del objeto (siguiendo la máscara animada) y aplica en él la corrección de color con un clic; **Objeto en capa propia** copia el objeto a una pista nueva sobre el clip, para moverlo, girarlo, ampliarlo o aplicarle efectos sin tocar el fondo; y **Eliminar el objeto** rellena el área de la máscara, en todos los fotogramas del clip, con el fondo que probablemente hay detrás (modelo LaMa, que se instala con el botón que aparece ahí mismo; se ejecuta en el procesador, unos 1,6 s por fotograma, y el tiempo estimado se muestra antes de empezar). El vídeo nuevo sustituye al del clip, sin la máscara, y **Deshacer** vuelve al original.
+- **Usar el objeto**: con una máscara seleccionada, los botones **Color solo en el objeto**, **Desenfocar el fondo**, **Fondo en blanco y negro** y **Aislar el objeto** combinan la máscara (opciones Invertir y Máscara de color) con un efecto en una sola edición, y la máscara seguida sigue valiendo a lo largo del vídeo. Los efectos del clip pasan a valer solo dentro (o solo fuera) de la máscara. Tres botones más: **Corregir el color del objeto** analiza solo los píxeles del objeto (siguiendo la máscara animada) y aplica en él la corrección de color con un clic; **Objeto en capa propia** copia el objeto a una pista nueva sobre el clip, para moverlo, girarlo, ampliarlo o aplicarle efectos sin tocar el fondo; y **Eliminar el objeto** rellena el área de la máscara, en todos los fotogramas del clip, con el fondo que probablemente hay detrás (modelo MI-GAN, que se instala con el botón que aparece ahí mismo; se ejecuta en la tarjeta gráfica, unos 0,04 s por fotograma (en el procesador, unos 0,5 s), y el tiempo estimado se muestra antes de empezar; si el seguimiento de la máscara termina antes del final del clip, el programa avisa. El modelo LaMa, más lento y solo en el procesador, se sigue aceptando si ya está instalado). El vídeo nuevo sustituye al del clip, sin la máscara, y **Deshacer** vuelve al original.
 - **Máscara de color (solo efectos)**: marcada, la máscara no recorta el clip; limita la corrección de color y los efectos a su área (por ejemplo, aclarar solo el rostro o desenfocar solo una matrícula). El borde suavizado de la máscara hace la transición.
 - **Forma clave**: con el botón **◇ Forma clave**, la máscara cambia de forma a lo largo del tiempo.
 - **Seguimiento de movimiento**: marque un objeto en el monitor, haga clic en **Seguir** y el programa sigue ese objeto. Otro clip puede entonces **Seguir** el movimiento, con la opción **Seguir**. Use **Soltar** para desactivarlo.
@@ -414,6 +425,12 @@ Estas funciones están en la pestaña **Composición**. Sirven para vídeos, im�
 ![Pincel inteligente en el monitor: el contorno del objeto aparece al instante, con la barra Deshacer punto, Aceptar y Cancelar fuera del vídeo.](imagens/es/mascaras-pincel.jpg)
 
 ![Pestaña Composición: Usar el objeto (Color solo en el objeto, Desenfocar el fondo, Fondo en blanco y negro, Aislar el objeto) y Seguir el objeto en el vídeo, con sentido, modo y tiempo estimado.](imagens/es/mascaras-acompanhar.jpg)
+
+![Pestaña Composición, sección Máscaras: **+ Pincel inteligente**, **+ Rectángulo**, **+ Elipse** y **+ Libre**, la máscara en la lista y los botones para editarla, crear una clave de forma y quitarla.](imagens/es/mascaras-formas.jpg)
+
+![Pestaña Composición: combinación, seguir, invertir, máscara de color (solo efectos), contorno suave, suavizar borde, contraer/expandir y opacidad.](imagens/es/mascaras-ajustes.jpg)
+
+![Pestaña Composición: Seguimiento de movimiento, Seguir movimiento y Estabilización.](imagens/es/rastreamento.jpg)
 
 ### Elementos gráficos y formas
 
@@ -509,11 +526,11 @@ Los efectos se aplican en el orden en que aparecen en la lista **Efectos de audi
 
 ## Inteligencia artificial
 
-![Sección IA de la biblioteca y la pestaña Inteligencia artificial de las propiedades.](imagens/es/ia.jpg)
+![Pestaña IA local de las propiedades, con Fondo y personas, Escenas y Color.](imagens/es/ia.jpg)
 
 Las funciones de inteligencia artificial descritas en esta sección se ejecutan solo en su equipo. Ningún vídeo, audio, imagen o texto se envía a internet. La IA en la nube es una función aparte, opcional y desactivada de forma predeterminada: vea **Central de IA (IA en la nube)**, el tema siguiente.
 
-Las funciones están en la pestaña **IA** de las propiedades, cuando selecciona un clip en la línea de tiempo. La sección **IA** de la biblioteca resume las funciones y tiene el botón **Gestionar modelos de IA…**, que abre el gestor de modelos.
+Las funciones están en la pestaña **IA local** de las propiedades, cuando selecciona un clip en la línea de tiempo. Los modelos locales se gestionan en **Herramientas › Modelos de IAs locales**. La pestaña **IA remota** (panel de Propiedades, a la derecha) es para las IAs remotas: elija un modelo de los proveedores habilitados, use el clip seleccionado en la línea de tiempo y los medios de la pestaña Biblioteca como entradas, y envíe; la solicitud pide su consentimiento.
 
 ### Modelos necesarios
 
@@ -537,7 +554,7 @@ Cada función usa un modelo de IA. El modelo de **Quitar fondo** viene con el pr
 | Ampliar vídeo 4× (anime) | APISR | Sí, unos 6 MB | CPU o GPU |
 | Retocar (belleza y maquillaje) y difuminar rostros | Face Mesh V2 | Sí, unos 5 MB | Solo CPU |
 | Pincel inteligente y seguimiento de objeto | SAM 2.1 Tiny | Sí, unos 181 MB | CPU o GPU |
-| Eliminar objeto | LaMa | Sí, unos 198 MB | Solo CPU |
+| Eliminar objeto | MI-GAN (LaMa) | Sí, unos 27 MB (LaMa: 198 MB) | CPU o GPU |
 | Asistente virtual (respuestas en lenguaje natural) | Phi-4-mini-instruct | Sí, unos 3,2 GB | CPU o GPU |
 
 La detección de escenas funciona incluso sin el modelo TransNetV2, comparando las imágenes del vídeo. En ese caso, la precisión es menor.
@@ -550,7 +567,7 @@ El reconocimiento de voz (subtítulos) usa Silero VAD para encontrar los tramos 
 
 ![Pestaña Inteligencia artificial, con Eliminar fondo arriba.](imagens/es/remover-fundo.jpg)
 
-Separa a la persona del fondo y deja el fondo transparente, o lo sustituye por otra cosa. Úselo en la pestaña **IA**, con **Quitar fondo con IA**. La imagen sobre el botón muestra el resultado: la persona recortada, sobre el damero que indica la transparencia.
+Separa a la persona del fondo y deja el fondo transparente, o lo sustituye por otra cosa. Úselo en la pestaña **IA local**, con **Quitar fondo con IA**. La imagen sobre el botón muestra el resultado: la persona recortada, sobre el damero que indica la transparencia.
 
 - **Nuevo fondo**: elija **Transparente**, **Color sólido**, **Desenfoque** o **Imagen o vídeo de la biblioteca**. En este último caso, elija el archivo en **Medio del fondo**.
 - **Mantener**: deje a la persona (primer plano) o el fondo, para quitar a la persona.
@@ -564,9 +581,11 @@ Use **Seguir persona con IA** para crear un seguimiento de la persona. Después,
 
 ### Generar subtítulos
 
+![Pestaña IA local, sección Subtítulos automáticos: el idioma del habla y el botón Generar subtítulos.](imagens/es/ia-local-legendas.jpg)
+
 Crea subtítulos automáticamente a partir de la voz del clip.
 
-1. Seleccione el clip y vaya a la pestaña **IA**.
+1. Seleccione el clip y vaya a la pestaña **IA local**.
 2. En **Idioma de la voz**, elija Portugués, Inglés, Español, Francés, Alemán o el idioma automático. La lista ya viene con el idioma de la interfaz seleccionado.
 3. Haga clic en **Generar subtítulos con IA**.
 4. Los subtítulos aparecen en la pista de subtítulos. Revíselos en el **Editor de subtítulos**.
@@ -574,6 +593,8 @@ Crea subtítulos automáticamente a partir de la voz del clip.
 El reconocimiento se ejecuta en el procesador y tarda unos 4 minutos para un vídeo de 10 minutos. Siga el progreso en la barra de progreso de la pestaña.
 
 ### Aislar voz y reducir ruido
+
+![Pestaña IA local, sección Voz: silenciar el audio original, aislar la voz y reducir el ruido, con la intensidad.](imagens/es/ia-local-isolar-voz.jpg)
 
 - **Aislar voz con IA**: separa la voz del ambiente. El programa crea dos pistas nuevas, una con la voz y otra con el ambiente.
 - **Reducir ruido con IA**: reduce el ruido de fondo, con la **Intensidad de la reducción de ruido** elegida. Útil para grabaciones con siseo o zumbido.
@@ -595,16 +616,16 @@ Encuentra los tramos sin voz y los quita del clip. Use **Pausa mínima** para de
 
 Busca los cambios de escena del vídeo y crea un marcador en cada uno.
 
-1. Seleccione el clip y vaya a la pestaña **IA**.
+1. Seleccione el clip y vaya a la pestaña **IA local**.
 2. Ajuste la **Sensibilidad** de las escenas. Cuanto mayor, más escenas se encuentran.
 3. Marque **Dividir el clip en cada escena** si quiere que el clip se corte en cada escena.
 4. Haga clic en **Detectar escenas**.
 
 ### Mejorar imagen
 
-Amplía una foto 2× reconstruyendo los detalles. Seleccione la imagen, vaya a la pestaña **IA** y haga clic en **Mejorar imagen con IA**. El clip pasa a usar la nueva imagen. Para volver a la original, use **Deshacer**. Sin el modelo Swin2SR, la función usa uno de los modelos de ampliación de vídeo ya instalados (Real-ESRGAN o APISR): las fotos de hasta 2 megapíxeles salen 4× más grandes y las mayores salen 2×.
+Amplía una foto 2× reconstruyendo los detalles. Seleccione la imagen, vaya a la pestaña **IA local** y haga clic en **Mejorar imagen con IA**. El clip pasa a usar la nueva imagen. Para volver a la original, use **Deshacer**. Sin el modelo Swin2SR, la función usa uno de los modelos de ampliación de vídeo ya instalados (Real-ESRGAN o APISR): las fotos de hasta 2 megapíxeles salen 4× más grandes y las mayores salen 2×.
 
-Amplía 4× el tramo del clip de vídeo reconstruyendo los detalles y genera un vídeo nuevo (con el audio original) que el clip pasa a usar; para volver al original, use **Deshacer**. Seleccione el clip, vaya a la pestaña **IA**, sección **Ampliar vídeo (4×)**, elija el modelo y haga clic en **Ampliar vídeo**. La aplicación evalúa su equipo (tarjeta gráfica, memoria) e indica el modelo más adecuado, con una estimación de tiempo: **Real-ESRGAN rápido** sirve para vídeos comunes y equipos sin tarjeta dedicada; **Real-ESRGAN completo** da la mejor fidelidad en vídeos reales, pero requiere tarjeta gráfica dedicada; **APISR** es para anime y dibujos. La opción **Limitar a 4K** reduce el resultado a 3840 × 2160 cuando 4× lo superaría. El trabajo se ejecuta en este equipo, fotograma a fotograma, y se puede cancelar.
+Amplía 4× el tramo del clip de vídeo reconstruyendo los detalles y genera un vídeo nuevo (con el audio original) que el clip pasa a usar; para volver al original, use **Deshacer**. Seleccione el clip, vaya a la pestaña **IA local**, sección **Ampliar vídeo (4×)**, elija el modelo y haga clic en **Ampliar vídeo**. La aplicación evalúa su equipo (tarjeta gráfica, memoria) e indica el modelo más adecuado, con una estimación de tiempo: **Real-ESRGAN rápido** sirve para vídeos comunes y equipos sin tarjeta dedicada; **Real-ESRGAN completo** da la mejor fidelidad en vídeos reales, pero requiere tarjeta gráfica dedicada; **APISR** es para anime y dibujos. La opción **Limitar a 4K** reduce el resultado a 3840 × 2160 cuando 4× lo superaría. El trabajo se ejecuta en este equipo, fotograma a fotograma, y se puede cancelar.
 
 
 ![Pestaña IA local: Ampliar vídeo (4×), con el modelo recomendado para el equipo, el tiempo estimado y el botón para instalar el modelo.](imagens/es/ia-local-ampliar.jpg)
@@ -615,7 +636,7 @@ Mientras una función de IA se ejecuta, aparece una barra de progreso. Haga clic
 
 ### Asistente virtual
 
-Resuelve dudas sobre el programa y sobre edición de vídeo según este manual, en el idioma del programa y sin internet. Ábralo en **Ayuda › Asistente virtual** (Mayús+F1): el panel aparece a la derecha del editor. Escriba la pregunta y pulse Intro (Mayús+Intro añade una línea); sin conversación, el panel sugiere algunas preguntas.
+Resuelve dudas sobre el programa y sobre edición de vídeo según este manual, en el idioma del programa y sin internet. Ábralo en **Ayuda › Asistente virtual** (Mayús+F1): el panel aparece a la derecha del editor. Escriba la pregunta y pulse Intro (Mayús+Intro añade una línea); sin conversación, el panel sugiere algunas preguntas. El asistente también se abre dentro del Centro de IA, con el botón **Asistente virtual**.
 
 ![Asistente virtual respondiendo a una pregunta, con la sección del manual indicada.](imagens/es/assistente.jpg)
 
@@ -627,7 +648,7 @@ Resuelve dudas sobre el programa y sobre edición de vídeo según este manual, 
 
 ## Central de IA (IA en la nube)
 
-La **Central de IA** reúne, en un solo lugar, la IA que se ejecuta en su equipo y la IA en la nube. Ábrala en **Herramientas › Central de IA**. La IA en la nube es **opcional y viene desactivada**: mientras no la active, nada sale de su equipo, y el editor y todas las funciones de IA descritas arriba funcionan normalmente, incluso sin internet.
+La **Central de IA** reúne, en un solo lugar, la IA que se ejecuta en su equipo y la IA en la nube. Ábrala en **Herramientas › Central de IA**. La IA en la nube es **opcional y viene desactivada**: mientras no la active, nada sale de su equipo, y el editor y todas las funciones de IA descritas arriba funcionan normalmente, incluso sin internet. El botón **Asistente virtual**, en el extremo derecho de la franja de pestañas del Centro, abre el asistente en un panel a la derecha, sobre el contenido; responde con base en el manual y en el catálogo de IAs.
 
 ![Vista general del Centro de IAs remotas y en la nube, con el proveedor, el gasto del mes y las acciones rápidas.](imagens/es/central-visao-geral.jpg)
 
@@ -681,9 +702,9 @@ El **Historial de consumo** lista cada operación con la fecha y la hora, el mod
 
 ### IA remota en el editor
 
-La sección **IA** de la biblioteca del editor (panel izquierdo) envía solicitudes a las IAs remotas sin salir de la edición. Elija un modelo entre los de los proveedores habilitados, use como entrada el clip seleccionado en la línea de tiempo (el archivo completo) o medios de la pestaña Biblioteca, escriba la solicitud y envíe. El envío pide su consentimiento y aparece también en el Centro (Tareas, Historial de consumo y Biblioteca). Cuando la tarea termina, el resultado se descarga, entra solo en la biblioteca del proyecto y se coloca en la línea de tiempo, y el editor lo avisa; **Revisar en el monitor** muestra el resultado en el monitor, e **Insertar en la línea de tiempo** lo lleva al proyecto. **Deshacer** deshace la inserción.
+La pestaña **IA remota** del panel de Propiedades (a la derecha) envía solicitudes a las IAs remotas sin salir de la edición. Elija un modelo entre los de los proveedores habilitados, use como entrada el clip seleccionado en la línea de tiempo (el archivo completo) o medios de la pestaña Biblioteca, escriba la solicitud y envíe. El envío pide su consentimiento y aparece también en el Centro (Tareas, Historial de consumo y Biblioteca). Cuando la tarea termina, el resultado se descarga, entra solo en la biblioteca del proyecto y se coloca en la línea de tiempo, y el editor lo avisa; **Revisar en el monitor** muestra el resultado en el monitor, e **Insertar en la línea de tiempo** lo lleva al proyecto. **Deshacer** deshace la inserción.
 
-![Sección IA de la biblioteca del editor, con un modelo de vídeo elegido y la solicitud.](imagens/es/ia-remota-editor.jpg)
+![Pestaña IA remota de las propiedades, con un modelo de vídeo elegido y la solicitud.](imagens/es/ia-remota-editor.jpg)
 
 ### Ejemplo: vídeo e imagen con IA remota
 

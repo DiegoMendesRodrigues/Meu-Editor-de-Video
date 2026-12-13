@@ -3903,10 +3903,8 @@ b8bedcc4	Objeto
 4607ea2d	Rellena el área de la máscara, en todos los fotogramas del clip, con el fondo que probablemente hay detrás del objeto
 e7b3665e	¿Rellenar el área de la máscara "{0}" en {1} fotogramas con el fondo que probablemente hay detrás?\n\nTiempo estimado: {2}. El trabajo se ejecuta en este equipo, fotograma a fotograma, y el editor queda ocupado hasta terminar (puede cancelar). El vídeo nuevo sustituye al del clip; Deshacer vuelve al original.
 e4d91bd9	Progreso de la tarea del objeto
-476bf1d4	Elimina objetos de fotos y vídeos: rellena el área de la máscara con el fondo que probablemente hay detrás. Entrada fija de 512 × 512, se ejecuta en el procesador.
 203efdb7	Eliminando el objeto…
 5ae3c689	Eliminar el objeto
-0ceb6e0b	Eliminar el objeto necesita el modelo LaMa, que se ejecuta en este equipo.
 7415e761	Eliminar objeto
 019d81f8	Eliminar objeto (Composición › Máscaras › Usar el objeto)
 bbc0b42e	Eliminar objeto (IA)
@@ -3914,3 +3912,9 @@ bbc0b42e	Eliminar objeto (IA)
 b98a7c72	Va al primer fotograma del plano siguiente y activa el pincel inteligente, ya marcando dónde estaba el objeto
 20c1fd42	advimman/lama big-lama (exportación ONNX Carve/LaMa-ONNX)
 86cc55e5	Responde con base en el manual y en el catálogo de IAs, sin internet.
+7e6d3b8c	Elimina objetos de fotos y vídeos: rellena el área de la máscara con el fondo que probablemente hay detrás. Modelo pequeño, hecho para ser rápido: se ejecuta en la tarjeta gráfica (DirectML) y también en el procesador. Es el modelo que se usa por defecto en Eliminar objeto.
+e55e6dd9	MI-GAN (eliminar objetos, rápido)
+b867a13b	El seguimiento de esta máscara termina en {0} s, pero el clip llega hasta {1} s. Después, la máscara queda quieta y el objeto puede no quedar cubierto: el resto del vídeo quedaría como está.\n\n¿Rellenar de todos modos? Para cubrir todo el clip, cancele y use Seguir objeto (o Continuar en el plano siguiente).
+671328f0	Picsart-AI-Research/MI-GAN, generador de 512 × 512 (exportación ONNX FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Eliminar el objeto necesita un modelo de relleno (MI-GAN), que se ejecuta en este equipo, preferiblemente en la tarjeta gráfica.
+487366e7	Elimina objetos de fotos y vídeos: rellena el área de la máscara con el fondo que probablemente hay detrás. Entrada fija de 512 × 512, se ejecuta solo en el procesador. Alternativa más lenta a MI-GAN; si están instalados los dos, se usa MI-GAN.

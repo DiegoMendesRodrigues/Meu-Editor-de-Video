@@ -97,6 +97,12 @@ Pagkatapos gumawa o magbukas ng proyekto, lilitaw ang screen ng pag-edit. Hinaha
 
 > Kapag lumitaw ang pangalan ng proyekto na may markang "● hindi pa na-save", may mga pagbabagong hindi pa naisusulat. Gamitin ang **File › I-save** o Ctrl+S.
 
+### I-collapse at buksan ang panel na Properties
+
+![Naka-collapse ang panel na Properties: strip lang ng mga icon ng tab, sa kanan.](imagens/en/painel-recolhido.jpg)
+
+Maaaring naka-collapse ang panel na Properties sa kanan: sa halip, lalabas ang makitid na strip na may mga icon lang ng mga tab at, sa ibaba, ang mga shortcut na **User manual** at **Virtual assistant**. Ganito nagsisimula ang programa. I-click ang **»** sa kanang itaas ng bukas na panel para i-collapse ito, ang **«** sa itaas ng strip para buksan itong muli, o ang icon ng isang tab para buksan ang panel nang direkta sa tab na iyon.
+
 ### Mga menu
 
 ![Bukas na menu na Mga tool sa menu bar ng editor.](imagens/en/menus.jpg)

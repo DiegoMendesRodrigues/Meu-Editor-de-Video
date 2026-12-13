@@ -97,6 +97,12 @@ Dopo aver creato o aperto un progetto, compare la schermata di montaggio. È div
 
 > Quando il nome del progetto compare con il contrassegno "● non salvato", ci sono modifiche non ancora registrate. Usa **File › Salva** oppure Ctrl+S.
 
+### Comprimere e riaprire il pannello Proprietà
+
+![Pannello Proprietà compresso: solo la striscia con le icone delle schede, a destra.](imagens/en/painel-recolhido.jpg)
+
+Il pannello Proprietà, a destra, può restare compresso: al suo posto appare una striscia stretta con le sole icone delle schede e, in basso, le scorciatoie **Manuale utente** e **Assistente virtuale**. Il programma si apre così. Fai clic su **»** in alto a destra nel pannello aperto per comprimerlo, su **«** in alto nella striscia per riaprirlo, oppure sull'icona di una scheda per aprire il pannello direttamente su quella scheda.
+
 ### Menu
 
 ![Menu Strumenti aperto nella barra dei menu dell'editor.](imagens/en/menus.jpg)

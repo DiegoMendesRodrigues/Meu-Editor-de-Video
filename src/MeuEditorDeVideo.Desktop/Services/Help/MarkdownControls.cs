@@ -83,7 +83,7 @@ public static class MarkdownControls
     {
         var block = Paragraph([new MdInline(h.Text)], texts, new Thickness(0, h.Level == 1 ? 0 : 18, 0, 6));
         block.FontWeight = FontWeight.SemiBold;
-        block.FontSize = h.Level switch { 1 => 26, 2 => 20, 3 => 16, _ => 14 };
+        block.FontSize = h.Level switch { 1 => 30, 2 => 24, 3 => 20, _ => 18 };
         block.LineHeight = double.NaN;
         if (h.Level <= 2) Themed(block, TextBlock.ForegroundProperty, block, "Med.Accent");
         AutomationProperties.SetName(block, h.Text);

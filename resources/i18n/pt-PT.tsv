@@ -2543,10 +2543,8 @@ b8bedcc4	Objeto
 4607ea2d	Preenche a área da máscara, em todas as imagens do clipe, com o fundo que provavelmente existe atrás do objeto
 e7b3665e	Preencher a área da máscara "{0}" em {1} imagens com o fundo que provavelmente existe atrás dela?\n\nTempo estimado: {2}. O trabalho corre neste computador, imagem a imagem, e o editor fica ocupado até terminar (pode cancelar). O vídeo novo substitui o do clipe; Anular volta ao original.
 e4d91bd9	Progresso da tarefa do objeto
-476bf1d4	Remove objetos de fotos e vídeos: preenche a área da máscara com o fundo que provavelmente existe atrás dela. Entrada fixa de 512 × 512, corre no processador.
 203efdb7	A remover o objeto…
 5ae3c689	Remover o objeto
-0ceb6e0b	Remover o objeto precisa do modelo LaMa, que corre neste computador.
 7415e761	Remover objeto
 019d81f8	Remover objeto (Composição › Máscaras › Usar o objeto)
 bbc0b42e	Remover objeto (IA)
@@ -2554,3 +2552,9 @@ bbc0b42e	Remover objeto (IA)
 b98a7c72	Vai à primeira imagem do plano seguinte e liga o pincel inteligente, já a marcar onde o objeto estava
 20c1fd42	advimman/lama big-lama (exportação ONNX Carve/LaMa-ONNX)
 86cc55e5	Responde com base no manual e no catálogo de IAs, sem internet.
+7e6d3b8c	Remove objetos de fotos e vídeos: preenche a área da máscara com o fundo que provavelmente existe atrás dela. Modelo pequeno, feito para ser rápido: corre na placa gráfica (DirectML) e também no processador. É o modelo usado por predefinição em Remover objeto.
+e55e6dd9	MI-GAN (remover objetos, rápido)
+b867a13b	O seguimento desta máscara termina aos {0} s, mas o clipe vai até aos {1} s. Depois disso a máscara fica parada e o objeto pode não ficar coberto: o resto do vídeo ficaria como está.\n\nPreencher mesmo assim? Para cobrir o clipe todo, cancele e use Acompanhar objeto (ou Continuar no plano seguinte).
+671328f0	Picsart-AI-Research/MI-GAN, gerador de 512 × 512 (exportação ONNX FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Remover o objeto precisa de um modelo de preenchimento (MI-GAN), que corre neste computador, de preferência na placa gráfica.
+487366e7	Remove objetos de fotos e vídeos: preenche a área da máscara com o fundo que provavelmente existe atrás dela. Entrada fixa de 512 × 512, corre só no processador. Alternativa mais lenta ao MI-GAN; se os dois estiverem instalados, vale o MI-GAN.

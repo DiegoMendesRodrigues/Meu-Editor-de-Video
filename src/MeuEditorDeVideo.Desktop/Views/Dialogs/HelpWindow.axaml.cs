@@ -99,7 +99,10 @@ public partial class HelpWindow : Window
         if (imageFolder is not null && !Directory.Exists(Path.Combine(imageFolder, "imagens")) && MeuEditorDeVideo.Application.Languages.LanguagePackStore.Find(Translator.Language) is not null)
             imageFolder = Path.Combine(AppContext.BaseDirectory, "ajuda");
         _content = MarkdownControls.Build(blocks, imageFolder);
-        Leitor.Content = _content.Root;
+        // Espaço depois do último parágrafo: sem ele, as últimas seções do sumário não conseguiriam chegar ao alto da área de leitura.
+        var fim = new Border { Height = 0 };
+        Leitor.Content = new StackPanel { Children = { _content.Root, fim } };
+        Leitor.SizeChanged += (_, e) => fim.Height = Math.Max(0, e.NewSize.Height - 120);
         Sumario.ItemsSource = _content.Topics.Where(t => t.Level is 2 or 3).Select(t => new HelpTopicItem(t)).ToList();
     }
 
@@ -107,7 +110,17 @@ public partial class HelpWindow : Window
     {
         if (Sumario.SelectedItem is HelpTopicItem item)
             // Depois do layout: o controle ainda pode não ter posição quando a janela acabou de abrir.
-            Dispatcher.UIThread.Post(() => item.Topic.Target.BringIntoView(), DispatcherPriority.Loaded);
+            Dispatcher.UIThread.Post(() => RolarParaOTopo(item.Topic.Target), DispatcherPriority.Loaded);
+    }
+
+    /// <summary>Rola o texto para que o título da seção fique no início da área de leitura.</summary>
+    private void RolarParaOTopo(Control target)
+    {
+        Leitor.UpdateLayout();
+        if (target.TranslatePoint(new Point(0, 0), _content.Root) is { } point)
+            Leitor.Offset = new Vector(0, Math.Max(0, point.Y - 4));
+        else
+            target.BringIntoView();
     }
 
     private void Fechar_Click(object? sender, RoutedEventArgs e) => Close();

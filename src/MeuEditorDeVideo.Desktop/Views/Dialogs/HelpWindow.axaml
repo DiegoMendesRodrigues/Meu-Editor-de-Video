@@ -16,7 +16,9 @@
     <!-- Ajuda offline (F1): o manual vem junto com o aplicativo (pasta "ajuda"); a busca é a do Ctrl+F. -->
     <Grid Margin="12" ColumnDefinitions="260,6,*" RowDefinitions="*,Auto">
         <DockPanel>
-            <TextBlock DockPanel.Dock="Top" Text="Sumário" FontWeight="SemiBold" Foreground="{DynamicResource Med.Accent}" Margin="4,0,0,6" />
+            <Border DockPanel.Dock="Top" Background="{DynamicResource Med.Accent}" CornerRadius="4" Padding="10,5" Margin="0,0,0,6">
+                <TextBlock Text="Sumário" FontWeight="SemiBold" Foreground="White" />
+            </Border>
             <ListBox x:Name="Sumario" AutomationProperties.Name="Sumário" SelectionChanged="Sumario_SelectionChanged"
                      Background="{DynamicResource Med.Panel}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled">

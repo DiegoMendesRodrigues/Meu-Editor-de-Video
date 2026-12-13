@@ -15,7 +15,7 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 - **Consentimento a cada envio, limites de custo e Histórico de consumo:** você vê o que será enviado, controla quanto gasta e acompanha o consumo por período e por provedor.
 - **Tarefas e Visualizador de testes:** acompanhe a geração, cancele quando o provedor permitir e veja e ouça o resultado antes de decidir o que fazer com ele.
 - **Biblioteca de resultados:** cada resultado concluído é baixado uma única vez para a pasta Library, com miniatura, filtros e botões para inserir no projeto.
-- **IA remota no editor:** a aba **IA** da biblioteca do editor envia pedidos às IAs remotas usando o clipe selecionado e as suas mídias, e coloca o resultado sozinho na biblioteca do projeto e na linha do tempo.
+- **IA remota no editor:** a aba **IA Remota** do painel de Propriedades envia pedidos às IAs remotas usando o clipe selecionado e as suas mídias, e coloca o resultado sozinho na biblioteca do projeto e na linha do tempo.
 - **Modelos de IAs Locais:** o menu **Ferramentas › Modelos de IAs Locais** gerencia os modelos que rodam no seu computador, que continuam funcionando sem internet.
 
 **Próxima versão (em desenvolvimento): IA local para cor, voz, ampliação e máscaras.** Tudo roda no seu computador, sem enviar nada para a internet.
@@ -24,7 +24,8 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 - **Ampliar vídeo (4×):** amplia o trecho do clipe com o modelo escolhido para o seu computador (placa de vídeo ou processador), com tempo estimado.
 - **Voz:** **Aprimorar voz** e **Embelezar voz** em tempo real, cenários prontos calibrados pelo áudio do clipe, redução de ruído por IA e separação de voz e música. O áudio original continua na linha do tempo, em uma trilha silenciada.
 - **Máscaras inteligentes:** o **Pincel inteligente** desenha a máscara do objeto com alguns cliques; **Acompanhar objeto** faz a máscara seguir o objeto no vídeo (e para sozinha num corte de cena); **Usar o objeto** aplica cor, desfoque ou preto e branco só no objeto ou só no fundo.
-- **Remover objeto, cor do objeto e camada própria:** com uma máscara, **Remover o objeto** (LaMa) preenche o espaço com o fundo, **Corrigir a cor do objeto** corrige só a cor dele e **Objeto em camada própria** o leva para uma trilha acima. O acompanhamento ganhou **Continuar no próximo plano** e a estimativa de tempo mais exata.
+- **Remover objeto, cor do objeto e camada própria:** com uma máscara, **Remover o objeto** (MI-GAN) preenche o espaço com o fundo, **Corrigir a cor do objeto** corrige só a cor dele e **Objeto em camada própria** o leva para uma trilha acima. O acompanhamento ganhou **Continuar no próximo plano** e a estimativa de tempo mais exata.
+- **Remover objeto mais rápido e mais seguro:** o modelo MI-GAN (cerca de 27 MB) preenche o fundo na placa de vídeo, em cerca de 0,04 s por quadro, e o programa avisa quando o acompanhamento da máscara termina antes do fim do clipe. O **Assistente virtual** também abre dentro da Central de IAs.
 - O **Assistente virtual** agora também responde sobre as IAs: provedores, modelos, preços e comparações da Central de IA e as IAs locais.
 - Um traço azul separa as seções das abas de Propriedades, e as tarefas demoradas mostram um aviso de andamento no topo do painel.
 
@@ -32,7 +33,7 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 
 - O download dos modelos de IA tenta de novo sozinho depois de uma falha de rede e explica o que fazer quando o arquivo saiu do ar.
 - A janela de fala (legendas e voz) já vem com o idioma da interface e inclui francês e alemão.
-- As galerias de **Filtros**, **Efeitos** e **Cor** mostram miniaturas feitas com quadros de vídeo reais, e a aba **IA** mostra o resultado do **Remover fundo**.
+- As galerias de **Filtros**, **Efeitos** e **Cor** mostram miniaturas feitas com quadros de vídeo reais, e a aba **IA Local** mostra o resultado do **Remover fundo**.
 - Mais seis idiomas podem ser instalados a partir do site (italiano, indonésio, turco, tagalo, neerlandês e dinamarquês), com o manual no mesmo idioma.
 - O programa roda no Windows 11 e no Linux (Debian 12 ou mais novo, Ubuntu 22.04 ou mais novo), com pacotes para Debian e Ubuntu, Fedora e Arch Linux.
 - Corrigido o erro ao fechar o editor, e textos e traduções revisados nos seis idiomas.
@@ -102,12 +103,22 @@ Depois de criar ou abrir um projeto, a tela de edição aparece. Ela é dividida
 ![Janela de edição: biblioteca, monitor, painel Propriedades e linha do tempo.](imagens/pt-BR/edicao.jpg)
 
 - **Barra superior** (no topo da janela): à esquerda, os menus **Arquivo**, **Editar**, **Visualizar**, **Projeto**, **Ferramentas** e **Ajuda** e os botões **Salvar**, **Desfazer** e **Refazer**; no centro, o nome do projeto; à direita, **Tema**, **Fila de renderização**, **Exportar** e os botões de minimizar, maximizar e fechar a janela. Arraste a barra para mover a janela e dê um duplo clique nela para maximizar ou restaurar.
-- **Biblioteca de mídias** (à esquerda): no alto ficam as abas Biblioteca de Mídias, Vídeos, Imagens, Áudios, Elementos Gráficos, Textos, Transições, Efeitos, Cor e IA. Passe o mouse sobre uma aba para ver o nome completo. As mídias importadas aparecem em grade, com miniatura e duração.
+- **Biblioteca de mídias** (à esquerda): no alto ficam as abas Biblioteca de Mídias, Vídeos, Imagens, Áudios, Elementos Gráficos, Textos, Transições, Efeitos e Cor. Passe o mouse sobre uma aba para ver o nome completo. As mídias importadas aparecem em grade, com miniatura e duração.
 - **Pré-visualização** (no centro, em cima): mostra o resultado do vídeo. Em cima ficam a resolução da pré-visualização, o botão Proxy e o botão **Maximizar o monitor**, que faz a pré-visualização cobrir a biblioteca e a linha do tempo (o painel Propriedades continua visível; clique de novo para restaurar); embaixo, a barra de posição (arraste para ir a qualquer ponto), os botões de reproduzir, pausar e avançar quadro a quadro, o volume, a captura de quadro (salva o quadro atual em PNG ou JPEG, na resolução do projeto; também em **Arquivo › Exportar quadro atual…**) e a tela cheia.
-- **Propriedades** (à direita): mostra as informações e as configurações do item selecionado. Está dividida em abas: **Projeto** (resolução, taxa de quadros, duração, quantidade de mídias e clipes, arquivo), **Mídia**, **Vídeo**, **Texto**, **Composição**, **IA**, **Áudio**, **Efeitos**, **Cor** e **Histórico**. No canto inferior direito, os atalhos **Manual do usuário** e **Assistente virtual** abrem a ajuda com um clique.
+- **Propriedades** (à direita): mostra as informações e as configurações do item selecionado. Está dividida em abas: **Projeto** (resolução, taxa de quadros, duração, quantidade de mídias e clipes, arquivo), **Mídia**, **Vídeo**, **Texto**, **Composição**, **IA Local**, **IA Remota**, **Áudio**, **Efeitos**, **Cor** e **Histórico**. No canto inferior direito, os atalhos **Manual do usuário** e **Assistente virtual** abrem a ajuda com um clique.
 - **Linha do tempo** (embaixo): onde você monta o vídeo. Cada linha horizontal é uma trilha. Há uma barra de ferramentas logo acima dela.
 
 > Quando o nome do projeto aparece com a marca "● não salvo", existem alterações que ainda não foram gravadas. Use **Arquivo › Salvar** ou Ctrl+S.
+
+### Recolher e abrir o painel de Propriedades
+
+![Painel de Propriedades recolhido: só a faixa de ícones das abas, à direita.](imagens/pt-BR/painel-recolhido.jpg)
+
+O painel de Propriedades, à direita, pode ficar recolhido: no lugar dele aparece uma faixa estreita só com os ícones das abas (Projeto, Mídia, Vídeo, Texto, Composição, IA Local, IA Remota, Áudio, Efeitos, Cor, Histórico) e, embaixo, os atalhos **Manual do usuário** e **Assistente virtual**. O programa abre assim, e com o painel recolhido a pré-visualização e a linha do tempo ganham espaço.
+
+- **Recolher:** com o painel aberto, clique no botão **»** no canto superior direito dele. (No modo de layout **Vídeo** o painel não se recolhe.)
+- **Abrir de novo:** clique no botão **«** no alto da faixa; o painel volta com a largura que tinha.
+- **Abrir direto numa aba:** clique no ícone da aba que quer (por exemplo, **Cor**) e o painel abre já nela. **Manual do usuário** e **Assistente virtual** abrem a ajuda sem expandir o painel.
 
 ### Menus
 
@@ -123,7 +134,7 @@ Depois de criar ou abrir um projeto, a tela de edição aparece. Ela é dividida
   - **Régua**: réguas em pixels do vídeo no alto e à esquerda da imagem.
 - **Projeto**: empacotar mídias no projeto, **reenquadrar automaticamente**, **salvar como modelo**, **camada de ajuste**, **clipe composto**, **tela dividida**, **multicâmera** e localizar mídias ausentes (veja [Camadas de ajuste, clipes compostos, tela dividida e multicâmera](#camadas-de-ajuste-clipes-compostos-tela-dividida-e-multicâmera)).
   - **Salvar como modelo…** guarda uma cópia do projeto salvo nos seus modelos. **Arquivo › Novo a partir de modelo…** escolhe um modelo (seu ou de um pacote), pergunta onde salvar o projeto novo e abre a cópia; o modelo continua intacto.
-  - **Reenquadrar automaticamente…** muda o formato do projeto (9:16 para Reels, TikTok e Shorts; 1:1; 4:5; 16:9) e reposiciona cada clipe de vídeo e imagem para cobrir o novo quadro. Em **Acompanhar**, escolha **Rosto**, **Corpo inteiro** ou **Centro do quadro**. Para acompanhar a pessoa, o programa usa o modelo de remoção de fundo e cria keyframes de posição, que você pode ajustar depois na aba Vídeo. Os textos ficam como estão. O andamento aparece na aba **IA**, e tudo se desfaz com um único Ctrl+Z.
+  - **Reenquadrar automaticamente…** muda o formato do projeto (9:16 para Reels, TikTok e Shorts; 1:1; 4:5; 16:9) e reposiciona cada clipe de vídeo e imagem para cobrir o novo quadro. Em **Acompanhar**, escolha **Rosto**, **Corpo inteiro** ou **Centro do quadro**. Para acompanhar a pessoa, o programa usa o modelo de remoção de fundo e cria keyframes de posição, que você pode ajustar depois na aba Vídeo. Os textos ficam como estão. O andamento aparece na aba **IA Local**, e tudo se desfaz com um único Ctrl+Z.
 - **Ferramentas**: mixer de áudio, editor de legendas, importar e exportar legendas, **texto para fala**, **analisar mídia**, **gravar tela, webcam e microfone**, **pacotes de conteúdo**, modelos de IA e configurações.
   - **Gravar tela, webcam e microfone…** grava a área de trabalho, uma webcam num canto da tela e o som de um microfone, tudo ao mesmo tempo, num arquivo MP4. Com mais de um monitor, escolha em **Tela a gravar** qual tela gravar (ou todas). Depois, em **O que gravar**, escolha **Tela inteira** ou **Apenas uma janela**; neste caso, escolha em **Janela a gravar** uma das janelas abertas na tela escolhida (janelas minimizadas não aparecem; deixe-a aberta e visível durante a gravação). A webcam ocupa um décimo da largura da tela gravada. Ao clicar em **Gravar**, o programa é minimizado e uma contagem 5, 4, 3, 2, 1 aparece no centro da tela antes de a gravação começar. Para parar, pressione **F10** (funciona com qualquer programa em primeiro plano); o programa volta a aparecer. A gravação vai para a pasta **Gravações** (ao lado do projeto ou em Vídeos › Meu Editor de Vídeo), entra na biblioteca (categoria Gravações) e, se a opção estiver marcada, na linha do tempo no cursor. Sem a tela, grava só a webcam. No Linux com Wayland, a tela não pode ser gravada e o F10 só funciona com o programa em primeiro plano.
   - **Pacotes de conteúdo…** instala, exporta e remove pacotes de figurinhas, títulos e modelos de projeto (arquivos .medpack). Um pacote é um ZIP com as pastas `figurinhas` (PNG, GIF, WebP, JPEG ou SVG), `titulos` (.medtitle) e `modelos` (.med) e, opcionalmente, um `pacote.json` com o nome (por exemplo `{"nome": "Festa Junina"}`). Os itens que você mesmo salva ficam no pacote **Meus itens**; use **Exportar…** para compartilhá-lo.
@@ -343,7 +354,7 @@ Esta aba reúne as configurações de movimento e tempo do clipe:
   - **Agitar**: tremor de câmera em torno do alvo.
   - **Fundo desfocado**: desfoca tudo o que não é a pessoa.
 
-  O rastreamento usa o mesmo modelo de recorte de pessoa da aba **IA** (instale-o em **Modelos de IA**, se ainda não tiver). Sem o modelo ou sem pessoa no quadro, a câmera fica no centro e o fundo não é desfocado. O efeito também aparece na lista de efeitos aplicados da aba **Efeitos**.
+  O rastreamento usa o mesmo modelo de recorte de pessoa da aba **IA Local** (instale-o em **Modelos de IA**, se ainda não tiver). Sem o modelo ou sem pessoa no quadro, a câmera fica no centro e o fundo não é desfocado. O efeito também aparece na lista de efeitos aplicados da aba **Efeitos**.
 - **Retocar**: retoque do rosto da pessoa, quadro a quadro. Clique em **Beleza**, **Maquiagem** ou **Desfocar rostos** para adicionar o efeito ao clipe; os ajustes aparecem logo abaixo.
   - **Desfocar rostos**: encontra o rosto em cada quadro e o esconde com **Desfoque**, **Pixelizar** ou **Tarja preta**. Ajuste a **Intensidade** e o **Tamanho da área**. Funciona com um rosto por quadro.
   - **Beleza**: **Pele · suavizar** e **Pele · clarear**, **Linhas de expressão** e **Bolsas abaixo dos olhos** (suavizam essas áreas), e ajustes de forma: **Rosto · afinar**, **Olhos · aumentar**, **Nariz · afinar**, **Boca · tamanho** e **Sobrancelhas · erguer** (valores negativos fazem o contrário).
@@ -390,7 +401,7 @@ Abaixo, em **Ferramentas de cor** (e na seção **Cor** da biblioteca), ficam as
 - **HDR**: aspecto HDR, que recupera sombras e realces e reforça os detalhes. Tem intensidade, sombras, realces, detalhes e vivacidade.
 - **Visão noturna**: melhora vídeos feitos à noite. Em **Escura**, clareia as sombras e recupera detalhes sem estourar as luzes; em **Iluminada**, reduz o ruído e controla letreiros e postes muito claros. Tem tipo de cena, intensidade, reduzir ruído e proteger realces.
 - **Corrigir cor automaticamente** e **Paletas de cor**: na aba **IA Local**, na seção **Cor**, o botão **Corrigir cor automaticamente** analisa alguns quadros do clipe e acrescenta um efeito **Ajustes de cor** com exposição, contraste, dominante de cor e saturação já acertados (sem modelo de IA, só neste computador); se a cor já estiver equilibrada, nada é alterado. Abaixo, as **Paletas de cor** (Preto e branco, Cinema, Quente, Frio e outras) aplicam um estilo com um clique. Os valores continuam editáveis na aba **Cor**, e **Desfazer** (Ctrl+Z) volta tudo.
-- **Combinar cor**: iguala a cor e o contraste de um clipe aos de outro. Selecione o clipe e use **Combinar cor com o clipe anterior** na aba **IA**: o programa compara três quadros de cada clipe e cria o efeito, com ganho e deslocamento por canal. Ajuste a **Intensidade** para um meio-termo.
+- **Combinar cor**: iguala a cor e o contraste de um clipe aos de outro. Selecione o clipe e use **Combinar cor com o clipe anterior** na aba **IA Local**: o programa compara três quadros de cada clipe e cria o efeito, com ganho e deslocamento por canal. Ajuste a **Intensidade** para um meio-termo.
 
 
 ![Aba IA Local, seção Cor: Corrigir cor automaticamente, paletas de cor de um clique e Combinar cor com o clipe anterior.](imagens/pt-BR/ia-local-cor.jpg)
@@ -404,7 +415,7 @@ Esses recursos ficam na aba **Composição**. Eles funcionam para vídeos, image
 - **Máscaras**: crie uma forma com **+ Retângulo**, **+ Elipse** ou **+ Livre** (pontos, com Ctrl+clique no monitor). A máscara recorta o que aparece do clipe. Você pode somar, subtrair ou fazer a interseção de máscaras, inverter a máscara e suavizar o contorno.
 - **Pincel inteligente**: em **+ Pincel inteligente**, passe o pincel sobre qualquer objeto no monitor (uma pessoa, um chapéu, um carro) e a IA desenha a máscara dele na hora. Clique ou arraste para incluir; **Alt+clique** ou botão direito exclui o que ficou de fora. **Enter** (ou **Aceitar**, na barra sobre o monitor) cria a máscara, **Esc** cancela e **Backspace** desfaz o último ponto. A máscara criada é uma máscara livre comum: ajuste os pontos, a suavização, a inversão e a forma-chave como nas outras. O quadro usado é o do cursor, e mover o cursor cancela o pincel. Se o modelo de seleção inteligente (SAM 2, cerca de 190 MB) ainda não estiver instalado, a própria seção mostra o botão **Instalar o modelo de seleção inteligente**. Tudo roda neste computador.
 - **Acompanhar o objeto no vídeo**: com uma máscara livre selecionada, em **Acompanhar o objeto no vídeo** escolha o **Sentido** (do cursor até o fim, até o início, ou clipe inteiro) e o **Modo** (Rápido, Equilibrado ou Preciso) e clique em **Acompanhar objeto**. A máscara segue o objeto e ganha formas-chave. Para corrigir, ajuste a forma num quadro e acompanhe de novo dali. Com placa de vídeo leva cerca de 0,2 s por quadro processado; no processador, cerca de 2 s. O acompanhamento mostra o tempo estimado antes de começar e para sozinho num corte de cena (a máscara não é alterada dali em diante). Se o objeto desaparece num corte de cena, o acompanhamento para ali; **Continuar no próximo plano** leva o cursor ao primeiro quadro do plano seguinte e liga o pincel inteligente, já com um ponto onde o objeto estava, para você marcar o objeto de novo e acompanhar dali. O tempo estimado se ajusta ao tempo medido no último acompanhamento, sem contar o carregamento do modelo.
-- **Usar o objeto**: com uma máscara selecionada, os botões **Cor só no objeto**, **Desfocar o fundo**, **Fundo em preto e branco** e **Isolar o objeto** combinam a máscara (opções Inverter e Máscara de cor) com um efeito em uma só edição, e a máscara acompanhada continua valendo ao longo do vídeo. Os efeitos do clipe passam a valer só dentro (ou só fora) da máscara. Mais três botões: **Corrigir a cor do objeto** analisa só os pixels do objeto (seguindo a máscara animada) e aplica a correção de cor nele, em um clique; **Objeto em camada própria** copia o objeto para uma trilha nova acima do clipe, para mover, girar, ampliar ou aplicar efeitos nele sem mexer no fundo; e **Remover o objeto** preenche a área da máscara, em todos os quadros do clipe, com o fundo que provavelmente existe atrás dela (modelo LaMa, instalado pelo botão que aparece ali mesmo; roda no processador, cerca de 1,6 s por quadro, e o tempo estimado aparece antes de começar). O vídeo novo substitui o do clipe, sem a máscara, e **Desfazer** volta ao original.
+- **Usar o objeto**: com uma máscara selecionada, os botões **Cor só no objeto**, **Desfocar o fundo**, **Fundo em preto e branco** e **Isolar o objeto** combinam a máscara (opções Inverter e Máscara de cor) com um efeito em uma só edição, e a máscara acompanhada continua valendo ao longo do vídeo. Os efeitos do clipe passam a valer só dentro (ou só fora) da máscara. Mais três botões: **Corrigir a cor do objeto** analisa só os pixels do objeto (seguindo a máscara animada) e aplica a correção de cor nele, em um clique; **Objeto em camada própria** copia o objeto para uma trilha nova acima do clipe, para mover, girar, ampliar ou aplicar efeitos nele sem mexer no fundo; e **Remover o objeto** preenche a área da máscara, em todos os quadros do clipe, com o fundo que provavelmente existe atrás dela (modelo MI-GAN, instalado pelo botão que aparece ali mesmo; roda na placa de vídeo, cerca de 0,04 s por quadro (no processador, cerca de 0,5 s), e o tempo estimado aparece antes de começar; se o acompanhamento da máscara termina antes do fim do clipe, o programa avisa. O modelo LaMa, mais lento e só no processador, continua aceito se já estiver instalado). O vídeo novo substitui o do clipe, sem a máscara, e **Desfazer** volta ao original.
 - **Máscara de cor (só efeitos)**: marcada, a máscara não recorta o clipe; ela limita a correção de cor e os efeitos à área dela (por exemplo, clarear só o rosto ou desfocar só uma placa). A borda suavizada da máscara faz a transição.
 - **Forma-chave**: com o botão **◇ Forma-chave**, a máscara muda de forma ao longo do tempo.
 - **Rastreamento de movimento**: marque um objeto no monitor, clique em **Rastrear** e o programa acompanha esse objeto. Outro clipe pode então **Seguir** o movimento, com a opção **Seguir**. Use **Soltar** para desligar.
@@ -414,6 +425,12 @@ Esses recursos ficam na aba **Composição**. Eles funcionam para vídeos, image
 ![Pincel inteligente no monitor: o contorno do objeto aparece na hora, com a barra Desfazer ponto, Aceitar e Cancelar fora do vídeo.](imagens/pt-BR/mascaras-pincel.jpg)
 
 ![Aba Composição: Usar o objeto (Cor só no objeto, Desfocar o fundo, Fundo em preto e branco, Isolar o objeto) e Acompanhar o objeto no vídeo, com sentido, modo e tempo estimado.](imagens/pt-BR/mascaras-acompanhar.jpg)
+
+![Aba Composição, seção Máscaras: **+ Pincel inteligente**, **+ Retângulo**, **+ Elipse** e **+ Livre**, a máscara na lista e os botões para editar, criar forma-chave e remover.](imagens/pt-BR/mascaras-formas.jpg)
+
+![Aba Composição: combinação, seguir, inverter, máscara de cor (só efeitos), contorno suave, suavizar borda, contrair/expandir e opacidade.](imagens/pt-BR/mascaras-ajustes.jpg)
+
+![Aba Composição: Rastreamento de movimento, Seguir movimento e Estabilização.](imagens/pt-BR/rastreamento.jpg)
 
 ### Elementos gráficos e formas
 
@@ -509,11 +526,11 @@ Os efeitos são aplicados na ordem em que aparecem na lista **Efeitos de áudio 
 
 ## Inteligência artificial
 
-![Seção IA da biblioteca e a aba Inteligência artificial das propriedades.](imagens/pt-BR/ia.jpg)
+![Aba IA Local das propriedades, com Fundo e pessoas, Cenas e Cor.](imagens/pt-BR/ia.jpg)
 
 Os recursos de inteligência artificial descritos nesta seção rodam somente no seu computador. Nenhum vídeo, áudio, imagem ou texto é enviado para a internet. A IA na nuvem é um recurso à parte, opcional e desligado por padrão: veja **Central de IA (IA na nuvem)**, o tópico seguinte.
 
-Os recursos ficam na aba **IA** das propriedades, quando você seleciona um clipe na linha do tempo. Os modelos locais são gerenciados em **Ferramentas › Modelos de IAs Locais**. A seção **IA** da biblioteca (painel esquerdo) é da IA remota: escolha um modelo dos provedores habilitados (os que já têm chave), use o clipe selecionado na linha do tempo (o arquivo inteiro) e as mídias da aba Biblioteca como entradas, e envie. O envio pede o seu consentimento e aparece também na Central de IAs Remotas e na Nuvem (Tarefas, Histórico de consumo, Biblioteca). O resultado é revisto dentro do monitor do editor, com **Rever no monitor**, e **Inserir na linha do tempo** o leva ao projeto.
+Os recursos ficam na aba **IA Local** das propriedades, quando você seleciona um clipe na linha do tempo. Os modelos locais são gerenciados em **Ferramentas › Modelos de IAs Locais**. A aba **IA Remota** (painel de Propriedades, à direita) é da IA remota: escolha um modelo dos provedores habilitados (os que já têm chave), use o clipe selecionado na linha do tempo (o arquivo inteiro) e as mídias da aba Biblioteca como entradas, e envie. O envio pede o seu consentimento e aparece também na Central de IAs Remotas e na Nuvem (Tarefas, Histórico de consumo, Biblioteca). O resultado é revisto dentro do monitor do editor, com **Rever no monitor**, e **Inserir na linha do tempo** o leva ao projeto.
 
 ### Modelos necessários
 
@@ -537,7 +554,7 @@ Cada recurso usa um modelo de IA. O modelo do **Remover fundo** já vem com o pr
 | Ampliar vídeo 4× (anime) | APISR | Sim, cerca de 6 MB | CPU ou GPU |
 | Retocar (beleza e maquiagem) e desfocar rostos | Face Mesh V2 | Sim, cerca de 5 MB | Somente CPU |
 | Pincel inteligente e acompanhar objeto | SAM 2.1 Tiny | Sim, cerca de 181 MB | CPU ou GPU |
-| Remover objeto | LaMa | Sim, cerca de 198 MB | Somente CPU |
+| Remover objeto | MI-GAN (LaMa) | Sim, cerca de 27 MB (LaMa: 198 MB) | CPU ou GPU |
 | Assistente virtual (respostas em linguagem natural) | Phi-4-mini-instruct | Sim, cerca de 3,2 GB | CPU ou GPU |
 
 A detecção de cenas funciona mesmo sem o modelo TransNetV2, comparando as imagens do vídeo. Nesse caso, a precisão é menor.
@@ -550,7 +567,7 @@ O reconhecimento de fala (legendas) usa o Silero VAD para encontrar os trechos c
 
 ![Aba Inteligência artificial, com Remover fundo no topo.](imagens/pt-BR/remover-fundo.jpg)
 
-Separa a pessoa do fundo e deixa o fundo transparente, ou o substitui por outra coisa. Use na aba **IA**, com **Remover fundo com IA**. A imagem acima do botão mostra o resultado: a pessoa recortada, sobre o xadrez que indica a transparência.
+Separa a pessoa do fundo e deixa o fundo transparente, ou o substitui por outra coisa. Use na aba **IA Local**, com **Remover fundo com IA**. A imagem acima do botão mostra o resultado: a pessoa recortada, sobre o xadrez que indica a transparência.
 
 - **Novo fundo**: escolha **Transparente**, **Cor sólida**, **Desfoque** ou **Imagem ou vídeo da biblioteca**. Neste último caso, escolha o arquivo em **Mídia do fundo**.
 - **Manter**: deixe a pessoa (primeiro plano) ou o fundo, para remover a pessoa.
@@ -564,9 +581,11 @@ Use **Rastrear pessoa com IA** para criar um rastreamento da pessoa. Depois, na 
 
 ### Gerar legendas
 
+![Aba IA Local, seção Legendas automáticas: o idioma da fala e o botão Gerar legendas.](imagens/pt-BR/ia-local-legendas.jpg)
+
 Cria legendas automaticamente a partir da fala do clipe.
 
-1. Selecione o clipe e vá à aba **IA**.
+1. Selecione o clipe e vá à aba **IA Local**.
 2. Em **Idioma da fala**, escolha Português, Inglês, Espanhol, Francês, Alemão ou o idioma automático. A lista já vem com o idioma da interface selecionado.
 3. Clique em **Gerar legendas com IA**.
 4. As legendas aparecem na trilha de legenda. Revise-as no **Editor de legendas**.
@@ -574,6 +593,8 @@ Cria legendas automaticamente a partir da fala do clipe.
 O reconhecimento roda no processador, e leva cerca de 4 minutos para um vídeo de 10 minutos. Acompanhe o andamento na barra de progresso da aba.
 
 ### Isolar voz e reduzir ruído
+
+![Aba IA Local, seção Voz: silenciar o áudio original, isolar a voz e reduzir ruído, com a intensidade.](imagens/pt-BR/ia-local-isolar-voz.jpg)
 
 - **Isolar voz com IA**: separa a voz do ambiente. O programa cria duas trilhas novas, uma com a voz e outra com o ambiente.
 - **Reduzir ruído com IA**: diminui o ruído de fundo, com a **Intensidade da redução de ruído** escolhida. Útil para gravações com chiado ou zumbido.
@@ -595,16 +616,16 @@ Encontra os trechos sem fala e os remove do clipe. Use **Pausa mínima** para de
 
 Procura as mudanças de cena do vídeo e cria um marcador em cada uma.
 
-1. Selecione o clipe e vá à aba **IA**.
+1. Selecione o clipe e vá à aba **IA Local**.
 2. Ajuste a **Sensibilidade** das cenas. Quanto maior, mais cenas são encontradas.
 3. Marque **Dividir o clipe em cada cena**, se quiser que o clipe seja cortado em cada cena.
 4. Clique em **Detectar cenas**.
 
 ### Melhorar imagem
 
-Amplia uma foto em 2× reconstruindo os detalhes. Selecione a imagem, vá à aba **IA** e clique em **Melhorar imagem com IA**. Se o modelo ainda não estiver instalado, o botão **Instalar o modelo de melhoria** aparece na própria aba. O clipe passa a usar a nova imagem. Para voltar à original, use **Desfazer**. Sem o modelo Swin2SR, a função usa um dos modelos de ampliação de vídeo já instalados (Real-ESRGAN ou APISR): fotos de até 2 megapixels saem 4× maiores e as maiores saem 2×.
+Amplia uma foto em 2× reconstruindo os detalhes. Selecione a imagem, vá à aba **IA Local** e clique em **Melhorar imagem com IA**. Se o modelo ainda não estiver instalado, o botão **Instalar o modelo de melhoria** aparece na própria aba. O clipe passa a usar a nova imagem. Para voltar à original, use **Desfazer**. Sem o modelo Swin2SR, a função usa um dos modelos de ampliação de vídeo já instalados (Real-ESRGAN ou APISR): fotos de até 2 megapixels saem 4× maiores e as maiores saem 2×.
 
-Amplia o trecho do clipe de vídeo em 4× reconstruindo os detalhes, e gera um novo vídeo (com o áudio original) que passa a ser usado pelo clipe; para voltar ao original, use **Desfazer**. Selecione o clipe, vá à aba **IA**, seção **Ampliar vídeo (4×)**, escolha o modelo e clique em **Ampliar vídeo**. O aplicativo avalia o seu computador (placa de vídeo, memória) e indica o modelo mais adequado, com uma estimativa de tempo: o **Real-ESRGAN rápido** serve para vídeos comuns e computadores sem placa dedicada; o **Real-ESRGAN completo** dá a melhor fidelidade em vídeos reais, mas pede placa de vídeo dedicada; o **APISR** é para anime e desenhos. A opção **Limitar a 4K** reduz o resultado a 3840 × 2160 quando 4× passaria disso. O trabalho roda neste computador, quadro a quadro, e pode ser cancelado.
+Amplia o trecho do clipe de vídeo em 4× reconstruindo os detalhes, e gera um novo vídeo (com o áudio original) que passa a ser usado pelo clipe; para voltar ao original, use **Desfazer**. Selecione o clipe, vá à aba **IA Local**, seção **Ampliar vídeo (4×)**, escolha o modelo e clique em **Ampliar vídeo**. O aplicativo avalia o seu computador (placa de vídeo, memória) e indica o modelo mais adequado, com uma estimativa de tempo: o **Real-ESRGAN rápido** serve para vídeos comuns e computadores sem placa dedicada; o **Real-ESRGAN completo** dá a melhor fidelidade em vídeos reais, mas pede placa de vídeo dedicada; o **APISR** é para anime e desenhos. A opção **Limitar a 4K** reduz o resultado a 3840 × 2160 quando 4× passaria disso. O trabalho roda neste computador, quadro a quadro, e pode ser cancelado.
 
 
 ![Aba IA Local: Ampliar vídeo (4×), com a recomendação do modelo para o computador, o tempo estimado e o botão de instalar o modelo.](imagens/pt-BR/ia-local-ampliar.jpg)
@@ -615,7 +636,7 @@ Enquanto um recurso de IA está rodando, aparece uma barra de progresso. Clique 
 
 ### Assistente virtual
 
-Tira dúvidas sobre o programa e sobre edição de vídeo com base neste manual, no idioma do programa e sem internet. Abra em **Ajuda › Assistente virtual** (Shift+F1): o painel aparece à direita do editor. Digite a pergunta e pressione Enter (Shift+Enter quebra a linha); sem conversa, o painel sugere algumas perguntas.
+Tira dúvidas sobre o programa e sobre edição de vídeo com base neste manual, no idioma do programa e sem internet. Abra em **Ajuda › Assistente virtual** (Shift+F1): o painel aparece à direita do editor. Digite a pergunta e pressione Enter (Shift+Enter quebra a linha); sem conversa, o painel sugere algumas perguntas. O assistente também abre dentro da Central de IAs, pelo botão **Assistente virtual**.
 
 ![Assistente virtual respondendo a uma pergunta, com a seção do manual indicada.](imagens/pt-BR/assistente.jpg)
 
@@ -627,7 +648,7 @@ Tira dúvidas sobre o programa e sobre edição de vídeo com base neste manual,
 
 ## Central de IA (IA na nuvem)
 
-A **Central de IAs Remotas e na Nuvem** reúne, num só lugar, a IA que roda no seu computador e a IA na nuvem. Abra em **Ferramentas › Central de IAs Remotas e na Nuvem**. A IA na nuvem é **opcional e vem desligada**: enquanto você não ligar, nada sai do seu computador, e o editor e todos os recursos de IA descritos acima funcionam normalmente, até sem internet.
+A **Central de IAs Remotas e na Nuvem** reúne, num só lugar, a IA que roda no seu computador e a IA na nuvem. Abra em **Ferramentas › Central de IAs Remotas e na Nuvem**. A IA na nuvem é **opcional e vem desligada**: enquanto você não ligar, nada sai do seu computador, e o editor e todos os recursos de IA descritos acima funcionam normalmente, até sem internet. O botão **Assistente virtual**, no canto direito da faixa de abas da Central, abre o assistente num painel à direita, sobre o conteúdo; ele responde com base no manual e no catálogo de IAs.
 
 ![Visão geral da Central de IAs Remotas e na Nuvem, com o provedor, o gasto do mês e as ações rápidas.](imagens/pt-BR/central-visao-geral.jpg)
 
@@ -681,9 +702,9 @@ O **Histórico de consumo** lista cada operação com a data e a hora, o modelo,
 
 ### IA remota no editor
 
-A seção **IA** da biblioteca do editor (painel esquerdo) envia pedidos às IAs remotas sem sair da edição. Escolha um modelo entre os dos provedores habilitados, use como entrada o clipe selecionado na linha do tempo (o arquivo inteiro) ou mídias da aba Biblioteca, escreva o pedido e envie. O envio pede o seu consentimento e aparece também na Central (Tarefas, Histórico de consumo e Biblioteca). Quando a tarefa termina, o resultado é baixado, entra sozinho na biblioteca do projeto e é colocado na linha do tempo, e o editor avisa isso; **Rever no monitor** mostra o resultado no monitor, e **Inserir na linha do tempo** o leva ao projeto. **Desfazer** desfaz a inserção.
+A aba **IA Remota** do painel de Propriedades (à direita) envia pedidos às IAs remotas sem sair da edição. Escolha um modelo entre os dos provedores habilitados, use como entrada o clipe selecionado na linha do tempo (o arquivo inteiro) ou mídias da aba Biblioteca, escreva o pedido e envie. O envio pede o seu consentimento e aparece também na Central (Tarefas, Histórico de consumo e Biblioteca). Quando a tarefa termina, o resultado é baixado, entra sozinho na biblioteca do projeto e é colocado na linha do tempo, e o editor avisa isso; **Rever no monitor** mostra o resultado no monitor, e **Inserir na linha do tempo** o leva ao projeto. **Desfazer** desfaz a inserção.
 
-![Seção IA da biblioteca do editor, com um modelo de vídeo escolhido e o pedido.](imagens/pt-BR/ia-remota-editor.jpg)
+![Aba IA Remota das propriedades, com um modelo de vídeo escolhido e o pedido.](imagens/pt-BR/ia-remota-editor.jpg)
 
 ### Exemplo: vídeo e imagem com IA remota
 

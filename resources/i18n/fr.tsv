@@ -4125,10 +4125,8 @@ b8bedcc4	Objet
 4607ea2d	Remplit la zone du masque, sur toutes les images du clip, avec l'arrière-plan qui se trouve probablement derrière l'objet
 e7b3665e	Remplir la zone du masque « {0} » sur {1} images avec l'arrière-plan qui se trouve probablement derrière ?\n\nDurée estimée : {2}. Le travail s'exécute sur cet ordinateur, image par image, et l'éditeur reste occupé jusqu'à la fin (vous pouvez annuler). La nouvelle vidéo remplace celle du clip ; Annuler revient à l'originale.
 e4d91bd9	Progression de la tâche de l'objet
-476bf1d4	Supprime des objets des photos et des vidéos : remplit la zone du masque avec l'arrière-plan qui se trouve probablement derrière. Entrée fixe de 512 × 512, s'exécute sur le processeur.
 203efdb7	Suppression de l'objet…
 5ae3c689	Supprimer l'objet
-0ceb6e0b	Supprimer l'objet nécessite le modèle LaMa, qui s'exécute sur cet ordinateur.
 7415e761	Supprimer l'objet
 019d81f8	Supprimer l'objet (Composition › Masques › Utiliser l'objet)
 bbc0b42e	Supprimer l'objet (IA)
@@ -4136,3 +4134,9 @@ bbc0b42e	Supprimer l'objet (IA)
 b98a7c72	Va à la première image du plan suivant et active le pinceau intelligent, en marquant déjà où se trouvait l'objet
 20c1fd42	advimman/lama big-lama (export ONNX Carve/LaMa-ONNX)
 86cc55e5	Répond d'après le manuel et le catalogue des IA, sans internet.
+7e6d3b8c	Supprime des objets des photos et des vidéos : remplit la zone du masque avec l'arrière-plan qui se trouve probablement derrière. Petit modèle conçu pour être rapide : il s'exécute sur la carte graphique (DirectML) et aussi sur le processeur. C'est le modèle utilisé par défaut dans Supprimer l'objet.
+e55e6dd9	MI-GAN (supprimer des objets, rapide)
+b867a13b	Le suivi de ce masque se termine à {0} s, mais le clip va jusqu'à {1} s. Ensuite le masque reste immobile et l'objet peut ne pas être couvert : le reste de la vidéo resterait tel quel.\n\nRemplir quand même ? Pour couvrir tout le clip, annulez et utilisez Suivre l'objet (ou Continuer dans le plan suivant).
+671328f0	Picsart-AI-Research/MI-GAN, générateur 512 × 512 (export ONNX FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Supprimer l'objet nécessite un modèle de remplissage (MI-GAN), qui s'exécute sur cet ordinateur, de préférence sur la carte graphique.
+487366e7	Supprime des objets des photos et des vidéos : remplit la zone du masque avec l'arrière-plan qui se trouve probablement derrière. Entrée fixe de 512 × 512, s'exécute uniquement sur le processeur. Alternative plus lente à MI-GAN ; si les deux sont installés, MI-GAN est utilisé.

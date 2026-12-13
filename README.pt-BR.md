@@ -107,7 +107,7 @@ estão em [Observações por sistema](#observações-por-sistema).
 - **Máscaras inteligentes** (IA local, SAM 2.1): o **Pincel inteligente** desenha a máscara de um objeto com alguns
   cliques, **Acompanhar objeto** faz a máscara seguir o objeto no vídeo (para sozinho num corte de cena e mostra o tempo
   estimado) e **Usar o objeto** desfoca o fundo, deixa o fundo em preto e branco, isola o objeto, corrige só a cor dele com um
-  clique, o leva para uma camada própria ou o **remove do vídeo** (o LaMa preenche o espaço com o fundo); o acompanhamento
+  clique, o leva para uma camada própria ou o **remove do vídeo** (o MI-GAN preenche o espaço com o fundo, na placa de vídeo); o acompanhamento
   pode **continuar no próximo plano** depois de um corte de cena.
 - Elementos gráficos (formas e SVG), **textos** com modelos (título, tarja, créditos rolantes), fontes próprias,
   animações de entrada e saída e títulos salvos.
@@ -173,7 +173,7 @@ estão em [Observações por sistema](#observações-por-sistema).
 | Vídeo e áudio | FFmpeg 9 (build compartilhado) via FFmpeg.AutoGen 9 (decodificação, codificação e mux); a ferramenta `ffmpeg` grava a tela (gdigrab e DirectShow no Windows, x11grab no Linux) |
 | Reprodução de áudio | SDL3 (Linux) e NAudio 2.2 (WASAPI, Windows), relógio mestre da pré-visualização |
 | Imagem e visão | OpenCvSharp 4.13 (rastreamento e estabilização), SkiaSharp 4 e HarfBuzz (texto e formas), Svg.Skia 5.2 (SVG), compositor próprio em CPU (2.5D) |
-| IA | ONNX Runtime 1.24 com DirectML (GPU no Windows) ou CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR, Real-ESRGAN, APISR, SAM 2.1 Tiny, LaMa; Whisper.net 1.9 (legendas) |
+| IA | ONNX Runtime 1.24 com DirectML (GPU no Windows) ou CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR, Real-ESRGAN, APISR, SAM 2.1 Tiny, MI-GAN, LaMa; Whisper.net 1.9 (legendas) |
 | Assistente virtual | Base de conhecimento dos seis manuais com busca BM25 local; ONNX Runtime GenAI 0.14 (DirectML no Windows, CPU nos demais) com Phi-4-mini-instruct int4 |
 | Formato de projeto | `.med` (ZIP com `manifest.json` e `project.json`, versionado com migrações), tempo em *flicks* (`long`) |
 | Idiomas | Tradução da árvore visual em tempo de carga (`Translator`, arquivos `.tsv` por idioma) |

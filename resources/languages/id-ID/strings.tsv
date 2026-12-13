@@ -4445,10 +4445,8 @@ b8bedcc4	Objek
 4607ea2d	Mengisi area masker, di setiap bingkai klip, dengan latar belakang yang kemungkinan ada di belakang objek
 e7b3665e	Isi area masker "{0}" di {1} bingkai dengan latar belakang yang kemungkinan ada di belakangnya?\n\nPerkiraan waktu: {2}. Pekerjaan berjalan di komputer ini, bingkai demi bingkai, dan editor sibuk sampai selesai (Anda dapat membatalkan). Video baru menggantikan video klip; Urungkan kembali ke aslinya.
 e4d91bd9	Kemajuan tugas objek
-476bf1d4	Menghapus objek dari foto dan video: mengisi area masker dengan latar belakang yang kemungkinan ada di belakangnya. Masukan tetap 512 × 512, berjalan di prosesor.
 203efdb7	Menghapus objek…
 5ae3c689	Hapus objek
-0ceb6e0b	Menghapus objek memerlukan model LaMa, yang berjalan di komputer ini.
 7415e761	Hapus objek
 019d81f8	Hapus objek (Komposisi › Masker › Gunakan objek)
 bbc0b42e	Hapus objek (AI)
@@ -4456,3 +4454,9 @@ bbc0b42e	Hapus objek (AI)
 b98a7c72	Pergi ke bingkai pertama adegan berikutnya dan menyalakan kuas cerdas, sudah menandai tempat objek berada
 20c1fd42	advimman/lama big-lama (ekspor ONNX Carve/LaMa-ONNX)
 86cc55e5	Menjawab berdasarkan manual dan katalog AI, tanpa internet.
+7e6d3b8c	Menghapus objek dari foto dan video: mengisi area masker dengan latar belakang yang kemungkinan ada di belakangnya. Model kecil yang dibuat agar cepat: berjalan di kartu grafis (DirectML) dan juga di prosesor. Ini model yang dipakai secara bawaan di Hapus objek.
+e55e6dd9	MI-GAN (hapus objek, cepat)
+b867a13b	Pelacakan masker ini berakhir pada {0} dtk, tetapi klip berlangsung sampai {1} dtk. Setelah itu masker diam dan objek mungkin tidak tertutup: sisa video akan tetap seperti semula.\n\nTetap isi? Untuk menutup seluruh klip, batalkan dan gunakan Ikuti objek (atau Lanjutkan di adegan berikutnya).
+671328f0	Picsart-AI-Research/MI-GAN, generator 512 × 512 (ekspor ONNX FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Menghapus objek memerlukan model pengisi (MI-GAN), yang berjalan di komputer ini, sebaiknya di kartu grafis.
+487366e7	Menghapus objek dari foto dan video: mengisi area masker dengan latar belakang yang kemungkinan ada di belakangnya. Masukan tetap 512 × 512, hanya berjalan di prosesor. Alternatif yang lebih lambat dari MI-GAN; jika keduanya terpasang, MI-GAN yang dipakai.

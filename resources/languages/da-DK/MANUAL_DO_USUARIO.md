@@ -97,6 +97,12 @@ Når du har oprettet eller åbnet et projekt, vises redigeringsvinduet. Det er o
 
 > Når projektnavnet vises med mærket "● ikke gemt", er der ændringer, der endnu ikke er gemt. Brug **Fil › Gem** eller Ctrl+S.
 
+### Skjul og åbn panelet Egenskaber
+
+![Panelet Egenskaber skjult: kun bjælken med fanernes ikoner, til højre.](imagens/en/painel-recolhido.jpg)
+
+Panelet Egenskaber til højre kan skjules: i stedet vises en smal bjælke med kun fanernes ikoner og nederst genvejene **Brugermanual** og **Virtuel assistent**. Programmet starter sådan. Klik på **»** øverst til højre i det åbne panel for at skjule det, på **«** øverst i bjælken for at åbne det igen, eller på en fanes ikon for at åbne panelet direkte på den fane.
+
 ### Menuer
 
 ![Menuen Værktøjer åben på editorens menulinje.](imagens/en/menus.jpg)

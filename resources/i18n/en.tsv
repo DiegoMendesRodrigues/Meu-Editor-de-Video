@@ -4124,10 +4124,8 @@ b8bedcc4	Object
 4607ea2d	Fills the mask area, in every frame of the clip, with the background that probably lies behind the object
 e7b3665e	Fill the area of mask "{0}" in {1} frames with the background that probably lies behind it?\n\nEstimated time: {2}. The work runs on this computer, frame by frame, and the editor stays busy until it finishes (you can cancel). The new video replaces the clip's video; Undo returns to the original.
 e4d91bd9	Object task progress
-476bf1d4	Removes objects from photos and videos: fills the mask area with the background that probably lies behind it. Fixed 512 × 512 input, runs on the processor.
 203efdb7	Removing the object…
 5ae3c689	Remove the object
-0ceb6e0b	Removing the object needs the LaMa model, which runs on this computer.
 7415e761	Remove object
 019d81f8	Remove object (Composition › Masks › Use the object)
 bbc0b42e	Remove object (AI)
@@ -4135,3 +4133,9 @@ bbc0b42e	Remove object (AI)
 b98a7c72	Goes to the first frame of the next shot and turns on the smart brush, already marking where the object was
 20c1fd42	advimman/lama big-lama (ONNX export Carve/LaMa-ONNX)
 86cc55e5	Answers from the manual and the AI catalog, without internet.
+7e6d3b8c	Removes objects from photos and videos: fills the mask area with the background that probably lies behind it. Small model built to be fast: runs on the graphics card (DirectML) and also on the processor. It is the model used by default in Remove object.
+e55e6dd9	MI-GAN (remove objects, fast)
+b867a13b	The tracking of this mask ends at {0} s, but the clip runs to {1} s. After that the mask stays still and the object may not be covered: the rest of the video would stay as it is.\n\nFill anyway? To cover the whole clip, cancel and use Track object (or Continue in the next shot).
+671328f0	Picsart-AI-Research/MI-GAN, 512 × 512 generator (ONNX export FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Removing the object needs a fill model (MI-GAN), which runs on this computer, preferably on the graphics card.
+487366e7	Removes objects from photos and videos: fills the mask area with the background that probably lies behind it. Fixed 512 × 512 input, runs only on the processor. Slower alternative to MI-GAN; if both are installed, MI-GAN is used.

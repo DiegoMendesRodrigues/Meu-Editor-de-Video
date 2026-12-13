@@ -21,6 +21,33 @@ public sealed class ManualKnowledgeBase(string folder, IHelpExtraKnowledge? extr
     private const int TitleWeight = 3;
     private const double ExtraBoost = 1.7;
 
+    /// <summary>Peso das seções geradas do catálogo de IAs numa pergunta que não é sobre IAs.</summary>
+    private const double GeneralQuestionFactor = 0.45;
+
+    private sealed record HitScore(HelpSection Section, double Score);
+
+    private static readonly string[] AiCuePrefixes =
+    [
+        "model", "prove", "provider", "fournisseur", "anbieter", "prec", "price", "prix", "precio", "preis", "nuvem", "cloud", "nube", "nuage", "wolke",
+        "compar", "catalog", "openai", "anthropic", "runware", "eleven", "wavespeed", "magnific", "heygen", "seedance", "flux", "sam", "lama", "migan",
+        "inteligencia", "intelligence", "intelligenz", "artificial", "gpu", "placa de video", "tarjeta", "carte graph", "grafikkarte",
+    ];
+
+    private static readonly HashSet<string> AiCueWords = new(StringComparer.Ordinal) { "ia", "ias", "ai", "ki", "ia." };
+
+    /// <summary>A pergunta cita IAs, modelos, provedores, preços ou a nuvem (nos seis idiomas)?</summary>
+    private static bool HasAiCue(string question)
+    {
+        var folded = Fold(question);
+        foreach (var word in folded.Split([' ', ',', '.', ';', ':', '?', '!', '"', '(', ')', '/', '-', '\''], StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (AiCueWords.Contains(word)) return true;
+            foreach (var prefix in AiCuePrefixes)
+                if (word.StartsWith(prefix, StringComparison.Ordinal)) return true;
+        }
+        return false;
+    }
+
     private readonly ConcurrentDictionary<string, Index> _indexes = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Arquivo do manual no idioma do aplicativo (o pt-BR é o original; idiomas sem manual usam o pt-BR).</summary>
@@ -60,8 +87,11 @@ public sealed class ManualKnowledgeBase(string folder, IHelpExtraKnowledge? extr
         }
         // As seções geradas do catálogo de IAs (Line negativa) são densas em nomes, preços e tarefas; o manual repete os mesmos termos em
         // muitas seções e as ganharia por volume. O reforço faz uma pergunta sobre modelos, preços ou IAs locais achar a seção do catálogo.
+        // Só quando a pergunta fala de IAs, modelos, provedores ou preços; nas demais ("como importar um vídeo") o manual vem na frente.
+        var aiQuestion = HasAiCue(question);
         return scores
-            .Select((s, i) => new HelpSearchHit(index.Sections[i], index.Sections[i].Line < 0 ? s * ExtraBoost * index.Sections[i].Boost : s))
+            .Select((s, i) => new HitScore(index.Sections[i], index.Sections[i].Line < 0 ? s * (aiQuestion ? ExtraBoost * index.Sections[i].Boost : GeneralQuestionFactor) : s))
+            .Select(h => new HelpSearchHit(h.Section, h.Score))
             .Where(h => h.Score > 0)
             .OrderByDescending(h => h.Score)
             .ThenBy(h => h.Section.Line)

@@ -8,6 +8,7 @@
              xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
              xmlns:conv="using:MeuEditorDeVideo.Desktop.Converters"
              xmlns:tl="using:MeuEditorDeVideo.Presentation.ViewModels.Timeline"
+             xmlns:panels="using:MeuEditorDeVideo.Desktop.Views.Panels"
              x:DataType="ai:CentralDeIaViewModel"
              AutomationProperties.Name="Central de IAs Remotas e na Nuvem"
              Background="{DynamicResource Med.Background}"
@@ -844,6 +845,7 @@
         </DataTemplate>
     </UserControl.DataTemplates>
 
+    <Grid>
     <Grid RowDefinitions="Auto,Auto,*" Margin="16,12,16,12">
         <!-- A terceira coluna reserva o espaço dos botões nativos da janela (ExtendClientArea, Windows), como no editor. -->
         <Grid Grid.Row="0">
@@ -878,5 +880,14 @@
                 </DataTemplate>
             </TabControl.ItemTemplate>
         </TabControl>
+        <!-- Atalho do assistente virtual, na linha das abas, no canto direito. -->
+        <Button x:Name="BotaoAssistente" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,0,0" Padding="12,4"
+                Content="Assistente virtual" Click="Assistente_Click" AutomationProperties.Name="Assistente virtual" />
+    </Grid>
+    <!-- O assistente abre como painel na borda direita, sobre o conteúdo, do alto até o fim da janela. -->
+    <Border x:Name="PainelAssistente" IsVisible="False" HorizontalAlignment="Right" Width="380" Margin="0,48,12,12" CornerRadius="6"
+            Background="{DynamicResource Med.Panel}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1">
+        <panels:AssistantPanel x:Name="Assistente" CloseRequested="Assistente_CloseRequested" />
+    </Border>
     </Grid>
 </UserControl>

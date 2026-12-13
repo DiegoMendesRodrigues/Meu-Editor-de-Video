@@ -801,4 +801,52 @@ public partial class DialogsTests
         });
         AssertPng(path);
     }
+
+    [Fact]
+    public void Manual_ao_escolher_um_item_do_sumario_o_titulo_fica_no_inicio_da_area_de_leitura()
+    {
+        Ui.Run(() =>
+        {
+            var window = new HelpWindow(Manual());
+            Layout(window);
+            var leitor = Find<ScrollViewer>(window, l => l.Name == "Leitor");
+            foreach (var topic in new[] { window.Topics[window.Topics.Count / 3], window.Topics[window.Topics.Count / 2], window.Topics[window.Topics.Count - 4] })
+            {
+                window.GoTo(topic.Title);
+                for (var i = 0; i < 6; i++) Dispatcher.UIThread.RunJobs();
+                Layout(window);
+                var y = topic.Topic.Target.TranslatePoint(new Avalonia.Point(0, 0), leitor)!.Value.Y;
+                Assert.InRange(y, -2, 24); // o título encosta no alto da área de leitura
+            }
+            window.Close();
+        });
+    }
+
+    [Fact]
+    public void Central_de_IA_tem_o_botao_do_assistente_que_abre_e_fecha_o_painel_na_lateral_direita()
+    {
+        Ui.Run(() =>
+        {
+            var view = new MeuEditorDeVideo.Desktop.Views.AI.CentralDeIaView();
+            var window = new Window { Width = 1500, Height = 700, Content = view };
+            window.Show();
+            Layout(window);
+            var botao = Find<Button>(view, b => b.Name == "BotaoAssistente");
+            var painel = Find<Border>(view, b => b.Name == "PainelAssistente");
+            Assert.False(painel.IsVisible);
+            Assert.Equal(Avalonia.Layout.HorizontalAlignment.Right, botao.HorizontalAlignment);
+            view.MostrarAssistente(true);
+            Layout(window);
+            Assert.True(painel.IsVisible);
+            // O painel fica encostado na borda direita, do alto (abaixo da faixa de título) até perto do fim da janela.
+            var canto = painel.TranslatePoint(new Avalonia.Point(painel.Bounds.Width, 0), window)!.Value;
+            Assert.InRange(canto.X, window.Bounds.Width - 20, window.Bounds.Width);
+            Assert.True(painel.Bounds.Height > window.Bounds.Height - 80);
+            Ui.Capture(window, "central-com-assistente");
+            view.MostrarAssistente(false);
+            Layout(window);
+            Assert.False(painel.IsVisible);
+            window.Close();
+        });
+    }
 }

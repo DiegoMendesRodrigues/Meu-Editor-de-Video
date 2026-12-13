@@ -4445,10 +4445,8 @@ b8bedcc4	Object
 4607ea2d	Vult het maskergebied, in elk beeld van de clip, met de achtergrond die waarschijnlijk achter het object zit
 e7b3665e	Het gebied van masker "{0}" in {1} beelden vullen met de achtergrond die er waarschijnlijk achter zit?\n\nGeschatte tijd: {2}. Het werk draait op deze computer, beeld voor beeld, en de editor blijft bezig tot het klaar is (u kunt annuleren). De nieuwe video vervangt die van de clip; Ongedaan maken keert terug naar het origineel.
 e4d91bd9	Voortgang van de objecttaak
-476bf1d4	Verwijdert objecten uit foto's en video's: vult het maskergebied met de achtergrond die er waarschijnlijk achter zit. Vaste invoer van 512 × 512, draait op de processor.
 203efdb7	Object verwijderen…
 5ae3c689	Object verwijderen
-0ceb6e0b	Voor het verwijderen van het object is het LaMa-model nodig, dat op deze computer draait.
 7415e761	Object verwijderen
 019d81f8	Object verwijderen (Compositie › Maskers › Object gebruiken)
 bbc0b42e	Object verwijderen (AI)
@@ -4456,3 +4454,9 @@ bbc0b42e	Object verwijderen (AI)
 b98a7c72	Gaat naar het eerste beeld van de volgende opname en zet de slimme penseel aan, al met een markering waar het object was
 20c1fd42	advimman/lama big-lama (ONNX-export Carve/LaMa-ONNX)
 86cc55e5	Antwoordt op basis van de handleiding en de AI-catalogus, zonder internet.
+7e6d3b8c	Verwijdert objecten uit foto's en video's: vult het maskergebied met de achtergrond die er waarschijnlijk achter zit. Klein model dat snel is gemaakt: draait op de videokaart (DirectML) en ook op de processor. Het is het standaardmodel van Object verwijderen.
+e55e6dd9	MI-GAN (objecten verwijderen, snel)
+b867a13b	Het volgen van dit masker eindigt bij {0} s, maar de clip loopt tot {1} s. Daarna blijft het masker stilstaan en wordt het object mogelijk niet gedekt: de rest van de video zou blijven zoals hij is.\n\nToch vullen? Om de hele clip te dekken, annuleer je en gebruik je Object volgen (of Doorgaan in de volgende opname).
+671328f0	Picsart-AI-Research/MI-GAN, generator van 512 × 512 (ONNX-export FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Het verwijderen van het object vereist een vulmodel (MI-GAN), dat op deze computer draait, bij voorkeur op de videokaart.
+487366e7	Verwijdert objecten uit foto's en video's: vult het maskergebied met de achtergrond die er waarschijnlijk achter zit. Vaste invoer van 512 × 512, draait alleen op de processor. Tragere variant van MI-GAN; als beide zijn geïnstalleerd, wordt MI-GAN gebruikt.

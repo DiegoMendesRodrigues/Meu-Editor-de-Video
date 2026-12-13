@@ -94,4 +94,17 @@ public class AiHelpKnowledgeTests
             Directory.Delete(folder, true);
         }
     }
+
+    [Theory]
+    [InlineData("Como importo um vídeo?", "pt-BR")]
+    [InlineData("Como importar um vídeo?", "pt-BR")]
+    [InlineData("How do I import a video?", "en")]
+    [InlineData("¿Cómo importo un vídeo?", "es")]
+    [InlineData("Wie importiere ich ein Video?", "de")]
+    public void Perguntas_gerais_do_editor_trazem_o_manual_na_frente_do_catalogo_de_IAs(string question, string language)
+    {
+        var kb = new ManualKnowledgeBase(DocumentationFolder(), new AiHelpKnowledge(() => Catalog, () => [Local("gtcrn", "GTCRN", "Reduz o ruído da voz.")]));
+        var hits = kb.Search(question, language, HelpAssistantService.ContextSections);
+        Assert.True(hits[0].Section.Line >= 0, "a primeira seção é do catálogo de IAs: " + string.Join(" | ", hits.Select(h => h.Section.Title)));
+    }
 }

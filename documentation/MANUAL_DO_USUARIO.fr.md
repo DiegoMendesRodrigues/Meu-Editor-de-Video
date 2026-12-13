@@ -15,7 +15,7 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 - **Consentement à chaque envoi, limites de coût et Historique de consommation :** vous voyez ce qui sera envoyé, vous contrôlez combien vous dépensez et vous suivez la consommation par période et par fournisseur.
 - **Tâches et Visualiseur de tests :** suivez la génération, annulez quand le fournisseur le permet, et regardez et écoutez le résultat avant de décider ce que vous en faites.
 - **Bibliothèque de résultats :** chaque résultat terminé est téléchargé une seule fois dans le dossier Library, avec une miniature, des filtres et des boutons pour l'insérer dans le projet.
-- **IA distante dans l'éditeur :** l'onglet **IA** de la bibliothèque de l'éditeur envoie des demandes aux IA distantes à partir du clip sélectionné et de vos médias, et place automatiquement le résultat dans la bibliothèque du projet et dans la timeline.
+- **IA distante dans l'éditeur :** l'onglet **IA distante** du panneau Propriétés envoie des demandes aux IA distantes à partir du clip sélectionné et de vos médias, et place automatiquement le résultat dans la bibliothèque du projet et dans la timeline.
 - **Modèles d'IA locales :** le menu **Outils › Modèles d'IA locales** gère les modèles qui s'exécutent sur votre ordinateur et qui continuent de fonctionner sans internet.
 
 **Prochaine version (en développement) : IA locale pour la couleur, la voix, l'agrandissement et les masques.** Tout s'exécute sur votre ordinateur ; rien n'est envoyé sur internet.
@@ -24,7 +24,8 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 - **Agrandir la vidéo (4×) :** agrandit l'extrait du clip avec le modèle choisi pour votre ordinateur (carte graphique ou processeur), avec une durée estimée.
 - **Voix :** **Améliorer la voix** et **Embellir la voix** en temps réel, scénarios prêts calibrés d'après l'audio du clip, réduction du bruit par IA et séparation de la voix et de la musique. L'audio d'origine reste sur la timeline, sur une piste en sourdine.
 - **Masques intelligents :** le **Pinceau intelligent** dessine le masque d'un objet en quelques clics ; **Suivre l'objet** fait suivre l'objet par le masque dans la vidéo (et s'arrête tout seul à une coupe de scène) ; **Utiliser l'objet** applique couleur, flou ou noir et blanc uniquement à l'objet ou uniquement à l'arrière-plan.
-- **Supprimer l'objet, couleur de l'objet et calque propre :** avec un masque, **Supprimer l'objet** (LaMa) remplit le vide avec l'arrière-plan, **Corriger la couleur de l'objet** corrige uniquement sa couleur et **Objet sur son propre calque** l'emmène sur une piste au-dessus. Le suivi gagne **Continuer dans le plan suivant** et une estimation de durée plus précise.
+- **Supprimer l'objet, couleur de l'objet et calque propre :** avec un masque, **Supprimer l'objet** (MI-GAN) remplit le vide avec l'arrière-plan, **Corriger la couleur de l'objet** corrige uniquement sa couleur et **Objet sur son propre calque** l'emmène sur une piste au-dessus. Le suivi gagne **Continuer dans le plan suivant** et une estimation de durée plus précise.
+- **Supprimer l'objet, plus rapide et plus sûr :** le modèle MI-GAN (environ 27 Mo) remplit l'arrière-plan sur la carte graphique, en environ 0,04 s par image, et le programme prévient quand le suivi du masque se termine avant la fin du clip. L'**Assistant virtuel** s'ouvre aussi dans le Centre d'IA.
 - L'**Assistant virtuel** répond désormais aussi sur les IA : fournisseurs, modèles, prix et comparaisons du Centre d'IA, et IA locales.
 - Un trait bleu sépare les sections des onglets Propriétés, et les tâches longues affichent un avis d'avancement en haut du panneau.
 
@@ -32,7 +33,7 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 
 - Le téléchargement des modèles d'IA réessaie automatiquement après un échec réseau et explique quoi faire lorsque le fichier n'est plus disponible.
 - La fenêtre de parole (sous-titres et voix) s'ouvre déjà dans la langue de l'interface et inclut le français et l'allemand.
-- Les galeries **Filtres**, **Effets** et **Couleur** affichent des miniatures réalisées avec des images de vidéos réelles, et l'onglet **IA** montre le résultat de **Supprimer l'arrière-plan**.
+- Les galeries **Filtres**, **Effets** et **Couleur** affichent des miniatures réalisées avec des images de vidéos réelles, et l'onglet **IA locale** montre le résultat de **Supprimer l'arrière-plan**.
 - Six autres langues peuvent être installées depuis le site (italien, indonésien, turc, tagalog, néerlandais et danois), avec le manuel dans la même langue.
 - Le programme fonctionne sous Windows 11 et Linux (Debian 12 ou plus récent, Ubuntu 22.04 ou plus récent), avec des paquets pour Debian et Ubuntu, Fedora et Arch Linux.
 - Correction de l'erreur à la fermeture de l'éditeur, et textes et traductions révisés dans les six langues.
@@ -102,12 +103,22 @@ Après la création ou l'ouverture d'un projet, l'écran de montage apparaît. I
 ![Fenêtre de montage : bibliothèque, moniteur, panneau Propriétés et timeline.](imagens/fr/edicao.jpg)
 
 - **Barre supérieure** (en haut de la fenêtre) : à gauche, les menus **Fichier**, **Édition**, **Affichage**, **Projet**, **Outils** et **Aide** et les boutons **Enregistrer**, **Annuler** et **Rétablir** ; au centre, le nom du projet ; à droite, **Thème**, **File de rendu**, **Exporter** et les boutons pour réduire, agrandir et fermer la fenêtre. Faites glisser la barre pour déplacer la fenêtre et double-cliquez dessus pour l'agrandir ou la restaurer.
-- **Bibliothèque de médias** (à gauche) : en haut se trouvent les onglets Bibliothèque de médias, Vidéos, Images, Audios, Éléments graphiques, Textes, Transitions, Effets, Couleur et IA. Survolez un onglet pour voir son nom complet. Les médias importés apparaissent en grille, avec miniature et durée.
+- **Bibliothèque de médias** (à gauche) : en haut se trouvent les onglets Bibliothèque de médias, Vidéos, Images, Audios, Éléments graphiques, Textes, Transitions, Effets et Couleur. Survolez un onglet pour voir son nom complet. Les médias importés apparaissent en grille, avec miniature et durée.
 - **Aperçu** (au centre, en haut) : montre le résultat de la vidéo. En haut se trouvent la résolution de l'aperçu, le bouton Proxy et le bouton **Agrandir le moniteur**, qui fait couvrir la bibliothèque et la timeline par l'aperçu (le panneau Propriétés reste visible ; cliquez de nouveau pour restaurer) ; en bas, la barre de position (faites-la glisser pour aller à n'importe quel point), les boutons lecture, pause et image par image, le volume, la capture d'image (enregistre l'image actuelle en PNG ou JPEG, à la résolution du projet ; aussi dans **Fichier › Exporter l'image actuelle…**) et le plein écran.
-- **Propriétés** (à droite) : montre les informations et les réglages de l'élément sélectionné. Elles sont réparties en onglets : **Projet** (résolution, fréquence d'images, durée, nombre de médias et de clips, fichier), **Média**, **Vidéo**, **Texte**, **Composition**, **IA**, **Audio**, **Effets**, **Couleur** et **Historique**. Dans le coin inférieur droit, les raccourcis **Manuel d'utilisation** et **Assistant virtuel** ouvrent l'aide en un clic.
+- **Propriétés** (à droite) : montre les informations et les réglages de l'élément sélectionné. Elles sont réparties en onglets : **Projet** (résolution, fréquence d'images, durée, nombre de médias et de clips, fichier), **Média**, **Vidéo**, **Texte**, **Composition**, **IA locale**, **IA distante**, **Audio**, **Effets**, **Couleur** et **Historique**. Dans le coin inférieur droit, les raccourcis **Manuel d'utilisation** et **Assistant virtuel** ouvrent l'aide en un clic.
 - **Timeline** (en bas) : là où vous montez la vidéo. Chaque ligne horizontale est une piste. Une barre d'outils se trouve juste au-dessus.
 
 > Quand le nom du projet porte la marque « ● non enregistré », il y a des modifications qui n'ont pas encore été enregistrées. Utilisez **Fichier › Enregistrer** ou Ctrl+S.
+
+### Réduire et rouvrir le panneau Propriétés
+
+![Panneau Propriétés réduit : seulement la bande d'icônes des onglets, à droite.](imagens/fr/painel-recolhido.jpg)
+
+Le panneau Propriétés, à droite, peut rester réduit : à sa place apparaît une bande étroite avec seulement les icônes des onglets (Projet, Média, Vidéo, Texte, Composition, IA locale, IA distante, Audio, Effets, Couleur, Historique) et, en bas, les raccourcis **Manuel d'utilisation** et **Assistant virtuel**. Le programme s'ouvre ainsi, et avec le panneau réduit l'aperçu et la timeline gagnent de la place.
+
+- **Réduire :** panneau ouvert, cliquez sur le bouton **»** en haut à droite. (En mode de disposition **Vidéo**, le panneau ne se réduit pas.)
+- **Rouvrir :** cliquez sur le bouton **«** en haut de la bande ; le panneau revient avec sa largeur précédente.
+- **Ouvrir directement sur un onglet :** cliquez sur l'icône de l'onglet voulu (par exemple **Couleur**) et le panneau s'ouvre dessus. **Manuel d'utilisation** et **Assistant virtuel** ouvrent l'aide sans déployer le panneau.
 
 ### Menus
 
@@ -123,7 +134,7 @@ Après la création ou l'ouverture d'un projet, l'écran de montage apparaît. I
   - **Règle** : règles en pixels de la vidéo en haut et à gauche de l'image.
 - **Projet** : intégrer les médias au projet, **recadrage automatique**, **enregistrer comme modèle**, **calque de réglage**, **clip composé**, **écran partagé**, **multicaméra** et localiser les médias manquants (voir [Calques de réglage, clips composés, écran partagé et multicaméra](#calques-de-réglage-clips-composés-écran-partagé-et-multicaméra)).
   - **Enregistrer comme modèle…** garde une copie du projet enregistré dans vos modèles. **Fichier › Nouveau à partir d'un modèle…** choisit un modèle (le vôtre ou celui d'un pack), demande où enregistrer le nouveau projet et ouvre la copie ; le modèle reste intact.
-  - **Recadrage automatique…** change le format du projet (9:16 pour Reels, TikTok et Shorts ; 1:1 ; 4:5 ; 16:9) et repositionne chaque clip vidéo et image pour couvrir le nouveau cadre. Dans **Suivre**, choisissez **Visage**, **Corps entier** ou **Centre du cadre**. Pour suivre la personne, le programme utilise le modèle de suppression d'arrière-plan et crée des images clés de position, que vous pouvez ajuster ensuite dans l'onglet Vidéo. Les textes restent tels quels. La progression apparaît dans l'onglet **IA**, et tout s'annule avec un seul Ctrl+Z.
+  - **Recadrage automatique…** change le format du projet (9:16 pour Reels, TikTok et Shorts ; 1:1 ; 4:5 ; 16:9) et repositionne chaque clip vidéo et image pour couvrir le nouveau cadre. Dans **Suivre**, choisissez **Visage**, **Corps entier** ou **Centre du cadre**. Pour suivre la personne, le programme utilise le modèle de suppression d'arrière-plan et crée des images clés de position, que vous pouvez ajuster ensuite dans l'onglet Vidéo. Les textes restent tels quels. La progression apparaît dans l'onglet **IA locale**, et tout s'annule avec un seul Ctrl+Z.
 - **Outils** : mélangeur audio, éditeur de sous-titres, importer et exporter des sous-titres, **synthèse vocale**, **analyser les médias**, **enregistrer l'écran, la webcam et le micro**, **packs de contenu**, modèles d'IA et paramètres.
   - **Enregistrer l'écran, la webcam et le micro…** enregistre le bureau, une webcam dans un coin de l'écran et le son d'un microphone, le tout en même temps, dans un fichier MP4. Avec plus d'un moniteur, choisissez dans **Écran à enregistrer** quel écran enregistrer (ou tous). Ensuite, dans **Que filmer**, choisissez **Écran entier** ou **Une seule fenêtre** ; dans ce cas, choisissez dans **Fenêtre à filmer** l'une des fenêtres ouvertes sur l'écran choisi (les fenêtres réduites n'apparaissent pas ; gardez-la ouverte et visible pendant l'enregistrement). La webcam occupe un dixième de la largeur de l'écran enregistré. Quand vous cliquez sur **Enregistrer**, le programme est réduit et un compte à rebours 5, 4, 3, 2, 1 apparaît au centre de l'écran avant le début de l'enregistrement. Pour arrêter, appuyez sur **F10** (fonctionne avec n'importe quel programme au premier plan) ; le programme réapparaît. L'enregistrement va dans le dossier **Enregistrements** (à côté du projet ou dans Vidéos › Meu Editor de Vídeo), entre dans la bibliothèque (catégorie Enregistrements) et, si l'option est cochée, dans la timeline à la tête de lecture. Sans l'écran, seule la webcam est enregistrée. Sous Linux avec Wayland, l'écran ne peut pas être enregistré et F10 ne fonctionne qu'avec le programme au premier plan.
   - **Packs de contenu…** installe, exporte et supprime des packs d'autocollants, de titres et de modèles de projet (fichiers .medpack). Un pack est un ZIP avec les dossiers `figurinhas` (PNG, GIF, WebP, JPEG ou SVG), `titulos` (.medtitle) et `modelos` (.med) et, en option, un `pacote.json` avec le nom (par exemple `{"nome": "Fête d'été"}`). Les éléments que vous enregistrez vous-même vont dans le pack **Mes éléments** ; utilisez **Exporter…** pour le partager.
@@ -343,7 +354,7 @@ Cet onglet regroupe les réglages de mouvement et de temps du clip :
   - **Secouer** : tremblement de caméra autour de la cible.
   - **Arrière-plan flou** : floute tout ce qui n'est pas la personne.
 
-  Le suivi utilise le même modèle de détourage de personne que l'onglet **IA** (installez-le dans **Modèles d'IA** si vous ne l'avez pas encore). Sans le modèle ou sans personne dans le cadre, la caméra reste au centre et l'arrière-plan n'est pas flouté. L'effet apparaît aussi dans la liste des effets appliqués de l'onglet **Effets**.
+  Le suivi utilise le même modèle de détourage de personne que l'onglet **IA locale** (installez-le dans **Modèles d'IA** si vous ne l'avez pas encore). Sans le modèle ou sans personne dans le cadre, la caméra reste au centre et l'arrière-plan n'est pas flouté. L'effet apparaît aussi dans la liste des effets appliqués de l'onglet **Effets**.
 - **Retoucher** : retouche du visage de la personne, image par image. Cliquez sur **Beauté**, **Maquillage** ou **Flouter les visages** pour ajouter l'effet au clip ; les réglages apparaissent juste en dessous.
   - **Flouter les visages** : trouve le visage dans chaque image et le cache par **Flou**, **Pixelisation** ou **Bande noire**. Réglez l'**Intensité** et la **Taille de la zone**. Fonctionne avec un visage par image.
   - **Beauté** : **Peau · lisser** et **Peau · éclaircir**, **Rides d'expression** et **Poches sous les yeux** (lissent ces zones), et réglages de forme : **Visage · affiner**, **Yeux · agrandir**, **Nez · affiner**, **Bouche · taille** et **Sourcils · relever** (les valeurs négatives font l'inverse).
@@ -390,7 +401,7 @@ En dessous, dans **Outils de couleur** (et dans la section **Couleur** de la bib
 - **HDR** : aspect HDR, qui récupère les ombres et les hautes lumières et renforce les détails. Il comporte l'intensité, les ombres, les hautes lumières, les détails et la vibrance.
 - **Vision nocturne** : améliore les vidéos tournées de nuit. En **Sombre**, elle éclaircit les ombres et restitue les détails sans brûler les lumières ; en **Éclairée**, elle réduit le bruit et maîtrise les enseignes et lampadaires très lumineux. Elle comporte le type de scène, l'intensité, la réduction du bruit et la protection des hautes lumières.
 - **Corriger la couleur automatiquement** et **Palettes de couleurs** : dans l'onglet **IA locale**, section **Couleur**, le bouton **Corriger la couleur automatiquement** analyse quelques images du clip et ajoute un effet **Réglages de couleur** dont l'exposition, le contraste, la dominante de couleur et la saturation sont déjà corrigés (sans modèle d'IA, uniquement sur cet ordinateur) ; si la couleur est déjà équilibrée, rien ne change. En dessous, les **Palettes de couleurs** (Noir et blanc, Cinéma, Chaud, Froid et d'autres) appliquent un style en un clic. Les valeurs restent modifiables dans l'onglet **Couleur**, et **Annuler** (Ctrl+Z) revient en arrière.
-- **Harmoniser les couleurs** : aligne la couleur et le contraste d'un clip sur ceux d'un autre. Sélectionnez le clip et utilisez **Harmoniser les couleurs avec le clip précédent** dans l'onglet **IA** : le programme compare trois images de chaque clip et crée l'effet, avec gain et décalage par canal. Réglez l'**Intensité** pour un compromis.
+- **Harmoniser les couleurs** : aligne la couleur et le contraste d'un clip sur ceux d'un autre. Sélectionnez le clip et utilisez **Harmoniser les couleurs avec le clip précédent** dans l'onglet **IA locale** : le programme compare trois images de chaque clip et crée l'effet, avec gain et décalage par canal. Réglez l'**Intensité** pour un compromis.
 
 
 ![Onglet IA locale, section Couleur : Corriger la couleur automatiquement, palettes de couleurs en un clic et Faire correspondre la couleur au clip précédent.](imagens/fr/ia-local-cor.jpg)
@@ -404,7 +415,7 @@ Ces fonctions se trouvent dans l'onglet **Composition**. Elles marchent pour les
 - **Masques** : créez une forme avec **+ Rectangle**, **+ Ellipse** ou **+ Libre** (points, avec Ctrl+clic dans le moniteur). Le masque découpe ce qui est visible du clip. Vous pouvez additionner, soustraire ou intersecter des masques, inverser le masque et adoucir le contour.
 - **Pinceau intelligent** : avec **+ Pinceau intelligent**, passez le pinceau sur n'importe quel objet dans le moniteur (une personne, un chapeau, une voiture) et l'IA dessine son masque aussitôt. Cliquez ou faites glisser pour inclure ; **Alt+clic** ou clic droit exclut ce qui est en trop. **Entrée** (ou **Accepter**, dans la barre au-dessus du moniteur) crée le masque, **Échap** annule et **Retour arrière** annule le dernier point. Le masque créé est un masque libre ordinaire : réglez les points, l'adoucissement, l'inversion et l'image clé de forme comme pour les autres. L'image utilisée est celle du curseur, et déplacer le curseur annule le pinceau. Si le modèle de sélection intelligente (SAM 2, environ 190 Mo) n'est pas encore installé, la section elle-même affiche le bouton **Installer le modèle de sélection intelligente**. Tout fonctionne sur cet ordinateur.
 - **Suivre l'objet dans la vidéo** : avec un masque libre sélectionné, sous **Suivre l'objet dans la vidéo** choisissez le **Sens** (du curseur à la fin, au début, ou clip entier) et le **Mode** (Rapide, Équilibré ou Précis) puis cliquez sur **Suivre l'objet**. Le masque suit l'objet et reçoit des images clés de forme. Pour corriger, ajustez la forme sur une image et relancez le suivi à partir de là. Avec une carte graphique, comptez environ 0,2 s par image traitée ; avec le processeur, environ 2 s. Le suivi affiche la durée estimée avant de commencer et s'arrête tout seul à une coupe de scène (à partir de là, le masque n'est pas modifié). Si l'objet disparaît lors d'une coupe de scène, le suivi s'arrête là ; **Continuer dans le plan suivant** place le curseur sur la première image du plan suivant et active le pinceau intelligent, déjà avec un point là où se trouvait l'objet, pour que vous marquiez de nouveau l'objet et suiviez à partir de là. La durée estimée s'ajuste à la durée mesurée lors du dernier suivi, sans compter le chargement du modèle.
-- **Utiliser l'objet** : avec un masque sélectionné, les boutons **Couleur uniquement sur l'objet**, **Flouter l'arrière-plan**, **Arrière-plan en noir et blanc** et **Isoler l'objet** combinent le masque (options Inverser et Masque de couleur) avec un effet en une seule modification, et le masque suivi continue de s'appliquer tout au long de la vidéo. Les effets du clip ne s'appliquent alors qu'à l'intérieur (ou qu'à l'extérieur) du masque. Trois boutons de plus : **Corriger la couleur de l'objet** analyse uniquement les pixels de l'objet (en suivant le masque animé) et lui applique la correction de couleur en un clic ; **Objet sur son propre calque** copie l'objet sur une nouvelle piste au-dessus du clip, pour le déplacer, le faire pivoter, l'agrandir ou lui appliquer des effets sans toucher à l'arrière-plan ; et **Supprimer l'objet** remplit la zone du masque, sur toutes les images du clip, avec l'arrière-plan qui se trouve probablement derrière (modèle LaMa, installé par le bouton qui apparaît sur place ; il s'exécute sur le processeur, environ 1,6 s par image, et la durée estimée s'affiche avant de commencer). La nouvelle vidéo remplace celle du clip, sans le masque, et **Annuler** revient à l'originale.
+- **Utiliser l'objet** : avec un masque sélectionné, les boutons **Couleur uniquement sur l'objet**, **Flouter l'arrière-plan**, **Arrière-plan en noir et blanc** et **Isoler l'objet** combinent le masque (options Inverser et Masque de couleur) avec un effet en une seule modification, et le masque suivi continue de s'appliquer tout au long de la vidéo. Les effets du clip ne s'appliquent alors qu'à l'intérieur (ou qu'à l'extérieur) du masque. Trois boutons de plus : **Corriger la couleur de l'objet** analyse uniquement les pixels de l'objet (en suivant le masque animé) et lui applique la correction de couleur en un clic ; **Objet sur son propre calque** copie l'objet sur une nouvelle piste au-dessus du clip, pour le déplacer, le faire pivoter, l'agrandir ou lui appliquer des effets sans toucher à l'arrière-plan ; et **Supprimer l'objet** remplit la zone du masque, sur toutes les images du clip, avec l'arrière-plan qui se trouve probablement derrière (modèle MI-GAN, installé par le bouton qui apparaît sur place ; il s'exécute sur la carte graphique, environ 0,04 s par image (sur le processeur, environ 0,5 s), et la durée estimée s'affiche avant de commencer ; si le suivi du masque se termine avant la fin du clip, le programme vous prévient. Le modèle LaMa, plus lent et seulement sur le processeur, reste accepté s'il est déjà installé). La nouvelle vidéo remplace celle du clip, sans le masque, et **Annuler** revient à l'originale.
 - **Masque de couleur (effets seulement)** : coché, le masque ne découpe pas le clip ; il limite la correction colorimétrique et les effets à sa zone (par exemple, éclaircir seulement le visage ou flouter seulement une plaque). Le bord adouci du masque fait la transition.
 - **Forme clé** : avec le bouton **◇ Forme clé**, le masque change de forme au fil du temps.
 - **Suivi de mouvement** : marquez un objet dans le moniteur, cliquez sur **Suivre** et le programme suit cet objet. Un autre clip peut alors **Suivre** le mouvement, avec l'option **Suivre**. Utilisez **Libérer** pour le désactiver.
@@ -414,6 +425,12 @@ Ces fonctions se trouvent dans l'onglet **Composition**. Elles marchent pour les
 ![Pinceau intelligent sur le moniteur : le contour de l'objet apparaît tout de suite, avec la barre Annuler le point, Accepter et Annuler sous la vidéo.](imagens/fr/mascaras-pincel.jpg)
 
 ![Onglet Composition : Utiliser l'objet (Couleur uniquement sur l'objet, Flouter l'arrière-plan, Arrière-plan en noir et blanc, Isoler l'objet) et Suivre l'objet dans la vidéo, avec le sens, le mode et la durée estimée.](imagens/fr/mascaras-acompanhar.jpg)
+
+![Onglet Composition, section Masques : **+ Pinceau intelligent**, **+ Rectangle**, **+ Ellipse** et **+ Libre**, le masque dans la liste et les boutons pour le modifier, créer une image-clé de forme et le supprimer.](imagens/fr/mascaras-formas.jpg)
+
+![Onglet Composition : combinaison, suivre, inverser, masque de couleur (effets seulement), contour doux, adoucir le bord, contracter/dilater et opacité.](imagens/fr/mascaras-ajustes.jpg)
+
+![Onglet Composition : Suivi de mouvement, Suivre le mouvement et Stabilisation.](imagens/fr/rastreamento.jpg)
 
 ### Éléments graphiques et formes
 
@@ -509,11 +526,11 @@ Les effets sont appliqués dans l'ordre où ils apparaissent dans la liste **Eff
 
 ## Intelligence artificielle
 
-![Section IA de la bibliothèque et l'onglet Intelligence artificielle des propriétés.](imagens/fr/ia.jpg)
+![Onglet IA locale des propriétés, avec Arrière-plan et personnes, Scènes et Couleur.](imagens/fr/ia.jpg)
 
 Les fonctions d'intelligence artificielle décrites dans cette section s'exécutent uniquement sur votre ordinateur. Aucune vidéo, aucun audio, aucune image ni aucun texte n'est envoyé sur internet. L'IA cloud est une fonction à part, facultative et désactivée par défaut : voir **Centre d'IA (IA cloud)**, la rubrique suivante.
 
-Les fonctions se trouvent dans l'onglet **IA** des propriétés, quand vous sélectionnez un clip dans la timeline. La section **IA** de la bibliothèque résume les fonctions et comporte le bouton **Gérer les modèles d'IA…**, qui ouvre le gestionnaire de modèles.
+Les fonctions se trouvent dans l'onglet **IA locale** des propriétés, quand vous sélectionnez un clip dans la timeline. Les modèles locaux se gèrent dans **Outils › Modèles d'IA locales**. L'onglet **IA distante** (panneau Propriétés, à droite) concerne les IA distantes : choisissez un modèle parmi ceux des fournisseurs activés, utilisez le clip sélectionné dans la timeline et les médias de l'onglet Bibliothèque comme entrées, puis envoyez ; la demande requiert votre consentement.
 
 ### Modèles nécessaires
 
@@ -537,7 +554,7 @@ Chaque fonction utilise un modèle d'IA. Le modèle de **Supprimer l'arrière-pl
 | Agrandir la vidéo 4× (anime) | APISR | Oui, environ 6 Mo | CPU ou GPU |
 | Retoucher (beauté et maquillage) et flouter les visages | Face Mesh V2 | Oui, environ 5 Mo | CPU seulement |
 | Pinceau intelligent et suivi d'objet | SAM 2.1 Tiny | Oui, environ 181 Mo | CPU ou GPU |
-| Supprimer l'objet | LaMa | Oui, environ 198 Mo | CPU seulement |
+| Supprimer l'objet | MI-GAN (LaMa) | Oui, environ 27 Mo (LaMa: 198 MB) | CPU ou GPU |
 | Assistant virtuel (réponses en langage naturel) | Phi-4-mini-instruct | Oui, environ 3,2 Go | CPU ou GPU |
 
 La détection des scènes fonctionne même sans le modèle TransNetV2, en comparant les images de la vidéo. Dans ce cas, la précision est moindre.
@@ -550,7 +567,7 @@ La reconnaissance vocale (sous-titres) utilise Silero VAD pour trouver les passa
 
 ![Onglet Intelligence artificielle, avec Supprimer l'arrière-plan en haut.](imagens/fr/remover-fundo.jpg)
 
-Sépare la personne de l'arrière-plan et rend l'arrière-plan transparent, ou le remplace par autre chose. À utiliser dans l'onglet **IA**, avec **Supprimer l'arrière-plan par IA**. L'image au-dessus du bouton montre le résultat : la personne détourée, sur le damier qui indique la transparence.
+Sépare la personne de l'arrière-plan et rend l'arrière-plan transparent, ou le remplace par autre chose. À utiliser dans l'onglet **IA locale**, avec **Supprimer l'arrière-plan par IA**. L'image au-dessus du bouton montre le résultat : la personne détourée, sur le damier qui indique la transparence.
 
 - **Nouvel arrière-plan** : choisissez **Transparent**, **Couleur unie**, **Flou** ou **Image ou vidéo de la bibliothèque**. Dans ce dernier cas, choisissez le fichier dans **Média d'arrière-plan**.
 - **Conserver** : gardez la personne (premier plan) ou l'arrière-plan, pour supprimer la personne.
@@ -564,9 +581,11 @@ Utilisez **Suivre la personne par IA** pour créer un suivi de la personne. Ensu
 
 ### Générer des sous-titres
 
+![Onglet IA locale, section Sous-titres automatiques : la langue parlée et le bouton Générer les sous-titres.](imagens/fr/ia-local-legendas.jpg)
+
 Crée des sous-titres automatiquement à partir de la parole du clip.
 
-1. Sélectionnez le clip et allez dans l'onglet **IA**.
+1. Sélectionnez le clip et allez dans l'onglet **IA locale**.
 2. Dans **Langue parlée**, choisissez Portugais, Anglais, Espagnol, Français, Allemand ou la langue automatique. La liste propose déjà la langue de l'interface.
 3. Cliquez sur **Générer des sous-titres par IA**.
 4. Les sous-titres apparaissent sur la piste de sous-titres. Relisez-les dans l'**Éditeur de sous-titres**.
@@ -574,6 +593,8 @@ Crée des sous-titres automatiquement à partir de la parole du clip.
 La reconnaissance s'exécute sur le processeur et prend environ 4 minutes pour une vidéo de 10 minutes. Suivez l'avancement dans la barre de progression de l'onglet.
 
 ### Isoler la voix et réduire le bruit
+
+![Onglet IA locale, section Voix : couper le son d'origine, isoler la voix et réduire le bruit, avec l'intensité.](imagens/fr/ia-local-isolar-voz.jpg)
 
 - **Isoler la voix par IA** : sépare la voix de l'ambiance. Le programme crée deux nouvelles pistes, l'une avec la voix et l'autre avec l'ambiance.
 - **Réduire le bruit par IA** : diminue le bruit de fond, avec l'**Intensité de la réduction du bruit** choisie. Utile pour les enregistrements avec souffle ou bourdonnement.
@@ -595,16 +616,16 @@ Trouve les passages sans parole et les supprime du clip. Utilisez **Pause minima
 
 Cherche les changements de scène de la vidéo et crée un marqueur sur chacun.
 
-1. Sélectionnez le clip et allez dans l'onglet **IA**.
+1. Sélectionnez le clip et allez dans l'onglet **IA locale**.
 2. Réglez la **Sensibilité** des scènes. Plus elle est élevée, plus il y a de scènes trouvées.
 3. Cochez **Scinder le clip à chaque scène** si vous voulez que le clip soit coupé à chaque scène.
 4. Cliquez sur **Détecter les scènes**.
 
 ### Améliorer l'image
 
-Agrandit une photo 2× en reconstruisant les détails. Sélectionnez l'image, allez dans l'onglet **IA** et cliquez sur **Améliorer l'image par IA**. Le clip utilise désormais la nouvelle image. Pour revenir à l'original, utilisez **Annuler**. Sans le modèle Swin2SR, la fonction utilise l'un des modèles d'agrandissement vidéo déjà installés (Real-ESRGAN ou APISR) : les photos jusqu'à 2 mégapixels sont agrandies 4×, les plus grandes 2×.
+Agrandit une photo 2× en reconstruisant les détails. Sélectionnez l'image, allez dans l'onglet **IA locale** et cliquez sur **Améliorer l'image par IA**. Le clip utilise désormais la nouvelle image. Pour revenir à l'original, utilisez **Annuler**. Sans le modèle Swin2SR, la fonction utilise l'un des modèles d'agrandissement vidéo déjà installés (Real-ESRGAN ou APISR) : les photos jusqu'à 2 mégapixels sont agrandies 4×, les plus grandes 2×.
 
-Agrandit 4× la portion du clip vidéo en reconstruisant les détails, et génère une nouvelle vidéo (avec l'audio d'origine) que le clip utilise ensuite ; pour revenir à l'original, utilisez **Annuler**. Sélectionnez le clip, allez dans l'onglet **IA**, section **Agrandir la vidéo (4×)**, choisissez le modèle et cliquez sur **Agrandir la vidéo**. L'application évalue votre ordinateur (carte graphique, mémoire) et indique le modèle le plus adapté, avec une estimation de durée : **Real-ESRGAN rapide** convient aux vidéos courantes et aux ordinateurs sans carte dédiée ; **Real-ESRGAN complet** offre la meilleure fidélité sur les vidéos réelles mais exige une carte graphique dédiée ; **APISR** est pour l'anime et les dessins animés. L'option **Limiter à 4K** réduit le résultat à 3840 × 2160 quand 4× le dépasserait. Le travail s'effectue sur cet ordinateur, image par image, et peut être annulé.
+Agrandit 4× la portion du clip vidéo en reconstruisant les détails, et génère une nouvelle vidéo (avec l'audio d'origine) que le clip utilise ensuite ; pour revenir à l'original, utilisez **Annuler**. Sélectionnez le clip, allez dans l'onglet **IA locale**, section **Agrandir la vidéo (4×)**, choisissez le modèle et cliquez sur **Agrandir la vidéo**. L'application évalue votre ordinateur (carte graphique, mémoire) et indique le modèle le plus adapté, avec une estimation de durée : **Real-ESRGAN rapide** convient aux vidéos courantes et aux ordinateurs sans carte dédiée ; **Real-ESRGAN complet** offre la meilleure fidélité sur les vidéos réelles mais exige une carte graphique dédiée ; **APISR** est pour l'anime et les dessins animés. L'option **Limiter à 4K** réduit le résultat à 3840 × 2160 quand 4× le dépasserait. Le travail s'effectue sur cet ordinateur, image par image, et peut être annulé.
 
 
 ![Onglet IA locale : Agrandir la vidéo (4×), avec le modèle recommandé pour l'ordinateur, la durée estimée et le bouton d'installation du modèle.](imagens/fr/ia-local-ampliar.jpg)
@@ -615,7 +636,7 @@ Pendant qu'une fonction d'IA s'exécute, une barre de progression apparaît. Cli
 
 ### Assistant virtuel
 
-Répond aux questions sur le logiciel et sur le montage vidéo d'après ce manuel, dans la langue du logiciel et sans internet. Ouvrez-le avec **Aide › Assistant virtuel** (Maj+F1) : le panneau apparaît à droite de l'éditeur. Tapez la question et appuyez sur Entrée (Maj+Entrée passe à la ligne) ; sans conversation, le panneau propose quelques questions.
+Répond aux questions sur le logiciel et sur le montage vidéo d'après ce manuel, dans la langue du logiciel et sans internet. Ouvrez-le avec **Aide › Assistant virtuel** (Maj+F1) : le panneau apparaît à droite de l'éditeur. Tapez la question et appuyez sur Entrée (Maj+Entrée passe à la ligne) ; sans conversation, le panneau propose quelques questions. L'assistant s'ouvre aussi dans le Centre d'IA, avec le bouton **Assistant virtuel**.
 
 ![Assistant virtuel répondant à une question, avec la section du manuel indiquée.](imagens/fr/assistente.jpg)
 
@@ -627,7 +648,7 @@ Répond aux questions sur le logiciel et sur le montage vidéo d'après ce manue
 
 ## Centre d'IA (IA cloud)
 
-Le **Centre d'IA** réunit, en un seul endroit, l'IA qui fonctionne sur votre ordinateur et l'IA cloud. Ouvrez-le par **Outils › Centre d'IA**. L'IA cloud est **facultative et désactivée** : tant que vous ne l'activez pas, rien ne sort de votre ordinateur, et l'éditeur ainsi que toutes les fonctions d'IA décrites plus haut fonctionnent normalement, même sans internet.
+Le **Centre d'IA** réunit, en un seul endroit, l'IA qui fonctionne sur votre ordinateur et l'IA cloud. Ouvrez-le par **Outils › Centre d'IA**. L'IA cloud est **facultative et désactivée** : tant que vous ne l'activez pas, rien ne sort de votre ordinateur, et l'éditeur ainsi que toutes les fonctions d'IA décrites plus haut fonctionnent normalement, même sans internet. Le bouton **Assistant virtuel**, à l'extrémité droite de la barre d'onglets du Centre, ouvre l'assistant dans un panneau à droite, au-dessus du contenu ; il répond à partir du manuel et du catalogue des IA.
 
 ![Vue d'ensemble du Centre des IA distantes et dans le cloud, avec le fournisseur, la dépense du mois et les actions rapides.](imagens/fr/central-visao-geral.jpg)
 
@@ -681,9 +702,9 @@ L'**Historique de consommation** liste chaque opération avec la date et l'heure
 
 ### IA distante dans l'éditeur
 
-La section **IA** de la bibliothèque de l'éditeur (panneau de gauche) envoie des demandes aux IA distantes sans quitter le montage. Choisissez un modèle parmi ceux des fournisseurs activés, utilisez comme entrée le clip sélectionné dans la timeline (le fichier entier) ou des médias de l'onglet Bibliothèque, écrivez la demande et envoyez. L'envoi demande votre consentement et apparaît aussi dans le Centre (Tâches, Historique de consommation et Bibliothèque). Quand la tâche est terminée, le résultat est téléchargé, entre automatiquement dans la bibliothèque du projet et est placé dans la timeline, et l'éditeur vous en informe ; **Vérifier dans le moniteur** affiche le résultat dans le moniteur, et **Insérer dans la timeline** le place dans le projet. **Annuler** annule l'insertion.
+L'onglet **IA distante** du panneau Propriétés (à droite) envoie des demandes aux IA distantes sans quitter le montage. Choisissez un modèle parmi ceux des fournisseurs activés, utilisez comme entrée le clip sélectionné dans la timeline (le fichier entier) ou des médias de l'onglet Bibliothèque, écrivez la demande et envoyez. L'envoi demande votre consentement et apparaît aussi dans le Centre (Tâches, Historique de consommation et Bibliothèque). Quand la tâche est terminée, le résultat est téléchargé, entre automatiquement dans la bibliothèque du projet et est placé dans la timeline, et l'éditeur vous en informe ; **Vérifier dans le moniteur** affiche le résultat dans le moniteur, et **Insérer dans la timeline** le place dans le projet. **Annuler** annule l'insertion.
 
-![Section IA de la bibliothèque de l'éditeur, avec un modèle de vidéo choisi et la demande.](imagens/fr/ia-remota-editor.jpg)
+![Onglet IA distante des propriétés, avec un modèle de vidéo choisi et la demande.](imagens/fr/ia-remota-editor.jpg)
 
 ### Exemple : vidéo et image avec une IA distante
 

@@ -100,9 +100,9 @@ public sealed partial class CompositionInspectorViewModel
         ObjectUseStatus = Translator.T("O objeto foi copiado para uma camada própria, acima do clipe. Mova, gire ou aplique efeitos nele sem mexer no fundo.");
     }
 
-    // ---------------------------------------------------------------- remover objeto (LaMa)
+    // ---------------------------------------------------------------- remover objeto (MI-GAN ou LaMa)
 
-    private const string InpaintModelId = "lama-inpaint";
+    private const string InpaintModelId = "migan-inpaint";
 
     [ObservableProperty] public partial bool InpaintAvailable { get; set; }
 
@@ -179,6 +179,11 @@ public sealed partial class CompositionInspectorViewModel
             _dialogs.ShowInfo("Mídia indisponível", "O arquivo deste clipe não foi encontrado. Reconecte a mídia e tente de novo.");
             return;
         }
+        // A máscara só acompanha o objeto até a última forma-chave; depois disso ela fica parada e o objeto, que se move, fica de fora.
+        if (TrackedUntil(mask, clip.Duration) is { } until)
+        {
+            if (!_dialogs.Confirm("Remover objeto", Translator.F("O acompanhamento desta máscara termina em {0} s, mas o clipe vai até {1} s. Depois disso a máscara fica parada e o objeto pode não ser coberto: o resto do vídeo ficaria como está.\n\nPreencher mesmo assim? Para cobrir o clipe todo, cancele e use Acompanhar objeto (ou Continuar no próximo plano).", until.TotalSeconds.ToString("0.0"), clip.Duration.TotalSeconds.ToString("0.0")))) return;
+        }
         var fps = asset.FrameRate?.Value ?? 30;
         var sourceSeconds = clip.Speed.SourceDurationOf(clip.Duration).TotalSeconds;
         var frames = Math.Max(1, sourceSeconds * fps);
@@ -218,6 +223,17 @@ public sealed partial class CompositionInspectorViewModel
         var newId = imported.Imported[0].Id;
         UpdateClip(c => c with { MediaAssetId = newId, SourceIn = MediaTime.Zero, Masks = [.. c.Masks.Where(m => m.Id != maskId)] }, "Remover objeto (IA)");
         ObjectUseStatus = Translator.T("Objeto removido. A máscara foi retirada do clipe; Desfazer (Ctrl+Z) volta ao vídeo original.");
+    }
+
+    /// <summary>
+    /// Instante (no clipe) em que termina o acompanhamento da máscara, quando ele para antes do fim do clipe; nulo se a máscara
+    /// não é animada ou cobre o clipe até o fim (com folga de meio segundo).
+    /// </summary>
+    public static MediaTime? TrackedUntil(Mask mask, MediaTime clipDuration)
+    {
+        if (mask.Keys.Count < 2) return null;
+        var last = mask.Keys[^1].Offset;
+        return clipDuration.TotalSeconds - last.TotalSeconds > 0.5 ? last : null;
     }
 
     private static string SafeName(string name) => string.Concat(name.Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch));

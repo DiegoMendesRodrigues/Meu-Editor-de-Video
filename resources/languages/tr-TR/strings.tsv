@@ -4445,10 +4445,8 @@ b8bedcc4	Nesne
 4607ea2d	Klibin tüm karelerinde maske alanını, nesnenin arkasında büyük olasılıkla bulunan arka planla doldurur
 e7b3665e	"{0}" maskesinin alanı, {1} karede, arkasında büyük olasılıkla bulunan arka planla doldurulsun mu?\n\nTahmini süre: {2}. İş bu bilgisayarda, kare kare çalışır ve bitene kadar düzenleyici meşgul kalır (iptal edebilirsiniz). Yeni video klibin videosunun yerini alır; Geri Al özgün videoya döner.
 e4d91bd9	Nesne görevinin ilerlemesi
-476bf1d4	Fotoğraf ve videolardan nesneleri kaldırır: maske alanını, arkasında büyük olasılıkla bulunan arka planla doldurur. Sabit 512 × 512 girdi, işlemcide çalışır.
 203efdb7	Nesne kaldırılıyor…
 5ae3c689	Nesneyi kaldır
-0ceb6e0b	Nesneyi kaldırmak için bu bilgisayarda çalışan LaMa modeli gerekir.
 7415e761	Nesneyi kaldır
 019d81f8	Nesneyi kaldır (Kompozisyon › Maskeler › Nesneyi kullan)
 bbc0b42e	Nesneyi kaldır (YZ)
@@ -4456,3 +4454,9 @@ bbc0b42e	Nesneyi kaldır (YZ)
 b98a7c72	Sonraki planın ilk karesine gider ve akıllı fırçayı açar; nesnenin olduğu yeri zaten işaretler
 20c1fd42	advimman/lama big-lama (ONNX dışa aktarımı Carve/LaMa-ONNX)
 86cc55e5	Kılavuza ve YZ kataloğuna dayanarak, internetsiz yanıt verir.
+7e6d3b8c	Fotoğraflardan ve videolardan nesneleri kaldırır: maske alanını, büyük olasılıkla arkasında bulunan arka planla doldurur. Hızlı olması için yapılmış küçük bir model: ekran kartında (DirectML) ve işlemcide çalışır. Nesneyi kaldır özelliğinde varsayılan olarak kullanılan modeldir.
+e55e6dd9	MI-GAN (nesne kaldır, hızlı)
+b867a13b	Bu maskenin izlenmesi {0} sn'de bitiyor, ancak klip {1} sn'ye kadar sürüyor. Bundan sonra maske sabit kalır ve nesne örtülmeyebilir: videonun geri kalanı olduğu gibi kalır.\n\nYine de doldurulsun mu? Klibin tamamını kapsamak için iptal edin ve Nesneyi izle'yi (veya Sonraki planda devam et'i) kullanın.
+671328f0	Picsart-AI-Research/MI-GAN, 512 × 512 üretici (ONNX dışa aktarımı FreeHugsForRobots/ps-inpaint-migan)
+e035105b	Nesneyi kaldırmak, bu bilgisayarda, tercihen ekran kartında çalışan bir doldurma modeli (MI-GAN) gerektirir.
+487366e7	Fotoğraflardan ve videolardan nesneleri kaldırır: maske alanını, büyük olasılıkla arkasında bulunan arka planla doldurur. Sabit 512 × 512 giriş, yalnızca işlemcide çalışır. MI-GAN'a göre daha yavaş alternatif; ikisi de kuruluysa MI-GAN kullanılır.
