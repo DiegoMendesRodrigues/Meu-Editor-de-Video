@@ -35,6 +35,7 @@ public static class AiEngineServiceCollectionExtensions
         services.AddSingleton<IVideoUpscaleService, VideoUpscaleService>();
         services.AddSingleton<IMediaAnalysisService, MediaAnalysisService>();
         services.AddSingleton<IImageEnhancementService, ImageEnhancementService>();
+        services.AddSingleton<IInteractiveSegmentationService, SmartMaskService>();
         services.AddSingleton<IVoiceActivityService, VoiceActivityService>();
         services.AddSingleton<IVoiceEnhancementService, VoiceEnhancementService>();
         services.AddSingleton<ISpeechRecognitionService, WhisperTranscriber>();

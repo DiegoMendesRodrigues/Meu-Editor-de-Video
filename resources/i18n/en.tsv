@@ -4033,3 +4033,62 @@ b77b604a	Install the voice enhancement model
 f77e9b49	Runs the audio through AI noise reduction (GTCRN), once, onto a new track; the original is muted if the Mute the original audio box is checked, and the real-time effects go to the new audio. Good for wind, traffic and changing noise. Requires the voice enhancement model.
 e1259658	Voice and ambience separated onto new tracks; the original is still audible.
 f4c321d0	Noise-free audio (AI) on a new track; the original is still audible.
+b75dd9bb	+ Smart brush
+aea17ec1	Accept
+b3dc72f2	Accept the smart brush selection
+253daf06	Add mask (smart brush)
+9b958598	Add a mask with the smart brush
+258c3ab5	Cancel the smart brush
+6fa13be0	Keep brushing to include or exclude parts; then click Accept.
+527e5f73	Undo the last brush point
+e0dd5068	Undo point
+75d4113b	Install the smart selection model
+d8482d7f	Install the smart selection model ({0})
+d223d6d2	Mask that follows the object in the video (coming soon)
+39a6c91d	No object found at that point. Try another spot on the object.
+b110dfa2	Could not calculate the selection.
+83ff4e35	Could not install the model: {0}
+43d1c64e	Could not read the clip's frame.
+3d8a1c68	Could not prepare the frame: {0}
+7ab81f21	The smart selection model is not installed.
+a504b6e0	The smart brush selects any object with one stroke. It needs an AI model, which is not installed yet.
+da60e537	Object {0}
+a1ff441b	Brush over the object. Click includes; Alt+click or right-click excludes.
+6018c906	Brush over an object on the monitor: the AI draws its mask. Alt+click or right-click excludes; Enter accepts; Esc cancels.
+b6900d37	Smart brush
+43d8f1d4	Smart brush: the mask of any object with a few clicks
+f39cfb6e	Preparing the frame
+c1306813	Preparing the frame…
+b0e35628	Model installation progress
+c1e462d2	SAM 2.1 Tiny (smart object selection)
+38167e30	Selects any object with one brush stroke and creates the mask; in the next steps, follows the object in the video.
+4cec1374	Smart object selection (brush and mask)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — ONNX export with video modules: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Tracking the object…
+6af9f635	Track the object in the video
+91d8c0c4	Track object
+d72f183e	Track object ({0} shape keys)
+dce1c981	Cancel tracking
+ee26bc02	Whole clip, from the cursor
+64a57bf5	From the cursor to the end of the clip
+91d6b175	From the cursor to the start of the clip
+76b1a8f1	Balanced (1 in every 2 frames)
+1bbd1bea	This clip is frozen on one frame: there is no motion to track.
+5ca636cc	Tracking mode
+1a146bc9	There are no frames to track in that direction. Move the cursor or choose another direction.
+d3145d71	The mask outline is too small to track.
+9d866b1e	The cursor is on the last frame: choose another direction or move the cursor.
+62eae887	The model processes only some frames and the shape is interpolated between them: faster, but less precise with abrupt movement.
+ce732105	Object tracked in {0} frames. To correct it, adjust the shape on a frame and track again.
+4bf1a67a	Object tracked in {0} frames; in {1} it was not found and the shape was kept. Adjust it and track again from there.
+e9e12afe	Precise (every frame)
+a5fdca0d	Tracking progress
+243314f6	Fast (1 in every 4 frames)
+a8b8dd40	Follows this mask's shape, starting at the cursor frame, and creates shape keys. To correct it, adjust the shape on a frame and track again from there.
+d717bda4	Direction
+982b89b1	Tracking direction
+044d5e3c	Invalid SAM 2 constants.json.
+d3ca0fa4	It will process {0} of {1} frames, starting at the cursor frame. Estimated time: {2}.
+a9c61daf	On a graphics card it is about 10 times faster (Settings › AI device).
+e39511ee	Tracking stopped at the scene cut (frame {0}); the mask was not changed from there on.
+e8770e7d	The next frame is already another shot (scene cut): there is nothing to track in that direction.

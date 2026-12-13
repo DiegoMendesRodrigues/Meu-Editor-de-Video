@@ -8,6 +8,8 @@ using CommunityToolkit.Mvvm.Input;
 using MeuEditorDeVideo.Presentation.Services;
 using MeuEditorDeVideo.Presentation.ViewModels.Timeline;
 using MeuEditorDeVideo.Application.Projects;
+using MeuEditorDeVideo.AIEngine.Models;
+using MeuEditorDeVideo.Core.AI;
 using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Domain.Editing;
 using MeuEditorDeVideo.Domain.Model;
@@ -47,13 +49,21 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
     private readonly IVideoFrameSourceFactory _frames;
     private readonly IDialogService _dialogs;
     private readonly ILogger<CompositionInspectorViewModel> _logger;
+    private readonly IInteractiveSegmentationService _smart;
+    private readonly CatalogModelInstaller _installer;
+    private readonly IModelRegistry _models;
     private bool _updating;
     private CancellationTokenSource? _analysis;
 
     public CompositionInspectorViewModel(TimelineViewModel timeline, IProjectService projects, IVideoFrameSourceFactory frames,
-        IDialogService dialogs, ILogger<CompositionInspectorViewModel> logger)
+        IDialogService dialogs, ILogger<CompositionInspectorViewModel> logger, IInteractiveSegmentationService smart,
+        CatalogModelInstaller installer, IModelRegistry models)
     {
         Timeline = timeline;
+        _smart = smart;
+        _installer = installer;
+        _models = models;
+        _models.Changed += OnModelsChanged;
         _projects = projects;
         _frames = frames;
         _dialogs = dialogs;
@@ -86,6 +96,8 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
 
         Timeline.Invalidated += OnTimelineInvalidated;
         Timeline.PropertyChanged += OnTimelinePropertyChanged;
+        InitSmartTrack();
+        RefreshSmartModel();
         Refresh();
     }
 
@@ -156,7 +168,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
     [ObservableProperty] public partial bool EditOnMonitor { get; set; } = true;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(TrackCommand), nameof(StabilizeCommand), nameof(CancelAnalysisCommand))]
+    [NotifyCanExecuteChangedFor(nameof(TrackCommand), nameof(StabilizeCommand), nameof(CancelAnalysisCommand), nameof(SmartTrackCommand))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty] public partial double Progress { get; set; }
@@ -186,7 +198,11 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
 
     private void OnTimelinePropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(TimelineViewModel.Playhead)) Refresh();
+        if (e.PropertyName == nameof(TimelineViewModel.Playhead))
+        {
+            if (SmartBrushActive) EndSmartBrush(); // o quadro preparado deixa de valer quando o cursor se move
+            Refresh();
+        }
     }
 
     private (Track Track, Clip Clip)? Current()
@@ -217,10 +233,14 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
 
     private static Clip WithShape(Clip c, Func<ShapeStyle, ShapeStyle> change) => c.Shape is { } s ? c with { Shape = change(s) } : c;
 
+    private void OnModelsChanged(object? sender, EventArgs e) => UiThread.Dispatcher.Post(RefreshSmartModel);
+
     private void Refresh()
     {
         var current = Current();
         HasClip = current is not null;
+        if (SmartBrushActive && (current is null || current.Value.Clip.Id != _smartClipId)) EndSmartBrush(); // outra seleção: o quadro preparado não vale
+        CanSmartBrush = current is { } sb && AssetOf(sb.Clip) is { Kind: MediaKind.Video or MediaKind.Image };
         if (current is not { } cur)
         {
             Masks.Clear();
@@ -295,6 +315,8 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
         {
             _updating = false;
         }
+        UpdateSmartTrackVisible();
+        if (!IsBusy) UpdateSmartTrackPlan();
         UpdateOverlay(cur.Track, clip);
     }
 
@@ -751,6 +773,9 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
     public void Dispose()
     {
         _analysis?.Cancel();
+        _smartOpen?.Cancel();
+        _smartSession?.Dispose();
+        _models.Changed -= OnModelsChanged;
         Timeline.Invalidated -= OnTimelineInvalidated;
         Timeline.PropertyChanged -= OnTimelinePropertyChanged;
     }

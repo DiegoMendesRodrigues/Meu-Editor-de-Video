@@ -4047,3 +4047,62 @@ b77b604a	Modell zur Stimmverbesserung installieren
 f77e9b49	Schickt das Audio einmal durch die KI-Rauschminderung (GTCRN) auf eine neue Spur; das Original wird stummgeschaltet, wenn das Kontrollkästchen Originalton stummschalten aktiviert ist, und die Echtzeiteffekte gehen auf das neue Audio. Geeignet für Wind, Verkehr und wechselndes Rauschen. Erfordert das Modell zur Stimmverbesserung.
 e1259658	Stimme und Umgebung auf neue Spuren getrennt; das Original bleibt hörbar.
 f4c321d0	Rauschfreies Audio (KI) auf einer neuen Spur; das Original bleibt hörbar.
+b75dd9bb	+ Intelligenter Pinsel
+aea17ec1	Übernehmen
+b3dc72f2	Auswahl des intelligenten Pinsels übernehmen
+253daf06	Maske hinzufügen (intelligenter Pinsel)
+9b958598	Maske mit dem intelligenten Pinsel hinzufügen
+258c3ab5	Intelligenten Pinsel abbrechen
+6fa13be0	Malen Sie weiter, um Teile ein- oder auszuschließen; klicken Sie dann auf Übernehmen.
+527e5f73	Letzten Pinselpunkt rückgängig machen
+e0dd5068	Punkt rückgängig
+75d4113b	Modell für die intelligente Auswahl installieren
+d8482d7f	Modell für die intelligente Auswahl installieren ({0})
+d223d6d2	Maske, die dem Objekt im Video folgt (demnächst)
+39a6c91d	An dieser Stelle wurde kein Objekt gefunden. Versuchen Sie eine andere Stelle des Objekts.
+b110dfa2	Die Auswahl konnte nicht berechnet werden.
+83ff4e35	Das Modell konnte nicht installiert werden: {0}
+43d1c64e	Das Bild des Clips konnte nicht gelesen werden.
+3d8a1c68	Das Bild konnte nicht vorbereitet werden: {0}
+7ab81f21	Das Modell für die intelligente Auswahl ist nicht installiert.
+a504b6e0	Der intelligente Pinsel wählt jedes Objekt mit einem Pinselstrich aus. Er benötigt ein KI-Modell, das noch nicht installiert ist.
+da60e537	Objekt {0}
+a1ff441b	Streichen Sie mit dem Pinsel über das Objekt. Klick schließt ein; Alt+Klick oder Rechtsklick schließt aus.
+6018c906	Streichen Sie im Monitor mit dem Pinsel über ein Objekt: Die KI zeichnet dessen Maske. Alt+Klick oder Rechtsklick schließt aus; Eingabe übernimmt; Esc bricht ab.
+b6900d37	Intelligenter Pinsel
+43d8f1d4	Intelligenter Pinsel: die Maske jedes Objekts mit wenigen Klicks
+f39cfb6e	Bild wird vorbereitet
+c1306813	Bild wird vorbereitet…
+b0e35628	Fortschritt der Modellinstallation
+c1e462d2	SAM 2.1 Tiny (intelligente Objektauswahl)
+38167e30	Wählt jedes Objekt mit einem Pinselstrich aus und erstellt die Maske; in den nächsten Schritten folgt es dem Objekt im Video.
+4cec1374	Intelligente Objektauswahl (Pinsel und Maske)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — ONNX-Export mit Videomodulen: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Objekt wird verfolgt…
+6af9f635	Objekt im Video verfolgen
+91d8c0c4	Objekt verfolgen
+d72f183e	Objekt verfolgen ({0} Formschlüssel)
+dce1c981	Verfolgung abbrechen
+ee26bc02	Ganzer Clip, ab dem Cursor
+64a57bf5	Vom Cursor bis zum Clipende
+91d6b175	Vom Cursor bis zum Clipanfang
+76b1a8f1	Ausgewogen (jedes 2. Bild)
+1bbd1bea	Dieser Clip ist auf einem Bild eingefroren: Es gibt keine Bewegung zu verfolgen.
+5ca636cc	Verfolgungsmodus
+1a146bc9	In dieser Richtung gibt es keine Bilder zu verfolgen. Bewegen Sie den Cursor oder wählen Sie eine andere Richtung.
+d3145d71	Die Maskenkontur ist zu klein zum Verfolgen.
+9d866b1e	Der Cursor steht auf dem letzten Bild: Wählen Sie eine andere Richtung oder bewegen Sie den Cursor.
+62eae887	Das Modell verarbeitet nur einige Bilder, und die Form wird dazwischen interpoliert: schneller, aber bei abrupten Bewegungen weniger genau.
+ce732105	Objekt in {0} Bildern verfolgt. Zum Korrigieren die Form in einem Bild anpassen und erneut verfolgen.
+4bf1a67a	Objekt in {0} Bildern verfolgt; in {1} wurde es nicht gefunden und die Form beibehalten. Passen Sie sie an und verfolgen Sie von dort erneut.
+e9e12afe	Genau (jedes Bild)
+a5fdca0d	Fortschritt der Verfolgung
+243314f6	Schnell (jedes 4. Bild)
+a8b8dd40	Folgt der Form dieser Maske ab dem Bild am Cursor und erstellt Formschlüssel. Zum Korrigieren die Form in einem Bild anpassen und von dort erneut verfolgen.
+d717bda4	Richtung
+982b89b1	Richtung der Verfolgung
+044d5e3c	Ungültige constants.json von SAM 2.
+d3ca0fa4	Es werden {0} von {1} Bildern verarbeitet, ab dem Bild am Cursor. Geschätzte Zeit: {2}.
+a9c61daf	Mit Grafikkarte ist es etwa 10-mal schneller (Einstellungen › KI-Gerät).
+e39511ee	Die Verfolgung stoppte am Szenenschnitt (Bild {0}); ab dort wurde die Maske nicht verändert.
+e8770e7d	Das nächste Bild gehört schon zu einer anderen Einstellung (Szenenschnitt): In dieser Richtung gibt es nichts zu verfolgen.

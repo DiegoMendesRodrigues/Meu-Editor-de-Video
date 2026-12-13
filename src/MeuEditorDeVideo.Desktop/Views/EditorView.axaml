@@ -804,7 +804,8 @@
                         </StackPanel>
                     </Grid>
 
-                    <Border x:Name="Monitor" Grid.Row="1" Background="{DynamicResource Med.MonitorBackground}" CornerRadius="4" ClipToBounds="True"
+                    <Grid Grid.Row="1" RowDefinitions="*,Auto">
+                    <Border x:Name="Monitor" Grid.Row="0" Background="{DynamicResource Med.MonitorBackground}" CornerRadius="4" ClipToBounds="True"
                             DoubleTapped="Monitor_DoubleTapped">
                         <Grid>
                             <!-- Nível de zoom (Visualizar): em "Ajuste" o conteúdo ocupa o monitor; nos percentuais tem tamanho fixo e rola -->
@@ -841,6 +842,7 @@
                                                       VideoHeight="{Binding Timeline.Project.Settings.Height, FallbackValue=1080}" />
                                 </Grid>
                             </ScrollViewer>
+
                             <TextBlock Text="{StaticResource Editor.Monitor.PreVisualizacao}" FontSize="18" Classes="med-muted"
                                        HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"
                                        IsVisible="{Binding !Preview.HasContent}" />
@@ -851,6 +853,28 @@
                                        IsVisible="{Binding Preview.AutoNotice, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                         </Grid>
                     </Border>
+
+                    <!-- Pincel inteligente: barra fora do vídeo (sob o monitor), para não cobrir a imagem que recebe as pinceladas -->
+                        <Border Grid.Row="1" IsVisible="{Binding CompositionInspector.SmartBrushActive}" HorizontalAlignment="Stretch" Margin="0,6,0,0"
+                                Padding="10,6" CornerRadius="6" Background="#E6202428" BorderBrush="#4D2ECC71" BorderThickness="1">
+                            <StackPanel Spacing="6">
+                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                    <ProgressBar IsIndeterminate="True" Width="40" Height="6" VerticalAlignment="Center"
+                                                 IsVisible="{Binding CompositionInspector.SmartBrushBusy}" AutomationProperties.Name="Preparando o quadro" />
+                                    <TextBlock Text="{Binding CompositionInspector.SmartBrushStatus}" Foreground="White" TextWrapping="Wrap" TextAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                    <Button Content="Desfazer ponto" Command="{Binding CompositionInspector.UndoSmartPointCommand}" Classes="ins-small" Background="#33FFFFFF" Foreground="White"
+                                            AutomationProperties.Name="Desfazer o último ponto do pincel" />
+                                    <Button Content="Aceitar" Command="{Binding CompositionInspector.AcceptSmartBrushCommand}" Classes="med-accent"
+                                            AutomationProperties.Name="Aceitar a seleção do pincel inteligente" />
+                                    <Button Content="Cancelar" Command="{Binding CompositionInspector.CancelSmartBrushCommand}" Classes="ins-small" Background="#33FFFFFF" Foreground="White"
+                                            AutomationProperties.Name="Cancelar o pincel inteligente" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
 
                     <!-- Barra de posição: arrastar move o cursor da linha do tempo -->
                     <Grid Grid.Row="2" Margin="0,6,0,0" ColumnDefinitions="*,Auto">

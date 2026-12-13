@@ -32,6 +32,10 @@ public sealed class OnnxSessionFactory(ISettingsService? settings = null, ILogge
     public OnnxModelSession Create(InstalledModel model) =>
         Create(model.ModelPath, model.Manifest.Id, model.Manifest.Gpu && Effective == AiDevice.Gpu);
 
+    /// <summary>Abre outro arquivo .onnx da pasta do modelo (modelos de vários grafos, como o SAM 2).</summary>
+    public OnnxModelSession Create(InstalledModel model, string fileName) =>
+        Create(Path.Combine(model.Directory, fileName), model.Manifest.Id + "/" + Path.GetFileNameWithoutExtension(fileName), model.Manifest.Gpu && Effective == AiDevice.Gpu);
+
     /// <summary>Abre um arquivo .onnx diretamente na CPU (testes e ferramentas).</summary>
     public static OnnxModelSession CreateCpu(string path)
     {

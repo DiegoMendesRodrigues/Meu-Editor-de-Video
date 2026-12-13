@@ -51,7 +51,7 @@ public sealed class ModelCatalogTests : IDisposable
     public void Catalogo_do_repositorio_e_valido_e_tem_licencas()
     {
         var catalog = ModelCatalog.Load(RepoCatalog());
-        Assert.Equal(["whisper-large-v3-turbo", "gtcrn-voz", "silero-vad", "transnetv2", "swin2sr-x2", "realesr-general-x4v3", "realesrgan-x4plus", "apisr-grl-x4", "facemesh-v2", "phi4-mini", "phi4-mini-cpu"], catalog.Entries.Select(e => e.Id));
+        Assert.Equal(["whisper-large-v3-turbo", "gtcrn-voz", "silero-vad", "transnetv2", "swin2sr-x2", "realesr-general-x4v3", "realesrgan-x4plus", "apisr-grl-x4", "sam2-tiny", "facemesh-v2", "phi4-mini", "phi4-mini-cpu"], catalog.Entries.Select(e => e.Id));
         Assert.All(catalog.Entries, e =>
         {
             Assert.True(File.Exists(catalog.LicensePath(e)), e.LicenseFile);
@@ -61,6 +61,15 @@ public sealed class ModelCatalogTests : IDisposable
             Assert.DoesNotContain("/master/", e.Url.AbsolutePath);
         });
         Assert.Equal(["silero-vad"], catalog.Find("whisper-large-v3-turbo")!.DependsOn);
+
+        // Seleção inteligente de objetos: SAM 2.1 Tiny em cinco arquivos, todos na mesma revisão fixada da exportação ONNX.
+        var sam = catalog.Find("sam2-tiny")!;
+        Assert.Equal(ModelCapability.InteractiveSegmentation, sam.Capability);
+        Assert.Equal("vision_encoder.onnx", sam.File);
+        Assert.Equal(["mask_decoder.onnx", "memory_attention.onnx", "memory_encoder.onnx", "pointer_tpos.onnx", "constants.json"], sam.ExtraFiles.Select(f => f.File));
+        Assert.All(sam.ExtraFiles, f => Assert.Equal(sam.Url.Segments[4], f.Url.Segments[4]));
+        Assert.InRange(sam.TotalBytes, 185_000_000L, 200_000_000L);
+        Assert.Equal("Apache-2.0", sam.License);
 
         // Assistente virtual: Phi-4-mini em vários arquivos, todos no mesmo commit da origem oficial.
         var phi = catalog.Find("phi4-mini")!;

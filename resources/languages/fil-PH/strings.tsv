@@ -4354,3 +4354,62 @@ b77b604a	I-install ang modelo ng pagpapahusay ng boses
 f77e9b49	Ipinapasa ang audio sa AI na pagbabawas ng ingay (GTCRN), isang beses, sa bagong track; mamu-mute ang orihinal kung may check ang kahon na I-mute ang orihinal na audio, at mapupunta ang mga real-time na epekto sa bagong audio. Angkop para sa hangin, trapiko at nagbabagong ingay. Kailangan ang modelo ng pagpapahusay ng boses.
 e1259658	Naghiwalay ang boses at paligid sa mga bagong track; maririnig pa rin ang orihinal.
 f4c321d0	Audio na walang ingay (AI) sa bagong track; maririnig pa rin ang orihinal.
+b75dd9bb	+ Matalinong brush
+aea17ec1	Tanggapin
+b3dc72f2	Tanggapin ang pagpili ng matalinong brush
+253daf06	Magdagdag ng mask (matalinong brush)
+9b958598	Magdagdag ng mask gamit ang matalinong brush
+258c3ab5	Kanselahin ang matalinong brush
+6fa13be0	Ipagpatuloy ang pag-brush para magsama o magtanggal ng mga bahagi; pagkatapos, i-click ang Tanggapin.
+527e5f73	I-undo ang huling punto ng brush
+e0dd5068	I-undo ang punto
+75d4113b	I-install ang modelo ng matalinong pagpili
+d8482d7f	I-install ang modelo ng matalinong pagpili ({0})
+d223d6d2	Mask na sumusunod sa bagay sa video (malapit na)
+39a6c91d	Walang nakitang bagay sa puntong iyon. Subukan ang ibang bahagi ng bagay.
+b110dfa2	Hindi makalkula ang pagpili.
+83ff4e35	Hindi ma-install ang modelo: {0}
+43d1c64e	Hindi mabasa ang frame ng clip.
+3d8a1c68	Hindi maihanda ang frame: {0}
+7ab81f21	Hindi naka-install ang modelo ng matalinong pagpili.
+a504b6e0	Pinipili ng matalinong brush ang anumang bagay sa isang hagod. Kailangan nito ng AI model, na hindi pa naka-install.
+da60e537	Bagay {0}
+a1ff441b	I-brush sa ibabaw ng bagay. Ang click ay nagsasama; ang Alt+click o right-click ay nagtatanggal.
+6018c906	I-brush sa ibabaw ng isang bagay sa monitor: iguguhit ng AI ang mask nito. Ang Alt+click o right-click ay nagtatanggal; Enter ay tatanggap; Esc ay magkakansela.
+b6900d37	Matalinong brush
+43d8f1d4	Matalinong brush: ang mask ng anumang bagay sa ilang click
+f39cfb6e	Inihahanda ang frame
+c1306813	Inihahanda ang frame…
+b0e35628	Progreso ng pag-install ng modelo
+c1e462d2	SAM 2.1 Tiny (matalinong pagpili ng bagay)
+38167e30	Pinipili ang anumang bagay sa isang hagod ng brush at ginagawa ang mask; sa mga susunod na hakbang, sinusundan ang bagay sa video.
+4cec1374	Matalinong pagpili ng bagay (brush at mask)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — ONNX export na may mga module ng video: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Sinusundan ang bagay…
+6af9f635	Sundan ang bagay sa video
+91d8c0c4	Sundan ang bagay
+d72f183e	Sundan ang bagay ({0} shape key)
+dce1c981	Kanselahin ang pagsunod
+ee26bc02	Buong clip, mula sa cursor
+64a57bf5	Mula sa cursor hanggang sa dulo ng clip
+91d6b175	Mula sa cursor hanggang sa simula ng clip
+76b1a8f1	Balanse (1 sa bawat 2 frame)
+1bbd1bea	Naka-freeze ang clip na ito sa isang frame: walang galaw na masusundan.
+5ca636cc	Mode ng pagsunod
+1a146bc9	Walang mga frame na masusundan sa direksyong iyon. Igalaw ang cursor o pumili ng ibang direksyon.
+d3145d71	Masyadong maliit ang balangkas ng mask para masundan.
+9d866b1e	Nasa huling frame ang cursor: pumili ng ibang direksyon o igalaw ang cursor.
+62eae887	Ilang frame lang ang pinoproseso ng modelo at iniinterpolate ang hugis sa pagitan ng mga ito: mas mabilis, pero mas hindi eksakto sa biglaang galaw.
+ce732105	Nasundan ang bagay sa {0} frame. Para itama, i-adjust ang hugis sa isang frame at sundan muli.
+4bf1a67a	Nasundan ang bagay sa {0} frame; sa {1} ay hindi ito nakita at pinanatili ang hugis. I-adjust ito at sundan muli mula roon.
+e9e12afe	Eksakto (bawat frame)
+a5fdca0d	Progreso ng pagsunod
+243314f6	Mabilis (1 sa bawat 4 na frame)
+a8b8dd40	Sinusundan ang hugis ng mask na ito, simula sa frame ng cursor, at gumagawa ng mga shape key. Para itama, i-adjust ang hugis sa isang frame at sundan muli mula roon.
+d717bda4	Direksyon
+982b89b1	Direksyon ng pagsunod
+044d5e3c	Di-wastong constants.json ng SAM 2.
+d3ca0fa4	Magpoproseso ng {0} sa {1} frame, simula sa frame ng cursor. Tinatayang oras: {2}.
+a9c61daf	Sa graphics card, mga 10 beses itong mas mabilis (Mga Setting › Device ng AI).
+e39511ee	Huminto ang pagsunod sa scene cut (frame {0}); mula roon ay hindi binago ang mask.
+e8770e7d	Ibang shot na ang susunod na frame (scene cut): walang masusundan sa direksyong iyon.

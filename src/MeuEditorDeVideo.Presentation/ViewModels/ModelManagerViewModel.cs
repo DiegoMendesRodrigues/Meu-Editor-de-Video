@@ -143,6 +143,7 @@ public sealed partial class ModelManagerViewModel : ObservableObject, IDisposabl
         ModelCapability.FaceLandmarks => "Pontos do rosto (retoque de beleza e maquiagem)",
         ModelCapability.HelpAssistant => "Modelo de linguagem (assistente virtual)",
         ModelCapability.VideoUpscaling => "Ampliação de vídeo (super-resolução)",
+        ModelCapability.InteractiveSegmentation => "Seleção inteligente de objetos (pincel e máscara)",
         _ => c.ToString(),
     };
 

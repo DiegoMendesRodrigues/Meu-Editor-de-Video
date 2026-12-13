@@ -204,6 +204,63 @@
     "sizeBytes": 6488522
   },
   {
+    "file": "vision_encoder.onnx",
+    "id": "sam2-tiny",
+    "name": "SAM 2.1 Tiny (seleção inteligente de objetos)",
+    "version": "2.1",
+    "source": "facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — exportação ONNX com módulos de vídeo: square-zero-labs/sam2.1-tiny-video-onnx",
+    "capability": "InteractiveSegmentation",
+    "purpose": "Seleciona qualquer objeto com uma pincelada e cria a máscara; nas próximas etapas, acompanha o objeto no vídeo.",
+    "features": [
+      "Pincel inteligente: máscara de qualquer objeto com poucos cliques",
+      "Máscara que acompanha o objeto no vídeo (em breve)"
+    ],
+    "license": "Apache-2.0",
+    "licenseFile": "sam2.txt",
+    "memoryMb": 2500,
+    "gpu": true,
+    "parameters": {
+      "entrada": "1024 × 1024",
+      "grafos": "codificador, decodificador, atenção de memória, codificador de memória"
+    },
+    "dependsOn": [],
+    "url": "https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx/resolve/3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce/onnx/vision_encoder.onnx",
+    "sha256": "aa7a8542942f042e235a993a1ab0ccf5f049918500577802a7f10ec1b39bb873",
+    "sizeBytes": 134335567,
+    "extraFiles": [
+      {
+        "file": "mask_decoder.onnx",
+        "url": "https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx/resolve/3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce/onnx/mask_decoder.onnx",
+        "sha256": "0461896de3db00936fe1643506f129d71cb6d5d2ae15754811756b7ea1b070c6",
+        "sizeBytes": 17794355
+      },
+      {
+        "file": "memory_attention.onnx",
+        "url": "https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx/resolve/3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce/onnx/memory_attention.onnx",
+        "sha256": "791e648ce8f5ef91ad00ba06e83066ff261ae5a645f0b042b4f46a89fd054baf",
+        "sizeBytes": 32259165
+      },
+      {
+        "file": "memory_encoder.onnx",
+        "url": "https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx/resolve/3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce/onnx/memory_encoder.onnx",
+        "sha256": "580d246c109de88838f600ba7c1c0d03d1fe267f7641b06f8c88c5f0dc5834cd",
+        "sizeBytes": 5616496
+      },
+      {
+        "file": "pointer_tpos.onnx",
+        "url": "https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx/resolve/3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce/onnx/pointer_tpos.onnx",
+        "sha256": "7e71df1d75dba09bc18dd4ae745c2a2cceebdd14d84eadea2fe65d0205f101fc",
+        "sizeBytes": 67289
+      },
+      {
+        "file": "constants.json",
+        "url": "https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx/resolve/3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce/constants.json",
+        "sha256": "172edc70e892aab0aef6caedf97b8e4091fbf6c5d26dac5fd9ea69d093d927d3",
+        "sizeBytes": 9922
+      }
+    ]
+  },
+  {
     "file": "face_landmarks.onnx",
     "id": "facemesh-v2",
     "name": "Face Mesh V2 (pontos do rosto)",

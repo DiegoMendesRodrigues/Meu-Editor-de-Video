@@ -4354,3 +4354,62 @@ b77b604a	Pasang model peningkatan suara
 f77e9b49	Menjalankan audio melalui pengurangan derau AI (GTCRN), sekali, ke trek baru; aslinya dibisukan jika kotak Bisukan audio asli dicentang, dan efek waktu nyata diterapkan ke audio baru. Cocok untuk angin, lalu lintas, dan derau yang berubah. Memerlukan model peningkatan suara.
 e1259658	Suara dan suasana dipisahkan ke trek baru; aslinya tetap terdengar.
 f4c321d0	Audio bebas derau (AI) di trek baru; aslinya tetap terdengar.
+b75dd9bb	+ Kuas pintar
+aea17ec1	Terima
+b3dc72f2	Terima pilihan kuas pintar
+253daf06	Tambah masker (kuas pintar)
+9b958598	Tambah masker dengan kuas pintar
+258c3ab5	Batalkan kuas pintar
+6fa13be0	Teruskan menyapu untuk menyertakan atau mengecualikan bagian; lalu klik Terima.
+527e5f73	Urungkan titik kuas terakhir
+e0dd5068	Urungkan titik
+75d4113b	Pasang model pemilihan pintar
+d8482d7f	Pasang model pemilihan pintar ({0})
+d223d6d2	Masker yang mengikuti objek di video (segera hadir)
+39a6c91d	Tidak ada objek di titik itu. Coba bagian lain dari objek.
+b110dfa2	Pilihan tidak dapat dihitung.
+83ff4e35	Model tidak dapat dipasang: {0}
+43d1c64e	Bingkai klip tidak dapat dibaca.
+3d8a1c68	Bingkai tidak dapat disiapkan: {0}
+7ab81f21	Model pemilihan pintar belum dipasang.
+a504b6e0	Kuas pintar memilih objek apa pun dengan satu sapuan. Ini memerlukan model AI, yang belum dipasang.
+da60e537	Objek {0}
+a1ff441b	Sapukan kuas pada objek. Klik menyertakan; Alt+klik atau klik kanan mengecualikan.
+6018c906	Sapukan kuas pada objek di monitor: AI menggambar maskernya. Alt+klik atau klik kanan mengecualikan; Enter menerima; Esc membatalkan.
+b6900d37	Kuas pintar
+43d8f1d4	Kuas pintar: masker objek apa pun dengan beberapa klik
+f39cfb6e	Menyiapkan bingkai
+c1306813	Menyiapkan bingkai…
+b0e35628	Progres pemasangan model
+c1e462d2	SAM 2.1 Tiny (pemilihan objek pintar)
+38167e30	Memilih objek apa pun dengan satu sapuan kuas dan membuat maskernya; pada tahap berikutnya, mengikuti objek di video.
+4cec1374	Pemilihan objek pintar (kuas dan masker)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — ekspor ONNX dengan modul video: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Mengikuti objek…
+6af9f635	Ikuti objek di video
+91d8c0c4	Ikuti objek
+d72f183e	Ikuti objek ({0} kunci bentuk)
+dce1c981	Batalkan pelacakan
+ee26bc02	Seluruh klip, dari kursor
+64a57bf5	Dari kursor sampai akhir klip
+91d6b175	Dari kursor sampai awal klip
+76b1a8f1	Seimbang (1 dari setiap 2 bingkai)
+1bbd1bea	Klip ini dibekukan pada satu bingkai: tidak ada gerakan untuk diikuti.
+5ca636cc	Mode pelacakan
+1a146bc9	Tidak ada bingkai untuk diikuti ke arah itu. Geser kursor atau pilih arah lain.
+d3145d71	Kontur masker terlalu kecil untuk diikuti.
+9d866b1e	Kursor ada di bingkai terakhir: pilih arah lain atau geser kursor.
+62eae887	Model hanya memproses sebagian bingkai dan bentuknya diinterpolasi di antaranya: lebih cepat, tetapi kurang tepat pada gerakan mendadak.
+ce732105	Objek diikuti di {0} bingkai. Untuk memperbaiki, atur bentuk di satu bingkai dan ikuti lagi.
+4bf1a67a	Objek diikuti di {0} bingkai; di {1} objek tidak ditemukan dan bentuk dipertahankan. Atur lalu ikuti lagi dari sana.
+e9e12afe	Tepat (semua bingkai)
+a5fdca0d	Progres pelacakan
+243314f6	Cepat (1 dari setiap 4 bingkai)
+a8b8dd40	Mengikuti bentuk masker ini, mulai dari bingkai kursor, dan membuat kunci bentuk. Untuk memperbaiki, atur bentuk di satu bingkai dan ikuti lagi dari sana.
+d717bda4	Arah
+982b89b1	Arah pelacakan
+044d5e3c	constants.json SAM 2 tidak valid.
+d3ca0fa4	Akan memproses {0} dari {1} bingkai, mulai dari bingkai kursor. Perkiraan waktu: {2}.
+a9c61daf	Dengan kartu grafis sekitar 10 kali lebih cepat (Pengaturan › Perangkat AI).
+e39511ee	Pelacakan berhenti pada pemotongan adegan (bingkai {0}); sejak itu masker tidak diubah.
+e8770e7d	Bingkai berikutnya sudah berasal dari adegan lain (pemotongan adegan): tidak ada yang bisa diikuti ke arah itu.

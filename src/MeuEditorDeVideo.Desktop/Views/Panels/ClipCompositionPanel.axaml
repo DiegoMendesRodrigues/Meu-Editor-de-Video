@@ -49,6 +49,20 @@
                 <!-- Máscaras -->
                 <Border Classes="ins-secao"><TextBlock Text="Máscaras" Classes="ins-section" /></Border>
                 <StackPanel IsVisible="{Binding CanMask}">
+                    <!-- Pincel inteligente (SAM 2): passe o pincel sobre um objeto no monitor e a máscara aparece -->
+                    <Button Content="+ Pincel inteligente" Classes="ins-small" Command="{Binding StartSmartBrushCommand}" HorizontalAlignment="Stretch"
+                            IsVisible="{Binding SmartBrushAvailable}" Margin="0,0,0,4" AutomationProperties.Name="Adicionar máscara com o pincel inteligente"
+                            ToolTip.Tip="Passe o pincel sobre um objeto no monitor: a IA desenha a máscara dele. Alt+clique ou botão direito exclui; Enter aceita; Esc cancela." />
+                    <StackPanel IsVisible="{Binding SmartBrushNeedsInstall}" Margin="0,0,0,6">
+                        <TextBlock Classes="ins-label" TextWrapping="Wrap"
+                                   Text="O pincel inteligente seleciona qualquer objeto com uma pincelada. Ele precisa de um modelo de IA, que ainda não está instalado." />
+                        <Button Content="{Binding SmartBrushInstallText}" Command="{Binding InstallSmartModelCommand}" Classes="ins-small" HorizontalAlignment="Stretch"
+                                Margin="0,4,0,0" AutomationProperties.Name="Instalar o modelo de seleção inteligente"
+                                ToolTip.Tip="Baixa o modelo de uma origem oficial fixa e confere a assinatura SHA-256; nenhum dado seu é enviado." />
+                        <ProgressBar Minimum="0" Maximum="100" Value="{Binding SmartInstallProgress}" IsVisible="{Binding IsInstallingSmartModel}"
+                                     Height="8" Margin="0,4,0,0" AutomationProperties.Name="Progresso da instalação do modelo" />
+                    </StackPanel>
+                    <TextBlock Classes="ins-label" TextWrapping="Wrap" Text="{Binding SmartBrushStatus}" IsVisible="{Binding SmartBrushActive}" Margin="0,0,0,4" />
                     <WrapPanel>
                         <Button Content="+ Retângulo" Classes="ins-small" Command="{Binding AddMaskCommand}" CommandParameter="Rectangle"
                                 AutomationProperties.Name="Adicionar máscara retangular" />
@@ -101,6 +115,27 @@
                                       IsVisible="{Binding MaskIsPath}" />
                         </WrapPanel>
                         <ItemsControl ItemsSource="{Binding MaskValues}" />
+                        <!-- Acompanhar o objeto no vídeo (SAM 2): a forma desta máscara no quadro do cursor é seguida pelos outros quadros -->
+                        <StackPanel IsVisible="{Binding SmartTrackVisible}" Margin="0,8,0,0">
+                            <TextBlock Text="Acompanhar o objeto no vídeo" Classes="ins-label" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <Grid ColumnDefinitions="92,*" RowDefinitions="Auto,Auto" Margin="0,0,0,4">
+                                <TextBlock Text="Sentido" Classes="ins-label" />
+                                <ComboBox Grid.Column="1" ItemsSource="{Binding SmartTrackDirections}" SelectedItem="{Binding SelectedSmartTrackDirection}"
+                                          HorizontalAlignment="Stretch" Margin="0,0,0,4" AutomationProperties.Name="Sentido do acompanhamento" />
+                                <TextBlock Grid.Row="1" Text="Modo" Classes="ins-label" />
+                                <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SmartTrackModes}" SelectedItem="{Binding SelectedSmartTrackMode}"
+                                          HorizontalAlignment="Stretch" AutomationProperties.Name="Modo do acompanhamento"
+                                          ToolTip.Tip="O modelo processa só alguns quadros e a forma é interpolada entre eles: mais rápido, porém menos preciso em movimentos bruscos." />
+                            </Grid>
+                            <Button Content="Acompanhar objeto" Command="{Binding SmartTrackCommand}" Classes="ins-small" HorizontalAlignment="Stretch"
+                                    AutomationProperties.Name="Acompanhar o objeto no vídeo"
+                                    ToolTip.Tip="Segue a forma desta máscara, a partir do quadro do cursor, e cria formas-chave. Para corrigir, ajuste a forma num quadro e acompanhe de novo dali." />
+                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" IsVisible="{Binding IsBusy}" Height="8" Margin="0,4,0,0"
+                                         AutomationProperties.Name="Progresso do acompanhamento" />
+                            <Button Content="Cancelar" Command="{Binding CancelAnalysisCommand}" Classes="ins-small" IsVisible="{Binding IsBusy}" Margin="0,4,0,0"
+                                    AutomationProperties.Name="Cancelar o acompanhamento" />
+                            <TextBlock Classes="ins-label" TextWrapping="Wrap" Text="{Binding SmartTrackStatus}" Margin="0,4,0,0" />
+                        </StackPanel>
                     </StackPanel>
                     <CheckBox Content="Mostrar a edição no monitor" IsChecked="{Binding EditOnMonitor}" Margin="0,2,0,0"
                               AutomationProperties.Name="Mostrar a edição no monitor" />

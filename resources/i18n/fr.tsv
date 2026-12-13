@@ -4034,3 +4034,62 @@ b77b604a	Installer le modèle d'amélioration de la voix
 f77e9b49	Fait passer l'audio par la réduction de bruit par IA (GTCRN), une seule fois, sur une nouvelle piste ; l'original est coupé si la case Couper l'audio d'origine est cochée, et les effets en temps réel vont sur le nouvel audio. Adapté au vent, à la circulation et au bruit variable. Nécessite le modèle d'amélioration de la voix.
 e1259658	Voix et ambiance séparées sur de nouvelles pistes ; l'original reste audible.
 f4c321d0	Audio sans bruit (IA) sur une nouvelle piste ; l'original reste audible.
+b75dd9bb	+ Pinceau intelligent
+aea17ec1	Accepter
+b3dc72f2	Accepter la sélection du pinceau intelligent
+253daf06	Ajouter un masque (pinceau intelligent)
+9b958598	Ajouter un masque avec le pinceau intelligent
+258c3ab5	Annuler le pinceau intelligent
+6fa13be0	Continuez à peindre pour inclure ou exclure des parties ; puis cliquez sur Accepter.
+527e5f73	Annuler le dernier point du pinceau
+e0dd5068	Annuler le point
+75d4113b	Installer le modèle de sélection intelligente
+d8482d7f	Installer le modèle de sélection intelligente ({0})
+d223d6d2	Masque qui suit l'objet dans la vidéo (bientôt)
+39a6c91d	Aucun objet trouvé à cet endroit. Essayez un autre endroit de l'objet.
+b110dfa2	Impossible de calculer la sélection.
+83ff4e35	Impossible d'installer le modèle : {0}
+43d1c64e	Impossible de lire l'image du clip.
+3d8a1c68	Impossible de préparer l'image : {0}
+7ab81f21	Le modèle de sélection intelligente n'est pas installé.
+a504b6e0	Le pinceau intelligent sélectionne n'importe quel objet d'un coup de pinceau. Il nécessite un modèle d'IA, qui n'est pas encore installé.
+da60e537	Objet {0}
+a1ff441b	Passez le pinceau sur l'objet. Un clic inclut ; Alt+clic ou clic droit exclut.
+6018c906	Passez le pinceau sur un objet dans le moniteur : l'IA dessine son masque. Alt+clic ou clic droit exclut ; Entrée accepte ; Échap annule.
+b6900d37	Pinceau intelligent
+43d8f1d4	Pinceau intelligent : le masque de n'importe quel objet en quelques clics
+f39cfb6e	Préparation de l'image
+c1306813	Préparation de l'image…
+b0e35628	Progression de l'installation du modèle
+c1e462d2	SAM 2.1 Tiny (sélection intelligente d'objets)
+38167e30	Sélectionne n'importe quel objet d'un coup de pinceau et crée le masque ; dans les prochaines étapes, suit l'objet dans la vidéo.
+4cec1374	Sélection intelligente d'objets (pinceau et masque)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — export ONNX avec modules vidéo : square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Suivi de l'objet…
+6af9f635	Suivre l'objet dans la vidéo
+91d8c0c4	Suivre l'objet
+d72f183e	Suivre l'objet ({0} images clés de forme)
+dce1c981	Annuler le suivi
+ee26bc02	Clip entier, à partir du curseur
+64a57bf5	Du curseur à la fin du clip
+91d6b175	Du curseur au début du clip
+76b1a8f1	Équilibré (1 image sur 2)
+1bbd1bea	Ce clip est figé sur une image : il n'y a aucun mouvement à suivre.
+5ca636cc	Mode du suivi
+1a146bc9	Il n'y a pas d'images à suivre dans ce sens. Déplacez le curseur ou choisissez un autre sens.
+d3145d71	Le contour du masque est trop petit pour être suivi.
+9d866b1e	Le curseur est sur la dernière image : choisissez un autre sens ou déplacez le curseur.
+62eae887	Le modèle ne traite que certaines images et la forme est interpolée entre elles : plus rapide, mais moins précis pour les mouvements brusques.
+ce732105	Objet suivi sur {0} images. Pour corriger, ajustez la forme sur une image et relancez le suivi.
+4bf1a67a	Objet suivi sur {0} images ; sur {1} il n'a pas été trouvé et la forme a été conservée. Ajustez-la et relancez le suivi à partir de là.
+e9e12afe	Précis (toutes les images)
+a5fdca0d	Progression du suivi
+243314f6	Rapide (1 image sur 4)
+a8b8dd40	Suit la forme de ce masque, à partir de l'image du curseur, et crée des images clés de forme. Pour corriger, ajustez la forme sur une image et relancez le suivi à partir de là.
+d717bda4	Sens
+982b89b1	Sens du suivi
+044d5e3c	constants.json de SAM 2 invalide.
+d3ca0fa4	Va traiter {0} images sur {1}, à partir de l'image du curseur. Durée estimée : {2}.
+a9c61daf	Avec une carte graphique, c'est environ 10 fois plus rapide (Paramètres › Périphérique IA).
+e39511ee	Le suivi s'est arrêté à la coupe de scène (image {0}) ; à partir de là, le masque n'a pas été modifié.
+e8770e7d	L'image suivante appartient déjà à un autre plan (coupe de scène) : il n'y a rien à suivre dans ce sens.

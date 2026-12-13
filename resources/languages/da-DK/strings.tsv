@@ -4354,3 +4354,62 @@ b77b604a	Installér modellen til stemmeforbedring
 f77e9b49	Sender lyden gennem AI-støjreduktion (GTCRN), én gang, til et nyt spor; originalen slås fra, hvis feltet Slå den originale lyd fra er markeret, og realtidseffekterne går til den nye lyd. Velegnet til vind, trafik og skiftende støj. Kræver modellen til stemmeforbedring.
 e1259658	Stemme og omgivelser adskilt på nye spor; originalen kan stadig høres.
 f4c321d0	Støjfri lyd (AI) på et nyt spor; originalen kan stadig høres.
+b75dd9bb	+ Intelligent pensel
+aea17ec1	Accepter
+b3dc72f2	Accepter udvælgelsen fra den intelligente pensel
+253daf06	Tilføj maske (intelligent pensel)
+9b958598	Tilføj en maske med den intelligente pensel
+258c3ab5	Annuller den intelligente pensel
+6fa13be0	Bliv ved med at male for at medtage eller udelade dele; klik derefter på Accepter.
+527e5f73	Fortryd det sidste penselpunkt
+e0dd5068	Fortryd punkt
+75d4113b	Installér modellen til intelligent udvælgelse
+d8482d7f	Installér modellen til intelligent udvælgelse ({0})
+d223d6d2	Maske, der følger objektet i videoen (kommer snart)
+39a6c91d	Der blev ikke fundet noget objekt på det punkt. Prøv et andet sted på objektet.
+b110dfa2	Udvælgelsen kunne ikke beregnes.
+83ff4e35	Modellen kunne ikke installeres: {0}
+43d1c64e	Klippets billede kunne ikke læses.
+3d8a1c68	Billedet kunne ikke forberedes: {0}
+7ab81f21	Modellen til intelligent udvælgelse er ikke installeret.
+a504b6e0	Den intelligente pensel vælger ethvert objekt med ét penselstrøg. Den kræver en AI-model, som endnu ikke er installeret.
+da60e537	Objekt {0}
+a1ff441b	Mal med penslen hen over objektet. Klik medtager; Alt+klik eller højreklik udelader.
+6018c906	Mal med penslen hen over et objekt i monitoren: AI'en tegner dets maske. Alt+klik eller højreklik udelader; Enter accepterer; Esc annullerer.
+b6900d37	Intelligent pensel
+43d8f1d4	Intelligent pensel: masken af ethvert objekt med få klik
+f39cfb6e	Forbereder billedet
+c1306813	Forbereder billedet…
+b0e35628	Fremdrift for installation af modellen
+c1e462d2	SAM 2.1 Tiny (intelligent objektudvælgelse)
+38167e30	Vælger ethvert objekt med ét penselstrøg og opretter masken; i de næste trin følger den objektet i videoen.
+4cec1374	Intelligent objektudvælgelse (pensel og maske)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — ONNX-eksport med videomoduler: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Følger objektet…
+6af9f635	Følg objektet i videoen
+91d8c0c4	Følg objekt
+d72f183e	Følg objekt ({0} formnøgler)
+dce1c981	Annuller sporingen
+ee26bc02	Hele klippet, fra markøren
+64a57bf5	Fra markøren til klippets slutning
+91d6b175	Fra markøren til klippets start
+76b1a8f1	Afbalanceret (hvert 2. billede)
+1bbd1bea	Dette klip er frosset på ét billede: der er ingen bevægelse at følge.
+5ca636cc	Sporingstilstand
+1a146bc9	Der er ingen billeder at følge i den retning. Flyt markøren, eller vælg en anden retning.
+d3145d71	Maskens kontur er for lille til at følge.
+9d866b1e	Markøren står på det sidste billede: vælg en anden retning, eller flyt markøren.
+62eae887	Modellen behandler kun nogle billeder, og formen interpoleres imellem dem: hurtigere, men mindre præcis ved pludselige bevægelser.
+ce732105	Objektet er fulgt i {0} billeder. For at rette det skal du justere formen på et billede og følge igen.
+4bf1a67a	Objektet er fulgt i {0} billeder; i {1} blev det ikke fundet, og formen blev bevaret. Juster den, og følg igen derfra.
+e9e12afe	Præcis (alle billeder)
+a5fdca0d	Sporingens fremdrift
+243314f6	Hurtig (hvert 4. billede)
+a8b8dd40	Følger denne maskes form fra markørens billede og opretter formnøgler. For at rette skal du justere formen på et billede og følge igen derfra.
+d717bda4	Retning
+982b89b1	Sporingens retning
+044d5e3c	Ugyldig constants.json til SAM 2.
+d3ca0fa4	Behandler {0} af {1} billeder, fra markørens billede. Anslået tid: {2}.
+a9c61daf	Med grafikkort er det omkring 10 gange hurtigere (Indstillinger › AI-enhed).
+e39511ee	Sporingen stoppede ved scenesnittet (billede {0}); herfra blev masken ikke ændret.
+e8770e7d	Det næste billede hører allerede til et andet optagelsesforløb (scenesnit): der er intet at følge i den retning.

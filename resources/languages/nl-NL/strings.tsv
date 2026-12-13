@@ -4354,3 +4354,62 @@ b77b604a	Model voor stemverbetering installeren
 f77e9b49	Stuurt de audio eenmalig door de AI-ruisonderdrukking (GTCRN) naar een nieuw spoor; het origineel wordt gedempt als het vakje Originele audio dempen is aangevinkt, en de realtime-effecten gaan naar de nieuwe audio. Geschikt voor wind, verkeer en wisselende ruis. Vereist het model voor stemverbetering.
 e1259658	Stem en omgeving gescheiden op nieuwe sporen; het origineel blijft hoorbaar.
 f4c321d0	Ruisvrije audio (AI) op een nieuw spoor; het origineel blijft hoorbaar.
+b75dd9bb	+ Slim penseel
+aea17ec1	Accepteren
+b3dc72f2	De selectie van het slimme penseel accepteren
+253daf06	Masker toevoegen (slim penseel)
+9b958598	Een masker toevoegen met het slimme penseel
+258c3ab5	Het slimme penseel annuleren
+6fa13be0	Blijf schilderen om delen mee te nemen of uit te sluiten; klik daarna op Accepteren.
+527e5f73	Het laatste penseelpunt ongedaan maken
+e0dd5068	Punt ongedaan maken
+75d4113b	Model voor slimme selectie installeren
+d8482d7f	Model voor slimme selectie installeren ({0})
+d223d6d2	Masker dat het object in de video volgt (binnenkort)
+39a6c91d	Geen object gevonden op dat punt. Probeer een andere plek op het object.
+b110dfa2	De selectie kon niet worden berekend.
+83ff4e35	Het model kon niet worden geïnstalleerd: {0}
+43d1c64e	Het beeld van de clip kon niet worden gelezen.
+3d8a1c68	Het beeld kon niet worden voorbereid: {0}
+7ab81f21	Het model voor slimme selectie is niet geïnstalleerd.
+a504b6e0	Het slimme penseel selecteert elk object met één streek. Het heeft een AI-model nodig, dat nog niet is geïnstalleerd.
+da60e537	Object {0}
+a1ff441b	Veeg met het penseel over het object. Klikken neemt mee; Alt+klik of rechtsklik sluit uit.
+6018c906	Veeg met het penseel over een object in de monitor: de AI tekent het masker. Alt+klik of rechtsklik sluit uit; Enter accepteert; Esc annuleert.
+b6900d37	Slim penseel
+43d8f1d4	Slim penseel: het masker van elk object met een paar klikken
+f39cfb6e	Beeld voorbereiden
+c1306813	Beeld voorbereiden…
+b0e35628	Voortgang van de modelinstallatie
+c1e462d2	SAM 2.1 Tiny (slimme objectselectie)
+38167e30	Selecteert elk object met één penseelstreek en maakt het masker; in de volgende stappen volgt het het object in de video.
+4cec1374	Slimme objectselectie (penseel en masker)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — ONNX-export met videomodules: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Object volgen…
+6af9f635	Het object in de video volgen
+91d8c0c4	Object volgen
+d72f183e	Object volgen ({0} vormsleutels)
+dce1c981	Volgen annuleren
+ee26bc02	Hele clip, vanaf de cursor
+64a57bf5	Van de cursor tot het einde van de clip
+91d6b175	Van de cursor tot het begin van de clip
+76b1a8f1	Evenwichtig (1 op de 2 beelden)
+1bbd1bea	Deze clip is bevroren op één beeld: er is geen beweging om te volgen.
+5ca636cc	Volgmodus
+1a146bc9	Er zijn geen beelden om in die richting te volgen. Verplaats de cursor of kies een andere richting.
+d3145d71	De maskercontour is te klein om te volgen.
+9d866b1e	De cursor staat op het laatste beeld: kies een andere richting of verplaats de cursor.
+62eae887	Het model verwerkt maar enkele beelden en de vorm wordt ertussen geïnterpoleerd: sneller, maar minder nauwkeurig bij abrupte bewegingen.
+ce732105	Object gevolgd in {0} beelden. Pas om te corrigeren de vorm aan op een beeld en volg opnieuw.
+4bf1a67a	Object gevolgd in {0} beelden; in {1} werd het niet gevonden en bleef de vorm behouden. Pas de vorm aan en volg vanaf daar opnieuw.
+e9e12afe	Nauwkeurig (alle beelden)
+a5fdca0d	Voortgang van het volgen
+243314f6	Snel (1 op de 4 beelden)
+a8b8dd40	Volgt de vorm van dit masker vanaf het beeld bij de cursor en maakt vormsleutels. Pas om te corrigeren de vorm aan op een beeld en volg vanaf daar opnieuw.
+d717bda4	Richting
+982b89b1	Richting van het volgen
+044d5e3c	Ongeldige constants.json van SAM 2.
+d3ca0fa4	Verwerkt {0} van {1} beelden, vanaf het beeld bij de cursor. Geschatte tijd: {2}.
+a9c61daf	Met een videokaart gaat het ongeveer 10 keer sneller (Instellingen › AI-apparaat).
+e39511ee	Het volgen stopte bij de scènewissel (beeld {0}); vanaf daar is het masker niet gewijzigd.
+e8770e7d	Het volgende beeld hoort al bij een andere opname (scènewissel): in die richting valt niets te volgen.

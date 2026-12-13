@@ -2451,3 +2451,62 @@ b77b604a	Instalar o modelo de melhoria de voz
 f77e9b49	Passa o áudio pela redução de ruído por IA (GTCRN), uma vez, numa pista nova; o original é silenciado se a caixa Silenciar o áudio original estiver marcada, e os efeitos em tempo real vão para o áudio novo. Indicado para vento, trânsito e ruído que varia. Exige o modelo de melhoria de voz.
 e1259658	Voz e ambiente separados em pistas novas; o original continua audível.
 f4c321d0	Áudio sem ruído (IA) numa pista nova; o original continua audível.
+b75dd9bb	+ Pincel inteligente
+aea17ec1	Aceitar
+b3dc72f2	Aceitar a seleção do pincel inteligente
+253daf06	Adicionar máscara (pincel inteligente)
+9b958598	Adicionar máscara com o pincel inteligente
+258c3ab5	Cancelar o pincel inteligente
+6fa13be0	Continue a pincelar para incluir ou excluir partes; depois clique em Aceitar.
+527e5f73	Anular o último ponto do pincel
+e0dd5068	Anular ponto
+75d4113b	Instalar o modelo de seleção inteligente
+d8482d7f	Instalar o modelo de seleção inteligente ({0})
+d223d6d2	Máscara que acompanha o objeto no vídeo (brevemente)
+39a6c91d	Nenhum objeto encontrado nesse ponto. Tente outro lugar do objeto.
+b110dfa2	Não foi possível calcular a seleção.
+83ff4e35	Não foi possível instalar o modelo: {0}
+43d1c64e	Não foi possível ler a imagem do clipe.
+3d8a1c68	Não foi possível preparar a imagem: {0}
+7ab81f21	O modelo de seleção inteligente não está instalado.
+a504b6e0	O pincel inteligente seleciona qualquer objeto com uma pincelada. Precisa de um modelo de IA, que ainda não está instalado.
+da60e537	Objeto {0}
+a1ff441b	Passe o pincel sobre o objeto. Clique inclui; Alt+clique ou botão direito exclui.
+6018c906	Passe o pincel sobre um objeto no monitor: a IA desenha a máscara dele. Alt+clique ou botão direito exclui; Enter aceita; Esc cancela.
+b6900d37	Pincel inteligente
+43d8f1d4	Pincel inteligente: máscara de qualquer objeto com poucos cliques
+f39cfb6e	A preparar a imagem
+c1306813	A preparar a imagem…
+b0e35628	Progresso da instalação do modelo
+c1e462d2	SAM 2.1 Tiny (seleção inteligente de objetos)
+38167e30	Seleciona qualquer objeto com uma pincelada e cria a máscara; nas próximas etapas, acompanha o objeto no vídeo.
+4cec1374	Seleção inteligente de objetos (pincel e máscara)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — exportação ONNX com módulos de vídeo: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	A acompanhar o objeto…
+6af9f635	Acompanhar o objeto no vídeo
+91d8c0c4	Acompanhar objeto
+d72f183e	Acompanhar objeto ({0} formas-chave)
+dce1c981	Cancelar o acompanhamento
+ee26bc02	Clipe inteiro, a partir do cursor
+64a57bf5	Do cursor até ao fim do clipe
+91d6b175	Do cursor até ao início do clipe
+76b1a8f1	Equilibrado (1 em cada 2 imagens)
+1bbd1bea	Este clipe está congelado numa imagem: não há movimento para acompanhar.
+5ca636cc	Modo do acompanhamento
+1a146bc9	Não há imagens para acompanhar nesse sentido. Mova o cursor ou escolha outro sentido.
+d3145d71	O contorno da máscara é demasiado pequeno para acompanhar.
+9d866b1e	O cursor está na última imagem: escolha outro sentido ou mova o cursor.
+62eae887	O modelo processa só algumas imagens e a forma é interpolada entre elas: mais rápido, mas menos preciso em movimentos bruscos.
+ce732105	Objeto acompanhado em {0} imagens. Para corrigir, ajuste a forma numa imagem e acompanhe de novo.
+4bf1a67a	Objeto acompanhado em {0} imagens; em {1} não foi encontrado e a forma foi mantida. Ajuste e acompanhe de novo dali.
+e9e12afe	Preciso (todas as imagens)
+a5fdca0d	Progresso do acompanhamento
+243314f6	Rápido (1 em cada 4 imagens)
+a8b8dd40	Segue a forma desta máscara, a partir da imagem do cursor, e cria formas-chave. Para corrigir, ajuste a forma numa imagem e acompanhe de novo dali.
+d717bda4	Sentido
+982b89b1	Sentido do acompanhamento
+044d5e3c	constants.json do SAM 2 inválido.
+d3ca0fa4	Vai processar {0} de {1} imagens, a partir da imagem do cursor. Tempo estimado: {2}.
+a9c61daf	Na placa gráfica é cerca de 10 vezes mais rápido (Definições › Dispositivo da IA).
+e39511ee	O acompanhamento parou no corte de cena (imagem {0}); dali em diante a máscara não foi alterada.
+e8770e7d	A imagem seguinte já é de outro plano (corte de cena): não há nada para acompanhar nesse sentido.

@@ -4354,3 +4354,62 @@ b77b604a	Ses iyileştirme modelini yükle
 f77e9b49	Sesi bir kez yapay zekâ gürültü azaltmadan (GTCRN) geçirip yeni bir kanala koyar; Orijinal sesi sessize al kutusu işaretliyse orijinal sessize alınır ve gerçek zamanlı efektler yeni sese uygulanır. Rüzgâr, trafik ve değişen gürültü için uygundur. Ses iyileştirme modelini gerektirir.
 e1259658	Ses ve ortam yeni kanallara ayrıldı; orijinal hâlâ duyulabilir.
 f4c321d0	Gürültüsüz ses (yapay zekâ) yeni bir kanalda; orijinal hâlâ duyulabilir.
+b75dd9bb	+ Akıllı fırça
+aea17ec1	Kabul et
+b3dc72f2	Akıllı fırça seçimini kabul et
+253daf06	Maske ekle (akıllı fırça)
+9b958598	Akıllı fırça ile maske ekle
+258c3ab5	Akıllı fırçayı iptal et
+6fa13be0	Parçaları dahil etmek veya hariç tutmak için fırçalamaya devam edin; sonra Kabul et'e tıklayın.
+527e5f73	Fırçanın son noktasını geri al
+e0dd5068	Noktayı geri al
+75d4113b	Akıllı seçim modelini yükle
+d8482d7f	Akıllı seçim modelini yükle ({0})
+d223d6d2	Videoda nesneyi izleyen maske (yakında)
+39a6c91d	Bu noktada nesne bulunamadı. Nesnenin başka bir yerini deneyin.
+b110dfa2	Seçim hesaplanamadı.
+83ff4e35	Model yüklenemedi: {0}
+43d1c64e	Klibin karesi okunamadı.
+3d8a1c68	Kare hazırlanamadı: {0}
+7ab81f21	Akıllı seçim modeli yüklü değil.
+a504b6e0	Akıllı fırça, tek bir fırça darbesiyle herhangi bir nesneyi seçer. Henüz yüklenmemiş bir yapay zekâ modeli gerektirir.
+da60e537	Nesne {0}
+a1ff441b	Fırçayı nesnenin üzerinde gezdirin. Tıklama dahil eder; Alt+tıklama veya sağ tıklama hariç tutar.
+6018c906	Monitördeki bir nesnenin üzerinde fırçayı gezdirin: yapay zekâ maskesini çizer. Alt+tıklama veya sağ tıklama hariç tutar; Enter kabul eder; Esc iptal eder.
+b6900d37	Akıllı fırça
+43d8f1d4	Akıllı fırça: herhangi bir nesnenin maskesi birkaç tıklamayla
+f39cfb6e	Kare hazırlanıyor
+c1306813	Kare hazırlanıyor…
+b0e35628	Model yükleme ilerlemesi
+c1e462d2	SAM 2.1 Tiny (akıllı nesne seçimi)
+38167e30	Tek fırça darbesiyle herhangi bir nesneyi seçer ve maskeyi oluşturur; sonraki adımlarda nesneyi videoda izler.
+4cec1374	Akıllı nesne seçimi (fırça ve maske)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — video modüllü ONNX dışa aktarımı: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Nesne izleniyor…
+6af9f635	Videoda nesneyi izle
+91d8c0c4	Nesneyi izle
+d72f183e	Nesneyi izle ({0} şekil anahtarı)
+dce1c981	İzlemeyi iptal et
+ee26bc02	Klibin tamamı, imleçten itibaren
+64a57bf5	İmleçten klibin sonuna kadar
+91d6b175	İmleçten klibin başına kadar
+76b1a8f1	Dengeli (her 2 kareden 1'i)
+1bbd1bea	Bu klip tek bir karede donduruldu: izlenecek hareket yok.
+5ca636cc	İzleme modu
+1a146bc9	Bu yönde izlenecek kare yok. İmleci taşıyın veya başka bir yön seçin.
+d3145d71	Maske konturu izlenemeyecek kadar küçük.
+9d866b1e	İmleç son karede: başka bir yön seçin veya imleci taşıyın.
+62eae887	Model yalnızca bazı kareleri işler ve şekil aralarında ara değerlenir: daha hızlı, ancak ani hareketlerde daha az kesin.
+ce732105	Nesne {0} karede izlendi. Düzeltmek için bir karede şekli ayarlayın ve yeniden izleyin.
+4bf1a67a	Nesne {0} karede izlendi; {1} karede bulunamadı ve şekil korundu. Ayarlayın ve oradan yeniden izleyin.
+e9e12afe	Kesin (tüm kareler)
+a5fdca0d	İzleme ilerlemesi
+243314f6	Hızlı (her 4 kareden 1'i)
+a8b8dd40	Bu maskenin şeklini imleç karesinden itibaren izler ve şekil anahtarları oluşturur. Düzeltmek için bir karede şekli ayarlayın ve oradan yeniden izleyin.
+d717bda4	Yön
+982b89b1	İzleme yönü
+044d5e3c	SAM 2 constants.json geçersiz.
+d3ca0fa4	İmleç karesinden başlayarak {1} kareden {0} tanesi işlenecek. Tahmini süre: {2}.
+a9c61daf	Ekran kartıyla yaklaşık 10 kat daha hızlıdır (Ayarlar › Yapay zekâ aygıtı).
+e39511ee	İzleme sahne kesmesinde (kare {0}) durdu; oradan sonrası için maske değiştirilmedi.
+e8770e7d	Sonraki kare zaten başka bir planda (sahne kesmesi): bu yönde izlenecek bir şey yok.

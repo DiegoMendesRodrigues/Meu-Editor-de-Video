@@ -3812,3 +3812,62 @@ b77b604a	Instalar el modelo de mejora de voz
 f77e9b49	Pasa el audio por la reducción de ruido con IA (GTCRN), una vez, a una pista nueva; el original se silencia si la casilla Silenciar el audio original está marcada, y los efectos en tiempo real van al audio nuevo. Indicado para viento, tráfico y ruido que varía. Requiere el modelo de mejora de voz.
 e1259658	Voz y ambiente separados en pistas nuevas; el original sigue audible.
 f4c321d0	Audio sin ruido (IA) en una pista nueva; el original sigue audible.
+b75dd9bb	+ Pincel inteligente
+aea17ec1	Aceptar
+b3dc72f2	Aceptar la selección del pincel inteligente
+253daf06	Añadir máscara (pincel inteligente)
+9b958598	Añadir una máscara con el pincel inteligente
+258c3ab5	Cancelar el pincel inteligente
+6fa13be0	Siga pintando para incluir o excluir partes; luego haga clic en Aceptar.
+527e5f73	Deshacer el último punto del pincel
+e0dd5068	Deshacer punto
+75d4113b	Instalar el modelo de selección inteligente
+d8482d7f	Instalar el modelo de selección inteligente ({0})
+d223d6d2	Máscara que sigue al objeto en el vídeo (próximamente)
+39a6c91d	No se encontró ningún objeto en ese punto. Pruebe otro lugar del objeto.
+b110dfa2	No se pudo calcular la selección.
+83ff4e35	No se pudo instalar el modelo: {0}
+43d1c64e	No se pudo leer el fotograma del clip.
+3d8a1c68	No se pudo preparar el fotograma: {0}
+7ab81f21	El modelo de selección inteligente no está instalado.
+a504b6e0	El pincel inteligente selecciona cualquier objeto con una pincelada. Necesita un modelo de IA, que aún no está instalado.
+da60e537	Objeto {0}
+a1ff441b	Pase el pincel sobre el objeto. Clic incluye; Alt+clic o botón derecho excluye.
+6018c906	Pase el pincel sobre un objeto en el monitor: la IA dibuja su máscara. Alt+clic o botón derecho excluye; Intro acepta; Esc cancela.
+b6900d37	Pincel inteligente
+43d8f1d4	Pincel inteligente: la máscara de cualquier objeto con pocos clics
+f39cfb6e	Preparando el fotograma
+c1306813	Preparando el fotograma…
+b0e35628	Progreso de la instalación del modelo
+c1e462d2	SAM 2.1 Tiny (selección inteligente de objetos)
+38167e30	Selecciona cualquier objeto con una pincelada y crea la máscara; en las próximas etapas, sigue al objeto en el vídeo.
+4cec1374	Selección inteligente de objetos (pincel y máscara)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — exportación ONNX con módulos de vídeo: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Siguiendo el objeto…
+6af9f635	Seguir el objeto en el vídeo
+91d8c0c4	Seguir objeto
+d72f183e	Seguir objeto ({0} fotogramas clave de forma)
+dce1c981	Cancelar el seguimiento
+ee26bc02	Clip entero, desde el cursor
+64a57bf5	Del cursor al final del clip
+91d6b175	Del cursor al inicio del clip
+76b1a8f1	Equilibrado (1 de cada 2 fotogramas)
+1bbd1bea	Este clip está congelado en un fotograma: no hay movimiento que seguir.
+5ca636cc	Modo del seguimiento
+1a146bc9	No hay fotogramas que seguir en esa dirección. Mueva el cursor o elija otra dirección.
+d3145d71	El contorno de la máscara es demasiado pequeño para seguirlo.
+9d866b1e	El cursor está en el último fotograma: elija otra dirección o mueva el cursor.
+62eae887	El modelo procesa solo algunos fotogramas y la forma se interpola entre ellos: más rápido, pero menos preciso con movimientos bruscos.
+ce732105	Objeto seguido en {0} fotogramas. Para corregir, ajuste la forma en un fotograma y vuelva a seguir.
+4bf1a67a	Objeto seguido en {0} fotogramas; en {1} no se encontró y se mantuvo la forma. Ajústela y vuelva a seguir desde ahí.
+e9e12afe	Preciso (todos los fotogramas)
+a5fdca0d	Progreso del seguimiento
+243314f6	Rápido (1 de cada 4 fotogramas)
+a8b8dd40	Sigue la forma de esta máscara, a partir del fotograma del cursor, y crea fotogramas clave de forma. Para corregir, ajuste la forma en un fotograma y vuelva a seguir desde ahí.
+d717bda4	Sentido
+982b89b1	Sentido del seguimiento
+044d5e3c	constants.json de SAM 2 no válido.
+d3ca0fa4	Procesará {0} de {1} fotogramas, a partir del fotograma del cursor. Tiempo estimado: {2}.
+a9c61daf	Con tarjeta gráfica es unas 10 veces más rápido (Configuración › Dispositivo de IA).
+e39511ee	El seguimiento se detuvo en el corte de escena (fotograma {0}); desde ahí la máscara no se modificó.
+e8770e7d	El siguiente fotograma ya es de otro plano (corte de escena): no hay nada que seguir en ese sentido.

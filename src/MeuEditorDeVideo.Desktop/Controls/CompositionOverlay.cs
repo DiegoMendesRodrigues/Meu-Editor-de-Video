@@ -31,6 +31,15 @@ public sealed class CompositionOverlay : Control, ICustomHitTest
     private static readonly IBrush HandleFill = Brushes.White;
     private static readonly ImmutableSolidColorBrush Interior = new ImmutableSolidColorBrush(Color.FromArgb(24, 0x3D, 0x9B, 0xFF));
 
+    private static readonly ImmutableSolidColorBrush SmartFill = new ImmutableSolidColorBrush(Color.FromArgb(80, 0x2E, 0xCC, 0x71));
+    private static readonly ImmutablePen SmartPen = new ImmutablePen(new ImmutableSolidColorBrush(Color.FromRgb(0x2E, 0xCC, 0x71)), 2);
+    private static readonly ImmutableSolidColorBrush DotPositive = new ImmutableSolidColorBrush(Color.FromRgb(0x2E, 0xCC, 0x71));
+    private static readonly ImmutableSolidColorBrush DotNegative = new ImmutableSolidColorBrush(Color.FromRgb(0xE7, 0x4C, 0x3C));
+    private const double BrushSpacing = 14; // distância mínima (pixels de tela) entre pontos de uma pincelada
+
+    private bool _brushDown;
+    private bool _brushPositive = true;
+    private Point _brushLast;
     private int _dragHandle = -1;
     private bool _dragAll;
     private Point _dragStart;
@@ -58,7 +67,13 @@ public sealed class CompositionOverlay : Control, ICustomHitTest
         set => SetValue(EditorProperty, value);
     }
 
-    private void OnOverlayChanged(object? sender, EventArgs e) => Dispatcher.UIThread.Post(InvalidateVisual);
+    private void OnOverlayChanged(object? sender, EventArgs e) => Dispatcher.UIThread.Post(() =>
+    {
+        var brush = Editor?.SmartBrushActive == true;
+        Cursor = brush ? new Cursor(StandardCursorType.Cross) : null;
+        Focusable = brush;
+        InvalidateVisual();
+    });
 
     /// <summary>Retângulo da imagem exibida (ajuste uniforme) e escala pixels de tela / pixels do projeto.</summary>
     private (Rect Rect, double Scale) Frame()
@@ -102,6 +117,11 @@ public sealed class CompositionOverlay : Control, ICustomHitTest
     public override void Render(DrawingContext context)
     {
         var vm = Editor;
+        if (vm is { SmartBrushActive: true })
+        {
+            RenderSmartBrush(context, vm);
+            return;
+        }
         if (vm is null || vm.Overlay == OverlayKind.None) return;
 
         if (vm.OverlayTracked.Count == 4)
@@ -121,10 +141,29 @@ public sealed class CompositionOverlay : Control, ICustomHitTest
         }
     }
 
-    /// <summary>Só as alças e o interior do contorno recebem o ponteiro; o resto do monitor (duplo clique) passa direto.</summary>
+    /// <summary>Pincel inteligente: contorno candidato em verde e os pontos marcados (verde inclui, vermelho exclui).</summary>
+    private void RenderSmartBrush(DrawingContext context, CompositionInspectorViewModel vm)
+    {
+        var outline = vm.SmartBrushOutline.Select(W).Select(ToScreen).ToList();
+        if (outline.Count >= 3)
+        {
+            var g = ControlResources.Polygon(outline);
+            context.DrawGeometry(null, ShadowPen, g);
+            context.DrawGeometry(SmartFill, SmartPen, g);
+        }
+        foreach (var dot in vm.SmartBrushDots)
+        {
+            var c = ToScreen(W(dot.Point));
+            context.DrawEllipse(Brushes.White, ShadowPen, c, 6, 6);
+            context.DrawEllipse(dot.Positive ? DotPositive : DotNegative, null, c, 4.5, 4.5);
+        }
+    }
+
+    /// <summary>Só as alças e o interior do contorno recebem o ponteiro; o resto do monitor (duplo clique) passa direto. Com o pincel ligado, o quadro inteiro.</summary>
     public bool HitTest(Point point)
     {
         var vm = Editor;
+        if (vm is { SmartBrushActive: true }) return Frame().Rect.Contains(point);
         if (vm is null || vm.Overlay == OverlayKind.None) return false;
         if (HandleAt(point) >= 0) return true;
         var outline = vm.OverlayOutline.Select(W).Select(ToScreen).ToList();
@@ -146,6 +185,19 @@ public sealed class CompositionOverlay : Control, ICustomHitTest
         if (vm is null) return;
         var props = e.GetCurrentPoint(this).Properties;
         var pos = e.GetPosition(this);
+        if (vm.SmartBrushActive)
+        {
+            // Pincel inteligente: clique ou arraste inclui o que está sob o ponteiro; Alt ou botão direito exclui.
+            Focus();
+            _brushPositive = !(props.IsRightButtonPressed || e.KeyModifiers.HasFlag(KeyModifiers.Alt));
+            if (!props.IsLeftButtonPressed && !props.IsRightButtonPressed) return;
+            _brushDown = true;
+            _brushLast = pos;
+            e.Pointer.Capture(this);
+            vm.AddSmartPrompt(M(ToProject(pos)), _brushPositive);
+            e.Handled = true;
+            return;
+        }
         if (props.IsRightButtonPressed)
         {
             if (vm.Overlay != OverlayKind.MaskPath) return;
@@ -177,6 +229,16 @@ public sealed class CompositionOverlay : Control, ICustomHitTest
         base.OnPointerMoved(e);
         var vm = Editor;
         if (vm is null || e.Pointer.Captured != this) return;
+        if (vm.SmartBrushActive)
+        {
+            var at = e.GetPosition(this);
+            if (_brushDown && _brushPositive && ControlResources.Distance(at, _brushLast) >= BrushSpacing)
+            {
+                _brushLast = at;
+                vm.AddSmartPrompt(M(ToProject(at)), true);
+            }
+            return;
+        }
         var now = ToProject(e.GetPosition(this));
         double dx = now.X - _dragStart.X, dy = now.Y - _dragStart.Y;
         var handles = _dragOrigin.ToList();
@@ -203,8 +265,22 @@ public sealed class CompositionOverlay : Control, ICustomHitTest
     {
         base.OnPointerReleased(e);
         if (e.Pointer.Captured == this) e.Pointer.Capture(null);
+        _brushDown = false;
         _dragHandle = -1;
         _dragAll = false;
+        e.Handled = true;
+    }
+
+    /// <summary>Atalhos do pincel inteligente: Enter aceita, Esc cancela, Backspace ou Ctrl+Z desfaz o último ponto.</summary>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        var vm = Editor;
+        if (vm is not { SmartBrushActive: true }) return;
+        if (e.Key == Key.Enter && vm.AcceptSmartBrushCommand.CanExecute(null)) vm.AcceptSmartBrushCommand.Execute(null);
+        else if (e.Key == Key.Escape) vm.CancelSmartBrushCommand.Execute(null);
+        else if (e.Key == Key.Back || (e.Key == Key.Z && e.KeyModifiers.HasFlag(KeyModifiers.Control))) vm.UndoSmartPointCommand.Execute(null);
+        else return;
         e.Handled = true;
     }
 

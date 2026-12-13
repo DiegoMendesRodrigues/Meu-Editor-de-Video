@@ -35,6 +35,9 @@ public enum ModelCapability
 
     /// <summary>Ampliação de vídeo por super-resolução (Real-ESRGAN, APISR): amplia os quadros 4× reconstruindo detalhes.</summary>
     VideoUpscaling,
+
+    /// <summary>Seleção inteligente de objetos (SAM 2): o pincel cria a máscara de qualquer objeto e a acompanha no vídeo.</summary>
+    InteractiveSegmentation,
 }
 
 /// <summary>Dispositivo de execução escolhido pelo usuário (RF167). GPU usa DirectML e cai para CPU em caso de falha.</summary>

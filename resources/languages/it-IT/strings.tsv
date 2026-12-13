@@ -4352,3 +4352,62 @@ b77b604a	Installa il modello di miglioramento della voce
 f77e9b49	Fa passare l'audio nella riduzione del rumore con IA (GTCRN), una sola volta, su una nuova traccia; l'originale viene silenziato se la casella Silenzia l'audio originale è selezionata, e gli effetti in tempo reale vanno sul nuovo audio. Adatto a vento, traffico e rumore variabile. Richiede il modello di miglioramento della voce.
 e1259658	Voce e ambiente separati su nuove tracce; l'originale resta udibile.
 f4c321d0	Audio senza rumore (IA) su una nuova traccia; l'originale resta udibile.
+b75dd9bb	+ Pennello intelligente
+aea17ec1	Accetta
+b3dc72f2	Accetta la selezione del pennello intelligente
+253daf06	Aggiungi maschera (pennello intelligente)
+9b958598	Aggiungi una maschera con il pennello intelligente
+258c3ab5	Annulla il pennello intelligente
+6fa13be0	Continua a dipingere per includere o escludere parti; poi fai clic su Accetta.
+527e5f73	Annulla l'ultimo punto del pennello
+e0dd5068	Annulla punto
+75d4113b	Installa il modello di selezione intelligente
+d8482d7f	Installa il modello di selezione intelligente ({0})
+d223d6d2	Maschera che segue l'oggetto nel video (in arrivo)
+39a6c91d	Nessun oggetto trovato in quel punto. Prova un altro punto dell'oggetto.
+b110dfa2	Impossibile calcolare la selezione.
+83ff4e35	Impossibile installare il modello: {0}
+43d1c64e	Impossibile leggere il fotogramma della clip.
+3d8a1c68	Impossibile preparare il fotogramma: {0}
+7ab81f21	Il modello di selezione intelligente non è installato.
+a504b6e0	Il pennello intelligente seleziona qualsiasi oggetto con una pennellata. Richiede un modello di IA, non ancora installato.
+da60e537	Oggetto {0}
+a1ff441b	Passa il pennello sull'oggetto. Il clic include; Alt+clic o clic destro esclude.
+6018c906	Passa il pennello su un oggetto nel monitor: l'IA disegna la sua maschera. Alt+clic o clic destro esclude; Invio accetta; Esc annulla.
+b6900d37	Pennello intelligente
+43d8f1d4	Pennello intelligente: la maschera di qualsiasi oggetto con pochi clic
+f39cfb6e	Preparazione del fotogramma
+c1306813	Preparazione del fotogramma…
+b0e35628	Avanzamento dell'installazione del modello
+c1e462d2	SAM 2.1 Tiny (selezione intelligente di oggetti)
+38167e30	Seleziona qualsiasi oggetto con una pennellata e crea la maschera; nelle prossime fasi, segue l'oggetto nel video.
+4cec1374	Selezione intelligente di oggetti (pennello e maschera)
+29052713	facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — esportazione ONNX con moduli video: square-zero-labs/sam2.1-tiny-video-onnx
+319c56f1	Tracciamento dell'oggetto…
+6af9f635	Traccia l'oggetto nel video
+91d8c0c4	Traccia oggetto
+d72f183e	Traccia oggetto ({0} fotogrammi chiave di forma)
+dce1c981	Annulla il tracciamento
+ee26bc02	Clip intera, dal cursore
+64a57bf5	Dal cursore alla fine della clip
+91d6b175	Dal cursore all'inizio della clip
+76b1a8f1	Bilanciato (1 fotogramma su 2)
+1bbd1bea	Questa clip è bloccata su un fotogramma: non c'è movimento da tracciare.
+5ca636cc	Modalità di tracciamento
+1a146bc9	Non ci sono fotogrammi da tracciare in quella direzione. Sposta il cursore o scegli un'altra direzione.
+d3145d71	Il contorno della maschera è troppo piccolo per essere tracciato.
+9d866b1e	Il cursore è sull'ultimo fotogramma: scegli un'altra direzione o sposta il cursore.
+62eae887	Il modello elabora solo alcuni fotogrammi e la forma viene interpolata tra loro: più veloce, ma meno preciso con movimenti bruschi.
+ce732105	Oggetto tracciato in {0} fotogrammi. Per correggere, regola la forma su un fotogramma e traccia di nuovo.
+4bf1a67a	Oggetto tracciato in {0} fotogrammi; in {1} non è stato trovato e la forma è stata mantenuta. Regolala e traccia di nuovo da lì.
+e9e12afe	Preciso (tutti i fotogrammi)
+a5fdca0d	Avanzamento del tracciamento
+243314f6	Veloce (1 fotogramma su 4)
+a8b8dd40	Segue la forma di questa maschera, a partire dal fotogramma del cursore, e crea fotogrammi chiave di forma. Per correggere, regola la forma su un fotogramma e traccia di nuovo da lì.
+d717bda4	Direzione
+982b89b1	Direzione del tracciamento
+044d5e3c	constants.json di SAM 2 non valido.
+d3ca0fa4	Elaborerà {0} fotogrammi su {1}, a partire dal fotogramma del cursore. Tempo stimato: {2}.
+a9c61daf	Con la scheda video è circa 10 volte più veloce (Impostazioni › Dispositivo IA).
+e39511ee	Il tracciamento si è fermato al taglio di scena (fotogramma {0}); da lì in poi la maschera non è stata modificata.
+e8770e7d	Il fotogramma successivo appartiene già a un'altra inquadratura (taglio di scena): non c'è nulla da tracciare in quella direzione.
