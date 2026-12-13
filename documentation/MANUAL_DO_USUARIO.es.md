@@ -16,6 +16,14 @@ Los textos en **negrita** son nombres de menús, botones y opciones. El símbolo
 - **IA remota en el editor:** la pestaña **IA** de la biblioteca del editor envía solicitudes a las IAs remotas usando el clip seleccionado y sus medios, y coloca el resultado automáticamente en la biblioteca del proyecto y en la línea de tiempo.
 - **Modelos de IAs locales:** el menú **Herramientas › Modelos de IAs locales** gestiona los modelos que se ejecutan en su equipo, que siguen funcionando sin internet.
 
+**Próxima versión (en desarrollo): IA local para color, voz, ampliación y máscaras.** Todo se ejecuta en su equipo; no se envía nada a internet.
+
+- **Color con IA:** **Corregir el color automáticamente**, paletas de color con un clic y **Igualar color** en la pestaña **IA local › Color**; la mejora de imagen ahora acepta también modelos Real-ESRGAN y APISR.
+- **Ampliar vídeo (4×):** amplía el tramo del clip con el modelo elegido para su equipo (tarjeta gráfica o procesador), con tiempo estimado.
+- **Voz:** **Mejorar la voz** y **Embellecer la voz** en tiempo real, escenarios listos calibrados por el audio del clip, reducción de ruido con IA y separación de voz y música. El audio original sigue en la línea de tiempo, en una pista silenciada.
+- **Máscaras inteligentes:** el **Pincel inteligente** dibuja la máscara de un objeto con unos clics; **Seguir objeto** hace que la máscara siga al objeto en el vídeo (y se detiene sola en un corte de escena); **Usar el objeto** aplica color, desenfoque o blanco y negro solo al objeto o solo al fondo.
+- Una línea azul separa las secciones de las pestañas de Propiedades, y las tareas largas muestran un aviso de progreso en la parte superior del panel.
+
 **Versión 1.4.1 (4 de diciembre de 2026).**
 
 - La descarga de los modelos de IA vuelve a intentarlo sola tras un fallo de red y explica qué hacer cuando el archivo ya no está disponible.
@@ -380,6 +388,9 @@ Debajo, en **Herramientas de color** (y en la sección **Color** de la bibliotec
 - **Corregir el color automáticamente** y **Paletas de color**: en la pestaña **IA Local**, en la sección **Color**, el botón **Corregir el color automáticamente** analiza algunos fotogramas del clip y añade un efecto **Ajustes de color** con exposición, contraste, dominante de color y saturación ya corregidos (sin modelo de IA, solo en este equipo); si el color ya está equilibrado, no se cambia nada. Debajo, las **Paletas de color** (Blanco y negro, Cine, Cálido, Frío y otras) aplican un estilo con un clic. Los valores siguen siendo editables en la pestaña **Color**, y **Deshacer** (Ctrl+Z) lo revierte todo.
 - **Igualar color**: iguala el color y el contraste de un clip con los de otro. Seleccione el clip y use **Igualar color con el clip anterior** en la pestaña **IA**: el programa compara tres fotogramas de cada clip y crea el efecto, con ganancia y desplazamiento por canal. Ajuste la **Intensidad** para un término medio.
 
+
+![Pestaña IA local, sección Color: Corregir el color automáticamente, paletas de color con un clic y Igualar color con el clip anterior.](imagens/es/ia-local-cor.jpg)
+
 ### Máscaras, seguimiento y estabilización
 
 ![Pestaña Composición, con máscaras, seguimiento de movimiento y estabilización.](imagens/es/mascaras.jpg)
@@ -389,10 +400,16 @@ Estas funciones están en la pestaña **Composición**. Sirven para vídeos, im�
 - **Máscaras**: cree una forma con **+ Rectángulo**, **+ Elipse** o **+ Libre** (puntos, con Ctrl+clic en el monitor). La máscara recorta lo que se ve del clip. Puede sumar, restar o intersecar máscaras, invertir la máscara y suavizar el contorno.
 - **Pincel inteligente**: en **+ Pincel inteligente**, pase el pincel sobre cualquier objeto en el monitor (una persona, un sombrero, un coche) y la IA dibuja su máscara al instante. Haga clic o arrastre para incluir; **Alt+clic** o botón derecho excluye lo que sobró. **Intro** (o **Aceptar**, en la barra sobre el monitor) crea la máscara, **Esc** cancela y **Retroceso** deshace el último punto. La máscara creada es una máscara libre normal: ajuste los puntos, el suavizado, la inversión y el fotograma clave de forma como en las demás. El fotograma usado es el del cursor, y mover el cursor cancela el pincel. Si el modelo de selección inteligente (SAM 2, unos 190 MB) aún no está instalado, la propia sección muestra el botón **Instalar el modelo de selección inteligente**. Todo se ejecuta en este equipo.
 - **Seguir el objeto en el vídeo**: con una máscara libre seleccionada, en **Seguir el objeto en el vídeo** elija el **Sentido** (del cursor al final, al inicio, o clip entero) y el **Modo** (Rápido, Equilibrado o Preciso) y haga clic en **Seguir objeto**. La máscara sigue al objeto y obtiene fotogramas clave de forma. Para corregir, ajuste la forma en un fotograma y vuelva a seguir desde ahí. Con tarjeta gráfica tarda unos 0,2 s por fotograma procesado; con el procesador, unos 2 s. El seguimiento muestra el tiempo estimado antes de empezar y se detiene solo en un corte de escena (desde ahí la máscara no se modifica).
+- **Usar el objeto**: con una máscara seleccionada, los botones **Color solo en el objeto**, **Desenfocar el fondo**, **Fondo en blanco y negro** y **Aislar el objeto** combinan la máscara (opciones Invertir y Máscara de color) con un efecto en una sola edición, y la máscara seguida sigue valiendo a lo largo del vídeo. Los efectos del clip pasan a valer solo dentro (o solo fuera) de la máscara.
 - **Máscara de color (solo efectos)**: marcada, la máscara no recorta el clip; limita la corrección de color y los efectos a su área (por ejemplo, aclarar solo el rostro o desenfocar solo una matrícula). El borde suavizado de la máscara hace la transición.
 - **Forma clave**: con el botón **◇ Forma clave**, la máscara cambia de forma a lo largo del tiempo.
 - **Seguimiento de movimiento**: marque un objeto en el monitor, haga clic en **Seguir** y el programa sigue ese objeto. Otro clip puede entonces **Seguir** el movimiento, con la opción **Seguir**. Use **Soltar** para desactivarlo.
 - **Estabilización**: **Analizar y estabilizar** mide el movimiento de la cámara y compensa los temblores. Ajuste la **Suavidad** y la **Ampliación** de la imagen. Use **Quitar estabilización** para deshacer.
+
+
+![Pincel inteligente en el monitor: el contorno del objeto aparece al instante, con la barra Deshacer punto, Aceptar y Cancelar fuera del vídeo.](imagens/es/mascaras-pincel.jpg)
+
+![Pestaña Composición: Usar el objeto (Color solo en el objeto, Desenfocar el fondo, Fondo en blanco y negro, Aislar el objeto) y Seguir el objeto en el vídeo, con sentido, modo y tiempo estimado.](imagens/es/mascaras-acompanhar.jpg)
 
 ### Elementos gráficos y formas
 
@@ -561,6 +578,9 @@ El reconocimiento se ejecuta en el procesador y tarda unos 4 minutos para un ví
 
 Estas operaciones se hacen con el audio del clip tal como suena en la línea de tiempo. La opción **Silenciar el audio original** evita oír el sonido antiguo junto con el nuevo.
 
+
+![Pestaña IA local: Voz, Mejorar la voz (escenarios listos, claridad y riqueza) y Embellecer la voz.](imagens/es/ia-local-voz.jpg)
+
 ### Quitar tramos sin voz
 
 Encuentra los tramos sin voz y los quita del clip. Use **Pausa mínima** para definir la duración mínima de pausa que se cortará y luego haga clic en **Quitar tramos sin voz con IA**. Esta función necesita el modelo Silero VAD instalado; sin él, el botón no está disponible. Para cortar silencios sin IA, use la pestaña **Audio** (**Quitar silencios**).
@@ -579,6 +599,9 @@ Busca los cambios de escena del vídeo y crea un marcador en cada uno.
 Amplía una foto 2× reconstruyendo los detalles. Seleccione la imagen, vaya a la pestaña **IA** y haga clic en **Mejorar imagen con IA**. El clip pasa a usar la nueva imagen. Para volver a la original, use **Deshacer**. Sin el modelo Swin2SR, la función usa uno de los modelos de ampliación de vídeo ya instalados (Real-ESRGAN o APISR): las fotos de hasta 2 megapíxeles salen 4× más grandes y las mayores salen 2×.
 
 Amplía 4× el tramo del clip de vídeo reconstruyendo los detalles y genera un vídeo nuevo (con el audio original) que el clip pasa a usar; para volver al original, use **Deshacer**. Seleccione el clip, vaya a la pestaña **IA**, sección **Ampliar vídeo (4×)**, elija el modelo y haga clic en **Ampliar vídeo**. La aplicación evalúa su equipo (tarjeta gráfica, memoria) e indica el modelo más adecuado, con una estimación de tiempo: **Real-ESRGAN rápido** sirve para vídeos comunes y equipos sin tarjeta dedicada; **Real-ESRGAN completo** da la mejor fidelidad en vídeos reales, pero requiere tarjeta gráfica dedicada; **APISR** es para anime y dibujos. La opción **Limitar a 4K** reduce el resultado a 3840 × 2160 cuando 4× lo superaría. El trabajo se ejecuta en este equipo, fotograma a fotograma, y se puede cancelar.
+
+
+![Pestaña IA local: Ampliar vídeo (4×), con el modelo recomendado para el equipo, el tiempo estimado y el botón para instalar el modelo.](imagens/es/ia-local-ampliar.jpg)
 
 ### Asistente virtual
 

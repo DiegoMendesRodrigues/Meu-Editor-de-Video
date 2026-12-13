@@ -16,6 +16,14 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 - **IA distante dans l'éditeur :** l'onglet **IA** de la bibliothèque de l'éditeur envoie des demandes aux IA distantes à partir du clip sélectionné et de vos médias, et place automatiquement le résultat dans la bibliothèque du projet et dans la timeline.
 - **Modèles d'IA locales :** le menu **Outils › Modèles d'IA locales** gère les modèles qui s'exécutent sur votre ordinateur et qui continuent de fonctionner sans internet.
 
+**Prochaine version (en développement) : IA locale pour la couleur, la voix, l'agrandissement et les masques.** Tout s'exécute sur votre ordinateur ; rien n'est envoyé sur internet.
+
+- **Couleur avec l'IA :** **Corriger la couleur automatiquement**, palettes de couleurs en un clic et **Faire correspondre la couleur** dans l'onglet **IA locale › Couleur** ; l'amélioration d'image accepte aussi les modèles Real-ESRGAN et APISR.
+- **Agrandir la vidéo (4×) :** agrandit l'extrait du clip avec le modèle choisi pour votre ordinateur (carte graphique ou processeur), avec une durée estimée.
+- **Voix :** **Améliorer la voix** et **Embellir la voix** en temps réel, scénarios prêts calibrés d'après l'audio du clip, réduction du bruit par IA et séparation de la voix et de la musique. L'audio d'origine reste sur la timeline, sur une piste en sourdine.
+- **Masques intelligents :** le **Pinceau intelligent** dessine le masque d'un objet en quelques clics ; **Suivre l'objet** fait suivre l'objet par le masque dans la vidéo (et s'arrête tout seul à une coupe de scène) ; **Utiliser l'objet** applique couleur, flou ou noir et blanc uniquement à l'objet ou uniquement à l'arrière-plan.
+- Un trait bleu sépare les sections des onglets Propriétés, et les tâches longues affichent un avis d'avancement en haut du panneau.
+
 **Version 1.4.1 (4 décembre 2026).**
 
 - Le téléchargement des modèles d'IA réessaie automatiquement après un échec réseau et explique quoi faire lorsque le fichier n'est plus disponible.
@@ -380,6 +388,9 @@ En dessous, dans **Outils de couleur** (et dans la section **Couleur** de la bib
 - **Corriger la couleur automatiquement** et **Palettes de couleurs** : dans l'onglet **IA locale**, section **Couleur**, le bouton **Corriger la couleur automatiquement** analyse quelques images du clip et ajoute un effet **Réglages de couleur** dont l'exposition, le contraste, la dominante de couleur et la saturation sont déjà corrigés (sans modèle d'IA, uniquement sur cet ordinateur) ; si la couleur est déjà équilibrée, rien ne change. En dessous, les **Palettes de couleurs** (Noir et blanc, Cinéma, Chaud, Froid et d'autres) appliquent un style en un clic. Les valeurs restent modifiables dans l'onglet **Couleur**, et **Annuler** (Ctrl+Z) revient en arrière.
 - **Harmoniser les couleurs** : aligne la couleur et le contraste d'un clip sur ceux d'un autre. Sélectionnez le clip et utilisez **Harmoniser les couleurs avec le clip précédent** dans l'onglet **IA** : le programme compare trois images de chaque clip et crée l'effet, avec gain et décalage par canal. Réglez l'**Intensité** pour un compromis.
 
+
+![Onglet IA locale, section Couleur : Corriger la couleur automatiquement, palettes de couleurs en un clic et Faire correspondre la couleur au clip précédent.](imagens/fr/ia-local-cor.jpg)
+
 ### Masques, suivi et stabilisation
 
 ![Onglet Composition, avec les masques, le suivi de mouvement et la stabilisation.](imagens/fr/mascaras.jpg)
@@ -389,10 +400,16 @@ Ces fonctions se trouvent dans l'onglet **Composition**. Elles marchent pour les
 - **Masques** : créez une forme avec **+ Rectangle**, **+ Ellipse** ou **+ Libre** (points, avec Ctrl+clic dans le moniteur). Le masque découpe ce qui est visible du clip. Vous pouvez additionner, soustraire ou intersecter des masques, inverser le masque et adoucir le contour.
 - **Pinceau intelligent** : avec **+ Pinceau intelligent**, passez le pinceau sur n'importe quel objet dans le moniteur (une personne, un chapeau, une voiture) et l'IA dessine son masque aussitôt. Cliquez ou faites glisser pour inclure ; **Alt+clic** ou clic droit exclut ce qui est en trop. **Entrée** (ou **Accepter**, dans la barre au-dessus du moniteur) crée le masque, **Échap** annule et **Retour arrière** annule le dernier point. Le masque créé est un masque libre ordinaire : réglez les points, l'adoucissement, l'inversion et l'image clé de forme comme pour les autres. L'image utilisée est celle du curseur, et déplacer le curseur annule le pinceau. Si le modèle de sélection intelligente (SAM 2, environ 190 Mo) n'est pas encore installé, la section elle-même affiche le bouton **Installer le modèle de sélection intelligente**. Tout fonctionne sur cet ordinateur.
 - **Suivre l'objet dans la vidéo** : avec un masque libre sélectionné, sous **Suivre l'objet dans la vidéo** choisissez le **Sens** (du curseur à la fin, au début, ou clip entier) et le **Mode** (Rapide, Équilibré ou Précis) puis cliquez sur **Suivre l'objet**. Le masque suit l'objet et reçoit des images clés de forme. Pour corriger, ajustez la forme sur une image et relancez le suivi à partir de là. Avec une carte graphique, comptez environ 0,2 s par image traitée ; avec le processeur, environ 2 s. Le suivi affiche la durée estimée avant de commencer et s'arrête tout seul à une coupe de scène (à partir de là, le masque n'est pas modifié).
+- **Utiliser l'objet** : avec un masque sélectionné, les boutons **Couleur uniquement sur l'objet**, **Flouter l'arrière-plan**, **Arrière-plan en noir et blanc** et **Isoler l'objet** combinent le masque (options Inverser et Masque de couleur) avec un effet en une seule modification, et le masque suivi continue de s'appliquer tout au long de la vidéo. Les effets du clip ne s'appliquent alors qu'à l'intérieur (ou qu'à l'extérieur) du masque.
 - **Masque de couleur (effets seulement)** : coché, le masque ne découpe pas le clip ; il limite la correction colorimétrique et les effets à sa zone (par exemple, éclaircir seulement le visage ou flouter seulement une plaque). Le bord adouci du masque fait la transition.
 - **Forme clé** : avec le bouton **◇ Forme clé**, le masque change de forme au fil du temps.
 - **Suivi de mouvement** : marquez un objet dans le moniteur, cliquez sur **Suivre** et le programme suit cet objet. Un autre clip peut alors **Suivre** le mouvement, avec l'option **Suivre**. Utilisez **Libérer** pour le désactiver.
 - **Stabilisation** : **Analyser et stabiliser** mesure le mouvement de la caméra et compense les tremblements. Réglez la **Douceur** et l'**Agrandissement** de l'image. Utilisez **Supprimer la stabilisation** pour annuler.
+
+
+![Pinceau intelligent sur le moniteur : le contour de l'objet apparaît tout de suite, avec la barre Annuler le point, Accepter et Annuler sous la vidéo.](imagens/fr/mascaras-pincel.jpg)
+
+![Onglet Composition : Utiliser l'objet (Couleur uniquement sur l'objet, Flouter l'arrière-plan, Arrière-plan en noir et blanc, Isoler l'objet) et Suivre l'objet dans la vidéo, avec le sens, le mode et la durée estimée.](imagens/fr/mascaras-acompanhar.jpg)
 
 ### Éléments graphiques et formes
 
@@ -561,6 +578,9 @@ La reconnaissance s'exécute sur le processeur et prend environ 4 minutes pour u
 
 Ces opérations utilisent l'audio du clip tel qu'il sonne dans la timeline. L'option **Couper l'audio d'origine** évite d'entendre l'ancien son en même temps que le nouveau.
 
+
+![Onglet IA locale : Voix, Améliorer la voix (scénarios prêts, clarté et richesse) et Embellir la voix.](imagens/fr/ia-local-voz.jpg)
+
 ### Supprimer les passages sans parole
 
 Trouve les passages sans parole et les supprime du clip. Utilisez **Pause minimale** pour définir la durée minimale de pause qui sera coupée, puis cliquez sur **Supprimer les passages sans parole par IA**. Cette fonction nécessite le modèle Silero VAD installé ; sans lui, le bouton est indisponible. Pour couper les silences sans IA, utilisez l'onglet **Audio** (**Supprimer les silences**).
@@ -579,6 +599,9 @@ Cherche les changements de scène de la vidéo et crée un marqueur sur chacun.
 Agrandit une photo 2× en reconstruisant les détails. Sélectionnez l'image, allez dans l'onglet **IA** et cliquez sur **Améliorer l'image par IA**. Le clip utilise désormais la nouvelle image. Pour revenir à l'original, utilisez **Annuler**. Sans le modèle Swin2SR, la fonction utilise l'un des modèles d'agrandissement vidéo déjà installés (Real-ESRGAN ou APISR) : les photos jusqu'à 2 mégapixels sont agrandies 4×, les plus grandes 2×.
 
 Agrandit 4× la portion du clip vidéo en reconstruisant les détails, et génère une nouvelle vidéo (avec l'audio d'origine) que le clip utilise ensuite ; pour revenir à l'original, utilisez **Annuler**. Sélectionnez le clip, allez dans l'onglet **IA**, section **Agrandir la vidéo (4×)**, choisissez le modèle et cliquez sur **Agrandir la vidéo**. L'application évalue votre ordinateur (carte graphique, mémoire) et indique le modèle le plus adapté, avec une estimation de durée : **Real-ESRGAN rapide** convient aux vidéos courantes et aux ordinateurs sans carte dédiée ; **Real-ESRGAN complet** offre la meilleure fidélité sur les vidéos réelles mais exige une carte graphique dédiée ; **APISR** est pour l'anime et les dessins animés. L'option **Limiter à 4K** réduit le résultat à 3840 × 2160 quand 4× le dépasserait. Le travail s'effectue sur cet ordinateur, image par image, et peut être annulé.
+
+
+![Onglet IA locale : Agrandir la vidéo (4×), avec le modèle recommandé pour l'ordinateur, la durée estimée et le bouton d'installation du modèle.](imagens/fr/ia-local-ampliar.jpg)
 
 ### Assistant virtuel
 

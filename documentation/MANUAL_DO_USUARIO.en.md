@@ -16,6 +16,14 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 - **Remote AI in the editor:** the **AI** tab of the editor library sends requests to remote AIs using the selected clip and your media, and places the result in the project library and on the timeline automatically.
 - **Local AI Models:** the **Tools › Local AI Models** menu manages the models that run on your computer, which keep working without internet.
 
+**Next version (in development): local AI for color, voice, upscaling and masks.** Everything runs on your computer; nothing is sent to the internet.
+
+- **Color with AI:** **Correct color automatically**, one-click color palettes and **Match color** in the **Local AI › Color** tab; image enhancement now also accepts Real-ESRGAN and APISR models.
+- **Upscale video (4×):** enlarges the clip's range with the model chosen for your computer (graphics card or processor), with an estimated time.
+- **Voice:** **Enhance voice** and **Beautify voice** in real time, ready-made scenarios calibrated by the clip's audio, AI noise reduction and voice and music separation. The original audio stays on the timeline, on a muted track.
+- **Smart masks:** the **Smart brush** draws an object's mask with a few clicks; **Track object** makes the mask follow the object through the video (and stops by itself at a scene cut); **Use the object** applies color, blur or black and white only to the object or only to the background.
+- A blue line separates the sections of the Properties tabs, and long tasks show a progress notice at the top of the panel.
+
 **Version 1.4.1 (December 4, 2026).**
 
 - The AI model download retries on its own after a network failure and explains what to do when the file is no longer online.
@@ -380,6 +388,9 @@ Below, in **Color tools** (and in the **Color** section of the library), are the
 - **Correct color automatically** and **Color palettes**: in the **Local AI** tab, in the **Color** section, the **Correct color automatically** button analyzes a few frames of the clip and adds a **Color adjustments** effect with exposure, contrast, color cast and saturation already corrected (no AI model, only on this computer); if the color is already balanced, nothing changes. Below, the **Color palettes** (Black and white, Cinema, Warm, Cool and others) apply a style in one click. The values stay editable in the **Color** tab, and **Undo** (Ctrl+Z) reverts everything.
 - **Match color**: matches the color and contrast of one clip to another's. Select the clip and use **Match color with previous clip** in the **AI** tab: the program compares three frames of each clip and creates the effect, with gain and offset per channel. Adjust the **Intensity** for a middle ground.
 
+
+![IA Local tab, Color section: Correct color automatically, one-click color palettes and Match color with previous clip.](imagens/en/ia-local-cor.jpg)
+
 ### Masks, tracking and stabilization
 
 ![Composition tab, with masks, motion tracking and stabilization.](imagens/en/mascaras.jpg)
@@ -389,10 +400,16 @@ These features are in the **Composition** tab. They work for videos, images, tex
 - **Masks**: create a shape with **+ Rectangle**, **+ Ellipse** or **+ Freehand** (points, with Ctrl+click in the monitor). The mask crops what is visible of the clip. You can add, subtract or intersect masks, invert the mask and feather the outline.
 - **Smart brush**: under **+ Smart brush**, brush over any object on the monitor (a person, a hat, a car) and the AI draws its mask instantly. Click or drag to include; **Alt+click** or right-click excludes what was wrongly included. **Enter** (or **Accept**, on the bar over the monitor) creates the mask, **Esc** cancels and **Backspace** undoes the last point. The resulting mask is an ordinary free mask: adjust its points, feather, inversion and shape key like any other. The frame used is the one at the cursor, and moving the cursor cancels the brush. If the smart selection model (SAM 2, about 190 MB) is not installed yet, the section itself shows the **Install the smart selection model** button. Everything runs on this computer.
 - **Track the object in the video**: with a free mask selected, under **Track the object in the video** choose the **Direction** (cursor to end, to start, or whole clip) and the **Mode** (Fast, Balanced or Precise) and click **Track object**. The mask follows the object and gains shape keys. To correct it, adjust the shape on a frame and track again from there. With a graphics card it takes about 0.2 s per processed frame; on the CPU, about 2 s. The tracking shows the estimated time before it starts and stops by itself at a scene cut (the mask is not changed from there on).
+- **Use the object**: with a mask selected, the buttons **Color only on the object**, **Blur the background**, **Black-and-white background** and **Isolate the object** combine the mask (the Invert and Color mask options) with an effect in a single edit, and the tracked mask keeps working along the video. The clip's effects then apply only inside (or only outside) the mask.
 - **Color mask (effects only)**: when checked, the mask does not crop the clip; it limits color correction and effects to its area (for example, brighten only the face or blur only a license plate). The feathered edge of the mask makes the transition.
 - **Shape key**: with the **◇ Shape key** button, the mask changes shape over time.
 - **Motion tracking**: mark an object in the monitor, click **Track** and the program follows that object. Another clip can then **Follow** the motion, with the **Follow** option. Use **Release** to turn it off.
 - **Stabilization**: **Analyze and stabilize** measures the camera motion and compensates for shakes. Adjust the **Smoothness** and the image **Zoom**. Use **Remove stabilization** to undo.
+
+
+![Smart brush on the monitor: the object's outline appears instantly, with the Undo point, Accept and Cancel bar below the video.](imagens/en/mascaras-pincel.jpg)
+
+![Composition tab: Use the object (Color only on the object, Blur the background, Black-and-white background, Isolate the object) and Track the object in the video, with direction, mode and estimated time.](imagens/en/mascaras-acompanhar.jpg)
 
 ### Graphic elements and shapes
 
@@ -561,6 +578,9 @@ Recognition runs on the processor and takes about 4 minutes for a 10-minute vide
 
 These operations use the clip's audio as it sounds on the timeline. The **Mute the original audio** option avoids hearing the old sound together with the new one.
 
+
+![Local AI tab: Voice, Enhance voice (ready-made scenarios, clarity and richness) and Beautify voice.](imagens/en/ia-local-voz.jpg)
+
 ### Remove parts without speech
 
 Finds the parts without speech and removes them from the clip. Use **Minimum pause** to set the minimum pause length to be cut, then click **Remove parts without speech with AI**. This feature needs the Silero VAD model installed; without it, the button is unavailable. To cut silences without AI, use the **Audio** tab (**Remove silences**).
@@ -579,6 +599,9 @@ Searches for scene changes in the video and creates a marker on each one.
 Enlarges a photo 2× by reconstructing details. Select the image, go to the **AI** tab and click **Enhance image with AI**. If the model is not installed yet, the **Install the image enhancement model** button appears in the same tab. The clip starts using the new image. To return to the original, use **Undo**. Without the Swin2SR model, the feature uses one of the video upscaling models already installed (Real-ESRGAN or APISR): photos up to 2 megapixels come out 4× larger, and larger ones come out 2×.
 
 Enlarges the video clip's section 4× by reconstructing details, and generates a new video (with the original audio) that the clip then uses; to return to the original, use **Undo**. Select the clip, go to the **AI** tab, **Upscale video (4×)** section, choose the model and click **Upscale video**. The application evaluates your computer (graphics card, memory) and suggests the most suitable model, with a time estimate: **Real-ESRGAN fast** is for ordinary videos and computers without a dedicated card; **Real-ESRGAN full** gives the best fidelity on real videos but needs a dedicated graphics card; **APISR** is for anime and cartoons. The **Limit to 4K** option reduces the result to 3840 × 2160 when 4× would exceed it. The work runs on this computer, frame by frame, and can be cancelled.
+
+
+![Local AI tab: Upscale video (4×), with the model recommended for this computer, the estimated time and the install button.](imagens/en/ia-local-ampliar.jpg)
 
 ### Virtual assistant
 

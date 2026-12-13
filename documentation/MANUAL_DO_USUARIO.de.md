@@ -16,6 +16,14 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 - **Remote-KI im Editor:** Die Registerkarte **KI** der Editor-Bibliothek sendet Anfragen an die Remote-KIs, mit dem ausgewählten Clip und Ihren Medien, und legt das Ergebnis automatisch in der Projektbibliothek und auf der Zeitleiste ab.
 - **Lokale KI-Modelle:** Das Menü **Werkzeuge › Lokale KI-Modelle** verwaltet die Modelle, die auf Ihrem Computer laufen und weiterhin ohne Internet funktionieren.
 
+**Nächste Version (in Entwicklung): lokale KI für Farbe, Stimme, Vergrößerung und Masken.** Alles läuft auf Ihrem Computer; nichts wird ins Internet gesendet.
+
+- **Farbe mit KI:** **Farbe automatisch korrigieren**, Farbpaletten mit einem Klick und **Farbe angleichen** im Reiter **Lokale KI › Farbe**; die Bildverbesserung akzeptiert jetzt auch Real-ESRGAN- und APISR-Modelle.
+- **Video hochskalieren (4×):** vergrößert den Clipabschnitt mit dem für Ihren Computer gewählten Modell (Grafikkarte oder Prozessor), mit geschätzter Zeit.
+- **Stimme:** **Stimme verbessern** und **Stimme verschönern** in Echtzeit, fertige Szenarien nach dem Ton des Clips kalibriert, KI-Rauschreduzierung und Trennung von Stimme und Musik. Der Originalton bleibt auf der Zeitleiste, auf einer stummgeschalteten Spur.
+- **Intelligente Masken:** Der **Intelligente Pinsel** zeichnet die Maske eines Objekts mit wenigen Klicks; **Objekt verfolgen** lässt die Maske dem Objekt im Video folgen (und hält an einem Szenenschnitt von selbst an); **Objekt verwenden** wendet Farbe, Unschärfe oder Schwarzweiß nur auf das Objekt oder nur auf den Hintergrund an.
+- Eine blaue Linie trennt die Abschnitte der Reiter von Eigenschaften, und lange Aufgaben zeigen oben im Bereich einen Fortschrittshinweis.
+
 **Version 1.4.1 (4. Dezember 2026).**
 
 - Der Download der KI-Modelle versucht es nach einem Netzwerkfehler von selbst erneut und erklärt, was zu tun ist, wenn die Datei nicht mehr online ist.
@@ -380,6 +388,9 @@ Darunter, unter **Farbwerkzeuge** (und im Bereich **Farbe** der Bibliothek), bef
 - **Farbe automatisch korrigieren** und **Farbpaletten**: Auf der Registerkarte **Lokale KI** im Abschnitt **Farbe** analysiert die Schaltfläche **Farbe automatisch korrigieren** einige Bilder des Clips und fügt einen Effekt **Farbanpassungen** mit bereits korrigierter Belichtung, Kontrast, Farbstich und Sättigung hinzu (ohne KI-Modell, nur auf diesem Computer); ist die Farbe bereits ausgewogen, ändert sich nichts. Darunter wenden die **Farbpaletten** (Schwarzweiß, Kino, Warm, Kalt und weitere) mit einem Klick einen Stil an. Die Werte bleiben auf der Registerkarte **Farbe** bearbeitbar, und **Rückgängig** (Strg+Z) macht alles rückgängig.
 - **Farbe angleichen**: gleicht Farbe und Kontrast eines Clips an die eines anderen an. Wählen Sie den Clip aus und verwenden Sie auf der Registerkarte **KI** die Option **Farbe an vorherigen Clip angleichen**: Das Programm vergleicht drei Bilder jedes Clips und erstellt den Effekt mit Verstärkung und Versatz pro Kanal. Stellen Sie die **Intensität** für einen Mittelweg ein.
 
+
+![Reiter Lokale KI, Abschnitt Farbe: Farbe automatisch korrigieren, Farbpaletten mit einem Klick und Farbe an vorherigen Clip angleichen.](imagens/de/ia-local-cor.jpg)
+
 ### Masken, Verfolgung und Stabilisierung
 
 ![Registerkarte Komposition mit Masken, Bewegungs-Tracking und Stabilisierung.](imagens/de/mascaras.jpg)
@@ -389,10 +400,16 @@ Diese Funktionen befinden sich auf der Registerkarte **Komposition**. Sie funkti
 - **Masken**: Erstellen Sie eine Form mit **+ Rechteck**, **+ Ellipse** oder **+ Frei** (Punkte, mit Strg+Klick im Monitor). Die Maske beschneidet, was vom Clip sichtbar ist. Sie können Masken addieren, subtrahieren oder schneiden, die Maske umkehren und die Kontur weichzeichnen.
 - **Intelligenter Pinsel**: Streichen Sie unter **+ Intelligenter Pinsel** im Monitor mit dem Pinsel über ein beliebiges Objekt (eine Person, einen Hut, ein Auto), und die KI zeichnet sofort dessen Maske. Klicken oder ziehen schließt ein; **Alt+Klick** oder Rechtsklick schließt Überflüssiges aus. **Eingabe** (oder **Übernehmen** in der Leiste über dem Monitor) erstellt die Maske, **Esc** bricht ab und **Rücktaste** macht den letzten Punkt rückgängig. Die erstellte Maske ist eine gewöhnliche freie Maske: Passen Sie Punkte, Weichzeichnung, Umkehrung und Formschlüssel wie bei den anderen an. Verwendet wird das Bild am Cursor; ein Bewegen des Cursors bricht den Pinsel ab. Ist das Modell für die intelligente Auswahl (SAM 2, etwa 190 MB) noch nicht installiert, zeigt der Abschnitt selbst die Schaltfläche **Modell für die intelligente Auswahl installieren**. Alles läuft auf diesem Computer.
 - **Objekt im Video verfolgen**: Wählen Sie bei ausgewählter freier Maske unter **Objekt im Video verfolgen** die **Richtung** (Cursor bis Ende, bis Anfang oder ganzer Clip) und den **Modus** (Schnell, Ausgewogen oder Genau) und klicken Sie auf **Objekt verfolgen**. Die Maske folgt dem Objekt und erhält Formschlüssel. Zum Korrigieren die Form in einem Bild anpassen und von dort erneut verfolgen. Mit Grafikkarte dauert es etwa 0,2 s pro verarbeitetem Bild, mit dem Prozessor etwa 2 s. Die Verfolgung zeigt vor dem Start die geschätzte Zeit und hält an einem Szenenschnitt von selbst an (ab dort wird die Maske nicht verändert).
+- **Objekt verwenden**: Bei ausgewählter Maske verbinden die Schaltflächen **Farbe nur auf dem Objekt**, **Hintergrund weichzeichnen**, **Hintergrund in Schwarzweiß** und **Objekt freistellen** die Maske (Optionen Umkehren und Farbmaske) mit einem Effekt in einem einzigen Bearbeitungsschritt, und die verfolgte Maske gilt weiter im ganzen Video. Die Effekte des Clips gelten dann nur innerhalb (oder nur außerhalb) der Maske.
 - **Farbmaske (nur Effekte)**: Wenn aktiviert, beschneidet die Maske den Clip nicht; sie begrenzt Farbkorrektur und Effekte auf ihren Bereich (zum Beispiel nur das Gesicht aufhellen oder nur ein Nummernschild unscharf machen). Der weiche Rand der Maske bildet den Übergang.
 - **Formschlüssel**: Mit der Schaltfläche **◇ Formschlüssel** ändert die Maske im Lauf der Zeit ihre Form.
 - **Bewegungsverfolgung**: Markieren Sie ein Objekt im Monitor, klicken Sie auf **Verfolgen**, und das Programm folgt diesem Objekt. Ein anderer Clip kann dann mit der Option **Folgen** der Bewegung **folgen**. Verwenden Sie **Lösen**, um es auszuschalten.
 - **Stabilisierung**: **Analysieren und stabilisieren** misst die Kamerabewegung und gleicht Wackeln aus. Stellen Sie **Glättung** und **Vergrößerung** des Bildes ein. Verwenden Sie **Stabilisierung entfernen**, um es rückgängig zu machen.
+
+
+![Intelligenter Pinsel im Monitor: Die Kontur des Objekts erscheint sofort, mit der Leiste Punkt rückgängig, Übernehmen und Abbrechen unter dem Video.](imagens/de/mascaras-pincel.jpg)
+
+![Reiter Komposition: Objekt verwenden (Farbe nur auf dem Objekt, Hintergrund weichzeichnen, Hintergrund in Schwarzweiß, Objekt freistellen) und Objekt im Video verfolgen, mit Richtung, Modus und geschätzter Zeit.](imagens/de/mascaras-acompanhar.jpg)
 
 ### Grafikelemente und Formen
 
@@ -561,6 +578,9 @@ Die Erkennung läuft auf dem Prozessor und dauert für ein 10-minütiges Video e
 
 Diese Vorgänge verwenden den Ton des Clips so, wie er in der Zeitleiste klingt. Die Option **Originalton stummschalten** verhindert, dass der alte Ton zusammen mit dem neuen zu hören ist.
 
+
+![Reiter Lokale KI: Stimme, Stimme verbessern (fertige Szenarien, Klarheit und Fülle) und Stimme verschönern.](imagens/de/ia-local-voz.jpg)
+
 ### Abschnitte ohne Sprache entfernen
 
 Findet die Abschnitte ohne Sprache und entfernt sie aus dem Clip. Legen Sie mit **Mindestpause** die Mindestdauer einer Pause fest, die geschnitten wird, und klicken Sie dann auf **Abschnitte ohne Sprache mit KI entfernen**. Diese Funktion benötigt das installierte Modell Silero VAD; ohne es ist die Schaltfläche nicht verfügbar. Um Stille ohne KI zu schneiden, verwenden Sie die Registerkarte **Audio** (**Stille entfernen**).
@@ -579,6 +599,9 @@ Sucht nach Szenenwechseln im Video und erstellt an jedem einen Marker.
 Vergrößert ein Foto um 2× und rekonstruiert dabei Details. Wählen Sie das Bild aus, gehen Sie zur Registerkarte **KI** und klicken Sie auf **Bild mit KI verbessern**. Der Clip verwendet nun das neue Bild. Um zum Original zurückzukehren, verwenden Sie **Rückgängig**. Ohne das Modell Swin2SR nutzt die Funktion eines der bereits installierten Video-Vergrößerungsmodelle (Real-ESRGAN oder APISR): Fotos bis 2 Megapixel werden 4× größer, größere 2×.
 
 Vergrößert den Abschnitt des Videoclips um 4× und rekonstruiert dabei Details; es entsteht ein neues Video (mit dem Originalton), das der Clip anschließend verwendet; um zum Original zurückzukehren, verwenden Sie **Rückgängig**. Wählen Sie den Clip aus, gehen Sie zur Registerkarte **KI**, Abschnitt **Video hochskalieren (4×)**, wählen Sie das Modell und klicken Sie auf **Video hochskalieren**. Die Anwendung prüft Ihren Computer (Grafikkarte, Speicher) und empfiehlt das passende Modell samt Zeitschätzung: **Real-ESRGAN schnell** eignet sich für normale Videos und Computer ohne dedizierte Karte; **Real-ESRGAN vollständig** bietet die beste Treue bei echten Videos, erfordert aber eine dedizierte Grafikkarte; **APISR** ist für Anime und Zeichentrick. Die Option **Auf 4K begrenzen** reduziert das Ergebnis auf 3840 × 2160, wenn 4× darüber läge. Die Arbeit läuft auf diesem Computer, Bild für Bild, und kann abgebrochen werden.
+
+
+![Reiter Lokale KI: Video hochskalieren (4×), mit dem für den Computer empfohlenen Modell, der geschätzten Zeit und der Schaltfläche zum Installieren des Modells.](imagens/de/ia-local-ampliar.jpg)
 
 ### Virtueller Assistent
 
