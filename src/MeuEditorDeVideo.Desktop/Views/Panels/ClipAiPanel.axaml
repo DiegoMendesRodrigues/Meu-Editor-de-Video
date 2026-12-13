@@ -6,6 +6,7 @@
              xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
              xmlns:ins="using:MeuEditorDeVideo.Presentation.ViewModels.Inspector"
              xmlns:conv="using:MeuEditorDeVideo.Desktop.Converters"
+             xmlns:vmd="using:MeuEditorDeVideo.Domain.Effects"
              x:DataType="ins:AiInspectorViewModel">
     <!-- Aba "IA" do painel C (F10): recursos de IA local. Sem modelo instalado, cada recurso aparece como indisponível. -->
     <UserControl.Styles>
@@ -191,6 +192,33 @@
                     <Border Classes="ins-secao"><TextBlock Text="Aprimorar voz" Classes="ins-section" /></Border>
                     <TextBlock Text="Reduz o ruído e realça a voz com efeitos em tempo real, acrescentados à pilha do clipe: nenhum arquivo de áudio é reescrito e tudo continua editável na aba Efeitos. A redução de ruído por IA, acima, é aplicada uma vez."
                                Classes="ai-status" />
+                    <TextBlock Text="A redução de ruído por IA e a separação de voz e música precisam do modelo de melhoria de voz, que ainda não está instalado."
+                               Classes="ai-status" IsVisible="{Binding VoiceNeedsInstall}" />
+                    <Button Content="{Binding VoiceInstallText}" Command="{Binding InstallVoiceModelCommand}" Classes="ai-button"
+                            IsVisible="{Binding VoiceNeedsInstall}" AutomationProperties.Name="Instalar o modelo de melhoria de voz"
+                            ToolTip.Tip="Baixa o modelo de uma origem oficial fixa e confere a assinatura SHA-256; nenhum dado seu é enviado." />
+                    <CheckBox Content="Calibrar pelo áudio do clipe" IsChecked="{Binding ScenarioCalibrate}" Margin="0,2,0,0"
+                              ToolTip.Tip="Mede o ruído de fundo, o rumor de graves, o tom, a variação de volume e a reverberação da sala, e ajusta Clareza, Riqueza e Embelezamento a eles. Desligado, usa os valores fixos do cenário." />
+                    <CheckBox Content="Reduzir ruído com IA antes (gera áudio novo)" IsChecked="{Binding ScenarioAiDenoise}" IsEnabled="{Binding VoiceAvailable}" Margin="0,0,0,2"
+                              ToolTip.Tip="Passa o áudio pela redução de ruído por IA (GTCRN), uma vez, numa trilha nova; o original é silenciado se a caixa Silenciar o áudio original estiver marcada, e os efeitos em tempo real vão para o áudio novo. Indicado para vento, trânsito e ruído que varia. Exige o modelo de melhoria de voz." />
+                    <TextBlock Text="Cenários prontos" Classes="ins-label" Margin="0,2,0,4" />
+                    <ItemsControl ItemsSource="{Binding VoiceScenarios}" AutomationProperties.Name="Cenários de voz" Margin="0,0,0,6">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vmd:VoiceScenario">
+                                <Button Classes="ai-button" Margin="0,0,4,4" ToolTip.Tip="{Binding Description}"
+                                        AutomationProperties.Name="{Binding Name, StringFormat='Cenário de voz: {0}'}"
+                                        Command="{Binding $parent[UserControl].((ins:AiInspectorViewModel)DataContext).ApplyVoiceScenarioCommand}"
+                                        CommandParameter="{Binding Id}">
+                                    <TextBlock Text="{Binding Name}" TextWrapping="Wrap" TextAlignment="Center" />
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                     <DockPanel Margin="0,0,0,4">
                         <TextBlock Text="Clareza" Classes="ins-label" Width="92" />
                         <TextBlock DockPanel.Dock="Right" Text="{Binding VoiceClarityDisplay}" Width="40" TextAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource Med.Text}" />

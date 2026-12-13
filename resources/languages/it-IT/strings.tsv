@@ -4318,3 +4318,37 @@ c8aa47ed	Rimuovi miglioramento
 fd953a1d	Ricchezza della voce
 5ca1e4f5	Voce migliorata con effetti in tempo reale. Sposta Chiarezza e Ricchezza per regolare, oppure modifica nella scheda Effetti.
 c244b640	Voce abbellita con effetti in tempo reale. Sposta Abbellimento per regolare, oppure modifica nella scheda Effetti.
+f1945182	Abbassa la musica sotto la voce
+f5524995	Scenario "{0}" applicato. Regola Chiarezza, Ricchezza e Abbellimento oppure modifica nella scheda Effetti.
+0a2230f8	Scenario voce: {0}
+333d8819	Scenari voce
+26496edc	Scenari pronti
+b3b65b45	Intervista di gruppo
+b3dcc939	Voce fuori campo in ambiente interno
+2f5261d1	Musica abbassata in {0} tratti con parlato.
+b123957e	Nessun parlato trovato nella clip della voce; la musica non è stata modificata.
+2aea8c21	Per abbassare la musica sotto il parlato, installa il modello di rilevamento del parlato (Strumenti › Modelli IA).
+b768d577	Valorizza la voce e abbassa la musica che suona insieme ogni volta che c'è parlato.
+ff863e62	Vento, traffico e spazi aperti: più riduzione del rumore, forte taglio dei bassi e alta presenza.
+f76db0c1	Vlog all'aperto
+8bf76cdb	Voce piena e calda, con un breve riverbero.
+76825352	Voce con musica di sottofondo
+c9c8df86	Voce: {0}
+446b699b	Voci più uniformi: compressione e presenza medie, senza riverbero.
+576a7231	Calibra in base all'audio della clip
+13689f30	Misura il rumore di fondo, il rombo dei bassi, il tono, la variazione di volume e il riverbero della stanza, e vi adatta Chiarezza, Ricchezza e Abbellimento. Disattivato, usa i valori fissi dello scenario.
+5b12317e	Nessuna musica suona insieme alla voce; mettila su un'altra traccia audio, oppure usa una clip con voce e musica mescolate e attiva l'IA (modello di miglioramento della voce).
+3a322fc5	Impossibile misurare l'audio: uso i valori predefiniti dello scenario.
+ae463679	Preparazione dello scenario voce…
+00d23946	Riduci prima il rumore con l'IA (crea nuovo audio)
+aaaa9a8a	Nessun parlato chiaro per calibrare: uso i valori predefiniti dello scenario.
+be0ccca8	Separa voce e musica (IA)
+c1b45259	Valori calibrati in base all'audio della clip.
+b5185593	Voce e ambiente separati su nuove tracce; l'originale è stato silenziato.
+06cd1454	Audio senza rumore (IA) su una nuova traccia; l'originale è stato silenziato.
+518ed3d9	La riduzione del rumore con IA e la separazione di voce e musica richiedono il modello di miglioramento della voce, non ancora installato.
+b77b604a	Installa il modello di miglioramento della voce
+10a4126d	Installa il modello di miglioramento della voce ({0})
+f77e9b49	Fa passare l'audio nella riduzione del rumore con IA (GTCRN), una sola volta, su una nuova traccia; l'originale viene silenziato se la casella Silenzia l'audio originale è selezionata, e gli effetti in tempo reale vanno sul nuovo audio. Adatto a vento, traffico e rumore variabile. Richiede il modello di miglioramento della voce.
+e1259658	Voce e ambiente separati su nuove tracce; l'originale resta udibile.
+f4c321d0	Audio senza rumore (IA) su una nuova traccia; l'originale resta udibile.

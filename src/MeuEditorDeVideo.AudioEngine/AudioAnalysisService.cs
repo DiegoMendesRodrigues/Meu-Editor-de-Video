@@ -3,6 +3,7 @@ using MeuEditorDeVideo.AudioEngine.Dsp;
 using MeuEditorDeVideo.AudioEngine.Speech;
 using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Domain.Editing;
+using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
 using Microsoft.Extensions.DependencyInjection;
@@ -47,6 +48,19 @@ public sealed class AudioAnalysisService(IAudioSampleSourceFactory factory) : IA
             .Where(t => t < clip.End)
             .ToList();
         return result;
+    }, cancellationToken);
+
+    /// <summary>Limite de áudio analisado para calibrar a voz (o começo do clipe).</summary>
+    public static readonly MediaTime MaxVoiceProfileDuration = MediaTime.FromSeconds(120);
+
+    public Task<VoiceProfile> MeasureVoiceProfileAsync(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths,
+        CancellationToken cancellationToken = default) => Task.Run(() =>
+    {
+        var profiler = new VoiceProfiler();
+        // Som original: sem os efeitos do clipe, para a medida não mudar depois de aplicar o aprimoramento.
+        RenderClip(project, clip with { Effects = [] }, paths, applyGain: false, MediaTime.Min(clip.Duration, MaxVoiceProfileDuration),
+            s => profiler.Add(s), cancellationToken);
+        return profiler.Result();
     }, cancellationToken);
 
     public Task<AudioSyncResult?> FindSyncAsync(Project project, Clip reference, Clip other, IReadOnlyDictionary<Guid, string> paths,

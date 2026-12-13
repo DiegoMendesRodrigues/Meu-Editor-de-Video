@@ -4320,3 +4320,37 @@ c8aa47ed	Alisin ang pagpapahusay
 fd953a1d	Lalim ng boses
 5ca1e4f5	Napahusay ang boses gamit ang mga real-time na epekto. Igalaw ang Linaw at Lalim para mag-adjust, o mag-edit sa tab na Mga Epekto.
 c244b640	Napaganda ang boses gamit ang mga real-time na epekto. Igalaw ang Pagpapaganda para mag-adjust, o mag-edit sa tab na Mga Epekto.
+f1945182	Hinaan ang musika sa ilalim ng boses
+f5524995	Na-apply ang senaryong "{0}". I-adjust ang Linaw, Lalim at Pagpapaganda o mag-edit sa tab na Mga Epekto.
+0a2230f8	Senaryo ng boses: {0}
+333d8819	Mga senaryo ng boses
+26496edc	Mga handang senaryo
+b3b65b45	Panayam ng grupo
+b3dcc939	Voice-over sa loob ng bahay
+2f5261d1	Hininaan ang musika sa {0} bahagi na may salita.
+b123957e	Walang nakitang salita sa clip ng boses; hindi binago ang musika.
+2aea8c21	Para hinaan ang musika sa ilalim ng salita, i-install ang modelo ng pag-detect ng pagsasalita (Mga Tool › Mga AI Model).
+b768d577	Pinapahusay ang boses at hinihinaan ang musikang sabay na tumutugtog tuwing may salita.
+ff863e62	Hangin, trapiko at bukas na lugar: mas maraming pagbabawas ng ingay, malakas na pagputol ng bass at mataas na presensya.
+f76db0c1	Vlog sa labas
+8bf76cdb	Buo at maaliwalas na boses na may maikling reverb.
+76825352	Boses na may background music
+c9c8df86	Boses: {0}
+446b699b	Mas pantay na mga boses: katamtamang compression at presensya, walang reverb.
+576a7231	I-calibrate ayon sa audio ng clip
+13689f30	Sinusukat ang ingay sa background, dagundong ng bass, tono, pagbabago ng lakas ng tunog at reverb ng kuwarto, at ina-adjust ang Linaw, Lalim at Pagpapaganda ayon dito. Kapag naka-off, ginagamit ang mga nakapirming halaga ng senaryo.
+5b12317e	Walang musikang tumutugtog kasabay ng boses; ilagay ito sa ibang audio track, o gumamit ng clip na may magkahalong boses at musika at i-on ang AI (modelo ng pagpapahusay ng boses).
+3a322fc5	Hindi masukat ang audio: gagamitin ang mga default na halaga ng senaryo.
+ae463679	Inihahanda ang senaryo ng boses…
+00d23946	Bawasan muna ang ingay gamit ang AI (gumagawa ng bagong audio)
+aaaa9a8a	Walang malinaw na salita para i-calibrate: gagamitin ang mga default na halaga ng senaryo.
+be0ccca8	Paghiwalayin ang boses at musika (AI)
+c1b45259	Na-calibrate ang mga halaga ayon sa audio ng clip.
+b5185593	Naghiwalay ang boses at paligid sa mga bagong track; na-mute ang orihinal.
+06cd1454	Audio na walang ingay (AI) sa bagong track; na-mute ang orihinal.
+518ed3d9	Kailangan ng AI na pagbabawas ng ingay at paghihiwalay ng boses at musika ang modelo ng pagpapahusay ng boses, na hindi pa naka-install.
+b77b604a	I-install ang modelo ng pagpapahusay ng boses
+10a4126d	I-install ang modelo ng pagpapahusay ng boses ({0})
+f77e9b49	Ipinapasa ang audio sa AI na pagbabawas ng ingay (GTCRN), isang beses, sa bagong track; mamu-mute ang orihinal kung may check ang kahon na I-mute ang orihinal na audio, at mapupunta ang mga real-time na epekto sa bagong audio. Angkop para sa hangin, trapiko at nagbabagong ingay. Kailangan ang modelo ng pagpapahusay ng boses.
+e1259658	Naghiwalay ang boses at paligid sa mga bagong track; maririnig pa rin ang orihinal.
+f4c321d0	Audio na walang ingay (AI) sa bagong track; maririnig pa rin ang orihinal.

@@ -412,7 +412,7 @@ public sealed class VisionTests : IDisposable
     }
 
     [Fact]
-    public void Audio_gerado_vai_para_trilhas_novas_e_silencia_o_original()
+    public void Audio_gerado_vai_para_trilhas_novas_e_silencia_a_trilha_do_original_sem_mexer_no_volume()
     {
         var media = new MediaAsset
         {
@@ -437,6 +437,14 @@ public sealed class VisionTests : IDisposable
         Assert.Equal(clip.Start, placed.Start);
         Assert.Equal(clip.Duration, placed.Duration);
         Assert.Equal(MediaTime.Zero, placed.SourceIn);
-        Assert.Equal(0, tracks[audioIndex + 2].Clips.Single().Volume);
+        // O original continua na linha do tempo, com o mesmo volume; só a trilha dele fica silenciada (botão "Silenciar trilha").
+        var originalTrack = tracks[audioIndex + 2];
+        Assert.Equal(clip.Volume, originalTrack.Clips.Single().Volume);
+        Assert.True(originalTrack.IsMuted);
+        Assert.False(tracks[0].IsMuted);
+        Assert.False(tracks[1].IsMuted);
+        // Sem silenciar, a trilha do original fica como estava.
+        var kept = new PlaceGeneratedAudioCommand(seq.Id, [new(clip.Id, [voice.Id])], ["Voz (IA)"], false).Apply(p);
+        Assert.All(kept.MainSequence.Tracks, t => Assert.False(t.IsMuted));
     }
 }

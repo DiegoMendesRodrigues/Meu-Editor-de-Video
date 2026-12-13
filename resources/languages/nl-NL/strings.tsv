@@ -4320,3 +4320,37 @@ c8aa47ed	Verbetering verwijderen
 fd953a1d	Rijkdom van de stem
 5ca1e4f5	Stem verbeterd met realtime-effecten. Verschuif Helderheid en Rijkdom om aan te passen, of bewerk op het tabblad Effecten.
 c244b640	Stem verfraaid met realtime-effecten. Verschuif Verfraaiing om aan te passen, of bewerk op het tabblad Effecten.
+f1945182	Muziek onder de stem verlagen
+f5524995	Scenario "{0}" toegepast. Pas Helderheid, Rijkdom en Verfraaiing aan of bewerk op het tabblad Effecten.
+0a2230f8	Stemscenario: {0}
+333d8819	Stemscenario's
+26496edc	Kant-en-klare scenario's
+b3b65b45	Groepsinterview
+b3dcc939	Voice-over binnenshuis
+2f5261d1	Muziek verlaagd in {0} delen met spraak.
+b123957e	Geen spraak gevonden in de stemclip; de muziek is niet gewijzigd.
+2aea8c21	Installeer het model voor spraakdetectie (Hulpmiddelen › AI-modellen) om de muziek onder de spraak te verlagen.
+b768d577	Versterkt de stem en verlaagt de muziek die tegelijk speelt zodra er gesproken wordt.
+ff863e62	Wind, verkeer en open ruimtes: meer ruisonderdrukking, sterke basafsnijding en hoge aanwezigheid.
+f76db0c1	Vlog buiten
+8bf76cdb	Volle, warme stem met een korte galm.
+76825352	Stem met achtergrondmuziek
+c9c8df86	Stem: {0}
+446b699b	Gelijkmatigere stemmen: gemiddelde compressie en aanwezigheid, geen galm.
+576a7231	Kalibreren op de audio van de clip
+13689f30	Meet de achtergrondruis, basgebrom, toon, volumevariatie en galm van de ruimte en stemt Helderheid, Rijkdom en Verfraaiing daarop af. Uitgeschakeld gebruikt het de vaste waarden van het scenario.
+5b12317e	Er speelt geen muziek mee met de stem; zet die op een ander audiospoor, of gebruik een clip met stem en muziek door elkaar en schakel de AI in (model voor stemverbetering).
+3a322fc5	De audio kon niet worden gemeten: standaardwaarden van het scenario gebruikt.
+ae463679	Stemscenario voorbereiden…
+00d23946	Eerst ruis verminderen met AI (maakt nieuwe audio)
+aaaa9a8a	Geen duidelijke spraak om op te kalibreren: standaardwaarden van het scenario gebruikt.
+be0ccca8	Stem en muziek scheiden (AI)
+c1b45259	Waarden gekalibreerd op de audio van de clip.
+b5185593	Stem en omgeving gescheiden op nieuwe sporen; het origineel is gedempt.
+06cd1454	Ruisvrije audio (AI) op een nieuw spoor; het origineel is gedempt.
+518ed3d9	AI-ruisonderdrukking en het scheiden van stem en muziek vereisen het model voor stemverbetering, dat nog niet is geïnstalleerd.
+b77b604a	Model voor stemverbetering installeren
+10a4126d	Model voor stemverbetering installeren ({0})
+f77e9b49	Stuurt de audio eenmalig door de AI-ruisonderdrukking (GTCRN) naar een nieuw spoor; het origineel wordt gedempt als het vakje Originele audio dempen is aangevinkt, en de realtime-effecten gaan naar de nieuwe audio. Geschikt voor wind, verkeer en wisselende ruis. Vereist het model voor stemverbetering.
+e1259658	Stem en omgeving gescheiden op nieuwe sporen; het origineel blijft hoorbaar.
+f4c321d0	Ruisvrije audio (AI) op een nieuw spoor; het origineel blijft hoorbaar.

@@ -38,6 +38,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     private readonly IReframeService _reframe;
     private readonly ISpeechSynthesisService _tts;
     private readonly IMediaAnalysisService _analysis;
+    private readonly IAudioAnalysisService _audioAnalysis;
     private readonly IImageEnhancementService _enhancer;
     private readonly IVideoUpscaleService _upscale;
     private readonly CatalogModelInstaller _installer;
@@ -52,7 +53,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
         ISpeechRecognitionService speech, IVoiceActivityService vad, IVoiceEnhancementService voice, ISceneDetectionService scenes,
         IImageEnhancementService enhancer, IMediaImportService import, IProjectService projects, IDialogService dialogs,
         ILogger<AiInspectorViewModel> logger, IReframeService reframe, ISpeechSynthesisService tts, IMediaAnalysisService analysis,
-        IVideoUpscaleService upscale, CatalogModelInstaller installer)
+        IVideoUpscaleService upscale, CatalogModelInstaller installer, IAudioAnalysisService audioAnalysis)
     {
         Timeline = timeline;
         _models = models;
@@ -67,6 +68,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
         _enhancer = enhancer;
         _upscale = upscale;
         _installer = installer;
+        _audioAnalysis = audioAnalysis;
         _import = import;
         _projects = projects;
         _dialogs = dialogs;
@@ -147,7 +149,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(GenerateSubtitlesCommand), nameof(IsolateVoiceCommand), nameof(DenoiseCommand), nameof(RemoveSilenceCommand),
-        nameof(EnhanceVoiceCommand), nameof(BeautifyVoiceCommand), nameof(RemoveVoiceEnhanceCommand), nameof(RemoveVoiceBeautyCommand))]
+        nameof(EnhanceVoiceCommand), nameof(BeautifyVoiceCommand), nameof(RemoveVoiceEnhanceCommand), nameof(RemoveVoiceBeautyCommand), nameof(ApplyVoiceScenarioCommand))]
     public partial bool HasAudio { get; set; }
 
     [ObservableProperty]
@@ -173,6 +175,14 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(EnhanceImageCommand))]
     public partial bool EnhancerAvailable { get; set; }
+
+    /// <summary>O modelo de melhoria de voz (GTCRN) ainda não está instalado e consta do catálogo: mostra o botão de instalar.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(InstallVoiceModelCommand))]
+    public partial bool VoiceNeedsInstall { get; set; }
+
+    [ObservableProperty]
+    public partial string VoiceInstallText { get; set; } = "";
 
     /// <summary>O modelo de melhoria de imagem ainda não está instalado e consta do catálogo: mostra o botão de instalar.</summary>
     [ObservableProperty]
@@ -326,7 +336,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
         nameof(GenerateSubtitlesCommand), nameof(IsolateVoiceCommand), nameof(DenoiseCommand), nameof(RemoveSilenceCommand),
         nameof(DetectScenesCommand), nameof(EnhanceImageCommand), nameof(UpscaleVideoCommand), nameof(InstallUpscaleModelCommand), nameof(CancelCommand), nameof(ReframeProjectCommand),
         nameof(TextToSpeechCommand), nameof(AnalyzeMediaCommand), nameof(MatchColorCommand), nameof(AutoColorCommand), nameof(ApplyColorPaletteCommand), nameof(InstallEnhancerModelCommand),
-        nameof(EnhanceVoiceCommand), nameof(BeautifyVoiceCommand), nameof(RemoveVoiceEnhanceCommand), nameof(RemoveVoiceBeautyCommand))]
+        nameof(EnhanceVoiceCommand), nameof(BeautifyVoiceCommand), nameof(RemoveVoiceEnhanceCommand), nameof(RemoveVoiceBeautyCommand), nameof(ApplyVoiceScenarioCommand), nameof(InstallVoiceModelCommand))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty]
@@ -364,6 +374,9 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             VoiceStatus = StatusText(VoiceAvailable, Ready(ModelCapability.SpeechEnhancement));
             VadStatus = StatusText(VadAvailable, Ready(ModelCapability.VoiceActivity));
             EnhancerStatus = StatusText(EnhancerAvailable, $"Pronto · {_enhancer.ModelName}");
+            var voiceEntry = VoiceAvailable ? null : _installer.Catalog.Find(VoiceModelId);
+            VoiceNeedsInstall = voiceEntry is not null;
+            VoiceInstallText = voiceEntry is null ? "" : $"Instalar o modelo de melhoria de voz ({ModelItemViewModel.FormatBytes(voiceEntry.TotalBytes)})";
             var enhancerEntry = EnhancerAvailable ? null : _installer.Catalog.Find(EnhancerModelId);
             EnhancerNeedsInstall = enhancerEntry is not null;
             EnhancerInstallText = enhancerEntry is null ? "" : $"Instalar o modelo de melhoria ({ModelItemViewModel.FormatBytes(enhancerEntry.TotalBytes)})";
@@ -702,6 +715,168 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     private void RemoveVoiceBeauty() =>
         ChangeVoiceEffects(c => VoiceEnhancement.Remove(c, VoiceEnhancement.BeautyTag), "Remover o embelezamento da voz", null);
 
+    /// <summary>Cenários de voz prontos (vlog, entrevista, locução, voz com música de fundo).</summary>
+    public IReadOnlyList<VoiceScenario> VoiceScenarios => VoiceEnhancement.Scenarios;
+
+    private const double MusicDuckGainDb = -12, MusicDuckFadeSeconds = 0.3;
+
+    /// <summary>Calibra o cenário pelo som do clipe (ruído, rumor, tom, dinâmica e sala) em vez de usar valores fixos.</summary>
+    [ObservableProperty]
+    public partial bool ScenarioCalibrate { get; set; } = true;
+
+    /// <summary>Antes dos efeitos, passa o áudio pela redução de ruído por IA (GTCRN), que gera um áudio novo e silencia o original.</summary>
+    [ObservableProperty]
+    public partial bool ScenarioAiDenoise { get; set; }
+
+    /// <summary>Áudio que este recurso já gerou (voz, ambiente ou sem ruído): não passa pela IA de novo.</summary>
+    private static bool IsAiGenerated(MediaAsset? asset) => GeneratedAudioNames.IsGenerated(asset?.Name);
+
+    private static Clip WithoutVoiceEffects(Clip c) =>
+        VoiceEnhancement.Remove(VoiceEnhancement.Remove(c, VoiceEnhancement.EnhanceTag), VoiceEnhancement.BeautyTag);
+
+    /// <summary>Clipes de áudio de outras trilhas (não mudas) que tocam junto com <paramref name="voice"/>: a música de fundo.</summary>
+    private List<Clip> MusicClipsAlong(Project project, Sequence seq, Clip voice) =>
+        [.. seq.Tracks.Where(t => t.Kind == TrackKind.Audio && !t.IsMuted)
+            .SelectMany(t => t.Clips)
+            .Where(c => c.Id != voice.Id && !(voice.LinkId is not null && c.LinkId == voice.LinkId)
+                        && c.Start < voice.End && c.End > voice.Start
+                        && c.MediaAssetId is { } mid && project.FindMedia(mid) is { HasAudio: true } && !IsAiGenerated(project.FindMedia(mid)))];
+
+    /// <summary>
+    /// Aplica um cenário de voz, em até quatro etapas:
+    /// 1) mede o som do clipe e calibra Clareza, Riqueza e Embelezamento (se a calibração estiver ligada);
+    /// 2) opcionalmente passa o áudio pela redução de ruído por IA (GTCRN), que gera um áudio novo, e os efeitos vão para ele
+    /// (o original é silenciado só se "Silenciar o áudio original" está marcado);
+    /// 3) no cenário com música de fundo, se a música está misturada na mesma faixa, separa voz e ambiente com o mesmo modelo;
+    /// 4) acrescenta os efeitos em tempo real à pilha e, no cenário com música, abaixa a música sob a fala.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanChangeVoiceEffects))]
+    private async Task ApplyVoiceScenarioAsync(string id)
+    {
+        if (VoiceEnhancement.Scenarios.FirstOrDefault(x => x.Id == id) is not { } scenario
+            || AudioClips() is not { Count: > 0 } sources || Timeline.Project is not { } project0 || Timeline.Sequence is not { } seq0) return;
+        var primary = sources[0];
+        bool calibrate = ScenarioCalibrate, wantsAi = ScenarioAiDenoise, mute = MuteOriginal;
+        await RunAsync("Preparando o cenário de voz…", async (progress, ct) =>
+        {
+            // 1) calibração
+            var settings = new VoiceSettings(scenario.Clarity, scenario.Richness, scenario.Beauty);
+            var notes = new List<string>();
+            if (calibrate)
+            {
+                try
+                {
+                    var profile = await _audioAnalysis.MeasureVoiceProfileAsync(project0, primary, Timeline.MediaPaths, ct);
+                    settings = VoiceEnhancement.Calibrate(scenario, profile);
+                    notes.Add(profile.HasSpeech ? "Valores calibrados pelo áudio do clipe." : "Sem fala clara para calibrar: valores padrão do cenário.");
+                }
+                catch (InvalidOperationException ex)
+                {
+                    _logger.LogWarning(ex, "Calibração do cenário de voz");
+                    notes.Add("Não foi possível medir o áudio: valores padrão do cenário.");
+                }
+            }
+            progress.Report(0.1);
+
+            // 2 e 3) IA: redução de ruído ou separação de voz e música, conforme o cenário
+            var primaryAsset = primary.MediaAssetId is { } pid ? project0.FindMedia(pid) : null;
+            var generated = IsAiGenerated(primaryAsset);
+            var music = scenario.BalanceMusic ? MusicClipsAlong(project0, seq0, primary) : [];
+            var separate = scenario.BalanceMusic && music.Count == 0 && VoiceAvailable && !generated;
+            var aiDenoise = !separate && wantsAi && VoiceAvailable && !generated;
+            var targetIds = sources.Select(c => c.Id).ToList();
+            var musicIds = music.Select(c => c.Id).ToList();
+            var speechId = primary.Id;
+            if (separate || aiDenoise)
+            {
+                var mode = separate ? VoiceProcessingMode.Isolate : VoiceProcessingMode.Denoise;
+                var strength = separate ? 1.0 : DenoiseStrength / 100;
+                var folder = GeneratedFolder();
+                var results = new List<(Clip Source, VoiceProcessingResult Result)>();
+                for (var i = 0; i < sources.Count; i++)
+                    results.Add((sources[i], await _voice.ProcessAsync(project0, WithoutVoiceEffects(sources[i]), Timeline.MediaPaths, mode, strength, folder,
+                        new Progress<double>(p => progress.Report(0.1 + 0.6 * (i + Math.Clamp(p, 0, 1)) / sources.Count)), ct)));
+                var files = results.SelectMany(r => r.Result.ResidualPath is { } res ? new[] { r.Result.VoicePath, res } : [r.Result.VoicePath]).ToList();
+                var imported = await _import.ImportAsync(files, "IA", null, ct);
+                var byPath = imported.Imported.ToDictionary(a => Path.GetFullPath(a.OriginalPath), a => a.Id, StringComparer.OrdinalIgnoreCase);
+                if (files.Any(f => !byPath.ContainsKey(Path.GetFullPath(f))))
+                {
+                    Status = "Os arquivos foram gerados, mas não puderam ser importados: " + string.Join("; ", imported.Failed.Select(f => f.Reason));
+                    return;
+                }
+                var items = results.Select(r => new GeneratedAudio(r.Source.Id,
+                    (r.Result.ResidualPath is { } res ? new[] { r.Result.VoicePath, res } : [r.Result.VoicePath])
+                        .Select(f => byPath[Path.GetFullPath(f)]).ToList())).ToList();
+                string[] names = separate ? ["Voz (IA)", "Ambiente (IA)"] : ["Sem ruído (IA)"];
+                if (!Timeline.Execute(new PlaceGeneratedAudioCommand(Timeline.SequenceId, items, names, mute, separate ? "Separar voz e música (IA)" : "Reduzir ruído (IA)")))
+                {
+                    Status = "Não foi possível inserir o áudio processado.";
+                    return;
+                }
+                var placed = Timeline.Sequence!.Tracks.SelectMany(t => t.Clips).ToList();
+                targetIds = items.Select(i => placed.FirstOrDefault(c => c.MediaAssetId == i.AssetIds[0])?.Id).OfType<Guid>().ToList();
+                musicIds = separate ? items.Select(i => placed.FirstOrDefault(c => c.MediaAssetId == i.AssetIds[1])?.Id).OfType<Guid>().ToList() : [];
+                if (targetIds.Count == 0) return;
+                speechId = targetIds[0];
+                Timeline.Select(speechId, additive: false);
+                notes.Add(separate
+                    ? (mute ? "Voz e ambiente separados em trilhas novas; o original foi silenciado." : "Voz e ambiente separados em trilhas novas; o original continua audível.")
+                    : (mute ? "Áudio sem ruído (IA) numa trilha nova; o original foi silenciado." : "Áudio sem ruído (IA) numa trilha nova; o original continua audível."));
+            }
+            progress.Report(0.75);
+
+            // 4) efeitos em tempo real (a redução de ruído clássica sai quando a IA já limpou o áudio)
+            var classicDenoise = !(separate || aiDenoise);
+            var s = settings;
+            var seqId = Timeline.SequenceId;
+            var effectCommands = targetIds.Select(cid => (IEditCommand)new UpdateClipCommand(seqId, cid, c =>
+            {
+                c = VoiceEnhancement.WithEnhance(c, s.Clarity, s.Richness, classicDenoise);
+                return s.Beauty > 0 ? VoiceEnhancement.WithBeauty(c, s.Beauty) : VoiceEnhancement.Remove(c, VoiceEnhancement.BeautyTag);
+            }, $"Voz: {scenario.Name}")).ToList();
+            Timeline.Execute(effectCommands.Count == 1 ? effectCommands[0] : new CompositeCommand($"Voz: {scenario.Name}", effectCommands));
+            _updating = true;
+            try
+            {
+                VoiceClarity = s.Clarity;
+                VoiceRichness = s.Richness;
+                if (s.Beauty > 0) VoiceBeauty = s.Beauty;
+            }
+            finally
+            {
+                _updating = false;
+            }
+
+            // música sob a fala
+            if (scenario.BalanceMusic)
+            {
+                if (musicIds.Count == 0)
+                    notes.Add("Nenhuma música toca junto com a voz; coloque-a em outra trilha de áudio, ou use um clipe com voz e música misturadas e ligue a IA (modelo de melhoria de voz).");
+                else if (!_vad.IsAvailable)
+                    notes.Add("Para abaixar a música sob a fala, instale o modelo de detecção de fala (Ferramentas › Modelos de IA).");
+                else if (Timeline.Project is { } project && Timeline.Sequence is { } seq
+                         && seq.Tracks.SelectMany(t => t.Clips).FirstOrDefault(c => c.Id == speechId) is { } speechClip)
+                {
+                    var speech = await _vad.DetectSpeechAsync(project, speechClip, Timeline.MediaPaths, 0.5,
+                        new Progress<double>(p => progress.Report(0.8 + 0.2 * Math.Clamp(p, 0, 1))), ct);
+                    var fade = MediaTime.FromSecondsApprox(MusicDuckFadeSeconds);
+                    var found = Ducking.Merge(Ducking.ToClipOffsets(speechClip, speech), Ducking.DefaultMergeGap + fade + fade).Count;
+                    if (found == 0)
+                        notes.Add("Nenhuma fala encontrada no clipe de voz; a música não foi alterada.");
+                    else
+                    {
+                        var duck = musicIds.Select(mid => (IEditCommand)new UpdateClipCommand(Timeline.SequenceId, mid,
+                            c => Ducking.Apply(c, speech, MusicDuckGainDb, fade), "Abaixar a música sob a voz")).ToList();
+                        Timeline.Execute(new CompositeCommand("Abaixar a música sob a voz", duck));
+                        notes.Add(Translator.F("Música abaixada em {0} trechos com fala.", found));
+                    }
+                }
+            }
+            Status = Translator.F("Cenário \"{0}\" aplicado. Ajuste Clareza, Riqueza e Embelezamento ou edite na aba Efeitos.", Translator.T(scenario.Name))
+                + (notes.Count > 0 ? " " + string.Join(" ", notes.Select(n => Translator.T(n))) : "");
+        });
+    }
+
     /// <summary>Lê da pilha do clipe de áudio os conjuntos aplicados e põe os controles nos mesmos valores (sem mexer nos efeitos).</summary>
     private void SyncVoiceControls(Clip? audio)
     {
@@ -888,6 +1063,14 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     }
 
     private const string EnhancerModelId = "swin2sr-x2";
+
+    private const string VoiceModelId = "gtcrn-voz";
+
+    private bool CanInstallVoiceModel() => !IsBusy && VoiceNeedsInstall;
+
+    /// <summary>Instala o modelo de melhoria de voz (isolar voz, reduzir ruído e a redução por IA dos cenários) sem sair desta tela.</summary>
+    [RelayCommand(CanExecute = nameof(CanInstallVoiceModel))]
+    private Task InstallVoiceModelAsync() => InstallCatalogModelAsync(VoiceModelId);
 
     private bool CanInstallEnhancerModel() => !IsBusy && EnhancerNeedsInstall;
 

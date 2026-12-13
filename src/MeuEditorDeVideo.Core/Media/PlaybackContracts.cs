@@ -87,6 +87,13 @@ public interface IAudioAnalysisService
     /// <summary>Onde o clipe <paramref name="other"/> deve começar para que seu áudio coincida com o de <paramref name="reference"/>.</summary>
     Task<AudioSyncResult?> FindSyncAsync(Project project, Clip reference, Clip other, IReadOnlyDictionary<Guid, string> paths,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Mede o som original do clipe (sem efeitos) para calibrar os cenários de voz: ruído de fundo, nível e dinâmica da fala,
+    /// rumor de baixa frequência, equilíbrio tonal e reverberação. Analisa até os primeiros 2 minutos.
+    /// </summary>
+    Task<MeuEditorDeVideo.Domain.Effects.VoiceProfile> MeasureVoiceProfileAsync(Project project, Clip clip,
+        IReadOnlyDictionary<Guid, string> paths, CancellationToken cancellationToken = default);
 }
 
 /// <summary>Texto para fala com as vozes do sistema (SAPI no Windows, espeak-ng no Linux); local, sem rede.</summary>

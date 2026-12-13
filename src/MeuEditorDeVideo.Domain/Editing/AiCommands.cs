@@ -11,7 +11,8 @@ public sealed record GeneratedAudio(Guid SourceClipId, IReadOnlyList<Guid> Asset
 /// <summary>
 /// Coloca o áudio gerado pela IA (isolamento de voz/redução de ruído, RF127, RF159, RF160): cria uma trilha nova para cada
 /// saída (ex.: "Voz (IA)" e "Ambiente (IA)") logo abaixo da trilha do primeiro clipe de origem; cada arquivo começa no
-/// mesmo instante e tem a mesma duração do seu clipe de origem. Os clipes originais podem ser silenciados (volume 0).
+/// mesmo instante e tem a mesma duração do seu clipe de origem. Os clipes originais ficam na linha do tempo, sem mudar o volume; com <c>MuteSource</c>, a trilha deles é silenciada
+/// (botão "Silenciar trilha"), e o usuário escolhe o que ouvir ligando ou desligando as trilhas.
 /// Uma única ação de desfazer.
 /// </summary>
 public sealed record PlaceGeneratedAudioCommand(Guid SequenceId, IReadOnlyList<GeneratedAudio> Items, IReadOnlyList<string> TrackNames,
@@ -47,7 +48,7 @@ public sealed record PlaceGeneratedAudioCommand(Guid SequenceId, IReadOnlyList<G
             foreach (var track in seq.Tracks.Where(t => t.Clips.Any(c => ids.Contains(c.Id))).ToList())
             {
                 EnsureUnlocked(track);
-                seq = ReplaceTrack(seq, WithClips(track, track.Clips.Select(c => ids.Contains(c.Id) ? c with { Volume = 0 } : c).ToList()));
+                seq = ReplaceTrack(seq, track with { IsMuted = true });
             }
         }
         return Commit(project, seq);

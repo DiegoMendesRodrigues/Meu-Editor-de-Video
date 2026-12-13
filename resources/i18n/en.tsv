@@ -3999,3 +3999,37 @@ c8aa47ed	Remove enhancement
 fd953a1d	Voice richness
 5ca1e4f5	Voice enhanced with real-time effects. Move Clarity and Richness to adjust, or edit in the Effects tab.
 c244b640	Voice beautified with real-time effects. Move Beautification to adjust, or edit in the Effects tab.
+f1945182	Lower the music under the voice
+f5524995	Scenario "{0}" applied. Adjust Clarity, Richness and Beautification or edit in the Effects tab.
+0a2230f8	Voice scenario: {0}
+333d8819	Voice scenarios
+26496edc	Ready-made scenarios
+b3b65b45	Group interview
+b3dcc939	Indoor voice-over
+2f5261d1	Music lowered in {0} speech sections.
+b123957e	No speech found in the voice clip; the music was not changed.
+2aea8c21	To lower the music under speech, install the speech detection model (Tools › AI Models).
+b768d577	Enhances the voice and lowers the music playing along whenever there is speech.
+ff863e62	Wind, traffic and open spaces: more noise reduction, strong bass cut and high presence.
+f76db0c1	Outdoor vlog
+8bf76cdb	Full, warm voice with a short reverb.
+76825352	Voice with background music
+c9c8df86	Voice: {0}
+446b699b	More even voices: medium compression and presence, no reverb.
+576a7231	Calibrate from the clip's audio
+13689f30	Measures the background noise, bass rumble, tone, volume variation and room reverb, and adjusts Clarity, Richness and Beautification to them. Off, it uses the scenario's fixed values.
+5b12317e	No music is playing with the voice; put it on another audio track, or use a clip with voice and music mixed together and turn on AI (voice enhancement model).
+3a322fc5	Could not measure the audio: using the scenario's default values.
+ae463679	Preparing the voice scenario…
+00d23946	Reduce noise with AI first (creates new audio)
+aaaa9a8a	No clear speech to calibrate from: using the scenario's default values.
+be0ccca8	Separate voice and music (AI)
+c1b45259	Values calibrated from the clip's audio.
+b5185593	Voice and ambience separated onto new tracks; the original was muted.
+06cd1454	Noise-free audio (AI) on a new track; the original was muted.
+518ed3d9	AI noise reduction and voice/music separation need the voice enhancement model, which is not installed yet.
+b77b604a	Install the voice enhancement model
+10a4126d	Install the voice enhancement model ({0})
+f77e9b49	Runs the audio through AI noise reduction (GTCRN), once, onto a new track; the original is muted if the Mute the original audio box is checked, and the real-time effects go to the new audio. Good for wind, traffic and changing noise. Requires the voice enhancement model.
+e1259658	Voice and ambience separated onto new tracks; the original is still audible.
+f4c321d0	Noise-free audio (AI) on a new track; the original is still audible.

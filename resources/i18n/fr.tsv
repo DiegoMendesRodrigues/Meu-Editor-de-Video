@@ -4000,3 +4000,37 @@ c8aa47ed	Retirer l'amélioration
 fd953a1d	Richesse de la voix
 5ca1e4f5	Voix améliorée avec des effets en temps réel. Déplacez Clarté et Richesse pour régler, ou modifiez dans l'onglet Effets.
 c244b640	Voix embellie avec des effets en temps réel. Déplacez Embellissement pour régler, ou modifiez dans l'onglet Effets.
+f1945182	Baisser la musique sous la voix
+f5524995	Scénario « {0} » appliqué. Réglez Clarté, Richesse et Embellissement ou modifiez dans l'onglet Effets.
+0a2230f8	Scénario de voix : {0}
+333d8819	Scénarios de voix
+26496edc	Scénarios prêts à l'emploi
+b3b65b45	Interview de groupe
+b3dcc939	Voix off en intérieur
+2f5261d1	Musique baissée sur {0} passages parlés.
+b123957e	Aucune parole trouvée dans le clip de voix ; la musique n'a pas été modifiée.
+2aea8c21	Pour baisser la musique sous la parole, installez le modèle de détection de la parole (Outils › Modèles d'IA).
+b768d577	Met la voix en valeur et baisse la musique qui joue en même temps dès qu'il y a de la parole.
+ff863e62	Vent, circulation et espaces ouverts : plus de réduction de bruit, forte coupure des graves et forte présence.
+f76db0c1	Vlog en extérieur
+8bf76cdb	Voix pleine et chaude, avec une courte réverbération.
+76825352	Voix avec musique de fond
+c9c8df86	Voix : {0}
+446b699b	Voix plus homogènes : compression et présence moyennes, sans réverbération.
+576a7231	Calibrer d'après l'audio du clip
+13689f30	Mesure le bruit de fond, le grondement des graves, le timbre, la variation de volume et la réverbération de la pièce, et y adapte Clarté, Richesse et Embellissement. Désactivé, utilise les valeurs fixes du scénario.
+5b12317e	Aucune musique ne joue avec la voix ; placez-la sur une autre piste audio, ou utilisez un clip où voix et musique sont mélangées et activez l'IA (modèle d'amélioration de la voix).
+3a322fc5	Impossible de mesurer l'audio : valeurs par défaut du scénario utilisées.
+ae463679	Préparation du scénario de voix…
+00d23946	Réduire d'abord le bruit par IA (crée un nouvel audio)
+aaaa9a8a	Pas de parole claire pour calibrer : valeurs par défaut du scénario utilisées.
+be0ccca8	Séparer la voix et la musique (IA)
+c1b45259	Valeurs calibrées d'après l'audio du clip.
+b5185593	Voix et ambiance séparées sur de nouvelles pistes ; l'original a été coupé.
+06cd1454	Audio sans bruit (IA) sur une nouvelle piste ; l'original a été coupé.
+518ed3d9	La réduction de bruit par IA et la séparation de la voix et de la musique nécessitent le modèle d'amélioration de la voix, qui n'est pas encore installé.
+b77b604a	Installer le modèle d'amélioration de la voix
+10a4126d	Installer le modèle d'amélioration de la voix ({0})
+f77e9b49	Fait passer l'audio par la réduction de bruit par IA (GTCRN), une seule fois, sur une nouvelle piste ; l'original est coupé si la case Couper l'audio d'origine est cochée, et les effets en temps réel vont sur le nouvel audio. Adapté au vent, à la circulation et au bruit variable. Nécessite le modèle d'amélioration de la voix.
+e1259658	Voix et ambiance séparées sur de nouvelles pistes ; l'original reste audible.
+f4c321d0	Audio sans bruit (IA) sur une nouvelle piste ; l'original reste audible.

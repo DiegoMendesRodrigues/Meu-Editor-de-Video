@@ -3778,3 +3778,37 @@ c8aa47ed	Quitar la mejora
 fd953a1d	Riqueza de la voz
 5ca1e4f5	Voz mejorada con efectos en tiempo real. Mueva Claridad y Riqueza para ajustar, o edite en la pestaña Efectos.
 c244b640	Voz embellecida con efectos en tiempo real. Mueva Embellecimiento para ajustar, o edite en la pestaña Efectos.
+f1945182	Bajar la música bajo la voz
+f5524995	Escenario "{0}" aplicado. Ajuste Claridad, Riqueza y Embellecimiento o edite en la pestaña Efectos.
+0a2230f8	Escenario de voz: {0}
+333d8819	Escenarios de voz
+26496edc	Escenarios listos
+b3b65b45	Entrevista en grupo
+b3dcc939	Locución en interiores
+2f5261d1	Música bajada en {0} tramos con voz.
+b123957e	No se encontró voz en el clip de voz; la música no se cambió.
+2aea8c21	Para bajar la música bajo el habla, instale el modelo de detección de voz (Herramientas › Modelos de IA).
+b768d577	Realza la voz y baja la música que suena a la vez siempre que hay habla.
+ff863e62	Viento, tráfico y espacios abiertos: más reducción de ruido, corte de graves fuerte y mucha presencia.
+f76db0c1	Vlog al aire libre
+8bf76cdb	Voz plena y cálida, con una reverberación corta.
+76825352	Voz con música de fondo
+c9c8df86	Voz: {0}
+446b699b	Voces más parejas: compresión y presencia medias, sin reverberación.
+576a7231	Calibrar con el audio del clip
+13689f30	Mide el ruido de fondo, el rumor de graves, el tono, la variación de volumen y la reverberación de la sala, y ajusta Claridad, Riqueza y Embellecimiento a ellos. Desactivado, usa los valores fijos del escenario.
+5b12317e	No hay música sonando con la voz; póngala en otra pista de audio, o use un clip con voz y música mezcladas y active la IA (modelo de mejora de voz).
+3a322fc5	No se pudo medir el audio: se usan los valores predeterminados del escenario.
+ae463679	Preparando el escenario de voz…
+00d23946	Reducir ruido con IA antes (crea audio nuevo)
+aaaa9a8a	No hay habla clara para calibrar: se usan los valores predeterminados del escenario.
+be0ccca8	Separar voz y música (IA)
+c1b45259	Valores calibrados con el audio del clip.
+b5185593	Voz y ambiente separados en pistas nuevas; el original se silenció.
+06cd1454	Audio sin ruido (IA) en una pista nueva; el original se silenció.
+518ed3d9	La reducción de ruido con IA y la separación de voz y música necesitan el modelo de mejora de voz, que aún no está instalado.
+b77b604a	Instalar el modelo de mejora de voz
+10a4126d	Instalar el modelo de mejora de voz ({0})
+f77e9b49	Pasa el audio por la reducción de ruido con IA (GTCRN), una vez, a una pista nueva; el original se silencia si la casilla Silenciar el audio original está marcada, y los efectos en tiempo real van al audio nuevo. Indicado para viento, tráfico y ruido que varía. Requiere el modelo de mejora de voz.
+e1259658	Voz y ambiente separados en pistas nuevas; el original sigue audible.
+f4c321d0	Audio sin ruido (IA) en una pista nueva; el original sigue audible.

@@ -4320,3 +4320,37 @@ c8aa47ed	Hapus peningkatan
 fd953a1d	Kekayaan suara
 5ca1e4f5	Suara ditingkatkan dengan efek waktu nyata. Geser Kejernihan dan Kekayaan untuk menyesuaikan, atau edit di tab Efek.
 c244b640	Suara disempurnakan dengan efek waktu nyata. Geser Penyempurnaan untuk menyesuaikan, atau edit di tab Efek.
+f1945182	Turunkan musik di bawah suara
+f5524995	Skenario "{0}" diterapkan. Atur Kejernihan, Kekayaan, dan Penyempurnaan atau edit di tab Efek.
+0a2230f8	Skenario suara: {0}
+333d8819	Skenario suara
+26496edc	Skenario siap pakai
+b3b65b45	Wawancara grup
+b3dcc939	Pengisi suara dalam ruangan
+2f5261d1	Musik diturunkan di {0} bagian dengan ucapan.
+b123957e	Tidak ada ucapan di klip suara; musik tidak diubah.
+2aea8c21	Untuk menurunkan musik di bawah ucapan, pasang model deteksi ucapan (Alat › Model AI).
+b768d577	Mempertegas suara dan menurunkan musik yang diputar bersamaan setiap ada ucapan.
+ff863e62	Angin, lalu lintas, dan ruang terbuka: pengurangan derau lebih kuat, pemotongan bass kuat, dan kehadiran tinggi.
+f76db0c1	Vlog luar ruangan
+8bf76cdb	Suara penuh dan hangat dengan reverb singkat.
+76825352	Suara dengan musik latar
+c9c8df86	Suara: {0}
+446b699b	Suara lebih merata: kompresi dan kehadiran sedang, tanpa reverb.
+576a7231	Kalibrasi dari audio klip
+13689f30	Mengukur derau latar, gemuruh bass, nada, variasi volume, dan gema ruangan, lalu menyesuaikan Kejernihan, Kekayaan, dan Penyempurnaan dengannya. Jika dimatikan, memakai nilai tetap skenario.
+5b12317e	Tidak ada musik yang diputar bersama suara; letakkan di trek audio lain, atau gunakan klip dengan suara dan musik yang tercampur lalu nyalakan AI (model peningkatan suara).
+3a322fc5	Audio tidak dapat diukur: memakai nilai bawaan skenario.
+ae463679	Menyiapkan skenario suara…
+00d23946	Kurangi derau dengan AI lebih dulu (membuat audio baru)
+aaaa9a8a	Tidak ada ucapan yang jelas untuk dikalibrasi: memakai nilai bawaan skenario.
+be0ccca8	Pisahkan suara dan musik (AI)
+c1b45259	Nilai dikalibrasi dari audio klip.
+b5185593	Suara dan suasana dipisahkan ke trek baru; aslinya dibisukan.
+06cd1454	Audio bebas derau (AI) di trek baru; aslinya dibisukan.
+518ed3d9	Pengurangan derau AI dan pemisahan suara dan musik memerlukan model peningkatan suara, yang belum dipasang.
+b77b604a	Pasang model peningkatan suara
+10a4126d	Pasang model peningkatan suara ({0})
+f77e9b49	Menjalankan audio melalui pengurangan derau AI (GTCRN), sekali, ke trek baru; aslinya dibisukan jika kotak Bisukan audio asli dicentang, dan efek waktu nyata diterapkan ke audio baru. Cocok untuk angin, lalu lintas, dan derau yang berubah. Memerlukan model peningkatan suara.
+e1259658	Suara dan suasana dipisahkan ke trek baru; aslinya tetap terdengar.
+f4c321d0	Audio bebas derau (AI) di trek baru; aslinya tetap terdengar.

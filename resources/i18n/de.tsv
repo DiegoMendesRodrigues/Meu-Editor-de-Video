@@ -4013,3 +4013,37 @@ c8aa47ed	Verbesserung entfernen
 fd953a1d	Fülle der Stimme
 5ca1e4f5	Stimme mit Echtzeiteffekten verbessert. Bewegen Sie Klarheit und Fülle zum Anpassen oder bearbeiten Sie auf der Registerkarte Effekte.
 c244b640	Stimme mit Echtzeiteffekten verschönert. Bewegen Sie Verschönerung zum Anpassen oder bearbeiten Sie auf der Registerkarte Effekte.
+f1945182	Musik unter der Stimme absenken
+f5524995	Szenario „{0}“ angewendet. Passen Sie Klarheit, Fülle und Verschönerung an oder bearbeiten Sie auf der Registerkarte Effekte.
+0a2230f8	Stimmszenario: {0}
+333d8819	Stimmszenarien
+26496edc	Fertige Szenarien
+b3b65b45	Gruppeninterview
+b3dcc939	Sprecher in Innenräumen
+2f5261d1	Musik in {0} Sprechabschnitten abgesenkt.
+b123957e	Im Stimmclip wurde keine Sprache gefunden; die Musik wurde nicht verändert.
+2aea8c21	Um die Musik unter der Sprache abzusenken, installieren Sie das Modell zur Spracherkennung (Werkzeuge › KI-Modelle).
+b768d577	Hebt die Stimme hervor und senkt die gleichzeitig laufende Musik ab, sobald gesprochen wird.
+ff863e62	Wind, Verkehr und offene Räume: mehr Rauschminderung, starke Bassabsenkung und hohe Präsenz.
+f76db0c1	Outdoor-Vlog
+8bf76cdb	Volle, warme Stimme mit kurzem Hall.
+76825352	Stimme mit Hintergrundmusik
+c9c8df86	Stimme: {0}
+446b699b	Ausgeglichenere Stimmen: mittlere Kompression und Präsenz, kein Hall.
+576a7231	Nach dem Audio des Clips kalibrieren
+13689f30	Misst Hintergrundrauschen, Basspoltern, Klang, Lautstärkeschwankung und Raumhall und stellt Klarheit, Fülle und Verschönerung darauf ein. Ausgeschaltet, werden die festen Werte des Szenarios verwendet.
+5b12317e	Es läuft keine Musik zusammen mit der Stimme; legen Sie sie auf eine andere Audiospur oder verwenden Sie einen Clip mit gemischter Stimme und Musik und schalten Sie die KI ein (Modell zur Stimmverbesserung).
+3a322fc5	Das Audio konnte nicht gemessen werden: Standardwerte des Szenarios werden verwendet.
+ae463679	Stimmszenario wird vorbereitet…
+00d23946	Zuerst Rauschen mit KI reduzieren (erzeugt neues Audio)
+aaaa9a8a	Keine klare Sprache zum Kalibrieren: Standardwerte des Szenarios werden verwendet.
+be0ccca8	Stimme und Musik trennen (KI)
+c1b45259	Werte nach dem Audio des Clips kalibriert.
+b5185593	Stimme und Umgebung auf neue Spuren getrennt; das Original wurde stummgeschaltet.
+06cd1454	Rauschfreies Audio (KI) auf einer neuen Spur; das Original wurde stummgeschaltet.
+518ed3d9	Die KI-Rauschminderung und die Trennung von Stimme und Musik benötigen das Modell zur Stimmverbesserung, das noch nicht installiert ist.
+b77b604a	Modell zur Stimmverbesserung installieren
+10a4126d	Modell zur Stimmverbesserung installieren ({0})
+f77e9b49	Schickt das Audio einmal durch die KI-Rauschminderung (GTCRN) auf eine neue Spur; das Original wird stummgeschaltet, wenn das Kontrollkästchen Originalton stummschalten aktiviert ist, und die Echtzeiteffekte gehen auf das neue Audio. Geeignet für Wind, Verkehr und wechselndes Rauschen. Erfordert das Modell zur Stimmverbesserung.
+e1259658	Stimme und Umgebung auf neue Spuren getrennt; das Original bleibt hörbar.
+f4c321d0	Rauschfreies Audio (KI) auf einer neuen Spur; das Original bleibt hörbar.

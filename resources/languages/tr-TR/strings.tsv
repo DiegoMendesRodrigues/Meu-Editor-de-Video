@@ -4320,3 +4320,37 @@ c8aa47ed	İyileştirmeyi kaldır
 fd953a1d	Ses zenginliği
 5ca1e4f5	Ses gerçek zamanlı efektlerle iyileştirildi. Ayarlamak için Netlik ve Zenginlik'i kaydırın veya Efektler sekmesinde düzenleyin.
 c244b640	Ses gerçek zamanlı efektlerle güzelleştirildi. Ayarlamak için Güzelleştirme'yi kaydırın veya Efektler sekmesinde düzenleyin.
+f1945182	Müziği sesin altına indir
+f5524995	"{0}" senaryosu uygulandı. Netlik, Zenginlik ve Güzelleştirme'yi ayarlayın veya Efektler sekmesinde düzenleyin.
+0a2230f8	Ses senaryosu: {0}
+333d8819	Ses senaryoları
+26496edc	Hazır senaryolar
+b3b65b45	Grup röportajı
+b3dcc939	Kapalı alanda seslendirme
+2f5261d1	Müzik, konuşma olan {0} bölümde alçaltıldı.
+b123957e	Ses klibinde konuşma bulunamadı; müzik değiştirilmedi.
+2aea8c21	Müziği konuşmanın altına indirmek için konuşma algılama modelini yükleyin (Araçlar › Yapay Zekâ Modelleri).
+b768d577	Sesi öne çıkarır ve konuşma olduğunda birlikte çalan müziği alçaltır.
+ff863e62	Rüzgâr, trafik ve açık alan: daha fazla gürültü azaltma, güçlü bas kesme ve yüksek belirginlik.
+f76db0c1	Açık havada vlog
+8bf76cdb	Dolgun, sıcak ses ve kısa bir yankı.
+76825352	Arka plan müzikli ses
+c9c8df86	Ses: {0}
+446b699b	Daha dengeli sesler: orta sıkıştırma ve belirginlik, yankı yok.
+576a7231	Klibin sesine göre kalibre et
+13689f30	Arka plan gürültüsünü, bas gürültüsünü, tonu, ses seviyesi değişimini ve odanın yankısını ölçer; Netlik, Zenginlik ve Güzelleştirme'yi bunlara göre ayarlar. Kapalıyken senaryonun sabit değerlerini kullanır.
+5b12317e	Sesle birlikte çalan müzik yok; başka bir ses kanalına koyun ya da ses ve müziğin karışık olduğu bir klip kullanın ve yapay zekâyı açın (ses iyileştirme modeli).
+3a322fc5	Ses ölçülemedi: senaryonun varsayılan değerleri kullanılıyor.
+ae463679	Ses senaryosu hazırlanıyor…
+00d23946	Önce yapay zekâ ile gürültüyü azalt (yeni ses oluşturur)
+aaaa9a8a	Kalibre etmek için net konuşma yok: senaryonun varsayılan değerleri kullanılıyor.
+be0ccca8	Sesi ve müziği ayır (yapay zekâ)
+c1b45259	Değerler klibin sesine göre kalibre edildi.
+b5185593	Ses ve ortam yeni kanallara ayrıldı; orijinal sessize alındı.
+06cd1454	Gürültüsüz ses (yapay zekâ) yeni bir kanalda; orijinal sessize alındı.
+518ed3d9	Yapay zekâ gürültü azaltma ve ses ile müziği ayırma, henüz yüklenmemiş olan ses iyileştirme modelini gerektirir.
+b77b604a	Ses iyileştirme modelini yükle
+10a4126d	Ses iyileştirme modelini yükle ({0})
+f77e9b49	Sesi bir kez yapay zekâ gürültü azaltmadan (GTCRN) geçirip yeni bir kanala koyar; Orijinal sesi sessize al kutusu işaretliyse orijinal sessize alınır ve gerçek zamanlı efektler yeni sese uygulanır. Rüzgâr, trafik ve değişen gürültü için uygundur. Ses iyileştirme modelini gerektirir.
+e1259658	Ses ve ortam yeni kanallara ayrıldı; orijinal hâlâ duyulabilir.
+f4c321d0	Gürültüsüz ses (yapay zekâ) yeni bir kanalda; orijinal hâlâ duyulabilir.

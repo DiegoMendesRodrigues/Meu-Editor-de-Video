@@ -69,4 +69,47 @@ public class VoiceEnhancementTests
         var off = clip with { Effects = clip.Effects.Select(e => e.Resource == VoiceEnhancement.EnhanceTag ? e with { Enabled = false } : e).ToImmutableList() };
         Assert.All(VoiceEnhancement.WithEnhance(off, 80, 80).Effects.Where(e => e.Resource == VoiceEnhancement.EnhanceTag), e => Assert.False(e.Enabled));
     }
+
+    [Fact]
+    public void Cenarios_tem_ids_unicos_valores_validos_e_so_o_da_musica_equilibra_o_volume()
+    {
+        var scenarios = VoiceEnhancement.Scenarios;
+        Assert.Equal(["vlog", "entrevista", "locucao", "musica"], scenarios.Select(x => x.Id));
+        Assert.Equal(scenarios.Count, scenarios.Select(x => x.Id).Distinct().Count());
+        Assert.Equal(["musica"], scenarios.Where(x => x.BalanceMusic).Select(x => x.Id));
+        foreach (var scenario in scenarios)
+        {
+            Assert.InRange(scenario.Clarity, 0, 100);
+            Assert.InRange(scenario.Richness, 0, 100);
+            Assert.InRange(scenario.Beauty, 0, 100);
+            Assert.False(string.IsNullOrWhiteSpace(scenario.Name));
+            Assert.False(string.IsNullOrWhiteSpace(scenario.Description));
+            // Todo cenário vira efeitos válidos na pilha, e os controles se leem de volta.
+            var clip = VoiceEnhancement.WithEnhance(NewClip(), scenario.Clarity, scenario.Richness);
+            var read = VoiceEnhancement.ReadEnhance(clip)!.Value;
+            Assert.Equal(scenario.Clarity, read.Clarity);
+            Assert.Equal(scenario.Richness, read.Richness);
+        }
+    }
+
+    [Fact]
+    public void Cenarios_tem_o_perfil_esperado()
+    {
+        var by = VoiceEnhancement.Scenarios.ToDictionary(x => x.Id);
+        Assert.True(by["vlog"].Clarity > by["locucao"].Clarity);       // ambiente aberto pede mais redução de ruído
+        Assert.True(by["locucao"].Richness > by["entrevista"].Richness); // locução é mais cheia e quente
+        Assert.True(by["locucao"].Beauty > 0);                         // só a locução ganha reverberação
+        Assert.All(new[] { "vlog", "entrevista", "musica" }, id => Assert.Equal(0, by[id].Beauty));
+    }
+
+    [Fact]
+    public void Trocar_de_cenario_tira_o_embelezamento_quando_o_novo_nao_usa()
+    {
+        var clip = VoiceEnhancement.WithBeauty(VoiceEnhancement.WithEnhance(NewClip(), 40, 70), 60);
+        Assert.True(VoiceEnhancement.HasBeauty(clip));
+        var vlog = VoiceEnhancement.Scenarios.First(x => x.Id == "vlog");
+        var next = VoiceEnhancement.Remove(VoiceEnhancement.WithEnhance(clip, vlog.Clarity, vlog.Richness), VoiceEnhancement.BeautyTag);
+        Assert.False(VoiceEnhancement.HasBeauty(next));
+        Assert.Equal(3, next.Effects.Count);
+    }
 }

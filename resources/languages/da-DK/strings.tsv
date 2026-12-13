@@ -11,7 +11,6 @@ f742d3de	 (detektion ud fra lydniveau; installer talegenkendelsesmodellen for st
 be798572	 (inkluderet)
 0a8c017b	 (installeret sammen med)
 9a6e2b5f	 (begrænset af toppen)
-f2816ecd	 (forbedret 2x).png
 f8fb0838	 Hz
 1a08744f	 L{0:0.###},{1:0.###}
 3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
@@ -1485,7 +1484,6 @@ da2c3fb9	Målt: {0} LUFS · forstærkning {1} dB{2}
 0be8593b	Måler loudness…
 bfea1e6b	Forbedrer billedet…
 2044b4f3	Forbedr billede (AI)
-ea46be2a	Forbedr billede (forstør 2×)
 dd21499b	Forbedr billede med AI
 e7097168	Forbedr billede: forstør fotos 2× ved at genskabe detaljer
 0188164c	Billedforbedring
@@ -4285,7 +4283,6 @@ cb5576f9	Download og installér "{0}"?\n\n
 0f43ce76	Vent, til det er færdigt. Du kan annullere når som helst.
 df87f243	Vent
 840f184b	Behandler
-
 1009786a	Farven i dette klip er allerede afbalanceret; intet blev ændret.
 881a6d7e	Paletten "{0}" er allerede anvendt på dette klip.
 4bef20ab	Tilføjer en Farvejusteringer-effekt med værdier beregnet ud fra nogle billeder i klippet.
@@ -4323,3 +4320,37 @@ c8aa47ed	Fjern forbedring
 fd953a1d	Stemmens fylde
 5ca1e4f5	Stemmen er forbedret med realtidseffekter. Flyt Klarhed og Fylde for at justere, eller rediger under fanen Effekter.
 c244b640	Stemmen er forskønnet med realtidseffekter. Flyt Forskønnelse for at justere, eller rediger under fanen Effekter.
+f1945182	Sænk musikken under stemmen
+f5524995	Scenariet "{0}" er anvendt. Juster Klarhed, Fylde og Forskønnelse, eller rediger under fanen Effekter.
+0a2230f8	Stemmescenarie: {0}
+333d8819	Stemmescenarier
+26496edc	Færdige scenarier
+b3b65b45	Gruppeinterview
+b3dcc939	Voice-over indendørs
+2f5261d1	Musikken er sænket i {0} stykker med tale.
+b123957e	Ingen tale fundet i stemmeklippet; musikken blev ikke ændret.
+2aea8c21	For at sænke musikken under talen skal du installere modellen til talegenkendelse (Værktøjer › AI-modeller).
+b768d577	Fremhæver stemmen og sænker musikken, der spiller samtidig, når der tales.
+ff863e62	Vind, trafik og åbne rum: mere støjreduktion, kraftig bassænkning og høj tilstedeværelse.
+f76db0c1	Vlog udendørs
+8bf76cdb	Fyldig, varm stemme med en kort rumklang.
+76825352	Stemme med baggrundsmusik
+c9c8df86	Stemme: {0}
+446b699b	Mere jævne stemmer: middel kompression og tilstedeværelse, ingen rumklang.
+576a7231	Kalibrér efter klippets lyd
+13689f30	Måler baggrundsstøj, basdrøn, tone, lydstyrkevariation og rummets rumklang og tilpasser Klarhed, Fylde og Forskønnelse efter dem. Slået fra bruges scenariets faste værdier.
+5b12317e	Der spilles ingen musik sammen med stemmen; læg den på et andet lydspor, eller brug et klip med stemme og musik blandet og slå AI til (model til stemmeforbedring).
+3a322fc5	Lyden kunne ikke måles: scenariets standardværdier bruges.
+ae463679	Forbereder stemmescenariet…
+00d23946	Reducer støj med AI først (opretter ny lyd)
+aaaa9a8a	Ingen tydelig tale at kalibrere efter: scenariets standardværdier bruges.
+be0ccca8	Adskil stemme og musik (AI)
+c1b45259	Værdier kalibreret efter klippets lyd.
+b5185593	Stemme og omgivelser adskilt på nye spor; originalen blev slået fra.
+06cd1454	Støjfri lyd (AI) på et nyt spor; originalen blev slået fra.
+518ed3d9	AI-støjreduktion og adskillelse af stemme og musik kræver modellen til stemmeforbedring, som endnu ikke er installeret.
+b77b604a	Installér modellen til stemmeforbedring
+10a4126d	Installér modellen til stemmeforbedring ({0})
+f77e9b49	Sender lyden gennem AI-støjreduktion (GTCRN), én gang, til et nyt spor; originalen slås fra, hvis feltet Slå den originale lyd fra er markeret, og realtidseffekterne går til den nye lyd. Velegnet til vind, trafik og skiftende støj. Kræver modellen til stemmeforbedring.
+e1259658	Stemme og omgivelser adskilt på nye spor; originalen kan stadig høres.
+f4c321d0	Støjfri lyd (AI) på et nyt spor; originalen kan stadig høres.
