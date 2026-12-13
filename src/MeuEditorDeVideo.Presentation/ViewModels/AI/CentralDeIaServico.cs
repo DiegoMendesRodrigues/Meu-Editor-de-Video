@@ -159,7 +159,10 @@ public sealed class CentralDeIaServico
 
     public bool SecretStoreAvailable => _secrets?.IsAvailable ?? false;
 
-    public bool HasKey(string providerId) => _secrets is { IsAvailable: true } s && s.Exists(new SecretKey(providerId));
+    public bool HasKey(string providerId) =>
+        RegionalOf(providerId) is { } regional
+            ? _secrets is { IsAvailable: true } && regional.ConfiguredRegions().Count > 0 // provedor regional: uma chave por região, no cofre
+            : _secrets is { IsAvailable: true } s && s.Exists(new SecretKey(providerId));
 
     /// <summary>Há ao menos um provedor com chave de API guardada? Sem isso, as ações, o comparador e o simulador ficam desativados.</summary>
     public bool HasAnyKey => Catalog.Providers.Any(p => HasKey(p.Id));
@@ -167,6 +170,80 @@ public sealed class CentralDeIaServico
     public Task DismissInfoNoticeAsync() => UpdateAsync(c => c with { InfoNoticeDismissed = true });
 
     public bool HasAdapter(string providerId) => _fonte.Providers.Find(providerId) is not null;
+
+    // ------------------------------------------------------------ regiões (provedores que separam recursos por região)
+
+    /// <summary>Adaptador do provedor se ele separa chave, modelos e endpoint por região (Alibaba Model Studio); senão, <c>null</c>.</summary>
+    public ICloudRegionalProvider? RegionalOf(string providerId) => _fonte.Providers.Find(providerId) as ICloudRegionalProvider;
+
+    private readonly Dictionary<(string Provider, string Region), ProviderConnectionStatus> _regionStatus = [];
+
+    /// <summary>Resultado da última validação da região nesta sessão (<c>null</c> = ainda não validada).</summary>
+    public ProviderConnectionStatus? RegionStatusOf(string providerId, string regionId) =>
+        _regionStatus.TryGetValue((providerId, regionId), out var s) ? s : null;
+
+    /// <summary>Nomes dos modelos do catálogo que existem na região (acesso por região), sem repetir.</summary>
+    public IReadOnlyList<string> ModelsInRegion(string providerId, string regionId) =>
+        [.. Accesses.Where(a => a.Provider.Id == providerId && a.Access.Regions.Contains(regionId, StringComparer.Ordinal)).Select(a => a.Model.Name).Distinct()];
+
+    /// <summary>
+    /// Guarda região, Workspace ID e chave (cofre do sistema, uma entrada por região), liga o provedor e valida a combinação no próprio
+    /// provedor. A chave digitada nunca fica em outro lugar. Devolve o resultado do salvamento e, quando salvou, o da validação.
+    /// </summary>
+    public async Task<(RegionSaveOutcome Saved, ProviderConnectionStatus? Validation)> SaveRegionAsync(string providerId, string regionId, string workspaceId, string apiKey, CancellationToken ct = default)
+    {
+        if (RegionalOf(providerId) is not { } regional) return (RegionSaveOutcome.UnknownRegion, null);
+        var outcome = regional.SaveRegion(regionId, workspaceId, apiKey);
+        if (outcome != RegionSaveOutcome.Saved) return (outcome, null);
+        _regionStatus.Remove((providerId, regionId));
+        _connections.Remove(providerId);
+        // Informar a chave é pedir para usar o provedor (como nos demais): liga a chave geral e o provedor; cada envio pede consentimento.
+        await UpdateAsync(c => (c with { Enabled = true }).WithProvider(providerId, true));
+        var status = await ValidateRegionAsync(providerId, regionId, ct);
+        return (outcome, status);
+    }
+
+    /// <summary>Valida a região no provedor (só a chave desta região vai ao host desta região).</summary>
+    public async Task<ProviderConnectionStatus> ValidateRegionAsync(string providerId, string regionId, CancellationToken ct = default)
+    {
+        var status = ProviderConnectionStatus.Unavailable;
+        if (RegionalOf(providerId) is { } regional)
+        {
+            try
+            {
+                status = (await regional.ValidateRegionAsync(regionId, ct)).Status;
+            }
+            catch (CloudCallFailedException)
+            {
+                status = ProviderConnectionStatus.Unavailable;
+            }
+        }
+        _regionStatus[(providerId, regionId)] = status;
+        // O provedor fica "conectado" se ao menos uma região aceitou a chave.
+        _connections[providerId] = _regionStatus.Where(r => r.Key.Provider == providerId).Any(r => r.Value == ProviderConnectionStatus.Connected) ? ProviderConnectionStatus.Connected : status;
+        Raise();
+        return status;
+    }
+
+    public void RemoveRegion(string providerId, string regionId)
+    {
+        RegionalOf(providerId)?.RemoveRegion(regionId);
+        _regionStatus.Remove((providerId, regionId));
+        _connections.Remove(providerId);
+        Raise();
+    }
+
+    /// <summary>
+    /// Ajusta um campo do formulário ao que o usuário configurou: o campo <c>region</c> de um provedor regional só oferece as regiões com
+    /// chave e Workspace guardados (e começa na primeira), para não montar um pedido com uma região sem credencial.
+    /// </summary>
+    public CloudEndpointParameter AdjustParameter(string providerId, CloudEndpointParameter parameter)
+    {
+        if (parameter.Name != "region" || parameter.Type != CloudParameterType.Choice || RegionalOf(providerId) is not { } regional) return parameter;
+        var configured = regional.ConfiguredRegions();
+        var allowed = parameter.Choices.Where(c => configured.Contains(c, StringComparer.Ordinal)).ToList();
+        return allowed.Count == 0 ? parameter : parameter with { Choices = allowed, Default = allowed[0] };
+    }
 
     // ------------------------------------------------------------ acesso
 
@@ -288,6 +365,11 @@ public sealed class CentralDeIaServico
 
     public void RemoveKey(string providerId)
     {
+        if (RegionalOf(providerId) is { } regional)
+        {
+            foreach (var region in regional.ConfiguredRegions()) regional.RemoveRegion(region);
+            foreach (var key in _regionStatus.Keys.Where(k => k.Provider == providerId).ToList()) _regionStatus.Remove(key);
+        }
         _secrets?.Delete(new SecretKey(providerId));
         _connections.Remove(providerId);
         Raise();
@@ -384,6 +466,15 @@ public sealed class CentralDeIaServico
 
         var errors = CloudEndpointValidator.Validate(endpoint, values);
         if (errors.Count > 0) return new EnvioResposta(EnvioResultado.Invalido, string.Join(Environment.NewLine, errors));
+        // Provedor regional: a região escolhida precisa ter chave e Workspace (da MESMA região) e o modelo precisa existir nela.
+        if (adapter is ICloudRegionalProvider regional)
+        {
+            var region = values.GetValueOrDefault("region");
+            if (string.IsNullOrWhiteSpace(region) || !regional.ConfiguredRegions().Contains(region, StringComparer.Ordinal))
+                return new EnvioResposta(EnvioResultado.SemChave, Translator.T("Configure a chave e o Workspace da região escolhida em Provedores antes de enviar."));
+            if (info.Access.Regions.Count > 0 && !info.Access.Regions.Contains(region, StringComparer.Ordinal))
+                return new EnvioResposta(EnvioResultado.Invalido, Translator.T("Este modelo não está disponível na região escolhida."));
+        }
         var (files, fileError) = EntradasDeArquivo.Resolve(endpoint, values, hashContent: true);
         if (fileError is not null) return new EnvioResposta(EnvioResultado.Invalido, fileError);
 
@@ -478,7 +569,7 @@ public sealed class CentralDeIaServico
         var inputs = files.Select(f => new AiInputDisclosure($"{f.ParameterName}: {f.FileName}", f.MediaType, f.SizeBytes)).ToList();
         return new AiDataDisclosure
         {
-            ProviderId = info.Provider.Id, ProviderName = info.Provider.Name, ModelName = info.Model.Name, DestinationHost = adapter.Host,
+            ProviderId = info.Provider.Id, ProviderName = info.Provider.Name, ModelName = info.Model.Name, DestinationHost = HostOf(adapter, values),
             Inputs = inputs,
             SendsPrompt = values.Keys.Any(k => k is "prompt" or "texto"),
             Purpose = purpose,
@@ -489,6 +580,12 @@ public sealed class CentralDeIaServico
             TermsUrl = info.Provider.TermsUrl,
         };
     }
+
+    /// <summary>Destino mostrado no consentimento: o host fixo do adaptador ou, em provedor regional, o host da região escolhida.</summary>
+    private static string HostOf(ICloudAiProvider adapter, IReadOnlyDictionary<string, string> values) =>
+        adapter is ICloudRegionalProvider regional && values.GetValueOrDefault("region") is { Length: > 0 } region && regional.Regions.Any(r => r.Id == region)
+            ? regional.HostFor(region)
+            : adapter.Host;
 
     /// <summary>Impressão digital do que foi mostrado: o consentimento vale só para esse conteúdo, modelo e finalidade.</summary>
     public static string Fingerprint(AiDataDisclosure d) => Application.AI.AiDisclosureFingerprint.Compute(d);

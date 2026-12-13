@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 18,
-  "updatedAt": "2026-12-12T00:00:00Z",
+  "version": 19,
+  "updatedAt": "2026-12-13T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
     {
@@ -187,6 +187,24 @@
       "requiresApiBilling": true,
       "documentationUrl": "https://developers.heygen.com",
       "privacyUrl": "https://www.heygen.com/privacy"
+    },
+    {
+      "id": "alibaba",
+      "name": "Alibaba Cloud Model Studio",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide"
+    },
+    {
+      "id": "byteplus",
+      "name": "BytePlus ModelArk",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api"
+    },
+    {
+      "id": "vidu",
+      "name": "Vidu (API oficial)",
+      "requiresApiBilling": true,
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/text-to-video"
     }
   ],
   "models": [
@@ -1291,6 +1309,69 @@
       "categories": [
         "video"
       ]
+    },
+    {
+      "id": "wan-2-6",
+      "manufacturerId": "alibaba",
+      "name": "Wan 2.6",
+      "categories": [
+        "video"
+      ],
+      "version": "2.6"
+    },
+    {
+      "id": "wan-2-6-flash",
+      "manufacturerId": "alibaba",
+      "name": "Wan 2.6 Flash",
+      "categories": [
+        "video"
+      ],
+      "version": "2.6"
+    },
+    {
+      "id": "seedance-1-0-pro",
+      "manufacturerId": "bytedance",
+      "name": "Seedance 1.0 Pro",
+      "categories": [
+        "video"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "seedance-1-0-pro-fast",
+      "manufacturerId": "bytedance",
+      "name": "Seedance 1.0 Pro Fast",
+      "categories": [
+        "video"
+      ],
+      "version": "1.0"
+    },
+    {
+      "id": "vidu-q3-pro",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q3 Pro",
+      "categories": [
+        "video"
+      ],
+      "version": "Q3"
+    },
+    {
+      "id": "vidu-q3-turbo",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q3 Turbo",
+      "categories": [
+        "video"
+      ],
+      "version": "Q3"
+    },
+    {
+      "id": "vidu-q3-pro-fast",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q3 Pro Fast",
+      "categories": [
+        "video"
+      ],
+      "version": "Q3"
     }
   ],
   "accesses": [
@@ -4232,6 +4313,335 @@
       ],
       "availability": "underEvaluation",
       "documentationUrl": "https://developers.heygen.com/docs/reference/create-heygen-video",
+      "isEnabled": true
+    },
+    {
+      "id": "alibaba-wan-3-0",
+      "modelId": "wan-3-0",
+      "providerId": "alibaba",
+      "providerModelId": "wan3.0-video",
+      "accessType": "officialApi",
+      "regions": [
+        "sg",
+        "us",
+        "fra",
+        "tyo",
+        "hk",
+        "bj"
+      ],
+      "endpointIds": [
+        "alibaba-create-wan-3-0"
+      ],
+      "pricingProfileId": "alibaba-wan-3-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide",
+      "isEnabled": true
+    },
+    {
+      "id": "alibaba-wan-3-0-prime",
+      "modelId": "wan-3-0-prime",
+      "providerId": "alibaba",
+      "providerModelId": "wan3.0-video-prime",
+      "accessType": "officialApi",
+      "regions": [
+        "sg",
+        "us",
+        "fra",
+        "tyo",
+        "hk",
+        "bj"
+      ],
+      "endpointIds": [
+        "alibaba-create-wan-3-0-prime"
+      ],
+      "pricingProfileId": "alibaba-wan-3-0-prime",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide",
+      "isEnabled": true
+    },
+    {
+      "id": "alibaba-wan-2-7-t2v",
+      "modelId": "wan-2-7",
+      "providerId": "alibaba",
+      "providerModelId": "wan2.7-t2v",
+      "accessType": "officialApi",
+      "regions": [
+        "sg",
+        "bj"
+      ],
+      "endpointIds": [
+        "alibaba-create-wan-2-7-t2v"
+      ],
+      "pricingProfileId": "alibaba-wan-2-7-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/text-to-video-api-reference",
+      "isEnabled": true
+    },
+    {
+      "id": "alibaba-wan-2-6-t2v",
+      "modelId": "wan-2-6",
+      "providerId": "alibaba",
+      "providerModelId": "wan2.6-t2v",
+      "accessType": "officialApi",
+      "regions": [
+        "sg",
+        "us",
+        "fra",
+        "bj"
+      ],
+      "endpointIds": [
+        "alibaba-create-wan-2-6-t2v"
+      ],
+      "pricingProfileId": "alibaba-wan-2-6-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/legacy-wan-text-to-video-api-reference",
+      "isEnabled": true
+    },
+    {
+      "id": "alibaba-wan-2-6-i2v",
+      "modelId": "wan-2-6",
+      "providerId": "alibaba",
+      "providerModelId": "wan2.6-i2v",
+      "accessType": "officialApi",
+      "regions": [
+        "sg",
+        "us",
+        "fra",
+        "bj"
+      ],
+      "endpointIds": [
+        "alibaba-create-wan-2-6-i2v"
+      ],
+      "pricingProfileId": "alibaba-wan-2-6-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/image-to-video-api-reference",
+      "isEnabled": true
+    },
+    {
+      "id": "alibaba-wan-2-6-flash-i2v",
+      "modelId": "wan-2-6-flash",
+      "providerId": "alibaba",
+      "providerModelId": "wan2.6-i2v-flash",
+      "accessType": "officialApi",
+      "regions": [
+        "sg",
+        "bj"
+      ],
+      "endpointIds": [
+        "alibaba-create-wan-2-6-flash-i2v"
+      ],
+      "pricingProfileId": "alibaba-wan-2-6-flash-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/image-to-video-api-reference",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedance-2-5",
+      "modelId": "seedance-2-5",
+      "providerId": "byteplus",
+      "providerModelId": "dreamina-seedance-2-5-260628",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-create-seedance-2-5"
+      ],
+      "pricingProfileId": "byteplus-seedance-2-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedance-2-5-flash",
+      "modelId": "seedance-2-5-flash",
+      "providerId": "byteplus",
+      "providerModelId": "dreamina-seedance-2-5-flash-261115",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-create-seedance-2-5-flash"
+      ],
+      "pricingProfileId": "byteplus-seedance-2-5-flash",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedance-2-0",
+      "modelId": "seedance-2-0",
+      "providerId": "byteplus",
+      "providerModelId": "dreamina-seedance-2-0-260128",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-create-seedance-2-0"
+      ],
+      "pricingProfileId": "byteplus-seedance-2-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedance-2-0-fast",
+      "modelId": "seedance-2-0-fast",
+      "providerId": "byteplus",
+      "providerModelId": "dreamina-seedance-2-0-fast-260128",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-create-seedance-2-0-fast"
+      ],
+      "pricingProfileId": "byteplus-seedance-2-0-fast",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedance-2-0-mini",
+      "modelId": "seedance-2-0-mini",
+      "providerId": "byteplus",
+      "providerModelId": "dreamina-seedance-2-0-mini-260615",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-create-seedance-2-0-mini"
+      ],
+      "pricingProfileId": "byteplus-seedance-2-0-mini",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedance-1-0-pro",
+      "modelId": "seedance-1-0-pro",
+      "providerId": "byteplus",
+      "providerModelId": "seedance-1-0-pro-250528",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-create-seedance-1-0-pro"
+      ],
+      "pricingProfileId": "byteplus-seedance-1-0-pro",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedance-1-0-pro-fast",
+      "modelId": "seedance-1-0-pro-fast",
+      "providerId": "byteplus",
+      "providerModelId": "seedance-1-0-pro-fast-251015",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-create-seedance-1-0-pro-fast"
+      ],
+      "pricingProfileId": "byteplus-seedance-1-0-pro-fast",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-pro-t2v",
+      "modelId": "vidu-q3-pro",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-pro",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-pro-t2v"
+      ],
+      "pricingProfileId": "vidu-q3-pro-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-turbo-t2v",
+      "modelId": "vidu-q3-turbo",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-turbo",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-turbo-t2v"
+      ],
+      "pricingProfileId": "vidu-q3-turbo-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-pro-i2v",
+      "modelId": "vidu-q3-pro",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-pro",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-pro-i2v"
+      ],
+      "pricingProfileId": "vidu-q3-pro-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-turbo-i2v",
+      "modelId": "vidu-q3-turbo",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-turbo",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-turbo-i2v"
+      ],
+      "pricingProfileId": "vidu-q3-turbo-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-pro-se",
+      "modelId": "vidu-q3-pro",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-pro",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-pro-se"
+      ],
+      "pricingProfileId": "vidu-q3-pro-se",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-turbo-se",
+      "modelId": "vidu-q3-turbo",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-turbo",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-turbo-se"
+      ],
+      "pricingProfileId": "vidu-q3-turbo-se",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-pro-fast-i2v",
+      "modelId": "vidu-q3-pro-fast",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-pro-fast",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-pro-fast-i2v"
+      ],
+      "pricingProfileId": "vidu-q3-pro-fast-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-pro-fast-se",
+      "modelId": "vidu-q3-pro-fast",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-pro-fast",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-pro-fast-se"
+      ],
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video",
       "isEnabled": true
     }
   ],
@@ -19825,6 +20235,2568 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://developers.heygen.com/docs/reference/create-heygen-video"
+    },
+    {
+      "id": "alibaba-create-wan-3-0",
+      "providerId": "alibaba",
+      "modelId": "wan-3-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "region",
+          "type": "choice",
+          "choices": [
+            "sg",
+            "us",
+            "fra",
+            "tyo",
+            "hk",
+            "bj"
+          ],
+          "default": "sg",
+          "required": true,
+          "help": "Região do Alibaba Cloud em que o modelo será executado. O Alibaba separa os recursos por região: a chave de API, o Workspace e o endereço precisam ser da MESMA região. Só vale escolher uma região que você já configurou em Provedores › Alibaba Cloud Model Studio › Regiões. O botão \"?\" de cada região lá explica o código dela e o endereço usado."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Primeira imagem do vídeo (opcional). Não pode ser combinada com imagens de referência."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Última imagem do vídeo (opcional). Não pode ser combinada com imagens de referência."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 10,
+          "help": "Imagens de referência (até 10; cada uma até 10 MB neste aplicativo). Não podem ser combinadas com primeiro/último quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480P",
+            "720P",
+            "1080P"
+          ],
+          "default": "720P",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura) do vídeo. \"adaptive\" deixa o modelo escolher conforme o pedido e as imagens enviadas."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 30,
+          "default": "5",
+          "help": "Duração em segundos (2 a 30). -1 deixa o modelo escolher (5 segundos por padrão). Com vídeo de entrada, a soma da entrada e da saída conta na cobrança."
+        },
+        {
+          "name": "prompt_extend",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o serviço reescreve e enriquece o seu texto antes de gerar, o que ajuda em pedidos curtos."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado com o vídeo; desligado, o vídeo sai mudo."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o primeiro quadro."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "last_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o último quadro."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide"
+    },
+    {
+      "id": "alibaba-create-wan-3-0-prime",
+      "providerId": "alibaba",
+      "modelId": "wan-3-0-prime",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "region",
+          "type": "choice",
+          "choices": [
+            "sg",
+            "us",
+            "fra",
+            "tyo",
+            "hk",
+            "bj"
+          ],
+          "default": "sg",
+          "required": true,
+          "help": "Região do Alibaba Cloud em que o modelo será executado. O Alibaba separa os recursos por região: a chave de API, o Workspace e o endereço precisam ser da MESMA região. Só vale escolher uma região que você já configurou em Provedores › Alibaba Cloud Model Studio › Regiões. O botão \"?\" de cada região lá explica o código dela e o endereço usado."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Primeira imagem do vídeo (opcional). Não pode ser combinada com imagens de referência."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Última imagem do vídeo (opcional). Não pode ser combinada com imagens de referência."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 10,
+          "help": "Imagens de referência (até 10; cada uma até 10 MB neste aplicativo). Não podem ser combinadas com primeiro/último quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480P",
+            "720P",
+            "1080P"
+          ],
+          "default": "720P",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura) do vídeo. \"adaptive\" deixa o modelo escolher conforme o pedido e as imagens enviadas."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 30,
+          "default": "5",
+          "help": "Duração em segundos (2 a 30). -1 deixa o modelo escolher (5 segundos por padrão). Com vídeo de entrada, a soma da entrada e da saída conta na cobrança."
+        },
+        {
+          "name": "prompt_extend",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o serviço reescreve e enriquece o seu texto antes de gerar, o que ajuda em pedidos curtos."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado com o vídeo; desligado, o vídeo sai mudo."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o primeiro quadro."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "last_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o último quadro."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-guide"
+    },
+    {
+      "id": "alibaba-create-wan-2-7-t2v",
+      "providerId": "alibaba",
+      "modelId": "wan-2-7",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "region",
+          "type": "choice",
+          "choices": [
+            "sg",
+            "bj"
+          ],
+          "default": "sg",
+          "required": true,
+          "help": "Região do Alibaba Cloud em que o modelo será executado. O Alibaba separa os recursos por região: a chave de API, o Workspace e o endereço precisam ser da MESMA região. Só vale escolher uma região que você já configurou em Provedores › Alibaba Cloud Model Studio › Regiões. O botão \"?\" de cada região lá explica o código dela e o endereço usado."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 500,
+          "help": "O que NÃO deve aparecer no vídeo (até 500 caracteres)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720P",
+            "1080P"
+          ],
+          "default": "720P",
+          "help": "Resolução do vídeo: 1080P é mais nítida, demora mais e custa mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "4:3",
+            "3:4"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (2 a 15)."
+        },
+        {
+          "name": "prompt_extend",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o serviço reescreve e enriquece o seu texto antes de gerar; demora um pouco mais."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI generated\" no canto inferior direito."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/text-to-video-api-reference"
+    },
+    {
+      "id": "alibaba-create-wan-2-6-t2v",
+      "providerId": "alibaba",
+      "modelId": "wan-2-6",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "region",
+          "type": "choice",
+          "choices": [
+            "sg",
+            "us",
+            "fra",
+            "bj"
+          ],
+          "default": "sg",
+          "required": true,
+          "help": "Região do Alibaba Cloud em que o modelo será executado. O Alibaba separa os recursos por região: a chave de API, o Workspace e o endereço precisam ser da MESMA região. Só vale escolher uma região que você já configurou em Provedores › Alibaba Cloud Model Studio › Regiões. O botão \"?\" de cada região lá explica o código dela e o endereço usado."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 1500,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 500,
+          "help": "O que NÃO deve aparecer no vídeo (até 500 caracteres)."
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "1280*720",
+            "720*1280",
+            "960*960",
+            "1088*832",
+            "832*1088",
+            "1920*1080",
+            "1080*1920",
+            "1440*1440",
+            "1632*1248",
+            "1248*1632"
+          ],
+          "default": "1280*720",
+          "help": "Tamanho do vídeo em pixels (largura*altura). Os valores até 1280*720 e equivalentes são da faixa 720P; os maiores são da faixa 1080P e custam mais."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (2 a 15)."
+        },
+        {
+          "name": "prompt_extend",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o serviço reescreve e enriquece o seu texto antes de gerar; demora um pouco mais."
+        },
+        {
+          "name": "shot_type",
+          "type": "choice",
+          "choices": [
+            "single",
+            "multi"
+          ],
+          "default": "single",
+          "help": "\"single\" gera um plano contínuo; \"multi\" gera vários planos (só vale com a expansão do prompt ligada)."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI generated\" no canto inferior direito."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/legacy-wan-text-to-video-api-reference"
+    },
+    {
+      "id": "alibaba-create-wan-2-6-i2v",
+      "providerId": "alibaba",
+      "modelId": "wan-2-6",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "region",
+          "type": "choice",
+          "choices": [
+            "sg",
+            "us",
+            "fra",
+            "bj"
+          ],
+          "default": "sg",
+          "required": true,
+          "help": "Região do Alibaba Cloud em que o modelo será executado. O Alibaba separa os recursos por região: a chave de API, o Workspace e o endereço precisam ser da MESMA região. Só vale escolher uma região que você já configurou em Provedores › Alibaba Cloud Model Studio › Regiões. O botão \"?\" de cada região lá explica o código dela e o endereço usado."
+        },
+        {
+          "name": "img_url",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "required": true,
+          "help": "Imagem que será o primeiro quadro do vídeo (até 10 MB)."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 1500,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem (até 1500 caracteres)."
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 500,
+          "help": "O que NÃO deve aparecer no vídeo (até 500 caracteres)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720P",
+            "1080P"
+          ],
+          "default": "720P",
+          "help": "Resolução do vídeo: 1080P é mais nítida, demora mais e custa mais."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (2 a 15)."
+        },
+        {
+          "name": "prompt_extend",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o serviço reescreve e enriquece o seu texto antes de gerar; demora um pouco mais."
+        },
+        {
+          "name": "shot_type",
+          "type": "choice",
+          "choices": [
+            "single",
+            "multi"
+          ],
+          "default": "single",
+          "help": "\"single\" gera um plano contínuo; \"multi\" gera vários planos (só vale com a expansão do prompt ligada)."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI generated\" no canto inferior direito."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/image-to-video-api-reference"
+    },
+    {
+      "id": "alibaba-create-wan-2-6-flash-i2v",
+      "providerId": "alibaba",
+      "modelId": "wan-2-6-flash",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v1/services/aigc/video-generation/video-synthesis",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "region",
+          "type": "choice",
+          "choices": [
+            "sg",
+            "bj"
+          ],
+          "default": "sg",
+          "required": true,
+          "help": "Região do Alibaba Cloud em que o modelo será executado. O Alibaba separa os recursos por região: a chave de API, o Workspace e o endereço precisam ser da MESMA região. Só vale escolher uma região que você já configurou em Provedores › Alibaba Cloud Model Studio › Regiões. O botão \"?\" de cada região lá explica o código dela e o endereço usado."
+        },
+        {
+          "name": "img_url",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "required": true,
+          "help": "Imagem que será o primeiro quadro do vídeo (até 10 MB)."
+        },
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 1500,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem (até 1500 caracteres)."
+        },
+        {
+          "name": "negative_prompt",
+          "type": "text",
+          "maxLength": 500,
+          "help": "O que NÃO deve aparecer no vídeo (até 500 caracteres)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720P",
+            "1080P"
+          ],
+          "default": "720P",
+          "help": "Resolução do vídeo: 1080P é mais nítida, demora mais e custa mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado; desligado, o vídeo sai mudo e custa metade."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (2 a 15)."
+        },
+        {
+          "name": "prompt_extend",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o serviço reescreve e enriquece o seu texto antes de gerar; demora um pouco mais."
+        },
+        {
+          "name": "shot_type",
+          "type": "choice",
+          "choices": [
+            "single",
+            "multi"
+          ],
+          "default": "single",
+          "help": "\"single\" gera um plano contínuo; \"multi\" gera vários planos (só vale com a expansão do prompt ligada)."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI generated\" no canto inferior direito."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://www.alibabacloud.com/help/en/model-studio/image-to-video-api-reference"
+    },
+    {
+      "id": "byteplus-create-seedance-2-5",
+      "providerId": "byteplus",
+      "modelId": "seedance-2-5",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 4000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado. Obrigatório se nenhuma imagem for enviada."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do primeiro quadro (imagem para vídeo). Até 20 MB neste aplicativo."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do último quadro; exige também o primeiro quadro."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "maxItems": 30,
+          "help": "Imagens de referência (até 30). Não podem ser combinadas com primeiro/último quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura). \"adaptive\" deixa o modelo escolher conforme o pedido ou mantém a proporção da imagem do primeiro quadro."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 30,
+          "default": "5",
+          "help": "Duração em segundos (4 a 30). -1 deixa o modelo escolher."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado com o vídeo; desligado, o vídeo sai mudo."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI Generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "prompt",
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Informe um prompt ou ao menos uma imagem."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o primeiro quadro."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md"
+    },
+    {
+      "id": "byteplus-create-seedance-2-5-flash",
+      "providerId": "byteplus",
+      "modelId": "seedance-2-5-flash",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 4000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado. Obrigatório se nenhuma imagem for enviada."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do primeiro quadro (imagem para vídeo). Até 20 MB neste aplicativo."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do último quadro; exige também o primeiro quadro."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "maxItems": 10,
+          "help": "Imagens de referência (até 10). Não podem ser combinadas com primeiro/último quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura). \"adaptive\" deixa o modelo escolher conforme o pedido ou mantém a proporção da imagem do primeiro quadro."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 30,
+          "default": "5",
+          "help": "Duração em segundos (4 a 30). -1 deixa o modelo escolher."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado com o vídeo; desligado, o vídeo sai mudo."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI Generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "prompt",
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Informe um prompt ou ao menos uma imagem."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o primeiro quadro."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md"
+    },
+    {
+      "id": "byteplus-create-seedance-2-0",
+      "providerId": "byteplus",
+      "modelId": "seedance-2-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 4000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado. Obrigatório se nenhuma imagem for enviada."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do primeiro quadro (imagem para vídeo). Até 20 MB neste aplicativo."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do último quadro; exige também o primeiro quadro."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "maxItems": 9,
+          "help": "Imagens de referência (até 9). Não podem ser combinadas com primeiro/último quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p",
+            "4k"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura). \"adaptive\" deixa o modelo escolher conforme o pedido ou mantém a proporção da imagem do primeiro quadro."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (4 a 15). -1 deixa o modelo escolher."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado com o vídeo; desligado, o vídeo sai mudo."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI Generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "prompt",
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Informe um prompt ou ao menos uma imagem."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o primeiro quadro."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md"
+    },
+    {
+      "id": "byteplus-create-seedance-2-0-fast",
+      "providerId": "byteplus",
+      "modelId": "seedance-2-0-fast",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 4000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado. Obrigatório se nenhuma imagem for enviada."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do primeiro quadro (imagem para vídeo). Até 20 MB neste aplicativo."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do último quadro; exige também o primeiro quadro."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "maxItems": 9,
+          "help": "Imagens de referência (até 9). Não podem ser combinadas com primeiro/último quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura). \"adaptive\" deixa o modelo escolher conforme o pedido ou mantém a proporção da imagem do primeiro quadro."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (4 a 15). -1 deixa o modelo escolher."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado com o vídeo; desligado, o vídeo sai mudo."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI Generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "prompt",
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Informe um prompt ou ao menos uma imagem."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o primeiro quadro."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md"
+    },
+    {
+      "id": "byteplus-create-seedance-2-0-mini",
+      "providerId": "byteplus",
+      "modelId": "seedance-2-0-mini",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 4000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado. Obrigatório se nenhuma imagem for enviada."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do primeiro quadro (imagem para vídeo). Até 20 MB neste aplicativo."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do último quadro; exige também o primeiro quadro."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "maxItems": 9,
+          "help": "Imagens de referência (até 9). Não podem ser combinadas com primeiro/último quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura). \"adaptive\" deixa o modelo escolher conforme o pedido ou mantém a proporção da imagem do primeiro quadro."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": -1,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (4 a 15). -1 deixa o modelo escolher."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "generate_audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o modelo gera som sincronizado com o vídeo; desligado, o vídeo sai mudo."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI Generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "prompt",
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Informe um prompt ou ao menos uma imagem."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "first_frame",
+            "reference_images"
+          ],
+          "message": "Imagens de referência não podem ser combinadas com o primeiro quadro."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md"
+    },
+    {
+      "id": "byteplus-create-seedance-1-0-pro",
+      "providerId": "byteplus",
+      "modelId": "seedance-1-0-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 4000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado. Obrigatório se nenhuma imagem for enviada."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do primeiro quadro (imagem para vídeo). Até 20 MB neste aplicativo."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do último quadro; exige também o primeiro quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura). \"adaptive\" deixa o modelo escolher conforme o pedido ou mantém a proporção da imagem do primeiro quadro."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 12,
+          "default": "5",
+          "help": "Duração em segundos (2 a 12)."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "camera_fixed",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, tenta manter a câmera parada (sem garantia)."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI Generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "prompt",
+            "first_frame"
+          ],
+          "message": "Informe um prompt ou ao menos uma imagem."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md"
+    },
+    {
+      "id": "byteplus-create-seedance-1-0-pro-fast",
+      "providerId": "byteplus",
+      "modelId": "seedance-1-0-pro-fast",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations/tasks",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 4000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado. Obrigatório se nenhuma imagem for enviada."
+        },
+        {
+          "name": "first_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do primeiro quadro (imagem para vídeo). Até 20 MB neste aplicativo."
+        },
+        {
+          "name": "last_frame",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp"
+          ],
+          "help": "Imagem do último quadro; exige também o primeiro quadro."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "480p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez, demoram mais e custam mais."
+        },
+        {
+          "name": "ratio",
+          "type": "choice",
+          "choices": [
+            "adaptive",
+            "16:9",
+            "4:3",
+            "1:1",
+            "3:4",
+            "9:16",
+            "21:9"
+          ],
+          "default": "adaptive",
+          "help": "Proporção (largura:altura). \"adaptive\" deixa o modelo escolher conforme o pedido ou mantém a proporção da imagem do primeiro quadro."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 2,
+          "max": 12,
+          "default": "5",
+          "help": "Duração em segundos (2 a 12)."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": -1,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        },
+        {
+          "name": "camera_fixed",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, tenta manter a câmera parada (sem garantia)."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo recebe a marca \"AI Generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "prompt",
+            "first_frame"
+          ],
+          "message": "Informe um prompt ou ao menos uma imagem."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://docs.byteplus.com/docs/en/modelark/create-video-generation-task-api.md"
+    },
+    {
+      "id": "vidu-create-q3-pro-t2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/text2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 20000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/text-to-video"
+    },
+    {
+      "id": "vidu-create-q3-turbo-t2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-turbo",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/text2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/text-to-video"
+    },
+    {
+      "id": "vidu-create-q3-pro-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 20000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video"
+    },
+    {
+      "id": "vidu-create-q3-turbo-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-turbo",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video"
+    },
+    {
+      "id": "vidu-create-q3-pro-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 20000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video"
+    },
+    {
+      "id": "vidu-create-q3-turbo-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-turbo",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video"
+    },
+    {
+      "id": "vidu-create-q3-pro-fast-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-pro-fast",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 20000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/image-to-video"
+    },
+    {
+      "id": "vidu-create-q3-pro-fast-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-pro-fast",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 20000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "required": true,
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (1 a 16)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "off_peak",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, usa o modo fora de pico: custa menos créditos, mas a geração pode levar até 48 horas e só vale com o áudio DESLIGADO."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video"
     }
   ],
   "pricingProfiles": [
@@ -23570,6 +26542,666 @@
           "effectiveAt": "2026-12-12T00:00:00Z",
           "sourceUrl": "https://elevenlabs.io/pricing/api",
           "verifiedAt": "2026-12-12T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-wan-3-0",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480P",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo gerado (e do vídeo de entrada, se houver). Preço da região Singapura (escopo internacional), a mais cara; em outras regiões/escopos o valor pode ser menor (por exemplo, Wan 3.0 no escopo global custa US$ 0,041256 / 0,082513 / 0,165025 por segundo em 480P / 720P / 1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720P",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo gerado. Preço da região Singapura (escopo internacional), a mais cara; em outras regiões/escopos o valor pode ser menor (por exemplo, Wan 3.0 no escopo global custa US$ 0,041256 / 0,082513 / 0,165025 por segundo em 480P / 720P / 1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080P",
+          "unitPrice": 0.2,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo gerado. Preço da região Singapura (escopo internacional), a mais cara; em outras regiões/escopos o valor pode ser menor (por exemplo, Wan 3.0 no escopo global custa US$ 0,041256 / 0,082513 / 0,165025 por segundo em 480P / 720P / 1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-wan-3-0-prime",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480P",
+          "unitPrice": 0.068,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo gerado (e do vídeo de entrada, se houver). Preço da região Singapura (escopo internacional), a mais cara; em outras regiões/escopos o valor pode ser menor (por exemplo, Wan 3.0 no escopo global custa US$ 0,041256 / 0,082513 / 0,165025 por segundo em 480P / 720P / 1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720P",
+          "unitPrice": 0.14,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo gerado. Preço da região Singapura (escopo internacional), a mais cara; em outras regiões/escopos o valor pode ser menor (por exemplo, Wan 3.0 no escopo global custa US$ 0,041256 / 0,082513 / 0,165025 por segundo em 480P / 720P / 1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080P",
+          "unitPrice": 0.28,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo gerado. Preço da região Singapura (escopo internacional), a mais cara; em outras regiões/escopos o valor pode ser menor (por exemplo, Wan 3.0 no escopo global custa US$ 0,041256 / 0,082513 / 0,165025 por segundo em 480P / 720P / 1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-wan-2-7-t2v",
+      "metrics": [
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720P",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo. Singapura (internacional); Pequim custa US$ 0,086012 (720P) e 0,143353 (1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080P",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo. Singapura (internacional). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-wan-2-6-t2v",
+      "metrics": [
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720P",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo, faixa 720P (tamanhos 1280*720, 720*1280, 960*960, 1088*832 e 832*1088). Preço de Singapura (internacional); Pequim, Frankfurt e Virgínia (global) custam US$ 0,086012 (720P) e 0,143353 (1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080P",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo, faixa 1080P (tamanhos 1920*1080, 1080*1920, 1440*1440, 1632*1248 e 1248*1632). Preço de Singapura (internacional); Pequim, Frankfurt e Virgínia (global) custam US$ 0,086012 (720P) e 0,143353 (1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-wan-2-6-i2v",
+      "metrics": [
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720P",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo com áudio. Singapura (internacional); Pequim, Frankfurt e Virgínia (global) custam US$ 0,086012. Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080P",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo com áudio. Singapura (internacional); Pequim, Frankfurt e Virgínia (global) custam US$ 0,143353. Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "alibaba-wan-2-6-flash-i2v",
+      "metrics": [
+        {
+          "metricId": "video-720p-audio-on",
+          "unit": "segundo de vídeo 720P com áudio",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo com áudio (audio=true). Singapura (internacional); Pequim custa US$ 0,043006 (720P) e 0,071676 (1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-audio-off",
+          "unit": "segundo de vídeo 720P sem áudio",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo sem áudio (audio=false). Singapura (internacional); Pequim custa US$ 0,021503 (720P) e 0,035838 (1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-audio-on",
+          "unit": "segundo de vídeo 1080P com áudio",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo com áudio (audio=true). Singapura (internacional); Pequim custa US$ 0,043006 (720P) e 0,071676 (1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-audio-off",
+          "unit": "segundo de vídeo 1080P sem áudio",
+          "unitPrice": 0.0375,
+          "currency": "USD",
+          "conditions": "Por segundo de vídeo sem áudio (audio=false). Singapura (internacional); Pequim custa US$ 0,021503 (720P) e 0,035838 (1080P). Falhas não são cobradas.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedance-2-5",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.1044,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 10.70 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. O 4K tem preço por token menor, mas usa muito mais tokens. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.2348,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 10.70 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. O 4K tem preço por token menor, mas usa muito mais tokens. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.5776,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 11.70 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. O 4K tem preço por token menor, mas usa muito mais tokens. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-4k",
+          "unit": "segundo de vídeo 4k",
+          "unitPrice": 0.9281,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 4.70 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. O 4K tem preço por token menor, mas usa muito mais tokens. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedance-2-5-flash",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.0683,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 7.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1536,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 7.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedance-2-0",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.0683,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 7.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1536,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 7.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.3801,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 7.70 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-4k",
+          "unit": "segundo de vídeo 4k",
+          "unitPrice": 0.7899,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 4.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedance-2-0-fast",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.0547,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 5.60 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1229,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 5.60 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedance-2-0-mini",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.0342,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 3.50 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.0768,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 3.50 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções.  A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedance-1-0-pro",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.0244,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 2.50 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. Faixa de duração e resoluções do 1.0 NÃO conferidas na página consultada. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.0549,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 2.50 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. Faixa de duração e resoluções do 1.0 NÃO conferidas na página consultada. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.1234,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 2.50 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. Faixa de duração e resoluções do 1.0 NÃO conferidas na página consultada. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedance-1-0-pro-fast",
+      "metrics": [
+        {
+          "metricId": "video-480p",
+          "unit": "segundo de vídeo 480p",
+          "unitPrice": 0.0098,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 1.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. Faixa de duração e resoluções do 1.0 NÃO conferidas na página consultada. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.0219,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 1.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. Faixa de duração e resoluções do 1.0 NÃO conferidas na página consultada. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.0494,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA: a ModelArk cobra por token (US$ 1.00 por milhão de tokens, sem vídeo de entrada). Convertido em segundos de vídeo a 24 fps com 49.368 tokens por segundo em 1080p (medido no exemplo da documentação: 246.840 tokens em 5 s) e proporcional aos pixels nas outras resoluções. Faixa de duração e resoluções do 1.0 NÃO conferidas na página consultada. A cobrança real é por token.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://docs.byteplus.com/docs/en/modelark/model-pricing.md",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-pro-t2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.045,
+          "currency": "USD",
+          "conditions": "9 créditos por segundo (540p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "20 créditos por segundo (720p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "24 créditos por segundo (1080p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-turbo-t2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "7 créditos por segundo (540p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.06,
+          "currency": "USD",
+          "conditions": "12 créditos por segundo (720p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.065,
+          "currency": "USD",
+          "conditions": "13 créditos por segundo (1080p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-pro-i2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.045,
+          "currency": "USD",
+          "conditions": "9 créditos por segundo (540p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "20 créditos por segundo (720p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "24 créditos por segundo (1080p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-turbo-i2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "7 créditos por segundo (540p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.06,
+          "currency": "USD",
+          "conditions": "12 créditos por segundo (720p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.065,
+          "currency": "USD",
+          "conditions": "13 créditos por segundo (1080p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-pro-se",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.045,
+          "currency": "USD",
+          "conditions": "9 créditos por segundo (540p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "20 créditos por segundo (720p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "24 créditos por segundo (1080p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-turbo-se",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "7 créditos por segundo (540p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.06,
+          "currency": "USD",
+          "conditions": "12 créditos por segundo (720p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.065,
+          "currency": "USD",
+          "conditions": "13 créditos por segundo (1080p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-pro-fast-i2v",
+      "metrics": [
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.06,
+          "currency": "USD",
+          "conditions": "12 créditos por segundo (720p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "15 créditos por segundo (1080p). Conversão a US$ 0.005 por crédito: valor em dólar NÃO confirmado na página consultada (ela informa 1 crédito = RMB 0,03125); confira na sua conta. Fora de pico custa cerca de metade.",
+          "effectiveAt": "2026-12-13T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-13T00:00:00Z"
         }
       ]
     }

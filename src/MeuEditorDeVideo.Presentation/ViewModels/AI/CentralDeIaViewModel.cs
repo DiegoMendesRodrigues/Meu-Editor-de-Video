@@ -315,6 +315,7 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
         _servico = servico;
         _provider = provider;
         ModelsText = string.Join(", ", servico.Accesses.Where(a => a.Provider.Id == provider.Id).Select(a => a.Model.Name).Distinct());
+        if (servico.RegionalOf(provider.Id) is { } regional) Regional = new GerenciadorDeRegioesViewModel(servico, provider.Id, regional);
         Refresh();
     }
 
@@ -323,6 +324,13 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
     public string Name => CentralDeIaTexto.ProviderLabel(_provider.Name);
 
     public string ModelsText { get; }
+
+    /// <summary>Gerenciador de regiões (Alibaba): no lugar do campo único de chave, o cartão mostra região, Workspace ID e chave por região.</summary>
+    public GerenciadorDeRegioesViewModel? Regional { get; }
+
+    public bool IsRegional => Regional is not null;
+
+    public bool IsNotRegional => Regional is null;
 
     [ObservableProperty]
     public partial string StatusText { get; set; } = "";
@@ -377,6 +385,7 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
         Hint = !HasAdapter ? "Ainda não há adaptador validado para este provedor."
             : access == Core.AI.Cloud.CloudAiAccess.Allowed ? _servico.ReadyText(Id) : CentralDeIaServico.AccessText(access);
         OnPropertyChanged(nameof(CanSaveKey));
+        Regional?.Refresh();
     }
 
     [RelayCommand]

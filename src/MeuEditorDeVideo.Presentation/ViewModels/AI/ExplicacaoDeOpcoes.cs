@@ -209,6 +209,20 @@ public static class ExplicacaoDeOpcoes
 
     private static readonly Dictionary<string, Dictionary<string, string>> Tables = new(Cmp)
     {
+        ["region"] = new(Cmp)
+        {
+            ["sg"] = "Singapura (código ap-southeast-1): região internacional do Alibaba, a mais usada fora da China, com o maior número de modelos Wan.",
+            ["us"] = "Virgínia, EUA (código us-east-1): região dos Estados Unidos. Escolha-a se os dados precisam ficar nos EUA.",
+            ["fra"] = "Frankfurt, Alemanha (código eu-central-1): região da Europa. Escolha-a se os dados precisam ficar na Europa.",
+            ["tyo"] = "Tóquio, Japão (código ap-northeast-1): região do Japão, que exige um Workspace criado nela.",
+            ["hk"] = "Hong Kong (código cn-hongkong): região de Hong Kong, que exige um Workspace criado nela.",
+            ["bj"] = "Pequim, China continental (código cn-beijing): conta, chave e Workspace separados das regiões internacionais.",
+        },
+        ["shot_type"] = new(Cmp)
+        {
+            ["single"] = "Um único plano contínuo, sem cortes.",
+            ["multi"] = "Vários planos (cortes de câmera) no mesmo vídeo. Só vale com a expansão do prompt ligada.",
+        },
         ["grounding"] = new(Cmp)
         {
             ["auto"] = "O modelo decide sozinho se precisa buscar informações na web para a imagem.",
@@ -458,6 +472,16 @@ public static class ExplicacaoDeOpcoes
         },
         ["size"] = new(Cmp)
         {
+            ["1280*720"] = "Vídeo horizontal 16:9 em 720P (1280×720). Bom equilíbrio entre qualidade e custo.",
+            ["720*1280"] = "Vídeo vertical 9:16 em 720P (720×1280). Serve para Reels, Stories e Shorts.",
+            ["960*960"] = "Vídeo quadrado 1:1 em 720P (960×960). Serve para feeds de redes sociais.",
+            ["1088*832"] = "Vídeo horizontal 4:3 em 720P (1088×832).",
+            ["832*1088"] = "Vídeo vertical 3:4 em 720P (832×1088).",
+            ["1920*1080"] = "Vídeo horizontal 16:9 em 1080P Full HD (1920×1080). Mais nítido, demora mais e custa mais.",
+            ["1080*1920"] = "Vídeo vertical 9:16 em 1080P (1080×1920). Mais nítido, demora mais e custa mais.",
+            ["1440*1440"] = "Vídeo quadrado 1:1 em 1080P (1440×1440). Mais nítido, demora mais e custa mais.",
+            ["1632*1248"] = "Vídeo horizontal 4:3 em 1080P (1632×1248). Mais nítido, demora mais e custa mais.",
+            ["1248*1632"] = "Vídeo vertical 3:4 em 1080P (1248×1632). Mais nítido, demora mais e custa mais.",
             ["auto"] = "O modelo escolhe o tamanho da imagem conforme o seu pedido.",
             ["1k"] = "Imagem de cerca de 1000 pixels no lado maior: a mais barata e rápida.",
             ["1.5k"] = "Imagem de cerca de 1500 pixels no lado maior: mais detalhe, com custo intermediário.",

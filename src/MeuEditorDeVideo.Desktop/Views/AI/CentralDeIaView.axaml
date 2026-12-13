@@ -167,9 +167,132 @@
                 </Animation>
             </Style.Animations>
         </Style>
+        <!-- Botão de ajuda "?": pequeno, "?" vermelho em negrito (mesmo visual dos campos do formulário). -->
+        <Style Selector="Button.ia-help">
+            <Setter Property="Background" Value="{DynamicResource Med.Panel}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Danger}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{DynamicResource Med.Danger}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontSize" Value="10" />
+            <Setter Property="Padding" Value="4,0" />
+            <Setter Property="MinHeight" Value="16" />
+            <Setter Property="MinWidth" Value="16" />
+        </Style>
+        <Style Selector="Button.ia-help:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Med.Panel}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Danger}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Med.Danger}" />
+        </Style>
+        <Style Selector="Button.ia-help:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource Med.Panel}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource Med.Danger}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Med.Danger}" />
+        </Style>
     </UserControl.Styles>
 
     <UserControl.DataTemplates>
+        <!-- Gerenciador de Regiões do Provedor (Alibaba): região, Workspace ID e chave por região, com ajuda de cada identificador. -->
+        <DataTemplate DataType="ai:GerenciadorDeRegioesViewModel">
+            <StackPanel Spacing="6" x:DataType="ai:GerenciadorDeRegioesViewModel">
+                <TextBlock Text="Regiões deste provedor" FontWeight="SemiBold" FontSize="12" />
+                <TextBlock Text="O Alibaba separa os recursos por região: chave, Workspace e modelos são sempre da mesma região. Você escolhe a região; o endereço certo é associado pelo aplicativo."
+                           Classes="ia-wrap med-muted" FontSize="11" />
+                <Grid ColumnDefinitions="*,Auto" MinHeight="20">
+                    <TextBlock Text="Região" FontSize="11" VerticalAlignment="Center" />
+                    <Button x:Name="BotaoAjudaRegiao" Grid.Column="1" Classes="ia-help" Content="?" Command="{Binding ToggleRegionHelpCommand}"
+                            AutomationProperties.Name="Ajuda da região" ToolTip.Tip="Mostrar os códigos e explicações das regiões" />
+                    <Popup Grid.Column="1" IsOpen="{Binding ShowRegionHelp, Mode=TwoWay}" PlacementTarget="{Binding #BotaoAjudaRegiao}" Placement="BottomEdgeAlignedRight"
+                           IsLightDismissEnabled="True" OverlayInputPassThroughElement="{Binding #BotaoAjudaRegiao}">
+                        <Border Background="{DynamicResource Med.DangerSoft}" BorderBrush="{DynamicResource Med.Danger}" BorderThickness="1" CornerRadius="6" Padding="12" MaxWidth="420" MaxHeight="460"
+                                BoxShadow="0 4 16 0 #40000000">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding RegionHelpTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <ScrollViewer MaxHeight="340" VerticalScrollBarVisibility="Auto">
+                                    <SelectableTextBlock Text="{Binding RegionHelpText}" TextWrapping="Wrap" FontSize="12" AutomationProperties.Name="Texto de ajuda da região" />
+                                </ScrollViewer>
+                                <Button Content="Fechar" Command="{Binding ToggleRegionHelpCommand}" HorizontalAlignment="Right" Padding="12,3" AutomationProperties.Name="Fechar a ajuda da região" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+                <ComboBox ItemsSource="{Binding Regions}" SelectedItem="{Binding SelectedRegion}" HorizontalAlignment="Stretch" AutomationProperties.Name="Região do provedor">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="ai:RegiaoOpcaoViewModel">
+                            <StackPanel Spacing="2" Margin="0,4" MaxWidth="360">
+                                <TextBlock Text="{Binding Label}" />
+                                <TextBlock Text="{Binding Description}" Classes="med-muted ia-wrap" FontSize="11" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.SelectionBoxItemTemplate>
+                        <DataTemplate x:DataType="ai:RegiaoOpcaoViewModel">
+                            <TextBlock Text="{Binding Label}" />
+                        </DataTemplate>
+                    </ComboBox.SelectionBoxItemTemplate>
+                </ComboBox>
+                <TextBlock Text="{Binding HostPreview}" Classes="ia-wrap med-muted" FontSize="11" AutomationProperties.Name="Endereço da região" />
+                <TextBlock Text="{Binding ModelsPreview}" Classes="ia-wrap med-muted" FontSize="11" AutomationProperties.Name="Modelos da região" />
+                <Grid ColumnDefinitions="*,Auto" MinHeight="20">
+                    <TextBlock Text="Workspace ID" FontSize="11" VerticalAlignment="Center" />
+                    <Button x:Name="BotaoAjudaWorkspace" Grid.Column="1" Classes="ia-help" Content="?" Command="{Binding ToggleWorkspaceHelpCommand}"
+                            AutomationProperties.Name="Ajuda do Workspace ID" ToolTip.Tip="Mostrar onde achar o Workspace ID" />
+                    <Popup Grid.Column="1" IsOpen="{Binding ShowWorkspaceHelp, Mode=TwoWay}" PlacementTarget="{Binding #BotaoAjudaWorkspace}" Placement="BottomEdgeAlignedRight"
+                           IsLightDismissEnabled="True" OverlayInputPassThroughElement="{Binding #BotaoAjudaWorkspace}">
+                        <Border Background="{DynamicResource Med.DangerSoft}" BorderBrush="{DynamicResource Med.Danger}" BorderThickness="1" CornerRadius="6" Padding="12" MaxWidth="380"
+                                BoxShadow="0 4 16 0 #40000000">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding WorkspaceHelpTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <SelectableTextBlock Text="{Binding WorkspaceHelpText}" TextWrapping="Wrap" FontSize="12" AutomationProperties.Name="Texto de ajuda do Workspace ID" />
+                                <Button Content="Fechar" Command="{Binding ToggleWorkspaceHelpCommand}" HorizontalAlignment="Right" Padding="12,3" AutomationProperties.Name="Fechar a ajuda do Workspace ID" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+                <TextBox Text="{Binding WorkspaceId}" PlaceholderText="Ex.: ID do workspace da região" AutomationProperties.Name="Workspace ID" />
+                <Grid ColumnDefinitions="*,Auto" MinHeight="20">
+                    <TextBlock Text="Chave de API desta região (guardada só no cofre do sistema)" FontSize="11" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    <Button x:Name="BotaoAjudaChave" Grid.Column="1" Classes="ia-help" Content="?" Command="{Binding ToggleKeyHelpCommand}"
+                            AutomationProperties.Name="Ajuda da chave de API" ToolTip.Tip="Mostrar como obter a chave" />
+                    <Popup Grid.Column="1" IsOpen="{Binding ShowKeyHelp, Mode=TwoWay}" PlacementTarget="{Binding #BotaoAjudaChave}" Placement="BottomEdgeAlignedRight"
+                           IsLightDismissEnabled="True" OverlayInputPassThroughElement="{Binding #BotaoAjudaChave}">
+                        <Border Background="{DynamicResource Med.DangerSoft}" BorderBrush="{DynamicResource Med.Danger}" BorderThickness="1" CornerRadius="6" Padding="12" MaxWidth="380"
+                                BoxShadow="0 4 16 0 #40000000">
+                            <StackPanel Spacing="10">
+                                <TextBlock Text="{Binding KeyHelpTitle}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                <SelectableTextBlock Text="{Binding KeyHelpText}" TextWrapping="Wrap" FontSize="12" AutomationProperties.Name="Texto de ajuda da chave de API" />
+                                <Button Content="Fechar" Command="{Binding ToggleKeyHelpCommand}" HorizontalAlignment="Right" Padding="12,3" AutomationProperties.Name="Fechar a ajuda da chave de API" />
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+                <TextBox Text="{Binding NewKey}" PasswordChar="•" PlaceholderText="Cole a chave de API desta região" IsEnabled="{Binding CanSave}" AutomationProperties.Name="Chave de API da região" />
+                <Button Content="Guardar e validar" Command="{Binding SaveCommand}" Classes="med-accent" Padding="10,3" HorizontalAlignment="Left" IsEnabled="{Binding CanSave}"
+                        AutomationProperties.Name="Guardar a região e validar a conexão" />
+                <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Height="4" HorizontalAlignment="Stretch" AutomationProperties.Name="Validando a região" />
+                <TextBlock Text="{Binding Message}" Classes="ia-wrap med-muted" FontSize="11" AutomationProperties.Name="Mensagem da região" />
+                <TextBlock Text="Regiões configuradas" FontWeight="SemiBold" FontSize="12" IsVisible="{Binding HasConfigured}" />
+                <ItemsControl ItemsSource="{Binding Configured}" AutomationProperties.Name="Regiões configuradas">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="ai:RegiaoConfiguradaViewModel">
+                            <Border Classes="ia-row" Padding="6" Margin="0,0,0,6">
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12" Classes="ia-wrap" />
+                                    <TextBlock Text="{Binding WorkspaceText}" Classes="ia-wrap med-muted" FontSize="11" />
+                                    <TextBlock Text="{Binding HostText}" Classes="ia-wrap med-muted" FontSize="11" />
+                                    <TextBlock Text="{Binding StatusText}" Classes="ia-wrap" FontSize="11" />
+                                    <TextBlock Text="{Binding ModelsText}" Classes="ia-wrap med-muted" FontSize="11" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Button Content="Validar" Command="{Binding ValidateCommand}" Padding="8,2" FontSize="11" AutomationProperties.Name="Validar a região" />
+                                        <Button Content="Remover" Command="{Binding RemoveCommand}" Padding="8,2" FontSize="11" AutomationProperties.Name="Remover a região" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </DataTemplate>
         <!-- Selo de origem: "Processado localmente" ou "Enviado ao provedor X" -->
         <DataTemplate DataType="ai:OrigemSelo">
             <Border Classes="ia-badge" Classes.cloud="{Binding IsCloud}" AutomationProperties.Name="{Binding Text}">
@@ -277,10 +400,11 @@
                                         <TextBlock Text="{Binding Hint}" Classes="ia-wrap" FontSize="11" />
                                         <CheckBox Content="Habilitar este provedor" IsChecked="{Binding Enabled, Mode=OneWay}" Command="{Binding ToggleEnabledCommand}"
                                                   IsEnabled="{Binding HasAdapter}" AutomationProperties.Name="Habilitar provedor" />
-                                        <TextBlock Text="Chave de API (guardada só no cofre do sistema)" Classes="med-muted" FontSize="11" />
-                                        <TextBox Text="{Binding NewKey}" PasswordChar="•" PlaceholderText="Cole a chave de API" IsEnabled="{Binding CanSaveKey}"
+                                        <ContentControl Content="{Binding Regional}" IsVisible="{Binding IsRegional}" />
+                                        <TextBlock Text="Chave de API (guardada só no cofre do sistema)" Classes="med-muted" FontSize="11" IsVisible="{Binding IsNotRegional}" />
+                                        <TextBox Text="{Binding NewKey}" PasswordChar="•" PlaceholderText="Cole a chave de API" IsEnabled="{Binding CanSaveKey}" IsVisible="{Binding IsNotRegional}"
                                                  AutomationProperties.Name="Chave de API" />
-                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsNotRegional}">
                                             <Button Content="Guardar chave" Command="{Binding SaveKeyCommand}" Classes="med-accent" Padding="10,3" IsEnabled="{Binding CanSaveKey}"
                                                     AutomationProperties.Name="Guardar chave de API" />
                                             <Button Content="Remover chave" Command="{Binding RemoveKeyCommand}" Padding="10,3" IsEnabled="{Binding HasKey}"
