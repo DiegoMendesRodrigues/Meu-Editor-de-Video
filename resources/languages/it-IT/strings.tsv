@@ -11,7 +11,6 @@ f742d3de	 (rilevamento in base al livello del suono; installa il modello di rile
 be798572	 (incluso)
 0a8c017b	 (installato insieme)
 9a6e2b5f	 (limitato dal picco)
-f2816ecd	 (migliorata 2x).png
 f8fb0838	 Hz
 1a08744f	 L{0:0.###},{1:0.###}
 3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
@@ -1483,7 +1482,6 @@ da2c3fb9	Misurato: {0} LUFS · guadagno {1} dB{2}
 0be8593b	Misurazione del loudness…
 bfea1e6b	Miglioramento dell'immagine…
 2044b4f3	Migliora immagine (IA)
-ea46be2a	Migliora immagine (ingrandisci 2×)
 dd21499b	Migliora immagine con IA
 e7097168	Migliora immagine: ingrandisce le foto 2× ricostruendo i dettagli
 0188164c	Miglioramento dell'immagine
@@ -4283,3 +4281,20 @@ cb5576f9	Scaricare e installare "{0}"?\n\n
 0f43ce76	Attendi il completamento. Puoi annullare in qualsiasi momento.
 df87f243	Attendi
 840f184b	Elaborazione in corso
+1009786a	Il colore di questa clip è già bilanciato; non è stato modificato nulla.
+881a6d7e	La palette "{0}" è già applicata a questa clip.
+4bef20ab	Aggiunge un effetto Regolazioni colore con valori calcolati da alcuni fotogrammi della clip.
+2f843e70	Analizza la clip e corregge esposizione, contrasto, dominante di colore e saturazione. Eseguito su questo computer, senza modello di IA; i valori restano modificabili nella scheda Colore.
+346da00f	Analisi del colore…
+2637424c	Applica la palette {0}
+ff0e53de	Colore corretto. Regola ogni valore in Colore › Regolazioni colore, oppure annulla con Ctrl+Z.
+6c3a9ce9	Correggi il colore automaticamente
+17e14b55	Installa il modello di miglioramento ({0})
+067a2ce6	Installa il modello di miglioramento dell'immagine
+3d931b61	Palette "{0}" applicata. Regolala in Colore oppure annulla con Ctrl+Z.
+84f7d695	Palette colore: {0}
+8e1d9243	Palette colore
+b8c7172a	Palette colore (un clic)
+73054078	 (migliorata).png
+55908a53	Migliora immagine (ingrandisci con l'IA)
+fb88d107	Pronto · {0}

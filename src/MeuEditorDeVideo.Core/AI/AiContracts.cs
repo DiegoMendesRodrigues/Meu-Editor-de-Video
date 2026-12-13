@@ -275,6 +275,9 @@ public interface IImageEnhancementService
 {
     bool IsAvailable { get; }
 
+    /// <summary>Nome e versão do modelo que será usado (Swin2SR ou, na falta dele, um de ampliação de vídeo), ou null.</summary>
+    string? ModelName { get; }
+
     Task EnhanceImageAsync(string inputPath, string outputPath, IProgress<double>? progress = null, CancellationToken cancellationToken = default);
 }
 
@@ -301,5 +304,12 @@ public interface IMediaAnalysisService
 
     /// <summary>Ganho e deslocamento por canal (R, G, B) que aproximam a cor de <paramref name="target"/> à de <paramref name="reference"/>.</summary>
     Task<(double Gain, double Offset)[]> MatchColorAsync(Project project, Clip target, Clip reference, IReadOnlyDictionary<Guid, string> paths,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Correção automática de cor: analisa alguns quadros do clipe e devolve um efeito "Ajustes de cor" pronto para a pilha
+    /// (todos os valores em zero quando a imagem já está equilibrada). Análise local, sem modelo de IA.
+    /// </summary>
+    Task<EffectInstance> AutoColorAsync(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths,
         CancellationToken cancellationToken = default);
 }

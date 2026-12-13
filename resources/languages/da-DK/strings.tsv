@@ -4285,3 +4285,21 @@ cb5576f9	Download og installér "{0}"?\n\n
 0f43ce76	Vent, til det er færdigt. Du kan annullere når som helst.
 df87f243	Vent
 840f184b	Behandler
+
+1009786a	Farven i dette klip er allerede afbalanceret; intet blev ændret.
+881a6d7e	Paletten "{0}" er allerede anvendt på dette klip.
+4bef20ab	Tilføjer en Farvejusteringer-effekt med værdier beregnet ud fra nogle billeder i klippet.
+2f843e70	Analyserer klippet og korrigerer eksponering, kontrast, farvestik og mætning. Udføres på denne computer uden AI-model; værdierne kan redigeres under fanen Farve.
+346da00f	Analyserer farven…
+2637424c	Anvend paletten {0}
+ff0e53de	Farven er korrigeret. Juster hver værdi under Farve › Farvejusteringer, eller fortryd med Ctrl+Z.
+6c3a9ce9	Korrigér farven automatisk
+17e14b55	Installér forbedringsmodellen ({0})
+067a2ce6	Installér modellen til billedforbedring
+3d931b61	Paletten "{0}" er anvendt. Juster den under Farve, eller fortryd med Ctrl+Z.
+84f7d695	Farvepalet: {0}
+8e1d9243	Farvepaletter
+b8c7172a	Farvepaletter (ét klik)
+73054078	 (forbedret).png
+55908a53	Forbedr billede (forstør med AI)
+fb88d107	Klar · {0}

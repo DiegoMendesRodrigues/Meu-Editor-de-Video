@@ -11,7 +11,6 @@ f742d3de	 (detectie op basis van geluidsniveau; installeer het spraakdetectiemod
 be798572	 (inbegrepen)
 0a8c017b	 (samen geïnstalleerd)
 9a6e2b5f	 (beperkt door piek)
-f2816ecd	 (2x verbeterd).png
 f8fb0838	 Hz
 1a08744f	 L{0:0.###},{1:0.###}
 3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
@@ -1485,7 +1484,6 @@ da2c3fb9	Gemeten: {0} LUFS · versterking {1} dB{2}
 0be8593b	Luidheid meten…
 bfea1e6b	Afbeelding verbeteren…
 2044b4f3	Afbeelding verbeteren (AI)
-ea46be2a	Afbeelding verbeteren (2× vergroten)
 dd21499b	Afbeelding verbeteren met AI
 e7097168	Afbeelding verbeteren: foto's 2× vergroten door details te reconstrueren
 0188164c	Afbeeldingsverbetering
@@ -4285,3 +4283,20 @@ cb5576f9	"{0}" downloaden en installeren?\n\n
 0f43ce76	Wacht tot het klaar is. U kunt op elk moment annuleren.
 df87f243	Even wachten
 840f184b	Bezig met verwerken
+1009786a	De kleur van deze clip is al in balans; er is niets gewijzigd.
+881a6d7e	Het palet "{0}" is al toegepast op deze clip.
+4bef20ab	Voegt een effect Kleuraanpassingen toe met waarden die zijn berekend uit enkele beelden van de clip.
+2f843e70	Analyseert de clip en corrigeert belichting, contrast, kleurzweem en verzadiging. Gebeurt op deze computer, zonder AI-model; de waarden blijven bewerkbaar op het tabblad Kleur.
+346da00f	Kleur analyseren…
+2637424c	Palet {0} toepassen
+ff0e53de	Kleur gecorrigeerd. Pas elke waarde aan via Kleur › Kleuraanpassingen, of maak ongedaan met Ctrl+Z.
+6c3a9ce9	Kleur automatisch corrigeren
+17e14b55	Verbeteringsmodel installeren ({0})
+067a2ce6	Model voor beeldverbetering installeren
+3d931b61	Palet "{0}" toegepast. Pas het aan via Kleur of maak ongedaan met Ctrl+Z.
+84f7d695	Kleurenpalet: {0}
+8e1d9243	Kleurenpaletten
+b8c7172a	Kleurenpaletten (één klik)
+73054078	 (verbeterd).png
+55908a53	Afbeelding verbeteren (vergroten met AI)
+fb88d107	Klaar · {0}

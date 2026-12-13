@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using MeuEditorDeVideo.Core.AI;
 using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Domain.Editing;
+using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
 using MeuEditorDeVideo.ImageEngine.Effects;
@@ -72,26 +73,40 @@ public sealed class MediaAnalysisService(
         return EffectProcessor.MatchColor(a, b);
     }, cancellationToken);
 
+    public Task<EffectInstance> AutoColorAsync(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths,
+        CancellationToken cancellationToken = default) => Task.Run(
+        () => AutoColorCorrection.Analyze(SampleFrames(project, clip, paths, [0.1, 0.3, 0.5, 0.7, 0.9], cancellationToken)), cancellationToken);
+
     /// <summary>Estatística média de três quadros do clipe (sem os efeitos).</summary>
     private (double[] Mean, double[] Std) Stats(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths, CancellationToken ct)
+    {
+        var mean = new double[3];
+        var std = new double[3];
+        var frames = SampleFrames(project, clip, paths, [0.25, 0.5, 0.75], ct);
+        foreach (var frame in frames)
+        {
+            var (m, s) = EffectProcessor.ColorStats(frame);
+            for (var c = 0; c < 3; c++) { mean[c] += m[c]; std[c] += s[c]; }
+        }
+        var n = frames.Count;
+        return (mean.Select(v => v / n).ToArray(), std.Select(v => v / n).ToArray());
+    }
+
+    /// <summary>Quadros do clipe (sem os efeitos) nas posições relativas dadas, reduzidos a 256 × 256.</summary>
+    private List<BgraImage> SampleFrames(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths, double[] positions, CancellationToken ct)
     {
         if (clip.MediaAssetId is not { } id || project.FindMedia(id) is not { HasVideo: true } asset || !paths.TryGetValue(id, out var path))
             throw new InvalidOperationException("O clipe não tem imagem.");
         using var source = frames.Create(false);
-        var mean = new double[3];
-        var std = new double[3];
-        var n = 0;
-        foreach (var f in new[] { 0.25, 0.5, 0.75 })
+        var result = new List<BgraImage>();
+        foreach (var f in positions)
         {
             ct.ThrowIfCancellationRequested();
             var t = clip.FreezeAt ?? clip.SourceTimeAt(clip.Start + new MediaTime((long)(clip.Duration.Ticks * f)));
-            if (source.GetFrame(asset, path, t, 256, 256) is not { } frame) continue;
-            var (m, s) = EffectProcessor.ColorStats(frame);
-            for (var c = 0; c < 3; c++) { mean[c] += m[c]; std[c] += s[c]; }
-            n++;
+            if (source.GetFrame(asset, path, t, 256, 256) is { } frame) result.Add(frame);
         }
-        if (n == 0) throw new InvalidOperationException("Não foi possível ler os quadros do clipe.");
-        return (mean.Select(v => v / n).ToArray(), std.Select(v => v / n).ToArray());
+        if (result.Count == 0) throw new InvalidOperationException("Não foi possível ler os quadros do clipe.");
+        return result;
     }
 
     private static Progress<double>? Part(IProgress<double>? progress, double from, double size) =>

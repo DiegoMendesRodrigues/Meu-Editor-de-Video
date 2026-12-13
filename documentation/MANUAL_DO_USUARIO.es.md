@@ -377,6 +377,7 @@ Debajo, en **Herramientas de color** (y en la sección **Color** de la bibliotec
 - **HSL**: ajusta el tono, la saturación y la luminancia de cada gama de color (rojo, naranja, amarillo, verde, cian, azul, morado y magenta) sin tocar las demás, por ejemplo solo el azul del cielo. Los grises, el negro y el blanco no cambian.
 - **HDR**: aspecto HDR, que recupera sombras y luces y refuerza los detalles. Tiene intensidad, sombras, luces, detalles e intensidad del color.
 - **Visión nocturna**: mejora los vídeos grabados de noche. En **Oscura**, aclara las sombras y recupera detalles sin quemar las luces; en **Iluminada**, reduce el ruido y controla letreros y farolas muy brillantes. Tiene tipo de escena, intensidad, reducir ruido y proteger las luces altas.
+- **Corregir el color automáticamente** y **Paletas de color**: en la pestaña **IA Local**, en la sección **Color**, el botón **Corregir el color automáticamente** analiza algunos fotogramas del clip y añade un efecto **Ajustes de color** con exposición, contraste, dominante de color y saturación ya corregidos (sin modelo de IA, solo en este equipo); si el color ya está equilibrado, no se cambia nada. Debajo, las **Paletas de color** (Blanco y negro, Cine, Cálido, Frío y otras) aplican un estilo con un clic. Los valores siguen siendo editables en la pestaña **Color**, y **Deshacer** (Ctrl+Z) lo revierte todo.
 - **Igualar color**: iguala el color y el contraste de un clip con los de otro. Seleccione el clip y use **Igualar color con el clip anterior** en la pestaña **IA**: el programa compara tres fotogramas de cada clip y crea el efecto, con ganancia y desplazamiento por canal. Ajuste la **Intensidad** para un término medio.
 
 ### Máscaras, seguimiento y estabilización
@@ -569,7 +570,7 @@ Busca los cambios de escena del vídeo y crea un marcador en cada uno.
 
 ### Mejorar imagen
 
-Amplía una foto 2× reconstruyendo los detalles. Seleccione la imagen, vaya a la pestaña **IA** y haga clic en **Mejorar imagen con IA**. El clip pasa a usar la nueva imagen. Para volver a la original, use **Deshacer**.
+Amplía una foto 2× reconstruyendo los detalles. Seleccione la imagen, vaya a la pestaña **IA** y haga clic en **Mejorar imagen con IA**. El clip pasa a usar la nueva imagen. Para volver a la original, use **Deshacer**. Sin el modelo Swin2SR, la función usa uno de los modelos de ampliación de vídeo ya instalados (Real-ESRGAN o APISR): las fotos de hasta 2 megapíxeles salen 4× más grandes y las mayores salen 2×.
 
 Amplía 4× el tramo del clip de vídeo reconstruyendo los detalles y genera un vídeo nuevo (con el audio original) que el clip pasa a usar; para volver al original, use **Deshacer**. Seleccione el clip, vaya a la pestaña **IA**, sección **Ampliar vídeo (4×)**, elija el modelo y haga clic en **Ampliar vídeo**. La aplicación evalúa su equipo (tarjeta gráfica, memoria) e indica el modelo más adecuado, con una estimación de tiempo: **Real-ESRGAN rápido** sirve para vídeos comunes y equipos sin tarjeta dedicada; **Real-ESRGAN completo** da la mejor fidelidad en vídeos reales, pero requiere tarjeta gráfica dedicada; **APISR** es para anime y dibujos. La opción **Limitar a 4K** reduce el resultado a 3840 × 2160 cuando 4× lo superaría. El trabajo se ejecuta en este equipo, fotograma a fotograma, y se puede cancelar.
 

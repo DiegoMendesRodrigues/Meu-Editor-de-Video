@@ -134,7 +134,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     public partial string ClipTitle { get; set; } = "";
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(RemoveBackgroundCommand), nameof(PrecomputeMattesCommand), nameof(TrackPersonCommand), nameof(MatchColorCommand))]
+    [NotifyCanExecuteChangedFor(nameof(RemoveBackgroundCommand), nameof(PrecomputeMattesCommand), nameof(TrackPersonCommand), nameof(MatchColorCommand), nameof(AutoColorCommand), nameof(ApplyColorPaletteCommand))]
     public partial bool IsVisualMedia { get; set; }
 
     [ObservableProperty]
@@ -172,6 +172,14 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(EnhanceImageCommand))]
     public partial bool EnhancerAvailable { get; set; }
+
+    /// <summary>O modelo de melhoria de imagem ainda não está instalado e consta do catálogo: mostra o botão de instalar.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(InstallEnhancerModelCommand))]
+    public partial bool EnhancerNeedsInstall { get; set; }
+
+    [ObservableProperty]
+    public partial string EnhancerInstallText { get; set; } = "";
 
     [ObservableProperty]
     public partial string SegmentationStatus { get; set; } = "";
@@ -316,7 +324,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     [NotifyCanExecuteChangedFor(nameof(RemoveBackgroundCommand), nameof(PrecomputeMattesCommand), nameof(TrackPersonCommand),
         nameof(GenerateSubtitlesCommand), nameof(IsolateVoiceCommand), nameof(DenoiseCommand), nameof(RemoveSilenceCommand),
         nameof(DetectScenesCommand), nameof(EnhanceImageCommand), nameof(UpscaleVideoCommand), nameof(InstallUpscaleModelCommand), nameof(CancelCommand), nameof(ReframeProjectCommand),
-        nameof(TextToSpeechCommand), nameof(AnalyzeMediaCommand), nameof(MatchColorCommand))]
+        nameof(TextToSpeechCommand), nameof(AnalyzeMediaCommand), nameof(MatchColorCommand), nameof(AutoColorCommand), nameof(ApplyColorPaletteCommand), nameof(InstallEnhancerModelCommand))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty]
@@ -353,7 +361,10 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             SpeechStatus = StatusText(SpeechAvailable, Ready(ModelCapability.SpeechRecognition));
             VoiceStatus = StatusText(VoiceAvailable, Ready(ModelCapability.SpeechEnhancement));
             VadStatus = StatusText(VadAvailable, Ready(ModelCapability.VoiceActivity));
-            EnhancerStatus = StatusText(EnhancerAvailable, Ready(ModelCapability.ImageEnhancement));
+            EnhancerStatus = StatusText(EnhancerAvailable, $"Pronto · {_enhancer.ModelName}");
+            var enhancerEntry = EnhancerAvailable ? null : _installer.Catalog.Find(EnhancerModelId);
+            EnhancerNeedsInstall = enhancerEntry is not null;
+            EnhancerInstallText = enhancerEntry is null ? "" : $"Instalar o modelo de melhoria ({ModelItemViewModel.FormatBytes(enhancerEntry.TotalBytes)})";
             SceneStatus = _scenes.ModelAvailable
                 ? Ready(ModelCapability.SceneDetection)
                 : "Sem modelo: usa comparação de cores entre quadros (menos precisa). Instale o modelo de cenas para melhor resultado.";
@@ -729,7 +740,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
         {
             var folder = GeneratedFolder();
             Directory.CreateDirectory(folder);
-            var output = UniquePath(Path.Combine(folder, Path.GetFileNameWithoutExtension(asset.Name) + " (melhorada 2x).png"));
+            var output = UniquePath(Path.Combine(folder, Path.GetFileNameWithoutExtension(asset.Name) + " (melhorada).png"));
             await _enhancer.EnhanceImageAsync(path, output, progress, ct);
             var imported = await _import.ImportAsync([output], "IA", null, ct);
             if (imported.Imported.Count == 0)
@@ -751,7 +762,21 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     [RelayCommand(CanExecute = nameof(CanInstallUpscaleModel))]
     private async Task InstallUpscaleModelAsync()
     {
-        if (SelectedUpscale is not { } choice || _installer.Catalog.Find(choice.Value) is not { } entry) return;
+        if (SelectedUpscale is not { } choice) return;
+        await InstallCatalogModelAsync(choice.Value);
+    }
+
+    private const string EnhancerModelId = "swin2sr-x2";
+
+    private bool CanInstallEnhancerModel() => !IsBusy && EnhancerNeedsInstall;
+
+    /// <summary>Instala o modelo de melhoria de imagem (ampliação 2×) sem sair desta tela.</summary>
+    [RelayCommand(CanExecute = nameof(CanInstallEnhancerModel))]
+    private Task InstallEnhancerModelAsync() => InstallCatalogModelAsync(EnhancerModelId);
+
+    private async Task InstallCatalogModelAsync(string modelId)
+    {
+        if (_installer.Catalog.Find(modelId) is not { } entry) return;
         var plan = _installer.Plan([entry.Id]);
         var bytes = _installer.DownloadBytes(plan);
         if (!_dialogs.Confirm("Instalar modelo de IA", $"Baixar e instalar \"{Translator.T(entry.Name)}\"?\n\n"
@@ -762,6 +787,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             var report = new Progress<ModelInstallProgress>(p => ((IProgress<double>)progress).Report(p.TotalBytes > 0 ? p.Bytes / (double)p.TotalBytes : 0));
             await _installer.InstallAsync(plan, report, ct);
             _models.Refresh();
+            Refresh();
             Status = $"Modelo instalado: {Translator.T(entry.Name)}.";
         });
     }
@@ -979,6 +1005,51 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             }, "Combinar cor"));
             Status = "Cor combinada com o clipe anterior. Ajuste a intensidade em Vídeo › Cor › Combinar cor.";
         });
+    }
+
+    private bool CanAutoColor() => !IsBusy && IsVisualMedia;
+
+    /// <summary>
+    /// Corrigir cor automaticamente: analisa alguns quadros do clipe (exposição, contraste, dominante de cor e saturação) e
+    /// acrescenta um efeito "Ajustes de cor" com os valores calculados, editável na aba Cor. Local, sem modelo de IA.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanAutoColor))]
+    private async Task AutoColorAsync()
+    {
+        if (VisualClip() is not { } cur || Timeline.Project is not { } project) return;
+        await RunAsync("Analisando a cor…", async (progress, ct) =>
+        {
+            var effect = await _analysis.AutoColorAsync(project, cur.Clip, Timeline.MediaPaths, ct);
+            if (EffectCatalog.IsNeutral(effect))
+            {
+                Status = "A cor deste clipe já está equilibrada; nada foi alterado.";
+                return;
+            }
+            Timeline.Execute(new UpdateClipCommand(Timeline.SequenceId, cur.Clip.Id,
+                c => c with { Effects = c.Effects.Insert(0, effect) }, "Corrigir cor automaticamente"));
+            Status = "Cor corrigida. Ajuste cada valor em Cor › Ajustes de cor, ou desfaça com Ctrl+Z.";
+        });
+    }
+
+    /// <summary>Paletas de cor de um clique: as predefinições da aba Cor, aplicadas aqui sobre a correção automática.</summary>
+    public IReadOnlyList<ColorPreset> ColorPalettes => ColorPresets.All;
+
+    private bool CanApplyColorPalette() => !IsBusy && IsVisualMedia;
+
+    /// <summary>Acrescenta à pilha do clipe os efeitos da paleta (uma edição no histórico); se ela já está aplicada, avisa e não repete.</summary>
+    [RelayCommand(CanExecute = nameof(CanApplyColorPalette))]
+    private void ApplyColorPalette(string id)
+    {
+        if (VisualClip() is not { } cur || ColorPresets.All.FirstOrDefault(p => p.Id == id) is not { } palette) return;
+        if (ColorPresets.FindApplied(cur.Clip, palette) is not null)
+        {
+            Status = $"A paleta \"{Translator.T(palette.Name)}\" já está aplicada a este clipe.";
+            return;
+        }
+        var effects = palette.Build();
+        Timeline.Execute(new UpdateClipCommand(Timeline.SequenceId, cur.Clip.Id,
+            c => c with { Effects = c.Effects.AddRange(effects) }, $"Paleta de cor: {palette.Name}"));
+        Status = $"Paleta \"{Translator.T(palette.Name)}\" aplicada. Ajuste em Cor ou desfaça com Ctrl+Z.";
     }
 
     // ---------------------------------------------------------------- execução em segundo plano

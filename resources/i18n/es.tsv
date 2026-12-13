@@ -1704,7 +1704,6 @@ e98fbfc2	Perfil del códec
 e9e86c21	Tramo de renderizado no válido.
 ea267171	Análisis de audio
 ea44d3e6	Renderizado
-ea46be2a	Mejorar imagen (ampliar 2×)
 ea73b2b1	Oscurecer
 ea74fffe	Seguimiento
 ea75073f	Medio generado no encontrado.
@@ -1760,7 +1759,6 @@ f2282c39	Los elementos gráficos van en pistas de imagen.
 f25c2a9f	Elimina la animación de volumen del clip
 f25c5c68	Doble clic para restablecer
 f27d711b	Curvas de tonos general y por canal (rojo, verde, azul).
-f2816ecd	 (mejorada 2x).png
 f2a39118	¿Descartar los cambios hechos en las plantillas que vienen con la aplicación? Sus plantillas propias se conservan.
 f2a404ee	Todos los medios se copiarán dentro del archivo del proyecto (.med), que podrá llevarse a otro equipo.\n\n
 f2aa03f9	El ancho y el alto deben ser números pares.
@@ -3743,3 +3741,20 @@ cb5576f9	¿Descargar e instalar "{0}"?\n\n
 0f43ce76	Espere hasta que termine. Puede cancelar en cualquier momento.
 df87f243	Espere
 840f184b	Procesando
+1009786a	El color de este clip ya está equilibrado; no se cambió nada.
+881a6d7e	La paleta "{0}" ya está aplicada a este clip.
+4bef20ab	Añade un efecto Ajustes de color con valores calculados a partir de algunos fotogramas del clip.
+2f843e70	Analiza el clip y corrige exposición, contraste, dominante de color y saturación. Se hace en este equipo, sin modelo de IA; los valores se pueden editar en la pestaña Color.
+346da00f	Analizando el color…
+2637424c	Aplicar la paleta {0}
+ff0e53de	Color corregido. Ajuste cada valor en Color › Ajustes de color, o deshaga con Ctrl+Z.
+6c3a9ce9	Corregir el color automáticamente
+17e14b55	Instalar el modelo de mejora ({0})
+067a2ce6	Instalar el modelo de mejora de imagen
+3d931b61	Paleta "{0}" aplicada. Ajústela en Color o deshaga con Ctrl+Z.
+84f7d695	Paleta de color: {0}
+8e1d9243	Paletas de color
+b8c7172a	Paletas de color (un clic)
+73054078	 (mejorada).png
+55908a53	Mejorar imagen (ampliar con IA)
+fb88d107	Listo · {0}

@@ -502,22 +502,7 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
         return keys;
     }
 
-    /// <summary>Ids dos efeitos de uma ocorrência da predefinição na pilha, ou null se ela não está aplicada.</summary>
-    private static List<Guid>? FindPreset(Clip clip, ColorPreset preset)
-    {
-        var used = new List<Guid>();
-        foreach (var wanted in preset.Build())
-        {
-            var match = clip.Effects.FirstOrDefault(e => !used.Contains(e.Id) && SameValues(e, wanted));
-            if (match is null) return null;
-            used.Add(match.Id);
-        }
-        return used;
-    }
-
-    private static bool SameValues(EffectInstance a, EffectInstance b) =>
-        a.Type == b.Type && a.Parameters.Count == b.Parameters.Count
-        && a.Parameters.All(p => b.Parameters.TryGetValue(p.Key, out var v) && Math.Abs(v - p.Value) < 1e-9);
+    private static List<Guid>? FindPreset(Clip clip, ColorPreset preset) => ColorPresets.FindApplied(clip, preset);
 
     /// <summary>
     /// Desaplica uma opção do catálogo (duplo clique num cartão aplicado): remove todos os efeitos desse tipo ou todas

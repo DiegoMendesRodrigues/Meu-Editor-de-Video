@@ -11,7 +11,6 @@ f742d3de	 (ses seviyesine göre algılama; daha yüksek doğruluk için konuşma
 be798572	 (dahil)
 0a8c017b	 (birlikte yüklendi)
 9a6e2b5f	 (tepe değerle sınırlı)
-f2816ecd	 (2 kat iyileştirilmiş).png
 f8fb0838	 Hz
 1a08744f	 L{0:0.###},{1:0.###}
 3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
@@ -1485,7 +1484,6 @@ da2c3fb9	Ölçülen: {0} LUFS · kazanç {1} dB{2}
 0be8593b	Ses yüksekliği ölçülüyor…
 bfea1e6b	Görüntü iyileştiriliyor…
 2044b4f3	Görüntüyü iyileştir (YZ)
-ea46be2a	Görüntüyü iyileştir (2× büyüt)
 dd21499b	Görüntüyü YZ ile iyileştir
 e7097168	Görüntüyü iyileştir: fotoğrafları ayrıntıları yeniden oluşturarak 2× büyütür
 0188164c	Görüntü iyileştirme
@@ -4285,3 +4283,20 @@ cb5576f9	"{0}" indirilip yüklensin mi?\n\n
 0f43ce76	Bitene kadar bekleyin. İstediğiniz zaman iptal edebilirsiniz.
 df87f243	Lütfen bekleyin
 840f184b	İşleniyor
+1009786a	Bu klibin rengi zaten dengeli; hiçbir şey değiştirilmedi.
+881a6d7e	"{0}" paleti bu klibe zaten uygulanmış.
+4bef20ab	Klibin birkaç karesinden hesaplanan değerlerle bir Renk ayarları efekti ekler.
+2f843e70	Klibi analiz eder ve pozlamayı, kontrastı, renk dominantını ve doygunluğu düzeltir. Bu bilgisayarda, yapay zekâ modeli olmadan yapılır; değerler Renk sekmesinde düzenlenebilir kalır.
+346da00f	Renk analiz ediliyor…
+2637424c	{0} paletini uygula
+ff0e53de	Renk düzeltildi. Her değeri Renk › Renk ayarları bölümünden ayarlayın veya Ctrl+Z ile geri alın.
+6c3a9ce9	Rengi otomatik düzelt
+17e14b55	İyileştirme modelini yükle ({0})
+067a2ce6	Görüntü iyileştirme modelini yükle
+3d931b61	"{0}" paleti uygulandı. Renk bölümünden ayarlayın veya Ctrl+Z ile geri alın.
+84f7d695	Renk paleti: {0}
+8e1d9243	Renk paletleri
+b8c7172a	Renk paletleri (tek tıkla)
+73054078	 (iyileştirilmiş).png
+55908a53	Görüntüyü iyileştir (yapay zekâ ile büyüt)
+fb88d107	Hazır · {0}

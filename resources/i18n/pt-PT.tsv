@@ -2380,3 +2380,20 @@ cb5576f9	Transferir e instalar "{0}"?\n\n
 0f43ce76	Aguarde até terminar. Pode cancelar a qualquer momento.
 df87f243	Aguarde
 840f184b	A processar
+1009786a	A cor deste clip já está equilibrada; nada foi alterado.
+881a6d7e	A paleta "{0}" já está aplicada a este clip.
+4bef20ab	Acrescenta um efeito Ajustes de cor com valores calculados a partir de algumas imagens do clip.
+2f843e70	Analisa o clip e acerta exposição, contraste, dominante de cor e saturação. Feito neste computador, sem modelo de IA; os valores ficam editáveis no separador Cor.
+346da00f	A analisar a cor…
+2637424c	Aplicar a paleta {0}
+ff0e53de	Cor corrigida. Ajuste cada valor em Cor › Ajustes de cor, ou anule com Ctrl+Z.
+6c3a9ce9	Corrigir a cor automaticamente
+17e14b55	Instalar o modelo de melhoria ({0})
+067a2ce6	Instalar o modelo de melhoria de imagem
+3d931b61	Paleta "{0}" aplicada. Ajuste em Cor ou anule com Ctrl+Z.
+84f7d695	Paleta de cor: {0}
+8e1d9243	Paletas de cor
+b8c7172a	Paletas de cor (um clique)
+73054078	 (melhorada).png
+55908a53	Melhorar imagem (ampliar com IA)
+fb88d107	Pronto · {0}

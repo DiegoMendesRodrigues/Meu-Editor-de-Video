@@ -377,6 +377,7 @@ Below, in **Color tools** (and in the **Color** section of the library), are the
 - **HSL**: adjusts hue, saturation and luminance of each color range (red, orange, yellow, green, cyan, blue, purple and magenta) without touching the others, for example only the blue of the sky. Grays, black and white do not change.
 - **HDR**: HDR look, which recovers shadows and highlights and strengthens details. It has intensity, shadows, highlights, detail and vibrance.
 - **Night view**: improves videos shot at night. In **Dark**, it brightens shadows and restores detail without blowing out lights; in **Well-lit**, it reduces noise and tames very bright signs and street lamps. It has scene type, intensity, reduce noise and protect highlights.
+- **Correct color automatically** and **Color palettes**: in the **Local AI** tab, in the **Color** section, the **Correct color automatically** button analyzes a few frames of the clip and adds a **Color adjustments** effect with exposure, contrast, color cast and saturation already corrected (no AI model, only on this computer); if the color is already balanced, nothing changes. Below, the **Color palettes** (Black and white, Cinema, Warm, Cool and others) apply a style in one click. The values stay editable in the **Color** tab, and **Undo** (Ctrl+Z) reverts everything.
 - **Match color**: matches the color and contrast of one clip to another's. Select the clip and use **Match color with previous clip** in the **AI** tab: the program compares three frames of each clip and creates the effect, with gain and offset per channel. Adjust the **Intensity** for a middle ground.
 
 ### Masks, tracking and stabilization
@@ -569,7 +570,7 @@ Searches for scene changes in the video and creates a marker on each one.
 
 ### Enhance image
 
-Enlarges a photo 2× by reconstructing details. Select the image, go to the **AI** tab and click **Enhance image with AI**. The clip starts using the new image. To return to the original, use **Undo**.
+Enlarges a photo 2× by reconstructing details. Select the image, go to the **AI** tab and click **Enhance image with AI**. If the model is not installed yet, the **Install the image enhancement model** button appears in the same tab. The clip starts using the new image. To return to the original, use **Undo**. Without the Swin2SR model, the feature uses one of the video upscaling models already installed (Real-ESRGAN or APISR): photos up to 2 megapixels come out 4× larger, and larger ones come out 2×.
 
 Enlarges the video clip's section 4× by reconstructing details, and generates a new video (with the original audio) that the clip then uses; to return to the original, use **Undo**. Select the clip, go to the **AI** tab, **Upscale video (4×)** section, choose the model and click **Upscale video**. The application evaluates your computer (graphics card, memory) and suggests the most suitable model, with a time estimate: **Real-ESRGAN fast** is for ordinary videos and computers without a dedicated card; **Real-ESRGAN full** gives the best fidelity on real videos but needs a dedicated graphics card; **APISR** is for anime and cartoons. The **Limit to 4K** option reduces the result to 3840 × 2160 when 4× would exceed it. The work runs on this computer, frame by frame, and can be cancelled.
 

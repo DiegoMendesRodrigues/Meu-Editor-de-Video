@@ -1861,7 +1861,6 @@ e9e0cbd8	Réinstaller
 e9e86c21	Segment de rendu invalide.
 ea267171	Analyse audio
 ea44d3e6	Rendu
-ea46be2a	Améliorer l'image (agrandir 2×)
 ea73b2b1	Assombrir
 ea74fffe	Suivi
 ea75073f	Média généré introuvable.
@@ -1923,7 +1922,6 @@ f2282c39	Les éléments graphiques vont sur des pistes d'image.
 f25c2a9f	Supprime l'animation de volume du clip
 f25c5c68	Double-cliquez pour réinitialiser
 f27d711b	Courbes de tons globales et par canal (rouge, vert, bleu).
-f2816ecd	 (améliorée 2x).png
 f29d8f09	Retoucher
 f2a39118	Annuler les modifications des modèles fournis avec l'application ? Vos propres modèles sont conservés.
 f2a404ee	Tous les médias seront copiés dans le fichier du projet (.med), qui pourra être emporté sur un autre ordinateur.\n\n
@@ -3965,3 +3963,20 @@ cb5576f9	Télécharger et installer « {0} » ?\n\n
 0f43ce76	Veuillez patienter jusqu'à la fin. Vous pouvez annuler à tout moment.
 df87f243	Veuillez patienter
 840f184b	Traitement en cours
+1009786a	La couleur de ce clip est déjà équilibrée ; rien n'a été modifié.
+881a6d7e	La palette « {0} » est déjà appliquée à ce clip.
+4bef20ab	Ajoute un effet Réglages de couleur avec des valeurs calculées à partir de quelques images du clip.
+2f843e70	Analyse le clip et corrige l'exposition, le contraste, la dominante de couleur et la saturation. Réalisé sur cet ordinateur, sans modèle d'IA ; les valeurs restent modifiables dans l'onglet Couleur.
+346da00f	Analyse de la couleur…
+2637424c	Appliquer la palette {0}
+ff0e53de	Couleur corrigée. Ajustez chaque valeur dans Couleur › Réglages de couleur, ou annulez avec Ctrl+Z.
+6c3a9ce9	Corriger la couleur automatiquement
+17e14b55	Installer le modèle d'amélioration ({0})
+067a2ce6	Installer le modèle d'amélioration d'image
+3d931b61	Palette « {0} » appliquée. Ajustez-la dans Couleur ou annulez avec Ctrl+Z.
+84f7d695	Palette de couleurs : {0}
+8e1d9243	Palettes de couleurs
+b8c7172a	Palettes de couleurs (un clic)
+73054078	 (améliorée).png
+55908a53	Améliorer l'image (agrandir avec l'IA)
+fb88d107	Prêt · {0}

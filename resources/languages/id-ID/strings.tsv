@@ -11,7 +11,6 @@ f742d3de	 (deteksi berdasarkan tingkat suara; instal model deteksi ucapan untuk 
 be798572	 (disertakan)
 0a8c017b	 (diinstal bersamaan)
 9a6e2b5f	 (dibatasi oleh puncak)
-f2816ecd	 (ditingkatkan 2x).png
 f8fb0838	 Hz
 1a08744f	 L{0:0.###},{1:0.###}
 3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
@@ -1485,7 +1484,6 @@ da2c3fb9	Terukur: {0} LUFS · gain {1} dB{2}
 0be8593b	Mengukur loudness…
 bfea1e6b	Meningkatkan gambar…
 2044b4f3	Tingkatkan gambar (AI)
-ea46be2a	Tingkatkan gambar (perbesar 2×)
 dd21499b	Tingkatkan gambar dengan AI
 e7097168	Tingkatkan gambar: perbesar foto 2× dengan merekonstruksi detail
 0188164c	Peningkatan gambar
@@ -4285,3 +4283,20 @@ cb5576f9	Unduh dan pasang "{0}"?\n\n
 0f43ce76	Harap tunggu hingga selesai. Anda dapat membatalkan kapan saja.
 df87f243	Harap tunggu
 840f184b	Memproses
+1009786a	Warna klip ini sudah seimbang; tidak ada yang diubah.
+881a6d7e	Palet "{0}" sudah diterapkan pada klip ini.
+4bef20ab	Menambahkan efek Penyesuaian warna dengan nilai yang dihitung dari beberapa bingkai klip.
+2f843e70	Menganalisis klip dan mengoreksi eksposur, kontras, dominasi warna, dan saturasi. Dilakukan di komputer ini, tanpa model AI; nilainya tetap bisa diedit di tab Warna.
+346da00f	Menganalisis warna…
+2637424c	Terapkan palet {0}
+ff0e53de	Warna dikoreksi. Atur setiap nilai di Warna › Penyesuaian warna, atau urungkan dengan Ctrl+Z.
+6c3a9ce9	Koreksi warna otomatis
+17e14b55	Pasang model peningkatan ({0})
+067a2ce6	Pasang model peningkatan gambar
+3d931b61	Palet "{0}" diterapkan. Atur di Warna atau urungkan dengan Ctrl+Z.
+84f7d695	Palet warna: {0}
+8e1d9243	Palet warna
+b8c7172a	Palet warna (satu klik)
+73054078	 (ditingkatkan).png
+55908a53	Tingkatkan gambar (perbesar dengan AI)
+fb88d107	Siap · {0}

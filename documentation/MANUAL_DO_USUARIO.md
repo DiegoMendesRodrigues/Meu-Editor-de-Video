@@ -377,6 +377,7 @@ Abaixo, em **Ferramentas de cor** (e na seção **Cor** da biblioteca), ficam as
 - **HSL**: ajusta matiz, saturação e luminância de cada faixa de cor (vermelho, laranja, amarelo, verde, ciano, azul, roxo e magenta) sem mexer nas outras, por exemplo só o azul do céu. Cinzas, preto e branco não mudam.
 - **HDR**: aspecto HDR, que recupera sombras e realces e reforça os detalhes. Tem intensidade, sombras, realces, detalhes e vivacidade.
 - **Visão noturna**: melhora vídeos feitos à noite. Em **Escura**, clareia as sombras e recupera detalhes sem estourar as luzes; em **Iluminada**, reduz o ruído e controla letreiros e postes muito claros. Tem tipo de cena, intensidade, reduzir ruído e proteger realces.
+- **Corrigir cor automaticamente** e **Paletas de cor**: na aba **IA Local**, na seção **Cor**, o botão **Corrigir cor automaticamente** analisa alguns quadros do clipe e acrescenta um efeito **Ajustes de cor** com exposição, contraste, dominante de cor e saturação já acertados (sem modelo de IA, só neste computador); se a cor já estiver equilibrada, nada é alterado. Abaixo, as **Paletas de cor** (Preto e branco, Cinema, Quente, Frio e outras) aplicam um estilo com um clique. Os valores continuam editáveis na aba **Cor**, e **Desfazer** (Ctrl+Z) volta tudo.
 - **Combinar cor**: iguala a cor e o contraste de um clipe aos de outro. Selecione o clipe e use **Combinar cor com o clipe anterior** na aba **IA**: o programa compara três quadros de cada clipe e cria o efeito, com ganho e deslocamento por canal. Ajuste a **Intensidade** para um meio-termo.
 
 ### Máscaras, rastreamento e estabilização
@@ -569,7 +570,7 @@ Procura as mudanças de cena do vídeo e cria um marcador em cada uma.
 
 ### Melhorar imagem
 
-Amplia uma foto em 2× reconstruindo os detalhes. Selecione a imagem, vá à aba **IA** e clique em **Melhorar imagem com IA**. O clipe passa a usar a nova imagem. Para voltar à original, use **Desfazer**.
+Amplia uma foto em 2× reconstruindo os detalhes. Selecione a imagem, vá à aba **IA** e clique em **Melhorar imagem com IA**. Se o modelo ainda não estiver instalado, o botão **Instalar o modelo de melhoria** aparece na própria aba. O clipe passa a usar a nova imagem. Para voltar à original, use **Desfazer**. Sem o modelo Swin2SR, a função usa um dos modelos de ampliação de vídeo já instalados (Real-ESRGAN ou APISR): fotos de até 2 megapixels saem 4× maiores e as maiores saem 2×.
 
 Amplia o trecho do clipe de vídeo em 4× reconstruindo os detalhes, e gera um novo vídeo (com o áudio original) que passa a ser usado pelo clipe; para voltar ao original, use **Desfazer**. Selecione o clipe, vá à aba **IA**, seção **Ampliar vídeo (4×)**, escolha o modelo e clique em **Ampliar vídeo**. O aplicativo avalia o seu computador (placa de vídeo, memória) e indica o modelo mais adequado, com uma estimativa de tempo: o **Real-ESRGAN rápido** serve para vídeos comuns e computadores sem placa dedicada; o **Real-ESRGAN completo** dá a melhor fidelidade em vídeos reais, mas pede placa de vídeo dedicada; o **APISR** é para anime e desenhos. A opção **Limitar a 4K** reduz o resultado a 3840 × 2160 quando 4× passaria disso. O trabalho roda neste computador, quadro a quadro, e pode ser cancelado.
 

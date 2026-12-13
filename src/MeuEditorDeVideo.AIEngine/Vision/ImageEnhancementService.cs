@@ -128,18 +128,39 @@ public sealed class Swin2Sr(InferenceSession session)
     }
 }
 
-/// <summary>Melhoria de imagem por IA (RF164): amplia fotos 2× com reconstrução de detalhes; o alfa é ampliado por interpolação.</summary>
+/// <summary>
+/// Melhoria de imagem por IA (RF164): amplia fotos com reconstrução de detalhes; o alfa é ampliado por interpolação. Usa o
+/// Swin2SR (2×) e, sem ele, um modelo de ampliação de vídeo (Real-ESRGAN ou APISR, 4×): fotos de até 2 megapixels saem 4×
+/// maiores; as maiores são reduzidas à metade antes, para o resultado ficar 2× e a memória não estourar.
+/// </summary>
 public sealed class ImageEnhancementService(IModelRegistry registry, OnnxSessionFactory sessions) : IImageEnhancementService
 {
-    public bool IsAvailable => registry.IsAvailable(ModelCapability.ImageEnhancement);
+    /// <summary>Acima disso (pixels), um modelo 4× recebe a foto reduzida à metade.</summary>
+    private const long FourTimesMaxPixels = 2_000_000;
+
+    public bool IsAvailable => ImageEnhancerModels.Find(registry) is not null;
+
+    public string? ModelName => ImageEnhancerModels.Find(registry) is { } m ? $"{m.Manifest.Name} {m.Manifest.Version}" : null;
 
     public Task EnhanceImageAsync(string inputPath, string outputPath, IProgress<double>? progress = null, CancellationToken cancellationToken = default) =>
         Task.Run(() =>
         {
-            var model = (IsAvailable ? registry.Find(ModelCapability.ImageEnhancement) : null)
+            var model = ImageEnhancerModels.Find(registry)
                 ?? throw new InvalidOperationException("O modelo de melhoria de imagem não está instalado.");
             using var session = sessions.Create(model);
-            var sr = new Swin2Sr(session.Session);
+            Func<Mat, Mat> upscale;
+            var fourTimes = ImageEnhancerModels.IsFourTimes(model);
+            if (fourTimes)
+            {
+                var tile = UpscaleAdvisor.Profiles.FirstOrDefault(p => p.Id == model.Manifest.Id)?.Tile ?? 192;
+                var tiles = new TileUpscaler(session.Session, tile);
+                upscale = bgr => tiles.Upscale(bgr, progress, cancellationToken);
+            }
+            else
+            {
+                var sr = new Swin2Sr(session.Session);
+                upscale = bgr => sr.Upscale(bgr, progress, cancellationToken);
+            }
             using var image = CvImage.Read(inputPath);
             using var bgr = new Mat();
             Mat? alpha = null;
@@ -158,7 +179,17 @@ public sealed class ImageEnhancementService(IModelRegistry registry, OnnxSession
                         image.ConvertTo(bgr, MatType.CV_8UC3, image.Depth() == MatType.CV_16U ? 1 / 257.0 : 1);
                         break;
                 }
-                using var up = sr.Upscale(bgr, progress, cancellationToken);
+                // Modelo 4× e foto grande: reduz à metade antes, e o resultado final fica 2× a original.
+                Mat source = bgr;
+                Mat? halved = null;
+                if (fourTimes && (long)bgr.Width * bgr.Height > FourTimesMaxPixels)
+                {
+                    halved = new Mat();
+                    Cv2.Resize(bgr, halved, new Size(Math.Max(1, bgr.Width / 2), Math.Max(1, bgr.Height / 2)), 0, 0, InterpolationFlags.Area);
+                    source = halved;
+                }
+                using var up = upscale(source);
+                halved?.Dispose();
                 if (alpha is not null)
                 {
                     using var bigAlpha = new Mat();

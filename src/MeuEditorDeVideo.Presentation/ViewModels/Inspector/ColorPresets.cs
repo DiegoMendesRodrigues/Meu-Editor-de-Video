@@ -34,6 +34,23 @@ public static class ColorPresets
         return EffectCatalog.WithWheel(e, "gain", gain.X, gain.Y, gain.L);
     }
 
+    /// <summary>Ids dos efeitos de uma ocorrência da predefinição na pilha do clipe (valores iguais aos originais), ou null se ela não está aplicada.</summary>
+    public static List<Guid>? FindApplied(Clip clip, ColorPreset preset)
+    {
+        var used = new List<Guid>();
+        foreach (var wanted in preset.Build())
+        {
+            var match = clip.Effects.FirstOrDefault(e => !used.Contains(e.Id) && SameValues(e, wanted));
+            if (match is null) return null;
+            used.Add(match.Id);
+        }
+        return used;
+    }
+
+    private static bool SameValues(EffectInstance a, EffectInstance b) =>
+        a.Type == b.Type && a.Parameters.Count == b.Parameters.Count
+        && a.Parameters.All(p => b.Parameters.TryGetValue(p.Key, out var v) && Math.Abs(v - p.Value) < 1e-9);
+
     public static IReadOnlyList<ColorPreset> All { get; } =
     [
         new("pb", "Preto e branco", "Remove a cor, com um pouco mais de contraste.",

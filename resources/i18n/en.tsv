@@ -1856,7 +1856,6 @@ e9e0cbd8	Reinstall
 e9e86c21	Invalid render segment.
 ea267171	Audio analysis
 ea44d3e6	Rendering
-ea46be2a	Enhance image (upscale 2×)
 ea73b2b1	Darken
 ea74fffe	Tracking
 ea75073f	Generated media not found.
@@ -1918,7 +1917,6 @@ f2282c39	Graphic elements go on image tracks.
 f25c2a9f	Removes the clip's volume animation
 f25c5c68	Double-click to reset
 f27d711b	Overall and per-channel tone curves (red, green, blue).
-f2816ecd	 (enhanced 2x).png
 f29d8f09	Retouch
 f2a39118	Discard the changes made to the templates that come with the app? Your own templates are kept.
 f2a404ee	All media will be copied into the project file (.med), which can then be taken to another computer.\n\n
@@ -3964,3 +3962,20 @@ cb5576f9	Download and install "{0}"?\n\n
 0f43ce76	Please wait until it finishes. You can cancel at any time.
 df87f243	Please wait
 840f184b	Processing
+1009786a	The color of this clip is already balanced; nothing was changed.
+881a6d7e	The "{0}" palette is already applied to this clip.
+4bef20ab	Adds a Color adjustments effect with values calculated from a few frames of the clip.
+2f843e70	Analyzes the clip and corrects exposure, contrast, color cast and saturation. Done on this computer, with no AI model; the values stay editable in the Color tab.
+346da00f	Analyzing the color…
+2637424c	Apply palette {0}
+ff0e53de	Color corrected. Adjust each value in Color › Color adjustments, or undo with Ctrl+Z.
+6c3a9ce9	Correct color automatically
+17e14b55	Install the enhancement model ({0})
+067a2ce6	Install the image enhancement model
+3d931b61	Palette "{0}" applied. Adjust it in Color or undo with Ctrl+Z.
+84f7d695	Color palette: {0}
+8e1d9243	Color palettes
+b8c7172a	Color palettes (one click)
+73054078	 (enhanced).png
+55908a53	Enhance image (upscale with AI)
+fb88d107	Ready · {0}

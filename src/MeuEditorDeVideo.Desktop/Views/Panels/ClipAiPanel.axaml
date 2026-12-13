@@ -95,9 +95,37 @@
                             ToolTip.Tip="Cria marcadores nas mudanças de cena (e divide o clipe, se marcado)." />
                 </StackPanel>
 
-                <!-- Combinar cor -->
+                <!-- Cor: correção automática, paletas de um clique e combinar cor -->
                 <StackPanel IsVisible="{Binding IsVisualMedia}">
                     <Border Classes="ins-secao"><TextBlock Text="Cor" Classes="ins-section" /></Border>
+                    <TextBlock Text="Analisa o clipe e acerta exposição, contraste, dominante de cor e saturação. Feito neste computador, sem modelo de IA; os valores ficam editáveis na aba Cor."
+                               Classes="ai-status" />
+                    <Button Content="Corrigir cor automaticamente" Command="{Binding AutoColorCommand}" Classes="ai-button"
+                            AutomationProperties.Name="Corrigir cor automaticamente"
+                            ToolTip.Tip="Acrescenta um efeito Ajustes de cor com valores calculados a partir de alguns quadros do clipe." />
+                    <TextBlock Text="Paletas de cor (um clique)" Classes="ins-label" Margin="0,8,0,4" />
+                    <ItemsControl ItemsSource="{Binding ColorPalettes}" AutomationProperties.Name="Paletas de cor">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="ins:ColorPreset">
+                                <Button Classes="ins-card" ToolTip.Tip="{Binding Description}"
+                                        AutomationProperties.Name="{Binding Name, StringFormat='Aplicar paleta {0}'}"
+                                        Command="{Binding $parent[UserControl].((ins:AiInspectorViewModel)DataContext).ApplyColorPaletteCommand}"
+                                        CommandParameter="{Binding Id}">
+                                    <StackPanel>
+                                        <Border Classes="ins-thumb">
+                                            <Image Source="{Binding PreviewKey, Converter={x:Static conv:EffectPreviewConverter.Instance}}" Stretch="UniformToFill" Height="46" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Name}" Classes="ins-card-text" />
+                                    </StackPanel>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                     <Button Content="Combinar cor com o clipe anterior" Command="{Binding MatchColorCommand}" Classes="ai-button"
                             AutomationProperties.Name="Combinar cor com o clipe anterior"
                             ToolTip.Tip="Iguala a cor e o contraste deste clipe aos do clipe anterior da trilha (efeito Combinar cor, ajustável na aba Cor)." />
@@ -107,7 +135,10 @@
                 <StackPanel IsVisible="{Binding IsImage}">
                     <Border Classes="ins-secao"><TextBlock Text="Imagem" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding EnhancerStatus}" Classes="ai-status" />
-                    <Button Content="Melhorar imagem (ampliar 2×)" Command="{Binding EnhanceImageCommand}" Classes="ai-button"
+                    <Button Content="{Binding EnhancerInstallText}" Command="{Binding InstallEnhancerModelCommand}" Classes="ai-button"
+                            IsVisible="{Binding EnhancerNeedsInstall}" AutomationProperties.Name="Instalar o modelo de melhoria de imagem"
+                            ToolTip.Tip="Baixa o modelo de uma origem oficial fixa e confere a assinatura SHA-256; nenhum dado seu é enviado." />
+                    <Button Content="Melhorar imagem (ampliar com IA)" Command="{Binding EnhanceImageCommand}" Classes="ai-button"
                             AutomationProperties.Name="Melhorar imagem com IA" />
                 </StackPanel>
 

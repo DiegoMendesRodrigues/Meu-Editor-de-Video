@@ -11,7 +11,6 @@ f742d3de	 (deteksyon batay sa lakas ng tunog; mag-install ng speech detection mo
 be798572	 (kasama)
 0a8c017b	 (kasabay na na-install)
 9a6e2b5f	 (limitado ng peak)
-f2816ecd	 (pinahusay 2x).png
 f8fb0838	 Hz
 1a08744f	 L{0:0.###},{1:0.###}
 3f465954	 Z M0,0 L0.001,0 L0.001,100 L0,100 Z
@@ -1485,7 +1484,6 @@ da2c3fb9	Nasukat: {0} LUFS · gain {1} dB{2}
 0be8593b	Sinusukat ang loudness…
 bfea1e6b	Pinapahusay ang imahe…
 2044b4f3	Pagandahin ang imahe (AI)
-ea46be2a	Pagandahin ang imahe (i-upscale 2×)
 dd21499b	Pagandahin ang imahe gamit ang AI
 e7097168	Pagandahin ang imahe: i-upscale ang mga larawan nang 2× sa pamamagitan ng muling pagbuo ng detalye
 0188164c	Pagpapaganda ng imahe
@@ -4285,3 +4283,20 @@ cb5576f9	I-download at i-install ang "{0}"?\n\n
 0f43ce76	Maghintay hanggang matapos. Maaari mong kanselahin anumang oras.
 df87f243	Maghintay
 840f184b	Pinoproseso
+1009786a	Balanse na ang kulay ng clip na ito; walang binago.
+881a6d7e	Naka-apply na ang paleta na "{0}" sa clip na ito.
+4bef20ab	Nagdaragdag ng epektong Mga adjustment ng kulay na may mga halagang kinalkula mula sa ilang frame ng clip.
+2f843e70	Sinusuri ang clip at itinatama ang exposure, contrast, color cast at saturation. Ginagawa sa computer na ito, walang AI model; maaari pa ring i-edit ang mga halaga sa tab na Kulay.
+346da00f	Sinusuri ang kulay…
+2637424c	I-apply ang paleta {0}
+ff0e53de	Naitama na ang kulay. I-adjust ang bawat halaga sa Kulay › Mga adjustment ng kulay, o i-undo gamit ang Ctrl+Z.
+6c3a9ce9	Awtomatikong itama ang kulay
+17e14b55	I-install ang modelo ng pagpapahusay ({0})
+067a2ce6	I-install ang modelo ng pagpapahusay ng larawan
+3d931b61	Na-apply ang paleta na "{0}". I-adjust ito sa Kulay o i-undo gamit ang Ctrl+Z.
+84f7d695	Paleta ng kulay: {0}
+8e1d9243	Mga paleta ng kulay
+b8c7172a	Mga paleta ng kulay (isang click)
+73054078	 (pinahusay).png
+55908a53	Pagandahin ang larawan (palakihin gamit ang AI)
+fb88d107	Handa · {0}

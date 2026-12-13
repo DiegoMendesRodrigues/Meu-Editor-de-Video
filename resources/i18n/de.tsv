@@ -1872,7 +1872,6 @@ e9e0cbd8	Neu installieren
 e9e86c21	Ungültiger Render-Abschnitt.
 ea267171	Audioanalyse
 ea44d3e6	Rendering
-ea46be2a	Bild verbessern (2× vergrößern)
 ea73b2b1	Abdunkeln
 ea74fffe	Tracking
 ea75073f	Erzeugtes Medium nicht gefunden.
@@ -1934,7 +1933,6 @@ f2282c39	Grafikelemente gehören auf Bildspuren.
 f25c2a9f	Entfernt die Lautstärkeanimation des Clips
 f25c5c68	Doppelklick zum Zurücksetzen
 f27d711b	Gesamte und kanalweise Tonkurven (Rot, Grün, Blau).
-f2816ecd	 (verbessert 2x).png
 f29d8f09	Retuschieren
 f2a39118	Änderungen an den mitgelieferten Vorlagen verwerfen? Ihre eigenen Vorlagen bleiben erhalten.
 f2a404ee	Alle Medien werden in die Projektdatei (.med) kopiert, die auf einen anderen Computer mitgenommen werden kann.\n\n
@@ -3978,3 +3976,20 @@ cb5576f9	„{0}“ herunterladen und installieren?\n\n
 0f43ce76	Bitte warten Sie, bis der Vorgang beendet ist. Sie können jederzeit abbrechen.
 df87f243	Bitte warten
 840f184b	Verarbeitung läuft
+1009786a	Die Farbe dieses Clips ist bereits ausgewogen; es wurde nichts geändert.
+881a6d7e	Die Palette „{0}“ ist bereits auf diesen Clip angewendet.
+4bef20ab	Fügt einen Effekt „Farbanpassungen“ mit Werten hinzu, die aus einigen Bildern des Clips berechnet wurden.
+2f843e70	Analysiert den Clip und korrigiert Belichtung, Kontrast, Farbstich und Sättigung. Läuft auf diesem Computer, ohne KI-Modell; die Werte bleiben im Reiter Farbe bearbeitbar.
+346da00f	Farbe wird analysiert…
+2637424c	Palette {0} anwenden
+ff0e53de	Farbe korrigiert. Passen Sie jeden Wert unter Farbe › Farbanpassungen an oder machen Sie es mit Strg+Z rückgängig.
+6c3a9ce9	Farbe automatisch korrigieren
+17e14b55	Verbesserungsmodell installieren ({0})
+067a2ce6	Modell zur Bildverbesserung installieren
+3d931b61	Palette „{0}“ angewendet. Passen Sie sie unter Farbe an oder machen Sie es mit Strg+Z rückgängig.
+84f7d695	Farbpalette: {0}
+8e1d9243	Farbpaletten
+b8c7172a	Farbpaletten (ein Klick)
+73054078	 (verbessert).png
+55908a53	Bild verbessern (mit KI vergrößern)
+fb88d107	Bereit · {0}
