@@ -261,6 +261,31 @@
     ]
   },
   {
+    "file": "lama_fp32.onnx",
+    "id": "lama-inpaint",
+    "name": "LaMa (remover objetos)",
+    "version": "1.0",
+    "source": "advimman/lama big-lama (exportação ONNX Carve/LaMa-ONNX)",
+    "capability": "Inpainting",
+    "purpose": "Remove objetos de fotos e vídeos: preenche a área da máscara com o fundo que provavelmente existe atrás dela. Entrada fixa de 512 × 512, roda no processador.",
+    "features": [
+      "Remover objeto (Composição › Máscaras › Usar o objeto)"
+    ],
+    "license": "Apache-2.0",
+    "licenseFile": "lama.txt",
+    "memoryMb": 1500,
+    "gpu": false,
+    "parameters": {
+      "entrada": "512 × 512 px (recorte em volta do objeto)",
+      "dispositivo": "processador (o DirectML não aceita a FFT do modelo)",
+      "velocidade": "cerca de 1,6 s por quadro"
+    },
+    "dependsOn": [],
+    "url": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx",
+    "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+    "sizeBytes": 208044816
+  },
+  {
     "file": "face_landmarks.onnx",
     "id": "facemesh-v2",
     "name": "Face Mesh V2 (pontos do rosto)",

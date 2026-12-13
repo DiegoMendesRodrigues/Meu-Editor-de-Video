@@ -38,6 +38,9 @@ public enum ModelCapability
 
     /// <summary>Seleção inteligente de objetos (SAM 2): o pincel cria a máscara de qualquer objeto e a acompanha no vídeo.</summary>
     InteractiveSegmentation,
+
+    /// <summary>Remoção de objetos (LaMa): preenche a área de uma máscara com o fundo que provavelmente existe atrás dela.</summary>
+    Inpainting,
 }
 
 /// <summary>Dispositivo de execução escolhido pelo usuário (RF167). GPU usa DirectML e cai para CPU em caso de falha.</summary>
@@ -314,5 +317,12 @@ public interface IMediaAnalysisService
     /// (todos os valores em zero quando a imagem já está equilibrada). Análise local, sem modelo de IA.
     /// </summary>
     Task<EffectInstance> AutoColorAsync(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Como <see cref="AutoColorAsync"/>, mas mede só os pixels dentro de <paramref name="region"/> (a máscara do objeto, seguindo as
+    /// formas-chave): a correção acerta a cor do objeto, sem que o fundo pese na análise.
+    /// </summary>
+    Task<EffectInstance> AutoColorOfRegionAsync(Project project, Clip clip, Mask region, IReadOnlyDictionary<Guid, string> paths,
         CancellationToken cancellationToken = default);
 }

@@ -144,6 +144,7 @@ public sealed partial class ModelManagerViewModel : ObservableObject, IDisposabl
         ModelCapability.HelpAssistant => "Modelo de linguagem (assistente virtual)",
         ModelCapability.VideoUpscaling => "Ampliação de vídeo (super-resolução)",
         ModelCapability.InteractiveSegmentation => "Seleção inteligente de objetos (pincel e máscara)",
+        ModelCapability.Inpainting => "Remoção de objetos (preenchimento do fundo)",
         _ => c.ToString(),
     };
 

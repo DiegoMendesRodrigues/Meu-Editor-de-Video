@@ -77,6 +77,41 @@ public sealed class MediaAnalysisService(
         CancellationToken cancellationToken = default) => Task.Run(
         () => AutoColorCorrection.Analyze(SampleFrames(project, clip, paths, [0.1, 0.3, 0.5, 0.7, 0.9], cancellationToken)), cancellationToken);
 
+    public Task<EffectInstance> AutoColorOfRegionAsync(Project project, Clip clip, Mask region, IReadOnlyDictionary<Guid, string> paths,
+        CancellationToken cancellationToken = default) => Task.Run(() =>
+    {
+        var positions = new[] { 0.1, 0.3, 0.5, 0.7, 0.9 };
+        var frames = SampleFrames(project, clip, paths, positions, cancellationToken);
+        // Cada quadro fica transparente fora da máscara na posição dele: o Measure ignora os pixels transparentes.
+        var masked = new List<BgraImage>();
+        for (var i = 0; i < frames.Count; i++)
+        {
+            var polygon = MaskMorph.PolygonAt(region, new MediaTime((long)(clip.Duration.Ticks * positions[Math.Min(i, positions.Length - 1)])));
+            if (polygon.Count < 3) continue;
+            var f = frames[i];
+            var px = (byte[])f.Pixels.Clone();
+            for (var y = 0; y < f.Height; y++)
+                for (var x = 0; x < f.Width; x++)
+                    if (!Contains(polygon, (x + 0.5) / f.Width, (y + 0.5) / f.Height)) px[(y * f.Width + x) * 4 + 3] = 0;
+            masked.Add(f with { Pixels = px });
+        }
+        if (masked.Count == 0) throw new InvalidOperationException("A máscara não cobre nenhum pixel do clipe.");
+        return AutoColorCorrection.Analyze(masked);
+    }, cancellationToken);
+
+    /// <summary>Ponto dentro do polígono (regra par-ímpar), em coordenadas normalizadas.</summary>
+    private static bool Contains(IReadOnlyList<MaskPoint> polygon, double x, double y)
+    {
+        var inside = false;
+        for (int i = 0, j = polygon.Count - 1; i < polygon.Count; j = i++)
+        {
+            var a = polygon[i];
+            var b = polygon[j];
+            if ((a.Y > y) != (b.Y > y) && x < (b.X - a.X) * (y - a.Y) / (b.Y - a.Y) + a.X) inside = !inside;
+        }
+        return inside;
+    }
+
     /// <summary>Estatística média de três quadros do clipe (sem os efeitos).</summary>
     private (double[] Mean, double[] Std) Stats(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths, CancellationToken ct)
     {

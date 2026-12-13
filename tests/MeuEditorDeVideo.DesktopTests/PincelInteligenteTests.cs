@@ -1,4 +1,5 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using System.Collections.Immutable;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -35,6 +36,34 @@ public class PincelInteligenteTests
 
             public void Dispose() { }
         }
+    }
+
+    /// <summary>Análise de mídia falsa: devolve sempre a mesma correção (a de verdade é testada à parte).</summary>
+    private sealed class FakeAnalysis : IMediaAnalysisService
+    {
+        public Clip? RegionClip { get; private set; }
+
+        public Mask? RegionMask { get; private set; }
+
+        public Task<ImmutableList<string>> AnalyzeAsync(Project project, MediaAsset asset, IReadOnlyDictionary<Guid, string> paths,
+            IProgress<double>? progress = null, CancellationToken cancellationToken = default) => Task.FromResult(ImmutableList<string>.Empty);
+
+        public Task<(double Gain, double Offset)[]> MatchColorAsync(Project project, Clip target, Clip reference, IReadOnlyDictionary<Guid, string> paths,
+            CancellationToken cancellationToken = default) => Task.FromResult(new[] { (1.0, 0.0), (1.0, 0.0), (1.0, 0.0) });
+
+        public Task<EffectInstance> AutoColorAsync(Project project, Clip clip, IReadOnlyDictionary<Guid, string> paths, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Effect());
+
+        public Task<EffectInstance> AutoColorOfRegionAsync(Project project, Clip clip, Mask region, IReadOnlyDictionary<Guid, string> paths,
+            CancellationToken cancellationToken = default)
+        {
+            RegionClip = clip;
+            RegionMask = region;
+            return Task.FromResult(Effect());
+        }
+
+        private static EffectInstance Effect() =>
+            EffectCatalog.Create(EffectCatalog.ColorAdjust) with { Parameters = EffectCatalog.Create(EffectCatalog.ColorAdjust).Parameters.SetItem("temperature", 0.2) };
     }
 
     /// <summary>Devolve sempre um retângulo de ±10 % da imagem em volta do último ponto positivo.</summary>
@@ -230,6 +259,120 @@ public class PincelInteligenteTests
                 mask = ClipNow().Masks.Single(m => m.Id == maskId);
                 Assert.False(mask.EffectsOnly);
                 Assert.False(mask.Invert);
+            });
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    [Fact]
+    public void Cor_do_objeto_com_um_clique_analisa_so_a_mascara_e_liga_a_mascara_de_cor()
+    {
+        using var fx = Ui.Run(() => new TimelineFixture());
+        var clipId = AddClipVideo(fx, out var file);
+        try
+        {
+            Ui.Run(() =>
+            {
+                fx.Timeline.Select(clipId, additive: false);
+                var analysis = new FakeAnalysis();
+                using var editor = ActivatorUtilities.CreateInstance<CompositionInspectorViewModel>(fx.Services, fx.Timeline, new FakeFrames(), new FakeSmart(true), analysis);
+                var maskId = CriarMascaraComPincel(editor);
+                Clip ClipNow() => fx.Timeline.Sequence!.Tracks.SelectMany(t => t.Clips).Single(c => c.Id == clipId);
+
+                Assert.True(editor.ObjectAutoColorCommand.CanExecute(null));
+                editor.ObjectAutoColorCommand.Execute(null);
+                Pump(() => ClipNow().Effects.Count > 0);
+                var clip = ClipNow();
+                var mask = clip.Masks.Single(m => m.Id == maskId);
+                Assert.True(mask.EffectsOnly);
+                Assert.False(mask.Invert);
+                Assert.Equal(EffectCatalog.ColorAdjust, clip.Effects[0].Type);
+                Assert.Equal(maskId, analysis.RegionMask!.Id); // a análise recebeu a máscara do objeto
+                Assert.Contains("Cor do objeto corrigida", editor.ObjectUseStatus);
+                Assert.False(editor.ObjectBusy);
+            });
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    [Fact]
+    public void Objeto_em_camada_propria_copia_so_o_objeto_para_uma_trilha_nova_acima_em_um_passo_de_desfazer()
+    {
+        using var fx = Ui.Run(() => new TimelineFixture());
+        var clipId = AddClipVideo(fx, out var file);
+        try
+        {
+            Ui.Run(() =>
+            {
+                fx.Timeline.Select(clipId, additive: false);
+                using var editor = ActivatorUtilities.CreateInstance<CompositionInspectorViewModel>(fx.Services, fx.Timeline, new FakeFrames(), new FakeSmart(true));
+                var raised = 0;
+                editor.ObjectToLayerCommand.CanExecuteChanged += (_, _) => raised++;
+                var maskId = CriarMascaraComPincel(editor);
+                Assert.True(raised > 0); // o botão acende quando a máscara existe e o pincel fecha (sem isso a tela fica com o botão apagado)
+                editor.ApplyObjectUseCommand.Execute("background-gray"); // a máscara fica invertida: a cópia precisa desfazer isso
+                var tracksBefore = fx.Timeline.Sequence!.Tracks.Count;
+
+                editor.ObjectToLayerCommand.Execute(null);
+
+                var seq = fx.Timeline.Sequence!;
+                Assert.Equal(tracksBefore + 1, seq.Tracks.Count);
+                var top = seq.Tracks[0];
+                Assert.Equal(TrackKind.Video, top.Kind);
+                var copy = Assert.Single(top.Clips);
+                Assert.NotEqual(clipId, copy.Id);
+                Assert.Equal(0, copy.Volume);
+                Assert.Null(copy.LinkId);
+                var copyMask = Assert.Single(copy.Masks);
+                Assert.False(copyMask.Invert);
+                Assert.False(copyMask.EffectsOnly);
+                var original = seq.Tracks.SelectMany(t => t.Clips).Single(c => c.Id == clipId);
+                Assert.True(original.Masks.Single(m => m.Id == maskId).Invert); // o fundo continua como estava
+                Assert.Equal(original.Start, copy.Start);
+                Assert.Equal(original.Duration, copy.Duration);
+                Assert.Contains(copy.Id, fx.Timeline.Selection);
+
+                fx.Projects.Current!.History.Undo();
+                Assert.Equal(tracksBefore, fx.Timeline.Sequence!.Tracks.Count);
+            });
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    [Fact]
+    public void Continuar_no_proximo_plano_leva_o_cursor_ao_corte_e_liga_o_pincel_com_um_ponto_no_lugar_do_objeto()
+    {
+        using var fx = Ui.Run(() => new TimelineFixture());
+        var clipId = AddClipVideo(fx, out var file);
+        try
+        {
+            Ui.Run(() =>
+            {
+                fx.Timeline.Select(clipId, additive: false);
+                var smart = new FakeSmart(true) { CutAt = 17 };
+                using var editor = ActivatorUtilities.CreateInstance<CompositionInspectorViewModel>(fx.Services, fx.Timeline, new FakeFrames(), smart);
+                var maskId = CriarMascaraComPincel(editor);
+                var rate = fx.Timeline.FrameRate;
+                fx.Timeline.PlayheadSeconds = 30 + rate.FrameToTime(11).TotalSeconds;
+                Assert.False(editor.ContinueAtCutCommand.CanExecute(null)); // sem corte encontrado ainda
+                editor.SmartTrackCommand.Execute(null);
+                Pump(() => fx.Timeline.Sequence!.Tracks.SelectMany(t => t.Clips).Single(c => c.Id == clipId).Masks.Single(m => m.Id == maskId).Keys.Count > 0);
+                Assert.True(editor.SmartCanContinue);
+                Assert.True(editor.ContinueAtCutCommand.CanExecute(null));
+
+                editor.ContinueAtCutCommand.Execute(null);
+                Pump(() => editor.SmartBrushActive && !editor.SmartBrushBusy && editor.SmartBrushHasMask);
+                Assert.Equal(17, (int)rate.TimeToFrame(MediaTime.FromSecondsApprox(fx.Timeline.PlayheadSeconds - 30)));
+                Assert.False(editor.SmartCanContinue);
             });
         }
         finally

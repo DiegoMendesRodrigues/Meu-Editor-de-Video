@@ -189,10 +189,21 @@ public class CapturasNovidadesDoManualTests
         }
     }
 
+    /// <summary>Projeto limpo para as capturas: sem as mídias de exemplo da fixture (que apareceriam como "arquivo não encontrado").</summary>
+    private static void LimparProjeto(IProjectService projects, TimelineViewModel timeline)
+    {
+        var seq = timeline.Sequence!;
+        var clips = seq.Tracks.SelectMany(t => t.Clips).Select(c => c.Id).ToList();
+        if (clips.Count > 0) projects.Execute(new RemoveClipsCommand(seq.Id, clips));
+        foreach (var asset in timeline.Project!.Media.ToList()) projects.Execute(new RemoveMediaAssetCommand(asset.Id));
+        projects.Execute(new RenameProjectCommand("Demonstração"));
+    }
+
     private static void Capturar(string saida, string arquivo)
     {
         using var fx = new EditorFixture();
         var projects = fx.Services.GetRequiredService<IProjectService>();
+        LimparProjeto(projects, fx.Editor.Timeline!);
         var (clip, audioClip) = AddVideo(projects, fx.Editor.Timeline!, arquivo);
         var timeline = fx.Editor.Timeline!;
         var quadro = QuadroDoMonitor();

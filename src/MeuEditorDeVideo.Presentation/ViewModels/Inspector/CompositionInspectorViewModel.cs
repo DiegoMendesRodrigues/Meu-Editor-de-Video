@@ -52,13 +52,20 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
     private readonly IInteractiveSegmentationService _smart;
     private readonly CatalogModelInstaller _installer;
     private readonly IModelRegistry _models;
+    private readonly IMediaAnalysisService _media;
+    private readonly IVideoInpaintService _inpaint;
+    private readonly Application.Media.IMediaImportService _import;
     private bool _updating;
     private CancellationTokenSource? _analysis;
 
     public CompositionInspectorViewModel(TimelineViewModel timeline, IProjectService projects, IVideoFrameSourceFactory frames,
         IDialogService dialogs, ILogger<CompositionInspectorViewModel> logger, IInteractiveSegmentationService smart,
-        CatalogModelInstaller installer, IModelRegistry models)
+        CatalogModelInstaller installer, IModelRegistry models, IMediaAnalysisService media, IVideoInpaintService inpaint,
+        Application.Media.IMediaImportService import)
     {
+        _media = media;
+        _inpaint = inpaint;
+        _import = import;
         Timeline = timeline;
         _smart = smart;
         _installer = installer;
@@ -98,6 +105,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
         Timeline.PropertyChanged += OnTimelinePropertyChanged;
         InitSmartTrack();
         RefreshSmartModel();
+        RefreshInpaintModel();
         Refresh();
     }
 
@@ -137,6 +145,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelectedMask))]
+    [NotifyCanExecuteChangedFor(nameof(ObjectAutoColorCommand), nameof(ObjectToLayerCommand), nameof(RemoveObjectCommand))]
     public partial CompositionListItem? SelectedMask { get; set; }
 
     public bool HasSelectedMask => SelectedMask is not null;
@@ -168,7 +177,8 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
     [ObservableProperty] public partial bool EditOnMonitor { get; set; } = true;
 
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(TrackCommand), nameof(StabilizeCommand), nameof(CancelAnalysisCommand), nameof(SmartTrackCommand))]
+    [NotifyCanExecuteChangedFor(nameof(TrackCommand), nameof(StabilizeCommand), nameof(CancelAnalysisCommand), nameof(SmartTrackCommand), nameof(ContinueAtCutCommand),
+        nameof(ObjectAutoColorCommand), nameof(ObjectToLayerCommand), nameof(RemoveObjectCommand))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty] public partial double Progress { get; set; }
@@ -233,7 +243,11 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
 
     private static Clip WithShape(Clip c, Func<ShapeStyle, ShapeStyle> change) => c.Shape is { } s ? c with { Shape = change(s) } : c;
 
-    private void OnModelsChanged(object? sender, EventArgs e) => UiThread.Dispatcher.Post(RefreshSmartModel);
+    private void OnModelsChanged(object? sender, EventArgs e) => UiThread.Dispatcher.Post(() =>
+    {
+        RefreshSmartModel();
+        RefreshInpaintModel();
+    });
 
     private void Refresh()
     {

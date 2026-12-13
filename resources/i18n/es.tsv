@@ -3884,3 +3884,33 @@ fd7dba4b	Aislar el objeto
 7102531e	Solo se ve el objeto; el resto del fotograma queda transparente (o muestra la pista de abajo).
 97c70cff	Quita el color solo fuera de la máscara
 94af77ff	Usar el objeto
+8ae9cf8d	El color del objeto ya está equilibrado: solo se activó la máscara de color.
+f35e2699	La máscara no cubre ningún píxel del clip.
+d6893034	Analiza solo el objeto y aplica la corrección de color en él, con un clic
+72ef13f3	Analizando el color del objeto…
+755e7d82	Cancelar la tarea del objeto
+97916bb7	Continuar en el plano siguiente
+35304a96	Copia el objeto a una pista superior, para moverlo, girarlo o aplicarle efectos sin tocar el fondo
+6d123bb8	Color del objeto corregido. Ajuste los valores en Color › Ajustes de color, o deshaga con Ctrl+Z.
+553f5320	Corregir el color del objeto
+c6b9a7ae	Este clip está congelado, invertido o con rampa de velocidad. Use la eliminación en un clip con velocidad constante.
+8e0b3459	Instalar el modelo de eliminación de objetos
+3bfcc653	Instalar el modelo de eliminación de objetos ({0})
+1a8cd0e5	LaMa (eliminar objetos)
+9e93d49e	El objeto se copió a una capa propia, sobre el clip. Muévalo, gírelo o aplíquele efectos sin tocar el fondo.
+b8bedcc4	Objeto
+75866120	Objeto en capa propia
+234ac92b	Objeto eliminado. La máscara se quitó del clip; Deshacer (Ctrl+Z) vuelve al vídeo original.
+4607ea2d	Rellena el área de la máscara, en todos los fotogramas del clip, con el fondo que probablemente hay detrás del objeto
+e7b3665e	¿Rellenar el área de la máscara "{0}" en {1} fotogramas con el fondo que probablemente hay detrás?\n\nTiempo estimado: {2}. El trabajo se ejecuta en este equipo, fotograma a fotograma, y el editor queda ocupado hasta terminar (puede cancelar). El vídeo nuevo sustituye al del clip; Deshacer vuelve al original.
+e4d91bd9	Progreso de la tarea del objeto
+476bf1d4	Elimina objetos de fotos y vídeos: rellena el área de la máscara con el fondo que probablemente hay detrás. Entrada fija de 512 × 512, se ejecuta en el procesador.
+203efdb7	Eliminando el objeto…
+5ae3c689	Eliminar el objeto
+0ceb6e0b	Eliminar el objeto necesita el modelo LaMa, que se ejecuta en este equipo.
+7415e761	Eliminar objeto
+019d81f8	Eliminar objeto (Composición › Máscaras › Usar el objeto)
+bbc0b42e	Eliminar objeto (IA)
+87cc83d0	Eliminación de objetos (relleno del fondo)
+b98a7c72	Va al primer fotograma del plano siguiente y activa el pincel inteligente, ya marcando dónde estaba el objeto
+20c1fd42	advimman/lama big-lama (exportación ONNX Carve/LaMa-ONNX)

@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, 'resources', 'i18n', 'origem.json')
 # Projetos com textos para o usuário (motores incluídos: mensagens de erro e nomes de efeitos).
 SKIP_DIRS = {'bin', 'obj'}
 # Instruções do modelo de linguagem do assistente virtual: já escritas em cada idioma, não são textos da interface.
-SKIP_FILES = {'HelpAssistantService.cs', 'CloudCostAndBudget.cs', 'ResultLibrary.cs', 'AssFormat.cs', 'VideoUpscaleService.cs', 'ScrollToTopOnBusy.cs', 'GeneratedAudioNames.cs'}  # VideoUpscaleService: erros técnicos do FFmpeg; CloudCostAndBudget: ids e notas técnicas da estimativa; ResultLibrary: nomes de pasta e de arquivo, não texto da interface; AssFormat: o formato do arquivo ASS
+SKIP_FILES = {'HelpAssistantService.cs', 'CloudCostAndBudget.cs', 'ResultLibrary.cs', 'AssFormat.cs', 'VideoUpscaleService.cs', 'ScrollToTopOnBusy.cs', 'GeneratedAudioNames.cs', 'AiHelpKnowledge.cs', 'AiHelpLabels.cs', 'VideoInpaintService.cs'}  # AiHelpKnowledge e AiHelpLabels: textos fixos do assistente, já nos seis idiomas (a resposta sai no idioma da interface); VideoInpaintService: erros técnicos do FFmpeg; VideoUpscaleService: erros técnicos do FFmpeg; CloudCostAndBudget: ids e notas técnicas da estimativa; ResultLibrary: nomes de pasta e de arquivo, não texto da interface; AssFormat: o formato do arquivo ASS
 # Diagnósticos internos dos adaptadores de nuvem (exceções e logs redigidos): nunca chegam à interface, que só mostra mensagens
 # fixas por código (SafeMessage) e as de Presentation/Application, essas sim traduzidas.
 SKIP_RELATIVE = (os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Providers'), os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Http'))
@@ -29,7 +29,7 @@ SKIP_RELATIVE = (os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Providers'), os
 LOWER_WORDS = ('animada', 'clipe', 'completa', 'decodificar', 'dedicada', 'desconhecida', 'desconhecido', 'efeito', 'elipse',
                'fala', 'horizontal', 'imagem', 'integrada/compartilhada', 'invertida', 'livre', 'pessoa', 'quadrado', 'rastreada', 'semitons', 'trecho',
                'trechos', 'trilha', 'vazio', 'vertical')
-IGNORED = {'Vc', 'Vc{0}', 'Auto,*', 'Command', 'Contents', 'Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace'}
+IGNORED = {'{0}-{1}-{2:yyyyMMdd-HHmmss}.mp4', 'Vc', 'Vc{0}', 'Auto,*', 'Command', 'Contents', 'Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace'}
 XAML_ATTRS = ('Text', 'Content', 'Header', 'ToolTip', 'Title', 'AutomationProperties.Name', 'AutomationProperties.HelpText',
               'Tag', 'Description', 'Label', 'PlaceholderText', 'ToolTip.Tip', 'Watermark')
 LOG_CALL = re.compile(r'\b(Log(Information|Warning|Error|Debug|Trace|Critical)|_logger\.\w+|logger\.\w+|Debug\.\w+|Trace\.\w+)\s*\($')

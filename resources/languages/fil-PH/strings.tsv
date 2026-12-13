@@ -4426,3 +4426,33 @@ fd7dba4b	Ihiwalay ang bagay
 7102531e	Ang bagay lang ang makikita; transparent ang natitirang bahagi ng frame (o makikita ang track sa ilalim).
 97c70cff	Inaalis ang kulay sa labas lang ng mask
 94af77ff	Gamitin ang bagay
+8ae9cf8d	Balanse na ang kulay ng bagay: ang color mask lang ang binuksan.
+f35e2699	Walang saklaw na pixel ng clip ang mask.
+d6893034	Ang bagay lang ang sinusuri at inilalapat ang pagwawasto ng kulay dito, sa isang click
+72ef13f3	Sinusuri ang kulay ng bagay…
+755e7d82	Kanselahin ang gawain ng bagay
+97916bb7	Ituloy sa susunod na shot
+35304a96	Kinokopya ang bagay sa track sa itaas, para ilipat, paikutin o lagyan ng mga epekto nang hindi ginagalaw ang background
+6d123bb8	Naitama na ang kulay ng bagay. Ayusin ang mga halaga sa Kulay › Mga pagsasaayos ng kulay, o i-undo gamit ang Ctrl+Z.
+553f5320	Itama ang kulay ng bagay
+c6b9a7ae	Naka-freeze, baligtad o may speed ramp ang clip na ito. Gamitin ang pag-alis sa clip na may pare-parehong bilis.
+8e0b3459	I-install ang modelo sa pag-alis ng bagay
+3bfcc653	I-install ang modelo sa pag-alis ng bagay ({0})
+1a8cd0e5	LaMa (mag-alis ng bagay)
+9e93d49e	Nakopya na ang bagay sa sarili nitong layer, sa itaas ng clip. Ilipat, paikutin o lagyan ng mga epekto nang hindi ginagalaw ang background.
+b8bedcc4	Bagay
+75866120	Bagay sa sariling layer
+234ac92b	Naalis na ang bagay. Inalis ang mask sa clip; ang Undo (Ctrl+Z) ay babalik sa orihinal na video.
+4607ea2d	Pinupunan ang bahagi ng mask, sa bawat frame ng clip, ng background na malamang na nasa likod ng bagay
+e7b3665e	Punan ang bahagi ng mask na "{0}" sa {1} frame ng background na malamang na nasa likod nito?\n\nTinatayang oras: {2}. Tumatakbo ang gawain sa computer na ito, frame por frame, at abala ang editor hanggang matapos (maaari mong kanselahin). Papalitan ng bagong video ang video ng clip; ibabalik ng Undo ang orihinal.
+e4d91bd9	Progreso ng gawain ng bagay
+476bf1d4	Nag-aalis ng mga bagay sa mga larawan at video: pinupunan ang bahagi ng mask ng background na malamang na nasa likod nito. Nakapirming input na 512 × 512, tumatakbo sa processor.
+203efdb7	Inaalis ang bagay…
+5ae3c689	Alisin ang bagay
+0ceb6e0b	Kailangan ng modelong LaMa para alisin ang bagay, na tumatakbo sa computer na ito.
+7415e761	Alisin ang bagay
+019d81f8	Alisin ang bagay (Komposisyon › Mga Mask › Gamitin ang bagay)
+bbc0b42e	Alisin ang bagay (AI)
+87cc83d0	Pag-alis ng bagay (pagpuno ng background)
+b98a7c72	Pumupunta sa unang frame ng susunod na shot at binubuksan ang matalinong brush, na minamarkahan na kung nasaan ang bagay
+20c1fd42	advimman/lama big-lama (ONNX export Carve/LaMa-ONNX)

@@ -4106,3 +4106,33 @@ fd7dba4b	Isoler l'objet
 7102531e	Seul l'objet apparaît ; le reste de l'image est transparent (ou laisse voir la piste du dessous).
 97c70cff	Retire la couleur uniquement en dehors du masque
 94af77ff	Utiliser l'objet
+8ae9cf8d	La couleur de l'objet est déjà équilibrée : seul le masque de couleur a été activé.
+f35e2699	Le masque ne couvre aucun pixel du clip.
+d6893034	Analyse uniquement l'objet et lui applique la correction de couleur, en un clic
+72ef13f3	Analyse de la couleur de l'objet…
+755e7d82	Annuler la tâche de l'objet
+97916bb7	Continuer dans le plan suivant
+35304a96	Copie l'objet sur une piste au-dessus, pour le déplacer, le faire pivoter ou lui appliquer des effets sans toucher à l'arrière-plan
+6d123bb8	Couleur de l'objet corrigée. Ajustez les valeurs dans Couleur › Réglages de couleur, ou annulez avec Ctrl+Z.
+553f5320	Corriger la couleur de l'objet
+c6b9a7ae	Ce clip est figé, inversé ou a une rampe de vitesse. Utilisez la suppression sur un clip à vitesse constante.
+8e0b3459	Installer le modèle de suppression d'objets
+3bfcc653	Installer le modèle de suppression d'objets ({0})
+1a8cd0e5	LaMa (supprimer des objets)
+9e93d49e	L'objet a été copié sur un calque à part, au-dessus du clip. Déplacez-le, faites-le pivoter ou appliquez-lui des effets sans toucher à l'arrière-plan.
+b8bedcc4	Objet
+75866120	Objet sur son propre calque
+234ac92b	Objet supprimé. Le masque a été retiré du clip ; Annuler (Ctrl+Z) revient à la vidéo d'origine.
+4607ea2d	Remplit la zone du masque, sur toutes les images du clip, avec l'arrière-plan qui se trouve probablement derrière l'objet
+e7b3665e	Remplir la zone du masque « {0} » sur {1} images avec l'arrière-plan qui se trouve probablement derrière ?\n\nDurée estimée : {2}. Le travail s'exécute sur cet ordinateur, image par image, et l'éditeur reste occupé jusqu'à la fin (vous pouvez annuler). La nouvelle vidéo remplace celle du clip ; Annuler revient à l'originale.
+e4d91bd9	Progression de la tâche de l'objet
+476bf1d4	Supprime des objets des photos et des vidéos : remplit la zone du masque avec l'arrière-plan qui se trouve probablement derrière. Entrée fixe de 512 × 512, s'exécute sur le processeur.
+203efdb7	Suppression de l'objet…
+5ae3c689	Supprimer l'objet
+0ceb6e0b	Supprimer l'objet nécessite le modèle LaMa, qui s'exécute sur cet ordinateur.
+7415e761	Supprimer l'objet
+019d81f8	Supprimer l'objet (Composition › Masques › Utiliser l'objet)
+bbc0b42e	Supprimer l'objet (IA)
+87cc83d0	Suppression d'objets (remplissage du fond)
+b98a7c72	Va à la première image du plan suivant et active le pinceau intelligent, en marquant déjà où se trouvait l'objet
+20c1fd42	advimman/lama big-lama (export ONNX Carve/LaMa-ONNX)

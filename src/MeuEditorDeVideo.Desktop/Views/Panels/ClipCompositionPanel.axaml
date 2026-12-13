@@ -127,7 +127,24 @@
                                         AutomationProperties.Name="Fundo em preto e branco" ToolTip.Tip="Tira a cor só fora da máscara" />
                                 <Button Content="Isolar o objeto" Classes="ins-small" Margin="0,0,6,6" Command="{Binding ApplyObjectUseCommand}" CommandParameter="isolate"
                                         AutomationProperties.Name="Isolar o objeto" ToolTip.Tip="Mostra só o objeto, sem o fundo" />
+                                <Button Content="Corrigir a cor do objeto" Classes="ins-small" Margin="0,0,6,6" Command="{Binding ObjectAutoColorCommand}"
+                                        AutomationProperties.Name="Corrigir a cor do objeto" ToolTip.Tip="Analisa só o objeto e aplica a correção de cor nele, em um clique" />
+                                <Button Content="Objeto em camada própria" Classes="ins-small" Margin="0,0,6,6" Command="{Binding ObjectToLayerCommand}"
+                                        AutomationProperties.Name="Objeto em camada própria" ToolTip.Tip="Copia o objeto para uma trilha acima, para mover, girar ou aplicar efeitos nele sem mexer no fundo" />
+                                <Button Content="Remover o objeto" Classes="ins-small" Margin="0,0,6,6" Command="{Binding RemoveObjectCommand}"
+                                        AutomationProperties.Name="Remover o objeto" ToolTip.Tip="Preenche a área da máscara, em todos os quadros do clipe, com o fundo que provavelmente existe atrás do objeto" />
                             </WrapPanel>
+                            <StackPanel IsVisible="{Binding InpaintNeedsInstall}" Margin="0,0,0,6">
+                                <TextBlock Classes="ins-label" TextWrapping="Wrap" Text="Remover o objeto precisa do modelo LaMa, que roda neste computador." />
+                                <Button Content="{Binding InpaintInstallText}" Command="{Binding InstallInpaintModelCommand}" Classes="ins-small" Margin="0,4,0,0"
+                                        AutomationProperties.Name="Instalar o modelo de remoção de objetos" />
+                                <ProgressBar Minimum="0" Maximum="100" Value="{Binding InpaintInstallProgress}" IsVisible="{Binding IsInstallingInpaint}" Height="8" Margin="0,4,0,0"
+                                             AutomationProperties.Name="Progresso da instalação do modelo" />
+                            </StackPanel>
+                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" IsVisible="{Binding ObjectBusy}" Height="8" Margin="0,0,0,4"
+                                         AutomationProperties.Name="Progresso da tarefa do objeto" />
+                            <Button Content="Cancelar" Command="{Binding CancelAnalysisCommand}" Classes="ins-small" IsVisible="{Binding ObjectBusy}" Margin="0,0,0,4"
+                                    AutomationProperties.Name="Cancelar a tarefa do objeto" />
                             <TextBlock Text="{Binding ObjectUseStatus}" Classes="med-muted" TextWrapping="Wrap" IsVisible="{Binding ObjectUseStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                         </StackPanel>
                         <!-- Acompanhar o objeto no vídeo (SAM 2): a forma desta máscara no quadro do cursor é seguida pelos outros quadros -->
@@ -150,6 +167,8 @@
                             <Button Content="Cancelar" Command="{Binding CancelAnalysisCommand}" Classes="ins-small" IsVisible="{Binding IsBusy}" Margin="0,4,0,0"
                                     AutomationProperties.Name="Cancelar o acompanhamento" />
                             <TextBlock Classes="ins-label" TextWrapping="Wrap" Text="{Binding SmartTrackStatus}" Margin="0,4,0,0" />
+                            <Button Content="Continuar no próximo plano" Command="{Binding ContinueAtCutCommand}" Classes="ins-small" IsVisible="{Binding SmartCanContinue}" Margin="0,4,0,0"
+                                    AutomationProperties.Name="Continuar no próximo plano" ToolTip.Tip="Vai ao primeiro quadro do plano seguinte e liga o pincel inteligente, já marcando onde o objeto estava" />
                         </StackPanel>
                     </StackPanel>
                     <CheckBox Content="Mostrar a edição no monitor" IsChecked="{Binding EditOnMonitor}" Margin="0,2,0,0"

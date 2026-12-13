@@ -4426,3 +4426,33 @@ fd7dba4b	Object vrijstellen
 7102531e	Alleen het object is zichtbaar; de rest van het beeld is transparant (of toont het spoor eronder).
 97c70cff	Haalt de kleur alleen buiten het masker weg
 94af77ff	Object gebruiken
+8ae9cf8d	De kleur van het object is al in balans: alleen het kleurmasker is ingeschakeld.
+f35e2699	Het masker bedekt geen enkele pixel van de clip.
+d6893034	Analyseert alleen het object en past de kleurcorrectie erop toe, met één klik
+72ef13f3	Kleur van het object analyseren…
+755e7d82	Taak van het object annuleren
+97916bb7	Doorgaan in de volgende opname
+35304a96	Kopieert het object naar een spoor erboven, om het te verplaatsen, te draaien of er effecten op toe te passen zonder de achtergrond aan te raken
+6d123bb8	Kleur van het object gecorrigeerd. Pas de waarden aan in Kleur › Kleuraanpassingen, of maak ongedaan met Ctrl+Z.
+553f5320	Kleur van het object corrigeren
+c6b9a7ae	Deze clip is bevroren, omgekeerd of heeft een snelheidsramp. Gebruik de verwijdering op een clip met constante snelheid.
+8e0b3459	Model voor het verwijderen van objecten installeren
+3bfcc653	Model voor het verwijderen van objecten installeren ({0})
+1a8cd0e5	LaMa (objecten verwijderen)
+9e93d49e	Het object is gekopieerd naar een eigen laag boven de clip. Verplaats, draai of geef het effecten zonder de achtergrond aan te raken.
+b8bedcc4	Object
+75866120	Object op een eigen laag
+234ac92b	Object verwijderd. Het masker is uit de clip gehaald; Ongedaan maken (Ctrl+Z) keert terug naar de originele video.
+4607ea2d	Vult het maskergebied, in elk beeld van de clip, met de achtergrond die waarschijnlijk achter het object zit
+e7b3665e	Het gebied van masker "{0}" in {1} beelden vullen met de achtergrond die er waarschijnlijk achter zit?\n\nGeschatte tijd: {2}. Het werk draait op deze computer, beeld voor beeld, en de editor blijft bezig tot het klaar is (u kunt annuleren). De nieuwe video vervangt die van de clip; Ongedaan maken keert terug naar het origineel.
+e4d91bd9	Voortgang van de objecttaak
+476bf1d4	Verwijdert objecten uit foto's en video's: vult het maskergebied met de achtergrond die er waarschijnlijk achter zit. Vaste invoer van 512 × 512, draait op de processor.
+203efdb7	Object verwijderen…
+5ae3c689	Object verwijderen
+0ceb6e0b	Voor het verwijderen van het object is het LaMa-model nodig, dat op deze computer draait.
+7415e761	Object verwijderen
+019d81f8	Object verwijderen (Compositie › Maskers › Object gebruiken)
+bbc0b42e	Object verwijderen (AI)
+87cc83d0	Objectverwijdering (achtergrond opvullen)
+b98a7c72	Gaat naar het eerste beeld van de volgende opname en zet de slimme penseel aan, al met een markering waar het object was
+20c1fd42	advimman/lama big-lama (ONNX-export Carve/LaMa-ONNX)

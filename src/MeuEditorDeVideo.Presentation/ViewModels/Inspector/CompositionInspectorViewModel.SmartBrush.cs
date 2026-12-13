@@ -55,7 +55,8 @@ public sealed partial class CompositionInspectorViewModel
 
     /// <summary>O pincel está ligado: o monitor recebe as pinceladas.</summary>
     [ObservableProperty]
-    [NotifyCanExecuteChangedFor(nameof(StartSmartBrushCommand), nameof(AcceptSmartBrushCommand), nameof(CancelSmartBrushCommand), nameof(UndoSmartPointCommand), nameof(SmartTrackCommand))]
+    [NotifyCanExecuteChangedFor(nameof(StartSmartBrushCommand), nameof(AcceptSmartBrushCommand), nameof(CancelSmartBrushCommand), nameof(UndoSmartPointCommand), nameof(SmartTrackCommand),
+        nameof(ObjectAutoColorCommand), nameof(ObjectToLayerCommand), nameof(RemoveObjectCommand), nameof(ContinueAtCutCommand))]
     public partial bool SmartBrushActive { get; set; }
 
     /// <summary>Preparando o quadro (codificador do modelo).</summary>
@@ -148,6 +149,13 @@ public sealed partial class CompositionInspectorViewModel
         if (!SmartBrushActive || SmartBrushBusy || _smartSession is null || Current() is not { } cur || cur.Clip.Id != _smartClipId
             || Geometry(cur.Track, cur.Clip) is not { } g) return;
         var (u, v) = CompositionMath.FromProject(g.Transform, projectPoint.X, projectPoint.Y, g.ImageWidth, g.ImageHeight, g.Fit);
+        AddSmartPromptUv(u, v, positive);
+    }
+
+    /// <summary>Uma pincelada em coordenadas da imagem do clipe (0…1).</summary>
+    private void AddSmartPromptUv(double u, double v, bool positive)
+    {
+        if (!SmartBrushActive || SmartBrushBusy || _smartSession is null) return;
         if (u < 0 || u > 1 || v < 0 || v > 1) return;
         _smartPrompts.Add(new SmartPrompt(u, v, positive));
         if (_smartPrompts.Count > MaxSmartPrompts) _smartPrompts.RemoveAt(0);
@@ -392,6 +400,33 @@ public sealed partial class CompositionInspectorViewModel
             : Translator.F("cerca de {0} min", (int)Math.Round(seconds / 60))).TrimEnd('.');
     }
 
+    private int? _cutFrame;
+    private IReadOnlyList<MaskPoint>? _cutShape;
+
+    /// <summary>O último acompanhamento parou num corte de cena: o botão "Continuar no próximo plano" aparece.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(ContinueAtCutCommand))]
+    public partial bool SmartCanContinue { get; set; }
+
+    private bool CanContinueAtCut() => SmartCanContinue && !IsBusy && !SmartBrushActive && SmartBrushAvailable;
+
+    /// <summary>
+    /// Leva o cursor ao primeiro quadro do plano seguinte ao corte e liga o pincel inteligente já com um ponto no lugar onde o objeto
+    /// estava (se ele continua por ali, a seleção já sai pronta; senão é só pincelar o objeto). Depois de Aceitar, "Acompanhar objeto"
+    /// segue dali.
+    /// </summary>
+    [RelayCommand(CanExecute = nameof(CanContinueAtCut))]
+    private async Task ContinueAtCutAsync()
+    {
+        if (_cutFrame is not { } frame || Current() is not { } cur) return;
+        var rate = Timeline.FrameRate;
+        Timeline.PlayheadSeconds = (cur.Clip.Start + rate.FrameToTime(frame)).TotalSeconds;
+        await StartSmartBrushAsync();
+        if (_cutShape is { Count: > 0 } shape && SmartBrushActive && !SmartBrushBusy)
+            AddSmartPromptUv(shape.Average(p => p.X), shape.Average(p => p.Y), true);
+        SmartCanContinue = false;
+    }
+
     private bool CanSmartTrackNow() => SmartTrackVisible && !IsBusy && !SmartBrushActive;
 
     /// <summary>
@@ -429,25 +464,39 @@ public sealed partial class CompositionInspectorViewModel
         var total = lists.Sum(l => l.Count);
 
         var cuts = new List<int>();
+        _cutFrame = null;
+        SmartCanContinue = false;
         var tracked = await RunAnalysis("Acompanhando o objeto…", (report, token) =>
         {
             using var source = _frames.Create(false);
-            BgraImage? Frame(int i) => source.GetFrame(asset, path, SourceAt(i), 1024, 1024);
+            // Instantes em que o modelo pede cada quadro: o tempo por quadro sai da diferença entre eles, sem o carregamento do modelo
+            // nem os dois primeiros quadros (a primeira conta na placa de vídeo é mais lenta).
+            var stamps = new List<long>();
+            BgraImage? Frame(int i)
+            {
+                stamps.Add(System.Diagnostics.Stopwatch.GetTimestamp());
+                return source.GetFrame(asset, path, SourceAt(i), 1024, 1024);
+            }
             var all = new List<(bool Forward, IReadOnlyList<SmartTrackedFrame> Frames)>();
             var done = 0;
-            var clock = System.Diagnostics.Stopwatch.StartNew();
-            var processed = 0;
+            double measuredSeconds = 0;
+            var measuredFrames = 0;
             foreach (var list in lists)
             {
                 var before = done;
+                stamps.Clear();
                 var result = _smart.TrackAsync(new SmartTrackRequest(seedOutline, plan.Seed, list, Frame),
                     new Progress<double>(p => report((before + p * list.Count) / total)), token).GetAwaiter().GetResult();
                 all.Add((list == plan.Forward, result));
                 if (result.Count < list.Count) cuts.Add(list[result.Count]); // parou num corte de cena
-                processed += result.Count;
+                if (stamps.Count >= 6)
+                {
+                    measuredSeconds += (stamps[^1] - stamps[2]) / (double)System.Diagnostics.Stopwatch.Frequency;
+                    measuredFrames += stamps.Count - 3;
+                }
                 done += list.Count;
             }
-            if (processed >= 4) _smartSecondsPerFrame = clock.Elapsed.TotalSeconds / processed;
+            if (measuredFrames >= 3) _smartSecondsPerFrame = measuredSeconds / measuredFrames;
             return all;
         });
         if (tracked is null) return;
@@ -490,6 +539,14 @@ public sealed partial class CompositionInspectorViewModel
         SmartTrackStatus = lost == 0
             ? Translator.F("Objeto acompanhado em {0} quadros. Para corrigir, ajuste a forma num quadro e acompanhe de novo.", newKeys.Count)
             : Translator.F("Objeto acompanhado em {0} quadros; em {1} ele não foi encontrado e a forma foi mantida. Ajuste e acompanhe de novo dali.", newKeys.Count, lost);
+        if (cuts.Count > 0)
+        {
+            // O plano seguinte ao corte, no sentido da frente (ou o do começo, se só foi para trás): "Continuar no próximo plano".
+            _cutFrame = cuts.Max();
+            _cutShape = shapes.TryGetValue(_cutFrame.Value > plan.Seed ? shapes.Keys.Where(k => k < _cutFrame.Value).DefaultIfEmpty(plan.Seed).Max() : shapes.Keys.Where(k => k > _cutFrame.Value).DefaultIfEmpty(plan.Seed).Min(), out var lastShape)
+                ? lastShape : seedShape;
+            SmartCanContinue = true;
+        }
         if (cuts.Count > 0)
             SmartTrackStatus += " " + Translator.F("O acompanhamento parou no corte de cena (quadro {0}); dali em diante a máscara não foi alterada.", string.Join(", ", cuts.Order()));
     }

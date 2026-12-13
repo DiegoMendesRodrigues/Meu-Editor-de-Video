@@ -4119,3 +4119,33 @@ fd7dba4b	Objekt freistellen
 7102531e	Nur das Objekt ist sichtbar; der Rest des Bildes ist transparent (oder zeigt die Spur darunter).
 97c70cff	Entfernt die Farbe nur außerhalb der Maske
 94af77ff	Objekt verwenden
+8ae9cf8d	Die Farbe des Objekts ist bereits ausgewogen: Nur die Farbmaske wurde eingeschaltet.
+f35e2699	Die Maske deckt keinen Pixel des Clips ab.
+d6893034	Analysiert nur das Objekt und wendet die Farbkorrektur darauf an, mit einem Klick
+72ef13f3	Farbe des Objekts wird analysiert…
+755e7d82	Aufgabe des Objekts abbrechen
+97916bb7	Im nächsten Take fortfahren
+35304a96	Kopiert das Objekt auf eine Spur darüber, um es zu verschieben, zu drehen oder mit Effekten zu versehen, ohne den Hintergrund anzutasten
+6d123bb8	Objektfarbe korrigiert. Passen Sie die Werte unter Farbe › Farbanpassungen an oder machen Sie es mit Strg+Z rückgängig.
+553f5320	Farbe des Objekts korrigieren
+c6b9a7ae	Dieser Clip ist eingefroren, rückwärts oder hat eine Geschwindigkeitsrampe. Verwenden Sie die Entfernung bei einem Clip mit konstanter Geschwindigkeit.
+8e0b3459	Modell zum Entfernen von Objekten installieren
+3bfcc653	Modell zum Entfernen von Objekten installieren ({0})
+1a8cd0e5	LaMa (Objekte entfernen)
+9e93d49e	Das Objekt wurde auf eine eigene Ebene über dem Clip kopiert. Verschieben, drehen oder mit Effekten versehen, ohne den Hintergrund anzutasten.
+b8bedcc4	Objekt
+75866120	Objekt auf eigener Ebene
+234ac92b	Objekt entfernt. Die Maske wurde aus dem Clip entfernt; Rückgängig (Strg+Z) kehrt zum Originalvideo zurück.
+4607ea2d	Füllt den Maskenbereich in allen Bildern des Clips mit dem Hintergrund, der vermutlich hinter dem Objekt liegt
+e7b3665e	Den Bereich der Maske „{0}“ in {1} Bildern mit dem Hintergrund füllen, der vermutlich dahinter liegt?\n\nGeschätzte Zeit: {2}. Die Arbeit läuft auf diesem Computer, Bild für Bild, und der Editor bleibt bis zum Ende beschäftigt (Sie können abbrechen). Das neue Video ersetzt das des Clips; Rückgängig kehrt zum Original zurück.
+e4d91bd9	Fortschritt der Objektaufgabe
+476bf1d4	Entfernt Objekte aus Fotos und Videos: füllt den Maskenbereich mit dem Hintergrund, der vermutlich dahinter liegt. Feste Eingabe von 512 × 512, läuft auf dem Prozessor.
+203efdb7	Objekt wird entfernt…
+5ae3c689	Objekt entfernen
+0ceb6e0b	Zum Entfernen des Objekts wird das LaMa-Modell benötigt, das auf diesem Computer läuft.
+7415e761	Objekt entfernen
+019d81f8	Objekt entfernen (Komposition › Masken › Objekt verwenden)
+bbc0b42e	Objekt entfernen (KI)
+87cc83d0	Objektentfernung (Hintergrund auffüllen)
+b98a7c72	Geht zum ersten Bild des nächsten Takes und schaltet den intelligenten Pinsel ein, mit einer Markierung dort, wo das Objekt war
+20c1fd42	advimman/lama big-lama (ONNX-Export Carve/LaMa-ONNX)

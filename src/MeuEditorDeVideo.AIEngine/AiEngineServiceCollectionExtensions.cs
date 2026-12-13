@@ -33,6 +33,7 @@ public static class AiEngineServiceCollectionExtensions
         services.AddSingleton<ISceneDetectionService, SceneDetectionService>();
         services.AddSingleton<IReframeService, ReframeService>();
         services.AddSingleton<IVideoUpscaleService, VideoUpscaleService>();
+        services.AddSingleton<IVideoInpaintService, VideoInpaintService>();
         services.AddSingleton<IMediaAnalysisService, MediaAnalysisService>();
         services.AddSingleton<IImageEnhancementService, ImageEnhancementService>();
         services.AddSingleton<IInteractiveSegmentationService, SmartMaskService>();

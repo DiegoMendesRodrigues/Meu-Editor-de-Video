@@ -4426,3 +4426,33 @@ fd7dba4b	Isoler objektet
 7102531e	Kun objektet vises; resten af billedet er gennemsigtigt (eller viser sporet nedenunder).
 97c70cff	Fjerner farven kun uden for masken
 94af77ff	Brug objektet
+8ae9cf8d	Objektets farve er allerede afbalanceret: kun farvemasken blev slået til.
+f35e2699	Masken dækker ikke nogen pixel i klippet.
+d6893034	Analyserer kun objektet og anvender farvekorrektionen på det, med ét klik
+72ef13f3	Analyserer objektets farve…
+755e7d82	Annuller objektets opgave
+97916bb7	Fortsæt i næste optagelse
+35304a96	Kopierer objektet til et spor ovenover, så du kan flytte, rotere eller give det effekter uden at røre baggrunden
+6d123bb8	Objektets farve er rettet. Juster værdierne under Farve › Farvejusteringer, eller fortryd med Ctrl+Z.
+553f5320	Ret objektets farve
+c6b9a7ae	Dette klip er frosset, omvendt eller har en hastighedsrampe. Brug fjernelsen på et klip med konstant hastighed.
+8e0b3459	Installer modellen til fjernelse af objekter
+3bfcc653	Installer modellen til fjernelse af objekter ({0})
+1a8cd0e5	LaMa (fjern objekter)
+9e93d49e	Objektet er kopieret til sit eget lag over klippet. Flyt, roter eller giv det effekter uden at røre baggrunden.
+b8bedcc4	Objekt
+75866120	Objekt på eget lag
+234ac92b	Objektet er fjernet. Masken er fjernet fra klippet; Fortryd (Ctrl+Z) vender tilbage til den oprindelige video.
+4607ea2d	Udfylder maskens område i alle billeder i klippet med den baggrund, der sandsynligvis er bag objektet
+e7b3665e	Udfylde området for masken "{0}" i {1} billeder med den baggrund, der sandsynligvis er bagved?\n\nEstimeret tid: {2}. Arbejdet kører på denne computer, billede for billede, og editoren er optaget, til det er færdigt (du kan annullere). Den nye video erstatter klippets video; Fortryd vender tilbage til originalen.
+e4d91bd9	Objektopgavens fremdrift
+476bf1d4	Fjerner objekter fra fotos og videoer: udfylder maskens område med den baggrund, der sandsynligvis er bagved. Fast input på 512 × 512, kører på processoren.
+203efdb7	Fjerner objektet…
+5ae3c689	Fjern objektet
+0ceb6e0b	Fjernelse af objektet kræver LaMa-modellen, som kører på denne computer.
+7415e761	Fjern objekt
+019d81f8	Fjern objekt (Komposition › Masker › Brug objektet)
+bbc0b42e	Fjern objekt (AI)
+87cc83d0	Fjernelse af objekter (udfyldning af baggrund)
+b98a7c72	Går til det første billede i næste optagelse og slår det intelligente penselværktøj til, med et punkt hvor objektet var
+20c1fd42	advimman/lama big-lama (ONNX-eksport Carve/LaMa-ONNX)

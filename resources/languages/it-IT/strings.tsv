@@ -4424,3 +4424,33 @@ fd7dba4b	Isola l'oggetto
 7102531e	Si vede solo l'oggetto; il resto del fotogramma è trasparente (o mostra la traccia sottostante).
 97c70cff	Toglie il colore solo fuori dalla maschera
 94af77ff	Usa l'oggetto
+8ae9cf8d	Il colore dell'oggetto è già equilibrato: è stata attivata solo la maschera di colore.
+f35e2699	La maschera non copre nessun pixel della clip.
+d6893034	Analizza solo l'oggetto e applica la correzione del colore su di esso, con un clic
+72ef13f3	Analisi del colore dell'oggetto…
+755e7d82	Annulla l'attività dell'oggetto
+97916bb7	Continua nell'inquadratura successiva
+35304a96	Copia l'oggetto su una traccia superiore, per spostarlo, ruotarlo o applicargli effetti senza toccare lo sfondo
+6d123bb8	Colore dell'oggetto corretto. Regola i valori in Colore › Regolazioni colore, o annulla con Ctrl+Z.
+553f5320	Correggi il colore dell'oggetto
+c6b9a7ae	Questa clip è bloccata, invertita o ha una rampa di velocità. Usa la rimozione su una clip a velocità costante.
+8e0b3459	Installa il modello di rimozione degli oggetti
+3bfcc653	Installa il modello di rimozione degli oggetti ({0})
+1a8cd0e5	LaMa (rimuovi oggetti)
+9e93d49e	L'oggetto è stato copiato su un livello proprio, sopra la clip. Spostalo, ruotalo o applicagli effetti senza toccare lo sfondo.
+b8bedcc4	Oggetto
+75866120	Oggetto su un livello proprio
+234ac92b	Oggetto rimosso. La maschera è stata tolta dalla clip; Annulla (Ctrl+Z) torna al video originale.
+4607ea2d	Riempie l'area della maschera, in tutti i fotogrammi della clip, con lo sfondo che probabilmente c'è dietro l'oggetto
+e7b3665e	Riempire l'area della maschera "{0}" in {1} fotogrammi con lo sfondo che probabilmente c'è dietro?\n\nTempo stimato: {2}. Il lavoro viene eseguito su questo computer, fotogramma per fotogramma, e l'editor resta occupato fino alla fine (puoi annullare). Il nuovo video sostituisce quello della clip; Annulla torna all'originale.
+e4d91bd9	Avanzamento dell'attività dell'oggetto
+476bf1d4	Rimuove oggetti da foto e video: riempie l'area della maschera con lo sfondo che probabilmente c'è dietro. Ingresso fisso di 512 × 512, funziona sul processore.
+203efdb7	Rimozione dell'oggetto…
+5ae3c689	Rimuovi l'oggetto
+0ceb6e0b	La rimozione dell'oggetto richiede il modello LaMa, che funziona su questo computer.
+7415e761	Rimuovi oggetto
+019d81f8	Rimuovi oggetto (Composizione › Maschere › Usa l'oggetto)
+bbc0b42e	Rimuovi oggetto (IA)
+87cc83d0	Rimozione di oggetti (riempimento dello sfondo)
+b98a7c72	Va al primo fotogramma dell'inquadratura successiva e attiva il pennello intelligente, già con un punto dove si trovava l'oggetto
+20c1fd42	advimman/lama big-lama (esportazione ONNX Carve/LaMa-ONNX)

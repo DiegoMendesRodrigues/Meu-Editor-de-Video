@@ -1,6 +1,7 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Collections.Immutable;
 using MeuEditorDeVideo.Domain.Model;
+using MeuEditorDeVideo.Domain.Time;
 
 namespace MeuEditorDeVideo.Domain.Editing;
 
@@ -11,6 +12,20 @@ namespace MeuEditorDeVideo.Domain.Editing;
 /// </summary>
 public static class MaskMorph
 {
+    /// <summary>
+    /// Contorno da máscara como polígono (normalizado 0…1) no instante pedido: o contorno livre como está; retângulo e elipse viram
+    /// 4 e 48 vértices. Serve às análises e ao preenchimento, que trabalham com o polígono em vez do tipo da forma.
+    /// </summary>
+    public static IReadOnlyList<MaskPoint> PolygonAt(Mask mask, MediaTime offset)
+    {
+        var p = CompositionMath.ShapeAt(mask, offset);
+        if (mask.Kind == MaskKind.Path || p.Count < 2) return p;
+        double x0 = Math.Min(p[0].X, p[1].X), x1 = Math.Max(p[0].X, p[1].X), y0 = Math.Min(p[0].Y, p[1].Y), y1 = Math.Max(p[0].Y, p[1].Y);
+        if (mask.Kind == MaskKind.Rectangle) return [new(x0, y0), new(x1, y0), new(x1, y1), new(x0, y1)];
+        double cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, rx = (x1 - x0) / 2, ry = (y1 - y0) / 2;
+        return [.. Enumerable.Range(0, 48).Select(i => new MaskPoint(cx + rx * Math.Cos(2 * Math.PI * i / 48), cy + ry * Math.Sin(2 * Math.PI * i / 48)))];
+    }
+
     /// <summary>Quantidade de pontos de cada forma-chave de um objeto acompanhado.</summary>
     public const int TrackedPoints = 96;
 

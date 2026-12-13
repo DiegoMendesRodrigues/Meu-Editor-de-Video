@@ -4105,3 +4105,33 @@ fd7dba4b	Isolate the object
 7102531e	Only the object shows; the rest of the frame is transparent (or shows the track below).
 97c70cff	Removes color only outside the mask
 94af77ff	Use the object
+8ae9cf8d	The object's color is already balanced: only the color mask was turned on.
+f35e2699	The mask does not cover any pixel of the clip.
+d6893034	Analyzes only the object and applies the color correction to it, in one click
+72ef13f3	Analyzing the object's color…
+755e7d82	Cancel the object task
+97916bb7	Continue in the next shot
+35304a96	Copies the object to a track above, so you can move, rotate or apply effects to it without touching the background
+6d123bb8	Object color corrected. Adjust the values in Color › Color adjustments, or undo with Ctrl+Z.
+553f5320	Correct the object's color
+c6b9a7ae	This clip is frozen, reversed or has a speed ramp. Use the removal on a clip with constant speed.
+8e0b3459	Install the object removal model
+3bfcc653	Install the object removal model ({0})
+1a8cd0e5	LaMa (remove objects)
+9e93d49e	The object was copied to its own layer, above the clip. Move, rotate or apply effects to it without touching the background.
+b8bedcc4	Object
+75866120	Object on its own layer
+234ac92b	Object removed. The mask was removed from the clip; Undo (Ctrl+Z) returns to the original video.
+4607ea2d	Fills the mask area, in every frame of the clip, with the background that probably lies behind the object
+e7b3665e	Fill the area of mask "{0}" in {1} frames with the background that probably lies behind it?\n\nEstimated time: {2}. The work runs on this computer, frame by frame, and the editor stays busy until it finishes (you can cancel). The new video replaces the clip's video; Undo returns to the original.
+e4d91bd9	Object task progress
+476bf1d4	Removes objects from photos and videos: fills the mask area with the background that probably lies behind it. Fixed 512 × 512 input, runs on the processor.
+203efdb7	Removing the object…
+5ae3c689	Remove the object
+0ceb6e0b	Removing the object needs the LaMa model, which runs on this computer.
+7415e761	Remove object
+019d81f8	Remove object (Composition › Masks › Use the object)
+bbc0b42e	Remove object (AI)
+87cc83d0	Object removal (background fill)
+b98a7c72	Goes to the first frame of the next shot and turns on the smart brush, already marking where the object was
+20c1fd42	advimman/lama big-lama (ONNX export Carve/LaMa-ONNX)

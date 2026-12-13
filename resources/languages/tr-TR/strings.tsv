@@ -4426,3 +4426,33 @@ fd7dba4b	Nesneyi ayır
 7102531e	Yalnızca nesne görünür; karenin geri kalanı saydamdır (veya alttaki izi gösterir).
 97c70cff	Rengi yalnızca maskenin dışında kaldırır
 94af77ff	Nesneyi kullan
+8ae9cf8d	Nesnenin rengi zaten dengeli: yalnızca renk maskesi açıldı.
+f35e2699	Maske, klibin hiçbir pikselini kapsamıyor.
+d6893034	Yalnızca nesneyi analiz eder ve renk düzeltmesini ona uygular, tek tıkla
+72ef13f3	Nesnenin rengi analiz ediliyor…
+755e7d82	Nesne görevini iptal et
+97916bb7	Sonraki planda devam et
+35304a96	Nesneyi üstteki bir ize kopyalar; arka plana dokunmadan taşıyabilir, döndürebilir veya efekt uygulayabilirsiniz
+6d123bb8	Nesnenin rengi düzeltildi. Değerleri Renk › Renk ayarları bölümünde ayarlayın veya Ctrl+Z ile geri alın.
+553f5320	Nesnenin rengini düzelt
+c6b9a7ae	Bu klip dondurulmuş, ters çevrilmiş veya hız rampalı. Kaldırmayı sabit hızlı bir klipte kullanın.
+8e0b3459	Nesne kaldırma modelini yükle
+3bfcc653	Nesne kaldırma modelini yükle ({0})
+1a8cd0e5	LaMa (nesne kaldır)
+9e93d49e	Nesne, klibin üstünde kendi katmanına kopyalandı. Arka plana dokunmadan taşıyın, döndürün veya efekt uygulayın.
+b8bedcc4	Nesne
+75866120	Kendi katmanında nesne
+234ac92b	Nesne kaldırıldı. Maske klipten çıkarıldı; Geri Al (Ctrl+Z) özgün videoya döner.
+4607ea2d	Klibin tüm karelerinde maske alanını, nesnenin arkasında büyük olasılıkla bulunan arka planla doldurur
+e7b3665e	"{0}" maskesinin alanı, {1} karede, arkasında büyük olasılıkla bulunan arka planla doldurulsun mu?\n\nTahmini süre: {2}. İş bu bilgisayarda, kare kare çalışır ve bitene kadar düzenleyici meşgul kalır (iptal edebilirsiniz). Yeni video klibin videosunun yerini alır; Geri Al özgün videoya döner.
+e4d91bd9	Nesne görevinin ilerlemesi
+476bf1d4	Fotoğraf ve videolardan nesneleri kaldırır: maske alanını, arkasında büyük olasılıkla bulunan arka planla doldurur. Sabit 512 × 512 girdi, işlemcide çalışır.
+203efdb7	Nesne kaldırılıyor…
+5ae3c689	Nesneyi kaldır
+0ceb6e0b	Nesneyi kaldırmak için bu bilgisayarda çalışan LaMa modeli gerekir.
+7415e761	Nesneyi kaldır
+019d81f8	Nesneyi kaldır (Kompozisyon › Maskeler › Nesneyi kullan)
+bbc0b42e	Nesneyi kaldır (YZ)
+87cc83d0	Nesne kaldırma (arka planı doldurma)
+b98a7c72	Sonraki planın ilk karesine gider ve akıllı fırçayı açar; nesnenin olduğu yeri zaten işaretler
+20c1fd42	advimman/lama big-lama (ONNX dışa aktarımı Carve/LaMa-ONNX)

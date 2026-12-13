@@ -4426,3 +4426,33 @@ fd7dba4b	Isolasi objek
 7102531e	Hanya objek yang terlihat; sisa bingkai transparan (atau menampilkan trek di bawahnya).
 97c70cff	Menghilangkan warna hanya di luar masker
 94af77ff	Gunakan objek
+8ae9cf8d	Warna objek sudah seimbang: hanya masker warna yang dinyalakan.
+f35e2699	Masker tidak mencakup piksel mana pun dari klip.
+d6893034	Hanya menganalisis objek dan menerapkan koreksi warna padanya, dengan satu klik
+72ef13f3	Menganalisis warna objek…
+755e7d82	Batalkan tugas objek
+97916bb7	Lanjutkan di adegan berikutnya
+35304a96	Menyalin objek ke trek di atas, untuk memindahkan, memutar, atau memberinya efek tanpa menyentuh latar belakang
+6d123bb8	Warna objek dikoreksi. Atur nilainya di Warna › Penyesuaian warna, atau urungkan dengan Ctrl+Z.
+553f5320	Koreksi warna objek
+c6b9a7ae	Klip ini dibekukan, dibalik, atau memiliki rampa kecepatan. Gunakan penghapusan pada klip dengan kecepatan tetap.
+8e0b3459	Instal model penghapusan objek
+3bfcc653	Instal model penghapusan objek ({0})
+1a8cd0e5	LaMa (hapus objek)
+9e93d49e	Objek disalin ke lapisannya sendiri, di atas klip. Pindahkan, putar, atau beri efek tanpa menyentuh latar belakang.
+b8bedcc4	Objek
+75866120	Objek di lapisan sendiri
+234ac92b	Objek dihapus. Masker dilepas dari klip; Urungkan (Ctrl+Z) kembali ke video asli.
+4607ea2d	Mengisi area masker, di setiap bingkai klip, dengan latar belakang yang kemungkinan ada di belakang objek
+e7b3665e	Isi area masker "{0}" di {1} bingkai dengan latar belakang yang kemungkinan ada di belakangnya?\n\nPerkiraan waktu: {2}. Pekerjaan berjalan di komputer ini, bingkai demi bingkai, dan editor sibuk sampai selesai (Anda dapat membatalkan). Video baru menggantikan video klip; Urungkan kembali ke aslinya.
+e4d91bd9	Kemajuan tugas objek
+476bf1d4	Menghapus objek dari foto dan video: mengisi area masker dengan latar belakang yang kemungkinan ada di belakangnya. Masukan tetap 512 × 512, berjalan di prosesor.
+203efdb7	Menghapus objek…
+5ae3c689	Hapus objek
+0ceb6e0b	Menghapus objek memerlukan model LaMa, yang berjalan di komputer ini.
+7415e761	Hapus objek
+019d81f8	Hapus objek (Komposisi › Masker › Gunakan objek)
+bbc0b42e	Hapus objek (AI)
+87cc83d0	Penghapusan objek (pengisian latar belakang)
+b98a7c72	Pergi ke bingkai pertama adegan berikutnya dan menyalakan kuas cerdas, sudah menandai tempat objek berada
+20c1fd42	advimman/lama big-lama (ekspor ONNX Carve/LaMa-ONNX)
