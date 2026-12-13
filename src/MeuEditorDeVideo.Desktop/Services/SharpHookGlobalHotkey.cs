@@ -1,5 +1,6 @@
 ﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using Avalonia.Threading;
+using MeuEditorDeVideo.Presentation.Input;
 using Microsoft.Extensions.Logging;
 using SharpHook;
 using SharpHook.Data;
@@ -52,6 +53,8 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
     private readonly ILogger? _logger;
     private readonly object _gate = new();
     private readonly List<Entry> _entries = [];
+    private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
+    private MedModifiers _held;
     private SimpleGlobalHook? _hook;
     private bool _failed;
     private bool _disposed;
@@ -93,13 +96,28 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
         }
     }
 
-    public IDisposable Register(MedKey key, Action pressed)
+    public IDisposable Register(MedKey key, Action pressed) => RegisterCore(key, null, pressed);
+
+    public IDisposable Register(MedKey key, MedModifiers modifiers, Action pressed) => RegisterCore(key, modifiers, pressed);
+
+    /// <summary>Modificador do SharpHook para a tecla (nenhum se não é modificador); Windows/Meta conta como outra tecla.</summary>
+    public static MedModifiers ModifierOf(KeyCode code) => code switch
     {
+        KeyCode.VcLeftControl or KeyCode.VcRightControl => MedModifiers.Control,
+        KeyCode.VcLeftShift or KeyCode.VcRightShift => MedModifiers.Shift,
+        KeyCode.VcLeftAlt or KeyCode.VcRightAlt => MedModifiers.Alt,
+        _ => MedModifiers.None,
+    };
+
+    private IDisposable RegisterCore(MedKey key, MedModifiers? modifiers, Action pressed)
+    {
+        // Sem tecla: toque só nos modificadores; o código fica nulo e o detector faz o reconhecimento.
+        var tap = key == MedKey.None && modifiers is { } m && m != MedModifiers.None;
         var code = ToKeyCode(key);
-        var entry = new Entry(this, code, pressed);
+        var entry = new Entry(this, code, pressed, modifiers, tap ? new ModifierTapDetector(modifiers!.Value) : null);
         lock (_gate)
         {
-            if (_disposed || _failed || code is null) return entry;
+            if (_disposed || _failed || (code is null && !tap)) return entry;
             _entries.Add(entry);
             if (_hook is null)
             {
@@ -121,6 +139,7 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
         {
             hook = new SimpleGlobalHook();
             hook.KeyPressed += OnKeyPressed;
+            hook.KeyReleased += OnKeyReleased;
             var enabled = new TaskCompletionSource();
             hook.HookEnabled += (_, _) => enabled.TrySetResult();
             var run = hook.RunAsync(GlobalHookType.Keyboard);
@@ -144,9 +163,37 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
 
     private void OnKeyPressed(object? sender, KeyboardHookEventArgs e)
     {
+        var code = e.Data.KeyCode;
+        var modifier = ModifierOf(code);
         Entry[] hit;
-        lock (_gate) hit = _entries.Where(x => x.Code == e.Data.KeyCode).ToArray();
+        lock (_gate)
+        {
+            if (modifier != MedModifiers.None)
+            {
+                _held |= modifier;
+                foreach (var entry in _entries.Where(x => x.Tap is not null)) entry.Tap!.OnModifier(modifier, true, _clock.Elapsed);
+                return;
+            }
+            foreach (var entry in _entries.Where(x => x.Tap is not null)) entry.Tap!.OnOtherInput();
+            // Atalho com tecla: a tecla certa e, quando há modificadores pedidos, exatamente esses apertados.
+            hit = _entries.Where(x => x.Code == code && x.Tap is null && (x.Modifiers is null || x.Modifiers == _held)).ToArray();
+        }
         foreach (var entry in hit)
+            Dispatcher.UIThread.Post(entry.Pressed);
+    }
+
+    private void OnKeyReleased(object? sender, KeyboardHookEventArgs e)
+    {
+        var modifier = ModifierOf(e.Data.KeyCode);
+        if (modifier == MedModifiers.None) return;
+        var fired = new List<Entry>();
+        lock (_gate)
+        {
+            _held &= ~modifier;
+            foreach (var entry in _entries.Where(x => x.Tap is not null))
+                if (entry.Tap!.OnModifier(modifier, false, _clock.Elapsed)) fired.Add(entry);
+        }
+        foreach (var entry in fired)
             Dispatcher.UIThread.Post(entry.Pressed);
     }
 
@@ -168,6 +215,7 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
         try
         {
             hook.KeyPressed -= OnKeyPressed;
+            hook.KeyReleased -= OnKeyReleased;
             hook.Dispose();
         }
         catch (Exception ex)
@@ -190,9 +238,15 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
         StopHook(toStop);
     }
 
-    private sealed class Entry(SharpHookGlobalHotkey owner, KeyCode? code, Action pressed) : IDisposable
+    private sealed class Entry(SharpHookGlobalHotkey owner, KeyCode? code, Action pressed, MedModifiers? modifiers = null, ModifierTapDetector? tap = null) : IDisposable
     {
         private int _disposed;
+
+        /// <summary>Modificadores exigidos (nulo = ignora os modificadores).</summary>
+        public MedModifiers? Modifiers => modifiers;
+
+        /// <summary>Detector do toque só nos modificadores (nulo nos atalhos com tecla).</summary>
+        public ModifierTapDetector? Tap => tap;
 
         public KeyCode? Code => code;
 

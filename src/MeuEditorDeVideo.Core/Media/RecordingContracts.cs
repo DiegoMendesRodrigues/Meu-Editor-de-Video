@@ -54,6 +54,18 @@ public interface IScreenRecording : IAsyncDisposable
     /// <summary>Encerra a gravação e espera o arquivo ser finalizado. Retorna o caminho do arquivo.</summary>
     /// <exception cref="InvalidOperationException">A gravação falhou (mensagem para o usuário).</exception>
     Task<string> StopAsync();
+
+    /// <summary>
+    /// True quando esta gravação aceita o zoom do atalho (a tela é capturada pelo próprio programa): ao ligar, a tela
+    /// gravada é ampliada em 25 % e o cursor desenhado fica com o dobro do tamanho, seguindo o mouse.
+    /// </summary>
+    bool SupportsZoom => false;
+
+    /// <summary>True enquanto o zoom está ligado (ou ligando).</summary>
+    bool IsZoomOn => false;
+
+    /// <summary>Liga ou desliga o zoom, com transição suave; devolve o novo estado (sempre false se não há suporte).</summary>
+    bool ToggleZoom() => false;
 }
 
 /// <summary>Gravação local de tela, webcam e microfone (sem rede).</summary>

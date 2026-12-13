@@ -56,10 +56,14 @@ public sealed partial class ShortcutItemViewModel(ShortcutAction action, Setting
         }
     }
 
+    /// <summary>True no atalho global do zoom da gravação, que aceita só modificadores (ex.: Ctrl+Alt).</summary>
+    public bool AcceptsModifierOnly => Id == ShortcutCatalog.RecordingZoom;
+
     /// <summary>Define a combinação pressionada pelo usuário.</summary>
     public void Assign(KeyChord chord)
     {
         if (!IsEditable) return;
+        if (chord.IsModifierOnly && !AcceptsModifierOnly) return;
         var text = chord.ToString();
         Override = Action.Defaults.Length == 1 && Action.Defaults[0] == text ? null : text;
         owner.ShortcutsChanged();
@@ -489,10 +493,40 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private void Cancel() => CloseRequested?.Invoke(this, false);
 
-    /// <summary>Tecla capturada no campo de atalho; ignora modificadores sozinhos.</summary>
+    /// <summary>Tecla capturada no campo de atalho; ignora modificadores sozinhos (veja <see cref="ModifierOnlyCapture"/>).</summary>
     public static KeyChord? Capture(MedKey key, MedModifiers modifiers)
     {
         if (!KeyChord.IsAssignable(key)) return null;
         return new KeyChord(key, modifiers & (MedModifiers.Control | MedModifiers.Shift | MedModifiers.Alt));
+    }
+}
+
+/// <summary>
+/// Captura de uma combinação só de modificadores (ex.: Ctrl+Alt) no campo do atalho: vale quando o usuário aperta os
+/// modificadores, sem nenhuma outra tecla, e solta o primeiro.
+/// </summary>
+public sealed class ModifierOnlyCapture
+{
+    private MedModifiers _peak;
+    private bool _tainted;
+
+    public static bool IsModifierKey(MedKey key) => key is MedKey.LeftCtrl or MedKey.RightCtrl or MedKey.LeftShift or MedKey.RightShift
+        or MedKey.LeftAlt or MedKey.RightAlt;
+
+    public void KeyDown(MedKey key, MedModifiers modifiers)
+    {
+        var mask = modifiers & (MedModifiers.Control | MedModifiers.Shift | MedModifiers.Alt);
+        if (IsModifierKey(key)) _peak |= mask;
+        else _tainted = true;
+    }
+
+    /// <summary>Uma tecla foi solta; devolve a combinação quando era o primeiro modificador solto de um toque limpo.</summary>
+    public KeyChord? KeyUp(MedKey key)
+    {
+        if (!IsModifierKey(key)) return null;
+        var chord = !_tainted && _peak != MedModifiers.None ? new KeyChord(MedKey.None, _peak) : (KeyChord?)null;
+        _peak = MedModifiers.None;
+        _tainted = false;
+        return chord;
     }
 }

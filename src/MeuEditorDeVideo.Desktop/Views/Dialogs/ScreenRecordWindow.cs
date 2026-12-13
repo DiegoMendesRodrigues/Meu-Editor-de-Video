@@ -8,7 +8,9 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Desktop.Services;
+using MeuEditorDeVideo.Presentation.Input;
 using MeuEditorDeVideo.Presentation.Localization;
+using MeuEditorDeVideo.Presentation.Services;
 
 namespace MeuEditorDeVideo.Desktop.Views.Dialogs;
 
@@ -17,6 +19,8 @@ namespace MeuEditorDeVideo.Desktop.Views.Dialogs;
 /// Ao gravar, o programa é minimizado, uma contagem de 5 segundos aparece na tela escolhida e a gravação começa; a tecla
 /// F10 (atalho global quando <see cref="GlobalHotkeys.Current"/> tem uma implementação real, registrado só durante a
 /// gravação; senão, a tecla da própria janela) para e traz o programa de volta.
+/// Durante a gravação, o atalho do zoom (Ctrl+Alt por padrão, em Configurações › Atalhos) amplia a tela gravada em 25 % e
+/// dobra o cursor, seguindo o mouse; de novo volta ao normal. Um resumo das teclas aparece antes de gravar.
 /// Tudo vem de <see cref="IScreenRecorder"/> (Windows ou Linux X11); sem P/Invoke aqui.
 /// </summary>
 public sealed class ScreenRecordWindow : Window
@@ -42,14 +46,18 @@ public sealed class ScreenRecordWindow : Window
     private readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private IScreenRecording? _recording;
     private IDisposable? _hotkey;
+    private IDisposable? _zoomHotkey;
+    private readonly ShortcutService? _shortcuts;
+    private bool _zoomOn;
     private WindowState _ownerState = WindowState.Maximized;
     private readonly bool _screenAvailable;
 
-    public ScreenRecordWindow(IScreenRecorder recorder, string outputPath)
+    public ScreenRecordWindow(IScreenRecorder recorder, string outputPath, ShortcutService? shortcuts = null)
     {
         _recorder = recorder;
+        _shortcuts = shortcuts;
         _outputPath = outputPath;
-        DialogParts.Setup(this, "Gravar tela", 460);
+        DialogParts.Setup(this, "Gravar tela", 760);
 
         var unavailable = recorder.ScreenCaptureUnavailableReason;
         _screenAvailable = unavailable is null;
@@ -112,10 +120,12 @@ public sealed class ScreenRecordWindow : Window
         RefreshWindows();
 
         var hint = DialogParts.Label(this, GlobalHotkeys.Current.IsGlobal
-            ? "Ao clicar em Gravar, o programa é minimizado e a gravação começa depois de uma contagem de 5 segundos. Para parar a gravação, pressione F10."
+            ? "Ao clicar em Gravar, o programa é minimizado e a gravação começa depois de uma contagem de 5 segundos."
             : "Ao clicar em Gravar, o programa é minimizado e a gravação começa depois de uma contagem de 5 segundos. Para parar a gravação, abra o programa de novo (pela barra de tarefas ou pelo Dock) e clique em Parar.",
             6, 0);
         hint.FontWeight = FontWeight.SemiBold;
+
+        var shortcutsPanel = BuildShortcutsPanel();
 
         _record = DialogParts.Accent("Gravar", 110);
         _record.IsEnabled = false;
@@ -129,7 +139,14 @@ public sealed class ScreenRecordWindow : Window
         root.Children.Add(hint);
         root.Children.Add(_status);
         root.Children.Add(DialogParts.Buttons(_record, cancel));
-        Content = root;
+        // As teclas ficam numa coluna ao lado das opções: a janela não cresce na altura (telas baixas).
+        shortcutsPanel.Margin = new Thickness(0, 16, 16, 16);
+        shortcutsPanel.VerticalAlignment = VerticalAlignment.Top;
+        Grid.SetColumn(shortcutsPanel, 1);
+        var layout = new Grid { ColumnDefinitions = new ColumnDefinitions("*,260") };
+        layout.Children.Add(root);
+        layout.Children.Add(shortcutsPanel);
+        Content = layout;
 
         if (!_screenAvailable)
         {
@@ -144,7 +161,10 @@ public sealed class ScreenRecordWindow : Window
         _corner.SelectedIndex = 0;
         _timer.Tick += (_, _) =>
         {
-            if (_recording is { } r) _status.Text = Translator.F("● Gravando  {0}   (pressione F10 ou clique em Parar para terminar)", r.Elapsed.ToString(@"hh\:mm\:ss"));
+            if (_recording is { } r)
+                _status.Text = _zoomOn
+                    ? Translator.F("● Gravando  {0}  ·  zoom ligado   (pressione F10 ou clique em Parar para terminar)", r.Elapsed.ToString(@"hh\:mm\:ss"))
+                    : Translator.F("● Gravando  {0}   (pressione F10 ou clique em Parar para terminar)", r.Elapsed.ToString(@"hh\:mm\:ss"));
         };
         Opened += async (_, _) => await LoadDevicesAsync();
         // Sem atalho global, o F10 só vale com esta janela em primeiro plano.
@@ -168,6 +188,52 @@ public sealed class ScreenRecordWindow : Window
             _status.Text = "Pare a gravação antes de fechar.";
         };
     }
+
+    /// <summary>Teclas da gravação (parar e zoom), com as combinações em vigor, para o usuário ver antes de gravar.</summary>
+    private Border BuildShortcutsPanel()
+    {
+        var lines = RecordingShortcutsSummary.Build(_shortcuts, GlobalHotkeys.Current.IsGlobal, zoomSupported: OperatingSystem.IsWindows());
+        var panel = new StackPanel { Spacing = 8 };
+        var title = new TextBlock { Text = "Teclas de atalho da gravação", FontWeight = FontWeight.SemiBold };
+        panel.Children.Add(title);
+        foreach (var line in lines)
+        {
+            var row = new StackPanel { Spacing = 0 };
+            var head = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            head.Children.Add(new TextBlock { Text = line.Name });
+            var keys = new TextBlock { Text = line.Keys, FontWeight = FontWeight.Bold };
+            keys[!TextBlock.ForegroundProperty] = this.GetResourceObservable("Med.Accent").ToBinding();
+            head.Children.Add(keys);
+            row.Children.Add(head);
+            // A nota da tecla de parar (vale minimizado) só aparece quando há algo fora do esperado; o leitor de tela lê sempre.
+            if (line.Note.Length > 0 && (line.ActionId != ShortcutCatalog.StopRecording || !GlobalHotkeys.Current.IsGlobal))
+            {
+                var note = new TextBlock { Text = line.Note, TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+                note[!TextBlock.ForegroundProperty] = this.GetResourceObservable("Med.TextMuted").ToBinding();
+                row.Children.Add(note);
+            }
+            AutomationProperties.SetName(row, line.Sentence);
+            AutomationProperties.SetName(keys, line.Keys);
+            panel.Children.Add(row);
+        }
+        var border = new Border { Padding = new Thickness(10, 8), CornerRadius = new CornerRadius(6), BorderThickness = new Thickness(1), Child = panel };
+        border[!Border.BorderBrushProperty] = this.GetResourceObservable("Med.Border").ToBinding();
+        AutomationProperties.SetName(border, "Teclas de atalho da gravação");
+        AutomationProperties.SetName(title, "Teclas de atalho da gravação");
+        return border;
+    }
+
+    /// <summary>Liga ou desliga o zoom da gravação em andamento (atalho global ou chamada direta); falso se não há zoom disponível.</summary>
+    public bool ToggleZoom()
+    {
+        if (_recording is not { SupportsZoom: true } recording) return false;
+        _zoomOn = recording.ToggleZoom();
+        Title = Translator.T(_zoomOn ? "Gravar tela — zoom ligado" : "Gravar tela");
+        return true;
+    }
+
+    /// <summary>Zoom ligado agora.</summary>
+    public bool IsZoomOn => _zoomOn;
 
     /// <summary>Arquivo gravado (nulo se nada foi gravado).</summary>
     public string? RecordedPath { get; private set; }
@@ -396,6 +462,7 @@ public sealed class ScreenRecordWindow : Window
             {
                 if (_recording is not null && _record.IsEnabled) _ = ToggleAsync();
             }));
+            RegisterZoomKey();
             return true;
         }
         catch (InvalidOperationException ex)
@@ -405,10 +472,30 @@ public sealed class ScreenRecordWindow : Window
         }
     }
 
+    /// <summary>Registra o atalho do zoom; se a combinação não puder ser registrada a gravação segue sem zoom.</summary>
+    private void RegisterZoomKey()
+    {
+        if (_zoomHotkey is not null || !OperatingSystem.IsWindows()) return;
+        var chords = _shortcuts?.ChordsFor(ShortcutCatalog.RecordingZoom)
+                     ?? ShortcutService.Resolve(new Dictionary<string, string>())[ShortcutCatalog.RecordingZoom];
+        if (chords.Count == 0) return;
+        try
+        {
+            _zoomHotkey = GlobalHotkeys.Current.Register(chords[0].Key, chords[0].Modifiers, () => Dispatcher.UIThread.Post(() => ToggleZoom()));
+        }
+        catch (InvalidOperationException)
+        {
+            _zoomHotkey = null;
+        }
+    }
+
     private void UnregisterStopKey()
     {
         _hotkey?.Dispose();
         _hotkey = null;
+        _zoomHotkey?.Dispose();
+        _zoomHotkey = null;
+        _zoomOn = false;
     }
 
     /// <summary>Mostra a lista de janelas só no modo "Apenas uma janela", com as janelas abertas na tela escolhida.</summary>

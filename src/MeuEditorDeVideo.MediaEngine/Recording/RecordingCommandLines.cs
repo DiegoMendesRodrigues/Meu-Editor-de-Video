@@ -105,10 +105,29 @@ public static partial class RecordingCommandLines
             else
                 screen.AddRange(["-i", "desktop"]);
         }
-        List<string>? cam = o.Webcam is { } webcam ? ["-thread_queue_size", "1024", "-f", "dshow", "-rtbufsize", "256M", "-i", "video=" + webcam] : null;
-        List<string>? mic = o.Microphone is { } microphone ? ["-thread_queue_size", "1024", "-f", "dshow", "-i", "audio=" + microphone] : null;
-        return Compose(o, screenWidth, screen, cam, mic);
+        return Compose(o, screenWidth, screen, WindowsCamera(o), WindowsMicrophone(o));
     }
+
+    /// <summary>
+    /// Windows com a tela capturada pelo programa (zoom do atalho): os quadros BGRA de <paramref name="width"/> × <paramref name="height"/>
+    /// chegam pelo canal <paramref name="pipePath"/>, com o relógio da máquina como horário; webcam e microfone como antes.
+    /// </summary>
+    public static IReadOnlyList<string> BuildWindowsFeed(ScreenRecordingOptions o, int width, int height, string pipePath)
+    {
+        var inv = CultureInfo.InvariantCulture;
+        List<string> screen =
+        [
+            "-thread_queue_size", "64", "-f", "rawvideo", "-pixel_format", "bgra", "-video_size", $"{width.ToString(inv)}x{height.ToString(inv)}",
+            "-framerate", Fps(o), "-use_wallclock_as_timestamps", "1", "-i", pipePath,
+        ];
+        return Compose(o, width, screen, WindowsCamera(o), WindowsMicrophone(o));
+    }
+
+    private static List<string>? WindowsCamera(ScreenRecordingOptions o) =>
+        o.Webcam is { } webcam ? ["-thread_queue_size", "1024", "-f", "dshow", "-rtbufsize", "256M", "-i", "video=" + webcam] : null;
+
+    private static List<string>? WindowsMicrophone(ScreenRecordingOptions o) =>
+        o.Microphone is { } microphone ? ["-thread_queue_size", "1024", "-f", "dshow", "-i", "audio=" + microphone] : null;
 
     /// <summary>
     /// Linux (X11): x11grab na área <paramref name="capture"/> (obrigatória com a tela), v4l2 para a webcam e PulseAudio
