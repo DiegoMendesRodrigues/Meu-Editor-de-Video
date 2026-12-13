@@ -55,7 +55,7 @@
             <StackPanel>
                 <TextBlock Text="{Binding KindLabel}" FontWeight="SemiBold" Foreground="{DynamicResource Med.Text}" Margin="0,6,0,0" />
 
-                <TextBlock Text="Conteúdo" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Conteúdo" Classes="ins-section" /></Border>
                 <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap"
                          MinHeight="64" MaxHeight="220"
                          AutomationProperties.Name="Conteúdo do texto" ToolTip.Tip="Enter quebra a linha" />
@@ -63,7 +63,7 @@
                            IsVisible="{Binding IsCredits}"
                            Text="Os créditos rolam de baixo para cima durante todo o clipe: alongue o clipe para rolar mais devagar." />
 
-                <TextBlock Text="Fonte" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Fonte" Classes="ins-section" /></Border>
                 <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
                     <ComboBox ItemsSource="{Binding Fonts}" SelectedItem="{Binding FontFamily}" IsTextSearchEnabled="True" HorizontalAlignment="Stretch"
                               AutomationProperties.Name="Fonte" ToolTip.Tip="Fonte do texto (do sistema ou adicionadas ao aplicativo)">
@@ -96,23 +96,23 @@
                 <ItemsControl ItemsSource="{Binding Values}" />
                 <ContentControl Content="{Binding TextColor}" Focusable="False" />
 
-                <TextBlock Text="Contorno" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Contorno" Classes="ins-section" /></Border>
                 <ItemsControl ItemsSource="{Binding Outline}" />
                 <ContentControl Content="{Binding OutlineColor}" Focusable="False" />
 
-                <TextBlock Text="Sombra" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Sombra" Classes="ins-section" /></Border>
                 <CheckBox IsChecked="{Binding Shadow}" Content="Sombra projetada" Margin="0,0,0,6" AutomationProperties.Name="Sombra projetada" />
                 <StackPanel IsVisible="{Binding Shadow}">
                     <ItemsControl ItemsSource="{Binding ShadowValues}" />
                     <ContentControl Content="{Binding ShadowColor}" Focusable="False" />
                 </StackPanel>
 
-                <TextBlock Text="Caixa de fundo" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Caixa de fundo" Classes="ins-section" /></Border>
                 <ContentControl Content="{Binding BackgroundColor}" Focusable="False" />
                 <ContentControl Content="{Binding AccentColor}" Focusable="False" />
                 <ItemsControl ItemsSource="{Binding BoxValues}" />
 
-                <TextBlock Text="Posição" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Posição" Classes="ins-section" /></Border>
                 <Grid ColumnDefinitions="104,*" Margin="0,0,0,6">
                     <TextBlock Text="Ponto de apoio" Classes="ins-label" />
                     <ComboBox Grid.Column="1" ItemsSource="{Binding Anchors}" SelectedItem="{Binding Anchor}" HorizontalAlignment="Stretch"
@@ -122,7 +122,7 @@
                 <TextBlock Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,6"
                            Text="Posição, escala, rotação, opacidade e keyframes ficam na aba Vídeo." />
 
-                <TextBlock Text="Animação" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Animação" Classes="ins-section" /></Border>
                 <Grid ColumnDefinitions="104,*" RowDefinitions="Auto,Auto" Margin="0,0,0,6">
                     <TextBlock Text="Entrada" Classes="ins-label" />
                     <ComboBox Grid.Column="1" ItemsSource="{Binding Animations}" SelectedItem="{Binding AnimationIn}" HorizontalAlignment="Stretch"

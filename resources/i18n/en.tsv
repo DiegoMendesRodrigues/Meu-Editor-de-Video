@@ -3902,3 +3902,65 @@ b413797f	Dark (brighten shadows)
 8fd9405f	Improves night videos: in dark scenes it brightens and restores shadow detail; in well-lit scenes it reduces noise and tames very bright areas.
 06c726bf	Protect highlights
 3e659bfe	Scene type
+ae45077b	APISR 4× (anime and animation)
+a96d343b	Upscales 4× with the full Real-ESRGAN network (RRDBNet): the most faithful for real photos and videos, but the slowest and heaviest.
+7177daa3	Upscales 4× with APISR, made for anime, cartoons and images with clean lines; on real video it tends to look painted.
+a67e75ea	Upscales videos 4× with the compact Real-ESRGAN network: the fastest of the three, good for ordinary, compressed or low-resolution videos.
+9b26213a	Upscale video 4×: anime, cartoons and graphics
+8a6dbd98	Upscale video 4×: top quality on real footage, for a dedicated graphics card
+0c9559ed	Upscale video 4×: fast, for ordinary videos and computers without a dedicated graphics card
+c189914a	Video upscaling (super-resolution)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (ONNX export: Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN full 4× (RRDBNet)
+9d4776ca	Real-ESRGAN fast 4× (general)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX export: SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (ONNX export: FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (upscaled {0}x{1}).mp4
+6af1555a	 (recommended)
+727376eb	 Estimated time on this computer for the selected section: {0}.
+163f0a99	 {0}For anime or cartoon video, prefer APISR. Processing runs on this computer and may take a while; you can cancel at any time.
+d33ff793	 · not installed
+b4e5934c	The AI will use the graphics card.
+b07d866d	The AI will use the processor (the graphics card is turned off in settings or unavailable).
+309abe25	The best fidelity on real photos and videos, but the slowest and heaviest. Recommended for a dedicated graphics card.
+56e3ca63	APISR (anime and animation)
+62d0762b	Upscales 4× and shrinks to 4K size when it goes beyond; turned off, the result is always 4× larger.
+3c2f871a	Upscaling the video…
+c8e070d4	Upscale video
+49d47d04	Upscale video (4×)
+43c978f0	Upscale video (AI)
+9e742826	Upscale video with AI
+89590c65	Upscale {0}×{1} to {2}×{3} with {4}?\n\n
+57cdceed	Upscale {0}×{1} to {2}×{3} with {4}?\n\n{5}The work runs on this computer, frame by frame, and the editor stays busy until it finishes (you can cancel).
+e1d3504e	For anime or cartoon video, prefer APISR. Processing runs on this computer and may take a while; you can cancel at any time.
+5e358f1a	Made for anime, cartoons and clean-line graphics. On real video it tends to look painted.
+35bc248b	Recommended: {0}. 
+1e16b6ff	Limit to 4K (3840 × 2160)
+b72c58cc	Upscaling model
+a72d42a0	The fastest. Good for ordinary, compressed or low-resolution videos, and for computers without a dedicated graphics card.
+e0f4ee2e	The work runs on this computer, frame by frame, and the editor stays busy until it finishes (you can cancel).
+99a38d04	The video was generated, but could not be imported.
+6d1c0951	Real-ESRGAN full
+7ad28e99	Real-ESRGAN fast
+7a3071f7	Your computer: {0}; {1} GB of memory. {2}
+c1b05e10	Estimated time: {0}. 
+f6afb1e3	Video upscaled to {0}×{1}.
+47fc0783	about {0} h
+f744f3cc	about {0} min
+3a86413e	about {0} s
+bac3beb0	no graphics card detected
+9a908266	{0} (integrated)
+7f4d401a	{0} ({1} GB of video memory)
+e3414a02	 This model is not installed yet: install it right here, with the button below.
+45eee0cd	Downloads the model from a fixed official source and verifies the SHA-256 signature; none of your data is sent.
+cb5576f9	Download and install "{0}"?\n\n
+74f9f2cf	Download and install "{0}"?\n\nWill download {1} from huggingface.co, from a fixed address with the SHA-256 signature verified. None of your data is sent: the video stays only on this computer.
+4d27c2c9	Installing the model…
+308f82a3	Install this model ({0})
+6010f011	Install the upscaling model
+4f800241	Model installed: {0}.
+5db043b5	Will download {0} from huggingface.co, from a fixed address with the SHA-256 signature verified. 
+29f88a45	None of your data is sent: the video stays only on this computer.
+0f43ce76	Please wait until it finishes. You can cancel at any time.
+df87f243	Please wait
+840f184b	Processing

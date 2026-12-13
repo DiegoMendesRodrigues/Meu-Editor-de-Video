@@ -142,6 +142,7 @@ public sealed partial class ModelManagerViewModel : ObservableObject, IDisposabl
         ModelCapability.ImageEnhancement => "Melhoria de imagem",
         ModelCapability.FaceLandmarks => "Pontos do rosto (retoque de beleza e maquiagem)",
         ModelCapability.HelpAssistant => "Modelo de linguagem (assistente virtual)",
+        ModelCapability.VideoUpscaling => "Ampliação de vídeo (super-resolução)",
         _ => c.ToString(),
     };
 

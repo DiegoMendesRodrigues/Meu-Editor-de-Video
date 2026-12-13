@@ -4223,3 +4223,65 @@ b413797f	Mørk (lysn skygger)
 8fd9405f	Forbedrer natvideoer: i mørke scener lysner og gendanner den detaljer i skyggerne; i veloplyste scener reducerer den støj og dæmper meget lyse områder.
 06c726bf	Beskyt højlys
 3e659bfe	Scenetype
+ae45077b	APISR 4× (anime og animation)
+a96d343b	Opskalerer 4× med det fulde Real-ESRGAN-netværk (RRDBNet): det mest trofaste til rigtige fotos og videoer, men det langsomste og tungeste.
+7177daa3	Opskalerer 4× med APISR, lavet til anime, tegnefilm og billeder med rene streger; på rigtig video ser det ofte malet ud.
+a67e75ea	Opskalerer videoer 4× med det kompakte Real-ESRGAN-netværk: det hurtigste af de tre, godt til almindelige, komprimerede eller lavopløselige videoer.
+9b26213a	Opskalér video 4×: anime, tegnefilm og grafik
+8a6dbd98	Opskalér video 4×: højeste kvalitet på rigtige optagelser, til et dedikeret grafikkort
+0c9559ed	Opskalér video 4×: hurtigt, til almindelige videoer og computere uden dedikeret grafikkort
+c189914a	Videoopskalering (superopløsning)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (ONNX-eksport Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN fuld 4× (RRDBNet)
+9d4776ca	Real-ESRGAN hurtig 4× (generel)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX-eksport SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (ONNX-eksport FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (opskaleret {0}x{1}).mp4
+6af1555a	 (anbefalet)
+727376eb	 Anslået tid på denne computer for det valgte afsnit: {0}.
+163f0a99	 {0}Til anime- eller tegnefilmsvideo bør du vælge APISR. Behandlingen kører på denne computer og kan tage tid; du kan annullere når som helst.
+d33ff793	 · ikke installeret
+b4e5934c	AI'en bruger grafikkortet.
+b07d866d	AI'en bruger processoren (grafikkortet er slået fra i indstillingerne eller utilgængeligt).
+309abe25	Den bedste troværdighed på rigtige fotos og videoer, men den langsomste og tungeste. Anbefalet til et dedikeret grafikkort.
+56e3ca63	APISR (anime og animation)
+62d0762b	Opskalerer 4× og formindsker til 4K-størrelse, når den overskrides; slået fra er resultatet altid 4× større.
+3c2f871a	Opskalerer videoen…
+c8e070d4	Opskalér video
+49d47d04	Opskalér video (4×)
+43c978f0	Opskalér video (AI)
+9e742826	Opskalér video med AI
+89590c65	Opskalér {0}×{1} til {2}×{3} med {4}?\n\n
+57cdceed	Opskalér {0}×{1} til {2}×{3} med {4}?\n\n{5}Arbejdet kører på denne computer, billede for billede, og editoren er optaget, til det er færdigt (du kan annullere).
+e1d3504e	Til anime- eller tegnefilmsvideo bør du vælge APISR. Behandlingen kører på denne computer og kan tage tid; du kan annullere når som helst.
+5e358f1a	Lavet til anime, tegnefilm og grafik med rene streger. På rigtig video ser det ofte malet ud.
+35bc248b	Anbefalet: {0}. 
+1e16b6ff	Begræns til 4K (3840 × 2160)
+b72c58cc	Opskaleringsmodel
+a72d42a0	Den hurtigste. God til almindelige, komprimerede eller lavopløselige videoer og til computere uden dedikeret grafikkort.
+e0f4ee2e	Arbejdet kører på denne computer, billede for billede, og editoren er optaget, til det er færdigt (du kan annullere).
+99a38d04	Videoen blev genereret, men kunne ikke importeres.
+6d1c0951	Real-ESRGAN fuld
+7ad28e99	Real-ESRGAN hurtig
+7a3071f7	Din computer: {0}; {1} GB hukommelse. {2}
+c1b05e10	Anslået tid: {0}. 
+f6afb1e3	Video opskaleret til {0}×{1}.
+47fc0783	ca. {0} t
+f744f3cc	ca. {0} min
+3a86413e	ca. {0} sek
+bac3beb0	intet grafikkort fundet
+9a908266	{0} (integreret)
+7f4d401a	{0} ({1} GB videohukommelse)
+e3414a02	 Denne model er endnu ikke installeret: installér den lige her med knappen nedenfor.
+45eee0cd	Henter modellen fra en fast officiel kilde og kontrollerer SHA-256-signaturen; ingen af dine data sendes.
+cb5576f9	Download og installér "{0}"?\n\n
+74f9f2cf	Download og installér "{0}"?\n\n{1} hentes fra huggingface.co, fra en fast adresse og med kontrolleret SHA-256-signatur. Ingen af dine data sendes: videoen bliver kun på denne computer.
+4d27c2c9	Installerer modellen…
+308f82a3	Installér denne model ({0})
+6010f011	Installér opskaleringsmodellen
+4f800241	Model installeret: {0}.
+5db043b5	{0} hentes fra huggingface.co, fra en fast adresse og med kontrolleret SHA-256-signatur. 
+29f88a45	Ingen af dine data sendes: videoen bliver kun på denne computer.
+0f43ce76	Vent, til det er færdigt. Du kan annullere når som helst.
+df87f243	Vent
+840f184b	Behandler

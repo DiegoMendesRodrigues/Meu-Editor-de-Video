@@ -4223,3 +4223,65 @@ b413797f	Gelap (cerahkan bayangan)
 8fd9405f	Meningkatkan video malam: pada adegan gelap, mencerahkan dan memulihkan detail bayangan; pada adegan terang, mengurangi noise dan mengendalikan area yang sangat terang.
 06c726bf	Lindungi sorotan
 3e659bfe	Jenis adegan
+ae45077b	APISR 4× (anime dan animasi)
+a96d343b	Memperbesar 4× dengan jaringan Real-ESRGAN lengkap (RRDBNet): paling setia untuk foto dan video nyata, tetapi paling lambat dan berat.
+7177daa3	Memperbesar 4× dengan APISR, dibuat untuk anime, kartun, dan gambar bergaris bersih; pada video nyata cenderung tampak seperti lukisan.
+a67e75ea	Memperbesar video 4× dengan jaringan Real-ESRGAN ringkas: tercepat dari ketiganya, cocok untuk video biasa, terkompresi, atau beresolusi rendah.
+9b26213a	Perbesar video 4×: anime, kartun, dan grafis
+8a6dbd98	Perbesar video 4×: kualitas terbaik pada gambar nyata, untuk kartu grafis khusus
+0c9559ed	Perbesar video 4×: cepat, untuk video biasa dan komputer tanpa kartu grafis khusus
+c189914a	Pembesaran video (super-resolusi)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (ekspor ONNX Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN lengkap 4× (RRDBNet)
+9d4776ca	Real-ESRGAN cepat 4× (umum)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ekspor ONNX SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (ekspor ONNX FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (diperbesar {0}x{1}).mp4
+6af1555a	 (disarankan)
+727376eb	 Perkiraan waktu di komputer ini untuk bagian yang dipilih: {0}.
+163f0a99	 {0}Untuk video anime atau kartun, pilih APISR. Pemrosesan berjalan di komputer ini dan bisa memakan waktu; Anda dapat membatalkan kapan saja.
+d33ff793	 · belum terpasang
+b4e5934c	AI akan menggunakan kartu grafis.
+b07d866d	AI akan menggunakan prosesor (kartu grafis dimatikan di pengaturan atau tidak tersedia).
+309abe25	Kesetiaan terbaik pada foto dan video nyata, tetapi paling lambat dan berat. Disarankan untuk kartu grafis khusus.
+56e3ca63	APISR (anime dan animasi)
+62d0762b	Memperbesar 4× dan memperkecil ke ukuran 4K jika terlampaui; jika dimatikan, hasilnya selalu 4× lebih besar.
+3c2f871a	Memperbesar video…
+c8e070d4	Perbesar video
+49d47d04	Perbesar video (4×)
+43c978f0	Perbesar video (AI)
+9e742826	Perbesar video dengan AI
+89590c65	Perbesar {0}×{1} menjadi {2}×{3} dengan {4}?\n\n
+57cdceed	Perbesar {0}×{1} menjadi {2}×{3} dengan {4}?\n\n{5}Pekerjaan berjalan di komputer ini, bingkai demi bingkai, dan editor tetap sibuk sampai selesai (Anda dapat membatalkan).
+e1d3504e	Untuk video anime atau kartun, pilih APISR. Pemrosesan berjalan di komputer ini dan bisa memakan waktu; Anda dapat membatalkan kapan saja.
+5e358f1a	Dibuat untuk anime, kartun, dan grafis bergaris bersih. Pada video nyata cenderung tampak seperti lukisan.
+35bc248b	Disarankan: {0}. 
+1e16b6ff	Batasi ke 4K (3840 × 2160)
+b72c58cc	Model pembesaran
+a72d42a0	Tercepat. Cocok untuk video biasa, terkompresi, atau beresolusi rendah, dan untuk komputer tanpa kartu grafis khusus.
+e0f4ee2e	Pekerjaan berjalan di komputer ini, bingkai demi bingkai, dan editor tetap sibuk sampai selesai (Anda dapat membatalkan).
+99a38d04	Video berhasil dibuat, tetapi tidak dapat diimpor.
+6d1c0951	Real-ESRGAN lengkap
+7ad28e99	Real-ESRGAN cepat
+7a3071f7	Komputer Anda: {0}; memori {1} GB. {2}
+c1b05e10	Perkiraan waktu: {0}. 
+f6afb1e3	Video diperbesar menjadi {0}×{1}.
+47fc0783	sekitar {0} jam
+f744f3cc	sekitar {0} menit
+3a86413e	sekitar {0} detik
+bac3beb0	tidak ada kartu grafis terdeteksi
+9a908266	{0} (terintegrasi)
+7f4d401a	{0} (memori video {1} GB)
+e3414a02	 Model ini belum terpasang: pasang langsung di sini, dengan tombol di bawah.
+45eee0cd	Mengunduh model dari sumber resmi yang tetap dan memeriksa tanda tangan SHA-256; tidak ada data Anda yang dikirim.
+cb5576f9	Unduh dan pasang "{0}"?\n\n
+74f9f2cf	Unduh dan pasang "{0}"?\n\n{1} akan diunduh dari huggingface.co, dari alamat tetap dan dengan tanda tangan SHA-256 yang diperiksa. Tidak ada data Anda yang dikirim: video tetap hanya di komputer ini.
+4d27c2c9	Memasang model…
+308f82a3	Pasang model ini ({0})
+6010f011	Pasang model pembesaran
+4f800241	Model terpasang: {0}.
+5db043b5	{0} akan diunduh dari huggingface.co, dari alamat tetap dan dengan tanda tangan SHA-256 yang diperiksa. 
+29f88a45	Tidak ada data Anda yang dikirim: video tetap hanya di komputer ini.
+0f43ce76	Harap tunggu hingga selesai. Anda dapat membatalkan kapan saja.
+df87f243	Harap tunggu
+840f184b	Memproses

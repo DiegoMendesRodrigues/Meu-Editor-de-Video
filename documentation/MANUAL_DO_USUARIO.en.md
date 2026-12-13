@@ -508,6 +508,9 @@ Each feature uses an AI model. The **Remove background** model comes with the pr
 | Remove parts without speech | Silero VAD 5 | Yes, about 2.3 MB | CPU only |
 | Detect scenes | TransNetV2 | Yes, about 31 MB | CPU or GPU |
 | Enhance image | Swin2SR lightweight 2× | Yes, about 8 MB | CPU or GPU |
+| Upscale video 4× (fast) | Real-ESRGAN general | Yes, about 2 MB | CPU or GPU |
+| Upscale video 4× (full) | Real-ESRGAN RRDBNet | Yes, about 64 MB | CPU or GPU (dedicated card) |
+| Upscale video 4× (anime) | APISR | Yes, about 6 MB | CPU or GPU |
 | Retouch (beauty and makeup) and blur faces | Face Mesh V2 | Yes, about 5 MB | CPU only |
 | Virtual assistant (natural-language answers) | Phi-4-mini-instruct | Yes, about 3.2 GB | CPU or GPU |
 
@@ -567,6 +570,8 @@ Searches for scene changes in the video and creates a marker on each one.
 ### Enhance image
 
 Enlarges a photo 2× by reconstructing details. Select the image, go to the **AI** tab and click **Enhance image with AI**. The clip starts using the new image. To return to the original, use **Undo**.
+
+Enlarges the video clip's section 4× by reconstructing details, and generates a new video (with the original audio) that the clip then uses; to return to the original, use **Undo**. Select the clip, go to the **AI** tab, **Upscale video (4×)** section, choose the model and click **Upscale video**. The application evaluates your computer (graphics card, memory) and suggests the most suitable model, with a time estimate: **Real-ESRGAN fast** is for ordinary videos and computers without a dedicated card; **Real-ESRGAN full** gives the best fidelity on real videos but needs a dedicated graphics card; **APISR** is for anime and cartoons. The **Limit to 4K** option reduces the result to 3840 × 2160 when 4× would exceed it. The work runs on this computer, frame by frame, and can be cancelled.
 
 ### Virtual assistant
 

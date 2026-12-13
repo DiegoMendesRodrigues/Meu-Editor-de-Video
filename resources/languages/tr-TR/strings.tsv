@@ -4223,3 +4223,65 @@ b413797f	Karanlık (gölgeleri aç)
 8fd9405f	Gece videolarını iyileştirir: karanlık sahnelerde gölge ayrıntılarını açar ve geri kazandırır; iyi aydınlatılmış sahnelerde gürültüyü azaltır ve çok parlak alanları dengeler.
 06c726bf	Açık tonları koru
 3e659bfe	Sahne türü
+ae45077b	APISR 4× (anime ve animasyon)
+a96d343b	Tam Real-ESRGAN ağıyla (RRDBNet) 4× büyütür: gerçek fotoğraf ve videolarda en sadık sonuç, ama en yavaş ve en ağırı.
+7177daa3	Anime, çizgi film ve net çizgili görüntüler için üretilmiş APISR ile 4× büyütür; gerçek videoda boyanmış gibi bir görünüm verme eğilimindedir.
+a67e75ea	Kompakt Real-ESRGAN ağıyla videoları 4× büyütür: üçünün en hızlısı, sıradan, sıkıştırılmış veya düşük çözünürlüklü videolar için uygundur.
+9b26213a	Videoyu 4× büyüt: anime, çizgi film ve grafikler
+8a6dbd98	Videoyu 4× büyüt: gerçek görüntülerde en yüksek kalite, ayrı ekran kartı için
+0c9559ed	Videoyu 4× büyüt: hızlı, sıradan videolar ve ayrı ekran kartı olmayan bilgisayarlar için
+c189914a	Video büyütme (süper çözünürlük)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (ONNX dışa aktarımı Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN tam 4× (RRDBNet)
+9d4776ca	Real-ESRGAN hızlı 4× (genel)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX dışa aktarımı SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (ONNX dışa aktarımı FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (büyütülmüş {0}x{1}).mp4
+6af1555a	 (önerilen)
+727376eb	 Bu bilgisayarda seçili bölüm için tahmini süre: {0}.
+163f0a99	 {0}Anime veya çizgi film videoları için APISR'yi tercih edin. İşlem bu bilgisayarda yapılır ve uzun sürebilir; istediğiniz zaman iptal edebilirsiniz.
+d33ff793	 · yüklü değil
+b4e5934c	Yapay zeka ekran kartını kullanacak.
+b07d866d	Yapay zeka işlemciyi kullanacak (ekran kartı ayarlarda kapalı veya kullanılamıyor).
+309abe25	Gerçek fotoğraf ve videolarda en iyi sadakat, ama en yavaş ve en ağır olanı. Ayrı ekran kartı için önerilir.
+56e3ca63	APISR (anime ve animasyon)
+62d0762b	4× büyütür ve 4K boyutu aşılırsa küçültür; kapalıyken sonuç her zaman 4× büyüktür.
+3c2f871a	Video büyütülüyor…
+c8e070d4	Videoyu büyüt
+49d47d04	Videoyu büyüt (4×)
+43c978f0	Videoyu büyüt (YZ)
+9e742826	Videoyu yapay zekayla büyüt
+89590c65	{0}×{1}, {4} ile {2}×{3} boyutuna büyütülsün mü?\n\n
+57cdceed	{0}×{1}, {4} ile {2}×{3} boyutuna büyütülsün mü?\n\n{5}İş bu bilgisayarda, kare kare yapılır ve bitene kadar düzenleyici meşgul kalır (iptal edebilirsiniz).
+e1d3504e	Anime veya çizgi film videoları için APISR'yi tercih edin. İşlem bu bilgisayarda yapılır ve uzun sürebilir; istediğiniz zaman iptal edebilirsiniz.
+5e358f1a	Anime, çizgi film ve net çizgili grafikler için yapılmıştır. Gerçek videoda boyanmış gibi bir görünüm verme eğilimindedir.
+35bc248b	Önerilen: {0}. 
+1e16b6ff	4K ile sınırla (3840 × 2160)
+b72c58cc	Büyütme modeli
+a72d42a0	En hızlısı. Sıradan, sıkıştırılmış veya düşük çözünürlüklü videolar ve ayrı ekran kartı olmayan bilgisayarlar için uygundur.
+e0f4ee2e	İş bu bilgisayarda, kare kare yapılır ve bitene kadar düzenleyici meşgul kalır (iptal edebilirsiniz).
+99a38d04	Video oluşturuldu ama içe aktarılamadı.
+6d1c0951	Real-ESRGAN tam
+7ad28e99	Real-ESRGAN hızlı
+7a3071f7	Bilgisayarınız: {0}; {1} GB bellek. {2}
+c1b05e10	Tahmini süre: {0}. 
+f6afb1e3	Video {0}×{1} boyutuna büyütüldü.
+47fc0783	yaklaşık {0} sa
+f744f3cc	yaklaşık {0} dk
+3a86413e	yaklaşık {0} sn
+bac3beb0	ekran kartı algılanmadı
+9a908266	{0} (tümleşik)
+7f4d401a	{0} ({1} GB video belleği)
+e3414a02	 Bu model henüz yüklü değil: aşağıdaki düğmeyle burada yükleyin.
+45eee0cd	Modeli sabit bir resmî kaynaktan indirir ve SHA-256 imzasını doğrular; hiçbir verileriniz gönderilmez.
+cb5576f9	"{0}" indirilip yüklensin mi?\n\n
+74f9f2cf	"{0}" indirilip yüklensin mi?\n\nhuggingface.co'dan, sabit bir adresten ve doğrulanmış SHA-256 imzasıyla {1} indirilecek. Hiçbir verileriniz gönderilmez: video yalnızca bu bilgisayarda kalır.
+4d27c2c9	Model yükleniyor…
+308f82a3	Bu modeli yükle ({0})
+6010f011	Büyütme modelini yükle
+4f800241	Model yüklendi: {0}.
+5db043b5	huggingface.co'dan, sabit bir adresten ve doğrulanmış SHA-256 imzasıyla {0} indirilecek. 
+29f88a45	Hiçbir verileriniz gönderilmez: video yalnızca bu bilgisayarda kalır.
+0f43ce76	Bitene kadar bekleyin. İstediğiniz zaman iptal edebilirsiniz.
+df87f243	Lütfen bekleyin
+840f184b	İşleniyor

@@ -3903,3 +3903,65 @@ b413797f	Sombre (éclaircir les ombres)
 8fd9405f	Améliore les vidéos de nuit : dans les scènes sombres, il éclaircit et restitue les détails des ombres ; dans les scènes éclairées, il réduit le bruit et maîtrise les zones très lumineuses.
 06c726bf	Protéger les hautes lumières
 3e659bfe	Type de scène
+ae45077b	APISR 4× (anime et animation)
+a96d343b	Agrandit 4× avec le réseau complet de Real-ESRGAN (RRDBNet) : le plus fidèle pour les photos et vidéos réelles, mais le plus lent et le plus lourd.
+7177daa3	Agrandit 4× avec APISR, conçu pour l'anime, les dessins animés et les images aux traits nets ; sur une vidéo réelle, il donne souvent un aspect peint.
+a67e75ea	Agrandit les vidéos 4× avec le réseau compact de Real-ESRGAN : le plus rapide des trois, adapté aux vidéos courantes, compressées ou de basse résolution.
+9b26213a	Agrandir la vidéo 4× : anime, dessins animés et graphiques
+8a6dbd98	Agrandir la vidéo 4× : qualité maximale sur les images réelles, pour une carte graphique dédiée
+0c9559ed	Agrandir la vidéo 4× : rapide, pour les vidéos courantes et les ordinateurs sans carte graphique dédiée
+c189914a	Agrandissement vidéo (super-résolution)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (export ONNX Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN complet 4× (RRDBNet)
+9d4776ca	Real-ESRGAN rapide 4× (général)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (export ONNX SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (export ONNX FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (agrandi {0}x{1}).mp4
+6af1555a	 (recommandé)
+727376eb	 Durée estimée sur cet ordinateur pour la portion sélectionnée : {0}.
+163f0a99	 {0}Pour une vidéo d'anime ou de dessin animé, préférez APISR. Le traitement s'effectue sur cet ordinateur et peut être long ; vous pouvez annuler à tout moment.
+d33ff793	 · non installé
+b4e5934c	L'IA utilisera la carte graphique.
+b07d866d	L'IA utilisera le processeur (la carte graphique est désactivée dans les paramètres ou indisponible).
+309abe25	La meilleure fidélité sur les photos et vidéos réelles, mais le plus lent et le plus lourd. Recommandé pour une carte graphique dédiée.
+56e3ca63	APISR (anime et animation)
+62d0762b	Agrandit 4× et réduit à la taille 4K quand elle est dépassée ; désactivé, le résultat est toujours 4× plus grand.
+3c2f871a	Agrandissement de la vidéo…
+c8e070d4	Agrandir la vidéo
+49d47d04	Agrandir la vidéo (4×)
+43c978f0	Agrandir la vidéo (IA)
+9e742826	Agrandir la vidéo avec l'IA
+89590c65	Agrandir {0}×{1} en {2}×{3} avec {4} ?\n\n
+57cdceed	Agrandir {0}×{1} en {2}×{3} avec {4} ?\n\n{5}Le travail s'effectue sur cet ordinateur, image par image, et l'éditeur reste occupé jusqu'à la fin (vous pouvez annuler).
+e1d3504e	Pour une vidéo d'anime ou de dessin animé, préférez APISR. Le traitement s'effectue sur cet ordinateur et peut être long ; vous pouvez annuler à tout moment.
+5e358f1a	Conçu pour l'anime, les dessins animés et les graphiques aux traits nets. Sur une vidéo réelle, il donne souvent un aspect peint.
+35bc248b	Recommandé : {0}. 
+1e16b6ff	Limiter à 4K (3840 × 2160)
+b72c58cc	Modèle d'agrandissement
+a72d42a0	Le plus rapide. Adapté aux vidéos courantes, compressées ou de basse résolution, et aux ordinateurs sans carte graphique dédiée.
+e0f4ee2e	Le travail s'effectue sur cet ordinateur, image par image, et l'éditeur reste occupé jusqu'à la fin (vous pouvez annuler).
+99a38d04	La vidéo a été générée, mais n'a pas pu être importée.
+6d1c0951	Real-ESRGAN complet
+7ad28e99	Real-ESRGAN rapide
+7a3071f7	Votre ordinateur : {0} ; {1} Go de mémoire. {2}
+c1b05e10	Durée estimée : {0}. 
+f6afb1e3	Vidéo agrandie en {0}×{1}.
+47fc0783	environ {0} h
+f744f3cc	environ {0} min
+3a86413e	environ {0} s
+bac3beb0	aucune carte graphique détectée
+9a908266	{0} (intégrée)
+7f4d401a	{0} ({1} Go de mémoire vidéo)
+e3414a02	 Ce modèle n'est pas encore installé : installez-le ici même, avec le bouton ci-dessous.
+45eee0cd	Télécharge le modèle depuis une origine officielle fixe et vérifie la signature SHA-256 ; aucune de vos données n'est envoyée.
+cb5576f9	Télécharger et installer « {0} » ?\n\n
+74f9f2cf	Télécharger et installer « {0} » ?\n\n{1} seront téléchargés depuis huggingface.co, à une adresse fixe et avec la signature SHA-256 vérifiée. Aucune de vos données n'est envoyée : la vidéo reste uniquement sur cet ordinateur.
+4d27c2c9	Installation du modèle…
+308f82a3	Installer ce modèle ({0})
+6010f011	Installer le modèle d'agrandissement
+4f800241	Modèle installé : {0}.
+5db043b5	{0} seront téléchargés depuis huggingface.co, à une adresse fixe et avec la signature SHA-256 vérifiée. 
+29f88a45	Aucune de vos données n'est envoyée : la vidéo reste uniquement sur cet ordinateur.
+0f43ce76	Veuillez patienter jusqu'à la fin. Vous pouvez annuler à tout moment.
+df87f243	Veuillez patienter
+840f184b	Traitement en cours

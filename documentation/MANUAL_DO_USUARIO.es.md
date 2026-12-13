@@ -508,6 +508,9 @@ Cada función usa un modelo de IA. El modelo de **Quitar fondo** viene con el pr
 | Quitar tramos sin voz | Silero VAD 5 | Sí, unos 2,3 MB | Solo CPU |
 | Detectar escenas | TransNetV2 | Sí, unos 31 MB | CPU o GPU |
 | Mejorar imagen | Swin2SR ligero 2× | Sí, unos 8 MB | CPU o GPU |
+| Ampliar vídeo 4× (rápido) | Real-ESRGAN general | Sí, unos 2 MB | CPU o GPU |
+| Ampliar vídeo 4× (completo) | Real-ESRGAN RRDBNet | Sí, unos 64 MB | CPU o GPU (tarjeta dedicada) |
+| Ampliar vídeo 4× (anime) | APISR | Sí, unos 6 MB | CPU o GPU |
 | Retocar (belleza y maquillaje) y difuminar rostros | Face Mesh V2 | Sí, unos 5 MB | Solo CPU |
 | Asistente virtual (respuestas en lenguaje natural) | Phi-4-mini-instruct | Sí, unos 3,2 GB | CPU o GPU |
 
@@ -567,6 +570,8 @@ Busca los cambios de escena del vídeo y crea un marcador en cada uno.
 ### Mejorar imagen
 
 Amplía una foto 2× reconstruyendo los detalles. Seleccione la imagen, vaya a la pestaña **IA** y haga clic en **Mejorar imagen con IA**. El clip pasa a usar la nueva imagen. Para volver a la original, use **Deshacer**.
+
+Amplía 4× el tramo del clip de vídeo reconstruyendo los detalles y genera un vídeo nuevo (con el audio original) que el clip pasa a usar; para volver al original, use **Deshacer**. Seleccione el clip, vaya a la pestaña **IA**, sección **Ampliar vídeo (4×)**, elija el modelo y haga clic en **Ampliar vídeo**. La aplicación evalúa su equipo (tarjeta gráfica, memoria) e indica el modelo más adecuado, con una estimación de tiempo: **Real-ESRGAN rápido** sirve para vídeos comunes y equipos sin tarjeta dedicada; **Real-ESRGAN completo** da la mejor fidelidad en vídeos reales, pero requiere tarjeta gráfica dedicada; **APISR** es para anime y dibujos. La opción **Limitar a 4K** reduce el resultado a 3840 × 2160 cuando 4× lo superaría. El trabajo se ejecuta en este equipo, fotograma a fotograma, y se puede cancelar.
 
 ### Asistente virtual
 

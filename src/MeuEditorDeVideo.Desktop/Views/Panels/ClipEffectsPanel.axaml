@@ -23,7 +23,7 @@
 
                 <!-- Predefinições de cor (só na aba Cor) -->
                 <StackPanel x:Name="Predefinicoes">
-                    <TextBlock Text="Predefinições" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Predefinições" Classes="ins-section" /></Border>
                     <ItemsControl ItemsSource="{Binding LibraryColorPresets}" AutomationProperties.Name="Predefinições de cor">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -58,7 +58,7 @@
                     </ItemsControl>
                 </StackPanel>
 
-                <TextBlock x:Name="TituloAdicionar" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock x:Name="TituloAdicionar" Classes="ins-section" /></Border>
                 <ItemsControl x:Name="Catalogo">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
@@ -92,7 +92,7 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
 
-                <TextBlock x:Name="TituloPilha" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock x:Name="TituloPilha" Classes="ins-section" /></Border>
                 <TextBlock x:Name="PilhaVazia" Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,6" />
                 <ItemsControl x:Name="Pilha" AutomationProperties.Name="Efeitos aplicados" />
             </StackPanel>

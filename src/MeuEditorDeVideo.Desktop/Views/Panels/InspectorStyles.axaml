@@ -49,6 +49,17 @@
         <Setter Property="Margin" Value="0,4,0,0" />
     </Style>
 
+    <!-- Traço azul acima do título de cada seção das propriedades -->
+    <Style Selector="Border.ins-secao">
+        <Setter Property="BorderBrush" Value="{DynamicResource Med.Accent}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="Margin" Value="0,14,0,0" />
+        <Setter Property="Padding" Value="0,8,0,0" />
+    </Style>
+    <Style Selector="Border.ins-secao > TextBlock.ins-section">
+        <Setter Property="Margin" Value="0,0,0,6" />
+    </Style>
+
     <Style Selector="TextBlock.ins-section">
         <Setter Property="FontSize" Value="12" />
         <Setter Property="FontWeight" Value="SemiBold" />

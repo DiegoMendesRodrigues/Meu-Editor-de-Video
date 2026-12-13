@@ -32,6 +32,9 @@ public enum ModelCapability
 
     /// <summary>Modelo de linguagem do assistente virtual: responde dúvidas com base no manual (Ajuda › Assistente virtual).</summary>
     HelpAssistant,
+
+    /// <summary>Ampliação de vídeo por super-resolução (Real-ESRGAN, APISR): amplia os quadros 4× reconstruindo detalhes.</summary>
+    VideoUpscaling,
 }
 
 /// <summary>Dispositivo de execução escolhido pelo usuário (RF167). GPU usa DirectML e cai para CPU em caso de falha.</summary>

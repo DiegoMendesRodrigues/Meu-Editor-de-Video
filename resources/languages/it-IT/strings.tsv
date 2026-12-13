@@ -4221,3 +4221,65 @@ b413797f	Scura (schiarire le ombre)
 8fd9405f	Migliora i video notturni: nelle scene scure schiarisce e recupera i dettagli delle ombre; nelle scene illuminate riduce il rumore e controlla le aree molto luminose.
 06c726bf	Proteggi le alte luci
 3e659bfe	Tipo di scena
+ae45077b	APISR 4× (anime e animazione)
+a96d343b	Ingrandisce 4× con la rete completa di Real-ESRGAN (RRDBNet): la più fedele per foto e video reali, ma la più lenta e pesante.
+7177daa3	Ingrandisce 4× con APISR, pensato per anime, cartoni animati e immagini con tratti netti; sui video reali tende a dare un aspetto dipinto.
+a67e75ea	Ingrandisce i video 4× con la rete compatta di Real-ESRGAN: la più veloce delle tre, adatta a video comuni, compressi o a bassa risoluzione.
+9b26213a	Ingrandisci video 4×: anime, cartoni animati e grafica
+8a6dbd98	Ingrandisci video 4×: massima qualità su immagini reali, per scheda video dedicata
+0c9559ed	Ingrandisci video 4×: veloce, per video comuni e computer senza scheda video dedicata
+c189914a	Ingrandimento video (super-risoluzione)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (esportazione ONNX Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN completo 4× (RRDBNet)
+9d4776ca	Real-ESRGAN veloce 4× (generale)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (esportazione ONNX SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (esportazione ONNX FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (ingrandito {0}x{1}).mp4
+6af1555a	 (consigliato)
+727376eb	 Tempo stimato su questo computer per la parte selezionata: {0}.
+163f0a99	 {0}Per video di anime o cartoni animati, preferisci APISR. L'elaborazione avviene su questo computer e può richiedere tempo; puoi annullare in qualsiasi momento.
+d33ff793	 · non installato
+b4e5934c	L'IA userà la scheda video.
+b07d866d	L'IA userà il processore (la scheda video è disattivata nelle impostazioni o non disponibile).
+309abe25	La migliore fedeltà su foto e video reali, ma il più lento e pesante. Indicato per scheda video dedicata.
+56e3ca63	APISR (anime e animazione)
+62d0762b	Ingrandisce 4× e riduce alla dimensione 4K quando la supera; disattivato, il risultato è sempre 4× più grande.
+3c2f871a	Ingrandimento del video…
+c8e070d4	Ingrandisci video
+49d47d04	Ingrandisci video (4×)
+43c978f0	Ingrandisci video (IA)
+9e742826	Ingrandisci video con l'IA
+89590c65	Ingrandire {0}×{1} a {2}×{3} con {4}?\n\n
+57cdceed	Ingrandire {0}×{1} a {2}×{3} con {4}?\n\n{5}Il lavoro viene eseguito su questo computer, fotogramma per fotogramma, e l'editor resta occupato fino alla fine (puoi annullare).
+e1d3504e	Per video di anime o cartoni animati, preferisci APISR. L'elaborazione avviene su questo computer e può richiedere tempo; puoi annullare in qualsiasi momento.
+5e358f1a	Fatto per anime, cartoni animati e grafica a tratti netti. Sui video reali tende a dare un aspetto dipinto.
+35bc248b	Consigliato: {0}. 
+1e16b6ff	Limita a 4K (3840 × 2160)
+b72c58cc	Modello di ingrandimento
+a72d42a0	Il più veloce. Adatto a video comuni, compressi o a bassa risoluzione, e a computer senza scheda video dedicata.
+e0f4ee2e	Il lavoro viene eseguito su questo computer, fotogramma per fotogramma, e l'editor resta occupato fino alla fine (puoi annullare).
+99a38d04	Il video è stato generato, ma non è stato possibile importarlo.
+6d1c0951	Real-ESRGAN completo
+7ad28e99	Real-ESRGAN veloce
+7a3071f7	Il tuo computer: {0}; {1} GB di memoria. {2}
+c1b05e10	Tempo stimato: {0}. 
+f6afb1e3	Video ingrandito a {0}×{1}.
+47fc0783	circa {0} h
+f744f3cc	circa {0} min
+3a86413e	circa {0} s
+bac3beb0	nessuna scheda video rilevata
+9a908266	{0} (integrata)
+7f4d401a	{0} ({1} GB di memoria video)
+e3414a02	 Questo modello non è ancora installato: installalo qui, con il pulsante qui sotto.
+45eee0cd	Scarica il modello da un'origine ufficiale fissa e verifica la firma SHA-256; nessun tuo dato viene inviato.
+cb5576f9	Scaricare e installare "{0}"?\n\n
+74f9f2cf	Scaricare e installare "{0}"?\n\nVerranno scaricati {1} da huggingface.co, da un indirizzo fisso e con la firma SHA-256 verificata. Nessun tuo dato viene inviato: il video resta solo su questo computer.
+4d27c2c9	Installazione del modello…
+308f82a3	Installa questo modello ({0})
+6010f011	Installa il modello di ingrandimento
+4f800241	Modello installato: {0}.
+5db043b5	Verranno scaricati {0} da huggingface.co, da un indirizzo fisso e con la firma SHA-256 verificata. 
+29f88a45	Nessun tuo dato viene inviato: il video resta solo su questo computer.
+0f43ce76	Attendi il completamento. Puoi annullare in qualsiasi momento.
+df87f243	Attendi
+840f184b	Elaborazione in corso

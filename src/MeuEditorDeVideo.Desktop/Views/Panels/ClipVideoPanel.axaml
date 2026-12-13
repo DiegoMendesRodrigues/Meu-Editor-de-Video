@@ -43,7 +43,7 @@
                     <CheckBox Content="Espelhar verticalmente" IsChecked="{Binding FlipVertical}" Margin="0,0,0,4" AutomationProperties.Name="Espelhar verticalmente" />
                 </WrapPanel>
 
-                <TextBlock Text="Animações prontas" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Animações prontas" Classes="ins-section" /></Border>
                 <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
                     <ComboBox ItemsSource="{Binding AnimationPresetOptions}" SelectedItem="{Binding SelectedAnimationPreset}" HorizontalAlignment="Stretch"
                               AutomationProperties.Name="Animação pronta" ToolTip.Tip="{Binding SelectedAnimationPreset.Value.Description}" />
@@ -51,20 +51,20 @@
                             Command="{Binding ApplyAnimationPresetCommand}" AutomationProperties.Name="Aplicar animação pronta" />
                 </Grid>
 
-                <TextBlock Text="3D (perspectiva)" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="3D (perspectiva)" Classes="ins-section" /></Border>
                 <ItemsControl ItemsSource="{Binding Animated3D}" />
                 <WrapPanel>
                     <Button Content="Virar cartão 3D" Classes="ins-small" Command="{Binding ApplyCardFlipCommand}"
                             AutomationProperties.Name="Virar cartão 3D" ToolTip.Tip="Entrada girando como um cartão (keyframes de Giro Y)" />
                 </WrapPanel>
 
-                <TextBlock Text="Recorte" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Recorte" Classes="ins-section" /></Border>
                 <ItemsControl ItemsSource="{Binding Crop}" />
                 <Button Content="Aplicar recorte ao vídeo" Classes="ins-small" Command="{Binding ApplyCropCommand}" HorizontalAlignment="Left"
                         Margin="0,2,0,6" AutomationProperties.Name="Aplicar recorte ao vídeo"
                         ToolTip.Tip="Muda o tamanho do projeto para o da área recortada (em pixels da mídia original). A exportação sai com essas dimensões." />
 
-                <TextBlock Text="Composição" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Composição" Classes="ins-section" /></Border>
                 <Grid ColumnDefinitions="92,*" Margin="0,0,0,6">
                     <TextBlock Text="Mistura" Classes="ins-label" />
                     <ComboBox Grid.Column="1" ItemsSource="{Binding BlendModes}" SelectedItem="{Binding SelectedBlendMode}" HorizontalAlignment="Stretch"
@@ -92,7 +92,7 @@
                 </StackPanel>
                 <ItemsControl ItemsSource="{Binding Fades}" />
 
-                <TextBlock Text="Velocidade" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Velocidade" Classes="ins-section" /></Border>
                 <Grid ColumnDefinitions="92,*,Auto" Margin="0,0,0,6">
                     <TextBlock Text="{Binding SpeedText, StringFormat='Atual: {0}'}" Classes="ins-label" />
                     <ComboBox Grid.Column="1" ItemsSource="{Binding SpeedPresets}" SelectedItem="{Binding SelectedSpeed}" HorizontalAlignment="Stretch"
@@ -125,7 +125,7 @@
                 </WrapPanel>
                 <TextBlock Text="Este clipe é um quadro congelado." Classes="ins-label" IsVisible="{Binding IsFrozen}" />
 
-                <TextBlock Text="Transição de entrada" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Transição de entrada" Classes="ins-section" /></Border>
                 <StackPanel>
                     <ComboBox ItemsSource="{Binding TransitionOptions}" SelectedItem="{Binding SelectedTransition}" HorizontalAlignment="Stretch"
                               AutomationProperties.Name="Transição de entrada" Margin="0,0,0,6" />
@@ -140,7 +140,7 @@
                            Text="Sem clipe encostado antes deste, a transição é de entrada: revela o clipe sobre as trilhas de baixo." />
 
                 <!-- Rastreamento de câmera: câmera virtual que acompanha a cabeça ou o corpo (efeito de IA) -->
-                <TextBlock Text="Rastreamento de câmera" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Rastreamento de câmera" Classes="ins-section" /></Border>
                 <TextBlock Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,6"
                            Text="Escolha o que a câmera acompanha. Depois ajuste o corte automático, o agitar e o fundo desfocado. Usa o modelo de recorte de pessoa (aba IA)." />
                 <UniformGrid Columns="2" Margin="0,0,0,6">
@@ -168,7 +168,7 @@
                 <ContentControl Content="{Binding CameraTracking}" Focusable="False" />
 
                 <!-- Retocar: beleza e maquiagem sobre os pontos do rosto (efeitos de IA, modelo Face Mesh) -->
-                <TextBlock Text="Retocar" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Retocar" Classes="ins-section" /></Border>
                 <TextBlock Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,6"
                            Text="Beleza (pele, rosto, olhos, nariz, boca e sobrancelhas) e maquiagem virtual. Usa o modelo de pontos do rosto (aba IA › Modelos › Face Mesh V2)." />
                 <UniformGrid Columns="2" Margin="0,0,0,6">

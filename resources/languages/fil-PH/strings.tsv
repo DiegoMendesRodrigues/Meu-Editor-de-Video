@@ -4223,3 +4223,65 @@ b413797f	Madilim (paliwanagin ang mga anino)
 8fd9405f	Pinapahusay ang mga video sa gabi: sa madidilim na eksena, pinapaliwanag at binabawi nito ang mga detalye ng anino; sa maliliwanag na eksena, binabawasan nito ang ingay at kinokontrol ang sobrang liwanag na bahagi.
 06c726bf	Protektahan ang mga highlight
 3e659bfe	Uri ng eksena
+ae45077b	APISR 4× (anime at animation)
+a96d343b	Pinalalaki nang 4× gamit ang buong Real-ESRGAN network (RRDBNet): pinakatapat para sa totoong larawan at video, pero pinakamabagal at pinakamabigat.
+7177daa3	Pinalalaki nang 4× gamit ang APISR, na ginawa para sa anime, cartoon at mga larawang may malilinis na linya; sa totoong video, madalas itong magmukhang pininturahan.
+a67e75ea	Pinalalaki ang mga video nang 4× gamit ang compact na Real-ESRGAN network: pinakamabilis sa tatlo, maganda para sa karaniwan, compressed o mababang resolusyong video.
+9b26213a	Palakihin ang video nang 4×: anime, cartoon at graphics
+8a6dbd98	Palakihin ang video nang 4×: pinakamataas na kalidad sa totoong footage, para sa dedikadong graphics card
+0c9559ed	Palakihin ang video nang 4×: mabilis, para sa karaniwang video at computer na walang dedikadong graphics card
+c189914a	Pagpapalaki ng video (super-resolution)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (ONNX export Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN buo 4× (RRDBNet)
+9d4776ca	Real-ESRGAN mabilis 4× (pangkalahatan)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX export SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (ONNX export FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (pinalaki {0}x{1}).mp4
+6af1555a	 (inirerekomenda)
+727376eb	 Tinatayang oras sa computer na ito para sa napiling bahagi: {0}.
+163f0a99	 {0}Para sa anime o cartoon na video, mas mainam ang APISR. Tumatakbo ang pagproseso sa computer na ito at maaaring tumagal; maaari mong kanselahin anumang oras.
+d33ff793	 · hindi naka-install
+b4e5934c	Gagamitin ng AI ang graphics card.
+b07d866d	Gagamitin ng AI ang processor (naka-off ang graphics card sa mga setting o hindi available).
+309abe25	Pinakamahusay na katapatan sa totoong larawan at video, pero pinakamabagal at pinakamabigat. Inirerekomenda para sa dedikadong graphics card.
+56e3ca63	APISR (anime at animation)
+62d0762b	Pinalalaki nang 4× at pinaliliit sa laking 4K kapag lumampas; kapag naka-off, laging 4× na mas malaki ang resulta.
+3c2f871a	Pinapalaki ang video…
+c8e070d4	Palakihin ang video
+49d47d04	Palakihin ang video (4×)
+43c978f0	Palakihin ang video (AI)
+9e742826	Palakihin ang video gamit ang AI
+89590c65	Palakihin ang {0}×{1} sa {2}×{3} gamit ang {4}?\n\n
+57cdceed	Palakihin ang {0}×{1} sa {2}×{3} gamit ang {4}?\n\n{5}Tumatakbo ang trabaho sa computer na ito, frame by frame, at abala ang editor hanggang matapos (maaari mong kanselahin).
+e1d3504e	Para sa anime o cartoon na video, mas mainam ang APISR. Tumatakbo ang pagproseso sa computer na ito at maaaring tumagal; maaari mong kanselahin anumang oras.
+5e358f1a	Ginawa para sa anime, cartoon at graphics na may malilinis na linya. Sa totoong video, madalas itong magmukhang pininturahan.
+35bc248b	Inirerekomenda: {0}. 
+1e16b6ff	Limitahan sa 4K (3840 × 2160)
+b72c58cc	Modelo ng pagpapalaki
+a72d42a0	Pinakamabilis. Maganda para sa karaniwan, compressed o mababang resolusyong video, at para sa computer na walang dedikadong graphics card.
+e0f4ee2e	Tumatakbo ang trabaho sa computer na ito, frame by frame, at abala ang editor hanggang matapos (maaari mong kanselahin).
+99a38d04	Nagawa ang video, pero hindi ito na-import.
+6d1c0951	Real-ESRGAN buo
+7ad28e99	Real-ESRGAN mabilis
+7a3071f7	Ang computer mo: {0}; {1} GB ng memorya. {2}
+c1b05e10	Tinatayang oras: {0}. 
+f6afb1e3	Napalaki ang video sa {0}×{1}.
+47fc0783	humigit-kumulang {0} oras
+f744f3cc	humigit-kumulang {0} min
+3a86413e	humigit-kumulang {0} seg
+bac3beb0	walang nakitang graphics card
+9a908266	{0} (integrated)
+7f4d401a	{0} ({1} GB na video memory)
+e3414a02	 Hindi pa naka-install ang modelong ito: i-install ito rito mismo, gamit ang button sa ibaba.
+45eee0cd	Dina-download ang modelo mula sa nakapirming opisyal na pinagmulan at bine-verify ang SHA-256 signature; walang data mo na ipinapadala.
+cb5576f9	I-download at i-install ang "{0}"?\n\n
+74f9f2cf	I-download at i-install ang "{0}"?\n\nI-do-download ang {1} mula sa huggingface.co, sa nakapirming address at may na-verify na SHA-256 signature. Walang data mo na ipinapadala: nananatili ang video sa computer na ito lamang.
+4d27c2c9	Ini-install ang modelo…
+308f82a3	I-install ang modelong ito ({0})
+6010f011	I-install ang modelo ng pagpapalaki
+4f800241	Naka-install ang modelo: {0}.
+5db043b5	I-do-download ang {0} mula sa huggingface.co, sa nakapirming address at may na-verify na SHA-256 signature. 
+29f88a45	Walang data mo na ipinapadala: nananatili ang video sa computer na ito lamang.
+0f43ce76	Maghintay hanggang matapos. Maaari mong kanselahin anumang oras.
+df87f243	Maghintay
+840f184b	Pinoproseso

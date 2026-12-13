@@ -1,0 +1,10 @@
+APISR: Anime Production-oriented Image Super-Resolution (4x GRL GAN)
+Copyright (c) Kiteretsu77 e colaboradores
+
+Licenciado sob a GNU General Public License, versão 3 (GPL-3.0).
+O texto completo da licença acompanha o aplicativo (LICENSE.txt) e está em
+https://www.gnu.org/licenses/gpl-3.0.html. O Meu Editor de Vídeo é distribuído sob
+GPL-3.0-or-later, compatível com esta licença.
+
+Origem: https://github.com/Kiteretsu77/APISR
+O modelo é uma conversão para ONNX dos pesos do projeto original (Xenova/4x_APISR_GRL_GAN_generator-onnx).

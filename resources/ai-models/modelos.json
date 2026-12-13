@@ -126,6 +126,84 @@
     "sizeBytes": 8078888
   },
   {
+    "file": "realesr-general-x4v3.onnx",
+    "id": "realesr-general-x4v3",
+    "name": "Real-ESRGAN rápido 4× (geral)",
+    "version": "1.0",
+    "source": "xinntao/Real-ESRGAN realesr-general-x4v3 (exportação ONNX FuryTMP/RealESR_Gx4_fp16)",
+    "capability": "VideoUpscaling",
+    "purpose": "Amplia vídeos 4× com a rede compacta do Real-ESRGAN: a mais rápida das três, boa para vídeos comuns, comprimidos ou de baixa resolução.",
+    "features": [
+      "Ampliar vídeo 4×: rápido, para vídeos comuns e computadores sem placa de vídeo dedicada"
+    ],
+    "license": "BSD-3-Clause",
+    "licenseFile": "real-esrgan.txt",
+    "memoryMb": 700,
+    "gpu": true,
+    "parameters": {
+      "scale": "4",
+      "tile": "256 px com sobreposição de 16 px",
+      "velocidade": "rápida",
+      "qualidade": "boa"
+    },
+    "dependsOn": [],
+    "url": "https://huggingface.co/FuryTMP/RealESR_Gx4_fp16/resolve/3767133b06ab19a3636b342d44f5d2da5c3a132e/RealESR_Gx4_fp16.onnx",
+    "sha256": "3b55a4d0ce37e1812d5306911890cd0b1f174a4adcb7bdd4ed6a6f6318b14be1",
+    "sizeBytes": 2445042
+  },
+  {
+    "file": "realesrgan-x4plus.onnx",
+    "id": "realesrgan-x4plus",
+    "name": "Real-ESRGAN completo 4× (RRDBNet)",
+    "version": "1.0",
+    "source": "xinntao/Real-ESRGAN RealESRGAN_x4plus (exportação ONNX SceneWorks/real-esrgan-onnx)",
+    "capability": "VideoUpscaling",
+    "purpose": "Amplia 4× com a rede completa do Real-ESRGAN (RRDBNet): a de maior fidelidade para fotos e vídeos reais, mas a mais lenta e pesada.",
+    "features": [
+      "Ampliar vídeo 4×: máxima qualidade em imagens reais, para placa de vídeo dedicada"
+    ],
+    "license": "BSD-3-Clause",
+    "licenseFile": "real-esrgan.txt",
+    "memoryMb": 3000,
+    "gpu": true,
+    "parameters": {
+      "scale": "4",
+      "tile": "256 px com sobreposição de 16 px",
+      "velocidade": "lenta",
+      "qualidade": "muito boa"
+    },
+    "dependsOn": [],
+    "url": "https://huggingface.co/SceneWorks/real-esrgan-onnx/resolve/09f741bac80a246b407da3ee902bf5f3291b602f/real_esrgan_x4.onnx",
+    "sha256": "5c586662929cbc686c1a5c38d9c060dbdb4ea5863a1f7672b8c0761e6b89c033",
+    "sizeBytes": 67051616
+  },
+  {
+    "file": "apisr-grl-x4.onnx",
+    "id": "apisr-grl-x4",
+    "name": "APISR 4× (anime e animação)",
+    "version": "1.0",
+    "source": "Kiteretsu77/APISR 4x GRL GAN (exportação ONNX Xenova/4x_APISR_GRL_GAN_generator-onnx)",
+    "capability": "VideoUpscaling",
+    "purpose": "Amplia 4× com o APISR, feito para anime, desenhos e imagens com traços limpos; em vídeo real tende a deixar o aspecto pintado.",
+    "features": [
+      "Ampliar vídeo 4×: anime, desenhos animados e gráficos"
+    ],
+    "license": "GPL-3.0",
+    "licenseFile": "apisr.txt",
+    "memoryMb": 1500,
+    "gpu": true,
+    "parameters": {
+      "scale": "4",
+      "tile": "192 px com sobreposição de 16 px",
+      "velocidade": "média",
+      "qualidade": "muito boa em animação"
+    },
+    "dependsOn": [],
+    "url": "https://huggingface.co/Xenova/4x_APISR_GRL_GAN_generator-onnx/resolve/5e55535f4fce1f4b3e4ab1c24835b86f08e7ba8f/onnx/model.onnx",
+    "sha256": "fcd4116ebbfadc958e443d07a87b97494a06b2e0f6db1c3811335ba7b21edcfb",
+    "sizeBytes": 6488522
+  },
+  {
     "file": "face_landmarks.onnx",
     "id": "facemesh-v2",
     "name": "Face Mesh V2 (pontos do rosto)",

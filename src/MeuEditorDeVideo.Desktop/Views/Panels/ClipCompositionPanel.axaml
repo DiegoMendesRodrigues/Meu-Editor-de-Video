@@ -3,13 +3,14 @@
              Classes="inspetor"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
              xmlns:ins="using:MeuEditorDeVideo.Presentation.ViewModels.Inspector"
              x:DataType="ins:CompositionInspectorViewModel">
     <!-- Aba "Composição" do painel C (F9): elemento gráfico, máscaras, rastreamento, vínculo ao movimento e estabilização. -->
     <Grid>
         <TextBlock Text="Selecione um clipe de vídeo, imagem, texto ou elemento gráfico na linha do tempo para usar máscaras, rastreamento e estabilização."
                    TextWrapping="Wrap" Margin="12" Classes="med-muted" IsVisible="{Binding !HasClip}" />
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10,4,10,10"
+        <ScrollViewer ctl:ScrollToTopOnBusy.Enabled="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10,4,10,10"
                       IsVisible="{Binding HasClip}">
             <StackPanel>
                 <TextBlock Text="{Binding ClipTitle}" FontWeight="SemiBold" Foreground="{DynamicResource Med.Text}" TextTrimming="CharacterEllipsis" Margin="0,6,0,0" />
@@ -30,7 +31,7 @@
 
                 <!-- Elemento gráfico -->
                 <StackPanel IsVisible="{Binding IsShape}">
-                    <TextBlock Text="Elemento gráfico" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Elemento gráfico" Classes="ins-section" /></Border>
                     <Grid ColumnDefinitions="92,*" RowDefinitions="Auto,Auto,Auto" Margin="0,0,0,6">
                         <TextBlock Text="Forma" Classes="ins-label" />
                         <ComboBox Grid.Column="1" ItemsSource="{Binding ShapeKinds}" SelectedItem="{Binding SelectedShapeKind}" HorizontalAlignment="Stretch"
@@ -46,7 +47,7 @@
                 </StackPanel>
 
                 <!-- Máscaras -->
-                <TextBlock Text="Máscaras" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Máscaras" Classes="ins-section" /></Border>
                 <StackPanel IsVisible="{Binding CanMask}">
                     <WrapPanel>
                         <Button Content="+ Retângulo" Classes="ins-small" Command="{Binding AddMaskCommand}" CommandParameter="Rectangle"
@@ -111,7 +112,7 @@
 
                 <!-- Rastreamento de movimento -->
                 <StackPanel IsVisible="{Binding IsVideo}">
-                    <TextBlock Text="Rastreamento de movimento" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Rastreamento de movimento" Classes="ins-section" /></Border>
                     <TextBlock Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,4"
                                Text="Marque o objeto no monitor (arraste a região) e clique em Rastrear. Máscaras e outros elementos podem segui-lo." />
                     <WrapPanel>
@@ -144,7 +145,7 @@
                 </StackPanel>
 
                 <!-- Vínculo ao movimento -->
-                <TextBlock Text="Seguir movimento" Classes="ins-section" />
+                <Border Classes="ins-secao"><TextBlock Text="Seguir movimento" Classes="ins-section" /></Border>
                 <TextBlock Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,4"
                            Text="Faz este clipe acompanhar um objeto rastreado em outro clipe, a partir da posição atual (no cursor)." />
                 <ComboBox ItemsSource="{Binding LinkOptions}" SelectedItem="{Binding SelectedLink}" HorizontalAlignment="Stretch"
@@ -158,7 +159,7 @@
 
                 <!-- Estabilização -->
                 <StackPanel IsVisible="{Binding IsVideo}">
-                    <TextBlock Text="Estabilização" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Estabilização" Classes="ins-section" /></Border>
                     <WrapPanel>
                         <Button Content="Analisar e estabilizar" Classes="ins-small" Command="{Binding StabilizeCommand}"
                                 AutomationProperties.Name="Analisar e estabilizar" ToolTip.Tip="Mede o movimento da câmera em todo o clipe e compensa os tremores" />

@@ -14,6 +14,7 @@ public static class MediaEngineServiceCollectionExtensions
         services.AddSingleton<IThumbnailProvider, ThumbnailProvider>();
         services.AddSingleton<IWaveformProvider, WaveformProvider>();
         services.AddSingleton<IProxyService, ProxyService>();
+        services.AddSingleton<MeuEditorDeVideo.Core.AI.IFfmpegCli, FfmpegCli>();
         services.AddSingleton<IVideoFrameSourceFactory, VideoFrameSourceFactory>();
         services.AddSingleton<IAudioSampleSourceFactory, AudioSampleSourceFactory>();
         services.AddSingleton(_ => Recording.ScreenRecorderFactory.Create());

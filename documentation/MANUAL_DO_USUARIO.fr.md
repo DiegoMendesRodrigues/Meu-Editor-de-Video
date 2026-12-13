@@ -508,6 +508,9 @@ Chaque fonction utilise un modèle d'IA. Le modèle de **Supprimer l'arrière-pl
 | Supprimer les passages sans parole | Silero VAD 5 | Oui, environ 2,3 Mo | CPU seulement |
 | Détecter les scènes | TransNetV2 | Oui, environ 31 Mo | CPU ou GPU |
 | Améliorer l'image | Swin2SR léger 2× | Oui, environ 8 Mo | CPU ou GPU |
+| Agrandir la vidéo 4× (rapide) | Real-ESRGAN général | Oui, environ 2 Mo | CPU ou GPU |
+| Agrandir la vidéo 4× (complet) | Real-ESRGAN RRDBNet | Oui, environ 64 Mo | CPU ou GPU (carte dédiée) |
+| Agrandir la vidéo 4× (anime) | APISR | Oui, environ 6 Mo | CPU ou GPU |
 | Retoucher (beauté et maquillage) et flouter les visages | Face Mesh V2 | Oui, environ 5 Mo | CPU seulement |
 | Assistant virtuel (réponses en langage naturel) | Phi-4-mini-instruct | Oui, environ 3,2 Go | CPU ou GPU |
 
@@ -567,6 +570,8 @@ Cherche les changements de scène de la vidéo et crée un marqueur sur chacun.
 ### Améliorer l'image
 
 Agrandit une photo 2× en reconstruisant les détails. Sélectionnez l'image, allez dans l'onglet **IA** et cliquez sur **Améliorer l'image par IA**. Le clip utilise désormais la nouvelle image. Pour revenir à l'original, utilisez **Annuler**.
+
+Agrandit 4× la portion du clip vidéo en reconstruisant les détails, et génère une nouvelle vidéo (avec l'audio d'origine) que le clip utilise ensuite ; pour revenir à l'original, utilisez **Annuler**. Sélectionnez le clip, allez dans l'onglet **IA**, section **Agrandir la vidéo (4×)**, choisissez le modèle et cliquez sur **Agrandir la vidéo**. L'application évalue votre ordinateur (carte graphique, mémoire) et indique le modèle le plus adapté, avec une estimation de durée : **Real-ESRGAN rapide** convient aux vidéos courantes et aux ordinateurs sans carte dédiée ; **Real-ESRGAN complet** offre la meilleure fidélité sur les vidéos réelles mais exige une carte graphique dédiée ; **APISR** est pour l'anime et les dessins animés. L'option **Limiter à 4K** réduit le résultat à 3840 × 2160 quand 4× le dépasserait. Le travail s'effectue sur cet ordinateur, image par image, et peut être annulé.
 
 ### Assistant virtuel
 

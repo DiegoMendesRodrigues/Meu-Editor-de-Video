@@ -2318,3 +2318,65 @@ b413797f	Escura (clarear sombras)
 8fd9405f	Melhora vídeos noturnos: em cenas escuras clareia e recupera os detalhes das sombras; em cenas iluminadas reduz o ruído e controla as áreas muito claras.
 06c726bf	Proteger realces
 3e659bfe	Tipo de cena
+ae45077b	APISR 4× (anime e animação)
+a96d343b	Amplia 4× com a rede completa do Real-ESRGAN (RRDBNet): a de maior fidelidade para fotografias e vídeos reais, mas a mais lenta e pesada.
+7177daa3	Amplia 4× com o APISR, feito para anime, desenhos animados e imagens com traços limpos; em vídeo real tende a dar um aspeto pintado.
+a67e75ea	Amplia vídeos 4× com a rede compacta do Real-ESRGAN: a mais rápida das três, boa para vídeos comuns, comprimidos ou de baixa resolução.
+9b26213a	Ampliar vídeo 4×: anime, desenhos animados e gráficos
+8a6dbd98	Ampliar vídeo 4×: máxima qualidade em imagens reais, para placa gráfica dedicada
+0c9559ed	Ampliar vídeo 4×: rápido, para vídeos comuns e computadores sem placa gráfica dedicada
+c189914a	Ampliação de vídeo (superresolução)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (exportação ONNX Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN completo 4× (RRDBNet)
+9d4776ca	Real-ESRGAN rápido 4× (geral)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (exportação ONNX SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (exportação ONNX FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (ampliado {0}x{1}).mp4
+6af1555a	 (recomendado)
+727376eb	 Tempo estimado neste computador para o trecho selecionado: {0}.
+163f0a99	 {0}Em vídeo de anime ou desenhos animados, prefira o APISR. O processamento é feito neste computador e pode demorar; pode cancelar a qualquer momento.
+d33ff793	 · não instalado
+b4e5934c	A IA vai usar a placa gráfica.
+b07d866d	A IA vai usar o processador (a placa gráfica está desligada nas definições ou indisponível).
+309abe25	A melhor fidelidade em fotografias e vídeos reais, mas o mais lento e pesado. Indicado para placa gráfica dedicada.
+56e3ca63	APISR (anime e animação)
+62d0762b	Amplia 4× e reduz ao tamanho 4K quando o ultrapassa; desligado, o resultado é sempre 4× maior.
+3c2f871a	A ampliar o vídeo…
+c8e070d4	Ampliar vídeo
+49d47d04	Ampliar vídeo (4×)
+43c978f0	Ampliar vídeo (IA)
+9e742826	Ampliar vídeo com IA
+89590c65	Ampliar {0}×{1} para {2}×{3} com {4}?\n\n
+57cdceed	Ampliar {0}×{1} para {2}×{3} com {4}?\n\n{5}O trabalho é feito neste computador, fotograma a fotograma, e o editor fica ocupado até terminar (pode cancelar).
+e1d3504e	Em vídeo de anime ou desenhos animados, prefira o APISR. O processamento é feito neste computador e pode demorar; pode cancelar a qualquer momento.
+5e358f1a	Feito para anime, desenhos animados e gráficos de traços limpos. Em vídeo real tende a dar um aspeto pintado.
+35bc248b	Indicado: {0}. 
+1e16b6ff	Limitar a 4K (3840 × 2160)
+b72c58cc	Modelo de ampliação
+a72d42a0	O mais rápido. Bom para vídeos comuns, comprimidos ou de baixa resolução, e para computadores sem placa gráfica dedicada.
+e0f4ee2e	O trabalho é feito neste computador, fotograma a fotograma, e o editor fica ocupado até terminar (pode cancelar).
+99a38d04	O vídeo foi gerado, mas não pôde ser importado.
+6d1c0951	Real-ESRGAN completo
+7ad28e99	Real-ESRGAN rápido
+7a3071f7	O seu computador: {0}; {1} GB de memória. {2}
+c1b05e10	Tempo estimado: {0}. 
+f6afb1e3	Vídeo ampliado para {0}×{1}.
+47fc0783	cerca de {0} h
+f744f3cc	cerca de {0} min
+3a86413e	cerca de {0} s
+bac3beb0	nenhuma placa gráfica detetada
+9a908266	{0} (integrada)
+7f4d401a	{0} ({1} GB de memória de vídeo)
+e3414a02	 Este modelo ainda não está instalado: instale-o aqui mesmo, no botão abaixo.
+45eee0cd	Transfere o modelo de uma origem oficial fixa e verifica a assinatura SHA-256; nenhum dado seu é enviado.
+cb5576f9	Transferir e instalar "{0}"?\n\n
+74f9f2cf	Transferir e instalar "{0}"?\n\nSerão transferidos {1} de huggingface.co, a partir de um endereço fixo e com a assinatura SHA-256 verificada. Nenhum dado seu é enviado: o vídeo permanece apenas neste computador.
+4d27c2c9	A instalar o modelo…
+308f82a3	Instalar este modelo ({0})
+6010f011	Instalar o modelo de ampliação
+4f800241	Modelo instalado: {0}.
+5db043b5	Serão transferidos {0} de huggingface.co, a partir de um endereço fixo e com a assinatura SHA-256 verificada. 
+29f88a45	Nenhum dado seu é enviado: o vídeo permanece apenas neste computador.
+0f43ce76	Aguarde até terminar. Pode cancelar a qualquer momento.
+df87f243	Aguarde
+840f184b	A processar

@@ -4223,3 +4223,65 @@ b413797f	Donker (schaduwen oplichten)
 8fd9405f	Verbetert nachtvideo's: in donkere scènes maakt het schaduwen lichter en herstelt het details; in goed verlichte scènes vermindert het ruis en temt het zeer heldere gebieden.
 06c726bf	Hoge lichten beschermen
 3e659bfe	Scènetype
+ae45077b	APISR 4× (anime en animatie)
+a96d343b	Vergroot 4× met het volledige Real-ESRGAN-netwerk (RRDBNet): het meest getrouw voor echte foto's en video's, maar het langzaamst en zwaarst.
+7177daa3	Vergroot 4× met APISR, gemaakt voor anime, tekenfilms en beelden met strakke lijnen; bij echte video krijgt het vaak een geschilderd uiterlijk.
+a67e75ea	Vergroot video's 4× met het compacte Real-ESRGAN-netwerk: het snelste van de drie, geschikt voor gewone, gecomprimeerde of laagresolutievideo's.
+9b26213a	Video 4× vergroten: anime, tekenfilms en graphics
+8a6dbd98	Video 4× vergroten: topkwaliteit bij echt beeld, voor een dedicated videokaart
+0c9559ed	Video 4× vergroten: snel, voor gewone video's en computers zonder dedicated videokaart
+c189914a	Videovergroting (superresolutie)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (ONNX-export Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN volledig 4× (RRDBNet)
+9d4776ca	Real-ESRGAN snel 4× (algemeen)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX-export SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (ONNX-export FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (opgeschaald {0}x{1}).mp4
+6af1555a	 (aanbevolen)
+727376eb	 Geschatte tijd op deze computer voor het geselecteerde deel: {0}.
+163f0a99	 {0}Kies voor anime- of tekenfilmvideo APISR. De verwerking gebeurt op deze computer en kan even duren; u kunt op elk moment annuleren.
+d33ff793	 · niet geïnstalleerd
+b4e5934c	De AI gebruikt de videokaart.
+b07d866d	De AI gebruikt de processor (de videokaart staat uit in de instellingen of is niet beschikbaar).
+309abe25	De beste getrouwheid bij echte foto's en video's, maar het langzaamst en zwaarst. Aanbevolen voor een dedicated videokaart.
+56e3ca63	APISR (anime en animatie)
+62d0762b	Vergroot 4× en verkleint naar 4K-formaat als dat wordt overschreden; uitgeschakeld is het resultaat altijd 4× groter.
+3c2f871a	Video wordt vergroot…
+c8e070d4	Video vergroten
+49d47d04	Video vergroten (4×)
+43c978f0	Video vergroten (AI)
+9e742826	Video vergroten met AI
+89590c65	{0}×{1} vergroten naar {2}×{3} met {4}?\n\n
+57cdceed	{0}×{1} vergroten naar {2}×{3} met {4}?\n\n{5}Het werk draait op deze computer, beeld voor beeld, en de editor blijft bezet tot het klaar is (u kunt annuleren).
+e1d3504e	Kies voor anime- of tekenfilmvideo APISR. De verwerking gebeurt op deze computer en kan even duren; u kunt op elk moment annuleren.
+5e358f1a	Gemaakt voor anime, tekenfilms en graphics met strakke lijnen. Bij echte video krijgt het vaak een geschilderd uiterlijk.
+35bc248b	Aanbevolen: {0}. 
+1e16b6ff	Beperken tot 4K (3840 × 2160)
+b72c58cc	Vergrotingsmodel
+a72d42a0	Het snelste. Goed voor gewone, gecomprimeerde of laagresolutievideo's en voor computers zonder dedicated videokaart.
+e0f4ee2e	Het werk draait op deze computer, beeld voor beeld, en de editor blijft bezet tot het klaar is (u kunt annuleren).
+99a38d04	De video is gegenereerd, maar kon niet worden geïmporteerd.
+6d1c0951	Real-ESRGAN volledig
+7ad28e99	Real-ESRGAN snel
+7a3071f7	Uw computer: {0}; {1} GB geheugen. {2}
+c1b05e10	Geschatte tijd: {0}. 
+f6afb1e3	Video vergroot naar {0}×{1}.
+47fc0783	ongeveer {0} uur
+f744f3cc	ongeveer {0} min
+3a86413e	ongeveer {0} sec
+bac3beb0	geen videokaart gevonden
+9a908266	{0} (geïntegreerd)
+7f4d401a	{0} ({1} GB videogeheugen)
+e3414a02	 Dit model is nog niet geïnstalleerd: installeer het hier, met de knop hieronder.
+45eee0cd	Downloadt het model van een vaste officiële bron en controleert de SHA-256-handtekening; er worden geen gegevens van u verzonden.
+cb5576f9	"{0}" downloaden en installeren?\n\n
+74f9f2cf	"{0}" downloaden en installeren?\n\nEr wordt {1} gedownload van huggingface.co, van een vast adres en met gecontroleerde SHA-256-handtekening. Er worden geen gegevens van u verzonden: de video blijft alleen op deze computer.
+4d27c2c9	Model wordt geïnstalleerd…
+308f82a3	Dit model installeren ({0})
+6010f011	Vergrotingsmodel installeren
+4f800241	Model geïnstalleerd: {0}.
+5db043b5	Er wordt {0} gedownload van huggingface.co, van een vast adres en met gecontroleerde SHA-256-handtekening. 
+29f88a45	Er worden geen gegevens van u verzonden: de video blijft alleen op deze computer.
+0f43ce76	Wacht tot het klaar is. U kunt op elk moment annuleren.
+df87f243	Even wachten
+840f184b	Bezig met verwerken

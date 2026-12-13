@@ -1259,9 +1259,45 @@
                         <!-- IA remota: modelos dos provedores habilitados, com o clipe selecionado e as mídias da Biblioteca como entradas;
                              o envio passa pelo serviço da Central de IAs Remotas e na Nuvem e o resultado é revisto no monitor. -->
                         <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                      ctl:ScrollToTopOnBusy.Enabled="True" ctl:ScrollToTopOnBusy.Source="{Binding IaRemota}" ctl:ScrollToTopOnBusy.Property="Runs"
                                       AutomationProperties.Name="IA remota">
                             <StackPanel Margin="12,8,12,12" Spacing="8" DataContext="{Binding IaRemota}" x:DataType="ai:IaRemotaEditorViewModel">
                                 <TextBlock Text="IA remota" FontWeight="SemiBold" />
+                                <!-- Execuções no início da aba: ao enviar uma tarefa, o painel rola até aqui e o usuário vê o andamento. -->
+                                <StackPanel IsVisible="{Binding HasRuns}" Spacing="6">
+                                    <TextBlock Text="Resultados enviados por aqui" FontWeight="SemiBold" />
+                                    <ItemsControl ItemsSource="{Binding Runs}" AutomationProperties.Name="Execuções da IA remota">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="ai:TarefaViewModel">
+                                                <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,6">
+                                                    <StackPanel Spacing="3">
+                                                        <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
+                                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                                            <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="12" Height="12" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
+                                                                  Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
+                                                                  AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
+                                                                <Path.RenderTransform>
+                                                                    <RotateTransform />
+                                                                </Path.RenderTransform>
+                                                            </Path>
+                                                            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+                                                            <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="10" VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="10" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding ErrorText}" Foreground="{DynamicResource Med.Danger}" FontSize="10" TextWrapping="Wrap"
+                                                                   IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                                        <Button Content="Rever no monitor" IsEnabled="{Binding CanTest}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).ReviewCommand}" CommandParameter="{Binding}"
+                                                                AutomationProperties.Name="Rever o resultado no monitor" />
+                                                        <Button Content="Inserir na linha do tempo" IsEnabled="{Binding CanInsert}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).InsertCommand}" CommandParameter="{Binding}"
+                                                                AutomationProperties.Name="Inserir o resultado na linha do tempo" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
                                 <StackPanel IsVisible="{Binding !HasModels}" Spacing="6">
                                     <TextBlock Text="Nenhum modelo habilitado. Cadastre a chave de um provedor na Central de IAs Remotas e na Nuvem." TextWrapping="Wrap" />
                                     <Button Content="Abrir a Central de IAs Remotas e na Nuvem" Command="{Binding OpenCentralCommand}" HorizontalAlignment="Stretch"
@@ -1313,40 +1349,6 @@
                                     </Panel>
                                     <TextBlock Text="{Binding Message}" TextWrapping="Wrap" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                                AutomationProperties.Name="Mensagem da IA remota" />
-                                </StackPanel>
-                                <StackPanel IsVisible="{Binding HasRuns}" Spacing="6">
-                                    <TextBlock Text="Resultados enviados por aqui" FontWeight="SemiBold" Margin="0,8,0,0" />
-                                    <ItemsControl ItemsSource="{Binding Runs}" AutomationProperties.Name="Execuções da IA remota">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="ai:TarefaViewModel">
-                                                <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" CornerRadius="4" Padding="8" Margin="0,0,0,6">
-                                                    <StackPanel Spacing="3">
-                                                        <TextBlock Text="{Binding Model}" FontWeight="SemiBold" />
-                                                        <StackPanel Orientation="Horizontal" Spacing="6">
-                                                            <Path Classes="ia-spin" IsVisible="{Binding IsRunning}" Width="12" Height="12" Data="M 7,1.5 A 5.5,5.5 0 1 1 1.5,7"
-                                                                  Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" StrokeLineCap="Round" VerticalAlignment="Center"
-                                                                  AutomationProperties.Name="Tarefa em execução" ToolTip.Tip="Tarefa em execução">
-                                                                <Path.RenderTransform>
-                                                                    <RotateTransform />
-                                                                </Path.RenderTransform>
-                                                            </Path>
-                                                            <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
-                                                            <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="10" VerticalAlignment="Center" />
-                                                        </StackPanel>
-                                                        <TextBlock Text="{Binding FileText}" IsVisible="{Binding HasFile}" FontSize="10" TextWrapping="Wrap" />
-                                                        <TextBlock Text="{Binding ErrorText}" Foreground="{DynamicResource Med.Danger}" FontSize="10" TextWrapping="Wrap"
-                                                                   IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                                                        <Button Content="Rever no monitor" IsEnabled="{Binding CanTest}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).ReviewCommand}" CommandParameter="{Binding}"
-                                                                AutomationProperties.Name="Rever o resultado no monitor" />
-                                                        <Button Content="Inserir na linha do tempo" IsEnabled="{Binding CanInsert}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                                                                Command="{Binding $parent[ItemsControl].((ai:IaRemotaEditorViewModel)DataContext).InsertCommand}" CommandParameter="{Binding}"
-                                                                AutomationProperties.Name="Inserir o resultado na linha do tempo" />
-                                                    </StackPanel>
-                                                </Border>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
                                 </StackPanel>
                             </StackPanel>
                         </ScrollViewer>

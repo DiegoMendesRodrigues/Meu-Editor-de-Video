@@ -508,6 +508,9 @@ Jede Funktion verwendet ein KI-Modell. Das Modell für **Hintergrund entfernen**
 | Abschnitte ohne Sprache entfernen | Silero VAD 5 | Ja, etwa 2,3 MB | Nur CPU |
 | Szenen erkennen | TransNetV2 | Ja, etwa 31 MB | CPU oder GPU |
 | Bild verbessern | Swin2SR leicht 2× | Ja, etwa 8 MB | CPU oder GPU |
+| Video 4× hochskalieren (schnell) | Real-ESRGAN allgemein | Ja, etwa 2 MB | CPU oder GPU |
+| Video 4× hochskalieren (vollständig) | Real-ESRGAN RRDBNet | Ja, etwa 64 MB | CPU oder GPU (dedizierte Karte) |
+| Video 4× hochskalieren (Anime) | APISR | Ja, etwa 6 MB | CPU oder GPU |
 | Retuschieren (Schönheit und Make-up) und Gesichter unkenntlich machen | Face Mesh V2 | Ja, etwa 5 MB | Nur CPU |
 | Virtueller Assistent (Antworten in natürlicher Sprache) | Phi-4-mini-instruct | Ja, etwa 3,2 GB | CPU oder GPU |
 
@@ -567,6 +570,8 @@ Sucht nach Szenenwechseln im Video und erstellt an jedem einen Marker.
 ### Bild verbessern
 
 Vergrößert ein Foto um 2× und rekonstruiert dabei Details. Wählen Sie das Bild aus, gehen Sie zur Registerkarte **KI** und klicken Sie auf **Bild mit KI verbessern**. Der Clip verwendet nun das neue Bild. Um zum Original zurückzukehren, verwenden Sie **Rückgängig**.
+
+Vergrößert den Abschnitt des Videoclips um 4× und rekonstruiert dabei Details; es entsteht ein neues Video (mit dem Originalton), das der Clip anschließend verwendet; um zum Original zurückzukehren, verwenden Sie **Rückgängig**. Wählen Sie den Clip aus, gehen Sie zur Registerkarte **KI**, Abschnitt **Video hochskalieren (4×)**, wählen Sie das Modell und klicken Sie auf **Video hochskalieren**. Die Anwendung prüft Ihren Computer (Grafikkarte, Speicher) und empfiehlt das passende Modell samt Zeitschätzung: **Real-ESRGAN schnell** eignet sich für normale Videos und Computer ohne dedizierte Karte; **Real-ESRGAN vollständig** bietet die beste Treue bei echten Videos, erfordert aber eine dedizierte Grafikkarte; **APISR** ist für Anime und Zeichentrick. Die Option **Auf 4K begrenzen** reduziert das Ergebnis auf 3840 × 2160, wenn 4× darüber läge. Die Arbeit läuft auf diesem Computer, Bild für Bild, und kann abgebrochen werden.
 
 ### Virtueller Assistent
 

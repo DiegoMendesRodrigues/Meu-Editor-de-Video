@@ -20,7 +20,7 @@ OUT = os.path.join(ROOT, 'resources', 'i18n', 'origem.json')
 # Projetos com textos para o usuário (motores incluídos: mensagens de erro e nomes de efeitos).
 SKIP_DIRS = {'bin', 'obj'}
 # Instruções do modelo de linguagem do assistente virtual: já escritas em cada idioma, não são textos da interface.
-SKIP_FILES = {'HelpAssistantService.cs', 'CloudCostAndBudget.cs', 'ResultLibrary.cs', 'AssFormat.cs'}  # CloudCostAndBudget: ids e notas técnicas da estimativa; ResultLibrary: nomes de pasta e de arquivo, não texto da interface; AssFormat: o formato do arquivo ASS
+SKIP_FILES = {'HelpAssistantService.cs', 'CloudCostAndBudget.cs', 'ResultLibrary.cs', 'AssFormat.cs', 'VideoUpscaleService.cs', 'ScrollToTopOnBusy.cs'}  # VideoUpscaleService: erros técnicos do FFmpeg; CloudCostAndBudget: ids e notas técnicas da estimativa; ResultLibrary: nomes de pasta e de arquivo, não texto da interface; AssFormat: o formato do arquivo ASS
 # Diagnósticos internos dos adaptadores de nuvem (exceções e logs redigidos): nunca chegam à interface, que só mostra mensagens
 # fixas por código (SafeMessage) e as de Presentation/Application, essas sim traduzidas.
 SKIP_RELATIVE = (os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Providers'), os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Http'))

@@ -6,6 +6,7 @@ using CommunityToolkit.Mvvm.Input;
 using MeuEditorDeVideo.Presentation.Localization;
 using MeuEditorDeVideo.Presentation.Services;
 using MeuEditorDeVideo.Presentation.ViewModels.Timeline;
+using MeuEditorDeVideo.AIEngine.Models;
 using MeuEditorDeVideo.Application.Media;
 using MeuEditorDeVideo.Application.Projects;
 using MeuEditorDeVideo.Core.AI;
@@ -38,6 +39,8 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     private readonly ISpeechSynthesisService _tts;
     private readonly IMediaAnalysisService _analysis;
     private readonly IImageEnhancementService _enhancer;
+    private readonly IVideoUpscaleService _upscale;
+    private readonly CatalogModelInstaller _installer;
     private readonly IMediaImportService _import;
     private readonly IProjectService _projects;
     private readonly IDialogService _dialogs;
@@ -48,7 +51,8 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     public AiInspectorViewModel(TimelineViewModel timeline, IModelRegistry models, ISegmentationService segmentation,
         ISpeechRecognitionService speech, IVoiceActivityService vad, IVoiceEnhancementService voice, ISceneDetectionService scenes,
         IImageEnhancementService enhancer, IMediaImportService import, IProjectService projects, IDialogService dialogs,
-        ILogger<AiInspectorViewModel> logger, IReframeService reframe, ISpeechSynthesisService tts, IMediaAnalysisService analysis)
+        ILogger<AiInspectorViewModel> logger, IReframeService reframe, ISpeechSynthesisService tts, IMediaAnalysisService analysis,
+        IVideoUpscaleService upscale, CatalogModelInstaller installer)
     {
         Timeline = timeline;
         _models = models;
@@ -61,6 +65,8 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
         _tts = tts;
         _analysis = analysis;
         _enhancer = enhancer;
+        _upscale = upscale;
+        _installer = installer;
         _import = import;
         _projects = projects;
         _dialogs = dialogs;
@@ -185,6 +191,99 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     public partial string EnhancerStatus { get; set; } = "";
 
+    // Ampliação de vídeo 4× (Real-ESRGAN, APISR).
+    [ObservableProperty]
+    public partial IReadOnlyList<Option<string>> UpscaleChoices { get; set; } = [];
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(UpscaleVideoCommand))]
+    public partial Option<string>? SelectedUpscale { get; set; }
+
+    /// <summary>Para que serve o modelo escolhido e quanto deve demorar neste computador.</summary>
+    [ObservableProperty]
+    public partial string UpscaleDetail { get; set; } = "";
+
+    /// <summary>O tempo estimado (ex.: "cerca de 4 min"), mostrado em negrito entre <see cref="UpscaleDetail"/> e <see cref="UpscaleDetailEnd"/>.</summary>
+    [ObservableProperty]
+    public partial string UpscaleEstimate { get; set; } = "";
+
+    /// <summary>Texto que vem depois do tempo estimado (ponto final e o aviso de modelo não instalado).</summary>
+    [ObservableProperty]
+    public partial string UpscaleDetailEnd { get; set; } = "";
+
+    /// <summary>Resumo do hardware e do que ele significa para a escolha do modelo.</summary>
+    [ObservableProperty]
+    public partial string UpscaleAdvice { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool UpscaleFit4K { get; set; } = true;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(UpscaleVideoCommand))]
+    public partial bool UpscaleAvailable { get; set; }
+
+    private IReadOnlyList<UpscaleOption> _upscaleOptions = [];
+
+    /// <summary>O modelo escolhido ainda não está instalado: mostra o botão de instalar.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(InstallUpscaleModelCommand))]
+    public partial bool UpscaleNeedsInstall { get; set; }
+
+    [ObservableProperty]
+    public partial string UpscaleInstallText { get; set; } = "";
+
+    partial void OnSelectedUpscaleChanged(Option<string>? value) => UpdateUpscaleDetail();
+
+    private void UpdateUpscaleDetail()
+    {
+        var o = SelectedUpscale is { } s ? _upscaleOptions.FirstOrDefault(x => x.Id == s.Value) : null;
+        if (o is null)
+        {
+            UpscaleDetail = UpscaleEstimate = UpscaleDetailEnd = "";
+            return;
+        }
+        // O tempo vai numa parte própria (em negrito na tela); a frase traduzida é partida no ponto onde ele entra.
+        var estimated = o.EstimateSeconds > 0;
+        var sentence = estimated
+            ? Translator.F(" Tempo estimado neste computador para o trecho selecionado: {0}.", EstimateMarker).Split(EstimateMarker)
+            : [""];
+        UpscaleDetail = Translator.T(o.WhenToUse) + sentence[0];
+        UpscaleEstimate = estimated ? FormatDuration(o.EstimateSeconds) : "";
+        UpscaleDetailEnd = (estimated && sentence.Length > 1 ? sentence[1] : "")
+            + (o.Installed ? "" : Translator.T(" Este modelo ainda não está instalado: instale-o aqui mesmo, no botão abaixo."));
+        UpscaleNeedsInstall = o is { Installed: false };
+        UpscaleInstallText = o is { Installed: false } && _installer.Catalog.Find(o.Id) is { } entry
+            ? $"Instalar este modelo ({ModelItemViewModel.FormatBytes(entry.TotalBytes)})"
+            : "";
+    }
+
+    private const string EstimateMarker = "\u0001";
+
+    private static string FormatDuration(double seconds) =>
+        seconds < 90 ? Translator.F("cerca de {0} s", Math.Max(1, Math.Round(seconds)).ToString("0", Pt))
+        : seconds < 5400 ? Translator.F("cerca de {0} min", Math.Round(seconds / 60).ToString("0", Pt))
+        : Translator.F("cerca de {0} h", (seconds / 3600).ToString(seconds < 36000 ? "0.0" : "0", Pt));
+
+    private string HardwareText()
+    {
+        var h = _upscale.Hardware;
+        var gpu = h.GpuName.Length == 0 ? "sem placa de vídeo detectada"
+            : h.VideoMemoryGb > 0 ? $"{h.GpuName} ({h.VideoMemoryGb.ToString("0.#", Pt)} GB de memória de vídeo)"
+            : h.Dedicated ? h.GpuName : $"{h.GpuName} (integrada)";
+        var use = h.GpuInUse ? "A IA usará a placa de vídeo." : "A IA usará o processador (a placa de vídeo está desligada nas configurações ou indisponível).";
+        return $"Seu computador: {gpu}; {h.MemoryGb.ToString("0.#", Pt)} GB de memória. {use}";
+    }
+
+    /// <summary>Lê o trecho do clipe selecionado (arquivo, tamanho, taxa e intervalo de origem), ou nulo.</summary>
+    private (string Path, MediaAsset Asset, double Start, double Seconds)? UpscaleTarget()
+    {
+        if (VisualClip() is not { } cur || Timeline.Project is not { } project || cur.Clip.MediaAssetId is not { } id
+            || project.FindMedia(id) is not { Kind: MediaKind.Video, Width: > 0, Height: > 0 } asset
+            || !Timeline.MediaPaths.TryGetValue(id, out var path)) return null;
+        var seconds = cur.Clip.Speed.SourceDurationOf(cur.Clip.Duration).TotalSeconds;
+        return (path, asset, cur.Clip.SourceIn.TotalSeconds, seconds);
+    }
+
     /// <summary>Quanto do som original é removido na redução de ruído (%).</summary>
     [ObservableProperty]
     public partial double DenoiseStrength { get; set; } = 85;
@@ -216,7 +315,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(RemoveBackgroundCommand), nameof(PrecomputeMattesCommand), nameof(TrackPersonCommand),
         nameof(GenerateSubtitlesCommand), nameof(IsolateVoiceCommand), nameof(DenoiseCommand), nameof(RemoveSilenceCommand),
-        nameof(DetectScenesCommand), nameof(EnhanceImageCommand), nameof(CancelCommand), nameof(ReframeProjectCommand),
+        nameof(DetectScenesCommand), nameof(EnhanceImageCommand), nameof(UpscaleVideoCommand), nameof(InstallUpscaleModelCommand), nameof(CancelCommand), nameof(ReframeProjectCommand),
         nameof(TextToSpeechCommand), nameof(AnalyzeMediaCommand), nameof(MatchColorCommand))]
     public partial bool IsBusy { get; set; }
 
@@ -249,6 +348,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             VoiceAvailable = _voice.IsAvailable;
             VadAvailable = _vad.IsAvailable;
             EnhancerAvailable = _enhancer.IsAvailable;
+            UpscaleAvailable = _upscale.IsAvailable;
             SegmentationStatus = StatusText(SegmentationAvailable, Ready(ModelCapability.PersonSegmentation));
             SpeechStatus = StatusText(SpeechAvailable, Ready(ModelCapability.SpeechRecognition));
             VoiceStatus = StatusText(VoiceAvailable, Ready(ModelCapability.SpeechEnhancement));
@@ -270,6 +370,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             IsVideo = visualAsset?.Kind == MediaKind.Video;
             IsImage = visualAsset?.Kind == MediaKind.Image;
             HasAudio = audio is not null;
+            RefreshUpscale(visualAsset);
 
             var effect = visual is { } v ? v.Clip.Effects.FirstOrDefault(e => e.Type == EffectCatalog.AiBackground) : null;
             HasBackgroundEffect = effect is not null;
@@ -291,6 +392,33 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
         {
             _updating = false;
         }
+    }
+
+    private void RefreshUpscale(MediaAsset? asset)
+    {
+        if (asset is not { Kind: MediaKind.Video, Width: > 0, Height: > 0 })
+        {
+            _upscaleOptions = [];
+            UpscaleChoices = [];
+            SelectedUpscale = null;
+            return;
+        }
+        var target = UpscaleTarget();
+        var fps = asset.FrameRate?.Value ?? 30;
+        _upscaleOptions = _upscale.Describe(asset.Width, asset.Height, fps, target?.Seconds ?? asset.Duration.TotalSeconds);
+        var keep = SelectedUpscale?.Value;
+        UpscaleChoices = _upscaleOptions
+            .Select(o => new Option<string>(o.Id, Translator.T(o.Name) + (o.Recommended ? " (recomendado)" : "") + (o.Installed ? "" : " · não instalado")))
+            .ToList();
+        SelectedUpscale = UpscaleChoices.FirstOrDefault(c => c.Value == keep)
+            ?? UpscaleChoices.FirstOrDefault(c => _upscaleOptions.First(o => o.Id == c.Value) is { Recommended: true, Installed: true })
+            ?? UpscaleChoices.FirstOrDefault(c => _upscaleOptions.First(o => o.Id == c.Value).Installed)
+            ?? UpscaleChoices.FirstOrDefault();
+        var best = _upscaleOptions.FirstOrDefault(o => o.Recommended);
+        UpscaleAdvice = HardwareText() + " "
+            + (best is null ? "" : $"Indicado: {Translator.T(best.Name)}. ")
+            + "Em vídeo de anime ou desenho, prefira o APISR. O processamento é feito neste computador e pode demorar; você pode cancelar a qualquer momento.";
+        UpdateUpscaleDetail();
     }
 
     private string Ready(ModelCapability capability) =>
@@ -612,6 +740,62 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             var newId = imported.Imported[0].Id;
             Timeline.Execute(new UpdateClipCommand(Timeline.SequenceId, cur.Clip.Id, c => c with { MediaAssetId = newId }, "Melhorar imagem (IA)"));
             Status = $"Imagem ampliada para {imported.Imported[0].Width}×{imported.Imported[0].Height}.";
+        });
+    }
+
+    // ---------------------------------------------------------------- ampliação de vídeo 4×
+
+    private bool CanInstallUpscaleModel() => !IsBusy && UpscaleNeedsInstall;
+
+    /// <summary>Baixa e instala o modelo escolhido a partir do catálogo oficial (origem fixa, SHA-256 conferido), depois de o usuário confirmar.</summary>
+    [RelayCommand(CanExecute = nameof(CanInstallUpscaleModel))]
+    private async Task InstallUpscaleModelAsync()
+    {
+        if (SelectedUpscale is not { } choice || _installer.Catalog.Find(choice.Value) is not { } entry) return;
+        var plan = _installer.Plan([entry.Id]);
+        var bytes = _installer.DownloadBytes(plan);
+        if (!_dialogs.Confirm("Instalar modelo de IA", $"Baixar e instalar \"{Translator.T(entry.Name)}\"?\n\n"
+            + $"Serão baixados {ModelItemViewModel.FormatBytes(bytes)} de huggingface.co, em endereço fixo e com a assinatura SHA-256 conferida. "
+            + "Nenhum dado seu é enviado: o vídeo continua somente neste computador.")) return;
+        await RunAsync("Instalando o modelo…", async (progress, ct) =>
+        {
+            var report = new Progress<ModelInstallProgress>(p => ((IProgress<double>)progress).Report(p.TotalBytes > 0 ? p.Bytes / (double)p.TotalBytes : 0));
+            await _installer.InstallAsync(plan, report, ct);
+            _models.Refresh();
+            Status = $"Modelo instalado: {Translator.T(entry.Name)}.";
+        });
+    }
+
+    private bool CanUpscaleVideo() => !IsBusy && IsVideo && UpscaleAvailable && SelectedUpscale is not null
+        && _upscaleOptions.FirstOrDefault(o => o.Id == SelectedUpscale.Value) is { Installed: true };
+
+    /// <summary>Amplia o trecho do clipe com IA, gera um novo vídeo na biblioteca e o coloca no lugar do original (desfazer volta ao original).</summary>
+    [RelayCommand(CanExecute = nameof(CanUpscaleVideo))]
+    private async Task UpscaleVideoAsync()
+    {
+        if (UpscaleTarget() is not { } t || SelectedUpscale is not { } choice || VisualClip() is not { } cur) return;
+        var (width, height) = _upscale.OutputSize(t.Asset.Width, t.Asset.Height, UpscaleFit4K);
+        var option = _upscaleOptions.FirstOrDefault(o => o.Id == choice.Value);
+        if (!_dialogs.Confirm("Ampliar vídeo", $"Ampliar {t.Asset.Width}×{t.Asset.Height} para {width}×{height} com {Translator.T(option?.Name ?? "")}?\n\n"
+            + (option is { EstimateSeconds: > 0 } ? Translator.F("Tempo estimado: {0}. ", FormatDuration(option.EstimateSeconds)) : "")
+            + "O trabalho roda neste computador, quadro a quadro, e o editor fica ocupado até terminar (você pode cancelar).")) return;
+        await RunAsync("Ampliando o vídeo…", async (progress, ct) =>
+        {
+            var folder = GeneratedFolder();
+            Directory.CreateDirectory(folder);
+            var output = UniquePath(Path.Combine(folder, Path.GetFileNameWithoutExtension(t.Asset.Name) + $" (ampliado {width}x{height}).mp4"));
+            await _upscale.UpscaleAsync(new UpscaleJob(t.Path, output, choice.Value, t.Asset.Width, t.Asset.Height,
+                t.Asset.FrameRate?.Value ?? 30, t.Start, t.Seconds, UpscaleFit4K), progress, ct);
+            var imported = await _import.ImportAsync([output], "IA", null, ct);
+            if (imported.Imported.Count == 0)
+            {
+                Status = "O vídeo foi gerado, mas não pôde ser importado.";
+                return;
+            }
+            var newId = imported.Imported[0].Id;
+            Timeline.Execute(new UpdateClipCommand(Timeline.SequenceId, cur.Clip.Id,
+                c => c with { MediaAssetId = newId, SourceIn = MediaTime.Zero }, "Ampliar vídeo (IA)"));
+            Status = $"Vídeo ampliado para {imported.Imported[0].Width}×{imported.Imported[0].Height}.";
         });
     }
 

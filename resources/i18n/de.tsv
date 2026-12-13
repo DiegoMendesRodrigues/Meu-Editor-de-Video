@@ -3916,3 +3916,65 @@ b413797f	Dunkel (Schatten aufhellen)
 8fd9405f	Verbessert Nachtvideos: In dunklen Szenen werden Schatten aufgehellt und Details wiederhergestellt; in gut beleuchteten Szenen werden Rauschen und sehr helle Bereiche reduziert.
 06c726bf	Lichter schützen
 3e659bfe	Szenentyp
+ae45077b	APISR 4× (Anime und Animation)
+a96d343b	Vergrößert 4× mit dem vollständigen Real-ESRGAN-Netz (RRDBNet): am treuesten bei echten Fotos und Videos, aber am langsamsten und schwersten.
+7177daa3	Vergrößert 4× mit APISR, gedacht für Anime, Zeichentrick und Bilder mit klaren Linien; bei echtem Video wirkt das Ergebnis oft wie gemalt.
+a67e75ea	Vergrößert Videos 4× mit dem kompakten Real-ESRGAN-Netz: das schnellste der drei, gut für normale, komprimierte oder niedrig aufgelöste Videos.
+9b26213a	Video 4× vergrößern: Anime, Zeichentrick und Grafiken
+8a6dbd98	Video 4× vergrößern: höchste Qualität bei echtem Material, für eine dedizierte Grafikkarte
+0c9559ed	Video 4× vergrößern: schnell, für normale Videos und Computer ohne dedizierte Grafikkarte
+c189914a	Videovergrößerung (Superauflösung)
+6c40ec03	Kiteretsu77/APISR 4x GRL GAN (ONNX-Export Xenova/4x_APISR_GRL_GAN_generator-onnx)
+f487a839	Real-ESRGAN vollständig 4× (RRDBNet)
+9d4776ca	Real-ESRGAN schnell 4× (allgemein)
+cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX-Export SceneWorks/real-esrgan-onnx)
+47097e96	xinntao/Real-ESRGAN realesr-general-x4v3 (ONNX-Export FuryTMP/RealESR_Gx4_fp16)
+0f17cf7d	 (hochskaliert {0}x{1}).mp4
+6af1555a	 (empfohlen)
+727376eb	 Geschätzte Zeit auf diesem Computer für den gewählten Abschnitt: {0}.
+163f0a99	 {0}Für Anime- oder Zeichentrickvideos bevorzugen Sie APISR. Die Verarbeitung läuft auf diesem Computer und kann dauern; Sie können jederzeit abbrechen.
+d33ff793	 · nicht installiert
+b4e5934c	Die KI verwendet die Grafikkarte.
+b07d866d	Die KI verwendet den Prozessor (die Grafikkarte ist in den Einstellungen ausgeschaltet oder nicht verfügbar).
+309abe25	Die beste Treue bei echten Fotos und Videos, aber das langsamste und schwerste. Empfohlen für eine dedizierte Grafikkarte.
+56e3ca63	APISR (Anime und Animation)
+62d0762b	Vergrößert 4× und verkleinert auf 4K, wenn die Größe überschritten wird; ausgeschaltet ist das Ergebnis immer 4× größer.
+3c2f871a	Video wird hochskaliert…
+c8e070d4	Video hochskalieren
+49d47d04	Video hochskalieren (4×)
+43c978f0	Video hochskalieren (KI)
+9e742826	Video mit KI hochskalieren
+89590c65	{0}×{1} mit {4} auf {2}×{3} hochskalieren?\n\n
+57cdceed	{0}×{1} mit {4} auf {2}×{3} hochskalieren?\n\n{5}Die Arbeit läuft auf diesem Computer, Bild für Bild, und der Editor bleibt bis zum Ende beschäftigt (Sie können abbrechen).
+e1d3504e	Für Anime- oder Zeichentrickvideos bevorzugen Sie APISR. Die Verarbeitung läuft auf diesem Computer und kann dauern; Sie können jederzeit abbrechen.
+5e358f1a	Gemacht für Anime, Zeichentrick und Grafiken mit klaren Linien. Bei echtem Video wirkt das Ergebnis oft wie gemalt.
+35bc248b	Empfohlen: {0}. 
+1e16b6ff	Auf 4K begrenzen (3840 × 2160)
+b72c58cc	Hochskalierungsmodell
+a72d42a0	Das schnellste. Gut für normale, komprimierte oder niedrig aufgelöste Videos und für Computer ohne dedizierte Grafikkarte.
+e0f4ee2e	Die Arbeit läuft auf diesem Computer, Bild für Bild, und der Editor bleibt bis zum Ende beschäftigt (Sie können abbrechen).
+99a38d04	Das Video wurde erzeugt, konnte aber nicht importiert werden.
+6d1c0951	Real-ESRGAN vollständig
+7ad28e99	Real-ESRGAN schnell
+7a3071f7	Ihr Computer: {0}; {1} GB Speicher. {2}
+c1b05e10	Geschätzte Zeit: {0}. 
+f6afb1e3	Video auf {0}×{1} hochskaliert.
+47fc0783	etwa {0} Std.
+f744f3cc	etwa {0} Min.
+3a86413e	etwa {0} Sek.
+bac3beb0	keine Grafikkarte erkannt
+9a908266	{0} (integriert)
+7f4d401a	{0} ({1} GB Videospeicher)
+e3414a02	 Dieses Modell ist noch nicht installiert: Installieren Sie es gleich hier mit der Schaltfläche unten.
+45eee0cd	Lädt das Modell von einer festen offiziellen Quelle und prüft die SHA-256-Signatur; es werden keine Ihrer Daten gesendet.
+cb5576f9	„{0}“ herunterladen und installieren?\n\n
+74f9f2cf	„{0}“ herunterladen und installieren?\n\nEs werden {1} von huggingface.co heruntergeladen, von einer festen Adresse und mit geprüfter SHA-256-Signatur. Es werden keine Ihrer Daten gesendet: Das Video bleibt nur auf diesem Computer.
+4d27c2c9	Modell wird installiert…
+308f82a3	Dieses Modell installieren ({0})
+6010f011	Hochskalierungsmodell installieren
+4f800241	Modell installiert: {0}.
+5db043b5	Es werden {0} von huggingface.co heruntergeladen, von einer festen Adresse und mit geprüfter SHA-256-Signatur. 
+29f88a45	Es werden keine Ihrer Daten gesendet: Das Video bleibt nur auf diesem Computer.
+0f43ce76	Bitte warten Sie, bis der Vorgang beendet ist. Sie können jederzeit abbrechen.
+df87f243	Bitte warten
+840f184b	Verarbeitung läuft

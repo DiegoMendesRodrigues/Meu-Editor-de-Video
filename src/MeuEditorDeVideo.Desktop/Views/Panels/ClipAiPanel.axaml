@@ -3,6 +3,7 @@
              Classes="inspetor"
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
              xmlns:ins="using:MeuEditorDeVideo.Presentation.ViewModels.Inspector"
              xmlns:conv="using:MeuEditorDeVideo.Desktop.Converters"
              x:DataType="ins:AiInspectorViewModel">
@@ -22,7 +23,7 @@
     <Grid>
         <TextBlock Text="Selecione um clipe na linha do tempo para usar os recursos de inteligência artificial (processados neste computador)."
                    TextWrapping="Wrap" Margin="12" Classes="med-muted" IsVisible="{Binding !HasClip}" />
-        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10,4,10,10"
+        <ScrollViewer ctl:ScrollToTopOnBusy.Enabled="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10,4,10,10"
                       IsVisible="{Binding HasClip}">
             <StackPanel>
                 <TextBlock Text="{Binding ClipTitle}" FontWeight="SemiBold" Foreground="{DynamicResource Med.Text}" TextTrimming="CharacterEllipsis" Margin="0,6,0,0" />
@@ -31,7 +32,13 @@
                 <Border IsVisible="{Binding IsBusy}" Background="{DynamicResource Med.PanelAlt}"
                         CornerRadius="4" Padding="8" Margin="0,10,0,0">
                     <StackPanel>
-                        <TextBlock Text="{Binding BusyText}" Foreground="{DynamicResource Med.Text}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <!-- Arco que gira: mostra que há trabalho em andamento e que é preciso aguardar. -->
+                            <ctl:BusySpinner Width="18" Height="18" Brush="{DynamicResource Med.Accent}" VerticalAlignment="Center"
+                                             AutomationProperties.Name="Aguarde" ToolTip.Tip="Aguarde" />
+                            <TextBlock Text="{Binding BusyText}" Foreground="{DynamicResource Med.Text}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                        <TextBlock Text="Aguarde até terminar. Você pode cancelar a qualquer momento." Classes="ai-status" Margin="0,4,0,0" />
                         <DockPanel Margin="0,6,0,0">
                             <Button DockPanel.Dock="Right" Content="Cancelar" Classes="ins-small" Margin="6,0,0,0"
                                     Command="{Binding CancelCommand}" AutomationProperties.Name="Cancelar processamento de IA" />
@@ -40,11 +47,12 @@
                         </DockPanel>
                     </StackPanel>
                 </Border>
-                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="{DynamicResource Med.Text}" Margin="0,8,0,0" />
+                <TextBlock Text="{Binding Status}" TextWrapping="Wrap" Foreground="{DynamicResource Med.Text}" Margin="0,8,0,0"
+                           IsVisible="{Binding Status, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
                 <!-- Fundo e pessoas -->
                 <StackPanel IsVisible="{Binding IsVisualMedia}">
-                    <TextBlock Text="Fundo e pessoas" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Fundo e pessoas" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding SegmentationStatus}" Classes="ai-status" />
                     <Grid ColumnDefinitions="92,*" RowDefinitions="Auto,Auto" Margin="0,0,0,4">
                         <TextBlock Text="Novo fundo" Classes="ins-label" />
@@ -74,7 +82,7 @@
 
                 <!-- Cenas -->
                 <StackPanel IsVisible="{Binding IsVideo}">
-                    <TextBlock Text="Cenas" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Cenas" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding SceneStatus}" Classes="ai-status" />
                     <DockPanel Margin="0,0,0,4">
                         <TextBlock Text="Sensibilidade" Classes="ins-label" Width="92" />
@@ -89,7 +97,7 @@
 
                 <!-- Combinar cor -->
                 <StackPanel IsVisible="{Binding IsVisualMedia}">
-                    <TextBlock Text="Cor" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Cor" Classes="ins-section" /></Border>
                     <Button Content="Combinar cor com o clipe anterior" Command="{Binding MatchColorCommand}" Classes="ai-button"
                             AutomationProperties.Name="Combinar cor com o clipe anterior"
                             ToolTip.Tip="Iguala a cor e o contraste deste clipe aos do clipe anterior da trilha (efeito Combinar cor, ajustável na aba Cor)." />
@@ -97,15 +105,36 @@
 
                 <!-- Melhoria de imagem -->
                 <StackPanel IsVisible="{Binding IsImage}">
-                    <TextBlock Text="Imagem" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Imagem" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding EnhancerStatus}" Classes="ai-status" />
                     <Button Content="Melhorar imagem (ampliar 2×)" Command="{Binding EnhanceImageCommand}" Classes="ai-button"
                             AutomationProperties.Name="Melhorar imagem com IA" />
                 </StackPanel>
 
+                <!-- Ampliação de vídeo 4× -->
+                <StackPanel IsVisible="{Binding IsVideo}">
+                    <Border Classes="ins-secao"><TextBlock Text="Ampliar vídeo (4×)" Classes="ins-section" /></Border>
+                    <TextBlock Text="{Binding UpscaleAdvice}" Classes="ai-status" />
+                    <DockPanel Margin="0,0,0,4">
+                        <TextBlock Text="Modelo" Classes="ins-label" Width="92" />
+                        <ComboBox ItemsSource="{Binding UpscaleChoices}" SelectedItem="{Binding SelectedUpscale}" HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="Modelo de ampliação" />
+                    </DockPanel>
+                    <TextBlock Classes="ai-status">
+                        <Run Text="{Binding UpscaleDetail}" /><Run Text="{Binding UpscaleEstimate}" FontWeight="Bold" Foreground="{DynamicResource Med.Text}" /><Run Text="{Binding UpscaleDetailEnd}" />
+                    </TextBlock>
+                    <Button Content="{Binding UpscaleInstallText}" Command="{Binding InstallUpscaleModelCommand}" Classes="ai-button"
+                            IsVisible="{Binding UpscaleNeedsInstall}" AutomationProperties.Name="Instalar o modelo de ampliação"
+                            ToolTip.Tip="Baixa o modelo de uma origem oficial fixa e confere a assinatura SHA-256; nenhum dado seu é enviado." />
+                    <CheckBox Content="Limitar a 4K (3840 × 2160)" IsChecked="{Binding UpscaleFit4K}" Margin="0,2,0,4"
+                              ToolTip.Tip="Amplia 4× e reduz ao tamanho 4K quando passar dele; desligado, o resultado é sempre 4× maior." />
+                    <Button Content="Ampliar vídeo" Command="{Binding UpscaleVideoCommand}" Classes="ai-button"
+                            AutomationProperties.Name="Ampliar vídeo com IA" />
+                </StackPanel>
+
                 <!-- Fala e áudio -->
                 <StackPanel IsVisible="{Binding HasAudio}">
-                    <TextBlock Text="Legendas automáticas" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Legendas automáticas" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding SpeechStatus}" Classes="ai-status" />
                     <DockPanel Margin="0,0,0,4">
                         <TextBlock Text="Idioma" Classes="ins-label" Width="92" />
@@ -115,7 +144,7 @@
                     <Button Content="Gerar legendas" Command="{Binding GenerateSubtitlesCommand}" Classes="ai-button"
                             AutomationProperties.Name="Gerar legendas com IA" />
 
-                    <TextBlock Text="Voz" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Voz" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding VoiceStatus}" Classes="ai-status" />
                     <CheckBox Content="Silenciar o áudio original" IsChecked="{Binding MuteOriginal}" Margin="0,2,0,4" />
                     <Button Content="Isolar voz (voz e ambiente separados)" Command="{Binding IsolateVoiceCommand}" Classes="ai-button"
@@ -128,7 +157,7 @@
                     <Button Content="Reduzir ruído" Command="{Binding DenoiseCommand}" Classes="ai-button"
                             AutomationProperties.Name="Reduzir ruído com IA" />
 
-                    <TextBlock Text="Silêncios" Classes="ins-section" />
+                    <Border Classes="ins-secao"><TextBlock Text="Silêncios" Classes="ins-section" /></Border>
                     <TextBlock Text="{Binding VadStatus}" Classes="ai-status" />
                     <DockPanel Margin="0,0,0,4">
                         <TextBlock Text="Pausa mínima" Classes="ins-label" Width="92" />
