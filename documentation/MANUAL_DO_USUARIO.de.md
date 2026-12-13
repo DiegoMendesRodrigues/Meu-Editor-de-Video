@@ -8,6 +8,8 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 
 **Version 1.5.0 (7. Dezember 2026): Remote- und Cloud-KI.** Die größte Neuerung ist die **Zentrale für Remote- und Cloud-KI**. Sie verbindet den Editor mit externen Anbietern künstlicher Intelligenz (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen und Kie.ai), um mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen zu erzeugen und Texte zu schreiben. Sie ist ausgeschaltet, und ohne Ihre Erlaubnis bei jedem Senden verlässt nichts Ihren Computer. Die Einzelheiten finden Sie unter **Zentrale für Remote- und Cloud-KI** im Abschnitt **Künstliche Intelligenz**.
 
+![Modellkatalog, mit den Filtern, der Modellliste und dem Formular des gewählten Modells.](imagens/de/central-catalogo.jpg)
+
 - **Übersicht, Anbieter und Modellkatalog:** Hinterlegen Sie den Schlüssel jedes Anbieters, sehen Sie das Guthaben und filtern Sie die Modelle nach Anbieter, Inhaltsart und danach, was das Modell macht.
 - **Preisvergleich und Kostensimulator:** Schätzen Sie die Kosten, bevor Sie irgendetwas senden.
 - **Zustimmung bei jedem Senden, Kostenlimits und Verbrauchsverlauf:** Sie sehen, was gesendet wird, kontrollieren Ihre Ausgaben und verfolgen den Verbrauch nach Zeitraum und Anbieter.
@@ -22,6 +24,8 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 - **Video hochskalieren (4×):** vergrößert den Clipabschnitt mit dem für Ihren Computer gewählten Modell (Grafikkarte oder Prozessor), mit geschätzter Zeit.
 - **Stimme:** **Stimme verbessern** und **Stimme verschönern** in Echtzeit, fertige Szenarien nach dem Ton des Clips kalibriert, KI-Rauschreduzierung und Trennung von Stimme und Musik. Der Originalton bleibt auf der Zeitleiste, auf einer stummgeschalteten Spur.
 - **Intelligente Masken:** Der **Intelligente Pinsel** zeichnet die Maske eines Objekts mit wenigen Klicks; **Objekt verfolgen** lässt die Maske dem Objekt im Video folgen (und hält an einem Szenenschnitt von selbst an); **Objekt verwenden** wendet Farbe, Unschärfe oder Schwarzweiß nur auf das Objekt oder nur auf den Hintergrund an.
+- **Objekt entfernen, Objektfarbe und eigene Ebene:** Mit einer Maske füllt **Objekt entfernen** (LaMa) die Lücke mit dem Hintergrund, **Farbe des Objekts korrigieren** korrigiert nur dessen Farbe und **Objekt auf eigener Ebene** bringt es auf eine Spur darüber. Die Verfolgung bekam **Im nächsten Take fortfahren** und eine genauere Zeitschätzung.
+- Der **Virtuelle Assistent** antwortet jetzt auch zu den KI: Anbieter, Modelle, Preise und Vergleiche der KI-Zentrale sowie die lokale KI.
 - Eine blaue Linie trennt die Abschnitte der Reiter von Eigenschaften, und lange Aufgaben zeigen oben im Bereich einen Fortschrittshinweis.
 
 **Version 1.4.1 (4. Dezember 2026).**
@@ -399,8 +403,8 @@ Diese Funktionen befinden sich auf der Registerkarte **Komposition**. Sie funkti
 
 - **Masken**: Erstellen Sie eine Form mit **+ Rechteck**, **+ Ellipse** oder **+ Frei** (Punkte, mit Strg+Klick im Monitor). Die Maske beschneidet, was vom Clip sichtbar ist. Sie können Masken addieren, subtrahieren oder schneiden, die Maske umkehren und die Kontur weichzeichnen.
 - **Intelligenter Pinsel**: Streichen Sie unter **+ Intelligenter Pinsel** im Monitor mit dem Pinsel über ein beliebiges Objekt (eine Person, einen Hut, ein Auto), und die KI zeichnet sofort dessen Maske. Klicken oder ziehen schließt ein; **Alt+Klick** oder Rechtsklick schließt Überflüssiges aus. **Eingabe** (oder **Übernehmen** in der Leiste über dem Monitor) erstellt die Maske, **Esc** bricht ab und **Rücktaste** macht den letzten Punkt rückgängig. Die erstellte Maske ist eine gewöhnliche freie Maske: Passen Sie Punkte, Weichzeichnung, Umkehrung und Formschlüssel wie bei den anderen an. Verwendet wird das Bild am Cursor; ein Bewegen des Cursors bricht den Pinsel ab. Ist das Modell für die intelligente Auswahl (SAM 2, etwa 190 MB) noch nicht installiert, zeigt der Abschnitt selbst die Schaltfläche **Modell für die intelligente Auswahl installieren**. Alles läuft auf diesem Computer.
-- **Objekt im Video verfolgen**: Wählen Sie bei ausgewählter freier Maske unter **Objekt im Video verfolgen** die **Richtung** (Cursor bis Ende, bis Anfang oder ganzer Clip) und den **Modus** (Schnell, Ausgewogen oder Genau) und klicken Sie auf **Objekt verfolgen**. Die Maske folgt dem Objekt und erhält Formschlüssel. Zum Korrigieren die Form in einem Bild anpassen und von dort erneut verfolgen. Mit Grafikkarte dauert es etwa 0,2 s pro verarbeitetem Bild, mit dem Prozessor etwa 2 s. Die Verfolgung zeigt vor dem Start die geschätzte Zeit und hält an einem Szenenschnitt von selbst an (ab dort wird die Maske nicht verändert).
-- **Objekt verwenden**: Bei ausgewählter Maske verbinden die Schaltflächen **Farbe nur auf dem Objekt**, **Hintergrund weichzeichnen**, **Hintergrund in Schwarzweiß** und **Objekt freistellen** die Maske (Optionen Umkehren und Farbmaske) mit einem Effekt in einem einzigen Bearbeitungsschritt, und die verfolgte Maske gilt weiter im ganzen Video. Die Effekte des Clips gelten dann nur innerhalb (oder nur außerhalb) der Maske.
+- **Objekt im Video verfolgen**: Wählen Sie bei ausgewählter freier Maske unter **Objekt im Video verfolgen** die **Richtung** (Cursor bis Ende, bis Anfang oder ganzer Clip) und den **Modus** (Schnell, Ausgewogen oder Genau) und klicken Sie auf **Objekt verfolgen**. Die Maske folgt dem Objekt und erhält Formschlüssel. Zum Korrigieren die Form in einem Bild anpassen und von dort erneut verfolgen. Mit Grafikkarte dauert es etwa 0,2 s pro verarbeitetem Bild, mit dem Prozessor etwa 2 s. Die Verfolgung zeigt vor dem Start die geschätzte Zeit und hält an einem Szenenschnitt von selbst an (ab dort wird die Maske nicht verändert). Verschwindet das Objekt an einem Szenenschnitt, hält die Verfolgung dort an; **Im nächsten Take fortfahren** setzt den Cursor auf das erste Bild des nächsten Takes und schaltet den intelligenten Pinsel ein, schon mit einem Punkt dort, wo das Objekt war, damit Sie das Objekt neu markieren und von dort verfolgen. Die geschätzte Zeit passt sich der bei der letzten Verfolgung gemessenen Zeit an, ohne das Laden des Modells.
+- **Objekt verwenden**: Bei ausgewählter Maske verbinden die Schaltflächen **Farbe nur auf dem Objekt**, **Hintergrund weichzeichnen**, **Hintergrund in Schwarzweiß** und **Objekt freistellen** die Maske (Optionen Umkehren und Farbmaske) mit einem Effekt in einem einzigen Bearbeitungsschritt, und die verfolgte Maske gilt weiter im ganzen Video. Die Effekte des Clips gelten dann nur innerhalb (oder nur außerhalb) der Maske. Drei weitere Schaltflächen: **Farbe des Objekts korrigieren** analysiert nur die Pixel des Objekts (der animierten Maske folgend) und wendet die Farbkorrektur mit einem Klick darauf an; **Objekt auf eigener Ebene** kopiert das Objekt auf eine neue Spur über dem Clip, damit Sie es verschieben, drehen, vergrößern oder mit Effekten versehen können, ohne den Hintergrund anzutasten; und **Objekt entfernen** füllt den Maskenbereich in allen Bildern des Clips mit dem Hintergrund, der vermutlich dahinter liegt (LaMa-Modell, das über die Schaltfläche an Ort und Stelle installiert wird; es läuft auf dem Prozessor, etwa 1,6 s pro Bild, und die geschätzte Zeit wird vor dem Start angezeigt). Das neue Video ersetzt das des Clips, ohne die Maske, und **Rückgängig** kehrt zum Original zurück.
 - **Farbmaske (nur Effekte)**: Wenn aktiviert, beschneidet die Maske den Clip nicht; sie begrenzt Farbkorrektur und Effekte auf ihren Bereich (zum Beispiel nur das Gesicht aufhellen oder nur ein Nummernschild unscharf machen). Der weiche Rand der Maske bildet den Übergang.
 - **Formschlüssel**: Mit der Schaltfläche **◇ Formschlüssel** ändert die Maske im Lauf der Zeit ihre Form.
 - **Bewegungsverfolgung**: Markieren Sie ein Objekt im Monitor, klicken Sie auf **Verfolgen**, und das Programm folgt diesem Objekt. Ein anderer Clip kann dann mit der Option **Folgen** der Bewegung **folgen**. Verwenden Sie **Lösen**, um es auszuschalten.
@@ -507,7 +511,7 @@ Die Effekte werden in der Reihenfolge angewendet, in der sie in der Liste **Ange
 
 ![KI-Bereich der Bibliothek und die Registerkarte Künstliche Intelligenz der Eigenschaften.](imagens/de/ia.jpg)
 
-Die Funktionen der künstlichen Intelligenz, die in diesem Abschnitt beschrieben sind, laufen ausschließlich auf Ihrem Computer. Weder Video noch Audio, Bild oder Text wird ins Internet gesendet. Die Cloud-KI ist eine eigene, optionale Funktion, die standardmäßig ausgeschaltet ist: Siehe **KI-Zentrale (Cloud-KI)**, weiter unten in diesem Abschnitt.
+Die Funktionen der künstlichen Intelligenz, die in diesem Abschnitt beschrieben sind, laufen ausschließlich auf Ihrem Computer. Weder Video noch Audio, Bild oder Text wird ins Internet gesendet. Die Cloud-KI ist eine eigene, optionale Funktion, die standardmäßig ausgeschaltet ist: Siehe **KI-Zentrale (Cloud-KI)**, das nächste Thema.
 
 Die Funktionen befinden sich auf der Registerkarte **KI** der Eigenschaften, wenn Sie einen Clip in der Zeitleiste auswählen. Der Bereich **KI** der Bibliothek fasst die Funktionen zusammen und enthält die Schaltfläche **KI-Modelle verwalten…**, die die Modellverwaltung öffnet.
 
@@ -532,6 +536,8 @@ Jede Funktion verwendet ein KI-Modell. Das Modell für **Hintergrund entfernen**
 | Video 4× hochskalieren (vollständig) | Real-ESRGAN RRDBNet | Ja, etwa 64 MB | CPU oder GPU (dedizierte Karte) |
 | Video 4× hochskalieren (Anime) | APISR | Ja, etwa 6 MB | CPU oder GPU |
 | Retuschieren (Schönheit und Make-up) und Gesichter unkenntlich machen | Face Mesh V2 | Ja, etwa 5 MB | Nur CPU |
+| Intelligenter Pinsel und Objektverfolgung | SAM 2.1 Tiny | Ja, etwa 181 MB | CPU oder GPU |
+| Objekt entfernen | LaMa | Ja, etwa 198 MB | Nur CPU |
 | Virtueller Assistent (Antworten in natürlicher Sprache) | Phi-4-mini-instruct | Ja, etwa 3,2 GB | CPU oder GPU |
 
 Die Szenenerkennung funktioniert auch ohne das Modell TransNetV2, indem die Bilder des Videos verglichen werden. In diesem Fall ist die Genauigkeit geringer.
@@ -603,18 +609,23 @@ Vergrößert den Abschnitt des Videoclips um 4× und rekonstruiert dabei Details
 
 ![Reiter Lokale KI: Video hochskalieren (4×), mit dem für den Computer empfohlenen Modell, der geschätzten Zeit und der Schaltfläche zum Installieren des Modells.](imagens/de/ia-local-ampliar.jpg)
 
+### Eine Verarbeitung abbrechen
+
+Während eine KI-Funktion läuft, erscheint eine Fortschrittsleiste. Klicken Sie auf **KI-Verarbeitung abbrechen**, um sie zu unterbrechen.
+
 ### Virtueller Assistent
 
 Beantwortet Fragen zum Programm und zur Videobearbeitung anhand dieses Handbuchs, in der Sprache des Programms und ohne Internet. Öffnen Sie ihn über **Hilfe › Virtueller Assistent** (Umschalt+F1): Der Bereich erscheint rechts im Editor. Geben Sie die Frage ein und drücken Sie die Eingabetaste (Umschalt+Eingabe fügt eine Zeile ein); ohne Unterhaltung schlägt der Bereich einige Fragen vor.
 
 ![Virtueller Assistent beantwortet eine Frage und nennt den Abschnitt des Handbuchs.](imagens/de/assistente.jpg)
 
+- Zusätzlich zum Handbuch kennt der Assistent die **KI des Editors**: die Anbieter, Modelle, was jedes kann, Preise und Parameter der **KI-Zentrale** sowie die **lokale KI** (was jedes Modell ermöglicht, Größe, Lizenz und Nutzung). Fragen Sie zum Beispiel „Welches Modell erzeugt Video aus Text und was kostet es bei jedem Anbieter?“, „Welche lokale KI reduziert Stimmrauschen?“ oder „Lokale KI oder Cloud-KI: was wählen?“. Die Zahlen stammen aus dem verwendeten Katalog mit Prüfdatum; der Assistent erfindet keinen Preis, den der Katalog nicht enthält.
 - Mit installiertem Sprachmodell **Phi-4-mini** schreibt der Assistent eine kurze Antwort, die nur die gefundenen Handbuchauszüge verwendet, und zeigt die **Quelle im Handbuch**: Ein Klick darauf öffnet das Handbuch an dieser Stelle. Die Stopp-Schaltfläche bricht die Antwort ab.
 - Ohne das Modell zeigt der Assistent die Abschnitte des Handbuchs zum Thema, jeweils mit einem Auszug und der Schaltfläche **Im Handbuch öffnen**. Der Hinweis oben im Bereich installiert das Modell (etwa 3,2 GB, einmalig von den offiziellen Quellen heruntergeladen), ohne den Editor zu verlassen; **Jetzt nicht** blendet den Hinweis aus.
 - Das Modell nutzt die Grafikkarte, wenn das **KI-Gerät** auf **GPU (DirectML)** steht (unter **Einstellungen › Leistung**), sonst den Prozessor. Die erste Frage dauert einige Sekunden länger, weil das Modell geladen wird; beim Schließen des Bereichs wird es aus dem Speicher entfernt.
 - **Neue Unterhaltung** löscht die Unterhaltung. Antworten können Fehler enthalten: Prüfen Sie sie im angegebenen Abschnitt.
 
-### KI-Zentrale (Cloud-KI)
+## KI-Zentrale (Cloud-KI)
 
 Die **KI-Zentrale** vereint an einem Ort die KI, die auf Ihrem Computer läuft, und die Cloud-KI. Öffnen Sie sie unter **Werkzeuge › KI-Zentrale**. Die Cloud-KI ist **optional und ausgeschaltet**: Solange Sie sie nicht einschalten, verlässt nichts Ihren Computer, und der Editor sowie alle oben beschriebenen KI-Funktionen arbeiten normal, auch ohne Internet.
 
@@ -686,10 +697,6 @@ Dieses Beispiel verwendet zwei Modelle verschiedener Anbieter. Schalten Sie vor 
 ![Bild aus dem mit Seedance 2.0 Mini erzeugten Beispielvideo: zwei Personen gehen am Strand.](imagens/de/ia-exemplo-video.jpg)
 
 ![Mit Nano Banana 2 erzeugtes Beispielbild: ein Jugendlicher im Wald.](imagens/de/ia-exemplo-imagem.jpg)
-
-### Eine Verarbeitung abbrechen
-
-Während eine KI-Funktion läuft, erscheint eine Fortschrittsleiste. Klicken Sie auf **KI-Verarbeitung abbrechen**, um sie zu unterbrechen.
 
 ## Das Video exportieren
 

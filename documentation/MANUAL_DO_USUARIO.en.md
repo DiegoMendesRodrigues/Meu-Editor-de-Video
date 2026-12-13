@@ -8,6 +8,8 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 
 **Version 1.5.0 (December 7, 2026): remote and cloud AI.** The big new feature is the **Remote and Cloud AI Center**, which connects the editor to external artificial intelligence providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen and Kie.ai) to generate images, video and voice and to write text, using your own API key. It comes turned off, and nothing leaves your computer without your authorization for each send. See the details in **Remote and Cloud AI Center**, in the **Artificial intelligence** section.
 
+![Model catalog, with the filters, the list of models and the form of the chosen model.](imagens/en/central-catalogo.jpg)
+
 - **Overview, Providers and Model catalog:** register the key of each provider, see the balance and filter models by provider, content type and what the model does.
 - **Price comparator and Cost simulator:** estimate the cost before sending anything.
 - **Consent for every send, cost limits and Usage history:** you see what will be sent, control how much you spend and follow usage by period and by provider.
@@ -22,6 +24,8 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 - **Upscale video (4×):** enlarges the clip's range with the model chosen for your computer (graphics card or processor), with an estimated time.
 - **Voice:** **Enhance voice** and **Beautify voice** in real time, ready-made scenarios calibrated by the clip's audio, AI noise reduction and voice and music separation. The original audio stays on the timeline, on a muted track.
 - **Smart masks:** the **Smart brush** draws an object's mask with a few clicks; **Track object** makes the mask follow the object through the video (and stops by itself at a scene cut); **Use the object** applies color, blur or black and white only to the object or only to the background.
+- **Remove object, object color and own layer:** with a mask, **Remove the object** (LaMa) fills the gap with the background, **Correct the object's color** corrects only its color and **Object on its own layer** takes it to a track above. Tracking gained **Continue in the next shot** and a more accurate time estimate.
+- The **Virtual assistant** now also answers about the AIs: AI Center providers, models, prices and comparisons, and the local AIs.
 - A blue line separates the sections of the Properties tabs, and long tasks show a progress notice at the top of the panel.
 
 **Version 1.4.1 (December 4, 2026).**
@@ -399,8 +403,8 @@ These features are in the **Composition** tab. They work for videos, images, tex
 
 - **Masks**: create a shape with **+ Rectangle**, **+ Ellipse** or **+ Freehand** (points, with Ctrl+click in the monitor). The mask crops what is visible of the clip. You can add, subtract or intersect masks, invert the mask and feather the outline.
 - **Smart brush**: under **+ Smart brush**, brush over any object on the monitor (a person, a hat, a car) and the AI draws its mask instantly. Click or drag to include; **Alt+click** or right-click excludes what was wrongly included. **Enter** (or **Accept**, on the bar over the monitor) creates the mask, **Esc** cancels and **Backspace** undoes the last point. The resulting mask is an ordinary free mask: adjust its points, feather, inversion and shape key like any other. The frame used is the one at the cursor, and moving the cursor cancels the brush. If the smart selection model (SAM 2, about 190 MB) is not installed yet, the section itself shows the **Install the smart selection model** button. Everything runs on this computer.
-- **Track the object in the video**: with a free mask selected, under **Track the object in the video** choose the **Direction** (cursor to end, to start, or whole clip) and the **Mode** (Fast, Balanced or Precise) and click **Track object**. The mask follows the object and gains shape keys. To correct it, adjust the shape on a frame and track again from there. With a graphics card it takes about 0.2 s per processed frame; on the CPU, about 2 s. The tracking shows the estimated time before it starts and stops by itself at a scene cut (the mask is not changed from there on).
-- **Use the object**: with a mask selected, the buttons **Color only on the object**, **Blur the background**, **Black-and-white background** and **Isolate the object** combine the mask (the Invert and Color mask options) with an effect in a single edit, and the tracked mask keeps working along the video. The clip's effects then apply only inside (or only outside) the mask.
+- **Track the object in the video**: with a free mask selected, under **Track the object in the video** choose the **Direction** (cursor to end, to start, or whole clip) and the **Mode** (Fast, Balanced or Precise) and click **Track object**. The mask follows the object and gains shape keys. To correct it, adjust the shape on a frame and track again from there. With a graphics card it takes about 0.2 s per processed frame; on the CPU, about 2 s. The tracking shows the estimated time before it starts and stops by itself at a scene cut (the mask is not changed from there on). If the object disappears at a scene cut, tracking stops there; **Continue in the next shot** moves the cursor to the first frame of the next shot and turns on the smart brush, already with a point where the object was, so you can mark the object again and track from there. The estimated time adjusts to the time measured in the last tracking, without counting the model loading.
+- **Use the object**: with a mask selected, the buttons **Color only on the object**, **Blur the background**, **Black-and-white background** and **Isolate the object** combine the mask (the Invert and Color mask options) with an effect in a single edit, and the tracked mask keeps working along the video. The clip's effects then apply only inside (or only outside) the mask. Three more buttons: **Correct the object's color** analyzes only the object's pixels (following the animated mask) and applies the color correction to it in one click; **Object on its own layer** copies the object to a new track above the clip, so you can move, rotate, enlarge or apply effects to it without touching the background; and **Remove the object** fills the mask area, in every frame of the clip, with the background that probably lies behind it (the LaMa model, installed with the button that appears right there; it runs on the processor, about 1.6 s per frame, and the estimated time is shown before it starts). The new video replaces the clip's video, without the mask, and **Undo** returns to the original.
 - **Color mask (effects only)**: when checked, the mask does not crop the clip; it limits color correction and effects to its area (for example, brighten only the face or blur only a license plate). The feathered edge of the mask makes the transition.
 - **Shape key**: with the **◇ Shape key** button, the mask changes shape over time.
 - **Motion tracking**: mark an object in the monitor, click **Track** and the program follows that object. Another clip can then **Follow** the motion, with the **Follow** option. Use **Release** to turn it off.
@@ -507,7 +511,7 @@ The effects are applied in the order in which they appear in the **Applied audio
 
 ![AI section of the library and the Artificial intelligence tab of the properties.](imagens/en/ia.jpg)
 
-The artificial intelligence features described in this section run only on your computer. No video, audio, image or text is sent to the internet. Cloud AI is a separate, optional feature, turned off by default: see **AI Center (cloud AI)**, later in this section.
+The artificial intelligence features described in this section run only on your computer. No video, audio, image or text is sent to the internet. Cloud AI is a separate, optional feature, turned off by default: see **AI Center (cloud AI)**, the next topic.
 
 The features are in the **AI** tab of the properties, when you select a clip on the timeline. The **AI** section of the library summarizes the features and has the **Manage AI models…** button, which opens the model manager.
 
@@ -532,6 +536,8 @@ Each feature uses an AI model. The **Remove background** model comes with the pr
 | Upscale video 4× (full) | Real-ESRGAN RRDBNet | Yes, about 64 MB | CPU or GPU (dedicated card) |
 | Upscale video 4× (anime) | APISR | Yes, about 6 MB | CPU or GPU |
 | Retouch (beauty and makeup) and blur faces | Face Mesh V2 | Yes, about 5 MB | CPU only |
+| Smart brush and object tracking | SAM 2.1 Tiny | Yes, about 181 MB | CPU or GPU |
+| Remove object | LaMa | Yes, about 198 MB | CPU only |
 | Virtual assistant (natural-language answers) | Phi-4-mini-instruct | Yes, about 3.2 GB | CPU or GPU |
 
 Scene detection works even without the TransNetV2 model, by comparing the video's images. In that case, accuracy is lower.
@@ -603,18 +609,23 @@ Enlarges the video clip's section 4× by reconstructing details, and generates a
 
 ![Local AI tab: Upscale video (4×), with the model recommended for this computer, the estimated time and the install button.](imagens/en/ia-local-ampliar.jpg)
 
+### Cancelling processing
+
+While an AI feature is running, a progress bar appears. Click **Cancel AI processing** to stop it.
+
 ### Virtual assistant
 
 Answers questions about the program and about video editing based on this manual, in the program's language and without internet. Open it from **Help › Virtual assistant** (Shift+F1): the panel appears on the right of the editor. Type the question and press Enter (Shift+Enter starts a new line); with no conversation, the panel suggests a few questions.
 
 ![Virtual assistant answering a question, with the manual section shown.](imagens/en/assistente.jpg)
 
+- Besides the manual, the assistant knows the **editor's AIs**: the providers, models, what each one does, prices and parameters of the **AI Center**, and the **local AIs** (what each model enables, size, license and use). Ask, for example, "which model makes video from text and how much does it cost at each provider?", "which local AI reduces voice noise?" or "local AI or cloud AI: which to choose?". The figures come from the catalog in use, with its verification date; the assistant does not invent a price the catalog does not have.
 - With the **Phi-4-mini** language model installed, the assistant writes a short answer using only the manual excerpts it found and shows the **Source in the manual**: click it to open the manual at that section. The stop button interrupts the answer.
 - Without the model, the assistant shows the manual sections about the subject, with an excerpt of each and the **Open in the manual** button. The notice at the top of the panel installs the model (about 3.2 GB, downloaded once from the official sources) without leaving the editor; **Not now** hides the notice.
 - The model uses the graphics card when the **AI device** is **GPU (DirectML)** (in **Settings › Performance**), otherwise the processor. The first question takes a few seconds longer because the model is loaded; closing the panel frees it from memory.
 - **New conversation** clears the conversation. Answers may contain mistakes: check the section shown.
 
-### AI Center (cloud AI)
+## AI Center (cloud AI)
 
 The **AI Center** brings together, in one place, the AI that runs on your computer and the cloud AI. Open it from **Tools › AI Center**. Cloud AI is **optional and turned off**: as long as you do not turn it on, nothing leaves your computer, and the editor and all the AI features described above work normally, even without internet.
 
@@ -686,10 +697,6 @@ This example uses two models from different providers. Before starting, turn on 
 ![Frame of the example video generated with Seedance 2.0 Mini: two people walking on the beach.](imagens/en/ia-exemplo-video.jpg)
 
 ![Example image generated with Nano Banana 2: a teenager in the forest.](imagens/en/ia-exemplo-imagem.jpg)
-
-### Cancelling processing
-
-While an AI feature is running, a progress bar appears. Click **Cancel AI processing** to stop it.
 
 ## Exporting the video
 

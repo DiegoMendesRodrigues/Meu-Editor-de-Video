@@ -8,6 +8,8 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 
 **Version 1.5.0 (7 décembre 2026) : IA distantes et dans le cloud.** La grande nouveauté est le **Centre des IA distantes et dans le cloud**, qui connecte l'éditeur à des fournisseurs externes d'intelligence artificielle (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen et Kie.ai) pour générer des images, des vidéos et des voix et rédiger des textes, avec votre propre clé d'API. Il est désactivé par défaut, et rien ne quitte votre ordinateur sans votre autorisation à chaque envoi. Voir les détails dans **Centre des IA distantes et dans le cloud**, à la section **Intelligence artificielle**.
 
+![Catalogue de modèles, avec les filtres, la liste des modèles et le formulaire du modèle choisi.](imagens/fr/central-catalogo.jpg)
+
 - **Vue d'ensemble, Fournisseurs et Catalogue de modèles :** enregistrez la clé de chaque fournisseur, consultez le solde et filtrez les modèles par fournisseur, type de contenu et ce que fait le modèle.
 - **Comparateur de prix et Simulateur de coûts :** estimez le coût avant d'envoyer quoi que ce soit.
 - **Consentement à chaque envoi, limites de coût et Historique de consommation :** vous voyez ce qui sera envoyé, vous contrôlez combien vous dépensez et vous suivez la consommation par période et par fournisseur.
@@ -22,6 +24,8 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 - **Agrandir la vidéo (4×) :** agrandit l'extrait du clip avec le modèle choisi pour votre ordinateur (carte graphique ou processeur), avec une durée estimée.
 - **Voix :** **Améliorer la voix** et **Embellir la voix** en temps réel, scénarios prêts calibrés d'après l'audio du clip, réduction du bruit par IA et séparation de la voix et de la musique. L'audio d'origine reste sur la timeline, sur une piste en sourdine.
 - **Masques intelligents :** le **Pinceau intelligent** dessine le masque d'un objet en quelques clics ; **Suivre l'objet** fait suivre l'objet par le masque dans la vidéo (et s'arrête tout seul à une coupe de scène) ; **Utiliser l'objet** applique couleur, flou ou noir et blanc uniquement à l'objet ou uniquement à l'arrière-plan.
+- **Supprimer l'objet, couleur de l'objet et calque propre :** avec un masque, **Supprimer l'objet** (LaMa) remplit le vide avec l'arrière-plan, **Corriger la couleur de l'objet** corrige uniquement sa couleur et **Objet sur son propre calque** l'emmène sur une piste au-dessus. Le suivi gagne **Continuer dans le plan suivant** et une estimation de durée plus précise.
+- L'**Assistant virtuel** répond désormais aussi sur les IA : fournisseurs, modèles, prix et comparaisons du Centre d'IA, et IA locales.
 - Un trait bleu sépare les sections des onglets Propriétés, et les tâches longues affichent un avis d'avancement en haut du panneau.
 
 **Version 1.4.1 (4 décembre 2026).**
@@ -399,8 +403,8 @@ Ces fonctions se trouvent dans l'onglet **Composition**. Elles marchent pour les
 
 - **Masques** : créez une forme avec **+ Rectangle**, **+ Ellipse** ou **+ Libre** (points, avec Ctrl+clic dans le moniteur). Le masque découpe ce qui est visible du clip. Vous pouvez additionner, soustraire ou intersecter des masques, inverser le masque et adoucir le contour.
 - **Pinceau intelligent** : avec **+ Pinceau intelligent**, passez le pinceau sur n'importe quel objet dans le moniteur (une personne, un chapeau, une voiture) et l'IA dessine son masque aussitôt. Cliquez ou faites glisser pour inclure ; **Alt+clic** ou clic droit exclut ce qui est en trop. **Entrée** (ou **Accepter**, dans la barre au-dessus du moniteur) crée le masque, **Échap** annule et **Retour arrière** annule le dernier point. Le masque créé est un masque libre ordinaire : réglez les points, l'adoucissement, l'inversion et l'image clé de forme comme pour les autres. L'image utilisée est celle du curseur, et déplacer le curseur annule le pinceau. Si le modèle de sélection intelligente (SAM 2, environ 190 Mo) n'est pas encore installé, la section elle-même affiche le bouton **Installer le modèle de sélection intelligente**. Tout fonctionne sur cet ordinateur.
-- **Suivre l'objet dans la vidéo** : avec un masque libre sélectionné, sous **Suivre l'objet dans la vidéo** choisissez le **Sens** (du curseur à la fin, au début, ou clip entier) et le **Mode** (Rapide, Équilibré ou Précis) puis cliquez sur **Suivre l'objet**. Le masque suit l'objet et reçoit des images clés de forme. Pour corriger, ajustez la forme sur une image et relancez le suivi à partir de là. Avec une carte graphique, comptez environ 0,2 s par image traitée ; avec le processeur, environ 2 s. Le suivi affiche la durée estimée avant de commencer et s'arrête tout seul à une coupe de scène (à partir de là, le masque n'est pas modifié).
-- **Utiliser l'objet** : avec un masque sélectionné, les boutons **Couleur uniquement sur l'objet**, **Flouter l'arrière-plan**, **Arrière-plan en noir et blanc** et **Isoler l'objet** combinent le masque (options Inverser et Masque de couleur) avec un effet en une seule modification, et le masque suivi continue de s'appliquer tout au long de la vidéo. Les effets du clip ne s'appliquent alors qu'à l'intérieur (ou qu'à l'extérieur) du masque.
+- **Suivre l'objet dans la vidéo** : avec un masque libre sélectionné, sous **Suivre l'objet dans la vidéo** choisissez le **Sens** (du curseur à la fin, au début, ou clip entier) et le **Mode** (Rapide, Équilibré ou Précis) puis cliquez sur **Suivre l'objet**. Le masque suit l'objet et reçoit des images clés de forme. Pour corriger, ajustez la forme sur une image et relancez le suivi à partir de là. Avec une carte graphique, comptez environ 0,2 s par image traitée ; avec le processeur, environ 2 s. Le suivi affiche la durée estimée avant de commencer et s'arrête tout seul à une coupe de scène (à partir de là, le masque n'est pas modifié). Si l'objet disparaît lors d'une coupe de scène, le suivi s'arrête là ; **Continuer dans le plan suivant** place le curseur sur la première image du plan suivant et active le pinceau intelligent, déjà avec un point là où se trouvait l'objet, pour que vous marquiez de nouveau l'objet et suiviez à partir de là. La durée estimée s'ajuste à la durée mesurée lors du dernier suivi, sans compter le chargement du modèle.
+- **Utiliser l'objet** : avec un masque sélectionné, les boutons **Couleur uniquement sur l'objet**, **Flouter l'arrière-plan**, **Arrière-plan en noir et blanc** et **Isoler l'objet** combinent le masque (options Inverser et Masque de couleur) avec un effet en une seule modification, et le masque suivi continue de s'appliquer tout au long de la vidéo. Les effets du clip ne s'appliquent alors qu'à l'intérieur (ou qu'à l'extérieur) du masque. Trois boutons de plus : **Corriger la couleur de l'objet** analyse uniquement les pixels de l'objet (en suivant le masque animé) et lui applique la correction de couleur en un clic ; **Objet sur son propre calque** copie l'objet sur une nouvelle piste au-dessus du clip, pour le déplacer, le faire pivoter, l'agrandir ou lui appliquer des effets sans toucher à l'arrière-plan ; et **Supprimer l'objet** remplit la zone du masque, sur toutes les images du clip, avec l'arrière-plan qui se trouve probablement derrière (modèle LaMa, installé par le bouton qui apparaît sur place ; il s'exécute sur le processeur, environ 1,6 s par image, et la durée estimée s'affiche avant de commencer). La nouvelle vidéo remplace celle du clip, sans le masque, et **Annuler** revient à l'originale.
 - **Masque de couleur (effets seulement)** : coché, le masque ne découpe pas le clip ; il limite la correction colorimétrique et les effets à sa zone (par exemple, éclaircir seulement le visage ou flouter seulement une plaque). Le bord adouci du masque fait la transition.
 - **Forme clé** : avec le bouton **◇ Forme clé**, le masque change de forme au fil du temps.
 - **Suivi de mouvement** : marquez un objet dans le moniteur, cliquez sur **Suivre** et le programme suit cet objet. Un autre clip peut alors **Suivre** le mouvement, avec l'option **Suivre**. Utilisez **Libérer** pour le désactiver.
@@ -507,7 +511,7 @@ Les effets sont appliqués dans l'ordre où ils apparaissent dans la liste **Eff
 
 ![Section IA de la bibliothèque et l'onglet Intelligence artificielle des propriétés.](imagens/fr/ia.jpg)
 
-Les fonctions d'intelligence artificielle décrites dans cette section s'exécutent uniquement sur votre ordinateur. Aucune vidéo, aucun audio, aucune image ni aucun texte n'est envoyé sur internet. L'IA cloud est une fonction à part, facultative et désactivée par défaut : voir **Centre d'IA (IA cloud)**, plus loin dans cette section.
+Les fonctions d'intelligence artificielle décrites dans cette section s'exécutent uniquement sur votre ordinateur. Aucune vidéo, aucun audio, aucune image ni aucun texte n'est envoyé sur internet. L'IA cloud est une fonction à part, facultative et désactivée par défaut : voir **Centre d'IA (IA cloud)**, la rubrique suivante.
 
 Les fonctions se trouvent dans l'onglet **IA** des propriétés, quand vous sélectionnez un clip dans la timeline. La section **IA** de la bibliothèque résume les fonctions et comporte le bouton **Gérer les modèles d'IA…**, qui ouvre le gestionnaire de modèles.
 
@@ -532,6 +536,8 @@ Chaque fonction utilise un modèle d'IA. Le modèle de **Supprimer l'arrière-pl
 | Agrandir la vidéo 4× (complet) | Real-ESRGAN RRDBNet | Oui, environ 64 Mo | CPU ou GPU (carte dédiée) |
 | Agrandir la vidéo 4× (anime) | APISR | Oui, environ 6 Mo | CPU ou GPU |
 | Retoucher (beauté et maquillage) et flouter les visages | Face Mesh V2 | Oui, environ 5 Mo | CPU seulement |
+| Pinceau intelligent et suivi d'objet | SAM 2.1 Tiny | Oui, environ 181 Mo | CPU ou GPU |
+| Supprimer l'objet | LaMa | Oui, environ 198 Mo | CPU seulement |
 | Assistant virtuel (réponses en langage naturel) | Phi-4-mini-instruct | Oui, environ 3,2 Go | CPU ou GPU |
 
 La détection des scènes fonctionne même sans le modèle TransNetV2, en comparant les images de la vidéo. Dans ce cas, la précision est moindre.
@@ -603,18 +609,23 @@ Agrandit 4× la portion du clip vidéo en reconstruisant les détails, et génè
 
 ![Onglet IA locale : Agrandir la vidéo (4×), avec le modèle recommandé pour l'ordinateur, la durée estimée et le bouton d'installation du modèle.](imagens/fr/ia-local-ampliar.jpg)
 
+### Annuler un traitement
+
+Pendant qu'une fonction d'IA s'exécute, une barre de progression apparaît. Cliquez sur **Annuler le traitement IA** pour l'interrompre.
+
 ### Assistant virtuel
 
 Répond aux questions sur le logiciel et sur le montage vidéo d'après ce manuel, dans la langue du logiciel et sans internet. Ouvrez-le avec **Aide › Assistant virtuel** (Maj+F1) : le panneau apparaît à droite de l'éditeur. Tapez la question et appuyez sur Entrée (Maj+Entrée passe à la ligne) ; sans conversation, le panneau propose quelques questions.
 
 ![Assistant virtuel répondant à une question, avec la section du manuel indiquée.](imagens/fr/assistente.jpg)
 
+- En plus du manuel, l'assistant connaît les **IA de l'éditeur** : les fournisseurs, les modèles, ce que fait chacun, les prix et les paramètres du **Centre d'IA**, et les **IA locales** (ce que chaque modèle active, taille, licence et usage). Demandez par exemple « quel modèle génère de la vidéo à partir de texte et combien coûte-t-il chez chaque fournisseur ? », « quelle IA locale réduit le bruit de la voix ? » ou « IA locale ou IA cloud : laquelle choisir ? ». Les chiffres viennent du catalogue en cours, avec sa date de vérification ; l'assistant n'invente pas un prix que le catalogue ne donne pas.
 - Avec le modèle de langage **Phi-4-mini** installé, l'assistant rédige une réponse courte en utilisant uniquement les extraits du manuel trouvés et affiche la **Source dans le manuel** : cliquez dessus pour ouvrir le manuel à cette section. Le bouton d'arrêt interrompt la réponse.
 - Sans le modèle, l'assistant affiche les sections du manuel qui traitent du sujet, avec un extrait de chacune et le bouton **Ouvrir dans le manuel**. L'avis en haut du panneau installe le modèle (environ 3,2 Go, téléchargés une seule fois depuis les sources officielles) sans quitter l'éditeur ; **Pas maintenant** masque l'avis.
 - Le modèle utilise la carte graphique quand le **Périphérique d'IA** est **GPU (DirectML)** (dans **Paramètres › Performances**), sinon le processeur. La première question prend quelques secondes de plus, car le modèle est chargé ; à la fermeture du panneau, il quitte la mémoire.
 - **Nouvelle conversation** efface la conversation. Les réponses peuvent contenir des erreurs : vérifiez dans la section indiquée.
 
-### Centre d'IA (IA cloud)
+## Centre d'IA (IA cloud)
 
 Le **Centre d'IA** réunit, en un seul endroit, l'IA qui fonctionne sur votre ordinateur et l'IA cloud. Ouvrez-le par **Outils › Centre d'IA**. L'IA cloud est **facultative et désactivée** : tant que vous ne l'activez pas, rien ne sort de votre ordinateur, et l'éditeur ainsi que toutes les fonctions d'IA décrites plus haut fonctionnent normalement, même sans internet.
 
@@ -686,10 +697,6 @@ Cet exemple utilise deux modèles de fournisseurs différents. Avant de commence
 ![Image de la vidéo d'exemple générée avec Seedance 2.0 Mini : deux personnes qui marchent sur la plage.](imagens/fr/ia-exemplo-video.jpg)
 
 ![Image d'exemple générée avec Nano Banana 2 : un adolescent dans la forêt.](imagens/fr/ia-exemplo-imagem.jpg)
-
-### Annuler un traitement
-
-Pendant qu'une fonction d'IA s'exécute, une barre de progression apparaît. Cliquez sur **Annuler le traitement IA** pour l'interrompre.
 
 ## Exporter la vidéo
 

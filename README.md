@@ -105,7 +105,9 @@ Step by step, silent installation, uninstalling and the development environment 
   **stabilization**.
 - **Smart masks** (local AI, SAM 2.1): the **Smart brush** draws an object's mask with a few clicks, **Track object**
   makes it follow the object through the video (it stops by itself at a scene cut and shows an estimated time), and
-  **Use the object** blurs the background, turns it black and white, isolates the object or limits color and effects to it.
+  **Use the object** blurs the background, turns it black and white, isolates the object, corrects only its color in one click,
+  copies it to its own layer or **removes it from the video** (LaMa fills the gap with the background); tracking can **continue in the next shot**
+  after a scene cut.
 - Graphic elements (shapes and SVG), **text** with templates (title, lower third, rolling credits), custom fonts,
   in and out animations and saved titles.
 - **Transitions** between clips.
@@ -132,7 +134,8 @@ Step by step, silent installation, uninstalling and the development environment 
   and an estimated time.
 - **Smart masks** (SAM 2.1 Tiny): object selection with a brush and tracking of the object through the video.
 - **Virtual assistant** (Help › Virtual assistant, Shift+F1): answers questions about the program and video editing
-  from the manual, in the interface language. With the optional **Phi-4-mini** model installed, it writes the answer
+  from the manual, in the interface language, and about the **AIs of the editor**: AI Center providers, models, what they do and
+  their prices, the local AIs and comparisons between them. With the optional **Phi-4-mini** model installed, it writes the answer
   in natural language and cites the manual section; without it, it shows the sections found.
 - Optional models are downloaded once, by the program itself, from their official sources (HTTPS and SHA-256). They
   run on the graphics card (DirectML on Windows) or on the CPU (Linux).
@@ -168,7 +171,7 @@ Step by step, silent installation, uninstalling and the development environment 
 | Video and audio | FFmpeg 9 (shared build) via FFmpeg.AutoGen 9 (decoding, encoding and muxing); the `ffmpeg` tool records the screen (gdigrab and DirectShow on Windows, x11grab on Linux) |
 | Audio playback | SDL3 (Linux) and NAudio 2.2 (WASAPI, Windows), master clock of the preview |
 | Image and vision | OpenCvSharp 4.13 (tracking and stabilization), SkiaSharp 4 and HarfBuzz (text and shapes), Svg.Skia 5.2 (SVG), custom CPU compositor (2.5D) |
-| AI | ONNX Runtime 1.24 with DirectML (Windows GPU) or CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR, Real-ESRGAN, APISR, SAM 2.1 Tiny; Whisper.net 1.9 (subtitles) |
+| AI | ONNX Runtime 1.24 with DirectML (Windows GPU) or CPU: MODNet, MediaPipe Face Mesh V2, Silero VAD, GTCRN, TransNetV2, Swin2SR, Real-ESRGAN, APISR, SAM 2.1 Tiny, LaMa; Whisper.net 1.9 (subtitles) |
 | Virtual assistant | Knowledge base of the six manuals with local BM25 search; ONNX Runtime GenAI 0.14 (DirectML on Windows, CPU elsewhere) with Phi-4-mini-instruct int4 |
 | Project format | `.med` (ZIP with `manifest.json` and `project.json`, versioned with migrations), time in *flicks* (`long`) |
 | Languages | Translation of the visual tree at load time (`Translator`, one `.tsv` file per language) |

@@ -8,6 +8,8 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 
 **Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que conecta o editor a provedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Ela vem desligada, e nada sai do seu computador sem a sua autorização a cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na seção **Inteligência artificial**.
 
+![Catálogo de modelos, com os filtros, a lista de modelos e o formulário do modelo escolhido.](imagens/pt-BR/central-catalogo.jpg)
+
 - **Visão geral, Provedores e Catálogo de modelos:** cadastre a chave de cada provedor, veja o saldo e filtre os modelos por provedor, tipo de conteúdo e o que o modelo faz.
 - **Comparador de preços e Simulador de custos:** estime o custo antes de enviar qualquer coisa.
 - **Consentimento a cada envio, limites de custo e Histórico de consumo:** você vê o que será enviado, controla quanto gasta e acompanha o consumo por período e por provedor.
@@ -22,6 +24,8 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 - **Ampliar vídeo (4×):** amplia o trecho do clipe com o modelo escolhido para o seu computador (placa de vídeo ou processador), com tempo estimado.
 - **Voz:** **Aprimorar voz** e **Embelezar voz** em tempo real, cenários prontos calibrados pelo áudio do clipe, redução de ruído por IA e separação de voz e música. O áudio original continua na linha do tempo, em uma trilha silenciada.
 - **Máscaras inteligentes:** o **Pincel inteligente** desenha a máscara do objeto com alguns cliques; **Acompanhar objeto** faz a máscara seguir o objeto no vídeo (e para sozinha num corte de cena); **Usar o objeto** aplica cor, desfoque ou preto e branco só no objeto ou só no fundo.
+- **Remover objeto, cor do objeto e camada própria:** com uma máscara, **Remover o objeto** (LaMa) preenche o espaço com o fundo, **Corrigir a cor do objeto** corrige só a cor dele e **Objeto em camada própria** o leva para uma trilha acima. O acompanhamento ganhou **Continuar no próximo plano** e a estimativa de tempo mais exata.
+- O **Assistente virtual** agora também responde sobre as IAs: provedores, modelos, preços e comparações da Central de IA e as IAs locais.
 - Um traço azul separa as seções das abas de Propriedades, e as tarefas demoradas mostram um aviso de andamento no topo do painel.
 
 **Versão 1.4.1 (4 de dezembro de 2026).**
@@ -399,8 +403,8 @@ Esses recursos ficam na aba **Composição**. Eles funcionam para vídeos, image
 
 - **Máscaras**: crie uma forma com **+ Retângulo**, **+ Elipse** ou **+ Livre** (pontos, com Ctrl+clique no monitor). A máscara recorta o que aparece do clipe. Você pode somar, subtrair ou fazer a interseção de máscaras, inverter a máscara e suavizar o contorno.
 - **Pincel inteligente**: em **+ Pincel inteligente**, passe o pincel sobre qualquer objeto no monitor (uma pessoa, um chapéu, um carro) e a IA desenha a máscara dele na hora. Clique ou arraste para incluir; **Alt+clique** ou botão direito exclui o que ficou de fora. **Enter** (ou **Aceitar**, na barra sobre o monitor) cria a máscara, **Esc** cancela e **Backspace** desfaz o último ponto. A máscara criada é uma máscara livre comum: ajuste os pontos, a suavização, a inversão e a forma-chave como nas outras. O quadro usado é o do cursor, e mover o cursor cancela o pincel. Se o modelo de seleção inteligente (SAM 2, cerca de 190 MB) ainda não estiver instalado, a própria seção mostra o botão **Instalar o modelo de seleção inteligente**. Tudo roda neste computador.
-- **Acompanhar o objeto no vídeo**: com uma máscara livre selecionada, em **Acompanhar o objeto no vídeo** escolha o **Sentido** (do cursor até o fim, até o início, ou clipe inteiro) e o **Modo** (Rápido, Equilibrado ou Preciso) e clique em **Acompanhar objeto**. A máscara segue o objeto e ganha formas-chave. Para corrigir, ajuste a forma num quadro e acompanhe de novo dali. Com placa de vídeo leva cerca de 0,2 s por quadro processado; no processador, cerca de 2 s. O acompanhamento mostra o tempo estimado antes de começar e para sozinho num corte de cena (a máscara não é alterada dali em diante).
-- **Usar o objeto**: com uma máscara selecionada, os botões **Cor só no objeto**, **Desfocar o fundo**, **Fundo em preto e branco** e **Isolar o objeto** combinam a máscara (opções Inverter e Máscara de cor) com um efeito em uma só edição, e a máscara acompanhada continua valendo ao longo do vídeo. Os efeitos do clipe passam a valer só dentro (ou só fora) da máscara.
+- **Acompanhar o objeto no vídeo**: com uma máscara livre selecionada, em **Acompanhar o objeto no vídeo** escolha o **Sentido** (do cursor até o fim, até o início, ou clipe inteiro) e o **Modo** (Rápido, Equilibrado ou Preciso) e clique em **Acompanhar objeto**. A máscara segue o objeto e ganha formas-chave. Para corrigir, ajuste a forma num quadro e acompanhe de novo dali. Com placa de vídeo leva cerca de 0,2 s por quadro processado; no processador, cerca de 2 s. O acompanhamento mostra o tempo estimado antes de começar e para sozinho num corte de cena (a máscara não é alterada dali em diante). Se o objeto desaparece num corte de cena, o acompanhamento para ali; **Continuar no próximo plano** leva o cursor ao primeiro quadro do plano seguinte e liga o pincel inteligente, já com um ponto onde o objeto estava, para você marcar o objeto de novo e acompanhar dali. O tempo estimado se ajusta ao tempo medido no último acompanhamento, sem contar o carregamento do modelo.
+- **Usar o objeto**: com uma máscara selecionada, os botões **Cor só no objeto**, **Desfocar o fundo**, **Fundo em preto e branco** e **Isolar o objeto** combinam a máscara (opções Inverter e Máscara de cor) com um efeito em uma só edição, e a máscara acompanhada continua valendo ao longo do vídeo. Os efeitos do clipe passam a valer só dentro (ou só fora) da máscara. Mais três botões: **Corrigir a cor do objeto** analisa só os pixels do objeto (seguindo a máscara animada) e aplica a correção de cor nele, em um clique; **Objeto em camada própria** copia o objeto para uma trilha nova acima do clipe, para mover, girar, ampliar ou aplicar efeitos nele sem mexer no fundo; e **Remover o objeto** preenche a área da máscara, em todos os quadros do clipe, com o fundo que provavelmente existe atrás dela (modelo LaMa, instalado pelo botão que aparece ali mesmo; roda no processador, cerca de 1,6 s por quadro, e o tempo estimado aparece antes de começar). O vídeo novo substitui o do clipe, sem a máscara, e **Desfazer** volta ao original.
 - **Máscara de cor (só efeitos)**: marcada, a máscara não recorta o clipe; ela limita a correção de cor e os efeitos à área dela (por exemplo, clarear só o rosto ou desfocar só uma placa). A borda suavizada da máscara faz a transição.
 - **Forma-chave**: com o botão **◇ Forma-chave**, a máscara muda de forma ao longo do tempo.
 - **Rastreamento de movimento**: marque um objeto no monitor, clique em **Rastrear** e o programa acompanha esse objeto. Outro clipe pode então **Seguir** o movimento, com a opção **Seguir**. Use **Soltar** para desligar.
@@ -507,7 +511,7 @@ Os efeitos são aplicados na ordem em que aparecem na lista **Efeitos de áudio 
 
 ![Seção IA da biblioteca e a aba Inteligência artificial das propriedades.](imagens/pt-BR/ia.jpg)
 
-Os recursos de inteligência artificial descritos nesta seção rodam somente no seu computador. Nenhum vídeo, áudio, imagem ou texto é enviado para a internet. A IA na nuvem é um recurso à parte, opcional e desligado por padrão: veja **Central de IA (IA na nuvem)**, mais adiante nesta seção.
+Os recursos de inteligência artificial descritos nesta seção rodam somente no seu computador. Nenhum vídeo, áudio, imagem ou texto é enviado para a internet. A IA na nuvem é um recurso à parte, opcional e desligado por padrão: veja **Central de IA (IA na nuvem)**, o tópico seguinte.
 
 Os recursos ficam na aba **IA** das propriedades, quando você seleciona um clipe na linha do tempo. Os modelos locais são gerenciados em **Ferramentas › Modelos de IAs Locais**. A seção **IA** da biblioteca (painel esquerdo) é da IA remota: escolha um modelo dos provedores habilitados (os que já têm chave), use o clipe selecionado na linha do tempo (o arquivo inteiro) e as mídias da aba Biblioteca como entradas, e envie. O envio pede o seu consentimento e aparece também na Central de IAs Remotas e na Nuvem (Tarefas, Histórico de consumo, Biblioteca). O resultado é revisto dentro do monitor do editor, com **Rever no monitor**, e **Inserir na linha do tempo** o leva ao projeto.
 
@@ -532,6 +536,8 @@ Cada recurso usa um modelo de IA. O modelo do **Remover fundo** já vem com o pr
 | Ampliar vídeo 4× (completo) | Real-ESRGAN RRDBNet | Sim, cerca de 64 MB | CPU ou GPU (placa dedicada) |
 | Ampliar vídeo 4× (anime) | APISR | Sim, cerca de 6 MB | CPU ou GPU |
 | Retocar (beleza e maquiagem) e desfocar rostos | Face Mesh V2 | Sim, cerca de 5 MB | Somente CPU |
+| Pincel inteligente e acompanhar objeto | SAM 2.1 Tiny | Sim, cerca de 181 MB | CPU ou GPU |
+| Remover objeto | LaMa | Sim, cerca de 198 MB | Somente CPU |
 | Assistente virtual (respostas em linguagem natural) | Phi-4-mini-instruct | Sim, cerca de 3,2 GB | CPU ou GPU |
 
 A detecção de cenas funciona mesmo sem o modelo TransNetV2, comparando as imagens do vídeo. Nesse caso, a precisão é menor.
@@ -603,18 +609,23 @@ Amplia o trecho do clipe de vídeo em 4× reconstruindo os detalhes, e gera um n
 
 ![Aba IA Local: Ampliar vídeo (4×), com a recomendação do modelo para o computador, o tempo estimado e o botão de instalar o modelo.](imagens/pt-BR/ia-local-ampliar.jpg)
 
+### Cancelar um processamento
+
+Enquanto um recurso de IA está rodando, aparece uma barra de progresso. Clique em **Cancelar processamento de IA** para interromper.
+
 ### Assistente virtual
 
 Tira dúvidas sobre o programa e sobre edição de vídeo com base neste manual, no idioma do programa e sem internet. Abra em **Ajuda › Assistente virtual** (Shift+F1): o painel aparece à direita do editor. Digite a pergunta e pressione Enter (Shift+Enter quebra a linha); sem conversa, o painel sugere algumas perguntas.
 
 ![Assistente virtual respondendo a uma pergunta, com a seção do manual indicada.](imagens/pt-BR/assistente.jpg)
 
+- Além do manual, o assistente conhece as **IAs do editor**: os provedores, os modelos, o que cada um faz, os preços e os parâmetros da **Central de IA**, e as **IAs locais** (o que cada modelo habilita, tamanho, licença e uso). Pergunte, por exemplo, "qual modelo gera vídeo a partir de texto e quanto custa em cada provedor?", "qual IA local reduz o ruído da voz?" ou "IA local ou IA na nuvem: qual escolher?". Os valores vêm do catálogo em uso, com a data de verificação; o assistente não inventa preço que o catálogo não traz.
 - Com o modelo de linguagem **Phi-4-mini** instalado, o assistente escreve uma resposta curta usando só os trechos do manual que encontrou e mostra a **Fonte no manual**: clique nela para abrir o manual nessa seção. O botão de parar interrompe a resposta.
 - Sem o modelo, o assistente mostra as seções do manual que tratam do assunto, com um trecho de cada e o botão **Abrir no manual**. O aviso no alto do painel instala o modelo (cerca de 3,2 GB, baixados uma única vez das origens oficiais) sem sair do editor; **Agora não** esconde o aviso.
 - O modelo usa a placa de vídeo quando o **Dispositivo da IA** é **GPU (DirectML)** (em **Configurações › Desempenho**) ou o processador. A primeira pergunta demora alguns segundos a mais, porque o modelo é carregado; ao fechar o painel, ele sai da memória.
 - **Nova conversa** apaga a conversa. As respostas podem conter erros: confira na seção indicada.
 
-### Central de IA (IA na nuvem)
+## Central de IA (IA na nuvem)
 
 A **Central de IAs Remotas e na Nuvem** reúne, num só lugar, a IA que roda no seu computador e a IA na nuvem. Abra em **Ferramentas › Central de IAs Remotas e na Nuvem**. A IA na nuvem é **opcional e vem desligada**: enquanto você não ligar, nada sai do seu computador, e o editor e todos os recursos de IA descritos acima funcionam normalmente, até sem internet.
 
@@ -686,10 +697,6 @@ Este exemplo usa dois modelos de provedores diferentes. Antes de começar, ligue
 ![Quadro do vídeo de exemplo gerado com o Seedance 2.0 Mini: duas pessoas andando na praia.](imagens/pt-BR/ia-exemplo-video.jpg)
 
 ![Imagem de exemplo gerada com o Nano Banana 2: um adolescente na floresta.](imagens/pt-BR/ia-exemplo-imagem.jpg)
-
-### Cancelar um processamento
-
-Enquanto um recurso de IA está rodando, aparece uma barra de progresso. Clique em **Cancelar processamento de IA** para interromper.
 
 ## Exportar o vídeo
 
