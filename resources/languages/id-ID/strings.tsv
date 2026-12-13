@@ -4218,3 +4218,8 @@ b9257b96	Pilih trek
 88152dd0	Menggunakan trek lain sebagai masker klip ini: isian teks, pengungkapan logo, transisi luma, dan efek berlapis.
 bd79c4cd	Gunakan trek lain sebagai matte (Track Matte)
 e0634fc5	Untuk memakai Track Matte, letakkan klip lain (teks, logo, atau video) di trek yang berbeda: klip itu menjadi masker untuk klip ini. Fitur ini diterapkan pada klip yang akan dimasker, bukan pada klip masker.
+b413797f	Gelap (cerahkan bayangan)
+46f06959	Terang (kurangi noise dan silau)
+8fd9405f	Meningkatkan video malam: pada adegan gelap, mencerahkan dan memulihkan detail bayangan; pada adegan terang, mengurangi noise dan mengendalikan area yang sangat terang.
+06c726bf	Lindungi sorotan
+3e659bfe	Jenis adegan

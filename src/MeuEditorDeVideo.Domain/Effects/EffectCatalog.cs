@@ -59,6 +59,9 @@ public static class EffectCatalog
     public const string Lut = "color.lut";
     public const string Hsl = "color.hsl";
     public const string Hdr = "color.hdr";
+
+    /// <summary>Visão noturna: realça cenas escuras ou limpa cenas noturnas bem iluminadas (modo 0 = escura, 1 = iluminada).</summary>
+    public const string NightView = "color.nightview";
     public const string CameraTrack = "ai.cameratrack";
     public const string ColorMatch = "color.match";
     public const string Lens = "fx.lens";
@@ -167,6 +170,13 @@ public static class EffectCatalog
             new("highlights", "Realces", ParameterKind.Slider, 0, 100, 50, "%"),
             new("detail", "Detalhes", ParameterKind.Slider, 0, 100, 40, "%"),
             new("vibrance", "Vivacidade", ParameterKind.Slider, -100, 100, 15),
+        ]),
+        new(NightView, "Visão noturna", "Melhora vídeos noturnos: em cenas escuras clareia e recupera os detalhes das sombras; em cenas iluminadas reduz ruído e controla as áreas muito claras.", EffectCategory.Color,
+        [
+            new("mode", "Tipo de cena", ParameterKind.Choice, 0, 1, 0, Options: ["Escura (clarear sombras)", "Iluminada (limpar ruído e brilho)"]),
+            new("strength", "Intensidade", ParameterKind.Slider, 0, 100, 60, "%"),
+            new("denoise", "Reduzir ruído", ParameterKind.Slider, 0, 100, 40, "%"),
+            new("highlights", "Proteger realces", ParameterKind.Slider, 0, 100, 50, "%"),
         ]),
         new(Blur, "Desfoque", "Desfoque gaussiano.", EffectCategory.Stylize, [new("radius", "Raio", ParameterKind.Slider, 0, 100, 8, " px")]),
         new(Sharpen, "Nitidez", "Realça detalhes (máscara de nitidez).", EffectCategory.Stylize, [new("amount", "Intensidade", ParameterKind.Slider, 0, 200, 60, "%")]),
@@ -447,6 +457,7 @@ public static class EffectCatalog
             Lut => string.IsNullOrEmpty(e.Resource) || Value(e, "intensity") <= 0,
             Hsl => Find(e.Type)!.Parameters.All(p => Math.Abs(Value(e, p.Key)) < 1e-9),
             Hdr => Value(e, "strength") <= 0,
+            NightView => Value(e, "strength") <= 0 && Value(e, "denoise") <= 0,
             Beauty => Find(e.Type)!.Parameters.All(p => Math.Abs(Value(e, p.Key)) < 0.5),
             Makeup => Value(e, "look") < 0.5 && Find(e.Type)!.Parameters.Where(p => p.Kind == ParameterKind.Slider).All(p => Value(e, p.Key) < 0.5),
             ColorMatch => Value(e, "amount") <= 0 || new[] { "r", "g", "b" }.All(c => Math.Abs(Value(e, c + ".gain") - 1) < 1e-9 && Math.Abs(Value(e, c + ".offset")) < 1e-9),

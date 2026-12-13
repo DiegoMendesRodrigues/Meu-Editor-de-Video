@@ -38,6 +38,7 @@ public static class EffectProcessor
                 case Lut: LutFx(px, e); break;
                 case Hsl: HslFx(px, e); break;
                 case Hdr: HdrFx(px, w, h, e); break;
+                case NightView: NightViewFx(px, w, h, e, ctx.PixelScale); break;
                 case Blur: BlurFx(px, w, h, Value(e, "radius") * ctx.PixelScale); break;
                 case Sharpen: SharpenFx(px, w, h, Value(e, "amount") / 100, ctx.PixelScale); break;
                 case Vignette: VignetteFx(px, w, h, Value(e, "amount") / 100, Value(e, "size") / 100); break;
@@ -294,6 +295,59 @@ public static class EffectProcessor
                 var s = Math.Max(r, Math.Max(g, b)) - Math.Min(r, Math.Min(g, b));
                 var k = 1 + vibrance * (1 - Math.Min(1, s));
                 r = y + (r - y) * k; g = y + (g - y) * k; b = y + (b - y) * k;
+            }
+            px[i] = ToByte(b); px[i + 1] = ToByte(g); px[i + 2] = ToByte(r);
+        });
+    }
+
+    /// <summary>
+    /// Visão noturna. Escura: reduz o ruído antes de clarear (senão ele é amplificado) e levanta as sombras pela luminância
+    /// local, com a curva suavizada pela vizinhança para não estourar luzes nem piscar entre quadros.
+    /// Iluminada: reduz ruído, comprime as áreas muito claras (letreiros, postes) e devolve um pouco de contraste às sombras.
+    /// </summary>
+    private static void NightViewFx(byte[] px, int w, int h, EffectInstance e, double scale)
+    {
+        var bright = Value(e, "mode") >= 0.5;
+        var strength = (float)(Value(e, "strength") / 100);
+        var denoise = Value(e, "denoise") / 100;
+        var protect = (float)(Value(e, "highlights") / 100);
+        if (denoise > 0) DenoiseFx(px, w, h, denoise, 0.3, scale);
+        if (strength <= 0) return;
+
+        var lum = new byte[px.Length];
+        Rows(px, i =>
+        {
+            var y = ToByte((0.2126f * px[i + 2] + 0.7152f * px[i + 1] + 0.0722f * px[i]) / 255f);
+            lum[i] = lum[i + 1] = lum[i + 2] = y;
+            lum[i + 3] = 255;
+        });
+        BlurFx(lum, w, h, Math.Max(2, Math.Min(w, h) * 0.02));
+
+        Rows(px, i =>
+        {
+            float b = px[i] / 255f, g = px[i + 1] / 255f, r = px[i + 2] / 255f;
+            var bl = lum[i] / 255f;
+            if (!bright)
+            {
+                // Ganho suave pela luz do entorno (igual nos três canais, então o ruído e a cor não são distorcidos);
+                // a curva c·g / (1 + (g − 1)·c) levanta as sombras e mantém o branco em branco.
+                var dark = (1 - bl) * (1 - bl);
+                var gain = 1 + 6f * strength * dark * (1 - 0.8f * protect * bl);
+                r = r * gain / (1 + (gain - 1) * r);
+                g = g * gain / (1 + (gain - 1) * g);
+                b = b * gain / (1 + (gain - 1) * b);
+                // Sombras clareadas perdem cor: devolve um pouco de saturação onde houve elevação.
+                var y = 0.2126f * r + 0.7152f * g + 0.0722f * b;
+                var k = 1 + 0.4f * strength * Math.Min(1, (gain - 1) / 6);
+                r = y + (r - y) * k; g = y + (g - y) * k; b = y + (b - y) * k;
+            }
+            else
+            {
+                var over = Math.Clamp((bl - 0.55f) / 0.45f, 0, 1);
+                var down = 1 - strength * (0.25f + 0.5f * protect) * over * over;
+                var lift = 1 + 0.35f * strength * (1 - bl) * (1 - bl);
+                var f = down * lift;
+                r *= f; g *= f; b *= f;
             }
             px[i] = ToByte(b); px[i + 1] = ToByte(g); px[i + 2] = ToByte(r);
         });

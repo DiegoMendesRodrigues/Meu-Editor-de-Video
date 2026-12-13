@@ -4218,3 +4218,8 @@ b9257b96	Spoor kiezen
 88152dd0	Gebruikt een ander spoor als masker voor deze clip: tekstvullingen, logo-onthullingen, luma-overgangen en gelaagde effecten.
 bd79c4cd	Een ander spoor als matte gebruiken (Track Matte)
 e0634fc5	Om Track Matte te gebruiken, zet je een andere clip (een tekst, een logo of een video) op een ander spoor: die dient als masker voor deze clip. De functie wordt toegepast op de clip die gemaskeerd wordt, niet op de maskerclip.
+b413797f	Donker (schaduwen oplichten)
+46f06959	Goed verlicht (ruis en gloed verminderen)
+8fd9405f	Verbetert nachtvideo's: in donkere scènes maakt het schaduwen lichter en herstelt het details; in goed verlichte scènes vermindert het ruis en temt het zeer heldere gebieden.
+06c726bf	Hoge lichten beschermen
+3e659bfe	Scènetype

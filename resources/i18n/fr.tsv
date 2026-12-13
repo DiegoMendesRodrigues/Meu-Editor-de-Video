@@ -3898,3 +3898,8 @@ b9257b96	Sélectionner la piste
 88152dd0	Utilise une autre piste comme masque de ce clip : remplissages de texte, révélations de logo, transitions de luma et effets en couches.
 bd79c4cd	Utiliser une autre piste comme source mate (Track Matte)
 e0634fc5	Pour utiliser le Track Matte, placez un autre clip (un texte, un logo ou une vidéo) sur une autre piste : il sert de masque à ce clip. La fonction s'applique au clip masqué, pas à celui du masque.
+b413797f	Sombre (éclaircir les ombres)
+46f06959	Éclairée (réduire le bruit et l'éblouissement)
+8fd9405f	Améliore les vidéos de nuit : dans les scènes sombres, il éclaircit et restitue les détails des ombres ; dans les scènes éclairées, il réduit le bruit et maîtrise les zones très lumineuses.
+06c726bf	Protéger les hautes lumières
+3e659bfe	Type de scène

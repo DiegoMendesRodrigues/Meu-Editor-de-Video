@@ -55,6 +55,10 @@ public sealed class GeradorDeMiniaturas
         chaves.AddRange(FilterPresets.All.Select(p => (p.Key, Cor)));
         chaves.AddRange(VideoEffectPresets.All.Select(p => (p.Key, Rosto)));
 
+        // MED_MINIATURAS_CHAVES="chave1,chave2": gera só essas (não mexe nas demais nem em sem-miniatura.txt).
+        var so = Environment.GetEnvironmentVariable("MED_MINIATURAS_CHAVES")?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (so is { Length: > 0 }) chaves = chaves.Where(c => so.Contains(c.Key)).ToList();
+
         var geradas = 0;
         var semEfeito = new List<string>();
         foreach (var (key, quadro) in chaves)
@@ -72,7 +76,7 @@ public sealed class GeradorDeMiniaturas
             Salvar(img, arquivo);
             geradas++;
         }
-        File.WriteAllLines(Path.Combine(saida, "sem-miniatura.txt"), semEfeito);
+        if (so is not { Length: > 0 }) File.WriteAllLines(Path.Combine(saida, "sem-miniatura.txt"), semEfeito);
         Assert.True(geradas > 0);
     }
 
@@ -163,6 +167,16 @@ public sealed class GeradorDeMiniaturas
                 string[] canais = ["r", "g", "b"];
                 for (var i = 0; i < 3; i++) e = EffectCatalog.WithValue(EffectCatalog.WithValue(e, canais[i] + ".gain", gm[i].Gain), canais[i] + ".offset", gm[i].Offset);
                 return EffectPreviews.Render(key, quadro, quadro, [e]);
+            }
+            case EffectCatalog.NightView:
+            {
+                // Cena noturna simulada (o quadro-base escurecido, com um pouco de ruído) para o efeito mostrar o antes e o depois.
+                var noite = (byte[])quadro.Pixels.Clone();
+                var rnd = new Random(7);
+                for (var i = 0; i < noite.Length; i += 4)
+                    for (var c = 0; c < 3; c++)
+                        noite[i + c] = (byte)Math.Clamp(Math.Pow(noite[i + c] / 255.0, 2.4) * 140 + rnd.Next(-5, 6), 0, 255);
+                return EffectPreviews.Render(key, new BgraImage(quadro.Width, quadro.Height, noite), new BgraImage(quadro.Width, quadro.Height, noite), null);
             }
             case "vfx:cintilacao.3":
                 // O instante padrão cai num trecho sem alteração: procura o primeiro em que o efeito aparece.

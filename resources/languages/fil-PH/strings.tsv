@@ -4218,3 +4218,8 @@ b9257b96	Pumili ng track
 88152dd0	Gumagamit ng ibang track bilang mask ng clip na ito: mga punô ng teksto, paglalantad ng logo, luma transition at layered na epekto.
 bd79c4cd	Gumamit ng ibang track bilang matte (Track Matte)
 e0634fc5	Para magamit ang Track Matte, maglagay ng ibang clip (teksto, logo o video) sa ibang track: ito ang magsisilbing mask ng clip na ito. Inilalapat ang feature sa clip na imamask, hindi sa mask clip.
+b413797f	Madilim (paliwanagin ang mga anino)
+46f06959	Maliwanag (bawasan ang ingay at silaw)
+8fd9405f	Pinapahusay ang mga video sa gabi: sa madidilim na eksena, pinapaliwanag at binabawi nito ang mga detalye ng anino; sa maliliwanag na eksena, binabawasan nito ang ingay at kinokontrol ang sobrang liwanag na bahagi.
+06c726bf	Protektahan ang mga highlight
+3e659bfe	Uri ng eksena

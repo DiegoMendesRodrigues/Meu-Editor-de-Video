@@ -3911,3 +3911,8 @@ b9257b96	Spur wählen
 88152dd0	Verwendet eine andere Spur als Maske für diesen Clip: Textfüllungen, Logo-Reveals, Luma-Übergänge und mehrschichtige Effekte.
 bd79c4cd	Andere Spur als Matte verwenden (Track Matte)
 e0634fc5	Für Track Matte legen Sie einen weiteren Clip (Text, Logo oder Video) auf eine andere Spur: Er dient als Maske für diesen Clip. Die Funktion gilt für den maskierten Clip, nicht für den Masken-Clip.
+b413797f	Dunkel (Schatten aufhellen)
+46f06959	Gut beleuchtet (Rauschen und Blendung reduzieren)
+8fd9405f	Verbessert Nachtvideos: In dunklen Szenen werden Schatten aufgehellt und Details wiederhergestellt; in gut beleuchteten Szenen werden Rauschen und sehr helle Bereiche reduziert.
+06c726bf	Lichter schützen
+3e659bfe	Szenentyp

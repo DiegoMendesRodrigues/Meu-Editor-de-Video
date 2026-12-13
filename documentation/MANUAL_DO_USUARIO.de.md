@@ -376,6 +376,7 @@ Darunter, unter **Farbwerkzeuge** (und im Bereich **Farbe** der Bibliothek), bef
 - **3D-LUT (.cube)**: wendet eine Farbtabelle im .cube-Format an, die oft verwendet wird, um einem Video einen Stil zu geben. Wählen Sie die Intensität mit dem Schieberegler.
 - **HSL**: passt Farbton, Sättigung und Luminanz jedes Farbbereichs (Rot, Orange, Gelb, Grün, Cyan, Blau, Violett und Magenta) an, ohne die anderen zu verändern, zum Beispiel nur das Blau des Himmels. Grautöne, Schwarz und Weiß ändern sich nicht.
 - **HDR**: HDR-Look, der Tiefen und Lichter zurückholt und Details verstärkt. Mit Intensität, Tiefen, Lichtern, Details und Dynamik.
+- **Nachtsicht**: verbessert nachts aufgenommene Videos. Bei **Dunkel** werden Schatten aufgehellt und Details wiederhergestellt, ohne Lichter auszubrennen; bei **Gut beleuchtet** werden Rauschen und sehr helle Leuchtschilder und Laternen reduziert. Mit Szenentyp, Intensität, Rauschen reduzieren und Lichter schützen.
 - **Farbe angleichen**: gleicht Farbe und Kontrast eines Clips an die eines anderen an. Wählen Sie den Clip aus und verwenden Sie auf der Registerkarte **KI** die Option **Farbe an vorherigen Clip angleichen**: Das Programm vergleicht drei Bilder jedes Clips und erstellt den Effekt mit Verstärkung und Versatz pro Kanal. Stellen Sie die **Intensität** für einen Mittelweg ein.
 
 ### Masken, Verfolgung und Stabilisierung

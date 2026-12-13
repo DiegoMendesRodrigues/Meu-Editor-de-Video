@@ -376,6 +376,7 @@ Below, in **Color tools** (and in the **Color** section of the library), are the
 - **3D LUT (.cube)**: applies a color table in .cube format, widely used to give a video a style. Choose the intensity with the slider.
 - **HSL**: adjusts hue, saturation and luminance of each color range (red, orange, yellow, green, cyan, blue, purple and magenta) without touching the others, for example only the blue of the sky. Grays, black and white do not change.
 - **HDR**: HDR look, which recovers shadows and highlights and strengthens details. It has intensity, shadows, highlights, detail and vibrance.
+- **Night view**: improves videos shot at night. In **Dark**, it brightens shadows and restores detail without blowing out lights; in **Well-lit**, it reduces noise and tames very bright signs and street lamps. It has scene type, intensity, reduce noise and protect highlights.
 - **Match color**: matches the color and contrast of one clip to another's. Select the clip and use **Match color with previous clip** in the **AI** tab: the program compares three frames of each clip and creates the effect, with gain and offset per channel. Adjust the **Intensity** for a middle ground.
 
 ### Masks, tracking and stabilization

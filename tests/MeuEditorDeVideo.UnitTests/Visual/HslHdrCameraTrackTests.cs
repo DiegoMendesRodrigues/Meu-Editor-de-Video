@@ -61,6 +61,20 @@ public sealed class HslHdrCameraTrackTests
         Assert.True(EffectCatalog.IsNeutral(Effect(EffectCatalog.Hdr, ("strength", 0))));
     }
 
+    [Fact]
+    public void VisaoNoturna_escura_clareia_e_iluminada_controla_realces()
+    {
+        var dark = Solid(16, 16, 20, 20, 20);
+        var lifted = EffectProcessor.Apply(dark, [Effect(EffectCatalog.NightView, ("mode", 0), ("denoise", 0))], Ctx).Image.Pixels;
+        Assert.True(lifted[0] > 40, $"cena escura deveria clarear: {lifted[0]}");
+
+        var lit = Solid(16, 16, 250, 250, 250);
+        var tamed = EffectProcessor.Apply(lit, [Effect(EffectCatalog.NightView, ("mode", 1), ("denoise", 0), ("strength", 100))], Ctx).Image.Pixels;
+        Assert.True(tamed[0] < 250, $"realce deveria ser contido: {tamed[0]}");
+
+        Assert.True(EffectCatalog.IsNeutral(Effect(EffectCatalog.NightView, ("strength", 0), ("denoise", 0))));
+    }
+
     private static Matte PersonOnRight()
     {
         // Silhueta de 20×60 px no lado direito de um quadro 100×100 (linhas 30–89).

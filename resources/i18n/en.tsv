@@ -3897,3 +3897,8 @@ b9257b96	Select track
 88152dd0	Uses another track as a mask for this clip: text fills, logo reveals, luma transitions and layered effects.
 bd79c4cd	Use another track as a matte (Track Matte)
 e0634fc5	To use Track Matte, put another clip (a text, a logo or a video) on a different track: it acts as the mask for this clip. The feature is applied to the clip that will be masked, not to the mask clip.
+b413797f	Dark (brighten shadows)
+46f06959	Well-lit (reduce noise and glare)
+8fd9405f	Improves night videos: in dark scenes it brightens and restores shadow detail; in well-lit scenes it reduces noise and tames very bright areas.
+06c726bf	Protect highlights
+3e659bfe	Scene type

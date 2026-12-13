@@ -4218,3 +4218,8 @@ b9257b96	Vælg spor
 88152dd0	Bruger et andet spor som maske for dette klip: tekstfyld, logoafsløringer, luma-overgange og lagdelte effekter.
 bd79c4cd	Brug et andet spor som matte (Track Matte)
 e0634fc5	Hvis du vil bruge Track Matte, skal du lægge et andet klip (en tekst, et logo eller en video) på et andet spor: det fungerer som maske for dette klip. Funktionen anvendes på det klip, der maskeres, ikke på maskeklippet.
+b413797f	Mørk (lysn skygger)
+46f06959	Veloplyst (reducer støj og blænding)
+8fd9405f	Forbedrer natvideoer: i mørke scener lysner og gendanner den detaljer i skyggerne; i veloplyste scener reducerer den støj og dæmper meget lyse områder.
+06c726bf	Beskyt højlys
+3e659bfe	Scenetype

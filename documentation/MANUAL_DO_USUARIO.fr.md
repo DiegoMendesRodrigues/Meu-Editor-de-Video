@@ -376,6 +376,7 @@ En dessous, dans **Outils de couleur** (et dans la section **Couleur** de la bib
 - **LUT 3D (.cube)** : applique une table de couleurs au format .cube, très utilisée pour donner un style à la vidéo. Choisissez l'intensité avec le curseur.
 - **TSL** : règle la teinte, la saturation et la luminance de chaque plage de couleur (rouge, orange, jaune, vert, cyan, bleu, violet et magenta) sans toucher aux autres, par exemple seulement le bleu du ciel. Les gris, le noir et le blanc ne changent pas.
 - **HDR** : aspect HDR, qui récupère les ombres et les hautes lumières et renforce les détails. Il comporte l'intensité, les ombres, les hautes lumières, les détails et la vibrance.
+- **Vision nocturne** : améliore les vidéos tournées de nuit. En **Sombre**, elle éclaircit les ombres et restitue les détails sans brûler les lumières ; en **Éclairée**, elle réduit le bruit et maîtrise les enseignes et lampadaires très lumineux. Elle comporte le type de scène, l'intensité, la réduction du bruit et la protection des hautes lumières.
 - **Harmoniser les couleurs** : aligne la couleur et le contraste d'un clip sur ceux d'un autre. Sélectionnez le clip et utilisez **Harmoniser les couleurs avec le clip précédent** dans l'onglet **IA** : le programme compare trois images de chaque clip et crée l'effet, avec gain et décalage par canal. Réglez l'**Intensité** pour un compromis.
 
 ### Masques, suivi et stabilisation

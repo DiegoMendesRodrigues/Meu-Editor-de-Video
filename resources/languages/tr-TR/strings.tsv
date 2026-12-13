@@ -4218,3 +4218,8 @@ b9257b96	İz seç
 88152dd0	Bu klip için başka bir izi maske olarak kullanır: metin dolguları, logo açılışları, luma geçişleri ve katmanlı efektler.
 bd79c4cd	Başka bir izi matte olarak kullan (Track Matte)
 e0634fc5	Track Matte'i kullanmak için başka bir klibi (metin, logo veya video) farklı bir ize koyun: bu klip, bu klibin maskesi olur. Özellik, maskelenecek klibe uygulanır, maske klibine değil.
+b413797f	Karanlık (gölgeleri aç)
+46f06959	İyi aydınlatılmış (gürültüyü ve parlamayı azalt)
+8fd9405f	Gece videolarını iyileştirir: karanlık sahnelerde gölge ayrıntılarını açar ve geri kazandırır; iyi aydınlatılmış sahnelerde gürültüyü azaltır ve çok parlak alanları dengeler.
+06c726bf	Açık tonları koru
+3e659bfe	Sahne türü

@@ -3676,3 +3676,8 @@ b9257b96	Seleccionar pista
 88152dd0	Usa otra pista como máscara de este clip: rellenos de texto, revelaciones de logotipo, transiciones de luma y efectos en capas.
 bd79c4cd	Usar otra pista como fuente mate (Track Matte)
 e0634fc5	Para usar Track Matte, coloque otro clip (un texto, un logotipo o un vídeo) en una pista distinta: sirve de máscara para este clip. La función se aplica al clip que será enmascarado, no al de la máscara.
+b413797f	Oscura (aclarar sombras)
+46f06959	Iluminada (reducir ruido y brillo)
+8fd9405f	Mejora los vídeos nocturnos: en escenas oscuras aclara y recupera los detalles de las sombras; en escenas iluminadas reduce el ruido y controla las zonas muy brillantes.
+06c726bf	Proteger las luces altas
+3e659bfe	Tipo de escena

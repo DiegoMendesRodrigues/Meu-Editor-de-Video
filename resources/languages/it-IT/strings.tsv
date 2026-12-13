@@ -4216,3 +4216,8 @@ b9257b96	Seleziona traccia
 88152dd0	Usa un'altra traccia come maschera di questa clip: riempimenti di testo, rivelazioni di logo, transizioni di luma ed effetti a livelli.
 bd79c4cd	Usa un'altra traccia come fonte matte (Track Matte)
 e0634fc5	Per usare Track Matte, metti un'altra clip (un testo, un logo o un video) su una traccia diversa: fa da maschera per questa clip. La funzione si applica alla clip mascherata, non a quella della maschera.
+b413797f	Scura (schiarire le ombre)
+46f06959	Illuminata (ridurre rumore e bagliore)
+8fd9405f	Migliora i video notturni: nelle scene scure schiarisce e recupera i dettagli delle ombre; nelle scene illuminate riduce il rumore e controlla le aree molto luminose.
+06c726bf	Proteggi le alte luci
+3e659bfe	Tipo di scena

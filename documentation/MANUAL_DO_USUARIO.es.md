@@ -376,6 +376,7 @@ Debajo, en **Herramientas de color** (y en la sección **Color** de la bibliotec
 - **LUT 3D (.cube)**: aplica una tabla de colores en formato .cube, muy usada para dar estilo al vídeo. Elija la intensidad con el control deslizante.
 - **HSL**: ajusta el tono, la saturación y la luminancia de cada gama de color (rojo, naranja, amarillo, verde, cian, azul, morado y magenta) sin tocar las demás, por ejemplo solo el azul del cielo. Los grises, el negro y el blanco no cambian.
 - **HDR**: aspecto HDR, que recupera sombras y luces y refuerza los detalles. Tiene intensidad, sombras, luces, detalles e intensidad del color.
+- **Visión nocturna**: mejora los vídeos grabados de noche. En **Oscura**, aclara las sombras y recupera detalles sin quemar las luces; en **Iluminada**, reduce el ruido y controla letreros y farolas muy brillantes. Tiene tipo de escena, intensidad, reducir ruido y proteger las luces altas.
 - **Igualar color**: iguala el color y el contraste de un clip con los de otro. Seleccione el clip y use **Igualar color con el clip anterior** en la pestaña **IA**: el programa compara tres fotogramas de cada clip y crea el efecto, con ganancia y desplazamiento por canal. Ajuste la **Intensidad** para un término medio.
 
 ### Máscaras, seguimiento y estabilización

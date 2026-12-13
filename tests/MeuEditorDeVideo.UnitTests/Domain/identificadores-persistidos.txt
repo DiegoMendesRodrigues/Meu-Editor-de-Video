@@ -57,6 +57,7 @@ efeito color.hdr
 efeito color.hsl
 efeito color.lut
 efeito color.match
+efeito color.nightview
 efeito color.wheels
 efeito color.whitebalance
 efeito edgeRefine
@@ -292,6 +293,10 @@ parametro color.match g.gain
 parametro color.match g.offset
 parametro color.match r.gain
 parametro color.match r.offset
+parametro color.nightview denoise
+parametro color.nightview highlights
+parametro color.nightview mode
+parametro color.nightview strength
 parametro color.wheels gain
 parametro color.wheels gamma
 parametro color.wheels lift
