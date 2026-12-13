@@ -39,6 +39,9 @@ public static class CloudCatalogValidator
             if (string.IsNullOrWhiteSpace(a.ProviderModelId)) errors.Add($"Acesso '{a.Id}' sem identificador do modelo no provedor.");
             if (a.PricingProfileId is { } pp && !pricing.Contains(pp)) errors.Add($"Acesso '{a.Id}' cita o perfil de preço inexistente '{pp}'.");
             Https(errors, $"acesso '{a.Id}'", a.DocumentationUrl);
+            foreach (var region in a.Regions)
+                if (!CloudIdRules.IsValid(region)) errors.Add($"Acesso '{a.Id}' tem região inválida '{region}'.");
+            if (a.Regions.Count != a.Regions.Distinct(StringComparer.Ordinal).Count()) errors.Add($"Acesso '{a.Id}' repete uma região.");
             foreach (var e in a.EndpointIds)
             {
                 var endpoint = catalog.Endpoints.FirstOrDefault(x => x.Id == e);

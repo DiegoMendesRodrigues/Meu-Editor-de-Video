@@ -108,6 +108,13 @@ public sealed record CloudModelAccess
     public CloudAccessType AccessType { get; init; } = CloudAccessType.Aggregator;
     public string? Region { get; init; }
 
+    /// <summary>
+    /// Regiões do provedor em que este acesso existe (ids de <see cref="ProviderRegion"/>, como <c>sg</c> ou <c>bj</c>). Vazio = o provedor não
+    /// separa recursos por região. Em provedores regionais (como o Alibaba Model Studio) o modelo só pode ser usado com a chave, o
+    /// Workspace e o endereço da MESMA região.
+    /// </summary>
+    public IReadOnlyList<string> Regions { get; init; } = [];
+
     /// <summary>Endpoints (ids) pelos quais o modelo é usado neste acesso.</summary>
     public IReadOnlyList<string> EndpointIds { get; init; } = [];
 

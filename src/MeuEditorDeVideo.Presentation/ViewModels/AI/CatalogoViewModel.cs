@@ -554,7 +554,7 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
     {
         _access = access;
         _servico = servico;
-        Fields = [.. access.Info.Endpoint!.Parameters.Select(p => new CampoViewModel(p,
+        Fields = [.. access.Info.Endpoint!.Parameters.Select(p0 => servico.AdjustParameter(access.Info.Provider.Id, p0)).Select(p => new CampoViewModel(p,
             p.Type == CloudParameterType.Asset ? () => servico.PickAssetFiles(p) : null,
             p.Type == CloudParameterType.Asset ? () => servico.ProjectMediaFor(p) : null,
             servico.HasFieldOptions(access.Info.Provider.Id, p.Name) ? () => servico.LoadFieldOptionsAsync(access.Info.Provider.Id, p.Name) : null))];
