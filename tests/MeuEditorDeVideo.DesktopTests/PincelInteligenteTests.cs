@@ -11,6 +11,7 @@ using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Desktop.Controls;
 using MeuEditorDeVideo.Desktop.Views.Panels;
 using MeuEditorDeVideo.Domain.Editing;
+using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
 using MeuEditorDeVideo.DesktopTests.Support;
@@ -189,6 +190,46 @@ public class PincelInteligenteTests
                 var middle = CompositionMath.ShapeAt(mask, rate.FrameToTime(4));
                 Assert.InRange(middle.Average(p => p.X), Math.Min(a.Points.Average(p => p.X), b.Points.Average(p => p.X)) - 1e-9,
                     Math.Max(a.Points.Average(p => p.X), b.Points.Average(p => p.X)) + 1e-9);
+            });
+        }
+        finally
+        {
+            File.Delete(file);
+        }
+    }
+
+    [Fact]
+    public void Atalhos_do_objeto_combinam_a_mascara_com_um_efeito_em_uma_edicao()
+    {
+        using var fx = Ui.Run(() => new TimelineFixture());
+        var clipId = AddClipVideo(fx, out var file);
+        try
+        {
+            Ui.Run(() =>
+            {
+                fx.Timeline.Select(clipId, additive: false);
+                using var editor = ActivatorUtilities.CreateInstance<CompositionInspectorViewModel>(fx.Services, fx.Timeline, new FakeFrames(), new FakeSmart(true));
+                var maskId = CriarMascaraComPincel(editor);
+                Clip ClipNow() => fx.Timeline.Sequence!.Tracks.SelectMany(t => t.Clips).Single(c => c.Id == clipId);
+
+                editor.ApplyObjectUseCommand.Execute("background-blur");
+                var clip = ClipNow();
+                var mask = clip.Masks.Single(m => m.Id == maskId);
+                Assert.True(mask.EffectsOnly);
+                Assert.True(mask.Invert);
+                Assert.Contains(clip.Effects, e => e.Type == EffectCatalog.Blur);
+                Assert.NotEmpty(editor.ObjectUseStatus);
+
+                editor.ApplyObjectUseCommand.Execute("color");
+                mask = ClipNow().Masks.Single(m => m.Id == maskId);
+                Assert.True(mask.EffectsOnly);
+                Assert.False(mask.Invert);
+                Assert.Single(ClipNow().Effects); // "cor só no objeto" não acrescenta efeito
+
+                editor.ApplyObjectUseCommand.Execute("isolate");
+                mask = ClipNow().Masks.Single(m => m.Id == maskId);
+                Assert.False(mask.EffectsOnly);
+                Assert.False(mask.Invert);
             });
         }
         finally

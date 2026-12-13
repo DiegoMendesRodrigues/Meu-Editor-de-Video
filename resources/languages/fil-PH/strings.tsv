@@ -4413,3 +4413,16 @@ d3ca0fa4	Magpoproseso ng {0} sa {1} frame, simula sa frame ng cursor. Tinatayang
 a9c61daf	Sa graphics card, mga 10 beses itong mas mabilis (Mga Setting › Device ng AI).
 e39511ee	Huminto ang pagsunod sa scene cut (frame {0}); mula roon ay hindi binago ang mask.
 e8770e7d	Ibang shot na ang susunod na frame (scene cut): walang masusundan sa direksyong iyon.
+79d7b394	Naglalapat ng blur sa labas lang ng mask
+afc6ff56	Kulay sa bagay lang
+177e4751	I-blur ang background
+e0b5e9bd	Na-blur na ang background. Ayusin ang lakas ng blur sa tab na Mga Epekto.
+32d9d3f1	Itim-at-puting background
+5a2f8162	Itim-at-puting background; napapanatili ng bagay ang mga kulay nito.
+fd7dba4b	Ihiwalay ang bagay
+4c49e519	Ipinapakita lang ang bagay, walang background
+1f1b0cd2	Ang mga epekto at pagwawasto ng kulay ng clip ay para lang sa loob ng mask
+2d0dd8f6	Tapos na: ang mga epekto at pagwawasto ng kulay ng clip na ito ay para na lang sa bagay. Pumili ng epekto o kulay sa mga tab na Kulay o Mga Epekto.
+7102531e	Ang bagay lang ang makikita; transparent ang natitirang bahagi ng frame (o makikita ang track sa ilalim).
+97c70cff	Inaalis ang kulay sa labas lang ng mask
+94af77ff	Gamitin ang bagay

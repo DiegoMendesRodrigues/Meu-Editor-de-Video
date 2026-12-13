@@ -4093,3 +4093,16 @@ d3ca0fa4	Va traiter {0} images sur {1}, à partir de l'image du curseur. Durée 
 a9c61daf	Avec une carte graphique, c'est environ 10 fois plus rapide (Paramètres › Périphérique IA).
 e39511ee	Le suivi s'est arrêté à la coupe de scène (image {0}) ; à partir de là, le masque n'a pas été modifié.
 e8770e7d	L'image suivante appartient déjà à un autre plan (coupe de scène) : il n'y a rien à suivre dans ce sens.
+79d7b394	Applique le flou uniquement en dehors du masque
+afc6ff56	Couleur uniquement sur l'objet
+177e4751	Flouter l'arrière-plan
+e0b5e9bd	Arrière-plan flouté. Réglez l'intensité du flou dans l'onglet Effets.
+32d9d3f1	Arrière-plan en noir et blanc
+5a2f8162	Arrière-plan en noir et blanc ; l'objet garde ses couleurs.
+fd7dba4b	Isoler l'objet
+4c49e519	Affiche uniquement l'objet, sans l'arrière-plan
+1f1b0cd2	Les effets et la correction colorimétrique du clip ne s'appliquent qu'à l'intérieur du masque
+2d0dd8f6	Terminé : les effets et la correction colorimétrique de ce clip ne s'appliquent plus qu'à l'objet. Choisissez un effet ou une couleur dans les onglets Couleur ou Effets.
+7102531e	Seul l'objet apparaît ; le reste de l'image est transparent (ou laisse voir la piste du dessous).
+97c70cff	Retire la couleur uniquement en dehors du masque
+94af77ff	Utiliser l'objet

@@ -3871,3 +3871,16 @@ d3ca0fa4	Procesará {0} de {1} fotogramas, a partir del fotograma del cursor. Ti
 a9c61daf	Con tarjeta gráfica es unas 10 veces más rápido (Configuración › Dispositivo de IA).
 e39511ee	El seguimiento se detuvo en el corte de escena (fotograma {0}); desde ahí la máscara no se modificó.
 e8770e7d	El siguiente fotograma ya es de otro plano (corte de escena): no hay nada que seguir en ese sentido.
+79d7b394	Aplica desenfoque solo fuera de la máscara
+afc6ff56	Color solo en el objeto
+177e4751	Desenfocar el fondo
+e0b5e9bd	Fondo desenfocado. Ajuste la intensidad del desenfoque en la pestaña Efectos.
+32d9d3f1	Fondo en blanco y negro
+5a2f8162	Fondo en blanco y negro; el objeto conserva los colores.
+fd7dba4b	Aislar el objeto
+4c49e519	Muestra solo el objeto, sin el fondo
+1f1b0cd2	Los efectos y la corrección de color del clip pasan a valer solo dentro de la máscara
+2d0dd8f6	Listo: los efectos y la corrección de color de este clip ahora valen solo en el objeto. Elija un efecto o un color en las pestañas Color o Efectos.
+7102531e	Solo se ve el objeto; el resto del fotograma queda transparente (o muestra la pista de abajo).
+97c70cff	Quita el color solo fuera de la máscara
+94af77ff	Usar el objeto

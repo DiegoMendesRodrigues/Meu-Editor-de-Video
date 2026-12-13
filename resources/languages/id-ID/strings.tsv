@@ -4413,3 +4413,16 @@ d3ca0fa4	Akan memproses {0} dari {1} bingkai, mulai dari bingkai kursor. Perkira
 a9c61daf	Dengan kartu grafis sekitar 10 kali lebih cepat (Pengaturan › Perangkat AI).
 e39511ee	Pelacakan berhenti pada pemotongan adegan (bingkai {0}); sejak itu masker tidak diubah.
 e8770e7d	Bingkai berikutnya sudah berasal dari adegan lain (pemotongan adegan): tidak ada yang bisa diikuti ke arah itu.
+79d7b394	Menerapkan blur hanya di luar masker
+afc6ff56	Warna hanya pada objek
+177e4751	Buramkan latar belakang
+e0b5e9bd	Latar belakang diburamkan. Atur kekuatan blur di tab Efek.
+32d9d3f1	Latar belakang hitam-putih
+5a2f8162	Latar belakang hitam-putih; objek tetap berwarna.
+fd7dba4b	Isolasi objek
+4c49e519	Hanya menampilkan objek, tanpa latar belakang
+1f1b0cd2	Efek dan koreksi warna klip hanya berlaku di dalam masker
+2d0dd8f6	Selesai: efek dan koreksi warna klip ini sekarang hanya berlaku pada objek. Pilih efek atau warna di tab Warna atau Efek.
+7102531e	Hanya objek yang terlihat; sisa bingkai transparan (atau menampilkan trek di bawahnya).
+97c70cff	Menghilangkan warna hanya di luar masker
+94af77ff	Gunakan objek

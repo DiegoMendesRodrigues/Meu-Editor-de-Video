@@ -115,6 +115,21 @@
                                       IsVisible="{Binding MaskIsPath}" />
                         </WrapPanel>
                         <ItemsControl ItemsSource="{Binding MaskValues}" />
+                        <!-- Usar o objeto: atalhos que combinam esta máscara com um efeito -->
+                        <StackPanel Margin="0,8,0,0">
+                            <TextBlock Text="Usar o objeto" Classes="ins-label" FontWeight="SemiBold" Margin="0,0,0,4" />
+                            <WrapPanel>
+                                <Button Content="Cor só no objeto" Classes="ins-small" Margin="0,0,6,6" Command="{Binding ApplyObjectUseCommand}" CommandParameter="color"
+                                        AutomationProperties.Name="Cor só no objeto" ToolTip.Tip="Os efeitos e a correção de cor do clipe passam a valer só dentro da máscara" />
+                                <Button Content="Desfocar o fundo" Classes="ins-small" Margin="0,0,6,6" Command="{Binding ApplyObjectUseCommand}" CommandParameter="background-blur"
+                                        AutomationProperties.Name="Desfocar o fundo" ToolTip.Tip="Aplica desfoque só fora da máscara" />
+                                <Button Content="Fundo em preto e branco" Classes="ins-small" Margin="0,0,6,6" Command="{Binding ApplyObjectUseCommand}" CommandParameter="background-gray"
+                                        AutomationProperties.Name="Fundo em preto e branco" ToolTip.Tip="Tira a cor só fora da máscara" />
+                                <Button Content="Isolar o objeto" Classes="ins-small" Margin="0,0,6,6" Command="{Binding ApplyObjectUseCommand}" CommandParameter="isolate"
+                                        AutomationProperties.Name="Isolar o objeto" ToolTip.Tip="Mostra só o objeto, sem o fundo" />
+                            </WrapPanel>
+                            <TextBlock Text="{Binding ObjectUseStatus}" Classes="med-muted" TextWrapping="Wrap" IsVisible="{Binding ObjectUseStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        </StackPanel>
                         <!-- Acompanhar o objeto no vídeo (SAM 2): a forma desta máscara no quadro do cursor é seguida pelos outros quadros -->
                         <StackPanel IsVisible="{Binding SmartTrackVisible}" Margin="0,8,0,0">
                             <TextBlock Text="Acompanhar o objeto no vídeo" Classes="ins-label" FontWeight="SemiBold" Margin="0,0,0,4" />

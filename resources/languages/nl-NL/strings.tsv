@@ -4413,3 +4413,16 @@ d3ca0fa4	Verwerkt {0} van {1} beelden, vanaf het beeld bij de cursor. Geschatte 
 a9c61daf	Met een videokaart gaat het ongeveer 10 keer sneller (Instellingen › AI-apparaat).
 e39511ee	Het volgen stopte bij de scènewissel (beeld {0}); vanaf daar is het masker niet gewijzigd.
 e8770e7d	Het volgende beeld hoort al bij een andere opname (scènewissel): in die richting valt niets te volgen.
+79d7b394	Past vervaging alleen buiten het masker toe
+afc6ff56	Kleur alleen op het object
+177e4751	Achtergrond vervagen
+e0b5e9bd	Achtergrond vervaagd. Pas de sterkte van de vervaging aan op het tabblad Effecten.
+32d9d3f1	Zwart-witte achtergrond
+5a2f8162	Zwart-witte achtergrond; het object behoudt zijn kleuren.
+fd7dba4b	Object vrijstellen
+4c49e519	Toont alleen het object, zonder de achtergrond
+1f1b0cd2	De effecten en kleurcorrectie van de clip gelden alleen binnen het masker
+2d0dd8f6	Klaar: de effecten en kleurcorrectie van deze clip gelden nu alleen voor het object. Kies een effect of kleur op de tabbladen Kleur of Effecten.
+7102531e	Alleen het object is zichtbaar; de rest van het beeld is transparant (of toont het spoor eronder).
+97c70cff	Haalt de kleur alleen buiten het masker weg
+94af77ff	Object gebruiken

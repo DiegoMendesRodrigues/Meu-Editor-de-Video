@@ -4411,3 +4411,16 @@ d3ca0fa4	Elaborerà {0} fotogrammi su {1}, a partire dal fotogramma del cursore.
 a9c61daf	Con la scheda video è circa 10 volte più veloce (Impostazioni › Dispositivo IA).
 e39511ee	Il tracciamento si è fermato al taglio di scena (fotogramma {0}); da lì in poi la maschera non è stata modificata.
 e8770e7d	Il fotogramma successivo appartiene già a un'altra inquadratura (taglio di scena): non c'è nulla da tracciare in quella direzione.
+79d7b394	Applica la sfocatura solo fuori dalla maschera
+afc6ff56	Colore solo sull'oggetto
+177e4751	Sfoca lo sfondo
+e0b5e9bd	Sfondo sfocato. Regola l'intensità della sfocatura nella scheda Effetti.
+32d9d3f1	Sfondo in bianco e nero
+5a2f8162	Sfondo in bianco e nero; l'oggetto mantiene i colori.
+fd7dba4b	Isola l'oggetto
+4c49e519	Mostra solo l'oggetto, senza lo sfondo
+1f1b0cd2	Gli effetti e la correzione colore della clip valgono solo dentro la maschera
+2d0dd8f6	Fatto: gli effetti e la correzione colore di questa clip ora valgono solo sull'oggetto. Scegli un effetto o un colore nelle schede Colore o Effetti.
+7102531e	Si vede solo l'oggetto; il resto del fotogramma è trasparente (o mostra la traccia sottostante).
+97c70cff	Toglie il colore solo fuori dalla maschera
+94af77ff	Usa l'oggetto

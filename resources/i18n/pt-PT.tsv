@@ -2510,3 +2510,16 @@ d3ca0fa4	Vai processar {0} de {1} imagens, a partir da imagem do cursor. Tempo e
 a9c61daf	Na placa gráfica é cerca de 10 vezes mais rápido (Definições › Dispositivo da IA).
 e39511ee	O acompanhamento parou no corte de cena (imagem {0}); dali em diante a máscara não foi alterada.
 e8770e7d	A imagem seguinte já é de outro plano (corte de cena): não há nada para acompanhar nesse sentido.
+79d7b394	Aplica desfoque só fora da máscara
+afc6ff56	Cor só no objeto
+177e4751	Desfocar o fundo
+e0b5e9bd	Fundo desfocado. Ajuste a intensidade do desfoque no separador Efeitos.
+32d9d3f1	Fundo a preto e branco
+5a2f8162	Fundo a preto e branco; o objeto mantém as cores.
+fd7dba4b	Isolar o objeto
+4c49e519	Mostra só o objeto, sem o fundo
+1f1b0cd2	Os efeitos e a correção de cor do clipe passam a valer só dentro da máscara
+2d0dd8f6	Pronto: os efeitos e a correção de cor deste clipe agora valem só no objeto. Escolha um efeito ou uma cor nos separadores Cor ou Efeitos.
+7102531e	Só o objeto aparece; o resto da imagem fica transparente (ou mostra a pista de baixo).
+97c70cff	Retira a cor só fora da máscara
+94af77ff	Usar o objeto

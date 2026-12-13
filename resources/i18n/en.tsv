@@ -4092,3 +4092,16 @@ d3ca0fa4	It will process {0} of {1} frames, starting at the cursor frame. Estima
 a9c61daf	On a graphics card it is about 10 times faster (Settings › AI device).
 e39511ee	Tracking stopped at the scene cut (frame {0}); the mask was not changed from there on.
 e8770e7d	The next frame is already another shot (scene cut): there is nothing to track in that direction.
+79d7b394	Applies blur only outside the mask
+afc6ff56	Color only on the object
+177e4751	Blur the background
+e0b5e9bd	Background blurred. Adjust the blur strength in the Effects tab.
+32d9d3f1	Black-and-white background
+5a2f8162	Black-and-white background; the object keeps its colors.
+fd7dba4b	Isolate the object
+4c49e519	Shows only the object, without the background
+1f1b0cd2	The clip's effects and color correction apply only inside the mask
+2d0dd8f6	Done: this clip's effects and color correction now apply only to the object. Pick an effect or a color in the Color or Effects tabs.
+7102531e	Only the object shows; the rest of the frame is transparent (or shows the track below).
+97c70cff	Removes color only outside the mask
+94af77ff	Use the object

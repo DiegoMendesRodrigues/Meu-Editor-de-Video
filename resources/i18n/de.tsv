@@ -4106,3 +4106,16 @@ d3ca0fa4	Es werden {0} von {1} Bildern verarbeitet, ab dem Bild am Cursor. Gesch
 a9c61daf	Mit Grafikkarte ist es etwa 10-mal schneller (Einstellungen › KI-Gerät).
 e39511ee	Die Verfolgung stoppte am Szenenschnitt (Bild {0}); ab dort wurde die Maske nicht verändert.
 e8770e7d	Das nächste Bild gehört schon zu einer anderen Einstellung (Szenenschnitt): In dieser Richtung gibt es nichts zu verfolgen.
+79d7b394	Wendet Unschärfe nur außerhalb der Maske an
+afc6ff56	Farbe nur auf dem Objekt
+177e4751	Hintergrund weichzeichnen
+e0b5e9bd	Hintergrund weichgezeichnet. Die Stärke stellen Sie im Reiter Effekte ein.
+32d9d3f1	Hintergrund in Schwarzweiß
+5a2f8162	Hintergrund in Schwarzweiß; das Objekt behält seine Farben.
+fd7dba4b	Objekt freistellen
+4c49e519	Zeigt nur das Objekt, ohne Hintergrund
+1f1b0cd2	Die Effekte und die Farbkorrektur des Clips gelten nur innerhalb der Maske
+2d0dd8f6	Fertig: Die Effekte und die Farbkorrektur dieses Clips gelten jetzt nur für das Objekt. Wählen Sie einen Effekt oder eine Farbe in den Reitern Farbe oder Effekte.
+7102531e	Nur das Objekt ist sichtbar; der Rest des Bildes ist transparent (oder zeigt die Spur darunter).
+97c70cff	Entfernt die Farbe nur außerhalb der Maske
+94af77ff	Objekt verwenden

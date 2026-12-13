@@ -386,9 +386,10 @@ public sealed partial class CompositionInspectorViewModel
     private string EstimateText(int frames)
     {
         var seconds = frames * (_smartSecondsPerFrame ?? (_smart.UsesGpu ? 0.3 : 2.2));
-        return seconds < 90
+        // Sem ponto final: algumas línguas abreviam a unidade com ponto ("Sek."), e a frase já termina com o seu.
+        return (seconds < 90
             ? Translator.F("cerca de {0} s", Math.Max(5, (int)Math.Round(seconds / 5) * 5))
-            : Translator.F("cerca de {0} min", (int)Math.Round(seconds / 60));
+            : Translator.F("cerca de {0} min", (int)Math.Round(seconds / 60))).TrimEnd('.');
     }
 
     private bool CanSmartTrackNow() => SmartTrackVisible && !IsBusy && !SmartBrushActive;
