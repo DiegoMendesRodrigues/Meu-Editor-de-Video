@@ -25,6 +25,16 @@ public static class VideoEffects
     public const string Opener = "vfx.opener";
     public const string Ending = "vfx.ending";
 
+    // Catálogo visual ampliado (famílias em EffectFamilies). Cada tipo tem estilos; a animação depende só do tempo do clipe
+    // e da semente ("seed"), então a prévia e a exportação dão o mesmo resultado.
+    public const string Cinema = "vfx.cinema";
+    public const string Lighting = "vfx.lighting";
+    public const string Digital = "vfx.digital";
+    public const string Ambient = "vfx.ambient";
+    public const string Camera = "vfx.camera";
+    public const string Compose = "vfx.compose";
+    public const string Artistic = "vfx.artistic";
+
     /// <summary>Estilos de abertura e encerramento (mesma ordem nos dois efeitos).</summary>
     public static IReadOnlyList<string> RevealStyles { get; } =
         ["Esmaecer", "Cortina", "Íris", "Faixas de cinema", "Desfoque", "Zoom", "Flash", "Deslizar", "Persiana"];
@@ -36,6 +46,8 @@ public static class VideoEffects
     private static EffectParameter Amount(double def = 60) => new("amount", "Intensidade", ParameterKind.Slider, 0, 100, def, "%");
 
     private static EffectParameter Speed() => new("speed", "Velocidade", ParameterKind.Slider, 10, 300, 100, "%");
+
+    private static EffectParameter Seed() => new("seed", "Semente (muda o sorteio)", ParameterKind.Slider, 0, 999, 0);
 
     private static EffectParameter Center(string key, double def) =>
         new(key, key == "x" ? "Centro horizontal" : "Centro vertical", ParameterKind.Slider, 0, 100, def, "%");
@@ -85,5 +97,34 @@ public static class VideoEffects
         new(Ending, "Encerramento", "Esconde o vídeo no fim do clipe: esmaecer, cortina, íris, faixas de cinema, desfoque, zoom, flash…", EffectCategory.Stylize,
             [new("style", "Estilo", ParameterKind.Choice, 0, RevealStyles.Count - 1, 0, Options: RevealStyles),
              new("duration", "Duração", ParameterKind.Slider, 0.2, 5, 1.5, " s")]),
+
+        new(Cinema, "Cinema", "Aparência de cinema: grão de filme, queima de filme, anamórfico, bokeh das luzes e aberração cromática.", EffectCategory.Stylize,
+            [Style("Grão de filme", "Queima de filme", "Anamórfico", "Bokeh das luzes", "Aberração cromática"), Amount(50), Speed(), Seed()],
+            Family: EffectFamilies.Cinematic),
+        new(Lighting, "Iluminação", "Luz animada: raios a partir das áreas claras, varredura de luz, flash e pulso de luz.", EffectCategory.Stylize,
+            [Style("Raios de luz", "Varredura de luz", "Flash", "Pulso de luz"), Amount(60), Speed(),
+             new("x", "Origem da luz (horizontal)", ParameterKind.Slider, 0, 100, 75, "%"), new("y", "Origem da luz (vertical)", ParameterKind.Slider, 0, 100, 10, "%"), Seed()],
+            Family: EffectFamilies.Lighting),
+        new(Digital, "Sinal digital", "Falhas de sinal: ruído digital, interferência, tela de tubo curva e corrupção de dados.", EffectCategory.Stylize,
+            [Style("Ruído digital", "Interferência de sinal", "Distorção de tela", "Corrupção de dados"), Amount(60), Speed(), Seed()],
+            Family: EffectFamilies.Glitch),
+        new(Ambient, "Ambiente", "Partículas e atmosfera: poeira, névoa, fumaça, faíscas, brasas, glitter e folhas caindo.", EffectCategory.Stylize,
+            [Style("Poeira", "Névoa", "Fumaça", "Faíscas", "Brasas", "Glitter", "Folhas caindo"), Amount(50),
+             new("size", "Tamanho", ParameterKind.Slider, 20, 300, 100, "%"), Speed(),
+             new("wind", "Vento (esquerda ↔ direita)", ParameterKind.Slider, -100, 100, 0, "%"),
+             new("opacity", "Opacidade", ParameterKind.Slider, 0, 100, 100, "%"), Seed()],
+            Family: EffectFamilies.Ambient),
+        new(Camera, "Câmera", "Movimentos e desfoques de câmera: desfoque de movimento e de zoom, dolly zoom, câmera na mão, rastros e linhas de velocidade.", EffectCategory.Stylize,
+            [Style("Desfoque de movimento", "Desfoque de zoom", "Dolly zoom", "Câmera na mão", "Rastros de movimento", "Linhas de velocidade"), Amount(50), Speed(),
+             new("angle", "Direção do movimento", ParameterKind.Slider, 0, 360, 0, "°"), Center("x", 50), Center("y", 50), Seed()],
+            Family: EffectFamilies.Camera),
+        new(Compose, "Composição", "Cantos arredondados com transparência, reflexo na água e moldura dupla.", EffectCategory.Stylize,
+            [Style("Cantos arredondados", "Reflexo na água", "Moldura dupla"), Amount(60),
+             new("size", "Tamanho (reflexo e moldura)", ParameterKind.Slider, 0, 60, 25, "%"), new("color", "Cor da moldura", ParameterKind.Color, DefaultColor: (1.0, 1.0, 1.0))],
+            Family: EffectFamilies.Compose),
+        new(Artistic, "Estilo artístico", "Transforma o vídeo: desenho animado, esboço, quadrinhos, contorno neon, silhueta, térmico, holograma, raio-X, aquarela ou óleo.", EffectCategory.Stylize,
+            [Style("Desenho animado", "Esboço a lápis", "Quadrinhos", "Contorno neon", "Silhueta", "Câmera térmica", "Holograma", "Raio-X", "Aquarela", "Pintura a óleo"), Amount(80),
+             new("size", "Traço e detalhe", ParameterKind.Slider, 1, 100, 40, "%"), new("color", "Cor (neon, holograma e silhueta)", ParameterKind.Color, DefaultColor: (0.1, 0.85, 1.0))],
+            Family: EffectFamilies.Artistic),
     ];
 }

@@ -1046,6 +1046,7 @@ Cada sistema tem o seu script, todos partindo de `dotnet publish src/MeuEditorDe
 3. Se o efeito afetar o canal alfa, marque `alpha = true` no `case`.
 4. Testes: acrescente casos em `tests/MeuEditorDeVideo.UnitTests/Visual/EffectCatalogTests.cs` e `EffectProcessorTests.cs`.
 5. A interface monta o painel a partir do catálogo. Confira em `ViewModels/Inspector/ClipInspectorViewModel.cs` se a categoria precisa de algum ajuste.
+6. Efeitos animados ou aleatórios (família `vfx.*`): o `case` fica em `VideoFx.Apply` (partes em `VideoFx.Cinema/Ambiente/Estilos.cs`). Use só o tempo do clipe (`ctx.ClipTime`) e o parâmetro `seed` (0–999, entra no `Hash`) para sortear, nunca `Random` nem relógio: assim a prévia e a exportação dão o mesmo quadro. Marque a `Family` da definição (`EffectFamilies`), crie predefinições na categoria de mesmo nome em `VideoEffectPresets` e gere as miniaturas (`MED_GERAR_MINIATURAS=1`). Estilos que deixam o quadro transparente avisam em `VideoFx.MakesTransparent`.
 
 **Efeito de áudio**: constante `audio.*` no catálogo e processamento em `src/MeuEditorDeVideo.AudioEngine/Dsp/AudioProcessors.cs`.
 

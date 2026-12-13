@@ -130,6 +130,9 @@ public static class EffectPreviews
             EffectCatalog.Noise => With(e, ("amount", 60)),
             EffectCatalog.Posterize => With(e, ("levels", 4)),
             EffectCatalog.Lens => With(e, ("distortion", 70), ("zoom", 12)),
+            EffectCatalog.ColorIsolate => With(e, ("hue", 30), ("range", 30)),
+            EffectCatalog.TiltShift => With(e, ("blur", 16), ("saturation", 35)),
+            EffectCatalog.SoftFocus => With(e, ("amount", 80), ("radius", 45)),
             _ => e,
         };
         // Refinar bordas só faz sentido sobre uma transparência: demonstra depois do chroma key.

@@ -53,7 +53,7 @@ public sealed class GeradorDeMiniaturas
         }
         chaves.AddRange(ColorPresets.All.Select(p => (p.PreviewKey, Cor)));
         chaves.AddRange(FilterPresets.All.Select(p => (p.Key, Cor)));
-        chaves.AddRange(VideoEffectPresets.All.Select(p => (p.Key, Rosto)));
+        chaves.AddRange(VideoEffectPresets.All.Select(p => (p.Key, p.Category == EffectFamilies.ColorImage && p.Id != "cor.isolar.vermelho" ? Cor : Rosto)));
 
         // MED_MINIATURAS_CHAVES="chave1,chave2": gera só essas (não mexe nas demais nem em sem-miniatura.txt).
         var so = Environment.GetEnvironmentVariable("MED_MINIATURAS_CHAVES")?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
