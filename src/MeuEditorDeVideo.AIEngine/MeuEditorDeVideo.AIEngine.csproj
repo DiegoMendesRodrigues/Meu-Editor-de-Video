@@ -5,6 +5,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Whisper.net" />
+    <!-- Rasteriza os acessórios 2D (SVG) do efeito "Acessórios no rosto". -->
+    <PackageReference Include="Svg.Skia" />
     <PackageReference Include="Whisper.net.Runtime" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
@@ -23,5 +25,9 @@
     <ProjectReference Include="..\MeuEditorDeVideo.Core\MeuEditorDeVideo.Core.csproj" />
     <ProjectReference Include="..\MeuEditorDeVideo.ImageEngine\MeuEditorDeVideo.ImageEngine.csproj" />
     <ProjectReference Include="..\MeuEditorDeVideo.AudioEngine\MeuEditorDeVideo.AudioEngine.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Acessórios 2D próprios (SVG, GPL-3.0-or-later); índice e créditos em resources/accessories. Ver AccessorySvgs. -->
+    <EmbeddedResource Include="..\..\resources\accessories\*.svg" LogicalName="accessories/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

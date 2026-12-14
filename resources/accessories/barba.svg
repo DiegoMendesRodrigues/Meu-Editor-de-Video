@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="310" viewBox="0 0 400 310">
+<defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b3220"/><stop offset="1" stop-color="#22140a"/></linearGradient></defs>
+
+<path fill-rule="evenodd" d="M45 0 L95 0 C105 70 130 112 200 108 C270 112 295 70 305 0 L355 0 C372 110 332 250 200 306 C68 250 28 110 45 0 Z M200 128 C150 128 128 140 128 152 C128 166 156 178 200 178 C244 178 272 166 272 152 C272 140 250 128 200 128 Z" fill="url(#t)" stroke="#1d120a" stroke-width="4" stroke-linejoin="round"/>
+<g fill="none" stroke="#7a5333" stroke-width="3" stroke-linecap="round" opacity="0.55">
+<path d="M70 40 C74 100 90 170 126 220"/><path d="M96 60 C102 120 120 190 150 246"/><path d="M330 40 C326 100 310 170 274 220"/><path d="M304 60 C298 120 280 190 250 246"/><path d="M200 196 L200 288"/><path d="M168 196 L160 280"/><path d="M232 196 L240 280"/></g>
+
+</svg>
