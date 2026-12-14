@@ -34,10 +34,12 @@ public static class MarkdownControls
         var texts = new List<SelectableTextBlock>();
 
         MdBlock? anterior = null;
+        var secao = 0;
         foreach (var block in blocks)
         {
             Control element = block switch
             {
+                MdHeading { Level: 2 } h => SectionHeading(h, texts, ++secao),
                 MdHeading h => Heading(h, texts),
                 MdParagraph p => Paragraph(p.Inlines, texts, new Thickness(0, 0, 0, 14)),
                 MdNote n => Note(n, texts),
@@ -90,6 +92,54 @@ public static class MarkdownControls
         if (h.Level <= 2) Themed(block, TextBlock.ForegroundProperty, block, "Med.Accent");
         AutomationProperties.SetName(block, h.Text);
         return block;
+    }
+
+    /// <summary>
+    /// Título de seção (nível 2): traço azul na horizontal separando da seção anterior (menos na primeira) e o número da seção
+    /// num quadrado azul, como no sumário. O quadrado não entra na busca, que lê só o texto do título.
+    /// </summary>
+    private static Control SectionHeading(MdHeading h, List<SelectableTextBlock> texts, int number)
+    {
+        var title = Paragraph([new MdInline(h.Text)], texts, new Thickness(0, 0, 0, 0));
+        title.FontWeight = FontWeight.SemiBold;
+        title.FontSize = 24;
+        title.LineHeight = double.NaN;
+        title.VerticalAlignment = VerticalAlignment.Center;
+        Themed(title, TextBlock.ForegroundProperty, title, "Med.Accent");
+        AutomationProperties.SetName(title, h.Text);
+
+        var badge = new Border
+        {
+            Width = 36,
+            Height = 36,
+            CornerRadius = new CornerRadius(4),
+            Margin = new Thickness(0, 0, 12, 0),
+            VerticalAlignment = VerticalAlignment.Center,
+            Child = new TextBlock
+            {
+                Text = number.ToString(),
+                FontSize = 18,
+                FontWeight = FontWeight.Bold,
+                Foreground = Brushes.White,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+            },
+        };
+        Themed(badge, Border.BackgroundProperty, badge, "Med.Accent");
+        var row = new Grid { ColumnDefinitions = new ColumnDefinitions("Auto,*"), Margin = new Thickness(0, 14, 0, 8) };
+        row.Children.Add(badge);
+        Grid.SetColumn(title, 1);
+        row.Children.Add(title);
+
+        var panel = new StackPanel { Margin = new Thickness(0, number == 1 ? 0 : 26, 0, 0) };
+        if (number > 1)
+        {
+            var line = new Border { Height = 2 };
+            Themed(line, Border.BackgroundProperty, line, "Med.Accent");
+            panel.Children.Add(line);
+        }
+        panel.Children.Add(row);
+        return panel;
     }
 
     private static Control Note(MdNote note, List<SelectableTextBlock> texts)

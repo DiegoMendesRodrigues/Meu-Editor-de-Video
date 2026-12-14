@@ -152,7 +152,6 @@ public partial class DialogsTests
 
             Find<TextBox>(window, t => t.Name == "CampoBusca").Text = "projeto";
             window.Procurar(forward: true);
-            Find<Border>(window, b => b.Name == "BarraBusca").IsVisible = true;
             Layout(window);
             var file = Ui.Capture(window, "dialogo-manual");
             window.Close();
@@ -167,10 +166,14 @@ public partial class DialogsTests
         var window = new HelpWindow(Manual());
         window.Show();
         Layout(window);
-        var barra = Find<Border>(window, b => b.Name == "BarraBusca");
-        Assert.False(barra.IsVisible);
+        var campo = Find<TextBox>(window, t => t.Name == "CampoBusca");
+        Assert.True(Find<Border>(window, b => b.Name == "BarraBusca").IsVisible); // a busca fica no rodapé, sempre à mostra
+        Dispatcher.UIThread.RunJobs();
+        Find<ListBox>(window, l => l.Name == "Sumario").Focus();
+        Assert.False(campo.IsFocused);
         window.KeyPress(Key.F, Ui.Principal, PhysicalKey.F, null);
-        Assert.True(barra.IsVisible);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(campo.IsFocused);
         window.Close();
     });
 

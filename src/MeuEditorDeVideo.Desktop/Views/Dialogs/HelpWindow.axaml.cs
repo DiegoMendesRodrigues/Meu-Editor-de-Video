@@ -12,10 +12,13 @@ using MeuEditorDeVideo.Desktop.Services.Help;
 namespace MeuEditorDeVideo.Desktop.Views.Dialogs;
 
 /// <summary>Item do sumário do manual (seção de nível 2 ou 3).</summary>
-public sealed record HelpTopicItem(HelpTopic Topic)
+public sealed record HelpTopicItem(HelpTopic Topic, string Number = "")
 {
+    /// <summary>Número da seção de nível 2 no sumário (nível 3 não tem).</summary>
+    public bool HasNumber => Number.Length > 0;
+
     public string Title => Topic.Title;
-    public Thickness Indent => new((Topic.Level - 1) * 12, 2, 0, 2);
+    public Thickness Indent => new(Topic.Level <= 2 ? 0 : 34, 4, 0, 4);
     public FontWeight Weight => Topic.Level <= 2 ? FontWeight.SemiBold : FontWeight.Normal;
 
     /// <summary>Nome lido pelos leitores de tela (o item da lista usa ToString).</summary>
@@ -50,10 +53,24 @@ public partial class HelpWindow : Window
         InitializeComponent();
         Load(manualPath);
         CampoBusca.KeyDown += CampoBusca_KeyDown;
+        Opened += (_, _) => AjustarLargura();
         KeyDown += (_, e) =>
         {
             if (e.Key == Key.F && e.KeyModifiers.ToMed().HasFlag(MedModifiers.Control)) AbrirBusca();
         };
+    }
+
+    /// <summary>A janela abre com 90% da largura útil da tela (centralizada de novo depois de redimensionar).</summary>
+    private void AjustarLargura()
+    {
+        if (JanelasNaTela.AreaUtil(this) is not { } area) return;
+        var largura = Math.Min(area.Width * 0.9, area.Width - 16);
+        if (largura <= MinWidth) return;
+        Width = largura;
+        var screen = Screens?.ScreenFromWindow(this) ?? Screens?.Primary;
+        if (screen is null) return;
+        var x = screen.WorkingArea.X + (screen.WorkingArea.Width - largura * screen.Scaling) / 2;
+        Position = new PixelPoint((int)Math.Max(screen.WorkingArea.X, x), Position.Y);
     }
 
     /// <summary>Abre o manual (ou traz a janela já aberta para a frente), opcionalmente na seção com o título dado.</summary>
@@ -100,7 +117,9 @@ public partial class HelpWindow : Window
             imageFolder = Path.Combine(AppContext.BaseDirectory, "ajuda");
         _content = MarkdownControls.Build(blocks, imageFolder);
         Leitor.Content = _content.Root;
-        Sumario.ItemsSource = _content.Topics.Where(t => t.Level is 2 or 3).Select(t => new HelpTopicItem(t)).ToList();
+        var numero = 0;
+        Sumario.ItemsSource = _content.Topics.Where(t => t.Level is 2 or 3)
+            .Select(t => new HelpTopicItem(t, t.Level == 2 ? (++numero).ToString() : "")).ToList();
     }
 
     private void Sumario_SelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -126,7 +145,6 @@ public partial class HelpWindow : Window
 
     private void AbrirBusca()
     {
-        BarraBusca.IsVisible = true;
         CampoBusca.Focus();
         CampoBusca.SelectAll();
     }
@@ -141,7 +159,10 @@ public partial class HelpWindow : Window
         else if (e.Key == Key.Escape)
         {
             e.Handled = true;
-            BarraBusca.IsVisible = false;
+            CampoBusca.Text = "";
+            ResultadoBusca.Text = "";
+            foreach (var other in _content.Texts) other.ClearSelection();
+            Leitor.Focus();
         }
     }
 
