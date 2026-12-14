@@ -48,13 +48,37 @@ public sealed record MixerLevels(IReadOnlyDictionary<Guid, ChannelLevel> Tracks,
 /// assim a exportação e a pré-visualização produzem o mesmo resultado.
 /// Não é thread-safe: uma instância por thread produtora.
 /// </summary>
-public sealed class AudioMixer(IAudioSampleSource source)
+// O roteador implementa IDisposable só por ser uma IAudioSampleSource; o Dispose dele não faz nada (a fonte real é de quem criou o mixer).
+#pragma warning disable CA1001
+public sealed class AudioMixer
 {
     private const int Ch = AudioFormat.Channels;
+
+    /// <summary>Tamanho padrão dos blocos de áudio de sequências aninhadas (1 s).</summary>
+    public const int DefaultNestedBlockFrames = AudioFormat.SampleRate;
+
+    /// <summary>Níveis máximos de composto dentro de composto (o mesmo limite do som de compostos em 1×).</summary>
+    private const int MaxNestingDepth = 4;
+
+    private readonly NestedAudioRouter _router;
+    private readonly int _nestedBlockFrames;
+    private readonly int _depth;
     private readonly Dictionary<Guid, ClipStream> _streams = [];
     private readonly HashSet<Guid> _used = [];
     private float[] _track = new float[4096 * Ch];
     private float[] _clip = new float[4096 * Ch];
+
+    /// <param name="source">Fonte das amostras das mídias.</param>
+    /// <param name="nestedBlockFrames">Tamanho, em quadros, dos blocos em que o áudio de compostos com velocidade/curva/inversão é gerado.</param>
+    public AudioMixer(IAudioSampleSource source, int nestedBlockFrames = DefaultNestedBlockFrames)
+        : this(source, nestedBlockFrames, 0) { }
+
+    internal AudioMixer(IAudioSampleSource source, int nestedBlockFrames, int depth)
+    {
+        _router = new NestedAudioRouter(source);
+        _nestedBlockFrames = Math.Max(1024, nestedBlockFrames);
+        _depth = depth;
+    }
 
     /// <summary>Níveis do último bloco mixado.</summary>
     public MixerLevels LastLevels { get; private set; } = MixerLevels.Empty;
@@ -85,14 +109,20 @@ public sealed class AudioMixer(IAudioSampleSource source)
             foreach (var segment in group)
             {
                 track = segment.Track;
-                if (!paths.TryGetValue(segment.Asset.Id, out var path)) continue;
+                var path = "";
+                if (segment.Nested is { } nested)
+                {
+                    if (_depth >= MaxNestingDepth) continue; // composto dentro de composto: limite e proteção contra ciclos
+                    if (_router.Ensure(segment.ClipId, nested, paths, _depth, _nestedBlockFrames, out _)) _streams.Remove(segment.ClipId);
+                }
+                else if (!paths.TryGetValue(segment.Asset.Id, out path)) continue;
                 var start = (int)Math.Clamp(AudioFormat.ToFrames(segment.TimelineStart) - fromFrame, 0, frames);
                 var end = (int)Math.Clamp(AudioFormat.ToFrames(segment.TimelineEnd) - fromFrame, start, frames);
                 var count = end - start;
                 if (count <= 0) continue;
 
                 if (!_streams.TryGetValue(segment.ClipId, out var stream))
-                    _streams[segment.ClipId] = stream = new ClipStream(source);
+                    _streams[segment.ClipId] = stream = new ClipStream(_router);
                 _used.Add(segment.ClipId);
                 var buf = _clip.AsSpan(0, count * Ch);
                 stream.Render(segment.Clip, segment.Asset, path, fromFrame + start, buf);
@@ -120,6 +150,8 @@ public sealed class AudioMixer(IAudioSampleSource source)
             foreach (var id in _streams.Keys.Where(k => !_used.Contains(k)).ToList())
                 _streams.Remove(id);
 
+        _router.Prune(_used);
+
         var master = (float)masterVolume;
         for (var i = 0; i < destination.Length; i++)
             destination[i] = Math.Clamp(destination[i] * master, -1f, 1f);
@@ -127,7 +159,11 @@ public sealed class AudioMixer(IAudioSampleSource source)
     }
 
     /// <summary>Esquece o estado dos clipes (próxima mixagem recomeça com pré-rolagem).</summary>
-    public void Reset() => _streams.Clear();
+    public void Reset()
+    {
+        _streams.Clear();
+        _router.Clear();
+    }
 }
 
 /// <summary>
