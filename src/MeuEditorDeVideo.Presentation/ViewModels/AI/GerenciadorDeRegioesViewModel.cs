@@ -147,21 +147,25 @@ public sealed partial class GerenciadorDeRegioesViewModel : ObservableObject
         {
             var region = Regions.First(r => r.Id == id);
             Configured.Add(new RegiaoConfiguradaViewModel(this, region, _regional.WorkspaceIdOf(id) ?? "", _regional.HostFor(id),
-                StatusOf(_servico.RegionStatusOf(_providerId, id)), _servico.ModelsInRegion(_providerId, id)));
+                StatusOf(_servico.RegionStatusOf(_providerId, id), _servico.RegionErrorOf(_providerId, id)), _servico.ModelsInRegion(_providerId, id)));
         }
         OnPropertyChanged(nameof(HasConfigured));
         OnPropertyChanged(nameof(CanSave));
         OnPropertyChanged(nameof(ModelsPreview));
     }
 
-    private static string StatusOf(ProviderConnectionStatus? status) => status switch
+    private static string StatusOf(ProviderConnectionStatus? status, string? code = null) => WithCode(status switch
     {
         null => Translator.T("Credencial guardada; ainda não validada nesta sessão."),
         ProviderConnectionStatus.Connected => Translator.T("Conectada: a região aceitou a chave."),
         ProviderConnectionStatus.InvalidCredential => Translator.T("A região recusou a chave ou o Workspace. Confira se são desta região."),
         ProviderConnectionStatus.Limited => Translator.T("A chave não tem permissão ou o limite de uso foi atingido."),
         _ => Translator.T("Não foi possível falar com a região agora. Verifique a conexão e confira o Workspace ID (o começo do \"API Host\" do Model Studio)."),
-    };
+    }, status, code);
+
+    /// <summary>Acrescenta o código técnico da falha (sem texto do provedor) para o suporte e o diagnóstico; some quando está tudo certo.</summary>
+    private static string WithCode(string message, ProviderConnectionStatus? status, string? code) =>
+        status is ProviderConnectionStatus.Connected || string.IsNullOrEmpty(code) ? message : $"{message} [{code}]";
 
     /// <summary>
     /// Aceita o Workspace ID puro ou o "API Host" colado inteiro (com ou sem https://): fica só o primeiro rótulo do endereço.
@@ -205,7 +209,7 @@ public sealed partial class GerenciadorDeRegioesViewModel : ObservableObject
                 {
                     ProviderConnectionStatus.Connected => Translator.F("Região {0} conectada. A credencial foi guardada no cofre do sistema.", Translator.T(SelectedRegion.Name)),
                     ProviderConnectionStatus.InvalidCredential => Translator.T("Credencial guardada, mas a região recusou a chave ou o Workspace. Confira se os dois são desta região."),
-                    _ => Translator.T("Credencial guardada, mas não foi possível validar a região agora."),
+                    _ => WithCode(Translator.T("Credencial guardada, mas não foi possível validar a região agora."), validation, _servico.RegionErrorOf(_providerId, SelectedRegion.Id)),
                 },
                 RegionSaveOutcome.SecretStoreUnavailable => Translator.T("O cofre do sistema não está disponível: a chave não foi guardada."),
                 RegionSaveOutcome.InvalidWorkspaceId => Translator.T("Informe o Workspace ID desta região (só letras, números e hífen)."),
@@ -229,7 +233,7 @@ public sealed partial class GerenciadorDeRegioesViewModel : ObservableObject
         try
         {
             var status = await _servico.ValidateRegionAsync(_providerId, regionId);
-            Message = StatusOf(status);
+            Message = StatusOf(status, _servico.RegionErrorOf(_providerId, regionId));
         }
         finally
         {

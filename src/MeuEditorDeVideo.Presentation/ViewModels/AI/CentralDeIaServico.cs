@@ -183,6 +183,10 @@ public sealed class CentralDeIaServico
     public ICloudRegionalProvider? RegionalOf(string providerId) => _fonte.Providers.Find(providerId) as ICloudRegionalProvider;
 
     private readonly Dictionary<(string Provider, string Region), ProviderConnectionStatus> _regionStatus = [];
+    private readonly Dictionary<(string Provider, string Region), string> _regionError = [];
+
+    /// <summary>Código técnico da última falha de validação da região (para diagnóstico; sem texto do provedor), ou null.</summary>
+    public string? RegionErrorOf(string providerId, string regionId) => _regionError.TryGetValue((providerId, regionId), out var c) ? c : null;
 
     /// <summary>Resultado da última validação da região nesta sessão (<c>null</c> = ainda não validada).</summary>
     public ProviderConnectionStatus? RegionStatusOf(string providerId, string regionId) =>
@@ -202,6 +206,7 @@ public sealed class CentralDeIaServico
         var outcome = regional.SaveRegion(regionId, workspaceId, apiKey);
         if (outcome != RegionSaveOutcome.Saved) return (outcome, null);
         _regionStatus.Remove((providerId, regionId));
+        _regionError.Remove((providerId, regionId));
         _connections.Remove(providerId);
         // Informar a chave é pedir para usar o provedor (como nos demais): liga a chave geral e o provedor; cada envio pede consentimento.
         await UpdateAsync(c => (c with { Enabled = true }).WithProvider(providerId, true));
@@ -217,11 +222,14 @@ public sealed class CentralDeIaServico
         {
             try
             {
-                status = (await regional.ValidateRegionAsync(regionId, ct)).Status;
+                var connection = await regional.ValidateRegionAsync(regionId, ct);
+                status = connection.Status;
+                if (connection.ErrorCode is { Length: > 0 } code) _regionError[(providerId, regionId)] = code; else _regionError.Remove((providerId, regionId));
             }
             catch (CloudCallFailedException)
             {
                 status = ProviderConnectionStatus.Unavailable;
+                _regionError[(providerId, regionId)] = "network";
             }
         }
         _regionStatus[(providerId, regionId)] = status;
