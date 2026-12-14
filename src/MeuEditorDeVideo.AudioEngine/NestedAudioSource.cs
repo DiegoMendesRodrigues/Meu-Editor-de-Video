@@ -31,7 +31,11 @@ internal sealed class NestedBlockSource
         _blockFrames = blockFrames;
     }
 
-    public NestedAudio Nested { get; }
+    /// <summary>Projeto e sequência aninhada mais recentes (o conteúdo sonoro é o mesmo enquanto a assinatura não muda).</summary>
+    public NestedAudio Nested { get; set; }
+
+    /// <summary>Do que o som do composto depende (veja <see cref="NestedAudioRouter.SignatureOf"/>).</summary>
+    public IReadOnlyList<object> Signature { get; set; } = [];
 
     /// <summary>Caminhos das mídias (o último informado pelo mixer externo).</summary>
     public IReadOnlyDictionary<Guid, string> Paths { get; set; }
@@ -100,8 +104,40 @@ internal sealed class NestedAudioRouter(IAudioSampleSource real) : IAudioSampleS
             : real.Read(asset, path, sourceTime, destination);
 
     /// <summary>
-    /// Garante a fonte do composto. Se o projeto ou a sequência aninhada mudaram (referências diferentes: os registros são
-    /// imutáveis), descarta os blocos antigos e devolve verdadeiro para o mixer reiniciar o fluxo do clipe.
+    /// Do que o som de um composto depende: a sequência aninhada, as sequências dos compostos dentro dela (e assim por diante) e as
+    /// mídias que os clipes de som usam. Os registros do modelo são imutáveis, então comparar as referências basta: uma edição em
+    /// outro lugar do projeto (outro clipe, texto, propriedade de outra trilha) não muda nenhuma delas.
+    /// </summary>
+    internal static IReadOnlyList<object> SignatureOf(NestedAudio nested)
+    {
+        var result = new List<object>();
+        var seen = new HashSet<Guid>();
+        var pending = new Stack<Sequence>([nested.Sequence]);
+        while (pending.TryPop(out var sequence))
+        {
+            if (!seen.Add(sequence.Id) || seen.Count > 64) continue;
+            result.Add(sequence);
+            foreach (var clip in sequence.Tracks.SelectMany(t => t.Clips))
+            {
+                if (clip.NestedSequenceId is { } inner && nested.Project.Sequences.Find(x => x.Id == inner) is { } other) pending.Push(other);
+                else if (clip.MediaAssetId is { } id && nested.Project.FindMedia(id) is { } media) result.Add(media);
+            }
+        }
+        return result;
+    }
+
+    private static bool SameSignature(IReadOnlyList<object> a, IReadOnlyList<object> b)
+    {
+        if (a.Count != b.Count) return false;
+        for (var i = 0; i < a.Count; i++)
+            if (!ReferenceEquals(a[i], b[i])) return false;
+        return true;
+    }
+
+    /// <summary>
+    /// Garante a fonte do composto. Se o projeto mudou, compara só aquilo de que o som depende (<see cref="SignatureOf"/>): sem
+    /// mudança ali, os blocos e o fluxo continuam; com mudança, descarta os blocos antigos e devolve verdadeiro para o mixer
+    /// reiniciar o fluxo do clipe.
     /// </summary>
     public bool Ensure(Guid clipId, NestedAudio nested, IReadOnlyDictionary<Guid, string> paths, int depth, int blockFrames, out NestedBlockSource source)
     {
@@ -112,8 +148,18 @@ internal sealed class NestedAudioRouter(IAudioSampleSource real) : IAudioSampleS
                 source.Paths = paths;
                 return false;
             }
+            var signature = SignatureOf(nested);
+            if (SameSignature(source.Signature, signature))
+            {
+                source.Nested = nested;
+                source.Paths = paths;
+                return false;
+            }
         }
-        _nested[clipId] = source = new NestedBlockSource(new AudioMixer(real, blockFrames, depth + 1), nested, paths, blockFrames);
+        _nested[clipId] = source = new NestedBlockSource(new AudioMixer(real, blockFrames, depth + 1), nested, paths, blockFrames)
+        {
+            Signature = SignatureOf(nested),
+        };
         return true;
     }
 

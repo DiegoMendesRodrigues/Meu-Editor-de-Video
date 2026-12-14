@@ -240,6 +240,42 @@ public sealed class NestedCompoundAudioTests
     }
 
     [Fact]
+    public void Editing_elsewhere_in_the_project_keeps_the_cached_blocks()
+    {
+        var inner = InnerSequence(AudioClip(0, 10));
+        var source = new SineSource(220);
+        var p = Build(Compound(inner, 0, 3) with { Speed = new Rational(2, 1) }, inner);
+        var mixer = new AudioMixer(source, 48000);
+        var before = Render(mixer, p, 0.5);
+        var reads = source.Reads;
+
+        // Edição fora do composto: outra sequência do projeto ganha um clipe e o nome do projeto muda.
+        var other = InnerSequence(AudioClip(0, 5));
+        var edited = (p with { Name = "Outro nome" }) with { Sequences = p.Sequences.Add(other) };
+        Assert.NotSame(p, edited);
+        var after = Render(mixer, edited, 0.5); // mesma posição, mesmo mixer
+
+        Assert.Equal(before, after);
+        Assert.Equal(reads, source.Reads); // nenhum bloco foi refeito
+    }
+
+    [Fact]
+    public void Editing_media_used_by_the_compound_still_invalidates_the_blocks()
+    {
+        var inner = InnerSequence(AudioClip(0, 10));
+        var p = Build(Compound(inner, 0, 3) with { Speed = new Rational(2, 1) }, inner);
+        var source = new SineSource(220);
+        var mixer = new AudioMixer(source, 48000);
+        Render(mixer, p, 0.5);
+        var reads = source.Reads;
+
+        var edited = p with { Media = [Media with { Name = "renomeado.mp4" }] };
+        Render(mixer, edited, 0.5);
+
+        Assert.True(source.Reads > reads); // a mídia do composto mudou: o som é gerado de novo
+    }
+
+    [Fact]
     public void Nested_blocks_have_no_jumps_at_the_seams_and_do_not_depend_on_request_sizes()
     {
         var inner = InnerSequence(AudioClip(0, 30));
