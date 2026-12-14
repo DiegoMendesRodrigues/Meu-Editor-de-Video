@@ -101,6 +101,8 @@ public sealed class AnimarImagemAlibabaTests : IDisposable
         return new FakeHandler(r =>
         {
             if (!r.Uri.Host.EndsWith("maas.aliyuncs.com", StringComparison.Ordinal)) return new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Mp4) };
+            if (r.Method == HttpMethod.Post && r.Uri.AbsolutePath.EndsWith("/cancel", StringComparison.Ordinal))
+                return FakeHandler.Json(400, """{"code":"InvalidParameter","message":"task status is not PENDING"}"""); // em execução: o provedor recusa
             if (r.Method == HttpMethod.Post) return FakeHandler.Json(200, TaskJson("PENDING"));
             if (r.Uri.AbsolutePath.EndsWith(TaskUuid, StringComparison.Ordinal))
                 return FakeHandler.Json(200, pollBodies[Math.Min(polls++, pollBodies.Length - 1)]);
@@ -290,18 +292,18 @@ public sealed class AnimarImagemAlibabaTests : IDisposable
     }
 
     [Fact]
-    public async Task Parar_de_esperar_nao_cancela_no_provedor_e_avisa_que_ele_pode_cobrar()
+    public async Task Cancelar_tarefa_em_execucao_e_recusado_pelo_provedor_e_avisa_que_ele_pode_cobrar()
     {
         var s = await NewSessionAsync(Server(TaskJson("RUNNING")));
         var info = Wan26(s.Servico);
         var sent = await s.Servico.SendAsync(info, Values(info), "Animar", editContext: Context);
-        Assert.False(s.Catalog.Endpoints.Single(e => e.Id == info.Endpoint!.Id).SupportsCancel);
+        Assert.True(s.Catalog.Endpoints.Single(e => e.Id == info.Endpoint!.Id).SupportsCancel);
         var before = s.Handler.Requests.Count;
 
         var message = await s.Servico.CancelJobAsync(sent.Job!.Id);
 
         Assert.Contains("pode concluir e cobrar", message);
-        Assert.Equal(before, s.Handler.Requests.Count); // nenhuma rota de cancelamento chamada: o adaptador não tem uma documentada
+        Assert.Equal(before + 1, s.Handler.Requests.Count); // o pedido de cancelamento foi enviado e recusado (só tarefa na fila cancela)
         var job = s.Servico.Jobs.Single();
         Assert.Equal(AiJobStatus.CancelRequested, job.Status);
         Assert.Equal(AiJobManager.TrackingStoppedCode, job.SafeErrorCode);

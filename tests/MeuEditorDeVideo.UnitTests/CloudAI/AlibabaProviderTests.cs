@@ -318,13 +318,23 @@ public sealed class AlibabaProviderTests : IDisposable
     }
 
     [Fact]
-    public async Task Cancelamento_nao_e_confirmado_porque_a_documentacao_nao_traz_a_rota()
+    public async Task Cancelamento_de_tarefa_na_fila_e_confirmado_pela_rota_cancel()
     {
-        var handler = Ok();
+        var handler = Ok("""{"request_id":"r"}""");
         var p = Create(handler);
         p.SaveRegion("sg", "ws", Key);
+        Assert.True((await p.CancelAsync("sg." + TaskUuid, default)).Confirmed);
+        var request = Assert.Single(handler.Requests);
+        Assert.Equal(HttpMethod.Post, request.Method);
+        Assert.EndsWith("/api/v1/tasks/" + TaskUuid + "/cancel", request.Uri.AbsolutePath);
+    }
+
+    [Fact]
+    public async Task Cancelamento_recusado_pelo_provedor_nao_e_confirmado()
+    {
+        var p = Create(new FakeHandler(_ => FakeHandler.Json(400, """{"code":"InvalidParameter","message":"task status is not PENDING"}""")));
+        p.SaveRegion("sg", "ws", Key);
         Assert.False((await p.CancelAsync("sg." + TaskUuid, default)).Confirmed);
-        Assert.Empty(handler.Requests);
     }
 
     [Fact]
@@ -385,7 +395,7 @@ public sealed class AlibabaProviderTests : IDisposable
             Assert.Equal(a.Regions.OrderBy(x => x), region.Choices.OrderBy(x => x));
             Assert.All(endpoint.Parameters, p => Assert.False(string.IsNullOrWhiteSpace(p.Help), $"{endpoint.Id}/{p.Name} sem ajuda"));
             Assert.Equal("/api/v1/services/aigc/video-generation/video-synthesis", endpoint.Path);
-            Assert.False(endpoint.SupportsCancel);
+            Assert.True(endpoint.SupportsCancel);
         }
     }
 }

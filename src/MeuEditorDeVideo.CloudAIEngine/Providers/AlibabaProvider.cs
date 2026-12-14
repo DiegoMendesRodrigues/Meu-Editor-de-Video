@@ -353,9 +353,20 @@ internal sealed partial class AlibabaProvider : CloudProviderBase, ICloudRegiona
         }
     }
 
-    /// <summary>A documentação não traz cancelamento: só o acompanhamento é interrompido.</summary>
-    public override Task<ProviderCancelResult> CancelAsync(string providerTaskId, CancellationToken cancellationToken) =>
-        Task.FromResult(new ProviderCancelResult(false));
+    /// <summary>
+    /// <c>POST /api/v1/tasks/{task_id}/cancel</c>: o provedor só cancela tarefa ainda na fila (PENDING). Em execução recusa (4xx)
+    /// e o acompanhamento é só interrompido, sem confirmação.
+    /// </summary>
+    public override async Task<ProviderCancelResult> CancelAsync(string providerTaskId, CancellationToken cancellationToken)
+    {
+        var (region, taskId) = Split(providerTaskId);
+        var (client, key) = Connect(region);
+        var response = await client.SendAsync(HttpMethod.Post, TaskPathPrefix + Uri.EscapeDataString(taskId) + "/cancel", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+        if (response.Status == 200) return new ProviderCancelResult(true);
+        if (response.Status is >= 400 and < 500 && response.Status is not (401 or 403 or 408 or 429)) return new ProviderCancelResult(false);
+        using var doc = ParseBody(response, key, false);
+        return new ProviderCancelResult(false);
+    }
 
     // ---- download --------------------------------------------------------------------------------------------------------
 
