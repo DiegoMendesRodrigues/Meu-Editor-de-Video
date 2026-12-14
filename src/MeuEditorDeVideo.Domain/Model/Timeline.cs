@@ -182,8 +182,48 @@ public sealed record Clip
 
     public MediaTime End => Start + Duration;
 
+    /// <summary>
+    /// Pedaço de uma curva maior (depois de dividir ou aparar um clipe com <see cref="SpeedRamp"/>). Nulo = a curva cobre o clipe
+    /// inteiro (padrão). Com valor, a curva é a do clipe original e o mapa de tempo não muda com o corte.
+    /// </summary>
+    public SpeedRampSlice? SpeedRampSlice { get; init; }
+
+    /// <summary>Tem curva de velocidade em uso (duas ou mais pontos e uma duração).</summary>
+    public bool HasSpeedRamp => SpeedRamp.Count >= 2 && Duration.Ticks > 0;
+
+    /// <summary>Base do mapa de tempo da curva: início e trecho de origem do clipe original, sua duração e onde este clipe está nela.</summary>
+    private SpeedRampSlice RampBase => SpeedRampSlice ?? new(SourceIn, Speed.SourceDurationOf(Duration), Duration, MediaTime.Zero);
+
+    /// <summary>Tempo de origem já "tocado" (ticks da origem desde o início da curva original) no ponto <paramref name="u"/> da curva.</summary>
+    private long RampPlayed(SpeedRampSlice b, long u) =>
+        b.BaseDuration.Ticks <= 0 ? 0
+            : (long)Math.Round(b.BaseSpan.Ticks * SpeedRamps.ProgressUnbounded(SpeedRamp, (double)u / b.BaseDuration.Ticks, SpeedRampSmooth));
+
     /// <summary>Ponto final dentro da mídia de origem.</summary>
-    public MediaTime SourceOut => SourceIn + Speed.SourceDurationOf(Duration);
+    public MediaTime SourceOut
+    {
+        get
+        {
+            if (!HasSpeedRamp || SpeedRampSlice is not { } b) return SourceIn + Speed.SourceDurationOf(Duration);
+            return Reverse
+                ? new MediaTime(b.BaseIn.Ticks + b.BaseSpan.Ticks - RampPlayed(b, b.Offset.Ticks))
+                : new MediaTime(b.BaseIn.Ticks + RampPlayed(b, b.Offset.Ticks + Duration.Ticks));
+        }
+    }
+
+    /// <summary>
+    /// Origem do começo do pedaço (<c>SourceIn</c>) (pode sair negativo ao estender além do começo da mídia) que combina com o mapa de tempo da curva para o recorte
+    /// [<paramref name="offset"/>, <paramref name="offset"/> + <paramref name="duration"/>) da curva inteira.
+    /// </summary>
+    public static MediaTime RampSourceIn(SpeedRampSlice b, MediaTime offset, MediaTime duration, IReadOnlyList<SpeedPoint> points, bool smooth, bool reverse)
+    {
+        long Played(long u) => b.BaseDuration.Ticks <= 0 ? 0
+            : (long)Math.Round(b.BaseSpan.Ticks * SpeedRamps.ProgressUnbounded(points, (double)u / b.BaseDuration.Ticks, smooth));
+        var ticks = reverse
+            ? b.BaseIn.Ticks + b.BaseSpan.Ticks - Played(offset.Ticks + duration.Ticks)
+            : b.BaseIn.Ticks + Played(offset.Ticks);
+        return new MediaTime(ticks);
+    }
 
     /// <summary>
     /// Instante da mídia de origem mostrado no tempo <paramref name="timelineTime"/> da linha do tempo (sem considerar o
@@ -191,20 +231,45 @@ public sealed record Clip
     /// </summary>
     public MediaTime SourceTimeAt(MediaTime timelineTime)
     {
-        var played = SpeedRamp.Count < 2 || Duration.Ticks <= 0
-            ? Speed.SourceDurationOf(timelineTime - Start)
-            : new MediaTime((long)Math.Round(Speed.SourceDurationOf(Duration).Ticks
-                * SpeedRamps.Progress(SpeedRamp, (double)(timelineTime - Start).Ticks / Duration.Ticks, SpeedRampSmooth)));
-        if (!Reverse) return SourceIn + played;
-        var t = SourceOut - played - new MediaTime(1);
-        return t < SourceIn ? SourceIn : t;
+        if (!HasSpeedRamp)
+        {
+            var constant = Speed.SourceDurationOf(timelineTime - Start);
+            if (!Reverse) return SourceIn + constant;
+            var r = SourceOut - constant - new MediaTime(1);
+            return r < SourceIn ? SourceIn : r;
+        }
+        var b = RampBase;
+        var local = Math.Clamp((timelineTime - Start).Ticks, 0, Duration.Ticks);
+        var u = b.Offset.Ticks + local;
+        var played = RampPlayed(b, u);
+        if (!Reverse) return new MediaTime(b.BaseIn.Ticks + played);
+        var t = b.BaseIn.Ticks + b.BaseSpan.Ticks - played - 1;
+        // Dentro da curva original o piso é o início da origem; ao estender além do início (pedaço), só a mídia limita.
+        var floor = u <= b.BaseDuration.Ticks ? b.BaseIn.Ticks : 0;
+        return new MediaTime(Math.Max(t, floor));
+    }
+
+    /// <summary>
+    /// Pontos da curva na escala do próprio clipe (0…1 ao longo da duração dele). Num pedaço de curva maior, é o recorte
+    /// da curva original; no clipe inteiro, são os próprios pontos.
+    /// </summary>
+    public ImmutableList<SpeedPoint> LocalSpeedRamp()
+    {
+        if (SpeedRamp.Count < 2 || SpeedRampSlice is not { } b || b.BaseDuration.Ticks <= 0) return SpeedRamp;
+        return SpeedRamps.Crop(SpeedRamp, SpeedRampSmooth, (double)b.Offset.Ticks / b.BaseDuration.Ticks, (double)(b.Offset + Duration).Ticks / b.BaseDuration.Ticks);
     }
 
     /// <summary>Velocidade efetiva (multiplicador sobre a origem) no instante da linha do tempo: constante, ou a da curva de velocidade.</summary>
-    public double EffectiveSpeedAt(MediaTime timelineTime) =>
-        SpeedRamp.Count < 2 || Duration.Ticks <= 0
-            ? Speed.Value
-            : Speed.Value * SpeedRamps.RelativeAt(SpeedRamp, Math.Clamp((double)(timelineTime - Start).Ticks / Duration.Ticks, 0, 1), SpeedRampSmooth);
+    public double EffectiveSpeedAt(MediaTime timelineTime)
+    {
+        if (!HasSpeedRamp) return Speed.Value;
+        var b = RampBase;
+        var u = b.Offset.Ticks + Math.Clamp((timelineTime - Start).Ticks, 0, Duration.Ticks);
+        var f = (double)u / b.BaseDuration.Ticks;
+        // Origem por tick da linha do tempo da curva inteira × a forma relativa (a curva é normalizada pela média).
+        var nominal = SpeedRampSlice is null ? Speed.Value : (double)b.BaseSpan.Ticks / b.BaseDuration.Ticks;
+        return nominal * SpeedRamps.RelativeAt(SpeedRamp, f, SpeedRampSmooth);
+    }
 }
 
 public sealed record Track

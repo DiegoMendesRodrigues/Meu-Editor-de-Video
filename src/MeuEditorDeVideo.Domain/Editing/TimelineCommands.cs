@@ -147,6 +147,14 @@ public sealed record TrimClipCommand(Guid SequenceId, Guid ClipId, ClipEdge Edge
         foreach (var (_, track, c) in affected)
         {
             var limit = SourceLimit(project, c);
+            if (c.SpeedRamp.Count >= 2)
+            {
+                // Com curva de velocidade o limite vem do mapa de tempo (busca binária: a origem cresce com a duração).
+                var (rampMin, rampMax) = RampTrimBounds(c, track, fr, limit);
+                min = MediaTime.Max(min, rampMin);
+                max = MediaTime.Min(max, rampMax);
+                continue;
+            }
             if (Edge == ClipEdge.End)
             {
                 min = MediaTime.Max(min, c.Start + fr.FrameDuration - c.End);
@@ -181,7 +189,7 @@ public sealed record TrimClipCommand(Guid SequenceId, Guid ClipId, ClipEdge Edge
 
             if (Edge == ClipEdge.End)
             {
-                clips[index] = c with { Duration = c.Duration + delta };
+                clips[index] = c.SpeedRamp.Count >= 2 ? TrimEndTo(c, c.End + delta) : c with { Duration = c.Duration + delta };
                 if (Ripple) Shift(clips, c.End, delta, c.Id);
             }
             else if (!Ripple)
@@ -200,6 +208,51 @@ public sealed record TrimClipCommand(Guid SequenceId, Guid ClipId, ClipEdge Edge
         }
 
         return Commit(project, seq);
+    }
+
+    /// <summary>Menor e maior delta permitidos para aparar a borda de um clipe com curva de velocidade (limites de quadro, vizinhos e mídia).</summary>
+    private (MediaTime Min, MediaTime Max) RampTrimBounds(Clip c, Track track, FrameRate fr, MediaTime? limit)
+    {
+        bool Fits(MediaTime delta)
+        {
+            var t = Edge == ClipEdge.End ? RampRetime(c, c.Start, c.End + delta, out var okEnd) : RampRetime(c, c.Start + delta, c.End, out okEnd);
+            return okEnd && (limit is not { } l || t.SourceOut <= l);
+        }
+
+        // Limites estruturais (iguais aos do clipe sem curva, sem a parte da mídia).
+        MediaTime min, max;
+        if (Edge == ClipEdge.End)
+        {
+            min = c.Start + fr.FrameDuration - c.End;
+            max = !Ripple && track.Clips.Where(o => o.Start >= c.End && o.Id != c.Id).Select(o => o.Start).DefaultIfEmpty(MediaTime.MaxValue).Min() is var next && next != MediaTime.MaxValue
+                ? next - c.End : MediaTime.FromSeconds(3600 * 24);
+        }
+        else
+        {
+            max = c.End - fr.FrameDuration - c.Start;
+            min = -MediaTime.FromSeconds(3600 * 24);
+            if (!Ripple)
+            {
+                min = MediaTime.Max(min, -c.Start);
+                var prev = track.Clips.Where(o => o.End <= c.Start && o.Id != c.Id).Select(o => o.End).DefaultIfEmpty(MediaTime.Zero).Max();
+                min = MediaTime.Max(min, prev - c.Start);
+            }
+        }
+
+        // Estender só vale enquanto couber na mídia: procura o maior (ou menor) delta que ainda cabe.
+        var grows = Edge == ClipEdge.End ? max : min;
+        if (!Fits(grows))
+        {
+            long lo = 0, hi = grows.Ticks; // Fits(0) é verdadeiro; Fits(grows) é falso
+            while (Math.Abs(hi - lo) > 1)
+            {
+                var mid = lo + (hi - lo) / 2;
+                if (Fits(new MediaTime(mid))) lo = mid; else hi = mid;
+            }
+            var fitted = lo >= 0 ? Frames.Floor(fr, new MediaTime(lo)) : -Frames.Floor(fr, new MediaTime(-lo));
+            if (Edge == ClipEdge.End) max = fitted; else min = fitted;
+        }
+        return (min, max);
     }
 
     internal static void Shift(List<Clip> clips, MediaTime from, MediaTime delta, Guid except)
@@ -273,7 +326,11 @@ public sealed record JoinClipsCommand(Guid SequenceId, MediaTime At, IReadOnlyLi
             foreach (var (left, right) in pairs)
             {
                 clips.RemoveAll(c => c.Id == right.Id);
-                clips[clips.FindIndex(c => c.Id == left.Id)] = left with { Duration = left.Duration + right.Duration, FadeOut = right.FadeOut, SourceIn = left.Reverse ? right.SourceIn : left.SourceIn };
+                var joined = left with { Duration = left.Duration + right.Duration, FadeOut = right.FadeOut, SourceIn = left.Reverse ? right.SourceIn : left.SourceIn };
+                // Pedaços da mesma curva de velocidade: ao juntar tudo de novo, a curva volta a cobrir o clipe inteiro.
+                if (joined.SpeedRampSlice is { } sl && sl.Offset == MediaTime.Zero && joined.Duration == sl.BaseDuration && joined.Speed.SourceDurationOf(joined.Duration) == sl.BaseSpan)
+                    joined = joined with { SpeedRampSlice = null };
+                clips[clips.FindIndex(c => c.Id == left.Id)] = joined;
                 count++;
             }
             seq = ReplaceTrack(seq, WithClips(track, clips));
@@ -314,11 +371,21 @@ public sealed record JoinClipsCommand(Guid SequenceId, MediaTime At, IReadOnlyLi
         && (left.Reverse ? right.SourceOut == left.SourceIn : right.SourceIn == left.SourceOut)
         && left.FreezeAt is null && right.FreezeAt is null
         && left.FadeOut == MediaTime.Zero && right.FadeIn == MediaTime.Zero
+        && RampContinues(left, right)
         && (right with
         {
             Id = left.Id, Start = left.Start, Duration = left.Duration, SourceIn = left.SourceIn, LinkId = left.LinkId,
-            Keyframes = left.Keyframes, FadeOut = left.FadeOut,
+            Keyframes = left.Keyframes, FadeOut = left.FadeOut, SpeedRampSlice = left.SpeedRampSlice,
         }) == left;
+
+    /// <summary>Com curva de velocidade, os dois têm que ser pedaços contíguos da mesma curva (mesma base, um logo após o outro).</summary>
+    private static bool RampContinues(Clip left, Clip right)
+    {
+        if (left.SpeedRamp.Count < 2 && right.SpeedRamp.Count < 2) return true;
+        return left.SpeedRampSlice is { } l && right.SpeedRampSlice is { } r
+            && l.BaseIn == r.BaseIn && l.BaseSpan == r.BaseSpan && l.BaseDuration == r.BaseDuration
+            && r.Offset == l.Offset + left.Duration;
+    }
 }
 
 /// <summary>Remove clipes (RF048). Com ripple, fecha o espaço deixado em cada trilha afetada.</summary>
@@ -483,10 +550,17 @@ public sealed record SetClipSpeedCommand(Guid SequenceId, Guid ClipId, Rational 
             foreach (var c in hits)
             {
                 if (c.Speed == Speed) continue;
-                var source = c.Speed.SourceDurationOf(c.Duration);
+                var source = c.SpeedRampSlice is null ? c.Speed.SourceDurationOf(c.Duration) : c.SourceOut - c.SourceIn;
                 var duration = Frames.Duration(fr, Speed.TimelineDurationOf(source));
                 var delta = duration - c.Duration;
-                clips[clips.FindIndex(x => x.Id == c.Id)] = c with { Speed = Speed, Duration = duration };
+                var changedClip = c with { Speed = Speed, Duration = duration };
+                if (c.SpeedRampSlice is { } sl && c.Duration.Ticks > 0)
+                {
+                    // O pedaço de curva acompanha a nova duração: toda a escala de tempo da curva muda na mesma proporção.
+                    var ratio = (double)duration.Ticks / c.Duration.Ticks;
+                    changedClip = changedClip with { SpeedRampSlice = sl with { BaseDuration = new MediaTime((long)Math.Round(sl.BaseDuration.Ticks * ratio)), Offset = new MediaTime((long)Math.Round(sl.Offset.Ticks * ratio)) } };
+                }
+                clips[clips.FindIndex(x => x.Id == c.Id)] = changedClip;
                 if (delta > MediaTime.Zero) TrimClipCommand.Shift(clips, c.End, delta, c.Id);
                 changed = true;
             }
@@ -528,8 +602,8 @@ public sealed record SetClipReverseCommand(Guid SequenceId, Guid ClipId, bool Re
 
 /// <summary>
 /// Curva de velocidade (speed ramping / Time Warp) no clipe e nos vinculados; lista vazia volta à velocidade constante.
-/// <c>Smooth</c> usa interpolação suave (em S) entre os pontos. A duração do clipe e o trecho de origem não mudam. O áudio de
-/// um clipe com curva fica mudo.
+/// <c>Smooth</c> usa interpolação suave (em S) entre os pontos. A duração do clipe e o trecho de origem não mudam. Os pontos
+/// são os do clipe como ele aparece (<see cref="Clip.LocalSpeedRamp"/>).
 /// </summary>
 public sealed record SetSpeedRampCommand(Guid SequenceId, Guid ClipId, IReadOnlyList<SpeedPoint> Points, string? Name = null, bool Smooth = false) : IEditCommand
 {
@@ -555,7 +629,16 @@ public sealed record SetSpeedRampCommand(Guid SequenceId, Guid ClipId, IReadOnly
             {
                 if (c.FreezeAt is not null && ramp.Count > 0)
                     throw new EditRejectedException("Um quadro congelado não tem curva de velocidade.");
-                clips[clips.FindIndex(x => x.Id == c.Id)] = c with { SpeedRamp = ramp, SpeedRampSmooth = ramp.Count > 0 && Smooth };
+                // Os pontos valem para o clipe como ele está. Num pedaço de curva maior, a nova curva passa a ser só dele e
+                // mantém o trecho de origem que ele já usa (a origem não muda, só o ritmo).
+                var edited = c with { SpeedRamp = ramp, SpeedRampSmooth = ramp.Count > 0 && Smooth, SpeedRampSlice = null };
+                if (c.SpeedRampSlice is not null && ramp.Count >= 2)
+                {
+                    var span = c.SourceOut - c.SourceIn;
+                    if (span != c.Speed.SourceDurationOf(c.Duration))
+                        edited = edited with { SpeedRampSlice = new SpeedRampSlice(c.SourceIn, span, c.Duration, MediaTime.Zero) };
+                }
+                clips[clips.FindIndex(x => x.Id == c.Id)] = edited;
                 changed = true;
             }
             seq = ReplaceTrack(seq, WithClips(track, clips));
