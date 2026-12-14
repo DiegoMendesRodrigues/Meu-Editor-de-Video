@@ -4570,11 +4570,9 @@ d8dd4f54	Mostra dove trovare il Workspace ID
 f131d102	Nessun modello del catalogo in questa regione.
 1ffb2442	Su questo sistema vale solo con la finestra del programma in primo piano.
 0b81fa31	Su questo sistema vale solo con la finestra del programma in primo piano; oppure fai clic su Interrompi.
-bd982577	Impossibile contattare la regione ora. Controlla la connessione.
 d5693e51	Foschia
 7b3e3dae	Alibaba separa le risorse per regione: la chiave API, i modelli abilitati e l'indirizzo devono essere della STESSA regione, e una chiave di una regione non funziona in un'altra. Scegli la regione in cui hai creato il Workspace. L'app sceglie da sola l'indirizzo giusto; non devi digitare alcun indirizzo.
 f136ddd8	Alibaba separa le risorse per regione: chiave, Workspace e modelli sono sempre della stessa regione. Tu scegli la regione; l'indirizzo giusto viene associato dall'app.
-eb688294	Il Workspace ID identifica il tuo spazio di lavoro in Alibaba Cloud Model Studio ed è la prima parte dell'indirizzo dell'API. Per trovarlo, accedi alla console di Model Studio, apri Gestione dei Workspace (Workspace Management) nella regione scelta e copia l'ID del workspace; se non ne esiste ancora uno, crealo lì, scegliendo la regione. Usa solo lettere, numeri e trattino. Tokyo e Hong Kong richiedono un Workspace proprio; il Workspace di una regione non vale in un'altra.
 1581b9b6	Lo zoom non è ancora disponibile su questo sistema.
 dd76ff48	Origine della luce (orizzontale)
 bc54f4db	Origine della luce (verticale)
@@ -4823,3 +4821,6 @@ bb2e9e58	Attività verificate presso il provider.
 493a9e9d	Verifica ora
 434be054	regione {0}
 dae58fb2	{0} s
+cf59c568	Questo sembra un AccessKey ID di Alibaba Cloud (inizia con LTAI), non un Workspace ID. Il Workspace ID è l'inizio dell'"API Host" che compare in Gestione dei Workspace (Workspace Management) di Model Studio.
+de68f944	Al momento non è possibile contattare la regione. Verifica la connessione e controlla il Workspace ID (l'inizio dell'"API Host" di Model Studio).
+2ede52f9	Il Workspace ID identifica il tuo spazio di lavoro in Alibaba Cloud Model Studio ed è la prima parte dell'indirizzo dell'API. Per trovarlo, accedi alla console di Model Studio, apri Gestione dei Workspace (Workspace Management) nella regione scelta e copia l'ID del workspace; se non ce n'è ancora uno, crealo lì, scegliendo la regione. Usa solo lettere, numeri e trattini; se preferisci, incolla l'intero "API Host" e l'app ne usa solo l'inizio. Non è l'AccessKey ID (che inizia con LTAI). Tokyo e Hong Kong richiedono un Workspace proprio; il Workspace di una regione non vale in un'altra.

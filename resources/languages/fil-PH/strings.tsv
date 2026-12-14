@@ -4572,11 +4572,9 @@ d8dd4f54	Ipakita kung saan makikita ang Workspace ID
 f131d102	Walang modelo ng catalog sa rehiyong ito.
 1ffb2442	Sa system na ito, gumagana lang ito kapag nasa harapan ang window ng programa.
 0b81fa31	Sa system na ito, gumagana lang ito kapag nasa harapan ang window ng programa; o i-click ang Ihinto.
-bd982577	Hindi makontak ang rehiyon sa ngayon. Suriin ang koneksyon.
 d5693e51	Ambon
 7b3e3dae	Pinaghihiwalay ng Alibaba ang mga resource ayon sa rehiyon: ang API key, ang mga naka-enable na modelo at ang address ay kailangang mula sa PAREHONG rehiyon, at hindi gumagana sa ibang rehiyon ang key ng isang rehiyon. Piliin ang rehiyon kung saan mo ginawa ang Workspace. Ang app na mismo ang pipili ng tamang address; hindi ka magta-type ng anumang address.
 f136ddd8	Pinaghihiwalay ng Alibaba ang mga resource ayon sa rehiyon: ang key, Workspace at mga modelo ay laging mula sa iisang rehiyon. Ikaw ang pipili ng rehiyon; ang app ang nag-uugnay ng tamang address.
-eb688294	Kinikilala ng Workspace ID ang iyong workspace sa Alibaba Cloud Model Studio at ito ang unang bahagi ng address ng API. Para mahanap ito, pumasok sa console ng Model Studio, buksan ang Workspace Management sa napiling rehiyon at kopyahin ang ID ng workspace; kung wala pa, gumawa ng isa roon, at piliin ang rehiyon. Mga letra, numero at gitling lang ang gamitin. Kailangan ng sariling Workspace ang Tokyo at Hong Kong; hindi gumagana sa ibang rehiyon ang Workspace ng isang rehiyon.
 1581b9b6	Hindi pa available ang zoom sa system na ito.
 dd76ff48	Pinagmulan ng ilaw (pahalang)
 bc54f4db	Pinagmulan ng ilaw (patayo)
@@ -4825,3 +4823,6 @@ bb2e9e58	Nasuri sa provider ang mga gawain.
 493a9e9d	Suriin ngayon
 434be054	rehiyon {0}
 dae58fb2	{0} s
+cf59c568	Mukhang AccessKey ID ito ng Alibaba Cloud (nagsisimula sa LTAI), hindi Workspace ID. Ang Workspace ID ay ang simula ng "API Host" na lumalabas sa Pamamahala ng Workspace (Workspace Management) ng Model Studio.
+de68f944	Hindi makakonekta sa rehiyon ngayon. Suriin ang koneksyon at tingnan ang Workspace ID (ang simula ng "API Host" ng Model Studio).
+2ede52f9	Tinutukoy ng Workspace ID ang iyong workspace sa Alibaba Cloud Model Studio at ito ang unang bahagi ng address ng API. Para mahanap ito, pumasok sa console ng Model Studio, buksan ang Pamamahala ng Workspace (Workspace Management) sa napiling rehiyon at kopyahin ang ID ng workspace; kung wala pa, gumawa ng isa roon at piliin ang rehiyon. Mga letra, numero at gitling lang ang gamitin; kung gusto mo, i-paste ang buong "API Host" at ang simula lang nito ang gagamitin ng app. Hindi ito ang AccessKey ID (na nagsisimula sa LTAI). Kailangan ng sariling Workspace ang Tokyo at Hong Kong; ang Workspace ng isang rehiyon ay hindi valid sa iba.

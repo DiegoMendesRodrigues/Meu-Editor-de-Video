@@ -4251,11 +4251,9 @@ d8dd4f54	Show where to find the Workspace ID
 f131d102	No catalog model in this region.
 1ffb2442	On this system it only works with the program window in the foreground.
 0b81fa31	On this system it only works with the program window in the foreground; or click Stop.
-bd982577	Could not reach the region right now. Check your connection.
 d5693e51	Mist
 7b3e3dae	Alibaba separates resources by region: the API key, the enabled models and the address must all be from the SAME region, and a key from one region does not work in another. Choose the region where you created the Workspace. The app picks the right address by itself; you do not type any address.
 f136ddd8	Alibaba separates resources by region: key, Workspace and models always belong to the same region. You choose the region; the app associates the right address.
-eb688294	The Workspace ID identifies your workspace in Alibaba Cloud Model Studio and is the first part of the API address. To find it, sign in to the Model Studio console, open Workspace Management in the chosen region and copy the workspace ID; if there is none yet, create one there, choosing the region. Use only letters, numbers and hyphens. Tokyo and Hong Kong require their own Workspace; a region's Workspace is not valid in another.
 1581b9b6	Zoom is not yet available on this system.
 dd76ff48	Light source (horizontal)
 bc54f4db	Light source (vertical)
@@ -4504,3 +4502,6 @@ bb2e9e58	Tasks checked with the provider.
 493a9e9d	Check now
 434be054	region {0}
 dae58fb2	{0} s
+cf59c568	This looks like an Alibaba Cloud AccessKey ID (it starts with LTAI), not a Workspace ID. The Workspace ID is the beginning of the "API Host" shown in Workspace Management (Workspace Management) in Model Studio.
+de68f944	Could not reach the region right now. Check the connection and verify the Workspace ID (the beginning of the Model Studio "API Host").
+2ede52f9	The Workspace ID identifies your workspace in Alibaba Cloud Model Studio and is the first part of the API address. To find it, go to the Model Studio console, open Workspace Management (Workspace Management) in the chosen region and copy the workspace ID; if there is none yet, create one there, choosing the region. Use only letters, numbers and hyphens; if you prefer, paste the entire "API Host" and the app uses only its beginning. It is not the AccessKey ID (which starts with LTAI). Tokyo and Hong Kong require their own Workspace; the Workspace of one region is not valid in another.

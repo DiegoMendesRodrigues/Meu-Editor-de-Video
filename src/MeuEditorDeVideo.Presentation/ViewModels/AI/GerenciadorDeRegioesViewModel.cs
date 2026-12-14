@@ -88,7 +88,7 @@ public sealed partial class GerenciadorDeRegioesViewModel : ObservableObject
 
     /// <summary>Endereço que será usado, montado pelo aplicativo a partir da região e do Workspace (nunca digitado).</summary>
     public string HostPreview => SelectedRegion is null ? ""
-        : Translator.F("Endereço da região: {0}", SelectedRegion.HostPattern.Replace("{WorkspaceId}", _regional.IsValidWorkspaceId(WorkspaceId.Trim()) ? WorkspaceId.Trim() : "{WorkspaceId}", StringComparison.Ordinal));
+        : Translator.F("Endereço da região: {0}", SelectedRegion.HostPattern.Replace("{WorkspaceId}", _regional.IsValidWorkspaceId(NormalizeWorkspace(WorkspaceId)) ? NormalizeWorkspace(WorkspaceId) : "{WorkspaceId}", StringComparison.Ordinal));
 
     /// <summary>Modelos do catálogo que existem na região escolhida.</summary>
     public string ModelsPreview
@@ -132,7 +132,7 @@ public sealed partial class GerenciadorDeRegioesViewModel : ObservableObject
 
     public string WorkspaceHelpTitle => Translator.T("Workspace ID");
 
-    public string WorkspaceHelpText => Translator.T("O Workspace ID identifica o seu espaço de trabalho no Alibaba Cloud Model Studio e é a primeira parte do endereço da API. Para achá-lo, entre no console do Model Studio, abra Gerenciamento de Workspaces (Workspace Management) na região escolhida e copie o ID do workspace; se ainda não houver um, crie-o ali, escolhendo a região. Use só letras, números e hífen. Tóquio e Hong Kong exigem um Workspace próprio; o Workspace de uma região não vale em outra.");
+    public string WorkspaceHelpText => Translator.T("O Workspace ID identifica o seu espaço de trabalho no Alibaba Cloud Model Studio e é a primeira parte do endereço da API. Para achá-lo, entre no console do Model Studio, abra Gerenciamento de Workspaces (Workspace Management) na região escolhida e copie o ID do workspace; se ainda não houver um, crie-o ali, escolhendo a região. Use só letras, números e hífen; se preferir, cole o \"API Host\" inteiro e o aplicativo usa só o começo dele. Não é o AccessKey ID (que começa com LTAI). Tóquio e Hong Kong exigem um Workspace próprio; o Workspace de uma região não vale em outra.");
 
     public string KeyHelpTitle => Translator.T("Chave de API");
 
@@ -160,15 +160,39 @@ public sealed partial class GerenciadorDeRegioesViewModel : ObservableObject
         ProviderConnectionStatus.Connected => Translator.T("Conectada: a região aceitou a chave."),
         ProviderConnectionStatus.InvalidCredential => Translator.T("A região recusou a chave ou o Workspace. Confira se são desta região."),
         ProviderConnectionStatus.Limited => Translator.T("A chave não tem permissão ou o limite de uso foi atingido."),
-        _ => Translator.T("Não foi possível falar com a região agora. Verifique a conexão."),
+        _ => Translator.T("Não foi possível falar com a região agora. Verifique a conexão e confira o Workspace ID (o começo do \"API Host\" do Model Studio)."),
     };
+
+    /// <summary>
+    /// Aceita o Workspace ID puro ou o "API Host" colado inteiro (com ou sem https://): fica só o primeiro rótulo do endereço.
+    /// </summary>
+    public static string NormalizeWorkspace(string? text)
+    {
+        var value = (text ?? "").Trim();
+        // Só um endereço do Model Studio colado é reduzido; um ID com ponto continua inválido (não entra no endereço).
+        if (!value.Contains("://", StringComparison.Ordinal) && !value.Contains(".maas.aliyuncs.com", StringComparison.OrdinalIgnoreCase)) return value;
+        var scheme = value.IndexOf("://", StringComparison.Ordinal);
+        if (scheme >= 0) value = value[(scheme + 3)..];
+        var slash = value.IndexOfAny(['/', '?', '#']);
+        if (slash >= 0) value = value[..slash];
+        var dot = value.IndexOf('.', StringComparison.Ordinal);
+        return dot > 0 ? value[..dot] : value;
+    }
+
+    /// <summary>O AccessKey ID da Alibaba Cloud (começa com LTAI) é outra credencial e não serve como Workspace ID.</summary>
+    public static bool LooksLikeAccessKeyId(string workspace) => workspace.StartsWith("LTAI", StringComparison.OrdinalIgnoreCase);
 
     [RelayCommand]
     private async Task SaveAsync()
     {
         if (SelectedRegion is null || IsBusy) return;
         var key = NewKey;
-        var workspace = WorkspaceId.Trim();
+        var workspace = NormalizeWorkspace(WorkspaceId);
+        if (LooksLikeAccessKeyId(workspace))
+        {
+            Message = Translator.T("Isto parece um AccessKey ID da Alibaba Cloud (começa com LTAI), não um Workspace ID. O Workspace ID é o começo do \"API Host\" que aparece em Gerenciamento de Workspaces (Workspace Management) do Model Studio.");
+            return;
+        }
         // A chave sai do campo antes de qualquer espera; se não for guardada, o usuário digita de novo.
         NewKey = "";
         IsBusy = true;

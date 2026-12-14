@@ -4572,11 +4572,9 @@ d8dd4f54	Vis, hvor man finder Workspace ID
 f131d102	Ingen model fra kataloget i denne region.
 1ffb2442	På dette system virker det kun, når programmets vindue er i forgrunden.
 0b81fa31	På dette system virker det kun, når programmets vindue er i forgrunden; eller klik på Stop.
-bd982577	Kunne ikke kontakte regionen lige nu. Kontrollér forbindelsen.
 d5693e51	Tåge
 7b3e3dae	Alibaba adskiller ressourcerne efter region: API-nøglen, de aktiverede modeller og adressen skal høre til SAMME region, og en nøgle fra én region virker ikke i en anden. Vælg den region, hvor du oprettede Workspace. Programmet vælger selv den rigtige adresse; du skal ikke skrive nogen adresse.
 f136ddd8	Alibaba adskiller ressourcerne efter region: nøgle, Workspace og modeller hører altid til samme region. Du vælger regionen; programmet knytter den rigtige adresse til den.
-eb688294	Workspace ID identificerer dit arbejdsområde i Alibaba Cloud Model Studio og er den første del af API-adressen. For at finde det skal du gå ind i Model Studio-konsollen, åbne Workspace-administration (Workspace Management) i den valgte region og kopiere workspace-ID'et; hvis der endnu ikke er et, så opret det dér og vælg regionen. Brug kun bogstaver, tal og bindestreg. Tokyo og Hongkong kræver et eget Workspace; en regions Workspace gælder ikke i en anden.
 1581b9b6	Zoom er endnu ikke tilgængelig på dette system.
 dd76ff48	Lyskilde (vandret)
 bc54f4db	Lyskilde (lodret)
@@ -4825,3 +4823,6 @@ bb2e9e58	Opgaver hos udbyderen er tjekket.
 493a9e9d	Tjek nu
 434be054	region {0}
 dae58fb2	{0} s
+cf59c568	Det ligner et AccessKey ID fra Alibaba Cloud (det begynder med LTAI), ikke et Workspace ID. Workspace ID er begyndelsen af "API Host", som vises under Administration af Workspaces (Workspace Management) i Model Studio.
+de68f944	Der kunne ikke oprettes forbindelse til regionen lige nu. Kontrollér forbindelsen, og tjek Workspace ID (begyndelsen af "API Host" i Model Studio).
+2ede52f9	Workspace ID identificerer dit arbejdsområde i Alibaba Cloud Model Studio og er den første del af API-adressen. Du finder det ved at åbne Model Studio-konsollen, gå til Administration af Workspaces (Workspace Management) i den valgte region og kopiere workspacets ID; hvis der endnu ikke er et, så opret det dér og vælg regionen. Brug kun bogstaver, tal og bindestreger; hvis du foretrækker det, kan du indsætte hele "API Host", og programmet bruger kun begyndelsen af den. Det er ikke AccessKey ID (som begynder med LTAI). Tokyo og Hongkong kræver deres eget Workspace; en regions Workspace gælder ikke i en anden.

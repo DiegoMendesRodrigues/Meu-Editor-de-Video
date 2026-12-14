@@ -144,6 +144,26 @@ public sealed class GerenciadorDeRegioesTests : IDisposable
     }
 
     [Fact]
+    public async Task Api_Host_colado_inteiro_vira_o_workspace_id_e_o_accesskey_id_e_recusado()
+    {
+        Assert.Equal("llm-abc123", GerenciadorDeRegioesViewModel.NormalizeWorkspace("https://llm-abc123.us-east-1.maas.aliyuncs.com/compatible-mode/v1"));
+        Assert.Equal("llm-abc123", GerenciadorDeRegioesViewModel.NormalizeWorkspace("  llm-abc123.ap-southeast-1.maas.aliyuncs.com "));
+        Assert.Equal("meu-ws", GerenciadorDeRegioesViewModel.NormalizeWorkspace("meu-ws"));
+        Assert.Equal("ws.invalido", GerenciadorDeRegioesViewModel.NormalizeWorkspace("ws.invalido")); // continua inválido
+        Assert.True(GerenciadorDeRegioesViewModel.LooksLikeAccessKeyId("LTAI5tCEqztHd3QL4SFcCuK6"));
+        Assert.False(GerenciadorDeRegioesViewModel.LooksLikeAccessKeyId("llm-abc123"));
+
+        var manager = Open().Card.Regional!;
+        await SaveAsync(manager, "us", "LTAI5tCEqztHd3QL4SFcCuK6", Key);
+        Assert.Contains("AccessKey", manager.Message, StringComparison.Ordinal);
+        Assert.Empty(_secrets.Values); // nada foi guardado e nenhuma chamada saiu
+        Assert.Empty(manager.Configured);
+
+        await SaveAsync(manager, "us", "https://llm-abc123.us-east-1.maas.aliyuncs.com", Key);
+        Assert.Contains("llm-abc123.us-east-1.maas.aliyuncs.com", _handler.Requests.Last().Uri.Host, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Combinacoes_invalidas_mostram_o_motivo_e_nada_e_guardado()
     {
         var manager = Open().Card.Regional!;

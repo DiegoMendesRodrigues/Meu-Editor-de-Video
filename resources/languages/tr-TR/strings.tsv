@@ -4572,11 +4572,9 @@ d8dd4f54	Workspace ID'nin nerede bulunacağını göster
 f131d102	Bu bölgede katalogdan model yok.
 1ffb2442	Bu sistemde yalnızca program penceresi ön plandayken geçerlidir.
 0b81fa31	Bu sistemde yalnızca program penceresi ön plandayken geçerlidir; ya da Durdur'a tıklayın.
-bd982577	Bölgeyle şu anda iletişim kurulamadı. Bağlantınızı kontrol edin.
 d5693e51	Sis
 7b3e3dae	Alibaba kaynakları bölgeye göre ayırır: API anahtarı, etkinleştirilmiş modeller ve adres AYNI bölgeye ait olmalıdır; bir bölgenin anahtarı başka bir bölgede çalışmaz. Workspace'i oluşturduğunuz bölgeyi seçin. Uygulama doğru adresi kendisi seçer; herhangi bir adres yazmanız gerekmez.
 f136ddd8	Alibaba kaynakları bölgeye göre ayırır: anahtar, Workspace ve modeller her zaman aynı bölgeye aittir. Bölgeyi siz seçersiniz; doğru adresi uygulama ilişkilendirir.
-eb688294	Workspace ID, Alibaba Cloud Model Studio'daki çalışma alanınızı tanımlar ve API adresinin ilk bölümüdür. Bulmak için Model Studio konsoluna girin, seçilen bölgede Workspace Yönetimi'ni (Workspace Management) açın ve workspace kimliğini kopyalayın; henüz yoksa orada bölgeyi seçerek oluşturun. Yalnızca harf, rakam ve tire kullanın. Tokyo ve Hong Kong kendi Workspace'inizi gerektirir; bir bölgenin Workspace'i başka bir bölgede geçerli değildir.
 1581b9b6	Yakınlaştırma bu sistemde henüz kullanılamıyor.
 dd76ff48	Işık kaynağı (yatay)
 bc54f4db	Işık kaynağı (dikey)
@@ -4825,3 +4823,6 @@ bb2e9e58	Görevler sağlayıcıdan denetlendi.
 493a9e9d	Şimdi denetle
 434be054	{0} bölgesi
 dae58fb2	{0} sn
+cf59c568	Bu, bir Workspace ID değil, Alibaba Cloud AccessKey ID'sine benziyor (LTAI ile başlar). Workspace ID, Model Studio'daki Workspace Yönetimi (Workspace Management) bölümünde görünen "API Host" değerinin başlangıcıdır.
+de68f944	Şu anda bölgeye ulaşılamıyor. Bağlantıyı kontrol edin ve Workspace ID'yi (Model Studio "API Host" değerinin başlangıcı) doğrulayın.
+2ede52f9	Workspace ID, Alibaba Cloud Model Studio'daki çalışma alanınızı tanımlar ve API adresinin ilk bölümüdür. Bulmak için Model Studio konsoluna girin, seçtiğiniz bölgede Workspace Yönetimi (Workspace Management) bölümünü açın ve workspace kimliğini kopyalayın; henüz yoksa orada bölgeyi seçerek bir tane oluşturun. Yalnızca harf, rakam ve tire kullanın; isterseniz "API Host" değerinin tamamını yapıştırın, uygulama yalnızca başlangıcını kullanır. Bu, AccessKey ID değildir (o LTAI ile başlar). Tokyo ve Hong Kong kendi Workspace'ini gerektirir; bir bölgenin Workspace'i başka bir bölgede geçerli değildir.

@@ -2670,11 +2670,9 @@ d8dd4f54	Mostrar onde encontrar o Workspace ID
 f131d102	Nenhum modelo do catálogo nesta região.
 1ffb2442	Neste sistema só funciona com a janela do programa em primeiro plano.
 0b81fa31	Neste sistema só funciona com a janela do programa em primeiro plano; ou clique em Parar.
-bd982577	Não foi possível contactar a região neste momento. Verifique a ligação.
 d5693e51	Névoa
 7b3e3dae	O Alibaba separa os recursos por região: a chave de API, os modelos ativados e o endereço têm de ser da MESMA região, e uma chave de uma região não funciona noutra. Escolha a região em que criou o Workspace. A aplicação escolhe sozinha o endereço certo; não tem de escrever nenhum endereço.
 f136ddd8	O Alibaba separa os recursos por região: chave, Workspace e modelos são sempre da mesma região. Escolha a região; o endereço certo é associado pela aplicação.
-eb688294	O Workspace ID identifica o seu espaço de trabalho no Alibaba Cloud Model Studio e é a primeira parte do endereço da API. Para o encontrar, entre na consola do Model Studio, abra Gestão de Workspaces (Workspace Management) na região escolhida e copie o ID do workspace; se ainda não existir um, crie-o aí, escolhendo a região. Utilize apenas letras, números e hífen. Tóquio e Hong Kong exigem um Workspace próprio; o Workspace de uma região não é válido noutra.
 1581b9b6	O zoom ainda não está disponível neste sistema.
 dd76ff48	Origem da luz (horizontal)
 bc54f4db	Origem da luz (vertical)
@@ -2923,3 +2921,6 @@ bb2e9e58	Tarefas consultadas no fornecedor.
 493a9e9d	Verificar agora
 434be054	região {0}
 dae58fb2	{0} s
+cf59c568	Isto parece um AccessKey ID do Alibaba Cloud (começa por LTAI), não um Workspace ID. O Workspace ID é o início do "API Host" que aparece em Gestão de Workspaces (Workspace Management) do Model Studio.
+de68f944	Não foi possível contactar a região neste momento. Verifique a ligação e confirme o Workspace ID (o início do "API Host" do Model Studio).
+2ede52f9	O Workspace ID identifica o seu espaço de trabalho no Alibaba Cloud Model Studio e é a primeira parte do endereço da API. Para o encontrar, entre na consola do Model Studio, abra Gestão de Workspaces (Workspace Management) na região escolhida e copie o ID do workspace; se ainda não existir nenhum, crie-o aí, escolhendo a região. Use apenas letras, números e hífenes; se preferir, cole o "API Host" inteiro e a aplicação usa apenas o início dele. Não é o AccessKey ID (que começa por LTAI). Tóquio e Hong Kong exigem um Workspace próprio; o Workspace de uma região não é válido noutra.
