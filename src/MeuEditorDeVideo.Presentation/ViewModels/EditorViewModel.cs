@@ -50,17 +50,10 @@ public sealed partial class EditorViewModel(
 {
     private ProjectSession? _session;
 
-    /// <summary>
-    /// Estado do painel de Propriedades (lado direito). A tela é recriada ao voltar de outra página (ex.: Central de IA), então o
-    /// estado fica aqui: só o usuário abre ou oculta o painel.
-    /// </summary>
-    public bool PropertiesPanelOpen { get; set; }
+    /// <summary>Estado da tela que sobrevive à troca de página (a tela e este view model são recriados ao voltar).</summary>
+    public MeuEditorDeVideo.Presentation.Services.EditorUiState Ui => _ui ??= (MeuEditorDeVideo.Presentation.Services.EditorUiState?)services.GetService(typeof(MeuEditorDeVideo.Presentation.Services.EditorUiState)) ?? new();
 
-    /// <summary>Largura do painel quando aberto (0 = a padrão).</summary>
-    public double PropertiesPanelWidth { get; set; }
-
-    /// <summary>Aba aberta no painel de Propriedades.</summary>
-    public int PropertiesTabIndex { get; set; }
+    private MeuEditorDeVideo.Presentation.Services.EditorUiState? _ui;
 
     /// <summary>Biblioteca de mídias (painel A). Existe enquanto a tela de edição está aberta.</summary>
     [ObservableProperty]

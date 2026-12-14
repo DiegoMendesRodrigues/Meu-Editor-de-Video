@@ -53,6 +53,7 @@ public static class EditorComposition
         services.AddTransient<MissingMediaViewModel>();
         services.AddTransient<ViewModels.Media.MediaLibraryViewModel>();
         services.AddSingleton<ShellViewModel>();
+        services.AddSingleton<MeuEditorDeVideo.Presentation.Services.EditorUiState>();
         services.AddTransient<EditorViewModel>();
         services.AddCentralDeIa();
 

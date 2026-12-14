@@ -105,6 +105,26 @@ public class EditorViewTests
     }
 
     [Fact]
+    public void Layout_zoom_e_regua_continuam_quando_a_tela_e_recriada()
+    {
+        Run(fx =>
+        {
+            var (janela, view) = Host(fx, propriedadesAbertas: false);
+            view.AplicarLayout("LinhaDoTempo");
+            view.FindControl<MenuItem>("MenuRegua")!.IsChecked = true;
+            var zoom = view.FindControl<MenuItem>("MenuZoomVideo")!.Items.OfType<MenuItem>().Single(m => (m.Tag as string) == "2");
+            zoom.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(MenuItem.ClickEvent));
+            Dispatcher.UIThread.RunJobs();
+            janela.Close();
+
+            var (_, nova) = Host(fx, propriedadesAbertas: false);
+            Assert.Equal("LinhaDoTempo", nova.ModoLayoutAtual);
+            Assert.True(nova.FindControl<MenuItem>("MenuRegua")!.IsChecked);
+            Assert.True(nova.FindControl<MenuItem>("MenuZoomVideo")!.Items.OfType<MenuItem>().Single(m => (m.Tag as string) == "2").IsChecked);
+        });
+    }
+
+    [Fact]
     public void Propriedades_ocultam_para_uma_barra_de_icones_e_cada_icone_reabre_na_sua_aba()
     {
         Run(fx =>

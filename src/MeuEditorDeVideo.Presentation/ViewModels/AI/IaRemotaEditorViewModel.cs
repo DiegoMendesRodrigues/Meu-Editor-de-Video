@@ -35,14 +35,19 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
     private readonly HashSet<Guid> _autoInserted = [];
     private bool _refreshing;
 
-    public IaRemotaEditorViewModel(CentralDeIaServico servico, TimelineViewModel timeline, MediaLibraryViewModel library, INavigationService navigation, IServiceProvider services)
+    private readonly EditorUiState? _state;
+    private RemoteFormDraft? _restore;
+
+    public IaRemotaEditorViewModel(CentralDeIaServico servico, TimelineViewModel timeline, MediaLibraryViewModel library, INavigationService navigation, IServiceProvider services, EditorUiState? state = null)
     {
+        _state = state;
+        _restore = state?.RemoteForm;
         _servico = servico;
         _timeline = timeline;
         _library = library;
         _navigation = navigation;
         _services = services;
-        Animar = new AnimarImagemViewModel(servico, timeline, navigation);
+        Animar = new AnimarImagemViewModel(servico, timeline, navigation, state);
         _servico.Changed += OnServiceChanged;
         _timeline.Invalidated += OnTimelineInvalidated;
         _library.PropertyChanged += OnLibraryChanged;
@@ -146,6 +151,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
         {
             Form.PropertyChanged += OnFormChanged;
             if (!_refreshing) TryUseSelectedClip();
+            RestoreValues();
         }
         NotifyInputs();
     }
@@ -182,8 +188,8 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
         _refreshing = true;
         try
         {
-            var keepModel = SelectedModel?.ModelId;
-            var keepAccess = SelectedAccess?.Info.Access.Id;
+            var keepModel = SelectedModel?.ModelId ?? _restore?.ModelId;
+            var keepAccess = SelectedAccess?.Info.Access.Id ?? _restore?.AccessId;
             var groups = _servico.Accesses
                 .Select(a => new AcessoViewModel(a, _servico))
                 .Where(a => a.CanUse && a.Info.Endpoint is not null)
@@ -355,8 +361,27 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
         ReviewMessage = await _servico.ImportAndInsertResultAsync(ReviewJobId);
     }
 
+    /// <summary>Devolve ao formulário o que o usuário tinha digitado antes de sair da tela (uma vez, no mesmo modelo e acesso).</summary>
+    private void RestoreValues()
+    {
+        if (_restore is not { } draft || Form is null || SelectedModel?.ModelId != draft.ModelId || SelectedAccess?.Info.Access.Id != draft.AccessId) return;
+        _restore = null;
+        foreach (var field in Form.Fields)
+            if (draft.Values.TryGetValue(field.Parameter.Name, out var value)) field.Value = value;
+    }
+
+    private void SaveDraft()
+    {
+        if (_state is null) return;
+        _state.RemoteForm = Form is null || SelectedModel is null || SelectedAccess is null
+            ? _restore
+            : new RemoteFormDraft(SelectedModel.ModelId, SelectedAccess.Info.Access.Id,
+                Form.Fields.ToDictionary(f => f.Parameter.Name, f => f.Value ?? "", StringComparer.Ordinal));
+    }
+
     public void Dispose()
     {
+        SaveDraft();
         Animar.Dispose();
         _servico.Changed -= OnServiceChanged;
         _timeline.Invalidated -= OnTimelineInvalidated;

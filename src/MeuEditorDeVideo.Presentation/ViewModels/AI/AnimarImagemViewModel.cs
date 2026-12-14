@@ -85,8 +85,21 @@ public sealed partial class AnimarImagemViewModel : ObservableObject, IDisposabl
     private readonly HashSet<Guid> _handled = [];
     private bool _refreshing;
 
-    public AnimarImagemViewModel(CentralDeIaServico servico, TimelineViewModel timeline, INavigationService navigation)
+    private readonly EditorUiState? _state;
+    private string? _restoreOption;
+
+    public AnimarImagemViewModel(CentralDeIaServico servico, TimelineViewModel timeline, INavigationService navigation, EditorUiState? state = null)
     {
+        _state = state;
+        if (state?.Animate is { } draft)
+        {
+            // Os valores entram antes da primeira leitura das opções: ela os mantém quando ainda valem para o modelo.
+            _restoreOption = draft.AccessId;
+            Prompt = draft.Prompt;
+            Duration = draft.Duration;
+            SelectedRegion = draft.Region;
+            SelectedResolution = draft.Resolution;
+        }
         _servico = servico;
         _timeline = timeline;
         _navigation = navigation;
@@ -230,7 +243,7 @@ public sealed partial class AnimarImagemViewModel : ObservableObject, IDisposabl
         _refreshing = true;
         try
         {
-            var keep = SelectedOption?.Info.Access.Id;
+            var keep = SelectedOption?.Info.Access.Id ?? _restoreOption;
             var usable = Candidates().Where(o => o.IsUsable)
                 .OrderBy(o => o.Info.Price?.UnitPrice ?? decimal.MaxValue).ThenBy(o => o.ToString(), StringComparer.CurrentCultureIgnoreCase).ToList();
             var same = usable.Count == Options.Count && usable.Zip(Options).All(p => p.First.Info.Access.Id == p.Second.Info.Access.Id);
@@ -469,6 +482,8 @@ public sealed partial class AnimarImagemViewModel : ObservableObject, IDisposabl
 
     public void Dispose()
     {
+        if (_state is not null && SelectedOption is { } option)
+            _state.Animate = new AnimateDraft(option.Info.Access.Id, SelectedRegion, Prompt, Duration, SelectedResolution);
         _servico.Changed -= OnServiceChanged;
         _timeline.Invalidated -= OnTimelineInvalidated;
     }

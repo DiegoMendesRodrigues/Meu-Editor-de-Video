@@ -95,6 +95,33 @@ public class AnimarImagemTests
     }
 
     [Fact]
+    public void Texto_digitado_no_card_sobrevive_a_recriacao_da_tela()
+    {
+        Ui.Run(() =>
+        {
+            using var fx = new EditorFixture();
+            var (path, _, _) = SelectImageClip(fx);
+            try
+            {
+                var servico = Servico(true, true, fx, new Sessao());
+                var estado = new MeuEditorDeVideo.Presentation.Services.EditorUiState();
+                var primeiro = new AnimarImagemViewModel(servico, fx.Editor.Timeline!, new NoNavigation(), estado);
+                Assert.True(primeiro.HasOptions);
+                primeiro.Prompt = "ondas batendo na praia";
+                primeiro.Dispose(); // sair da tela guarda o que foi digitado
+
+                var segundo = new AnimarImagemViewModel(servico, fx.Editor.Timeline!, new NoNavigation(), estado);
+                Assert.Equal("ondas batendo na praia", segundo.Prompt);
+                segundo.Dispose();
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        });
+    }
+
+    [Fact]
     public void Nuvem_desligada_ou_sem_chave_desabilita_a_acao_com_o_motivo()
     {
         Ui.Run(() =>

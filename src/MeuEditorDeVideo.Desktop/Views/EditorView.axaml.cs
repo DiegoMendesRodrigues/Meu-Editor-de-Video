@@ -47,7 +47,9 @@ public partial class EditorView : UserControl
 
         MenuRegua.PropertyChanged += (_, e) =>
         {
-            if (e.Property == MenuItem.IsCheckedProperty) ReguaMonitor.IsVisible = MenuRegua.IsChecked;
+            if (e.Property != MenuItem.IsCheckedProperty) return;
+            ReguaMonitor.IsVisible = MenuRegua.IsChecked;
+            if (!_restaurando && _editor is not null) _editor.Ui.RulerOn = MenuRegua.IsChecked;
         };
         MenuAssistente.PropertyChanged += (_, e) =>
         {
@@ -162,7 +164,9 @@ public partial class EditorView : UserControl
 
     private void Editor_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(EditorViewModel.Timeline)) ObservarLinhaDoTempo();
+        if (e.PropertyName != nameof(EditorViewModel.Timeline)) return;
+        ObservarLinhaDoTempo();
+        AplicarZoomVideo(); // o zoom em pixels precisa do projeto, que só existe depois de a tela de edição abrir
     }
 
     private void ObservarLinhaDoTempo()
@@ -288,6 +292,7 @@ public partial class EditorView : UserControl
     private RowDefinition LinhaInferior => GradeEditor.RowDefinitions[3];
 
     private bool _propriedadesOcultas;
+    private bool _restaurando;
 
     /// <summary>"Manual do usuário" e "Assistente virtual" ficam na faixa das abas como atalhos: executam a ação e a aba anterior continua selecionada.</summary>
     private void AbasPropriedades_SelectionChanged(object? sender, SelectionChangedEventArgs e)
@@ -295,7 +300,7 @@ public partial class EditorView : UserControl
         if (e.AddedItems.Count == 0 || e.AddedItems[0] is not TabItem escolhida) return;
         if (!ReferenceEquals(escolhida, AbaManual) && !ReferenceEquals(escolhida, AbaAssistente))
         {
-            if (_editor is not null && !_propriedadesOcultas) _editor.PropertiesTabIndex = AbasPropriedades.SelectedIndex;
+            if (_editor is not null && !_propriedadesOcultas) _editor.Ui.PropertiesTabIndex = AbasPropriedades.SelectedIndex;
             return;
         }
         AbasPropriedades.SelectedItem = e.RemovedItems.Count > 0 && e.RemovedItems[0] is TabItem anterior && !ReferenceEquals(anterior, escolhida)
@@ -329,10 +334,29 @@ public partial class EditorView : UserControl
     /// <summary>Reaplica o estado do painel guardado no view model (a tela é recriada ao voltar de outra página).</summary>
     private void RestaurarPropriedades()
     {
-        if (_editor is not { PropertiesPanelOpen: true } vm) return;
-        if (vm.PropertiesPanelWidth >= 340) _larguraPropriedades = new GridLength(vm.PropertiesPanelWidth);
+        if (_editor is null) return;
+        var ui = _editor.Ui;
+        _restaurando = true;
+        try
+        {
+            if (ui.LayoutMode != "Padrao") AplicarLayout(ui.LayoutMode);
+            if (ui.VideoZoom > 0)
+            {
+                _zoomVideo = ui.VideoZoom;
+                foreach (var item in MenuZoomVideo.Items.OfType<MenuItem>())
+                    item.IsChecked = item.Tag is string t && double.TryParse(t, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) && Math.Abs(v - ui.VideoZoom) < 1e-9;
+                AplicarZoomVideo();
+            }
+            if (ui.RulerOn) MenuRegua.IsChecked = true;
+        }
+        finally
+        {
+            _restaurando = false;
+        }
+        if (!ui.PropertiesPanelOpen) return;
+        if (ui.PropertiesPanelWidth >= 340) _larguraPropriedades = new GridLength(ui.PropertiesPanelWidth);
         MostrarPropriedades(true);
-        var indice = vm.PropertiesTabIndex;
+        var indice = ui.PropertiesTabIndex;
         if (indice >= 0 && indice < AbasPropriedades.ItemCount && !ReferenceEquals(AbasPropriedades.Items[indice], AbaManual) && !ReferenceEquals(AbasPropriedades.Items[indice], AbaAssistente))
             Dispatcher.UIThread.Post(() => AbasPropriedades.SelectedIndex = indice, DispatcherPriority.Loaded);
     }
@@ -340,9 +364,9 @@ public partial class EditorView : UserControl
     private void GuardarEstadoPropriedades()
     {
         if (_editor is null) return;
-        _editor.PropertiesPanelOpen = !_propriedadesOcultas;
+        _editor.Ui.PropertiesPanelOpen = !_propriedadesOcultas;
         var largura = _propriedadesOcultas ? _larguraPropriedades : ColunaPropriedades.Width;
-        if (largura.IsAbsolute) _editor.PropertiesPanelWidth = largura.Value;
+        if (largura.IsAbsolute) _editor.Ui.PropertiesPanelWidth = largura.Value;
     }
 
     public void MostrarPropriedades(bool mostrar)
@@ -438,6 +462,7 @@ public partial class EditorView : UserControl
             ColunaBiblioteca.Width = new GridLength(1, GridUnitType.Star);
         }
         _modoLayout = modo;
+        if (!_restaurando && _editor is not null) _editor.Ui.LayoutMode = modo;
     }
 
     /// <summary>Modo do layout em vigor ("Padrao", "LinhaDoTempo" ou "Video").</summary>
@@ -472,6 +497,7 @@ public partial class EditorView : UserControl
     {
         if (sender is not MenuItem { Tag: string tag }) return;
         _zoomVideo = double.Parse(tag, System.Globalization.CultureInfo.InvariantCulture);
+        if (_editor is not null) _editor.Ui.VideoZoom = _zoomVideo;
         foreach (var item in MenuZoomVideo.Items.OfType<MenuItem>()) item.IsChecked = ReferenceEquals(item, sender);
         AplicarZoomVideo();
     }
