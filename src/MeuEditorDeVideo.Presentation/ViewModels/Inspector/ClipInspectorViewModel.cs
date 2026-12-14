@@ -309,6 +309,34 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     [ObservableProperty]
     public partial string SpeedRampPath { get; set; } = "";
 
+    /// <summary>Pontos mostrados no editor da curva (do clipe como ele aparece). Sem curva, uma linha reta em 1×: o primeiro arraste a cria.</summary>
+    [ObservableProperty]
+    public partial System.Collections.Immutable.ImmutableList<SpeedPoint> SpeedRampPoints { get; set; } = FlatSpeedRamp;
+
+    /// <summary>Ponto selecionado no editor da curva (0 = primeiro).</summary>
+    [ObservableProperty]
+    public partial int SelectedSpeedPoint { get; set; }
+
+    /// <summary>Leitura numérica do ponto selecionado ("Ponto 2 de 5: 40 % do clipe, 0,3×").</summary>
+    [ObservableProperty]
+    public partial string SpeedPointReadout { get; set; } = "";
+
+    private static readonly System.Collections.Immutable.ImmutableList<SpeedPoint> FlatSpeedRamp = [new(0, 1), new(1, 1)];
+
+    partial void OnSpeedRampPointsChanged(System.Collections.Immutable.ImmutableList<SpeedPoint> value) =>
+        SpeedPointReadout = MeuEditorDeVideo.Presentation.Media.SpeedRampEditing.Describe(value, SelectedSpeedPoint, Pt);
+
+    partial void OnSelectedSpeedPointChanged(int value) =>
+        SpeedPointReadout = MeuEditorDeVideo.Presentation.Media.SpeedRampEditing.Describe(SpeedRampPoints, value, Pt);
+
+    /// <summary>Chamado pelo editor da curva a cada mudança dos pontos; um arraste inteiro vira um único passo do histórico (<c>MergeKey</c>).</summary>
+    [RelayCommand]
+    private void EditSpeedRamp(IReadOnlyList<SpeedPoint>? points)
+    {
+        if (_updating || points is null || points.Count < 2 || Current() is not { } cur) return;
+        Timeline.Execute(new SetSpeedRampCommand(Timeline.SequenceId, cur.Clip.Id, points, Name: null, Smooth: cur.Clip.SpeedRampSmooth));
+    }
+
     public const double SpeedRampPreviewWidth = 200;
     public const double SpeedRampPreviewHeight = 44;
 
@@ -445,6 +473,8 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
             HasSpeedRamp = clip.SpeedRamp.Count >= 2;
             SpeedRampSmooth = clip.SpeedRampSmooth;
             SpeedRampPath = BuildSpeedRampPath(clip);
+            SpeedRampPoints = clip.SpeedRamp.Count >= 2 ? clip.LocalSpeedRamp() : FlatSpeedRamp;
+            SelectedSpeedPoint = Math.Clamp(SelectedSpeedPoint, 0, SpeedRampPoints.Count - 1);
             IsFrozen = clip.FreezeAt is not null;
             ReverseClip = clip.Reverse;
             IsAnyAnimated = !clip.Keyframes.IsEmpty;
@@ -811,7 +841,7 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     partial void OnSpeedRampSmoothChanged(bool value)
     {
         if (_updating || Current() is not { } cur || cur.Clip.SpeedRamp.Count < 2 || cur.Clip.SpeedRampSmooth == value) return;
-        Timeline.Execute(new SetSpeedRampCommand(Timeline.SequenceId, cur.Clip.Id, cur.Clip.SpeedRamp, Name: null, Smooth: value));
+        Timeline.Execute(new SetSpeedRampCommand(Timeline.SequenceId, cur.Clip.Id, cur.Clip.LocalSpeedRamp(), Name: null, Smooth: value));
     }
 
     /// <summary>Geometria ("M x,y L …") da velocidade relativa ao longo do clipe, em 0…1 no eixo X e 0…<see cref="SpeedRamps.MaxSpeed"/> (escala raiz) no Y.</summary>
@@ -819,12 +849,13 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     {
         if (clip.SpeedRamp.Count < 2) return "";
         const int steps = 64;
-        var max = Math.Max(1.5, clip.SpeedRamp.Max(p => p.Speed) * 1.1);
+        var local = clip.LocalSpeedRamp();
+        var max = Math.Max(1.5, local.Max(p => p.Speed) * 1.1);
         var sb = new System.Text.StringBuilder();
         for (var i = 0; i <= steps; i++)
         {
             var f = (double)i / steps;
-            var v = SpeedRamps.Raw(clip.SpeedRamp, f, clip.SpeedRampSmooth);
+            var v = SpeedRamps.Raw(local, f, clip.SpeedRampSmooth);
             var x = f * SpeedRampPreviewWidth;
             var y = SpeedRampPreviewHeight - Math.Clamp(v / max, 0, 1) * SpeedRampPreviewHeight;
             sb.Append(i == 0 ? "M " : " L ").Append(x.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)).Append(',')
