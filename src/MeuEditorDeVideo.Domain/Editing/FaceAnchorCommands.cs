@@ -31,7 +31,7 @@ public sealed record AnchorToFaceCommand(Guid SequenceId, Guid OverlayClipId, Fa
         if (!double.IsFinite(Link.OffsetX) || !double.IsFinite(Link.OffsetY)) throw new EditRejectedException("Deslocamento inválido.");
         EnsureUnlocked(overlay.Track);
 
-        var result = ReplaceClip(project, SequenceId, overlay.Clip.Id, c => c with { FaceLink = Link });
+        var result = ReplaceClip(project, SequenceId, overlay.Clip.Id, c => c with { FaceLink = Link, MotionLink = null });
         if (Track is not null)
         {
             if (Track.Samples.Count == 0) throw new EditRejectedException("A análise do rosto não encontrou quadros.");

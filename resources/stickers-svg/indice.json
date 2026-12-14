@@ -1,0 +1,118 @@
+{
+  "descricao": "Stickers 2D (SVG) da aba Elementos. A ordem e os ids são estáveis: só acrescente ao final; ids nunca mudam. Fonte da verdade em código: StickerCatalog.cs (conferido por teste).",
+  "creditos": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later",
+  "stickers": [
+    {
+      "id": "estrela",
+      "nome": "Estrela",
+      "simbolo": "⭐",
+      "ancora": "Forehead",
+      "arquivo": "estrela.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "coracao",
+      "nome": "Coração",
+      "simbolo": "❤",
+      "ancora": "Forehead",
+      "arquivo": "coracao.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "chama",
+      "nome": "Chama",
+      "simbolo": "🔥",
+      "ancora": "Forehead",
+      "arquivo": "chama.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "raio",
+      "nome": "Raio",
+      "simbolo": "⚡",
+      "ancora": "Forehead",
+      "arquivo": "raio.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "coroa-pequena",
+      "nome": "Coroa pequena",
+      "simbolo": "👑",
+      "ancora": "Forehead",
+      "arquivo": "coroa-pequena.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "oculos-de-coracao",
+      "nome": "Óculos de coração",
+      "simbolo": "😍",
+      "ancora": "EyesCenter",
+      "arquivo": "oculos-de-coracao.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "labios",
+      "nome": "Lábios",
+      "simbolo": "💋",
+      "ancora": "Mouth",
+      "arquivo": "labios.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "balao-de-fala",
+      "nome": "Balão de fala",
+      "simbolo": "💬",
+      "ancora": "Forehead",
+      "arquivo": "balao-de-fala.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "balao-de-pensamento",
+      "nome": "Balão de pensamento",
+      "simbolo": "💭",
+      "ancora": "Forehead",
+      "arquivo": "balao-de-pensamento.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "seta",
+      "nome": "Seta",
+      "simbolo": "➡",
+      "ancora": "Nose",
+      "arquivo": "seta.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "exclamacao",
+      "nome": "Ponto de exclamação",
+      "simbolo": "❗",
+      "ancora": "Forehead",
+      "arquivo": "exclamacao.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "brilho",
+      "nome": "Brilho",
+      "simbolo": "✨",
+      "ancora": "LeftCheek",
+      "arquivo": "brilho.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "nuvem",
+      "nome": "Nuvem",
+      "simbolo": "☁",
+      "ancora": "Forehead",
+      "arquivo": "nuvem.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "lagrima",
+      "nome": "Lágrima",
+      "simbolo": "💧",
+      "ancora": "LeftEye",
+      "arquivo": "lagrima.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    }
+  ]
+}

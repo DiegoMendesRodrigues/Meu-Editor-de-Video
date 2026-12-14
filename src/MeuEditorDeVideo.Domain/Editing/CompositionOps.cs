@@ -119,7 +119,7 @@ public static class CompositionOps
 
     /// <summary>Vincula o elemento ao rastreamento de outro clipe; a posição atual vira a referência.</summary>
     public static Clip Link(Clip clip, Guid sourceClipId, Guid trackerId, MediaTime referenceTime, bool followScale) =>
-        clip with { MotionLink = new TrackerLink { ClipId = sourceClipId, TrackerId = trackerId, ReferenceTime = referenceTime, FollowScale = followScale } };
+        clip with { FaceLink = null, MotionLink = new TrackerLink { ClipId = sourceClipId, TrackerId = trackerId, ReferenceTime = referenceTime, FollowScale = followScale } };
 
     public static Clip Unlink(Clip clip) => clip with { MotionLink = null };
 

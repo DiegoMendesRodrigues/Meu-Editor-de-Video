@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="190" viewBox="0 0 240 190">
+<path d="M120 14 C58 14 12 46 12 88 C12 112 26 132 50 146 C46 164 36 176 24 184 C56 182 78 172 90 162 C100 164 110 164 120 164 C182 164 228 130 228 88 C228 46 182 14 120 14 Z" fill="#fff" stroke="#222" stroke-width="8" stroke-linejoin="round"/><g fill="#222"><circle cx="76" cy="88" r="9"/><circle cx="120" cy="88" r="9"/><circle cx="164" cy="88" r="9"/></g>
+</svg>

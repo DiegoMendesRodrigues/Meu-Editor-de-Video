@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<defs><radialGradient id="g" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffe14d"/></radialGradient></defs>
+<path d="M100 8 C104 62 138 96 192 100 C138 104 104 138 100 192 C96 138 62 104 8 100 C62 96 96 62 100 8 Z" fill="url(#g)" stroke="#b08a00" stroke-width="5" stroke-linejoin="round"/><path d="M164 22 C166 38 174 46 190 48 C174 50 166 58 164 74 C162 58 154 50 138 48 C154 46 162 38 164 22 Z" fill="#fff6a8" stroke="#b08a00" stroke-width="3"/><path d="M42 140 C43 150 48 155 58 156 C48 157 43 162 42 172 C41 162 36 157 26 156 C36 155 41 150 42 140 Z" fill="#fff6a8" stroke="#b08a00" stroke-width="3"/>
+</svg>
