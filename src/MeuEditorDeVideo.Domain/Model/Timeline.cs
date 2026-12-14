@@ -250,6 +250,21 @@ public sealed record Clip
     }
 
     /// <summary>
+    /// Posição contínua (em ticks da origem, sem arredondar) lida pelo clipe <paramref name="offsetTicks"/> ticks depois do início
+    /// dele; vale também antes do início e depois do fim (a velocidade das pontas continua). É o mesmo mapa de
+    /// <see cref="SourceTimeAt"/> sem o arredondamento, e a base do áudio com curva de velocidade (preview = exportação).
+    /// Ao contrário, é a posição lida (o trecho é percorrido do fim para o começo).
+    /// </summary>
+    public double SourceTicksAtOffset(double offsetTicks)
+    {
+        if (!HasSpeedRamp)
+            return Reverse ? SourceOut.Ticks - offsetTicks * Speed.Value : SourceIn.Ticks + offsetTicks * Speed.Value;
+        var b = RampBase;
+        var played = b.BaseSpan.Ticks * SpeedRamps.ProgressUnbounded(SpeedRamp, b.BaseDuration.Ticks <= 0 ? 0 : (b.Offset.Ticks + offsetTicks) / b.BaseDuration.Ticks, SpeedRampSmooth);
+        return Reverse ? b.BaseIn.Ticks + b.BaseSpan.Ticks - played : b.BaseIn.Ticks + played;
+    }
+
+    /// <summary>
     /// Pontos da curva na escala do próprio clipe (0…1 ao longo da duração dele). Num pedaço de curva maior, é o recorte
     /// da curva original; no clipe inteiro, são os próprios pontos.
     /// </summary>

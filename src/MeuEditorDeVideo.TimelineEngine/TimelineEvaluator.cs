@@ -441,8 +441,6 @@ public static class TimelineEvaluator
                 if (!clip.Enabled) continue;
                 if (clip.MediaAssetId is not { } id || project.FindMedia(id) is not { HasAudio: true } asset) continue;
                 if (clip.Volume <= 0 && !ClipAnimation.IsAnimated(clip, AnimatedProperty.Volume)) continue;
-                // Com curva de velocidade o áudio fica mudo (como nos editores populares): o ritmo variável distorceria o som.
-                if (clip.SpeedRamp.Count >= 2) continue;
                 var start = MediaTime.Max(from, clip.Start);
                 var end = MediaTime.Min(to, clip.End);
                 result.Add(new AudioSegment(clip.Id, asset, start, end, SourceTimeAt(clip, start), clip.Speed, clip.Volume)
