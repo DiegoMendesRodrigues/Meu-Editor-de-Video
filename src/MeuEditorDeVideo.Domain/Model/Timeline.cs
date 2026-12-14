@@ -154,6 +154,9 @@ public sealed record Clip
     /// </summary>
     public ImmutableList<SpeedPoint> SpeedRamp { get; init; } = [];
 
+    /// <summary>Time Warp: a curva de velocidade usa interpolação suave (em S) entre os pontos, em vez de linear. Só vale com <see cref="SpeedRamp"/>.</summary>
+    public bool SpeedRampSmooth { get; init; }
+
     /// <summary>Desfoque de movimento (0…1) aplicado quando a posição, escala ou rotação estão animadas por keyframes.</summary>
     public double MotionBlur { get; init; }
 
@@ -191,11 +194,17 @@ public sealed record Clip
         var played = SpeedRamp.Count < 2 || Duration.Ticks <= 0
             ? Speed.SourceDurationOf(timelineTime - Start)
             : new MediaTime((long)Math.Round(Speed.SourceDurationOf(Duration).Ticks
-                * SpeedRamps.Progress(SpeedRamp, (double)(timelineTime - Start).Ticks / Duration.Ticks)));
+                * SpeedRamps.Progress(SpeedRamp, (double)(timelineTime - Start).Ticks / Duration.Ticks, SpeedRampSmooth)));
         if (!Reverse) return SourceIn + played;
         var t = SourceOut - played - new MediaTime(1);
         return t < SourceIn ? SourceIn : t;
     }
+
+    /// <summary>Velocidade efetiva (multiplicador sobre a origem) no instante da linha do tempo: constante, ou a da curva de velocidade.</summary>
+    public double EffectiveSpeedAt(MediaTime timelineTime) =>
+        SpeedRamp.Count < 2 || Duration.Ticks <= 0
+            ? Speed.Value
+            : Speed.Value * SpeedRamps.RelativeAt(SpeedRamp, Math.Clamp((double)(timelineTime - Start).Ticks / Duration.Ticks, 0, 1), SpeedRampSmooth);
 }
 
 public sealed record Track

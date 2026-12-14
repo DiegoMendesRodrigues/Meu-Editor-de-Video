@@ -106,7 +106,7 @@ public static class TimelineOps
     public static Clip TrimEndTo(Clip c, MediaTime end)
     {
         // A curva de velocidade vale para o clipe inteiro: aparar ou dividir volta à velocidade constante.
-        if (c.SpeedRamp.Count > 0) c = c with { SpeedRamp = [] };
+        if (c.SpeedRamp.Count > 0) c = c with { SpeedRamp = [], SpeedRampSmooth = false };
         if (!c.Reverse) return c with { Duration = end - c.Start };
         var delta = c.End - end;
         var sourceDelta = c.Speed.SourceDurationOf(delta.Ticks >= 0 ? delta : -delta);
@@ -120,7 +120,7 @@ public static class TimelineOps
     /// <summary>Move o início do clipe para <paramref name="start"/> mantendo o fim; avança/recua o ponto de origem.</summary>
     public static Clip TrimStartTo(Clip c, MediaTime start)
     {
-        if (c.SpeedRamp.Count > 0) c = c with { SpeedRamp = [] };
+        if (c.SpeedRamp.Count > 0) c = c with { SpeedRamp = [], SpeedRampSmooth = false };
         var delta = start - c.Start;
         var sourceDelta = c.Speed.SourceDurationOf(delta.Ticks >= 0 ? delta : -delta);
         // Ao contrário, o início mostra o fim do trecho: o ponto de origem não muda, só o SourceOut (pela duração).

@@ -527,11 +527,15 @@ public sealed record SetClipReverseCommand(Guid SequenceId, Guid ClipId, bool Re
 }
 
 /// <summary>
-/// Curva de velocidade (speed ramping) no clipe e nos vinculados; lista vazia volta à velocidade constante. O áudio de um
-/// clipe com curva fica mudo.
+/// Curva de velocidade (speed ramping / Time Warp) no clipe e nos vinculados; lista vazia volta à velocidade constante.
+/// <c>Smooth</c> usa interpolação suave (em S) entre os pontos. A duração do clipe e o trecho de origem não mudam. O áudio de
+/// um clipe com curva fica mudo.
 /// </summary>
-public sealed record SetSpeedRampCommand(Guid SequenceId, Guid ClipId, IReadOnlyList<SpeedPoint> Points, string? Name = null) : IEditCommand
+public sealed record SetSpeedRampCommand(Guid SequenceId, Guid ClipId, IReadOnlyList<SpeedPoint> Points, string? Name = null, bool Smooth = false) : IEditCommand
 {
+    /// <summary>Arrastes de um mesmo ponto da curva (sem predefinição) viram um único passo no histórico.</summary>
+    public string? MergeKey => Name is null && Points.Count >= 2 ? $"curva-velocidade:{ClipId}" : null;
+
     public string Description => Points.Count < 2 ? "Remover curva de velocidade"
         : Name is null ? "Curva de velocidade" : $"Curva de velocidade: {Name}";
 
@@ -551,7 +555,7 @@ public sealed record SetSpeedRampCommand(Guid SequenceId, Guid ClipId, IReadOnly
             {
                 if (c.FreezeAt is not null && ramp.Count > 0)
                     throw new EditRejectedException("Um quadro congelado não tem curva de velocidade.");
-                clips[clips.FindIndex(x => x.Id == c.Id)] = c with { SpeedRamp = ramp };
+                clips[clips.FindIndex(x => x.Id == c.Id)] = c with { SpeedRamp = ramp, SpeedRampSmooth = ramp.Count > 0 && Smooth };
                 changed = true;
             }
             seq = ReplaceTrack(seq, WithClips(track, clips));
