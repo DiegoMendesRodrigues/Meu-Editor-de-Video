@@ -165,6 +165,7 @@ public sealed class AudioMixer
         _router.Clear();
     }
 }
+#pragma warning restore CA1001
 
 /// <summary>
 /// Fluxo sequencial de um clipe. Mantém o processamento contínuo enquanto os pedidos forem contíguos; numa descontinuidade
