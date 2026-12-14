@@ -1,6 +1,10 @@
 ﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Application.Media;
+using MeuEditorDeVideo.Core.Abstractions;
+using MeuEditorDeVideo.Domain.Effects;
+using MeuEditorDeVideo.Presentation.Media;
 using MeuEditorDeVideo.Presentation.Services;
 using MeuEditorDeVideo.Presentation.ViewModels.Media;
 using MeuEditorDeVideo.Domain.Editing;
@@ -16,11 +20,20 @@ public sealed record GraphicPresetItem(ShapePreset Preset, string Glyph)
     public string Color => Preset.Style.FillColor;
 }
 
+/// <summary>Sticker da categoria "Stickers" (SVG próprio embutido).</summary>
+public sealed record StickerItem(StickerDefinition Definition)
+{
+    public string Id => Definition.Id;
+    public string Name => Definition.Name;
+    public string Symbol => Definition.Symbol;
+}
+
 /// <summary>
 /// Seção "Elementos gráficos" da biblioteca (F9): formas vetoriais prontas inseridas no cursor numa trilha de gráficos
 /// e importação de gráficos vetoriais SVG (RF152).
 /// </summary>
-public sealed partial class GraphicsLibraryViewModel(TimelineViewModel timeline, MediaLibraryViewModel library, IDialogService dialogs) : ObservableObject
+public sealed partial class GraphicsLibraryViewModel(TimelineViewModel timeline, MediaLibraryViewModel library, IDialogService dialogs,
+    IMediaImportService import, IAppPaths paths) : ObservableObject
 {
     public TimelineViewModel Timeline { get; } = timeline;
 
@@ -74,4 +87,59 @@ public sealed partial class GraphicsLibraryViewModel(TimelineViewModel timeline,
         if (files.Count == 0) return;
         await library.ImportPathsAsync(files);
     }
+
+    // ---------------------------------------------------------------- stickers
+
+    /// <summary>Stickers 2D próprios (SVG), categoria "Stickers" da aba Elementos.</summary>
+    public IReadOnlyList<StickerItem> Stickers { get; } = StickerCatalog.All.Select(d => new StickerItem(d)).ToList();
+
+    /// <summary>Clipe do último sticker inserido (o botão "Ancorar" age sobre ele), ou vazio.</summary>
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(AnchorLastStickerCommand))]
+    public partial Guid? LastStickerClipId { get; set; }
+
+    private bool HasProject() => Timeline.Project is not null;
+
+    /// <summary>Insere o sticker no cursor (4 s, sobre o vídeo). O SVG é gravado na pasta de dados do usuário e importado na biblioteca (categoria Stickers).</summary>
+    [RelayCommand(CanExecute = nameof(HasProject))]
+    private async Task AddSticker(StickerItem? item)
+    {
+        if (item is null || Timeline.Project is null) return;
+        var path = StickerSvgs.Extract(paths, item.Id);
+        if (path is null) return;
+        var full = Path.GetFullPath(path);
+        Guid? id = Timeline.Project.Media.FirstOrDefault(m => string.Equals(Path.GetFullPath(m.OriginalPath), full, StringComparison.OrdinalIgnoreCase))?.Id;
+        if (id is null)
+        {
+            try
+            {
+                var result = await import.ImportAsync([path], StickerCatalog.Category, null, CancellationToken.None);
+                id = result.Imported.Count > 0 ? result.Imported[0].Id : null;
+                if (id is null)
+                {
+                    dialogs.ShowInfo("Importar", "Não foi possível importar o sticker: " + string.Join("; ", result.Failed.Select(f => f.Reason)));
+                    return;
+                }
+            }
+            catch (Core.Errors.MedException ex)
+            {
+                dialogs.ShowError(ex.Error);
+                return;
+            }
+        }
+        var command = new AddOverlayCommand(Timeline.SequenceId, id.Value, Timeline.Playhead, MediaTime.FromSeconds(4), "Stickers") { Scale = 0.5 };
+        if (!Timeline.Execute(command)) return;
+        LastStickerClipId = command.VideoClipId;
+        Timeline.SelectInserted(command.VideoClipId);
+    }
+
+    /// <summary>Seleciona o último sticker inserido para ancorá-lo ao rosto ou a um rastreamento (a janela abre a aba Composição).</summary>
+    [RelayCommand(CanExecute = nameof(HasLastSticker))]
+    private void AnchorLastSticker()
+    {
+        if (LastStickerClipId is not { } clipId) return;
+        Timeline.SelectInserted(clipId);
+    }
+
+    private bool HasLastSticker() => LastStickerClipId is not null;
 }

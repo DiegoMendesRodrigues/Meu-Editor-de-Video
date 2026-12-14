@@ -1,7 +1,7 @@
 # Créditos dos stickers 2D
 
 Stickers da aba Elementos › Stickers, embutidos no aplicativo (`resources/stickers-svg/*.svg`).
-Todos são desenhos próprios do projeto, criados à mão como SVG: nada foi baixado nem copiado de terceiros (Openclipart e similares não são usados).
+Todos são desenhos próprios do projeto, criados à mão como SVG: nada foi baixado nem copiado de terceiros (nenhum banco de clipart é usado).
 
 Para acrescentar um sticker de outra origem, inclua uma linha na tabela abaixo (id igual ao do `indice.json`) com o autor,
 a licença (identificador SPDX, compatível com GPL-3.0-or-later) e a origem (URL ou "própria"). O `scripts/generate-notices.ps1`
