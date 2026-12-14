@@ -239,7 +239,10 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     public string StatusText => CentralDeIaTexto.JobStatus(Job.Status);
 
     /// <summary>Tarefa em execução: mostra o ícone girando ao lado do estado.</summary>
-    public bool IsRunning => Job.Status is AiJobStatus.Queued or AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Downloading or AiJobStatus.CancelRequested;
+    public bool IsRunning => !TrackingStopped && Job.Status is AiJobStatus.Queued or AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Downloading or AiJobStatus.CancelRequested;
+
+    /// <summary>Parou de acompanhar (o provedor não confirmou o cancelamento): ele ainda pode concluir e cobrar.</summary>
+    public bool TrackingStopped => Job.Status == AiJobStatus.CancelRequested && Job.SafeErrorCode == MeuEditorDeVideo.Application.AI.AiJobManager.TrackingStoppedCode;
 
     public OrigemSelo Badge => OrigemSelo.Cloud(Provider);
 
@@ -270,7 +273,7 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     public bool CanInsert => Job.Status == AiJobStatus.Completed && servico.CanInsert;
 
     /// <summary>Tarefa terminada (concluída, falha ou cancelada): pode ser excluída do histórico.</summary>
-    public bool CanDelete => MeuEditorDeVideo.Application.AI.AiJobManager.IsFinal(Job.Status);
+    public bool CanDelete => MeuEditorDeVideo.Application.AI.AiJobManager.IsFinal(Job.Status) || TrackingStopped;
 
     public bool CanCancel => Job.Status is AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Queued or AiJobStatus.Unknown;
 
@@ -278,6 +281,7 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     {
         null => "",
         "offline" => "Sem conexão com a internet.",
+        MeuEditorDeVideo.Application.AI.AiJobManager.TrackingStoppedCode => Translator.T("O provedor não confirmou o cancelamento: a tarefa pode concluir e ser cobrada."),
         _ => Translator.T("O provedor não concluiu a tarefa.") + CentralDeIaTexto.ReasonSuffix(Job),
     };
 }

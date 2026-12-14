@@ -2971,6 +2971,7 @@
  "O provedor falso não gera arquivos.",
  "O provedor não aceitou o pedido.",
  "O provedor não concluiu a tarefa.",
+ "O provedor não confirmou o cancelamento: a tarefa pode concluir e ser cobrada.",
  "O provedor não devolveu nenhuma opção.",
  "O quadro seguinte já é de outro plano (corte de cena): não há o que acompanhar nessa direção.",
  "O que gravar",
