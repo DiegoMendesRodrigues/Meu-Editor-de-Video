@@ -1,4 +1,5 @@
 ﻿// Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
 
@@ -125,13 +126,14 @@ public static class TimelineOps
         var sourceDelta = c.Speed.SourceDurationOf(delta.Ticks >= 0 ? delta : -delta);
         // Ao contrário, o início mostra o fim do trecho: o ponto de origem não muda, só o SourceOut (pela duração).
         if (c.Reverse)
-            return c with { Start = start, Duration = c.End - start, Keyframes = ShiftKeyframes(c, delta) };
+            return c with { Start = start, Duration = c.End - start, Keyframes = ShiftKeyframes(c, delta), Effects = ShiftEffects(c, delta) };
         return c with
         {
             Start = start,
             Duration = c.End - start,
             SourceIn = delta.Ticks >= 0 ? c.SourceIn + sourceDelta : MediaTime.Max(MediaTime.Zero, c.SourceIn - sourceDelta),
             Keyframes = ShiftKeyframes(c, delta),
+            Effects = ShiftEffects(c, delta),
         };
     }
 
@@ -156,6 +158,12 @@ public static class TimelineOps
         }
         return result;
     }
+
+    /// <summary>A animação dos parâmetros dos efeitos acompanha o conteúdo, como a animação do clipe (<see cref="EffectAnimation.ShiftStart"/>).</summary>
+    private static System.Collections.Immutable.ImmutableList<EffectInstance> ShiftEffects(Clip c, MediaTime delta) =>
+        delta == MediaTime.Zero || !c.Effects.Exists(e => !e.Keyframes.IsEmpty)
+            ? c.Effects
+            : [.. c.Effects.Select(e => EffectAnimation.ShiftStart(e, delta))];
 
     /// <summary>Coloca o clipe na trilha sobrescrevendo o que estiver no intervalo.</summary>
     public static Track Place(Track track, Clip clip)

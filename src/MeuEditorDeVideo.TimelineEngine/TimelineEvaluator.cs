@@ -293,7 +293,7 @@ public static class TimelineEvaluator
         }
 
         return new VisualLayer(clip.Id, track.Id, asset, source, transform, opacity,
-            EffectCatalog.ActiveEffects(clip))
+            EffectCatalog.ActiveEffects(clip, offset))
         {
             BlendMode = clip.BlendMode,
             BlendSourceTime = blendSource,
@@ -334,14 +334,14 @@ public static class TimelineEvaluator
         var opacity = ClipAnimation.OpacityAt(clip, offset);
         if (opacity <= 0) return null;
         if (clip.IsAdjustment)
-            return new VisualLayer(clip.Id, track.Id, null, offset, Transform.Identity, opacity, EffectCatalog.ActiveEffects(clip))
+            return new VisualLayer(clip.Id, track.Id, null, offset, Transform.Identity, opacity, EffectCatalog.ActiveEffects(clip, offset))
             {
                 IsAdjustment = true,
             };
         if (project.Sequences.Find(s => s.Id == clip.NestedSequenceId) is not { } nested) return null;
         var source = clip.FreezeAt ?? SourceTimeAt(clip, t);
         return new VisualLayer(clip.Id, track.Id, null, MediaTime.Max(MediaTime.Zero, source), ClipAnimation.TransformAt(clip, offset), opacity,
-            EffectCatalog.ActiveEffects(clip))
+            EffectCatalog.ActiveEffects(clip, offset))
         {
             BlendMode = clip.BlendMode,
             NestedSequenceId = nested.Id,
@@ -355,7 +355,7 @@ public static class TimelineEvaluator
         var offset = MediaTime.Max(MediaTime.Zero, MediaTime.Min(clip.Duration, t - clip.Start));
         var opacity = ClipAnimation.OpacityAt(clip, offset);
         if (opacity <= 0) return null;
-        return new VisualLayer(clip.Id, track.Id, null, offset, ClipAnimation.TransformAt(clip, offset), opacity, EffectCatalog.ActiveEffects(clip))
+        return new VisualLayer(clip.Id, track.Id, null, offset, ClipAnimation.TransformAt(clip, offset), opacity, EffectCatalog.ActiveEffects(clip, offset))
         {
             BlendMode = clip.BlendMode,
             Shape = clip.Shape,
@@ -388,7 +388,7 @@ public static class TimelineEvaluator
             ? Math.Clamp((double)offset.Ticks / clip.Duration.Ticks, 0, 1)
             : null;
 
-        return new VisualLayer(clip.Id, track.Id, null, offset, transform, opacity, EffectCatalog.ActiveEffects(clip))
+        return new VisualLayer(clip.Id, track.Id, null, offset, transform, opacity, EffectCatalog.ActiveEffects(clip, offset))
         {
             BlendMode = clip.BlendMode,
             Text = new TextLayer(text, visible, format, roll),

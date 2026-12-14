@@ -29,6 +29,20 @@ public interface IClipEditor
 
     /// <summary>Nome da mídia de um recurso (Id), quando o efeito usa uma mídia da biblioteca.</summary>
     string? MediaName(string? id) => null;
+
+    // Animação (keyframes) dos parâmetros de efeito, no instante do cursor. Editores sem efeitos animáveis ignoram.
+
+    /// <summary>Cria/atualiza o keyframe do parâmetro no cursor. <paramref name="onlyIfAnimated"/>: sem animação, altera o valor fixo.</summary>
+    void SetEffectKeyframe(Guid effectId, string key, double value, bool onlyIfAnimated) { }
+
+    /// <summary>Remove o keyframe do parâmetro no cursor.</summary>
+    void RemoveEffectKeyframe(Guid effectId, string key) { }
+
+    /// <summary>Remove toda a animação do parâmetro.</summary>
+    void ClearEffectAnimation(Guid effectId, string key) { }
+
+    /// <summary>Move o cursor ao keyframe anterior/seguinte do parâmetro.</summary>
+    void GoToEffectKeyframe(Guid effectId, string key, bool forward) { }
 }
 
 /// <summary>Valor numérico exibido num controle deslizante; evita reenvio ao atualizar a partir do modelo.</summary>
@@ -147,7 +161,7 @@ public sealed partial class EffectItemViewModel : ObservableObject
     private readonly IClipEditor _owner;
     private bool _updating;
 
-    public EffectItemViewModel(IClipEditor owner, EffectInstance effect)
+    public EffectItemViewModel(IClipEditor owner, EffectInstance effect, MediaTime offset = default)
     {
         _owner = owner;
         Effect = effect;
@@ -164,7 +178,7 @@ public sealed partial class EffectItemViewModel : ObservableObject
             };
             Parameters.Add(vm);
         }
-        Load(effect);
+        Load(effect, offset);
     }
 
     public EffectInstance Effect { get; private set; }
@@ -192,14 +206,15 @@ public sealed partial class EffectItemViewModel : ObservableObject
         if (!_updating) Update(e => e with { Enabled = value }, value ? $"Ativar {Name}" : $"Desativar {Name}", null);
     }
 
-    public void Load(EffectInstance effect)
+    /// <param name="offset">Instante do cursor relativo ao início do clipe (valores e keyframes animados são lidos nele).</param>
+    public void Load(EffectInstance effect, MediaTime offset = default)
     {
         Effect = effect;
         _updating = true;
         try
         {
             Enabled = effect.Enabled;
-            foreach (var p in Parameters) p.Load(effect);
+            foreach (var p in Parameters) p.Load(effect, offset);
         }
         finally
         {
@@ -214,7 +229,12 @@ public sealed partial class EffectItemViewModel : ObservableObject
     [RelayCommand] private void Remove() => _owner.RemoveEffect(Id);
     [RelayCommand] private void MoveUp() => _owner.MoveEffect(Id, -1);
     [RelayCommand] private void MoveDown() => _owner.MoveEffect(Id, +1);
-    [RelayCommand] private void Reset() => Update(e => e with { Parameters = e.Parameters.Clear() }, $"Redefinir {Name}", null);
+    [RelayCommand] private void Reset() => Update(e => e with { Parameters = e.Parameters.Clear(), Keyframes = e.Keyframes.Clear() }, $"Redefinir {Name}", null);
+
+    public void SetKeyframe(string key, double value, bool onlyIfAnimated) => _owner.SetEffectKeyframe(Id, key, value, onlyIfAnimated);
+    public void RemoveKeyframe(string key) => _owner.RemoveEffectKeyframe(Id, key);
+    public void ClearAnimation(string key) => _owner.ClearEffectAnimation(Id, key);
+    public void GoToKeyframe(string key, bool forward) => _owner.GoToEffectKeyframe(Id, key, forward);
     [RelayCommand] private void ChooseResource() => _owner.ChooseLut(this);
 }
 
@@ -229,12 +249,12 @@ public abstract partial class EffectParameterViewModel(EffectItemViewModel owner
     public EffectParameter Parameter { get; } = parameter;
     public string Label => Parameter.Label;
 
-    public void Load(EffectInstance effect)
+    public void Load(EffectInstance effect, MediaTime offset = default)
     {
         Updating = true;
         try
         {
-            OnLoad(effect);
+            OnLoadAt(effect, offset);
         }
         finally
         {
@@ -243,6 +263,9 @@ public abstract partial class EffectParameterViewModel(EffectItemViewModel owner
     }
 
     protected abstract void OnLoad(EffectInstance effect);
+
+    /// <summary>Carrega no instante do cursor (relativo ao clipe); só os parâmetros animáveis usam o instante.</summary>
+    protected virtual void OnLoadAt(EffectInstance effect, MediaTime offset) => OnLoad(effect);
 }
 
 public sealed partial class SliderParameterViewModel(EffectItemViewModel owner, EffectParameter parameter) : EffectParameterViewModel(owner, parameter)
@@ -256,16 +279,55 @@ public sealed partial class SliderParameterViewModel(EffectItemViewModel owner, 
 
     public string Display => Value.ToString(Step < 1 ? "0.##" : "0", CultureInfo.GetCultureInfo("pt-BR")) + Parameter.Unit;
 
+    /// <summary>O parâmetro pode ter keyframes (efeitos visuais; controles contínuos).</summary>
+    public bool CanAnimate => EffectAnimation.IsAnimatable(Owner.Definition.Type, Parameter.Key);
+
+    /// <summary>O parâmetro tem keyframes.</summary>
+    [ObservableProperty]
+    public partial bool IsAnimated { get; set; }
+
+    /// <summary>Há keyframe no instante do cursor.</summary>
+    [ObservableProperty]
+    public partial bool HasKeyHere { get; set; }
+
+    public string KeyToolTip => HasKeyHere ? $"Remover keyframe de {Label.ToLowerInvariant()} neste instante" : $"Adicionar keyframe de {Label.ToLowerInvariant()} neste instante";
+    public string PreviousKeyToolTip => $"Ir ao keyframe anterior de {Label.ToLowerInvariant()}";
+    public string NextKeyToolTip => $"Ir ao keyframe seguinte de {Label.ToLowerInvariant()}";
+    public string ClearKeysToolTip => $"Remover a animação de {Label.ToLowerInvariant()}";
+
+    partial void OnHasKeyHereChanged(bool value) => OnPropertyChanged(nameof(KeyToolTip));
+
     partial void OnValueChanged(double value)
     {
         OnPropertyChanged(nameof(Display));
-        if (!Updating) Owner.Update(e => EffectCatalog.WithValue(e, Parameter.Key, value), $"Ajustar {Owner.Name}: {Label.ToLowerInvariant()}", Parameter.Key);
+        if (Updating) return;
+        if (IsAnimated) Owner.SetKeyframe(Parameter.Key, value, onlyIfAnimated: true);
+        else Owner.Update(e => EffectCatalog.WithValue(e, Parameter.Key, value), $"Ajustar {Owner.Name}: {Label.ToLowerInvariant()}", Parameter.Key);
     }
 
     [RelayCommand]
     private void Reset() => Value = Parameter.Default;
 
-    protected override void OnLoad(EffectInstance effect) => Value = EffectCatalog.Value(effect, Parameter.Key);
+    /// <summary>Sem keyframe no cursor, cria um com o valor mostrado (o primeiro liga a animação); com keyframe, remove-o.</summary>
+    [RelayCommand]
+    private void ToggleKey()
+    {
+        if (HasKeyHere) Owner.RemoveKeyframe(Parameter.Key);
+        else Owner.SetKeyframe(Parameter.Key, Value, onlyIfAnimated: false);
+    }
+
+    [RelayCommand] private void PreviousKey() => Owner.GoToKeyframe(Parameter.Key, forward: false);
+    [RelayCommand] private void NextKey() => Owner.GoToKeyframe(Parameter.Key, forward: true);
+    [RelayCommand] private void ClearKeys() => Owner.ClearAnimation(Parameter.Key);
+
+    protected override void OnLoad(EffectInstance effect) => OnLoadAt(effect, MediaTime.Zero);
+
+    protected override void OnLoadAt(EffectInstance effect, MediaTime offset)
+    {
+        Value = EffectAnimation.ValueAt(effect, Parameter.Key, offset);
+        IsAnimated = EffectAnimation.IsAnimated(effect, Parameter.Key);
+        HasKeyHere = EffectAnimation.HasKeyframeAt(effect, Parameter.Key, offset);
+    }
 }
 
 public sealed partial class ChoiceParameterViewModel(EffectItemViewModel owner, EffectParameter parameter) : EffectParameterViewModel(owner, parameter)

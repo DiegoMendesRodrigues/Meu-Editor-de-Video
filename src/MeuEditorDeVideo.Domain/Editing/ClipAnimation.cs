@@ -226,7 +226,7 @@ public static class ClipAnimation
         };
     }
 
-    private static ImmutableList<Keyframe> Upsert(ImmutableList<Keyframe> keys, MediaTime offset, double value, Easing? easing)
+    internal static ImmutableList<Keyframe> Upsert(ImmutableList<Keyframe> keys, MediaTime offset, double value, Easing? easing)
     {
         var index = keys.FindIndex(k => k.Offset == offset);
         if (index >= 0) return keys.SetItem(index, keys[index] with { Value = value, Easing = easing ?? keys[index].Easing });
