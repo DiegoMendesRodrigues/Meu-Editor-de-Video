@@ -71,6 +71,9 @@ internal sealed class CloudHttpClient : IDisposable
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         if (headers is not null)
             foreach (var (name, value) in headers) request.Headers.TryAddWithoutValidation(name, value);
+        // Corpo grande (imagem em Base64): pede ao servidor que diga antes de receber o corpo se aceita o pedido. Uma recusa chega como
+        // resposta (com o status) em vez de uma conexão derrubada no meio do envio; servidor sem suporte só atrasa o envio em 1 s.
+        if (content?.Headers.ContentLength > 256 * 1024) request.Headers.ExpectContinue = true;
 
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(_options.RequestTimeout);
@@ -98,7 +101,8 @@ internal sealed class CloudHttpClient : IDisposable
         {
             // Diagnóstico sem segredos: host, caminho, tipo da exceção (e da interna) e o tamanho do corpo enviado; a chave vai só no cabeçalho.
             _logger?.LogWarning("Falha de conexão em {Method} {Host}{Path}: {Tipo} / {Interna} (corpo de {Bytes} bytes). {Mensagem}", method, Host, path,
-                ex.GetType().Name, ex.InnerException?.GetType().Name ?? "-", content?.Headers.ContentLength ?? 0, CloudRedaction.Snippet(ex.Message, 200, secret));
+                ex.GetType().Name, ex.InnerException?.GetType().Name ?? "-", content?.Headers.ContentLength ?? 0,
+                CloudRedaction.Snippet(ex.Message + " | " + ex.InnerException?.Message, 300, secret));
             throw new CloudProviderException(CloudErrorCodes.Network, "Falha de conexão com o provedor: " + CloudRedaction.Snippet(ex.Message, 160, secret), ambiguous: true, inner: ex);
         }
     }
