@@ -172,8 +172,9 @@ internal sealed partial class AlibabaProvider : CloudProviderBase, ICloudRegiona
     }
 
     /// <summary>
-    /// Consulta uma tarefa que não existe (sem custo): chave aceita = resposta 200 (estado UNKNOWN) ou 404; chave ou Workspace de outra região
-    /// = 401/403. Só a chave desta região vai ao host desta região.
+    /// Consulta uma tarefa que não existe (sem custo): chave aceita = resposta 200 (estado UNKNOWN), 404 ou 400 (o serviço autenticou e só
+    /// recusou o id de teste; chave inválida ou de outra região é barrada antes, com 401); chave ou Workspace de outra região = 401/403.
+    /// Só a chave desta região vai ao host desta região.
     /// </summary>
     public async Task<ProviderConnection> ValidateRegionAsync(string regionId, CancellationToken cancellationToken)
     {
@@ -181,7 +182,7 @@ internal sealed partial class AlibabaProvider : CloudProviderBase, ICloudRegiona
         {
             var (client, key) = Connect(regionId);
             var response = await client.SendAsync(HttpMethod.Get, TaskPathPrefix + "00000000-0000-0000-0000-000000000000", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
-            if (response.Status is 200 or 404) return new ProviderConnection(Id, ProviderConnectionStatus.Connected, Clock(), AccountLabel: Find(regionId)!.Name);
+            if (response.Status is 200 or 400 or 404) return new ProviderConnection(Id, ProviderConnectionStatus.Connected, Clock(), AccountLabel: Find(regionId)!.Name);
             throw ProviderJson.FromStatus(response.Status, response, key, false, ProviderJson.BodyMessage(response.Body));
         }
         catch (CloudProviderException ex)

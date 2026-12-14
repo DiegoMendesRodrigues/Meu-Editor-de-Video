@@ -143,6 +143,21 @@ public sealed class GerenciadorDeRegioesTests : IDisposable
         Assert.Contains("ws-sg.ap-southeast-1.maas.aliyuncs.com", _handler.Requests.Last().Uri.Host, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData(400, true)]  // o serviço autenticou e só recusou o id de teste da consulta
+    [InlineData(404, true)]
+    [InlineData(401, false)] // chave inválida ou de outra região
+    public async Task Validacao_da_regiao_aceita_400_e_404_da_consulta_de_teste_mas_nao_o_401(int status, bool connected)
+    {
+        using var handler = new FakeHandler(_ => FakeHandler.Json(status, """{"code":"InvalidParameter","message":"x"}"""));
+        using var provider = new AlibabaProvider(_secrets, new CloudCatalogService(_paths), handler);
+        Assert.Equal(RegionSaveOutcome.Saved, provider.SaveRegion("sg", "ws-sg", Key));
+
+        var result = await provider.ValidateRegionAsync("sg", CancellationToken.None);
+
+        Assert.Equal(connected ? ProviderConnectionStatus.Connected : ProviderConnectionStatus.InvalidCredential, result.Status);
+    }
+
     [Fact]
     public async Task Api_Host_colado_inteiro_vira_o_workspace_id_e_o_accesskey_id_e_recusado()
     {
