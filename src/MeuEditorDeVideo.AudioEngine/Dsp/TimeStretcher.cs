@@ -80,6 +80,78 @@ public sealed class ResampleProducer : ISpeedProducer
 }
 
 /// <summary>
+/// Velocidade variável (curva de velocidade / Time Warp): lê a origem segundo um mapa de posição contínuo (quadro de saída
+/// relativo ao início do clipe → posição na origem em quadros, como <c>Clip.SourceTicksAtOffset</c>), reamostrando. O tom acompanha
+/// a velocidade, como na velocidade constante sem preservar o tom. Interpolação cúbica (Catmull-Rom); acima de 1,5× a amostra é a
+/// média de várias amostras cúbicas espalhadas pelo passo (filtro antisserrilhado simples). O mapa é função só do quadro de
+/// saída, então não há emendas entre blocos; vale para a origem avançando ou recuando (clipe invertido).
+/// </summary>
+public sealed class VariableSpeedProducer(FrameReader reader, Func<long, double> map, long start) : ISpeedProducer
+{
+    private const int MaxTaps = 16;
+    private float[] _buf = new float[8192];
+    private long _next = start;
+    private double[] _pos = new double[4097];
+
+    public void Read(Span<float> destination)
+    {
+        var frames = destination.Length / 2;
+        if (frames == 0) return;
+        var lo = double.MaxValue;
+        var hi = double.MinValue;
+        if (_pos.Length < frames + 1) _pos = new double[frames + 1];
+        var pos = _pos;
+        for (var i = 0; i <= frames; i++)
+        {
+            pos[i] = map(_next + i);
+            lo = Math.Min(lo, pos[i]);
+            hi = Math.Max(hi, pos[i]);
+        }
+        var maxStep = 0.0;
+        for (var i = 0; i < frames; i++) maxStep = Math.Max(maxStep, Math.Abs(pos[i + 1] - pos[i]));
+        var margin = (int)Math.Ceiling(Math.Min(maxStep, MaxTaps) / 2) + 3;
+        var first = (long)Math.Floor(lo) - margin;
+        var count = (int)Math.Min((long)int.MaxValue / 4, (long)Math.Ceiling(hi) + margin + 2 - first);
+        if (_buf.Length < count * 2) _buf = new float[count * 2];
+        reader(first, _buf.AsSpan(0, count * 2));
+
+        for (var i = 0; i < frames; i++)
+        {
+            var step = pos[i + 1] - pos[i];
+            var speed = Math.Abs(step);
+            var taps = speed > 1.5 ? (int)Math.Min(MaxTaps, Math.Ceiling(speed)) : 1;
+            float l = 0, r = 0;
+            for (var t = 0; t < taps; t++)
+            {
+                var p = taps == 1 ? pos[i] : pos[i] + step * ((t + 0.5) / taps - 0.5);
+                Cubic(p, first, count, out var cl, out var cr);
+                l += cl;
+                r += cr;
+            }
+            destination[i * 2] = l / taps;
+            destination[i * 2 + 1] = r / taps;
+        }
+        _next += frames;
+    }
+
+    private void Cubic(double p, long first, int count, out float l, out float r)
+    {
+        var i1 = (long)Math.Floor(p);
+        var t = (float)(p - i1);
+        float Get(long i, int c)
+        {
+            var k = (int)Math.Clamp(i - first, 0, count - 1);
+            return _buf[k * 2 + c];
+        }
+        l = Interp(Get(i1 - 1, 0), Get(i1, 0), Get(i1 + 1, 0), Get(i1 + 2, 0), t);
+        r = Interp(Get(i1 - 1, 1), Get(i1, 1), Get(i1 + 1, 1), Get(i1 + 2, 1), t);
+    }
+
+    private static float Interp(float y0, float y1, float y2, float y3, float t) =>
+        y1 + 0.5f * t * (y2 - y0 + t * (2 * y0 - 5 * y1 + 4 * y2 - y3 + t * (3 * (y1 - y2) + y3 - y0)));
+}
+
+/// <summary>
 /// Mudança de velocidade preservando o tom (WSOLA — sobreposição-soma com similaridade de forma de onda).
 /// Janela de Hann de 1024 quadros, salto de síntese 512; o segmento de análise é deslocado em até ±256 quadros
 /// para maximizar a correlação com a continuação natural do segmento anterior, evitando cancelamentos de fase.

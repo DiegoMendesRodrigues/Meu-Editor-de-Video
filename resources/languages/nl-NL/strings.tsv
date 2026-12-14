@@ -4700,3 +4700,73 @@ ffc218a5	Het gezichtspuntenmodel installeren ({0})
 68d60ac0	Animatie van {0} verwijderen
 fdc1b623	Effectanimatie verwijderen
 a26e5570	Effect-keyframe verwijderen
+1ed79a2d	De gezichtsanalyse heeft geen beelden gevonden.
+663210a0	De afvlakking loopt van 0 tot 1.
+b4a1b375	Opent het tabblad Compositie met de laatst ingevoegde sticker geselecteerd
+a3927300	Versnelt aan het einde
+bf4af1aa	De schaal van het gezicht volgen
+55a4a947	De kanteling van het hoofd volgen
+f2ed2d5b	Verankert het element aan het gekozen punt; meet het gezicht van de video als dat nog niet is gemeten
+d8f60423	Verankeren
+9eef95e9	Aan het gezicht verankeren
+f5e8d241	Aan het gezicht of aan tracking verankeren…
+6e0b9698	De sticker aan het gezicht of aan een tracking verankeren
+083a45e8	Sleep de punten om de tijd en de snelheid te wijzigen. Dubbelklik op een lege plek om een punt te maken en op een punt om het te verwijderen. Pijltjestoetsen verplaatsen het punt, Tab wisselt van punt.
+2f467460	Gedachtewolk
+0571226d	Mond
+238020dc	Rechterwang
+034826ea	Linkerwang
+67e42ddc	Midden van de ogen
+11a1b6b5	Vlam
+d7555b8c	Zet het element op een spoor boven de video met het gezicht.
+bc506eed	Kleine kroon
+3a9f58e5	Eigen tekeningen, in vector. Klik op een sticker om die bij de cursor in te voegen; veranker hem daarna aan het gezicht of aan een tracking.
+9b29b733	Ongeldige verschuiving.
+66d9f4b7	Editor voor de snelheidscurve
+31630cbd	Kies de video met het gezicht en gebruik Verankeren.
+4093cb34	Status van de gezichtstracking
+43405351	Er ontbreken gezichtspunten.
+6e84a651	Laat dit element (tekst, afbeelding, vorm of sticker) een punt van het gezicht volgen in een video op een spoor eronder. Het gezicht wordt één keer gemeten, met het model voor gezichtspunten (Face Mesh), alles op deze computer: er wordt niets naar de cloud gestuurd.
+69f6f044	Installeer het model voor gezichtspunten (knop hieronder) om het gezicht van de video te meten.
+0d7a11cb	Langzaam in het midden
+0d84ce0d	De gezichtsanalyse wissen
+6e98327f	Analyse wissen
+6a2eaaca	Lippen
+87149e57	Traan
+23292350	Gezicht meten…
+36802643	Model voor gezichtspunten niet geïnstalleerd
+30df68a9	In deze video is geen gezicht gevonden. Controleer of het gezicht van voren en goed belicht te zien is, of kies een andere video.
+2eaba15d	Wolk
+3e86868d	De sticker kon niet worden geïmporteerd: 
+2a6a1d60	De sticker kon niet worden geïmporteerd: {0}
+864b8ace	Het bestand van de clip is niet gevonden.
+1fb94ea6	De clip met het gezicht is niet gevonden.
+bed9e186	Het model voor gezichtspunten is niet geïnstalleerd.
+811c2a1c	Het gezicht moet in een videoclip of afbeelding staan.
+4dbb6d82	De video met het gezicht staat niet meer op de tijdlijn.
+6e065eda	Rechteroog
+84353703	Linkeroog
+1702298b	Uitroepteken
+48f99516	Gezichtspunt
+5e4d5903	Geselecteerd punt van de snelheidscurve
+b1eb5487	Punt {0} van {1}: {2} % van de clip, {3}×
+a978a4ab	Puls
+3ca7bf22	Kin
+0097ad23	De gezichtsanalyse opnieuw uitvoeren
+3e0b9bad	Opnieuw analyseren
+4f8128c4	Gezicht nog niet geanalyseerd. Gebruik Opnieuw analyseren.
+fb629305	Gezicht gevonden
+cbe4504c	Gezicht gevonden in {0} van {1} geanalyseerde beelden.
+d8aa4f92	Geen gezicht in dit beeld
+b153549e	Maakt het element los en wist de meting van het gezicht van de video
+ca6ea061	Van het gezicht losmaken
+dbf9cbbe	Stickers
+49723161	De snelheidscurve afvlakken
+7c703ae7	Afvlakking
+59b7d680	Alleen tekst, afbeelding, vorm of sticker kan aan het gezicht worden verankerd.
+c5a7f22c	Voorhoofd
+0ca609fd	Time Warp: de curve afvlakken
+8ebc0005	Vervangt de lineaire snelheidsverandering door een zachte overgang (S-vorm) tussen de punten van de curve. De duur van de clip en het gebruikte gedeelte veranderen niet.
+c148dee2	Een clip kan niet aan zijn eigen gezicht worden verankerd.
+6738fad5	Video met het gezicht
+35243110	Hartvormige bril

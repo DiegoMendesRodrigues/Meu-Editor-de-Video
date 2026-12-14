@@ -1,10 +1,23 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
 using System.Collections.Immutable;
+using MeuEditorDeVideo.Domain.Time;
 
 namespace MeuEditorDeVideo.Domain.Model;
 
 /// <summary>Ponto da curva de velocidade: posição em fração da duração do clipe (0…1) e multiplicador relativo (&gt; 0).</summary>
 public sealed record SpeedPoint(double Position, double Speed);
+
+/// <summary>
+/// Pedaço de um clipe com curva de velocidade que veio de uma divisão ou de um corte: a curva continua sendo a do clipe
+/// original, e o pedaço guarda onde ele está dentro dela. O mapa de tempo é o mesmo de antes do corte, tick a tick:
+/// <c>origem(u) = BaseIn + arredonda(BaseSpan × Progresso(u / BaseDuration))</c>, com <c>u = Offset + (t − Start)</c>.
+/// Tudo em <see cref="MediaTime"/>; só a fração <c>u / BaseDuration</c> é <c>double</c>, calculada igual à do clipe inteiro.
+/// </summary>
+/// <param name="BaseIn">Início da origem do clipe antes do corte.</param>
+/// <param name="BaseSpan">Trecho de origem que a curva inteira consome (clipe original).</param>
+/// <param name="BaseDuration">Duração na linha do tempo da curva inteira (o clipe original).</param>
+/// <param name="Offset">Onde o início deste pedaço fica dentro da curva inteira (pode ser negativo ou passar do fim ao estender).</param>
+public sealed record SpeedRampSlice(MediaTime BaseIn, MediaTime BaseSpan, MediaTime BaseDuration, MediaTime Offset);
 
 /// <summary>
 /// Curvas de velocidade (speed ramping e Time Warp). Entre os pontos a velocidade varia linearmente ou, no modo suave
@@ -84,6 +97,34 @@ public static class SpeedRamps
         if (points.Count < 2) return Math.Clamp(f, 0, 1);
         var total = Integral(points, 1, smooth);
         return total <= 0 ? Math.Clamp(f, 0, 1) : Math.Clamp(Integral(points, f, smooth) / total, 0, 1);
+    }
+
+    /// <summary>
+    /// Como <see cref="Progress"/>, mas sem limitar <paramref name="f"/> a 0…1 (pedaços de clipe estendidos além das pontas):
+    /// fora da curva a velocidade fica constante, igual à do primeiro ou do último ponto.
+    /// </summary>
+    public static double ProgressUnbounded(IReadOnlyList<SpeedPoint> points, double f, bool smooth = false)
+    {
+        if (points.Count < 2) return f;
+        var total = Integral(points, 1, smooth);
+        if (total <= 0) return f;
+        if (f < 0) return f * Raw(points, 0, smooth) / total;
+        if (f > 1) return 1 + (f - 1) * Raw(points, 1, smooth) / total;
+        return Math.Clamp(Integral(points, f, smooth) / total, 0, 1);
+    }
+
+    /// <summary>
+    /// Pontos da janela [<paramref name="g0"/>, <paramref name="g1"/>] da curva, em coordenadas da própria janela (0…1):
+    /// os pontos de dentro, mais as bordas com a velocidade da curva ali. Mostra e edita um pedaço de clipe cortado.
+    /// </summary>
+    public static ImmutableList<SpeedPoint> Crop(IReadOnlyList<SpeedPoint> points, bool smooth, double g0, double g1)
+    {
+        var width = g1 - g0;
+        if (width <= 0) return [new(0, Raw(points, g0, smooth)), new(1, Raw(points, g0, smooth))];
+        var result = new List<SpeedPoint> { new(0, Raw(points, g0, smooth)) };
+        result.AddRange(points.Where(p => p.Position > g0 && p.Position < g1).Select(p => new SpeedPoint((p.Position - g0) / width, p.Speed)));
+        result.Add(new(1, Raw(points, g1, smooth)));
+        return [.. result];
     }
 
     /// <summary>Velocidade relativa à do clipe na fração <paramref name="f"/> (1 = velocidade base).</summary>

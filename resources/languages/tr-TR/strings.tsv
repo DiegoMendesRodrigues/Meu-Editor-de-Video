@@ -4700,3 +4700,73 @@ ffc218a5	Yüz noktaları modelini yükle ({0})
 68d60ac0	{0} animasyonunu kaldır
 fdc1b623	Efekt animasyonunu kaldır
 a26e5570	Efekt keyframe'ini kaldır
+1ed79a2d	Yüz analizi hiçbir kare bulamadı.
+663210a0	Yumuşatma 0 ile 1 arasındadır.
+b4a1b375	Eklenen son çıkartma seçili olarak Kompozisyon sekmesini açar
+a3927300	Sonda hızlanır
+bf4af1aa	Yüzün ölçeğini izle
+55a4a947	Başın eğimini izle
+f2ed2d5b	Öğeyi seçilen noktaya sabitler; videonun yüzü henüz ölçülmediyse ölçer
+d8f60423	Sabitle
+9eef95e9	Yüze sabitle
+f5e8d241	Yüze veya izlemeye sabitle…
+6e0b9698	Çıkartmayı yüze veya bir izlemeye sabitle
+083a45e8	Zamanı ve hızı değiştirmek için noktaları sürükleyin. Nokta eklemek için boş alana, silmek için bir noktaya çift tıklayın. Ok tuşları noktayı taşır, Tab noktalar arasında geçer.
+2f467460	Düşünce balonu
+0571226d	Ağız
+238020dc	Sağ yanak
+034826ea	Sol yanak
+67e42ddc	Gözlerin ortası
+11a1b6b5	Alev
+d7555b8c	Öğeyi, yüzün olduğu videonun üstündeki bir parçaya yerleştirin.
+bc506eed	Küçük taç
+3a9f58e5	Kendi vektör çizimlerimiz. Bir çıkartmaya tıklayarak imlecin olduğu yere ekleyin; sonra yüze veya bir izlemeye sabitleyin.
+9b29b733	Geçersiz kaydırma.
+66d9f4b7	Hız eğrisi düzenleyicisi
+31630cbd	Yüzün olduğu videoyu seçin ve Sabitle'yi kullanın.
+4093cb34	Yüz izleme durumu
+43405351	Yüz noktaları eksik.
+6e84a651	Bu öğenin (metin, görüntü, şekil veya çıkartma) alttaki bir parçadaki videonun yüzündeki bir noktayı izlemesini sağlar. Yüz, yüz noktaları modeliyle (Face Mesh) bir kez ölçülür, hepsi bu bilgisayarda: buluta hiçbir şey gönderilmez.
+69f6f044	Videonun yüzünü ölçmek için yüz noktaları modelini kurun (aşağıdaki düğme).
+0d7a11cb	Ortada yavaş
+0d84ce0d	Yüz analizini temizle
+6e98327f	Analizi temizle
+6a2eaaca	Dudaklar
+87149e57	Gözyaşı
+23292350	Yüz ölçülüyor…
+36802643	Yüz noktaları modeli kurulu değil
+30df68a9	Bu videoda yüz bulunamadı. Yüzün karşıdan ve iyi ışıkta göründüğünden emin olun veya başka bir video seçin.
+2eaba15d	Bulut
+3e86868d	Çıkartma içe aktarılamadı: 
+2a6a1d60	Çıkartma içe aktarılamadı: {0}
+864b8ace	Klip dosyası bulunamadı.
+1fb94ea6	Yüzün olduğu klip bulunamadı.
+bed9e186	Yüz noktaları modeli kurulu değil.
+811c2a1c	Yüz bir video klibinde veya görüntüde olmalıdır.
+4dbb6d82	Yüzün olduğu video artık zaman çizelgesinde değil.
+6e065eda	Sağ göz
+84353703	Sol göz
+1702298b	Ünlem işareti
+48f99516	Yüz noktası
+5e4d5903	Hız eğrisinin seçili noktası
+b1eb5487	{1} noktadan {0}. nokta: klibin %{2}'i, {3}×
+a978a4ab	Nabız
+3ca7bf22	Çene
+0097ad23	Yüz analizini yenile
+3e0b9bad	Analizi yenile
+4f8128c4	Yüz henüz analiz edilmedi. Analizi yenile'yi kullanın.
+fb629305	Yüz bulundu
+cbe4504c	Analiz edilen {1} kareden {0} tanesinde yüz bulundu.
+d8aa4f92	Bu karede yüz yok
+b153549e	Öğeyi bırakır ve videonun yüz ölçümünü siler
+ca6ea061	Yüzden bırak
+dbf9cbbe	Çıkartmalar
+49723161	Hız eğrisini yumuşat
+7c703ae7	Yumuşatma
+59b7d680	Yüze yalnızca metin, görüntü, şekil veya çıkartma sabitlenebilir.
+c5a7f22c	Alın
+0ca609fd	Time Warp: eğriyi yumuşat
+8ebc0005	Doğrusal hız değişimini, eğrinin noktaları arasında yumuşak (S biçimli) bir geçişle değiştirir. Klibin süresi ve kullanılan bölüm değişmez.
+c148dee2	Bir klip kendi yüzüne sabitlenemez.
+6738fad5	Yüzün olduğu video
+35243110	Kalp gözlük

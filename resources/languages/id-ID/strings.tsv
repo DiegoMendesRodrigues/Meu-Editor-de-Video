@@ -4700,3 +4700,73 @@ ffc218a5	Pasang model titik wajah ({0})
 68d60ac0	Hapus animasi {0}
 fdc1b623	Hapus animasi efek
 a26e5570	Hapus keyframe efek
+1ed79a2d	Analisis wajah tidak menemukan frame.
+663210a0	Penghalusan berkisar dari 0 sampai 1.
+b4a1b375	Membuka tab Komposisi dengan stiker yang terakhir disisipkan terpilih
+a3927300	Mempercepat di akhir
+bf4af1aa	Ikuti skala wajah
+55a4a947	Ikuti kemiringan kepala
+f2ed2d5b	Menambatkan elemen ke titik yang dipilih; mengukur wajah pada video jika belum diukur
+d8f60423	Tambatkan
+9eef95e9	Tambatkan ke wajah
+f5e8d241	Tambatkan ke wajah atau pelacakan…
+6e0b9698	Tambatkan stiker ke wajah atau ke pelacakan
+083a45e8	Seret titik untuk mengubah waktu dan kecepatan. Klik dua kali pada area kosong untuk membuat titik dan pada sebuah titik untuk menghapusnya. Tombol panah menggeser titik, Tab berpindah titik.
+2f467460	Balon pikiran
+0571226d	Mulut
+238020dc	Pipi kanan
+034826ea	Pipi kiri
+67e42ddc	Tengah mata
+11a1b6b5	Api
+d7555b8c	Letakkan elemen di trek di atas video yang berisi wajah.
+bc506eed	Mahkota kecil
+3a9f58e5	Gambar buatan sendiri, berbentuk vektor. Klik stiker untuk menyisipkannya di kursor; lalu tambatkan ke wajah atau ke pelacakan.
+9b29b733	Offset tidak valid.
+66d9f4b7	Editor kurva kecepatan
+31630cbd	Pilih video yang berisi wajah dan gunakan Tambatkan.
+4093cb34	Status pelacakan wajah
+43405351	Titik wajah tidak lengkap.
+6e84a651	Membuat elemen ini (teks, gambar, bentuk, atau stiker) mengikuti satu titik wajah pada video di trek di bawahnya. Wajah diukur satu kali, dengan model titik wajah (Face Mesh), semuanya di komputer ini: tidak ada yang dikirim ke cloud.
+69f6f044	Instal model titik wajah (tombol di bawah) untuk mengukur wajah pada video.
+0d7a11cb	Lambat di tengah
+0d84ce0d	Hapus analisis wajah
+6e98327f	Hapus analisis
+6a2eaaca	Bibir
+87149e57	Air mata
+23292350	Mengukur wajah…
+36802643	Model titik wajah belum terpasang
+30df68a9	Tidak ada wajah yang ditemukan pada video ini. Pastikan wajah menghadap depan dan pencahayaan cukup, atau pilih video lain.
+2eaba15d	Awan
+3e86868d	Stiker tidak dapat diimpor: 
+2a6a1d60	Stiker tidak dapat diimpor: {0}
+864b8ace	File klip tidak ditemukan.
+1fb94ea6	Klip yang berisi wajah tidak ditemukan.
+bed9e186	Model titik wajah belum terpasang.
+811c2a1c	Wajah harus berada pada klip video atau gambar.
+4dbb6d82	Video yang berisi wajah tidak lagi ada di linimasa.
+6e065eda	Mata kanan
+84353703	Mata kiri
+1702298b	Tanda seru
+48f99516	Titik wajah
+5e4d5903	Titik kurva kecepatan yang dipilih
+b1eb5487	Titik {0} dari {1}: {2} % dari klip, {3}×
+a978a4ab	Denyut
+3ca7bf22	Dagu
+0097ad23	Ulangi analisis wajah
+3e0b9bad	Ulangi analisis
+4f8128c4	Wajah belum dianalisis. Gunakan Ulangi analisis.
+fb629305	Wajah ditemukan
+cbe4504c	Wajah ditemukan pada {0} dari {1} frame yang dianalisis.
+d8aa4f92	Tidak ada wajah pada frame ini
+b153549e	Melepas elemen dan menghapus pengukuran wajah pada video
+ca6ea061	Lepaskan dari wajah
+dbf9cbbe	Stiker
+49723161	Haluskan kurva kecepatan
+7c703ae7	Penghalusan
+59b7d680	Hanya teks, gambar, bentuk, atau stiker yang dapat ditambatkan ke wajah.
+c5a7f22c	Dahi
+0ca609fd	Time Warp: haluskan kurva
+8ebc0005	Mengganti perubahan kecepatan linear dengan transisi halus (bentuk S) di antara titik-titik kurva. Durasi klip dan bagian yang dipakai tidak berubah.
+c148dee2	Klip tidak dapat ditambatkan ke wajahnya sendiri.
+6738fad5	Video berisi wajah
+35243110	Kacamata hati

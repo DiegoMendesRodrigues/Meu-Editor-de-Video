@@ -4700,3 +4700,73 @@ ffc218a5	I-install ang modelo ng mga punto ng mukha ({0})
 68d60ac0	Alisin ang animation ng {0}
 fdc1b623	Alisin ang animation ng epekto
 a26e5570	Alisin ang keyframe ng epekto
+1ed79a2d	Walang nakitang frame sa pagsusuri ng mukha.
+663210a0	Ang pagpapakinis ay mula 0 hanggang 1.
+b4a1b375	Binubuksan ang tab na Komposisyon na napili ang huling naipasok na sticker
+a3927300	Bumibilis sa dulo
+bf4af1aa	Sundan ang laki ng mukha
+55a4a947	Sundan ang pagkiling ng ulo
+f2ed2d5b	Iniangkla ang elemento sa napiling punto; sinusukat ang mukha ng video kung hindi pa nasusukat
+d8f60423	I-angkla
+9eef95e9	I-angkla sa mukha
+f5e8d241	I-angkla sa mukha o tracking…
+6e0b9698	I-angkla ang sticker sa mukha o sa isang tracking
+083a45e8	I-drag ang mga punto para baguhin ang oras at bilis. I-double click ang walang laman na bahagi para gumawa ng punto at ang isang punto para alisin ito. Ginagalaw ng mga arrow key ang punto, nagpapalit ng punto ang Tab.
+2f467460	Thought bubble
+0571226d	Bibig
+238020dc	Kanang pisngi
+034826ea	Kaliwang pisngi
+67e42ddc	Gitna ng mga mata
+11a1b6b5	Apoy
+d7555b8c	Ilagay ang elemento sa track na nasa itaas ng video na may mukha.
+bc506eed	Maliit na korona
+3a9f58e5	Sariling mga drawing, sa vector. Mag-click sa sticker para ipasok ito sa cursor; pagkatapos ay i-angkla ito sa mukha o sa isang tracking.
+9b29b733	Di-wastong offset.
+66d9f4b7	Editor ng speed curve
+31630cbd	Piliin ang video na may mukha at gamitin ang I-angkla.
+4093cb34	Katayuan ng face tracking
+43405351	Kulang ang mga punto ng mukha.
+6e84a651	Pinasusunod ng elementong ito (teksto, larawan, hugis o sticker) ang isang punto ng mukha sa video ng isang track sa ibaba. Isang beses lang sinusukat ang mukha, gamit ang modelo ng mga punto ng mukha (Face Mesh), lahat sa computer na ito: walang ipinapadala sa cloud.
+69f6f044	I-install ang modelo ng mga punto ng mukha (button sa ibaba) para masukat ang mukha ng video.
+0d7a11cb	Mabagal sa gitna
+0d84ce0d	I-clear ang pagsusuri ng mukha
+6e98327f	I-clear ang pagsusuri
+6a2eaaca	Labi
+87149e57	Luha
+23292350	Sinusukat ang mukha…
+36802643	Hindi naka-install ang modelo ng mga punto ng mukha
+30df68a9	Walang nakitang mukha sa video na ito. Tiyaking nakaharap ang mukha at maliwanag ang ilaw, o pumili ng ibang video.
+2eaba15d	Ulap
+3e86868d	Hindi ma-import ang sticker: 
+2a6a1d60	Hindi ma-import ang sticker: {0}
+864b8ace	Hindi nahanap ang file ng clip.
+1fb94ea6	Hindi nahanap ang clip na may mukha.
+bed9e186	Hindi naka-install ang modelo ng mga punto ng mukha.
+811c2a1c	Ang mukha ay dapat nasa isang video clip o larawan.
+4dbb6d82	Wala na sa timeline ang video na may mukha.
+6e065eda	Kanang mata
+84353703	Kaliwang mata
+1702298b	Tandang padamdam
+48f99516	Punto ng mukha
+5e4d5903	Napiling punto ng speed curve
+b1eb5487	Punto {0} ng {1}: {2} % ng clip, {3}×
+a978a4ab	Pulso
+3ca7bf22	Baba
+0097ad23	Ulitin ang pagsusuri ng mukha
+3e0b9bad	Ulitin ang pagsusuri
+4f8128c4	Hindi pa nasusuri ang mukha. Gamitin ang Ulitin ang pagsusuri.
+fb629305	May nakitang mukha
+cbe4504c	May nakitang mukha sa {0} sa {1} na na-analyze na frame.
+d8aa4f92	Walang mukha sa frame na ito
+b153549e	Binibitawan ang elemento at binubura ang sukat ng mukha ng video
+ca6ea061	Bitawan sa mukha
+dbf9cbbe	Mga sticker
+49723161	Pakinisin ang speed curve
+7c703ae7	Pagpapakinis
+59b7d680	Teksto, larawan, hugis o sticker lang ang maaaring i-angkla sa mukha.
+c5a7f22c	Noo
+0ca609fd	Time Warp: pakinisin ang curve
+8ebc0005	Pinapalitan ang linear na pagbabago ng bilis ng malambot na transition (hugis-S) sa pagitan ng mga punto ng curve. Hindi nagbabago ang haba ng clip at ang bahaging ginagamit.
+c148dee2	Hindi maaaring i-angkla ang isang clip sa sarili nitong mukha.
+6738fad5	Video na may mukha
+35243110	Salamin na puso

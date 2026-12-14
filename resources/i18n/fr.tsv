@@ -4380,3 +4380,73 @@ ffc218a5	Installer le modèle de points du visage ({0})
 68d60ac0	Supprimer l'animation de {0}
 fdc1b623	Supprimer l'animation d'effet
 a26e5570	Supprimer l'image clé d'effet
+1ed79a2d	L'analyse du visage n'a trouvé aucune image.
+663210a0	Le lissage va de 0 à 1.
+b4a1b375	Ouvre l'onglet Composition avec le dernier sticker inséré sélectionné
+a3927300	Accélère à la fin
+bf4af1aa	Suivre l'échelle du visage
+55a4a947	Suivre l'inclinaison de la tête
+f2ed2d5b	Ancre l'élément au point choisi ; mesure le visage de la vidéo s'il n'a pas encore été mesuré
+d8f60423	Ancrer
+9eef95e9	Ancrer au visage
+f5e8d241	Ancrer au visage ou au suivi…
+6e0b9698	Ancrer le sticker au visage ou à un suivi
+083a45e8	Faites glisser les points pour changer le temps et la vitesse. Double-cliquez dans le vide pour créer un point et sur un point pour le supprimer. Les flèches déplacent le point, Tab change de point.
+2f467460	Bulle de pensée
+0571226d	Bouche
+238020dc	Joue droite
+034826ea	Joue gauche
+67e42ddc	Centre des yeux
+11a1b6b5	Flamme
+d7555b8c	Placez l'élément sur une piste au-dessus de la vidéo avec le visage.
+bc506eed	Petite couronne
+3a9f58e5	Dessins originaux, en vecteur. Cliquez sur un sticker pour l'insérer au curseur ; ancrez-le ensuite au visage ou à un suivi.
+9b29b733	Décalage non valide.
+66d9f4b7	Éditeur de la courbe de vitesse
+31630cbd	Choisissez la vidéo avec le visage et utilisez Ancrer.
+4093cb34	État du suivi du visage
+43405351	Il manque des points du visage.
+6e84a651	Fait suivre à cet élément (texte, image, forme ou autocollant) un point du visage d'une vidéo d'une piste en dessous. Le visage est mesuré une seule fois, avec le modèle de points du visage (Face Mesh), entièrement sur cet ordinateur : rien n'est envoyé vers le cloud.
+69f6f044	Installez le modèle de points du visage (bouton ci-dessous) pour mesurer le visage de la vidéo.
+0d7a11cb	Lente au milieu
+0d84ce0d	Effacer l'analyse du visage
+6e98327f	Effacer l'analyse
+6a2eaaca	Lèvres
+87149e57	Larme
+23292350	Mesure du visage…
+36802643	Modèle de points du visage non installé
+30df68a9	Aucun visage n'a été trouvé dans cette vidéo. Vérifiez que le visage apparaît de face et bien éclairé, ou choisissez une autre vidéo.
+2eaba15d	Nuage
+3e86868d	Impossible d'importer le sticker : 
+2a6a1d60	Impossible d'importer le sticker : {0}
+864b8ace	Le fichier du clip est introuvable.
+1fb94ea6	Le clip avec le visage est introuvable.
+bed9e186	Le modèle de points du visage n'est pas installé.
+811c2a1c	Le visage doit se trouver dans un clip vidéo ou image.
+4dbb6d82	La vidéo avec le visage n'est plus dans la timeline.
+6e065eda	Œil droit
+84353703	Œil gauche
+1702298b	Point d'exclamation
+48f99516	Point du visage
+5e4d5903	Point sélectionné de la courbe de vitesse
+b1eb5487	Point {0} sur {1} : {2} % du clip, {3}×
+a978a4ab	Pulsation
+3ca7bf22	Menton
+0097ad23	Refaire l'analyse du visage
+3e0b9bad	Refaire l'analyse
+4f8128c4	Visage pas encore analysé. Utilisez Refaire l'analyse.
+fb629305	Visage trouvé
+cbe4504c	Visage trouvé dans {0} images analysées sur {1}.
+d8aa4f92	Aucun visage dans cette image
+b153549e	Détache l'élément et efface la mesure du visage de la vidéo
+ca6ea061	Détacher du visage
+dbf9cbbe	Stickers
+49723161	Lisser la courbe de vitesse
+7c703ae7	Lissage
+59b7d680	Seuls un texte, une image, une forme ou un autocollant peuvent être ancrés au visage.
+c5a7f22c	Front
+0ca609fd	Time Warp : lisser la courbe
+8ebc0005	Remplace le changement linéaire de vitesse par une transition douce (en S) entre les points de la courbe. La durée du clip et l'extrait utilisé ne changent pas.
+c148dee2	Un clip ne peut pas être ancré à son propre visage.
+6738fad5	Vidéo avec le visage
+35243110	Lunettes cœur

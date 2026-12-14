@@ -4379,3 +4379,73 @@ ffc218a5	Install the face landmark model ({0})
 68d60ac0	Remove the animation of {0}
 fdc1b623	Remove effect animation
 a26e5570	Remove effect keyframe
+1ed79a2d	Face analysis found no frames.
+663210a0	Smoothing ranges from 0 to 1.
+b4a1b375	Opens the Composition tab with the last inserted sticker selected
+a3927300	Speeds up at the end
+bf4af1aa	Follow the face scale
+55a4a947	Follow the head tilt
+f2ed2d5b	Anchors the element to the chosen point; measures the video's face if it has not been measured yet
+d8f60423	Anchor
+9eef95e9	Anchor to face
+f5e8d241	Anchor to face or tracking…
+6e0b9698	Anchor the sticker to the face or to a tracking
+083a45e8	Drag the points to change time and speed. Double-click an empty spot to create a point and double-click a point to remove it. Arrow keys move the point, Tab switches points.
+2f467460	Thought bubble
+0571226d	Mouth
+238020dc	Right cheek
+034826ea	Left cheek
+67e42ddc	Center of the eyes
+11a1b6b5	Flame
+d7555b8c	Place the element on a track above the video with the face.
+bc506eed	Small crown
+3a9f58e5	Original vector drawings. Click a sticker to insert it at the cursor; then anchor it to the face or to a tracking.
+9b29b733	Invalid offset.
+66d9f4b7	Speed curve editor
+31630cbd	Choose the video with the face and use Anchor.
+4093cb34	Face tracking status
+43405351	Face points are missing.
+6e84a651	Makes this element (text, image, shape or sticker) follow a face point of a video on a track below. The face is measured once, with the face landmark model (Face Mesh), entirely on this computer: nothing is sent to the cloud.
+69f6f044	Install the face landmark model (button below) to measure the video's face.
+0d7a11cb	Slow in the middle
+0d84ce0d	Clear the face analysis
+6e98327f	Clear analysis
+6a2eaaca	Lips
+87149e57	Tear
+23292350	Measuring the face…
+36802643	Face landmark model not installed
+30df68a9	No face was found in this video. Check that the face appears frontal and well lit, or choose another video.
+2eaba15d	Cloud
+3e86868d	Could not import the sticker: 
+2a6a1d60	Could not import the sticker: {0}
+864b8ace	The clip file was not found.
+1fb94ea6	The clip with the face was not found.
+bed9e186	The face landmark model is not installed.
+811c2a1c	The face must be in a video or image clip.
+4dbb6d82	The video with the face is no longer on the timeline.
+6e065eda	Right eye
+84353703	Left eye
+1702298b	Exclamation mark
+48f99516	Face point
+5e4d5903	Selected speed curve point
+b1eb5487	Point {0} of {1}: {2} % of the clip, {3}×
+a978a4ab	Pulse
+3ca7bf22	Chin
+0097ad23	Redo the face analysis
+3e0b9bad	Redo analysis
+4f8128c4	Face not analyzed yet. Use Redo analysis.
+fb629305	Face found
+cbe4504c	Face found in {0} of {1} analyzed frames.
+d8aa4f92	No face in this frame
+b153549e	Releases the element and erases the video's face measurement
+ca6ea061	Release from face
+dbf9cbbe	Stickers
+49723161	Smooth the speed curve
+7c703ae7	Smoothing
+59b7d680	Only text, image, shape or sticker can be anchored to the face.
+c5a7f22c	Forehead
+0ca609fd	Time Warp: smooth the curve
+8ebc0005	Replaces the linear speed change with a smooth (S-shaped) transition between the curve points. The clip duration and the portion used do not change.
+c148dee2	A clip cannot be anchored to its own face.
+6738fad5	Video with the face
+35243110	Heart glasses

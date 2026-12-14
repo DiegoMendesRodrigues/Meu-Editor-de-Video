@@ -84,7 +84,7 @@ public sealed class FeatureGroupsTests
     }
 
     [Fact]
-    public void Speed_ramp_command_applies_to_linked_clips_and_mutes_the_audio()
+    public void Speed_ramp_command_applies_to_linked_clips_and_keeps_the_audio()
     {
         var asset = Asset(MediaKind.Video, 20, audio: true);
         var link = Guid.NewGuid();
@@ -93,20 +93,10 @@ public sealed class FeatureGroupsTests
         var p = Place(Place(NewProject(asset), Video1, v), Audio1, a);
         p = new SetSpeedRampCommand(p.MainSequence.Id, v.Id, SpeedRamps.Presets[0].Points, "Montagem").Apply(p);
         Assert.All(p.MainSequence.Tracks.SelectMany(t => t.Clips), c => Assert.Equal(6, c.SpeedRamp.Count));
-        Assert.Empty(TimelineEvaluator.AudioIn(p, p.MainSequence, S(0), S(5)));
+        Assert.NotEmpty(TimelineEvaluator.AudioIn(p, p.MainSequence, S(0), S(5)));
 
         p = new SetSpeedRampCommand(p.MainSequence.Id, v.Id, []).Apply(p);
         Assert.All(p.MainSequence.Tracks.SelectMany(t => t.Clips), c => Assert.Empty(c.SpeedRamp));
-    }
-
-    [Fact]
-    public void Splitting_a_ramped_clip_returns_to_constant_speed()
-    {
-        var clip = NewClip(Asset(MediaKind.Video, 20), 0, 10) with { SpeedRamp = SpeedRamps.Presets[0].Points };
-        var (left, right) = TimelineOps.Split(clip, S(4), Guid.NewGuid(), null)!.Value;
-        Assert.Empty(left.SpeedRamp);
-        Assert.Empty(right.SpeedRamp);
-        Assert.Equal(S(4), right.SourceIn);
     }
 
     // ---------------------------------------------------------------- desfoque de movimento

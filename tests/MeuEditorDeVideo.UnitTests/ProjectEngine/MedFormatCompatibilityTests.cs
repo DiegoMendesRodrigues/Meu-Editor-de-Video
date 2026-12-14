@@ -176,9 +176,21 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.8.med"));
 
         Assert.Equal("1.8", loaded.FormatVersionOnDisk);
+        Assert.True(loaded.WasMigrated); // 1.8 → 1.9 (pedaço de curva de velocidade)
+        AssertReference(loaded.Project);
+        var clip = Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips);
+        Assert.Null(clip.FaceLink);
+        Assert.Null(clip.SpeedRampSlice);
+    }
+
+    [Fact]
+    public async Task Arquivo_gravado_pela_versao_1_9_abre_com_os_mesmos_dados()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.9.med"));
+
+        Assert.Equal("1.9", loaded.FormatVersionOnDisk);
         Assert.False(loaded.WasMigrated);
         AssertReference(loaded.Project);
-        Assert.Null(Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips).FaceLink);
     }
 
     [Fact]
@@ -211,6 +223,29 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var back = Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips);
         Assert.Equal(link, back.FaceLink);
         Assert.Equal(track.Samples[0].Points, back.FaceTrack!.Samples[0].Points);
+    }
+
+    [Fact]
+    public async Task Pedaco_de_curva_de_velocidade_sobrevive_a_gravar_e_abrir()
+    {
+        var reference = BuildReferenceProject();
+        var clip = reference.MainSequence.Tracks[0].Clips[0] with
+        {
+            SpeedRamp = [new SpeedPoint(0, 0.5), new SpeedPoint(0.4, 3), new SpeedPoint(1, 1)],
+            SpeedRampSmooth = true,
+            SpeedRampSlice = new SpeedRampSlice(MediaTime.FromSeconds(1), MediaTime.FromSeconds(1), MediaTime.FromSeconds(4), MediaTime.FromSeconds(1) + new MediaTime(7)),
+        };
+        var project = reference.WithSequence(reference.MainSequence with
+        {
+            Tracks = reference.MainSequence.Tracks.SetItem(0, reference.MainSequence.Tracks[0] with { Clips = [clip] }),
+        });
+        Directory.CreateDirectory(_root);
+        var path = Path.Combine(_root, "warp.med");
+        var store = NewStore();
+        await store.SaveAsync(new SaveRequest(project, path, IncludeMedia: false, new Dictionary<Guid, string>()));
+        var loaded = (await store.LoadAsync(path)).Project.MainSequence.Tracks[0].Clips[0];
+        Assert.Equal(clip.SpeedRampSlice, loaded.SpeedRampSlice);
+        Assert.Equal(clip.SpeedRamp, loaded.SpeedRamp);
     }
 
     [Fact]

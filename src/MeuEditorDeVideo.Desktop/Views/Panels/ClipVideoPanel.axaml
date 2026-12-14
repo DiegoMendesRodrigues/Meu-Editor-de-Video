@@ -4,6 +4,7 @@
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ins="using:MeuEditorDeVideo.Presentation.ViewModels.Inspector"
+             xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
              x:DataType="ins:ClipInspectorViewModel">
     <!-- Aba "Vídeo" do painel C: transformação, keyframes, recorte, mistura, velocidade, congelar/repetir, transição (F6). -->
     <Grid>
@@ -114,10 +115,12 @@
                 <CheckBox Content="Time Warp: suavizar a curva" IsChecked="{Binding SpeedRampSmooth}" IsVisible="{Binding HasSpeedRamp}" Margin="0,0,0,4"
                           AutomationProperties.Name="Suavizar a curva de velocidade"
                           ToolTip.Tip="Troca a mudança linear de velocidade por uma transição suave (em S) entre os pontos da curva. A duração do clipe e o trecho usado não mudam." />
-                <Border IsVisible="{Binding HasSpeedRamp}" Width="200" Height="44" HorizontalAlignment="Left" Margin="92,0,0,8"
-                        BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" AutomationProperties.Name="Desenho da curva de velocidade">
-                    <Path Data="{Binding SpeedRampPath}" Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" />
-                </Border>
+                <ctl:SpeedRampEditor Points="{Binding SpeedRampPoints}" Smooth="{Binding SpeedRampSmooth}" SelectedIndex="{Binding SelectedSpeedPoint}"
+                                     EditCommand="{Binding EditSpeedRampCommand}" Height="110" Margin="0,0,0,2"
+                                     AutomationProperties.Name="Editor da curva de velocidade"
+                                     ToolTip.Tip="Arraste os pontos para mudar o tempo e a velocidade. Clique duas vezes no vazio para criar um ponto e em um ponto para removê-lo. Setas movem o ponto, Tab troca de ponto." />
+                <TextBlock Text="{Binding SpeedPointReadout}" Classes="ins-label" Margin="0,0,0,8" TextWrapping="Wrap"
+                           AutomationProperties.Name="Ponto selecionado da curva de velocidade" />
                 <Grid ColumnDefinitions="92,*,40" Margin="0,0,0,8">
                     <TextBlock Text="{StaticResource Editor.Clipe.DesfoqueMovimento}" Classes="ins-label" TextWrapping="Wrap" />
                     <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding MotionBlur}" VerticalAlignment="Center"

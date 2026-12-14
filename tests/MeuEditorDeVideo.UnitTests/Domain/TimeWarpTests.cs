@@ -161,14 +161,6 @@ public sealed class TimeWarpTests
     }
 
     [Fact]
-    public void Splitting_a_warped_clip_returns_to_constant_speed_and_clears_the_smooth_flag()
-    {
-        var clip = NewClip(Asset()) with { SpeedRamp = Preset("Pulso"), SpeedRampSmooth = true };
-        var (left, right) = TimelineOps.Split(clip, S(4), Guid.NewGuid(), null)!.Value;
-        Assert.All(new[] { left, right }, c => { Assert.Empty(c.SpeedRamp); Assert.False(c.SpeedRampSmooth); });
-    }
-
-    [Fact]
     public void Reversed_audio_blocks_keep_length_and_invert_frames()
     {
         var block = new float[] { 1, 10, 2, 20, 3, 30, 4, 40 };

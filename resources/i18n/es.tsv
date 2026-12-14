@@ -4158,3 +4158,73 @@ ffc218a5	Instalar el modelo de puntos del rostro ({0})
 68d60ac0	Eliminar la animación de {0}
 fdc1b623	Eliminar animación de efecto
 a26e5570	Eliminar fotograma clave de efecto
+1ed79a2d	El análisis del rostro no encontró fotogramas.
+663210a0	La suavización va de 0 a 1.
+b4a1b375	Abre la pestaña Composición con el último sticker insertado seleccionado
+a3927300	Acelera al final
+bf4af1aa	Seguir la escala del rostro
+55a4a947	Seguir la inclinación de la cabeza
+f2ed2d5b	Ancla el elemento al punto elegido; mide el rostro del vídeo si aún no se ha medido
+d8f60423	Anclar
+9eef95e9	Anclar al rostro
+f5e8d241	Anclar al rostro o seguimiento…
+6e0b9698	Anclar el sticker al rostro o a un seguimiento
+083a45e8	Arrastre los puntos para cambiar el tiempo y la velocidad. Haga doble clic en un espacio vacío para crear un punto y en un punto para quitarlo. Las flechas mueven el punto, Tab cambia de punto.
+2f467460	Globo de pensamiento
+0571226d	Boca
+238020dc	Mejilla derecha
+034826ea	Mejilla izquierda
+67e42ddc	Centro de los ojos
+11a1b6b5	Llama
+d7555b8c	Ponga el elemento en una pista por encima del vídeo con el rostro.
+bc506eed	Corona pequeña
+3a9f58e5	Dibujos propios, en vectores. Haga clic en un sticker para insertarlo en el cursor; después ánclelo al rostro o a un seguimiento.
+9b29b733	Desplazamiento no válido.
+66d9f4b7	Editor de la curva de velocidad
+31630cbd	Elija el vídeo con el rostro y use Anclar.
+4093cb34	Estado del seguimiento del rostro
+43405351	Faltan puntos del rostro.
+6e84a651	Hace que este elemento (texto, imagen, forma o sticker) siga un punto del rostro de un vídeo de una pista inferior. El rostro se mide una vez, con el modelo de puntos del rostro (Face Mesh), todo en este equipo: no se envía nada a la nube.
+69f6f044	Instale el modelo de puntos del rostro (botón de abajo) para medir el rostro del vídeo.
+0d7a11cb	Lenta en el medio
+0d84ce0d	Borrar el análisis del rostro
+6e98327f	Borrar análisis
+6a2eaaca	Labios
+87149e57	Lágrima
+23292350	Midiendo el rostro…
+36802643	Modelo de puntos del rostro no instalado
+30df68a9	No se encontró ningún rostro en este vídeo. Compruebe que el rostro aparece de frente y con buena luz, o elija otro vídeo.
+2eaba15d	Nube
+3e86868d	No se pudo importar el sticker: 
+2a6a1d60	No se pudo importar el sticker: {0}
+864b8ace	No se encontró el archivo del clip.
+1fb94ea6	No se encontró el clip con el rostro.
+bed9e186	El modelo de puntos del rostro no está instalado.
+811c2a1c	El rostro debe estar en un clip de vídeo o imagen.
+4dbb6d82	El vídeo con el rostro ya no está en la línea de tiempo.
+6e065eda	Ojo derecho
+84353703	Ojo izquierdo
+1702298b	Signo de exclamación
+48f99516	Punto del rostro
+5e4d5903	Punto seleccionado de la curva de velocidad
+b1eb5487	Punto {0} de {1}: {2} % del clip, {3}×
+a978a4ab	Pulso
+3ca7bf22	Barbilla
+0097ad23	Rehacer el análisis del rostro
+3e0b9bad	Rehacer análisis
+4f8128c4	Rostro aún no analizado. Use Rehacer análisis.
+fb629305	Rostro encontrado
+cbe4504c	Rostro encontrado en {0} de {1} fotogramas analizados.
+d8aa4f92	Sin rostro en este fotograma
+b153549e	Suelta el elemento y borra la medición del rostro del vídeo
+ca6ea061	Soltar del rostro
+dbf9cbbe	Stickers
+49723161	Suavizar la curva de velocidad
+7c703ae7	Suavización
+59b7d680	Solo texto, imagen, forma o sticker se pueden anclar al rostro.
+c5a7f22c	Frente
+0ca609fd	Time Warp: suavizar la curva
+8ebc0005	Cambia el cambio lineal de velocidad por una transición suave (en S) entre los puntos de la curva. La duración del clip y el tramo usado no cambian.
+c148dee2	Un clip no se puede anclar a su propio rostro.
+6738fad5	Vídeo con el rostro
+35243110	Gafas de corazón

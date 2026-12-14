@@ -2798,3 +2798,73 @@ ffc218a5	Instalar o modelo de pontos do rosto ({0})
 68d60ac0	Remover a animação de {0}
 fdc1b623	Remover animação de efeito
 a26e5570	Remover keyframe de efeito
+1ed79a2d	A análise do rosto não encontrou fotogramas.
+663210a0	A suavização vai de 0 a 1.
+b4a1b375	Abre o separador Composição com o último autocolante inserido selecionado
+a3927300	Acelera no fim
+bf4af1aa	Acompanhar a escala do rosto
+55a4a947	Acompanhar a inclinação da cabeça
+f2ed2d5b	Ancora o elemento ao ponto escolhido; mede o rosto do vídeo se ainda não foi medido
+d8f60423	Ancorar
+9eef95e9	Ancorar ao rosto
+f5e8d241	Ancorar ao rosto ou seguimento…
+6e0b9698	Ancorar o autocolante ao rosto ou a um seguimento
+083a45e8	Arraste os pontos para mudar o tempo e a velocidade. Clique duas vezes no vazio para criar um ponto e num ponto para o remover. As setas movem o ponto, Tab muda de ponto.
+2f467460	Balão de pensamento
+0571226d	Boca
+238020dc	Bochecha direita
+034826ea	Bochecha esquerda
+67e42ddc	Centro dos olhos
+11a1b6b5	Chama
+d7555b8c	Coloque o elemento numa faixa acima do vídeo com o rosto.
+bc506eed	Coroa pequena
+3a9f58e5	Desenhos próprios, em vetor. Clique num autocolante para o inserir no cursor; depois ancore-o ao rosto ou a um seguimento.
+9b29b733	Deslocamento inválido.
+66d9f4b7	Editor da curva de velocidade
+31630cbd	Escolha o vídeo com o rosto e use Ancorar.
+4093cb34	Estado do seguimento do rosto
+43405351	Faltam pontos do rosto.
+6e84a651	Faz este elemento (texto, imagem, forma ou figurinha) acompanhar um ponto do rosto de um vídeo de uma faixa abaixo. O rosto é medido uma vez, com o modelo de pontos do rosto (Face Mesh), tudo neste computador: nada é enviado para a nuvem.
+69f6f044	Instale o modelo de pontos do rosto (botão abaixo) para medir o rosto do vídeo.
+0d7a11cb	Lenta no meio
+0d84ce0d	Limpar a análise do rosto
+6e98327f	Limpar análise
+6a2eaaca	Lábios
+87149e57	Lágrima
+23292350	A medir o rosto…
+36802643	Modelo de pontos do rosto não instalado
+30df68a9	Não foi encontrado nenhum rosto neste vídeo. Confirme se o rosto aparece de frente e com boa luz, ou escolha outro vídeo.
+2eaba15d	Nuvem
+3e86868d	Não foi possível importar o autocolante: 
+2a6a1d60	Não foi possível importar o autocolante: {0}
+864b8ace	O ficheiro do clipe não foi encontrado.
+1fb94ea6	O clipe com o rosto não foi encontrado.
+bed9e186	O modelo de pontos do rosto não está instalado.
+811c2a1c	O rosto tem de estar num clipe de vídeo ou imagem.
+4dbb6d82	O vídeo com o rosto já não está na linha temporal.
+6e065eda	Olho direito
+84353703	Olho esquerdo
+1702298b	Ponto de exclamação
+48f99516	Ponto do rosto
+5e4d5903	Ponto selecionado da curva de velocidade
+b1eb5487	Ponto {0} de {1}: {2} % do clipe, {3}×
+a978a4ab	Pulso
+3ca7bf22	Queixo
+0097ad23	Refazer a análise do rosto
+3e0b9bad	Refazer análise
+4f8128c4	Rosto ainda não analisado. Use Refazer análise.
+fb629305	Rosto encontrado
+cbe4504c	Rosto encontrado em {0} de {1} fotogramas analisados.
+d8aa4f92	Sem rosto neste fotograma
+b153549e	Solta o elemento e apaga a medição do rosto do vídeo
+ca6ea061	Soltar do rosto
+dbf9cbbe	Autocolantes
+49723161	Suavizar a curva de velocidade
+7c703ae7	Suavização
+59b7d680	Só texto, imagem, forma ou figurinha podem ser ancorados ao rosto.
+c5a7f22c	Testa
+0ca609fd	Time Warp: suavizar a curva
+8ebc0005	Troca a mudança linear de velocidade por uma transição suave (em S) entre os pontos da curva. A duração do clipe e o trecho usado não mudam.
+c148dee2	Um clipe não pode ser ancorado ao próprio rosto.
+6738fad5	Vídeo com o rosto
+35243110	Óculos de coração

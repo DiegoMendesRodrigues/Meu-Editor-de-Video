@@ -4700,3 +4700,73 @@ ffc218a5	Installér ansigtspunktmodellen ({0})
 68d60ac0	Fjern animationen af {0}
 fdc1b623	Fjern effektanimation
 a26e5570	Fjern effekt-keyframe
+1ed79a2d	Ansigtsanalysen fandt ingen billeder.
+663210a0	Udjævningen går fra 0 til 1.
+b4a1b375	Åbner fanen Sammensætning med den senest indsatte sticker valgt
+a3927300	Speeder op til sidst
+bf4af1aa	Følg ansigtets størrelse
+55a4a947	Følg hovedets hældning
+f2ed2d5b	Forankrer elementet til det valgte punkt; måler videoens ansigt, hvis det ikke er målt endnu
+d8f60423	Forankr
+9eef95e9	Forankr til ansigtet
+f5e8d241	Forankr til ansigt eller sporing…
+6e0b9698	Forankr stickeren til ansigtet eller til en sporing
+083a45e8	Træk punkterne for at ændre tid og hastighed. Dobbeltklik på tomt område for at oprette et punkt, og på et punkt for at fjerne det. Piletasterne flytter punktet, Tab skifter punkt.
+2f467460	Tankeboble
+0571226d	Mund
+238020dc	Højre kind
+034826ea	Venstre kind
+67e42ddc	Midt mellem øjnene
+11a1b6b5	Flamme
+d7555b8c	Placer elementet på et spor over videoen med ansigtet.
+bc506eed	Lille krone
+3a9f58e5	Egne tegninger i vektor. Klik på en sticker for at indsætte den ved markøren; forankr den derefter til ansigtet eller til en sporing.
+9b29b733	Ugyldig forskydning.
+66d9f4b7	Editor til hastighedskurven
+31630cbd	Vælg videoen med ansigtet, og brug Forankr.
+4093cb34	Status for ansigtssporing
+43405351	Der mangler ansigtspunkter.
+6e84a651	Får dette element (tekst, billede, form eller klistermærke) til at følge et punkt i ansigtet i en video på et spor nedenunder. Ansigtet måles én gang med modellen for ansigtspunkter (Face Mesh), alt sammen på denne computer: intet sendes til skyen.
+69f6f044	Installer modellen for ansigtspunkter (knappen nedenfor) for at måle videoens ansigt.
+0d7a11cb	Langsom i midten
+0d84ce0d	Ryd ansigtsanalysen
+6e98327f	Ryd analyse
+6a2eaaca	Læber
+87149e57	Tåre
+23292350	Måler ansigtet…
+36802643	Modellen for ansigtspunkter er ikke installeret
+30df68a9	Der blev ikke fundet noget ansigt i denne video. Kontroller, at ansigtet vender fremad og har godt lys, eller vælg en anden video.
+2eaba15d	Sky
+3e86868d	Stickeren kunne ikke importeres: 
+2a6a1d60	Stickeren kunne ikke importeres: {0}
+864b8ace	Klippets fil blev ikke fundet.
+1fb94ea6	Klippet med ansigtet blev ikke fundet.
+bed9e186	Modellen for ansigtspunkter er ikke installeret.
+811c2a1c	Ansigtet skal være i et videoklip eller et billede.
+4dbb6d82	Videoen med ansigtet er ikke længere på tidslinjen.
+6e065eda	Højre øje
+84353703	Venstre øje
+1702298b	Udråbstegn
+48f99516	Ansigtspunkt
+5e4d5903	Valgt punkt på hastighedskurven
+b1eb5487	Punkt {0} af {1}: {2} % af klippet, {3}×
+a978a4ab	Puls
+3ca7bf22	Hage
+0097ad23	Gentag ansigtsanalysen
+3e0b9bad	Gentag analyse
+4f8128c4	Ansigtet er ikke analyseret endnu. Brug Gentag analyse.
+fb629305	Ansigt fundet
+cbe4504c	Ansigt fundet i {0} af {1} analyserede billeder.
+d8aa4f92	Intet ansigt i dette billede
+b153549e	Frigør elementet og sletter videoens ansigtsmåling
+ca6ea061	Frigør fra ansigtet
+dbf9cbbe	Stickers
+49723161	Udjævn hastighedskurven
+7c703ae7	Udjævning
+59b7d680	Kun tekst, billede, form eller klistermærke kan forankres til ansigtet.
+c5a7f22c	Pande
+0ca609fd	Time Warp: udjævn kurven
+8ebc0005	Erstatter den lineære hastighedsændring med en jævn (S-formet) overgang mellem kurvens punkter. Klippets varighed og den anvendte del ændres ikke.
+c148dee2	Et klip kan ikke forankres til sit eget ansigt.
+6738fad5	Video med ansigtet
+35243110	Hjertebriller

@@ -4393,3 +4393,73 @@ ffc218a5	Modell für Gesichtspunkte installieren ({0})
 68d60ac0	Animation von {0} entfernen
 fdc1b623	Effektanimation entfernen
 a26e5570	Effekt-Keyframe entfernen
+1ed79a2d	Die Gesichtsanalyse hat keine Bilder gefunden.
+663210a0	Die Glättung reicht von 0 bis 1.
+b4a1b375	Öffnet den Tab Komposition mit dem zuletzt eingefügten Sticker ausgewählt
+a3927300	Beschleunigt am Ende
+bf4af1aa	Der Größe des Gesichts folgen
+55a4a947	Der Neigung des Kopfes folgen
+f2ed2d5b	Verankert das Element am gewählten Punkt; misst das Gesicht des Videos, falls noch nicht gemessen
+d8f60423	Verankern
+9eef95e9	Am Gesicht verankern
+f5e8d241	Am Gesicht oder Tracking verankern…
+6e0b9698	Den Sticker am Gesicht oder an einem Tracking verankern
+083a45e8	Ziehen Sie die Punkte, um Zeit und Geschwindigkeit zu ändern. Doppelklicken Sie auf eine leere Stelle, um einen Punkt zu erstellen, und auf einen Punkt, um ihn zu entfernen. Die Pfeiltasten bewegen den Punkt, Tab wechselt den Punkt.
+2f467460	Gedankenblase
+0571226d	Mund
+238020dc	Rechte Wange
+034826ea	Linke Wange
+67e42ddc	Augenmitte
+11a1b6b5	Flamme
+d7555b8c	Legen Sie das Element auf eine Spur über dem Video mit dem Gesicht.
+bc506eed	Kleine Krone
+3a9f58e5	Eigene Zeichnungen als Vektorgrafik. Klicken Sie auf einen Sticker, um ihn am Cursor einzufügen; verankern Sie ihn danach am Gesicht oder an einem Tracking.
+9b29b733	Ungültiger Versatz.
+66d9f4b7	Editor der Geschwindigkeitskurve
+31630cbd	Wählen Sie das Video mit dem Gesicht und verwenden Sie Verankern.
+4093cb34	Status des Gesichts-Trackings
+43405351	Es fehlen Gesichtspunkte.
+6e84a651	Lässt dieses Element (Text, Bild, Form oder Sticker) einem Gesichtspunkt eines Videos auf einer darunterliegenden Spur folgen. Das Gesicht wird einmal mit dem Modell für Gesichtspunkte (Face Mesh) gemessen, komplett auf diesem Computer: Es wird nichts in die Cloud gesendet.
+69f6f044	Installieren Sie das Modell für Gesichtspunkte (Schaltfläche unten), um das Gesicht des Videos zu messen.
+0d7a11cb	Langsam in der Mitte
+0d84ce0d	Gesichtsanalyse löschen
+6e98327f	Analyse löschen
+6a2eaaca	Lippen
+87149e57	Träne
+23292350	Gesicht wird gemessen…
+36802643	Modell für Gesichtspunkte nicht installiert
+30df68a9	In diesem Video wurde kein Gesicht gefunden. Prüfen Sie, ob das Gesicht von vorn und gut beleuchtet zu sehen ist, oder wählen Sie ein anderes Video.
+2eaba15d	Wolke
+3e86868d	Der Sticker konnte nicht importiert werden: 
+2a6a1d60	Der Sticker konnte nicht importiert werden: {0}
+864b8ace	Die Datei des Clips wurde nicht gefunden.
+1fb94ea6	Der Clip mit dem Gesicht wurde nicht gefunden.
+bed9e186	Das Modell für Gesichtspunkte ist nicht installiert.
+811c2a1c	Das Gesicht muss in einem Video- oder Bildclip sein.
+4dbb6d82	Das Video mit dem Gesicht befindet sich nicht mehr in der Timeline.
+6e065eda	Rechtes Auge
+84353703	Linkes Auge
+1702298b	Ausrufezeichen
+48f99516	Gesichtspunkt
+5e4d5903	Ausgewählter Punkt der Geschwindigkeitskurve
+b1eb5487	Punkt {0} von {1}: {2} % des Clips, {3}×
+a978a4ab	Puls
+3ca7bf22	Kinn
+0097ad23	Gesichtsanalyse wiederholen
+3e0b9bad	Analyse wiederholen
+4f8128c4	Gesicht noch nicht analysiert. Verwenden Sie Analyse wiederholen.
+fb629305	Gesicht gefunden
+cbe4504c	Gesicht in {0} von {1} analysierten Bildern gefunden.
+d8aa4f92	Kein Gesicht in diesem Bild
+b153549e	Löst das Element und löscht die Gesichtsmessung des Videos
+ca6ea061	Vom Gesicht lösen
+dbf9cbbe	Stickers
+49723161	Geschwindigkeitskurve glätten
+7c703ae7	Glättung
+59b7d680	Nur Text, Bild, Form oder Sticker können am Gesicht verankert werden.
+c5a7f22c	Stirn
+0ca609fd	Time Warp: Kurve glätten
+8ebc0005	Ersetzt die lineare Geschwindigkeitsänderung durch einen sanften (S-förmigen) Übergang zwischen den Punkten der Kurve. Die Dauer des Clips und der verwendete Abschnitt ändern sich nicht.
+c148dee2	Ein Clip kann nicht an seinem eigenen Gesicht verankert werden.
+6738fad5	Video mit dem Gesicht
+35243110	Herzbrille

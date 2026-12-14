@@ -143,7 +143,7 @@ public sealed class ClipStream(IAudioSampleSource source)
     private readonly AudioEffectChain _chain = new();
     private ISpeedProducer? _producer;
     private long _next = long.MinValue;
-    private (Guid Asset, MediaTime Start, MediaTime SourceIn, Rational Speed, bool Pitch, bool Reverse, MediaTime Duration) _signature;
+    private (Guid Asset, MediaTime Start, MediaTime SourceIn, Rational Speed, bool Pitch, bool Reverse, MediaTime Duration, object? Ramp, bool Smooth, SpeedRampSlice? Slice) _signature;
     private long _reverseEnd;
     private Clip? _clipRef;
     private MediaAsset _asset = null!;
@@ -157,7 +157,9 @@ public sealed class ClipStream(IAudioSampleSource source)
     public void Render(Clip clip, MediaAsset asset, string path, long timelineFrame, Span<float> destination)
     {
         var restart = timelineFrame != _next || _producer is null;
-        var signature = (asset.Id, clip.Start, clip.SourceIn, clip.Speed, clip.PreservePitch, clip.Reverse, clip.Reverse ? clip.Duration : MediaTime.Zero);
+        var ramped = clip.HasSpeedRamp;
+        var signature = (asset.Id, clip.Start, clip.SourceIn, clip.Speed, clip.PreservePitch, clip.Reverse, clip.Reverse || ramped ? clip.Duration : MediaTime.Zero,
+            ramped ? (object)clip.SpeedRamp : null, ramped && clip.SpeedRampSmooth, ramped ? clip.SpeedRampSlice : null);
         if (signature != _signature || path != _path)
         {
             _signature = signature;
@@ -187,6 +189,16 @@ public sealed class ClipStream(IAudioSampleSource source)
         var latency = _chain.LatencyFrames;
         var speed = clip.Speed.Value;
         var startOffset = timelineFrame - preRoll - clipStart; // em quadros da timeline, relativo ao início do clipe
+        if (clip.HasSpeedRamp)
+        {
+            // Curva de velocidade: lê a origem pelo mesmo mapa de tempo do vídeo (Clip.SourceTicksAtOffset), reamostrando.
+            // O tom acompanha a velocidade; "preservar o tom" não se aplica. Ao contrário, o mapa já percorre a origem para trás.
+            var captured = clip;
+            const double TicksPerFrame = MediaTime.TicksPerSecond / (double)AudioFormat.SampleRate;
+            _producer = new VariableSpeedProducer(ReadSource, k => captured.SourceTicksAtOffset(k * TicksPerFrame) / TicksPerFrame, startOffset);
+            WarmUp(preRoll + latency);
+            return;
+        }
         // Ao contrário, os produtores avançam numa coordenada invertida (0 = fim do trecho) e o leitor converte.
         _reverseEnd = AudioFormat.ToFrames(clip.SourceOut);
         var sourceStart = clip.Reverse ? startOffset * speed : AudioFormat.ToFrames(clip.SourceIn) + startOffset * speed;
@@ -196,13 +208,17 @@ public sealed class ClipStream(IAudioSampleSource source)
         else if (clip.PreservePitch) _producer = new TimeStretchProducer(reader, sourceStart, speed);
         else _producer = new ResampleProducer(reader, sourceStart, speed);
 
-        // Aquece a cadeia e compensa a latência, descartando a saída.
-        var toDiscard = preRoll + latency;
+        WarmUp(preRoll + latency);
+    }
+
+    /// <summary>Aquece a cadeia e compensa a latência, descartando a saída.</summary>
+    private void WarmUp(int toDiscard)
+    {
         while (toDiscard > 0)
         {
             var n = Math.Min(toDiscard, _discard.Length / Ch);
             var span = _discard.AsSpan(0, n * Ch);
-            _producer.Read(span);
+            _producer!.Read(span);
             _chain.Process(span);
             toDiscard -= n;
         }

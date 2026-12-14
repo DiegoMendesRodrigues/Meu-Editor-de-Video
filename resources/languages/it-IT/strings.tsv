@@ -4698,3 +4698,73 @@ ffc218a5	Installa il modello dei punti del viso ({0})
 68d60ac0	Rimuovi l'animazione di {0}
 fdc1b623	Rimuovi l'animazione dell'effetto
 a26e5570	Rimuovi il keyframe dell'effetto
+1ed79a2d	L'analisi del viso non ha trovato fotogrammi.
+663210a0	La levigatura va da 0 a 1.
+b4a1b375	Apre la scheda Composizione con l'ultimo sticker inserito selezionato
+a3927300	Accelera alla fine
+bf4af1aa	Segui la scala del viso
+55a4a947	Segui l'inclinazione della testa
+f2ed2d5b	Ancora l'elemento al punto scelto; misura il viso del video se non è ancora stato misurato
+d8f60423	Ancora
+9eef95e9	Ancora al viso
+f5e8d241	Ancora al viso o al tracciamento…
+6e0b9698	Ancora lo sticker al viso o a un tracciamento
+083a45e8	Trascina i punti per cambiare il tempo e la velocità. Fai doppio clic nello spazio vuoto per creare un punto e su un punto per rimuoverlo. Le frecce spostano il punto, Tab passa al punto successivo.
+2f467460	Nuvoletta di pensiero
+0571226d	Bocca
+238020dc	Guancia destra
+034826ea	Guancia sinistra
+67e42ddc	Centro degli occhi
+11a1b6b5	Fiamma
+d7555b8c	Metti l'elemento su una traccia sopra il video con il viso.
+bc506eed	Piccola corona
+3a9f58e5	Disegni propri, vettoriali. Fai clic su uno sticker per inserirlo sul cursore; poi ancoralo al viso o a un tracciamento.
+9b29b733	Scostamento non valido.
+66d9f4b7	Editor della curva di velocità
+31630cbd	Scegli il video con il viso e usa Ancora.
+4093cb34	Stato del tracciamento del viso
+43405351	Mancano punti del viso.
+6e84a651	Fa seguire a questo elemento (testo, immagine, forma o sticker) un punto del viso di un video di una traccia sottostante. Il viso viene misurato una sola volta, con il modello dei punti del viso (Face Mesh), tutto su questo computer: nulla viene inviato al cloud.
+69f6f044	Installa il modello dei punti del viso (pulsante qui sotto) per misurare il viso del video.
+0d7a11cb	Lenta a metà
+0d84ce0d	Cancella l'analisi del viso
+6e98327f	Cancella analisi
+6a2eaaca	Labbra
+87149e57	Lacrima
+23292350	Misurazione del viso…
+36802643	Modello dei punti del viso non installato
+30df68a9	Nessun viso trovato in questo video. Controlla che il viso sia di fronte e ben illuminato, oppure scegli un altro video.
+2eaba15d	Nuvola
+3e86868d	Impossibile importare lo sticker: 
+2a6a1d60	Impossibile importare lo sticker: {0}
+864b8ace	Il file della clip non è stato trovato.
+1fb94ea6	La clip con il viso non è stata trovata.
+bed9e186	Il modello dei punti del viso non è installato.
+811c2a1c	Il viso deve trovarsi in una clip video o immagine.
+4dbb6d82	Il video con il viso non è più sulla linea temporale.
+6e065eda	Occhio destro
+84353703	Occhio sinistro
+1702298b	Punto esclamativo
+48f99516	Punto del viso
+5e4d5903	Punto selezionato della curva di velocità
+b1eb5487	Punto {0} di {1}: {2} % della clip, {3}×
+a978a4ab	Impulso
+3ca7bf22	Mento
+0097ad23	Ripeti l'analisi del viso
+3e0b9bad	Ripeti analisi
+4f8128c4	Viso non ancora analizzato. Usa Ripeti analisi.
+fb629305	Viso trovato
+cbe4504c	Viso trovato in {0} di {1} fotogrammi analizzati.
+d8aa4f92	Nessun viso in questo fotogramma
+b153549e	Rilascia l'elemento e cancella la misura del viso del video
+ca6ea061	Rilascia dal viso
+dbf9cbbe	Sticker
+49723161	Leviga la curva di velocità
+7c703ae7	Levigatura
+59b7d680	Solo testo, immagine, forma o sticker possono essere ancorati al viso.
+c5a7f22c	Fronte
+0ca609fd	Time Warp: leviga la curva
+8ebc0005	Sostituisce il cambio lineare di velocità con una transizione morbida (a S) tra i punti della curva. La durata della clip e il tratto usato non cambiano.
+c148dee2	Una clip non può essere ancorata al proprio viso.
+6738fad5	Video con il viso
+35243110	Occhiali a cuore

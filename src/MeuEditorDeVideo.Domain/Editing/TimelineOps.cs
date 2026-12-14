@@ -106,7 +106,8 @@ public static class TimelineOps
     /// <remarks>Ao contrário, o fim do clipe mostra o começo do trecho: encurtar o fim avança o ponto de origem.</remarks>
     public static Clip TrimEndTo(Clip c, MediaTime end)
     {
-        // A curva de velocidade vale para o clipe inteiro: aparar ou dividir volta à velocidade constante.
+        // Com curva de velocidade, o clipe aparado fica com o pedaço certo da curva (mesmo mapa de tempo de antes).
+        if (c.SpeedRamp.Count >= 2) return RampRetime(c, c.Start, end, out _);
         if (c.SpeedRamp.Count > 0) c = c with { SpeedRamp = [], SpeedRampSmooth = false };
         if (!c.Reverse) return c with { Duration = end - c.Start };
         var delta = c.End - end;
@@ -118,11 +119,35 @@ public static class TimelineOps
         };
     }
 
+    /// <summary>
+    /// Recorta um clipe com curva de velocidade para [<paramref name="newStart"/>, <paramref name="newEnd"/>) mantendo o mapa de
+    /// tempo: o pedaço guarda onde está dentro da curva original (<see cref="SpeedRampSlice"/>) e a origem inicial é recalculada.
+    /// <paramref name="inSource"/> é falso se o recorte pediria mídia antes do zero.
+    /// </summary>
+    public static Clip RampRetime(Clip c, MediaTime newStart, MediaTime newEnd, out bool inSource)
+    {
+        var b = c.SpeedRampSlice ?? new SpeedRampSlice(c.SourceIn, c.Speed.SourceDurationOf(c.Duration), c.Duration, MediaTime.Zero);
+        var offset = b.Offset + (newStart - c.Start);
+        var duration = newEnd - newStart;
+        var raw = Clip.RampSourceIn(b, offset, duration, c.SpeedRamp, c.SpeedRampSmooth, c.Reverse);
+        inSource = raw >= MediaTime.Zero;
+        var whole = offset == MediaTime.Zero && duration == b.BaseDuration && c.Speed.SourceDurationOf(duration) == b.BaseSpan;
+        return c with
+        {
+            Start = newStart,
+            Duration = duration,
+            SourceIn = MediaTime.Max(MediaTime.Zero, raw),
+            SpeedRampSlice = whole ? null : b with { Offset = offset },
+        };
+    }
+
     /// <summary>Move o início do clipe para <paramref name="start"/> mantendo o fim; avança/recua o ponto de origem.</summary>
     public static Clip TrimStartTo(Clip c, MediaTime start)
     {
-        if (c.SpeedRamp.Count > 0) c = c with { SpeedRamp = [], SpeedRampSmooth = false };
         var delta = start - c.Start;
+        if (c.SpeedRamp.Count >= 2)
+            return RampRetime(c, start, c.End, out _) with { Keyframes = ShiftKeyframes(c, delta), Effects = ShiftEffects(c, delta) };
+        if (c.SpeedRamp.Count > 0) c = c with { SpeedRamp = [], SpeedRampSmooth = false };
         var sourceDelta = c.Speed.SourceDurationOf(delta.Ticks >= 0 ? delta : -delta);
         // Ao contrário, o início mostra o fim do trecho: o ponto de origem não muda, só o SourceOut (pela duração).
         if (c.Reverse)

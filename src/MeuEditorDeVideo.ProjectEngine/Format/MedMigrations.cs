@@ -40,9 +40,9 @@ public readonly record struct MedVersion(int Major, int Minor) : IComparable<Med
 public sealed class MedMigrator(IEnumerable<IMedMigration> migrations)
 {
     /// <summary>Versão gravada por este aplicativo.</summary>
-    public static readonly MedVersion Current = new(1, 8);
+    public static readonly MedVersion Current = new(1, 9);
 
-    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4(), new Migration1_4To1_5(), new Migration1_5To1_6(), new Migration1_6To1_7(), new Migration1_7To1_8()]);
+    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4(), new Migration1_4To1_5(), new Migration1_5To1_6(), new Migration1_6To1_7(), new Migration1_7To1_8(), new Migration1_8To1_9()]);
 
     private readonly IReadOnlyList<IMedMigration> _migrations = migrations.OrderBy(m => m.From).ToList();
 
@@ -192,6 +192,21 @@ public sealed class Migration1_7To1_8 : IMedMigration
 {
     public MedVersion From => new(1, 7);
     public MedVersion To => new(1, 8);
+
+    public void Migrate(JsonObject project)
+    {
+        // Sem alterações estruturais.
+    }
+}
+
+/// <summary>
+/// 1.8 → 1.9: clipes ganham <c>speedRampSlice</c> (pedaço de uma curva de velocidade maior, guardado ao dividir ou aparar um clipe com
+/// "Time Warp"). Ausente = a curva cobre o clipe inteiro; nada a converter. Clipes com curva dos formatos anteriores continuam iguais.
+/// </summary>
+public sealed class Migration1_8To1_9 : IMedMigration
+{
+    public MedVersion From => new(1, 8);
+    public MedVersion To => new(1, 9);
 
     public void Migrate(JsonObject project)
     {
