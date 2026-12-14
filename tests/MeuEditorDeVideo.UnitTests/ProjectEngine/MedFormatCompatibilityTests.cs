@@ -142,8 +142,43 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.5.med"));
 
         Assert.Equal("1.5", loaded.FormatVersionOnDisk);
+        Assert.True(loaded.WasMigrated); // 1.5 → 1.6 → 1.7 → 1.8 (identidade; Time Warp suave: campo novo, ausente = linear)
+        AssertReference(loaded.Project);
+        Assert.False(loaded.Project.MainSequence.Tracks[0].Clips[0].SpeedRampSmooth);
+    }
+
+    [Fact]
+    public async Task Arquivo_gravado_pela_versao_1_8_abre_com_os_mesmos_dados()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.8.med"));
+
+        Assert.Equal("1.8", loaded.FormatVersionOnDisk);
         Assert.False(loaded.WasMigrated);
         AssertReference(loaded.Project);
+    }
+
+    [Fact]
+    public async Task Time_Warp_e_inversao_do_clipe_sobrevivem_ao_salvar_e_abrir()
+    {
+        var reference = BuildReferenceProject();
+        var seq = reference.MainSequence;
+        var clip = seq.Tracks[0].Clips[0] with
+        {
+            Reverse = true,
+            SpeedRamp = SpeedRamps.Presets.First(p => p.Name == "Pulso").Points,
+            SpeedRampSmooth = true,
+        };
+        var project = reference.WithSequence(seq with { Tracks = seq.Tracks.SetItem(0, seq.Tracks[0] with { Clips = [clip] }) });
+        Directory.CreateDirectory(_root);
+        var target = Path.Combine(_root, "warp.med");
+        var store = NewStore();
+        await store.SaveAsync(new SaveRequest(project, target, IncludeMedia: false, new Dictionary<Guid, string>()));
+
+        var loaded = (await store.LoadAsync(target)).Project.MainSequence.Tracks[0].Clips[0];
+
+        Assert.True(loaded.Reverse);
+        Assert.True(loaded.SpeedRampSmooth);
+        Assert.Equal(clip.SpeedRamp, loaded.SpeedRamp);
     }
 
     [Fact]

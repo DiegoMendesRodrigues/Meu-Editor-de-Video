@@ -40,9 +40,9 @@ public readonly record struct MedVersion(int Major, int Minor) : IComparable<Med
 public sealed class MedMigrator(IEnumerable<IMedMigration> migrations)
 {
     /// <summary>Versão gravada por este aplicativo.</summary>
-    public static readonly MedVersion Current = new(1, 5);
+    public static readonly MedVersion Current = new(1, 8);
 
-    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4(), new Migration1_4To1_5()]);
+    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4(), new Migration1_4To1_5(), new Migration1_5To1_6(), new Migration1_6To1_7(), new Migration1_7To1_8()]);
 
     private readonly IReadOnlyList<IMedMigration> _migrations = migrations.OrderBy(m => m.From).ToList();
 
@@ -147,6 +147,45 @@ public sealed class Migration1_4To1_5 : IMedMigration
 {
     public MedVersion From => new(1, 4);
     public MedVersion To => new(1, 5);
+
+    public void Migrate(JsonObject project)
+    {
+        // Sem alterações estruturais.
+    }
+}
+
+/// <summary>1.5 → 1.6: passo identidade (reservado a outra frente de recursos; campos novos têm padrão neutro).</summary>
+public sealed class Migration1_5To1_6 : IMedMigration
+{
+    public MedVersion From => new(1, 5);
+    public MedVersion To => new(1, 6);
+
+    public void Migrate(JsonObject project)
+    {
+        // Sem alterações estruturais.
+    }
+}
+
+/// <summary>1.6 → 1.7: passo identidade (âncoras e stickers do rosto, na outra frente; campos novos têm padrão neutro).</summary>
+public sealed class Migration1_6To1_7 : IMedMigration
+{
+    public MedVersion From => new(1, 6);
+    public MedVersion To => new(1, 7);
+
+    public void Migrate(JsonObject project)
+    {
+        // Sem alterações estruturais.
+    }
+}
+
+/// <summary>
+/// 1.7 → 1.8: clipes ganham <c>speedRampSmooth</c> (curva de velocidade com interpolação suave, "Time Warp"). Ausente = falso
+/// (interpolação linear de sempre); nada a converter.
+/// </summary>
+public sealed class Migration1_7To1_8 : IMedMigration
+{
+    public MedVersion From => new(1, 7);
+    public MedVersion To => new(1, 8);
 
     public void Migrate(JsonObject project)
     {
