@@ -47,7 +47,7 @@ public static class VideoEffects
 
     private static EffectParameter Speed() => new("speed", "Velocidade", ParameterKind.Slider, 10, 300, 100, "%");
 
-    private static EffectParameter Seed() => new("seed", "Semente (muda o sorteio)", ParameterKind.Slider, 0, 999, 0);
+    private static EffectParameter Seed() => new("seed", "Semente (muda o sorteio)", ParameterKind.Slider, 0, 999, 0) { Animatable = false };
 
     private static EffectParameter Center(string key, double def) =>
         new(key, key == "x" ? "Centro horizontal" : "Centro vertical", ParameterKind.Slider, 0, 100, def, "%");

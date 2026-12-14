@@ -10,6 +10,7 @@ using Avalonia.Media.Immutable;
 using Microsoft.Extensions.DependencyInjection;
 using MeuEditorDeVideo.Desktop.Converters;
 using MeuEditorDeVideo.Domain.Editing;
+using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
 using MeuEditorDeVideo.Presentation.ViewModels.Timeline;
@@ -504,10 +505,12 @@ public sealed class TimelineControl : TimelineSurface
                 dc.DrawLine(fadePen, new Point(rect.Right - clip.FadeOut.TotalSeconds * vm.PixelsPerSecond, rect.Top + 16), new Point(rect.Right, rect.Bottom));
 
             // Keyframes (losangos na base do clipe).
-            if (!clip.Keyframes.IsEmpty)
+            if (!clip.Keyframes.IsEmpty || EffectAnimation.HasAnimation(clip))
             {
                 var diamond = Solid(255, 0xFF, 0xD2, 0x4A);
-                foreach (var offset in clip.Keyframes.Values.SelectMany(k => k).Select(k => k.Offset).Distinct())
+                // Keyframes do clipe e dos parâmetros dos efeitos (mesmos losangos).
+                var offsets = clip.Keyframes.Values.Concat(clip.Effects.SelectMany(e => e.Keyframes.Values)).SelectMany(k => k).Select(k => k.Offset).Distinct();
+                foreach (var offset in offsets)
                 {
                     var kx = vm.TimeToX(clip.Start + offset);
                     var ky = rect.Bottom - 6;

@@ -2,6 +2,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using MeuEditorDeVideo.Domain.Model;
+using MeuEditorDeVideo.Domain.Time;
 
 namespace MeuEditorDeVideo.Domain.Effects;
 
@@ -41,7 +42,14 @@ public enum ParameterKind
 }
 
 public sealed record EffectParameter(string Key, string Label, ParameterKind Kind, double Min = 0, double Max = 100, double Default = 0,
-    string Unit = "", IReadOnlyList<string>? Options = null, (double R, double G, double B)? DefaultColor = null);
+    string Unit = "", IReadOnlyList<string>? Options = null, (double R, double G, double B)? DefaultColor = null)
+{
+    /// <summary>
+    /// O parâmetro pode ser animado por keyframes: só controles deslizantes contínuos (não escolhas, cores, curvas, rodas
+    /// nem valores discretos como a semente do sorteio). Ver <c>EffectAnimation</c>.
+    /// </summary>
+    public bool Animatable { get; init; } = Kind == ParameterKind.Slider;
+}
 
 /// <param name="Family">Família da biblioteca de efeitos (<see cref="EffectFamilies"/>); vazia nos efeitos básicos mais antigos.</param>
 public sealed record EffectDefinition(string Type, string Name, string Description, EffectCategory Category,
@@ -557,7 +565,16 @@ public static class EffectCatalog
         return (Value(e, "pitch"), Value(e, "robot") / 100);
     }
 
-    /// <summary>Efeitos visuais ativos do clipe.</summary>
+    /// <summary>Efeitos visuais ativos do clipe, com os valores fixos (sem avaliar keyframes).</summary>
     public static ImmutableList<EffectInstance> ActiveEffects(Clip clip) =>
         clip.Effects.Where(e => !IsNeutral(e) && Find(e.Type)?.Category != EffectCategory.Audio).ToImmutableList();
+
+    /// <summary>
+    /// Efeitos visuais ativos do clipe no instante <paramref name="offset"/> (relativo ao início do clipe): os parâmetros
+    /// animados já vêm avaliados em <see cref="EffectInstance.Parameters"/> e <see cref="EffectInstance.Keyframes"/> vai vazio,
+    /// de modo que preview e exportação (e o teste de efeito neutro) veem só valores fixos.
+    /// </summary>
+    public static ImmutableList<EffectInstance> ActiveEffects(Clip clip, MediaTime offset) =>
+        clip.Effects.Select(e => EffectAnimation.ResolveAt(e, offset))
+            .Where(e => !IsNeutral(e) && Find(e.Type)?.Category != EffectCategory.Audio).ToImmutableList();
 }

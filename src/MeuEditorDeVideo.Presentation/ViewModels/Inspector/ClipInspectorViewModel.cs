@@ -453,8 +453,9 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
         var other = clip.Effects.Where(e => EffectCatalog.Find(e.Type) is { Category: not (EffectCategory.Color or EffectCategory.Audio) }).ToList();
         var sameClip = _clipId == clip.Id;
         _clipId = clip.Id;
-        Sync(ColorEffects, color, sameClip);
-        Sync(OtherEffects, other, sameClip);
+        var offset = Offset(clip);
+        Sync(ColorEffects, color, sameClip, offset);
+        Sync(OtherEffects, other, sameClip, offset);
         AppliedKeys = ComputeAppliedKeys(clip);
         CameraTracking = OtherEffects.FirstOrDefault(e => e.Effect.Type == EffectCatalog.CameraTrack);
         Beauty = OtherEffects.FirstOrDefault(e => e.Effect.Type == EffectCatalog.Beauty);
@@ -564,17 +565,18 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
         if (!cur.Clip.Effects.SequenceEqual(change(cur.Clip).Effects)) UpdateClip(change, $"Remover {name}");
     }
 
-    private void Sync(ObservableCollection<EffectItemViewModel> target, List<EffectInstance> effects, bool sameClip)
+    private void Sync(ObservableCollection<EffectItemViewModel> target, List<EffectInstance> effects, bool sameClip, MediaTime offset)
     {
         if (sameClip && target.Select(t => t.Id).SequenceEqual(effects.Select(e => e.Id)))
         {
+            // Efeito animado é relido a cada movimento do cursor: o valor mostrado depende do instante.
             for (var i = 0; i < effects.Count; i++)
-                if (!ReferenceEquals(target[i].Effect, effects[i])) target[i].Load(effects[i]);
+                if (!ReferenceEquals(target[i].Effect, effects[i]) || !effects[i].Keyframes.IsEmpty) target[i].Load(effects[i], offset);
             return;
         }
         var expanded = target.Where(t => !t.IsExpanded).Select(t => t.Id).ToHashSet();
         target.Clear();
-        foreach (var e in effects) target.Add(new EffectItemViewModel(this, e) { IsExpanded = !expanded.Contains(e.Id) });
+        foreach (var e in effects) target.Add(new EffectItemViewModel(this, e, offset) { IsExpanded = !expanded.Contains(e.Id) });
     }
 
     // ---------------------------------------------------------------- edição
@@ -592,6 +594,31 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
             var index = c.Effects.FindIndex(e => e.Id == effectId);
             return index < 0 ? c : c with { Effects = c.Effects.SetItem(index, change(c.Effects[index])) };
         }, description, mergeKey);
+
+    public void SetEffectKeyframe(Guid effectId, string key, double value, bool onlyIfAnimated)
+    {
+        if (Current() is not { } cur) return;
+        Timeline.Execute(new SetEffectKeyframeCommand(Timeline.SequenceId, cur.Clip.Id, effectId, key, Offset(cur.Clip), value, onlyIfAnimated));
+    }
+
+    public void RemoveEffectKeyframe(Guid effectId, string key)
+    {
+        if (Current() is not { } cur) return;
+        Timeline.Execute(new RemoveEffectKeyframeCommand(Timeline.SequenceId, cur.Clip.Id, effectId, key, Offset(cur.Clip)));
+    }
+
+    public void ClearEffectAnimation(Guid effectId, string key)
+    {
+        if (Current() is not { } cur) return;
+        Timeline.Execute(new ClearEffectAnimationCommand(Timeline.SequenceId, cur.Clip.Id, effectId, key, Offset(cur.Clip)));
+    }
+
+    public void GoToEffectKeyframe(Guid effectId, string key, bool forward)
+    {
+        if (Current() is not { } cur || cur.Clip.Effects.Find(e => e.Id == effectId) is not { } effect) return;
+        if (EffectAnimation.Adjacent(effect, key, Offset(cur.Clip), forward) is { } offset)
+            Timeline.Playhead = cur.Clip.Start + offset;
+    }
 
     public void RemoveEffect(Guid effectId)
     {

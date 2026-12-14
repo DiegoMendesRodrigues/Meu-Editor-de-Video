@@ -71,6 +71,13 @@ public sealed record EffectInstance
 
     /// <summary>Recurso externo do efeito (ex.: caminho do arquivo .cube de uma LUT).</summary>
     public string? Resource { get; init; }
+
+    /// <summary>
+    /// Animação dos parâmetros numéricos: chave = nome do parâmetro (como em <see cref="Parameters"/>), valor = keyframes
+    /// ordenados por tempo, com offsets relativos ao início do clipe (como <see cref="Clip.Keyframes"/>).
+    /// Vazio = sem animação (usa só os valores fixos). Ver <c>EffectAnimation</c>.
+    /// </summary>
+    public ImmutableDictionary<string, ImmutableList<Keyframe>> Keyframes { get; init; } = ImmutableDictionary<string, ImmutableList<Keyframe>>.Empty;
 }
 
 /// <summary>Tipos de transição (RF078–RF083). O corte seco é a ausência de transição.</summary>

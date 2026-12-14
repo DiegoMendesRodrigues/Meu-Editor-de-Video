@@ -142,8 +142,45 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.5.med"));
 
         Assert.Equal("1.5", loaded.FormatVersionOnDisk);
+        Assert.True(loaded.WasMigrated); // 1.5 → 1.6 (keyframes de efeito): campo novo, ausente = efeito sem animação
+        AssertReference(loaded.Project);
+        Assert.True(Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips).Effects[0].Keyframes.IsEmpty);
+    }
+
+    [Fact]
+    public async Task Arquivo_gravado_pela_versao_1_6_abre_com_os_mesmos_dados()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.6.med"));
+
+        Assert.Equal("1.6", loaded.FormatVersionOnDisk);
         Assert.False(loaded.WasMigrated);
         AssertReference(loaded.Project);
+    }
+
+    [Fact]
+    public async Task Keyframes_de_efeito_sobrevivem_a_gravar_e_abrir()
+    {
+        var reference = BuildReferenceProject();
+        var clip = reference.MainSequence.Tracks[0].Clips[0];
+        var effect = clip.Effects[0] with
+        {
+            Keyframes = System.Collections.Immutable.ImmutableDictionary<string, System.Collections.Immutable.ImmutableList<Keyframe>>.Empty
+                .Add("brightness", [new Keyframe(MediaTime.Zero, 10, Easing.Linear), new Keyframe(MediaTime.FromSeconds(1), 60, Easing.Hold)]),
+        };
+        var animated = reference.WithSequence(reference.MainSequence with
+        {
+            Tracks = reference.MainSequence.Tracks.SetItem(0, reference.MainSequence.Tracks[0] with { Clips = [clip with { Effects = [effect] }] }),
+        });
+        Directory.CreateDirectory(_root);
+        var target = Path.Combine(_root, "keyframes-de-efeito.med");
+        var store = NewStore();
+        await store.SaveAsync(new SaveRequest(animated, target, IncludeMedia: false, new Dictionary<Guid, string>()));
+
+        var loaded = await store.LoadAsync(target);
+
+        var keys = Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips[0].Effects[0].Keyframes);
+        Assert.Equal("brightness", keys.Key);
+        Assert.Equal([new Keyframe(MediaTime.Zero, 10, Easing.Linear), new Keyframe(MediaTime.FromSeconds(1), 60, Easing.Hold)], keys.Value);
     }
 
     [Fact]
