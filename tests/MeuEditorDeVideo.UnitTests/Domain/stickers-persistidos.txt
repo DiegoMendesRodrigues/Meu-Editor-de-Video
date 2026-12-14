@@ -1,0 +1,14 @@
+estrela
+coracao
+chama
+raio
+coroa-pequena
+oculos-de-coracao
+labios
+balao-de-fala
+balao-de-pensamento
+seta
+exclamacao
+brilho
+nuvem
+lagrima

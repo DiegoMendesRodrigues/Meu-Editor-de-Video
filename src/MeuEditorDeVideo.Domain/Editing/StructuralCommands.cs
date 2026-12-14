@@ -148,7 +148,7 @@ public sealed record SplitScreenCommand(Guid SequenceId, IReadOnlyList<Guid> Cli
             var transform = CellTransform(asset.Width, asset.Height, pw, ph, layout.Cells[i]);
             var keyframes = r.Clip.Keyframes;
             foreach (var p in Reset) keyframes = keyframes.Remove(p);
-            var updated = r.Clip with { Transform = transform, Keyframes = keyframes, Stabilization = null, MotionLink = null };
+            var updated = r.Clip with { Transform = transform, Keyframes = keyframes, Stabilization = null, MotionLink = null, FaceLink = null };
             var track = RequireTrack(seq, r.Track.Id);
             seq = ReplaceTrack(seq, track with { Clips = track.Clips.Replace(track.Clips.Find(c => c.Id == r.Clip.Id)!, updated) });
         }

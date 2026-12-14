@@ -40,9 +40,9 @@ public readonly record struct MedVersion(int Major, int Minor) : IComparable<Med
 public sealed class MedMigrator(IEnumerable<IMedMigration> migrations)
 {
     /// <summary>Versão gravada por este aplicativo.</summary>
-    public static readonly MedVersion Current = new(1, 7);
+    public static readonly MedVersion Current = new(1, 8);
 
-    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4(), new Migration1_4To1_5(), new Migration1_5To1_6(), new Migration1_6To1_7()]);
+    public static MedMigrator Default { get; } = new([new Migration1_0To1_1(), new Migration1_1To1_2(), new Migration1_2To1_3(), new Migration1_3To1_4(), new Migration1_4To1_5(), new Migration1_5To1_6(), new Migration1_6To1_7(), new Migration1_7To1_8()]);
 
     private readonly IReadOnlyList<IMedMigration> _migrations = migrations.OrderBy(m => m.From).ToList();
 
@@ -177,6 +177,21 @@ public sealed class Migration1_6To1_7 : IMedMigration
 {
     public MedVersion From => new(1, 6);
     public MedVersion To => new(1, 7);
+
+    public void Migrate(JsonObject project)
+    {
+        // Sem alterações estruturais.
+    }
+}
+
+/// <summary>
+/// 1.7 → 1.8: clipes ganham <c>faceTrack</c> (rosto por quadro, no clipe de vídeo) e <c>faceLink</c> (âncora de um elemento a um ponto do
+/// rosto). Ausentes = sem âncora; nada a converter. Um arquivo 1.8 aberto numa versão anterior perde só a âncora ao rosto.
+/// </summary>
+public sealed class Migration1_7To1_8 : IMedMigration
+{
+    public MedVersion From => new(1, 7);
+    public MedVersion To => new(1, 8);
 
     public void Migrate(JsonObject project)
     {

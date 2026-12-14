@@ -815,6 +815,10 @@ public partial class EditorView : UserControl
             library.AddPresetCommand.Execute(item);
     }
 
+    /// <summary>Depois de selecionar o último sticker (o comando do botão), abre a aba Composição, onde fica "Ancorar ao rosto".</summary>
+    private void AncorarSticker_Click(object? sender, RoutedEventArgs e) =>
+        Dispatcher.UIThread.Post(() => AbaComposicao.IsSelected = true, DispatcherPriority.Background);
+
     private void ElementosGraficos_DoubleTapped(object? sender, TappedEventArgs e)
     {
         if (DataContext is EditorViewModel { GraphicsLibrary: { } g } && g.AddPresetCommand.CanExecute(null)) g.AddPresetCommand.Execute(null);

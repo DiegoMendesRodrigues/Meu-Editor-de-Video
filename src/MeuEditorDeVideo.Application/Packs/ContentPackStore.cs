@@ -205,7 +205,7 @@ public sealed class ContentPackStore(IAppPaths paths, IDomainJson json) : IConte
     public ContentPackItem SaveTitle(Clip textClip, string name)
     {
         if (!textClip.IsText) throw new InvalidOperationException("Só clipes de texto podem virar títulos.");
-        var clip = textClip with { Start = MediaTime.Zero, LinkId = null, GroupId = null, MotionLink = null, Trackers = [] };
+        var clip = textClip with { Start = MediaTime.Zero, LinkId = null, GroupId = null, MotionLink = null, FaceLink = null, FaceTrack = null, Trackers = [] };
         var path = Unique(Path.Combine(UserFolder(TitlesFolder), SafeFileName(name) + TitleExtension));
         File.WriteAllText(path, json.Serialize(clip));
         return new ContentPackItem(UserPackId, "Meus itens", Path.GetFileNameWithoutExtension(path), path);

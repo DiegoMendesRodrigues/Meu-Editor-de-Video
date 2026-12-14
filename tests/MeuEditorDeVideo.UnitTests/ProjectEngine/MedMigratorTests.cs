@@ -15,8 +15,8 @@ public sealed class MedMigratorTests
         var migrated = MedMigrator.Default.Migrate(project, new MedVersion(1, 2), out var warnings);
 
         Assert.True(migrated);
-        Assert.Equal(new MedVersion(1, 7), MedMigrator.Current);
-        Assert.Contains(warnings, w => w.Contains("1.2") && w.Contains("1.7"));
+        Assert.Equal(new MedVersion(1, 8), MedMigrator.Current);
+        Assert.Contains(warnings, w => w.Contains("1.2") && w.Contains("1.8"));
         Assert.Equal(before, project.ToJsonString());
     }
 

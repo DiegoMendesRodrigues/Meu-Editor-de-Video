@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="190" viewBox="0 0 120 190">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#2a8de0"/></linearGradient></defs>
+<path d="M60 8 C64 44 108 82 108 124 C108 156 88 182 60 182 C32 182 12 156 12 124 C12 82 56 44 60 8 Z" fill="url(#g)" stroke="#1f6fb2" stroke-width="7" stroke-linejoin="round"/><path d="M34 120 C34 138 42 150 54 154" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+</svg>

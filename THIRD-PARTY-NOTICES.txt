@@ -42628,6 +42628,79 @@ Acessório mascara-de-heroi
   Licença: GPL-3.0-or-later
   Origem: própria
 
+4.2. STICKERS 2D INCLUÍDOS (aba Elementos › Stickers)
+-----------------------------------------------------
+
+Sticker estrela
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker coracao
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker chama
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker raio
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker coroa-pequena
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker oculos-de-coracao
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker labios
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker balao-de-fala
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker balao-de-pensamento
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker seta
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker exclamacao
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker brilho
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker nuvem
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Sticker lagrima
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
 5. TEXTOS DAS LICENÇAS
 ----------------------
 

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150">
+<path d="M132 70 Q150 52 168 70" fill="none" stroke="#7a0f2a" stroke-width="8" stroke-linecap="round"/><path d="M4 66 L40 62 M296 66 L260 62" stroke="#7a0f2a" stroke-width="8" stroke-linecap="round"/><g transform="translate(78 80) scale(1.45)"><path d="M0 40 C-34 14 -40 -8 -26 -22 C-12 -34 -2 -26 0 -16 C2 -26 12 -34 26 -22 C40 -8 34 14 0 40 Z" fill="#ff4d79" fill-opacity="0.85" stroke="#7a0f2a" stroke-width="5" stroke-linejoin="round"/></g><g transform="translate(222 80) scale(1.45)"><path d="M0 40 C-34 14 -40 -8 -26 -22 C-12 -34 -2 -26 0 -16 C2 -26 12 -34 26 -22 C40 -8 34 14 0 40 Z" fill="#ff4d79" fill-opacity="0.85" stroke="#7a0f2a" stroke-width="5" stroke-linejoin="round"/></g><path d="M52 62 C58 54 68 52 74 56" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+</svg>

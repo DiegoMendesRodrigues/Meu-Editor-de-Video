@@ -20,7 +20,7 @@ public sealed class PersistedIdentifiersTests
     [
         typeof(MaskKind), typeof(MaskMode), typeof(ShapeKind), typeof(MediaKind), typeof(StorageMode), typeof(ColorProfile),
         typeof(TextKind), typeof(TextAlign), typeof(TextAnchor), typeof(TextAnimationKind), typeof(TrackKind), typeof(BlendMode),
-        typeof(Easing), typeof(TransitionKind),
+        typeof(Easing), typeof(TransitionKind), typeof(FaceAnchorPoint),
     ];
 
     private static string GoldenPath => Path.Combine(FindRepository(), "tests", "MeuEditorDeVideo.UnitTests", "Domain", "identificadores-persistidos.txt");

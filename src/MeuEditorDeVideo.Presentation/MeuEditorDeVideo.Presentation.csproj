@@ -24,5 +24,7 @@
   <ItemGroup>
     <!-- Miniaturas reais de filtros/efeitos/cor, geradas pelo pipeline do app (teste GeradorDeMiniaturas); ver EffectPreviews. -->
     <EmbeddedResource Include="..\..\resources\previews\*.jpg" LogicalName="previews/%(Filename)%(Extension)" />
+    <!-- Stickers 2D próprios (SVG, GPL-3.0-or-later); índice e créditos em resources/stickers-svg. Ver StickerSvgs. -->
+    <EmbeddedResource Include="..\..\resources\stickers-svg\*.svg" LogicalName="stickers/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

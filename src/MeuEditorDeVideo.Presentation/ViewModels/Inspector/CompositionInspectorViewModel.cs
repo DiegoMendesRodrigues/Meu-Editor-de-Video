@@ -61,8 +61,9 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
     public CompositionInspectorViewModel(TimelineViewModel timeline, IProjectService projects, IVideoFrameSourceFactory frames,
         IDialogService dialogs, ILogger<CompositionInspectorViewModel> logger, IInteractiveSegmentationService smart,
         CatalogModelInstaller installer, IModelRegistry models, IMediaAnalysisService media, IVideoInpaintService inpaint,
-        Application.Media.IMediaImportService import)
+        Application.Media.IMediaImportService import, IFaceAnchorService faceAnchor)
     {
+        _faceAnchor = faceAnchor;
         _media = media;
         _inpaint = inpaint;
         _import = import;
@@ -106,6 +107,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
         InitSmartTrack();
         RefreshSmartModel();
         RefreshInpaintModel();
+        InitFaceAnchor();
         Refresh();
     }
 
@@ -178,7 +180,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(TrackCommand), nameof(StabilizeCommand), nameof(CancelAnalysisCommand), nameof(SmartTrackCommand), nameof(ContinueAtCutCommand),
-        nameof(ObjectAutoColorCommand), nameof(ObjectToLayerCommand), nameof(RemoveObjectCommand))]
+        nameof(ObjectAutoColorCommand), nameof(ObjectToLayerCommand), nameof(RemoveObjectCommand), nameof(AttachFaceCommand), nameof(ReanalyzeFaceCommand))]
     public partial bool IsBusy { get; set; }
 
     [ObservableProperty] public partial double Progress { get; set; }
@@ -247,6 +249,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
     {
         RefreshSmartModel();
         RefreshInpaintModel();
+        RefreshFaceModel();
     });
 
     private void Refresh()
@@ -260,6 +263,8 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
             Masks.Clear();
             Trackers.Clear();
             SetOverlay(OverlayKind.None, [], [], []);
+            FaceAnchorVisible = false;
+            IsFaceAnchored = false;
             return;
         }
 
@@ -324,6 +329,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
                 ? $"Movimento medido em {st.Steps.Count} quadros. Ampliação usada: {CompositionMath.Correction(st, st.Steps[0].SourceTime, AspectOf(asset)).Zoom.ToString("0.00", Pt)}×."
                 : "";
             foreach (var v in StabilizationValues) v.Refresh(clip);
+            RefreshFaceAnchor(cur.Track, clip);
         }
         finally
         {
@@ -766,7 +772,7 @@ public sealed partial class CompositionInspectorViewModel : ObservableObject, IC
         {
             return null;
         }
-        catch (Exception ex) when (ex is OpenCvSharp.OpenCVException or InvalidOperationException or System.IO.IOException or DllNotFoundException)
+        catch (Exception ex) when (ex is OpenCvSharp.OpenCVException or InvalidOperationException or System.IO.IOException or DllNotFoundException or Microsoft.ML.OnnxRuntime.OnnxRuntimeException)
         {
             _logger.LogWarning(ex, "Falha na análise de movimento");
             _dialogs.ShowInfo("Análise de movimento", $"Não foi possível analisar o vídeo: {ex.Message}");

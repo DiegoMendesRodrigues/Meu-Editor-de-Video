@@ -552,6 +552,30 @@
                                             Command="{Binding AddPresetCommand}" />
                                     <Button Content="Importar SVG…" HorizontalAlignment="Stretch" Margin="0,4,0,0" AutomationProperties.Name="Importar gráfico vetorial SVG"
                                             Command="{Binding ImportSvgCommand}" />
+                                    <TextBlock Text="Stickers" Classes="med-section-title" FontSize="13" Margin="0,12,0,6" />
+                                    <TextBlock Text="Desenhos próprios, em vetor. Clique num sticker para inseri-lo no cursor; depois ancore-o ao rosto ou a um rastreamento."
+                                               TextWrapping="Wrap" Classes="med-muted" FontSize="11" Margin="0,0,0,6" />
+                                    <ItemsControl ItemsSource="{Binding Stickers}" AutomationProperties.Name="Stickers">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="tl:StickerItem">
+                                                <Button Width="46" Height="46" Margin="0,0,4,4" Padding="2" ToolTip.Tip="{Binding Name}"
+                                                        AutomationProperties.Name="{Binding Name}"
+                                                        Command="{Binding $parent[ItemsControl].((tl:GraphicsLibraryViewModel)DataContext).AddStickerCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <TextBlock Text="{Binding Symbol}" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <Button Content="Ancorar ao rosto ou rastreio…" HorizontalAlignment="Stretch" Margin="0,2,0,0"
+                                            AutomationProperties.Name="Ancorar o sticker ao rosto ou a um rastreamento"
+                                            Command="{Binding AnchorLastStickerCommand}" Click="AncorarSticker_Click"
+                                            ToolTip.Tip="Abre a aba Composição com o último sticker inserido selecionado" />
                                     <StackPanel DataContext="{Binding $parent[UserControl].((vm:EditorViewModel)DataContext).CreativeTools}" x:DataType="vm:CreativeToolsViewModel">
                                         <TextBlock Text="Figurinhas" Classes="med-section-title" FontSize="13" Margin="0,12,0,6" />
                                         <TextBlock Text="Instale pacotes em Ferramentas › Pacotes de conteúdo. Clique numa figurinha para inseri-la no cursor."

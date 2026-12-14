@@ -386,6 +386,22 @@ if (Test-Path -LiteralPath $arqAcessorios -PathType Leaf) {
 }
 else { Write-Aviso "Créditos dos acessórios não encontrados: $arqAcessorios" }
 
+# 4.2 Stickers 2D (aba Elementos › Stickers): tabela de créditos em resources/stickers-svg/CREDITOS_STICKERS.md
+Add-Secao '4.2. STICKERS 2D INCLUÍDOS (aba Elementos › Stickers)'
+$arqStickers = Join-Path $repo 'resources/stickers-svg/CREDITOS_STICKERS.md'
+if (Test-Path -LiteralPath $arqStickers -PathType Leaf) {
+    foreach ($linha in (Get-Content -LiteralPath $arqStickers -Encoding UTF8)) {
+        $m = [regex]::Match($linha, '^\|\s*([a-z0-9-]+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$')
+        if (-not $m.Success -or $m.Groups[1].Value -eq 'id') { continue }
+        Add-Linha ''
+        Add-Linha "Sticker $($m.Groups[1].Value)"
+        Add-Linha "  Autoria: $($m.Groups[2].Value)"
+        Add-Linha "  Licença: $($m.Groups[3].Value)"
+        Add-Linha "  Origem: $($m.Groups[4].Value)"
+    }
+}
+else { Write-Aviso "Créditos dos stickers não encontrados: $arqStickers" }
+
 # 5. Textos das licenças (uma vez por identificador SPDX dos pacotes sem arquivo próprio)
 Add-Secao '5. TEXTOS DAS LICENÇAS'
 foreach ($spdx in $gruposSpdx) {

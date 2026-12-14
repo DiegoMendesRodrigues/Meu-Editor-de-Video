@@ -226,6 +226,39 @@
                     <CheckBox Content="Acompanhar a escala" IsChecked="{Binding LinkFollowScale}" Margin="6,3,0,4" AutomationProperties.Name="Acompanhar a escala do objeto" />
                 </WrapPanel>
 
+                <!-- Ancorar ao rosto -->
+                <StackPanel IsVisible="{Binding FaceAnchorVisible}">
+                    <Border Classes="ins-secao"><TextBlock Text="Ancorar ao rosto" Classes="ins-section" /></Border>
+                    <TextBlock Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,4"
+                               Text="Faz este elemento (texto, imagem, forma ou figurinha) acompanhar um ponto do rosto de um vídeo de uma trilha abaixo. O rosto é medido uma vez, com o modelo de pontos do rosto (Face Mesh), tudo neste computador: nada é enviado para a nuvem." />
+                    <ComboBox ItemsSource="{Binding FaceSources}" SelectedItem="{Binding SelectedFaceSource}" HorizontalAlignment="Stretch"
+                              AutomationProperties.Name="Vídeo com o rosto" Margin="0,0,0,4" />
+                    <ComboBox ItemsSource="{Binding FacePoints}" SelectedItem="{Binding SelectedFacePoint}" HorizontalAlignment="Stretch"
+                              AutomationProperties.Name="Ponto do rosto" Margin="0,0,0,4" />
+                    <ItemsControl ItemsSource="{Binding FaceValues}" IsVisible="{Binding IsFaceAnchored}" />
+                    <WrapPanel>
+                        <CheckBox Content="Acompanhar a escala do rosto" IsChecked="{Binding FaceFollowScale}" Margin="0,2,6,2" AutomationProperties.Name="Acompanhar a escala do rosto" />
+                        <CheckBox Content="Acompanhar a inclinação da cabeça" IsChecked="{Binding FaceFollowRotation}" Margin="0,2,6,2" AutomationProperties.Name="Acompanhar a inclinação da cabeça" />
+                    </WrapPanel>
+                    <WrapPanel>
+                        <Button Content="Ancorar" Classes="ins-small" Command="{Binding AttachFaceCommand}" AutomationProperties.Name="Ancorar ao rosto"
+                                ToolTip.Tip="Ancora o elemento ao ponto escolhido; mede o rosto do vídeo se ainda não foi medido" />
+                        <Button Content="Refazer análise" Classes="ins-small" Command="{Binding ReanalyzeFaceCommand}" AutomationProperties.Name="Refazer a análise do rosto"
+                                IsVisible="{Binding IsFaceAnchored}" />
+                        <Button Content="Soltar" Classes="ins-small" Command="{Binding ReleaseFaceCommand}" AutomationProperties.Name="Soltar do rosto"
+                                IsVisible="{Binding IsFaceAnchored}" />
+                        <Button Content="Limpar análise" Classes="ins-small" Command="{Binding ClearFaceAnalysisCommand}" AutomationProperties.Name="Limpar a análise do rosto"
+                                IsVisible="{Binding IsFaceAnchored}" ToolTip.Tip="Solta o elemento e apaga a medida do rosto do vídeo" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding FaceStatus}" Classes="ins-label" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.Name="Estado do rastreio do rosto" />
+                    <TextBlock Text="{Binding FaceSummary}" Classes="ins-label" TextWrapping="Wrap" />
+                    <StackPanel IsVisible="{Binding FaceModelNeedsInstall}" Margin="0,4,0,0">
+                        <Button Content="{Binding FaceModelInstallText}" Classes="ins-small" Command="{Binding InstallFaceModelCommand}"
+                                AutomationProperties.Name="Instalar o modelo de pontos do rosto" />
+                        <ProgressBar Value="{Binding FaceModelInstallProgress}" Maximum="100" IsVisible="{Binding IsInstallingFaceModel}" Margin="0,4,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
                 <!-- Estabilização -->
                 <StackPanel IsVisible="{Binding IsVideo}">
                     <Border Classes="ins-secao"><TextBlock Text="Estabilização" Classes="ins-section" /></Border>
