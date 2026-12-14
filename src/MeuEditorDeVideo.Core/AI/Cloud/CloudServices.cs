@@ -144,6 +144,35 @@ public sealed record AiJobRecord
     /// Nunca guardam caminho, nome de arquivo nem conteúdo local.
     /// </summary>
     public IReadOnlyList<string> RemoteFileIds { get; init; } = [];
+
+    /// <summary>
+    /// Para que a tarefa foi pedida no editor (por exemplo, animar uma imagem de um clipe), só com ids: serve para retomar o resultado
+    /// depois de reiniciar o aplicativo. Nunca guarda caminho, prompt, chave nem URL do provedor.
+    /// </summary>
+    public AiJobEditContext? EditContext { get; init; }
+}
+
+/// <summary>
+/// Contexto de edição de uma tarefa remota. <see cref="Action"/> identifica a ação do editor (<see cref="AiEditActions.AnimateImage"/>),
+/// <see cref="AssetId"/> a mídia de origem e <see cref="ClipId"/> o clipe de origem; <see cref="Placement"/> diz o que fazer com o
+/// resultado (<see cref="AiEditPlacements"/>).
+/// </summary>
+public sealed record AiJobEditContext(string Action, Guid? AssetId, Guid? ClipId, string Placement);
+
+/// <summary>Ações do editor que criam tarefas remotas com contexto (valores gravados em <c>nuvem/jobs.json</c>: nunca renomear).</summary>
+public static class AiEditActions
+{
+    public const string AnimateImage = "animate-image";
+}
+
+/// <summary>O que fazer com o resultado de uma tarefa (valores gravados em <c>nuvem/jobs.json</c>: nunca renomear).</summary>
+public static class AiEditPlacements
+{
+    /// <summary>Só importar para a biblioteca do projeto.</summary>
+    public const string LibraryOnly = "library";
+
+    /// <summary>Importar e inserir na linha do tempo logo depois do clipe de origem.</summary>
+    public const string AfterClip = "after-clip";
 }
 
 /// <summary>Arquivo que será enviado. O adaptador lê pelo <see cref="OpenRead"/>; não conhece caminhos do projeto.</summary>

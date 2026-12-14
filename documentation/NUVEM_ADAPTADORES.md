@@ -94,6 +94,12 @@ O formulário de cada endpoint ganhou campos de arquivo: **Escolher arquivo…**
 
 Pontos em aberto: limites de tamanho e duração por arquivo vêm da documentação dos modelos, não de teste real; a validação com conta real deve confirmar áudio na Kie.ai, retenção na Runware e na ElevenLabs e o host de download de vídeo na Kie.ai.
 
+## Animar esta imagem: como cada adaptador entra no fluxo
+
+O cartão "Animar esta imagem" do editor usa qualquer acesso cujo endpoint declare `image-to-video` e tenha um parâmetro de arquivo de imagem. O parâmetro que recebe a imagem muda por provedor e vem do catálogo: Alibaba `img_url` (Wan 2.6) ou `first_frame` (Wan 3.0), BytePlus `first_frame`, Vidu `image`/`start_image`, fal.ai `image_url`/`start_image_url`, WaveSpeedAI `image`, Runware `frameImages`, Kie.ai `first_frame_url`/`image_url(s)`, ElevenLabs `start_frame`, Magnific `image`, HeyGen `image`. Para um endpoint que só tenha campos de referência (`reference_images`), o primeiro deles recebe a imagem. A tarefa, o acompanhamento, o cancelamento (ou "parar de esperar") e o download seguem as colunas da tabela acima; o fluxo em si está em [DOCUMENTACAO_TECNICA.md](DOCUMENTACAO_TECNICA.md#animar-esta-imagem-imagem-para-vídeo-por-capacidade).
+
+**Alibaba (verificado só com HTTP falso).** `AnimarImagemAlibabaTests` exercita o adaptador real e o catálogo-base real: criação (`POST /api/v1/services/aigc/video-generation/video-synthesis` no host da região, com a imagem em Base64), consulta pendente, em execução e sucesso (`GET /api/v1/tasks/{id}`), falha com código seguro, queda de rede no envio (tarefa incerta, sem reenvio), leitura repetida com recuo, "parar de esperar" sem rota de cancelamento, retomada depois de reiniciar e limite de consulta automática. **Não confirmado contra a API real:** os nomes dos campos de resposta, o limite de 10 MB da imagem em Base64 e a existência de uma rota de cancelamento.
+
 ## Validar um acesso (antes de habilitar)
 
 1. Conferir a documentação e os preços oficiais atuais (os links acima).

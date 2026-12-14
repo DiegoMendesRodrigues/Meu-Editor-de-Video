@@ -128,3 +128,16 @@ O esquema reserva o campo `assinatura`. Para ligar a verificação depois: ECDSA
 - Política de privacidade, manuais e documentação técnica refletem os dois ambientes.
 - Testes de arquitetura provam que só `CloudAIEngine` e `ModelDownloads` usam rede.
 - Build e testes passam no Windows 11 e no Linux, incluindo Secret Service ausente.
+
+## 9. Fase 9 do plano de efeitos: "Animar esta imagem" (imagem para vídeo)
+
+Primeira capacidade remota tratada como efeito aplicável a um clipe. Decisões:
+
+- **Por capacidade.** A interface (`AnimarImagemViewModel`) só conhece `CloudCapabilities.ImageToVideo`, o esquema do endpoint e os contratos de `Core`/Presentation; Alibaba, BytePlus, Vidu, fal.ai, WaveSpeed, Runware e outros entram pelo catálogo, sem código novo.
+- **Persistência.** Reaproveita o registro de tarefas de nuvem em `%LOCALAPPDATA%\MeuEditorDeVideo\nuvem\jobs.json` (o mesmo do consumo e da Central), e não o `.med`: a tarefa pertence à conta do usuário e ao provedor, não ao arquivo do projeto, e o formato do projeto não muda. `AiJobRecord.EditContext` guarda só ids (mídia e clipe de origem, destino do resultado).
+- **Consentimento.** O diálogo de consentimento por operação já existente é a confirmação explícita; a finalidade carrega duração, resolução e região, e o host de destino vem do adaptador.
+- **Acompanhamento.** Consulta a cada 10 s com recuo e jitter nas leituras, limite automático de 2 h e "Verificar agora"; envio nunca repetido sozinho.
+- **Cancelamento.** Só onde o provedor tem rota (`SupportsCancel`); senão "parar de esperar", com o aviso de que ele pode cobrar. Alibaba: sem rota documentada.
+- **Resultado.** Mídia nova com `Origin` (sem prompt), inserida depois do clipe original ou só na biblioteca; falhas de rede ou do provedor deixam a tarefa registrada e nunca tocam no projeto.
+- **Fora do escopo (limitação).** Só clipes de imagem; animar o quadro de um vídeo no cursor fica para depois (exportar o quadro como imagem resolve).
+- **Não confirmado.** Nada disso foi exercitado contra a API real do Alibaba: campos, rotas e limites vêm da documentação consultada em 13/12/2026 e de respostas simuladas.
