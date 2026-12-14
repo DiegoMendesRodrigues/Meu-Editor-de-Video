@@ -4339,3 +4339,31 @@ d92ecd20	second of 720P video with audio
 ac8c95df	second of 720P video without audio
 57fadc75	Last frame
 16babae5	● Recording  {0}  ·  zoom on   (press F10 or click Stop to finish)
+0773d097	Accessory
+18516956	Accessory: {0}
+7d718a30	Face accessories
+4ae1d969	Beard
+8bdc8300	Mustache
+5b8b8e5f	Cap
+03ac06a6	Top hat
+b257744e	Color category
+b3d7de04	Party hat
+dde3b591	Crown
+39f04cba	Shift horizontally
+2b4e50df	Shift vertically
+666517a1	Headband (bandana)
+2e71811c	Accessory gallery
+dc87e888	Hero mask
+e3e4beed	Nose
+270ad261	Clown nose
+35d1dcb4	Bunny ears
+9c9b01b5	Cat ears
+b23a87a7	Facial hair
+f80c701e	Attaches 2D images (glasses, hats, mustache, beard, clown nose, mask…) to face points (local model) and follows the face in the video.
+e57ef883	Follow head tilt
+d31a6a79	Glasses
+dac59b25	Nerd glasses
+ffe53f7c	Sunglasses
+2b977e20	Square glasses
+3b6b1737	Round glasses
+0826280f	Glasses, hats, mustache, beard, clown nose and mask attached to the face, following the face in the video
