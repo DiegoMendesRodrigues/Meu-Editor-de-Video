@@ -75,6 +75,25 @@ public sealed class PlaybackSourceTests(SampleMedia media)
         Assert.NotNull(source.GetFrame(asset, media.Video, MediaTime.Zero, 320, 180));
     }
 
+    /// <summary>Reprodução ao contrário: o bloco decodificado em ordem inversa dá os mesmos quadros que a leitura direta.</summary>
+    [FFmpegFact]
+    public async Task Backward_stepping_matches_independent_reads()
+    {
+        using var reverse = NewVideo();
+        var asset = await AssetAsync(media.Video);
+
+        for (var i = 60; i >= 0; i -= 2)
+        {
+            var t = At(i / 25.0 + 0.001);
+            var viaCache = reverse.GetFrame(asset, media.Video, t, 160, 90);
+            using var fresh = NewVideo();
+            var direct = fresh.GetFrame(asset, media.Video, t, 160, 90);
+            Assert.NotNull(viaCache);
+            Assert.NotNull(direct);
+            Assert.Equal(direct.Pixels, viaCache.Pixels);
+        }
+    }
+
     [FFmpegFact]
     public async Task Image_asset_returns_same_instance_for_same_size()
     {

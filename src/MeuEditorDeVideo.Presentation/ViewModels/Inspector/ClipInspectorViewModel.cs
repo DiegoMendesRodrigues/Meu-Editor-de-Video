@@ -297,6 +297,21 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     [ObservableProperty]
     public partial Option<int>? SelectedSpeedRamp { get; set; }
 
+    /// <summary>Time Warp: interpolação suave (em S) entre os pontos da curva de velocidade.</summary>
+    [ObservableProperty]
+    public partial bool SpeedRampSmooth { get; set; }
+
+    /// <summary>O clipe tem curva de velocidade (mostra o desenho e a opção de suavizar).</summary>
+    [ObservableProperty]
+    public partial bool HasSpeedRamp { get; set; }
+
+    /// <summary>Desenho da curva de velocidade (geometria numa caixa de <see cref="SpeedRampPreviewWidth"/> × <see cref="SpeedRampPreviewHeight"/>).</summary>
+    [ObservableProperty]
+    public partial string SpeedRampPath { get; set; } = "";
+
+    public const double SpeedRampPreviewWidth = 200;
+    public const double SpeedRampPreviewHeight = 44;
+
     [ObservableProperty]
     public partial bool IsFrozen { get; set; }
 
@@ -425,7 +440,11 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
             OpticalFlow = clip.OpticalFlow;
             MotionBlur = Math.Round(clip.MotionBlur * 100);
             SelectedSpeedRamp = clip.SpeedRamp.Count < 2 ? SpeedRampOptions[0]
-                : SpeedRampOptions.FirstOrDefault(o => o.Value >= 0 && SpeedRamps.Presets[o.Value].Points.SequenceEqual(clip.SpeedRamp)) ?? SpeedRampOptions[^1];
+                : SpeedRampOptions.FirstOrDefault(o => o.Value >= 0 && SpeedRamps.Presets[o.Value].Points.SequenceEqual(clip.SpeedRamp)
+                    && SpeedRamps.Presets[o.Value].Smooth == clip.SpeedRampSmooth) ?? SpeedRampOptions[^1];
+            HasSpeedRamp = clip.SpeedRamp.Count >= 2;
+            SpeedRampSmooth = clip.SpeedRampSmooth;
+            SpeedRampPath = BuildSpeedRampPath(clip);
             IsFrozen = clip.FreezeAt is not null;
             ReverseClip = clip.Reverse;
             IsAnyAnimated = !clip.Keyframes.IsEmpty;
@@ -784,8 +803,34 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     partial void OnSelectedSpeedRampChanged(Option<int>? value)
     {
         if (_updating || value is null || value.Value == -2 || Current() is not { } cur) return;
-        var points = value.Value >= 0 ? SpeedRamps.Presets[value.Value].Points : [];
-        Timeline.Execute(new SetSpeedRampCommand(Timeline.SequenceId, cur.Clip.Id, points, value.Value >= 0 ? value.Label : null));
+        var preset = value.Value >= 0 ? SpeedRamps.Presets[value.Value] : default;
+        var points = value.Value >= 0 ? preset.Points : [];
+        Timeline.Execute(new SetSpeedRampCommand(Timeline.SequenceId, cur.Clip.Id, points, value.Value >= 0 ? value.Label : null, value.Value >= 0 && preset.Smooth));
+    }
+
+    partial void OnSpeedRampSmoothChanged(bool value)
+    {
+        if (_updating || Current() is not { } cur || cur.Clip.SpeedRamp.Count < 2 || cur.Clip.SpeedRampSmooth == value) return;
+        Timeline.Execute(new SetSpeedRampCommand(Timeline.SequenceId, cur.Clip.Id, cur.Clip.SpeedRamp, Name: null, Smooth: value));
+    }
+
+    /// <summary>Geometria ("M x,y L …") da velocidade relativa ao longo do clipe, em 0…1 no eixo X e 0…<see cref="SpeedRamps.MaxSpeed"/> (escala raiz) no Y.</summary>
+    public static string BuildSpeedRampPath(Clip clip)
+    {
+        if (clip.SpeedRamp.Count < 2) return "";
+        const int steps = 64;
+        var max = Math.Max(1.5, clip.SpeedRamp.Max(p => p.Speed) * 1.1);
+        var sb = new System.Text.StringBuilder();
+        for (var i = 0; i <= steps; i++)
+        {
+            var f = (double)i / steps;
+            var v = SpeedRamps.Raw(clip.SpeedRamp, f, clip.SpeedRampSmooth);
+            var x = f * SpeedRampPreviewWidth;
+            var y = SpeedRampPreviewHeight - Math.Clamp(v / max, 0, 1) * SpeedRampPreviewHeight;
+            sb.Append(i == 0 ? "M " : " L ").Append(x.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)).Append(',')
+              .Append(y.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture));
+        }
+        return sb.ToString();
     }
 
     /// <summary>Recorte › Aplicar recorte ao vídeo: o projeto (e a exportação) passa a ter o tamanho da área recortada.</summary>

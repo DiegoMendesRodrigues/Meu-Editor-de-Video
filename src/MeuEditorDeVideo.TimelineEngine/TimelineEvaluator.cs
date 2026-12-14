@@ -269,7 +269,7 @@ public static class TimelineEvaluator
 
         MediaTime? blendSource = null;
         var blendWeight = 0.0;
-        if ((clip.FrameBlending || clip.OpticalFlow) && clip.FreezeAt is null && !clip.Reverse && isMoving && clip.Speed.Value < 1 && asset.FrameRate is { } fr && fr.Value > 0)
+        if ((clip.FrameBlending || clip.OpticalFlow) && clip.FreezeAt is null && isMoving && clip.EffectiveSpeedAt(t) < 1 && asset.FrameRate is { } fr && fr.Value > 0)
         {
             // Mistura o quadro de origem atual com o seguinte, pela fração de tempo entre eles.
             var frame = fr.TimeToFrame(source);

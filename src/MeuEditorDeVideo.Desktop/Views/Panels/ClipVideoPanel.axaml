@@ -111,6 +111,13 @@
                     <ComboBox Grid.Column="1" ItemsSource="{Binding SpeedRampOptions}" SelectedItem="{Binding SelectedSpeedRamp}" HorizontalAlignment="Stretch"
                               AutomationProperties.Name="Curva de velocidade" ToolTip.Tip="{StaticResource Editor.Clipe.CurvaVelocidade.Dica}" />
                 </Grid>
+                <CheckBox Content="Time Warp: suavizar a curva" IsChecked="{Binding SpeedRampSmooth}" IsVisible="{Binding HasSpeedRamp}" Margin="0,0,0,4"
+                          AutomationProperties.Name="Suavizar a curva de velocidade"
+                          ToolTip.Tip="Troca a mudança linear de velocidade por uma transição suave (em S) entre os pontos da curva. A duração do clipe e o trecho usado não mudam." />
+                <Border IsVisible="{Binding HasSpeedRamp}" Width="200" Height="44" HorizontalAlignment="Left" Margin="92,0,0,8"
+                        BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" AutomationProperties.Name="Desenho da curva de velocidade">
+                    <Path Data="{Binding SpeedRampPath}" Stroke="{DynamicResource Med.Accent}" StrokeThickness="2" />
+                </Border>
                 <Grid ColumnDefinitions="92,*,40" Margin="0,0,0,8">
                     <TextBlock Text="{StaticResource Editor.Clipe.DesfoqueMovimento}" Classes="ins-label" TextWrapping="Wrap" />
                     <Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding MotionBlur}" VerticalAlignment="Center"

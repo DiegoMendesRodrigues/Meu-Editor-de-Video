@@ -142,9 +142,10 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.5.med"));
 
         Assert.Equal("1.5", loaded.FormatVersionOnDisk);
-        Assert.True(loaded.WasMigrated); // 1.5 → 1.6 (keyframes de efeito): campo novo, ausente = efeito sem animação
+        Assert.True(loaded.WasMigrated); // 1.5 → 1.6 → 1.7 (keyframes de efeito e Time Warp suave: campos novos, ausentes = neutros)
         AssertReference(loaded.Project);
         Assert.True(Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips).Effects[0].Keyframes.IsEmpty);
+        Assert.False(loaded.Project.MainSequence.Tracks[0].Clips[0].SpeedRampSmooth);
     }
 
     [Fact]
@@ -153,6 +154,16 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.6.med"));
 
         Assert.Equal("1.6", loaded.FormatVersionOnDisk);
+        Assert.True(loaded.WasMigrated); // 1.6 → 1.7 (Time Warp suave)
+        AssertReference(loaded.Project);
+    }
+
+    [Fact]
+    public async Task Arquivo_gravado_pela_versao_1_7_abre_com_os_mesmos_dados()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.7.med"));
+
+        Assert.Equal("1.7", loaded.FormatVersionOnDisk);
         Assert.False(loaded.WasMigrated);
         AssertReference(loaded.Project);
     }
@@ -181,6 +192,30 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var keys = Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips[0].Effects[0].Keyframes);
         Assert.Equal("brightness", keys.Key);
         Assert.Equal([new Keyframe(MediaTime.Zero, 10, Easing.Linear), new Keyframe(MediaTime.FromSeconds(1), 60, Easing.Hold)], keys.Value);
+    }
+
+    [Fact]
+    public async Task Time_Warp_e_inversao_do_clipe_sobrevivem_ao_salvar_e_abrir()
+    {
+        var reference = BuildReferenceProject();
+        var seq = reference.MainSequence;
+        var clip = seq.Tracks[0].Clips[0] with
+        {
+            Reverse = true,
+            SpeedRamp = SpeedRamps.Presets.First(p => p.Name == "Pulso").Points,
+            SpeedRampSmooth = true,
+        };
+        var project = reference.WithSequence(seq with { Tracks = seq.Tracks.SetItem(0, seq.Tracks[0] with { Clips = [clip] }) });
+        Directory.CreateDirectory(_root);
+        var target = Path.Combine(_root, "warp.med");
+        var store = NewStore();
+        await store.SaveAsync(new SaveRequest(project, target, IncludeMedia: false, new Dictionary<Guid, string>()));
+
+        var loaded = (await store.LoadAsync(target)).Project.MainSequence.Tracks[0].Clips[0];
+
+        Assert.True(loaded.Reverse);
+        Assert.True(loaded.SpeedRampSmooth);
+        Assert.Equal(clip.SpeedRamp, loaded.SpeedRamp);
     }
 
     [Fact]

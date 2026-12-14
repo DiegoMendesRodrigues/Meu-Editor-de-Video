@@ -49,7 +49,7 @@ public sealed class VideoFrameSource(bool hardwareDecoding, ILogger<VideoFrameSo
             {
                 MediaKind.Image => entry.Still(path, maxWidth, maxHeight),
                 MediaKind.ImageSequence when asset.Sequence is { } seq => entry.SequenceFrame(seq, asset.FrameRate ?? FrameRate.Fps30, sourceTime, maxWidth, maxHeight),
-                _ => entry.VideoFrame(sourceTime, maxWidth, maxHeight, hardwareDecoding),
+                _ => entry.VideoFrame(sourceTime, maxWidth, maxHeight, hardwareDecoding, (asset.FrameRate ?? FrameRate.Fps30).FrameDuration),
             };
         }
         catch (Exception ex) when (ex is FFmpegException or DecoderNotFoundException or InvalidOperationException or IOException)
@@ -100,7 +100,63 @@ public sealed class VideoFrameSource(bool hardwareDecoding, ILogger<VideoFrameSo
         private (int W, int H) _imageSize;
         private int _sequenceIndex = -1;
 
-        public BgraImage? VideoFrame(MediaTime at, int maxW, int maxH, bool hardware)
+        // Reprodução ao contrário (clipe invertido): decodificar para trás quadro a quadro exigiria uma busca ao quadro-chave
+        // a cada quadro (custo de um GOP inteiro por quadro). Em vez disso, ao detectar passos para trás, decodifica o trecho
+        // anterior em bloco (do quadro-chave até o instante pedido), guarda os quadros já convertidos e os serve em ordem inversa.
+        // O bloco é limitado por ReverseCacheBytes (por mídia) e por ReverseMaxFrames; é descartado ao voltar a avançar.
+        private readonly List<(MediaTime Start, MediaTime End, BgraImage Image)> _reverse = [];
+        private MediaTime _lastAt = MediaTime.Zero;
+        private bool _hasLast;
+        private static readonly MediaTime MaxBackwardStep = MediaTime.FromSeconds(3);
+
+        public BgraImage? VideoFrame(MediaTime at, int maxW, int maxH, bool hardware, MediaTime frameDuration)
+        {
+            var previous = _lastAt;
+            var hadPrevious = _hasLast;
+            _lastAt = at;
+            _hasLast = true;
+
+            if (_reverse.Count > 0)
+            {
+                if (_imageSize != (maxW, maxH)) _reverse.Clear();
+                else if (_reverse.Find(f => at >= f.Start && at < f.End) is { Image: { } hit }) return hit;
+            }
+
+            var backward = hadPrevious && at < previous && previous - at <= MaxBackwardStep;
+            if (!backward)
+            {
+                _reverse.Clear();
+                return ForwardFrame(at, maxW, maxH, hardware);
+            }
+
+            // Passo para trás sem quadro em cache: decodifica o bloco que termina em 'at'.
+            _reverse.Clear();
+            var perFrame = Math.Max(1L, (long)maxW * maxH * 4);
+            var frames = (int)Math.Clamp(ReverseCacheBytes / perFrame, 4, ReverseMaxFrames);
+            var from = MediaTime.Max(MediaTime.Zero, at - new MediaTime(frameDuration.Ticks * frames));
+            if (Reader is null) Open(Path, hardware);
+            var reader = Reader!;
+            var cursor = from;
+            for (var i = 0; i < frames + 2; i++)
+            {
+                if (!reader.Position(cursor, out _) || reader.CurrentSpan is not { } span) break;
+                if (_reverse.Count > 0 && span.Start <= _reverse[^1].Start) break; // não avançou (fim do arquivo)
+                _reverse.Add((span.Start, span.End, reader.ToBgraFit(maxW, maxH, _rotation)));
+                if (span.End > at) break;
+                cursor = span.End;
+            }
+            _imageSize = (maxW, maxH);
+            if (_reverse.Find(f => at >= f.Start && at < f.End) is { Image: { } found }) { _image = found; return found; }
+            return _reverse.Count > 0 ? _reverse[^1].Image : ForwardFrame(at, maxW, maxH, hardware);
+        }
+
+        /// <summary>Memória máxima do bloco de quadros da decodificação reversa, por mídia (BGRA já reduzido ao tamanho da visualização).</summary>
+        public const long ReverseCacheBytes = 192L * 1024 * 1024;
+
+        /// <summary>Máximo de quadros do bloco reverso (cerca de 4 s a 30 fps), mesmo com quadros pequenos.</summary>
+        public const int ReverseMaxFrames = 120;
+
+        private BgraImage? ForwardFrame(MediaTime at, int maxW, int maxH, bool hardware)
         {
             if (Reader is null) Open(Path, hardware);
             var reader = Reader!;
@@ -165,6 +221,7 @@ public sealed class VideoFrameSource(bool hardwareDecoding, ILogger<VideoFrameSo
 
         private void Close()
         {
+            _reverse.Clear();
             Reader?.Dispose();
             Reader = null;
             _file?.Dispose();

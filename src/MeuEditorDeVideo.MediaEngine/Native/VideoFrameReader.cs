@@ -19,6 +19,11 @@ internal sealed unsafe class VideoFrameReader : StreamDecoder
     private bool _atEnd;
     private bool _positioned;
 
+    /// <summary>Intervalo de tempo da mídia (início, fim exclusivo) coberto pelo quadro posicionado; nulo sem quadro.</summary>
+    public (MediaTime Start, MediaTime End)? CurrentSpan => HasFrame
+        ? (Av.StreamToTime(_currentPts, Stream->time_base, Stream->start_time), Av.StreamToTime(_currentEnd, Stream->time_base, Stream->start_time))
+        : null;
+
     /// <summary>Há um quadro posicionado (resultado do último <see cref="Position"/>).</summary>
     public bool HasFrame => _currentPts != long.MinValue;
 
