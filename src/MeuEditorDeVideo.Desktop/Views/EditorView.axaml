@@ -1326,7 +1326,7 @@
                                                     AutomationProperties.Name="Abrir Provedores para configurar a chave" />
                                         </StackPanel>
                                         <StackPanel IsVisible="{Binding HasOptions}" Spacing="6">
-                                            <TextBlock Text="Modelo" FontSize="11" />
+                                            <TextBlock Text="Modelo de IA" FontSize="11" />
                                             <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding SelectedOption}" HorizontalAlignment="Stretch" AutomationProperties.Name="Modelo para animar a imagem" />
                                             <StackPanel IsVisible="{Binding HasRegions}" Spacing="4">
                                                 <TextBlock Text="Região" FontSize="11" />

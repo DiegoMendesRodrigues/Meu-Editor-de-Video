@@ -935,7 +935,6 @@
 7f93841d	Estilo del subtítulo
 7fb47d4c	La grabación falló. {0}
 7fe9e5a9	Arrastre los puntos; haga clic para crear; el botón derecho elimina
-803b8572	Pulse Ctrl+F para buscar en el manual.
 803d8783	Ningún marcador nuevo que añadir.
 811994bb	Velocidad (0,1 a 16; 1 = normal)
 81290fc5	Añadir marcador (M)
@@ -4228,3 +4227,59 @@ c5a7f22c	Frente
 c148dee2	Un clip no se puede anclar a su propio rostro.
 6738fad5	Vídeo con el rostro
 35243110	Gafas de corazón
+a8aa08bb	, en la dirección {0}
+4615cfa8	La imagen SE ENVIARÁ al proveedor {0} (modelo {1}){2}.
+99279315	Abrir Proveedores
+e348b081	Abrir Proveedores para configurar la clave
+4c995d7e	Animar la imagen "{0}" y generar un vídeo ({1})
+479c91b8	Animar esta imagen
+58abbd77	Animar esta imagen…
+dd8d8aee	Animación con {0}
+d1fa52f0	Animaciones
+e712caf2	Animaciones en curso o pendientes
+7af6c3d9	Aviso de envío a la nube
+d33584d0	Cancelar la animación o dejar de esperar
+80c658b7	Cancelar o dejar de esperar
+c3dbc88f	Cómo debe moverse la imagen (opcional)
+2f971e23	Terminada. El vídeo aún no se ha importado.
+2a40aad8	Terminada: el vídeo está en la biblioteca del proyecto.
+edc79287	Coste estimado de la animación
+91124537	Ha tardado más de lo esperado. Use "Comprobar ahora" para consultar al proveedor.
+1a878a55	Descartar
+e5c2ae1f	Descartar la tarea
+c4d24b32	Duración (segundos)
+8a1f4d57	Duración de {0} a {1} segundos.
+f956ec9c	Duración del vídeo en segundos
+7318a86d	Enviado al proveedor. Puede seguir editando: cuando el vídeo esté listo, entra en la biblioteca del proyecto y, si lo ha elegido, en la línea de tiempo. El progreso aparece abajo y en Tareas, en el Centro.
+1147e37b	Elija la región.
+3384b510	Elija el modelo.
+2c9846f9	Imagen seleccionada para animar
+4f7bedbc	Imagen seleccionada: {0}
+4521716e	Importar el vídeo
+6d8e6c71	Importar el vídeo generado
+1864fb1a	Insertar después del clip
+26d1089c	Insertar el vídeo en la línea de tiempo, justo después del clip
+adb20c75	Mensaje de la animación
+7aed40ef	Modelo para animar la imagen
+2dba78c1	Motivo por el que no se puede animar
+38165a6d	Motivo del botón desactivado
+befa55f9	Ningún modelo del catálogo anima imágenes.
+297263fe	No se pudo confirmar el envío. No se repetirá automáticamente: use "Comprobar ahora" para consultar al proveedor.
+c7d5e5d5	No se pudo importar el vídeo: 
+3c16d0ed	No se pudo insertar: compruebe que la pista no esté bloqueada. El vídeo quedó en la biblioteca.
+f32568ca	No se encontró en el disco el archivo de la imagen "{0}".
+1225c758	El clip de origen no está en el proyecto abierto: el vídeo quedó solo en la biblioteca del proyecto.
+8f925add	El vídeo se importó a la biblioteca del proyecto.
+c0cbcd31	El vídeo se insertó justo después del clip original. Use Deshacer para volver atrás.
+ca1a97f1	Para animar una imagen, active la nube y registre la clave de un proveedor en Proveedores.
+ce2a9cdc	Precio no confirmado: el proveedor cobra al enviar y el coste no se puede estimar.
+c97688c1	Buscar en el manual (Ctrl+F)
+adcba465	Prompt de movimiento
+a89e62a7	Resolución del vídeo
+4c34ae43	Seleccione en la línea de tiempo un clip de imagen para animar.
+0f8ec14a	Aquí solo se pueden animar imágenes. Para un vídeo, exporte el fotograma como imagen e impórtelo.
+bb2e9e58	Tareas consultadas al proveedor.
+26718f30	Comprobar la tarea ahora
+493a9e9d	Comprobar ahora
+434be054	región {0}
+dae58fb2	{0} s

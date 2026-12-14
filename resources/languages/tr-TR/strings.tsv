@@ -2086,7 +2086,6 @@ a833a2ff	Kareyi doldur
 e1603818	Hazırlanıyor
 d2b92596	Hazırlanıyor…
 ef42bcf4	Ayrıntıları koru
-803b8572	Kılavuzda aramak için Ctrl+F tuşlarına basın.
 bdf1d163	Siyah beyaz
 8778d1c1	Çevresi siyah beyaz
 094ce26d	Sert siyah beyaz, derin gölgelerle.
@@ -4770,3 +4769,59 @@ c5a7f22c	Alın
 c148dee2	Bir klip kendi yüzüne sabitlenemez.
 6738fad5	Yüzün olduğu video
 35243110	Kalp gözlük
+a8aa08bb	, {0} adresinde
+4615cfa8	Görüntü {0} sağlayıcısına (model {1}) GÖNDERİLECEK{2}.
+99279315	Sağlayıcıları Aç
+e348b081	Anahtarı yapılandırmak için Sağlayıcıları Aç
+4c995d7e	"{0}" görüntüsünü canlandır ve bir video oluştur ({1})
+479c91b8	Bu görüntüyü canlandır
+58abbd77	Bu görüntüyü canlandır…
+dd8d8aee	{0} ile animasyon
+d1fa52f0	Animasyonlar
+e712caf2	Devam eden veya bekleyen animasyonlar
+7af6c3d9	Buluta gönderim uyarısı
+d33584d0	Animasyonu iptal et veya beklemeyi bırak
+80c658b7	İptal et veya beklemeyi bırak
+c3dbc88f	Görüntü nasıl hareket etmeli (isteğe bağlı)
+2f971e23	Tamamlandı. Video henüz içe aktarılmadı.
+2a40aad8	Tamamlandı: video projenin kitaplığında.
+edc79287	Animasyonun tahmini maliyeti
+91124537	Beklenenden uzun sürdü. Sağlayıcıya sormak için "Şimdi denetle" seçeneğini kullanın.
+1a878a55	At
+e5c2ae1f	Görevi at
+c4d24b32	Süre (saniye)
+8a1f4d57	Süre {0} ile {1} saniye arasında.
+f956ec9c	Videonun saniye cinsinden süresi
+7318a86d	Sağlayıcıya gönderildi. Düzenlemeye devam edebilirsiniz: video hazır olduğunda proje kitaplığına ve, seçtiyseniz, zaman çizelgesine eklenir. İlerleme aşağıda ve Merkez'deki Görevler'de görünür.
+1147e37b	Bölgeyi seçin.
+3384b510	Modeli seçin.
+2c9846f9	Canlandırılmak üzere seçilen görüntü
+4f7bedbc	Seçilen görüntü: {0}
+4521716e	Videoyu içe aktar
+6d8e6c71	Oluşturulan videoyu içe aktar
+1864fb1a	Klipten sonra ekle
+26d1089c	Videoyu zaman çizelgesine, klipten hemen sonra ekle
+adb20c75	Animasyon mesajı
+7aed40ef	Görüntüyü canlandıracak model
+2dba78c1	Canlandırılamama nedeni
+38165a6d	Düğmenin devre dışı olma nedeni
+befa55f9	Katalogdaki hiçbir model görüntü canlandırmıyor.
+297263fe	Gönderim doğrulanamadı. Kendiliğinden tekrarlanmayacak: sağlayıcıya sormak için "Şimdi denetle" seçeneğini kullanın.
+c7d5e5d5	Video içe aktarılamadı: 
+3c16d0ed	Eklenemedi: parçanın kilitli olmadığını kontrol edin. Video kitaplıkta kaldı.
+f32568ca	"{0}" görüntü dosyası diskte bulunamadı.
+1225c758	Kaynak klip açık projede değil: video yalnızca projenin kitaplığında kaldı.
+8f925add	Video projenin kitaplığına aktarıldı.
+c0cbcd31	Video, özgün klipten hemen sonra eklendi. Geri dönmek için Geri Al'ı kullanın.
+ca1a97f1	Bir görüntüyü canlandırmak için bulutu açın ve Sağlayıcılar'da bir sağlayıcının anahtarını kaydedin.
+ce2a9cdc	Fiyat doğrulanmadı: sağlayıcı gönderim sırasında ücret alır ve maliyet tahmin edilemez.
+c97688c1	Kılavuzda ara (Ctrl+F)
+adcba465	Hareket istemi
+a89e62a7	Video çözünürlüğü
+4c34ae43	Canlandırmak için zaman çizelgesinde bir görüntü klibi seçin.
+0f8ec14a	Burada yalnızca görüntüler canlandırılabilir. Video için kareyi görüntü olarak dışa aktarıp içe aktarın.
+bb2e9e58	Görevler sağlayıcıdan denetlendi.
+26718f30	Görevi şimdi denetle
+493a9e9d	Şimdi denetle
+434be054	{0} bölgesi
+dae58fb2	{0} sn

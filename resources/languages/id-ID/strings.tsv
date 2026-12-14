@@ -2086,7 +2086,6 @@ a833a2ff	Isi bingkai
 e1603818	Menyiapkan
 d2b92596	Menyiapkan…
 ef42bcf4	Pertahankan detail
-803b8572	Tekan Ctrl+F untuk mencari di manual.
 bdf1d163	Hitam dan putih
 8778d1c1	Hitam dan putih di sekitar
 094ce26d	Hitam dan putih tegas, dengan bayangan dalam.
@@ -4770,3 +4769,59 @@ c5a7f22c	Dahi
 c148dee2	Klip tidak dapat ditambatkan ke wajahnya sendiri.
 6738fad5	Video berisi wajah
 35243110	Kacamata hati
+a8aa08bb	, di alamat {0}
+4615cfa8	Gambar AKAN DIKIRIM ke penyedia {0} (model {1}){2}.
+99279315	Buka Penyedia
+e348b081	Buka Penyedia untuk mengatur kunci
+4c995d7e	Animasikan gambar "{0}" dan buat video ({1})
+479c91b8	Animasikan gambar ini
+58abbd77	Animasikan gambar ini…
+dd8d8aee	Animasi dengan {0}
+d1fa52f0	Animasi
+e712caf2	Animasi yang sedang berjalan atau tertunda
+7af6c3d9	Peringatan pengiriman ke cloud
+d33584d0	Batalkan animasi atau berhenti menunggu
+80c658b7	Batalkan atau berhenti menunggu
+c3dbc88f	Bagaimana gambar harus bergerak (opsional)
+2f971e23	Selesai. Video belum diimpor.
+2a40aad8	Selesai: video ada di pustaka proyek.
+edc79287	Perkiraan biaya animasi
+91124537	Lebih lama dari yang diperkirakan. Gunakan "Periksa sekarang" untuk menanyakan ke penyedia.
+1a878a55	Buang
+e5c2ae1f	Buang tugas
+c4d24b32	Durasi (detik)
+8a1f4d57	Durasi {0} hingga {1} detik.
+f956ec9c	Durasi video dalam detik
+7318a86d	Terkirim ke penyedia. Anda dapat terus mengedit: saat video siap, video masuk ke pustaka proyek dan, jika Anda memilihnya, ke lini masa. Perkembangan muncul di bawah dan di Tugas, di Pusat.
+1147e37b	Pilih wilayah.
+3384b510	Pilih model.
+2c9846f9	Gambar yang dipilih untuk dianimasikan
+4f7bedbc	Gambar yang dipilih: {0}
+4521716e	Impor video
+6d8e6c71	Impor video yang dihasilkan
+1864fb1a	Sisipkan setelah klip
+26d1089c	Sisipkan video di lini masa, tepat setelah klip
+adb20c75	Pesan animasi
+7aed40ef	Model untuk menganimasikan gambar
+2dba78c1	Alasan tidak dapat dianimasikan
+38165a6d	Alasan tombol dinonaktifkan
+befa55f9	Tidak ada model di katalog yang menganimasikan gambar.
+297263fe	Pengiriman tidak dapat dikonfirmasi. Pengiriman tidak akan diulang otomatis: gunakan "Periksa sekarang" untuk menanyakan ke penyedia.
+c7d5e5d5	Tidak dapat mengimpor video: 
+3c16d0ed	Tidak dapat menyisipkan: pastikan trek tidak terkunci. Video tetap ada di pustaka.
+f32568ca	File gambar "{0}" tidak ditemukan di disk.
+1225c758	Klip sumber tidak ada di proyek yang terbuka: video hanya tersimpan di pustaka proyek.
+8f925add	Video diimpor ke pustaka proyek.
+c0cbcd31	Video disisipkan tepat setelah klip asli. Gunakan Urungkan untuk kembali.
+ca1a97f1	Untuk menganimasikan gambar, aktifkan cloud dan daftarkan kunci penyedia di Penyedia.
+ce2a9cdc	Harga belum dikonfirmasi: penyedia menagih saat pengiriman dan biaya tidak dapat diperkirakan.
+c97688c1	Cari di panduan (Ctrl+F)
+adcba465	Prompt gerakan
+a89e62a7	Resolusi video
+4c34ae43	Pilih klip gambar di lini masa untuk dianimasikan.
+0f8ec14a	Hanya gambar yang dapat dianimasikan di sini. Untuk video, ekspor frame sebagai gambar lalu impor.
+bb2e9e58	Tugas diperiksa ke penyedia.
+26718f30	Periksa tugas sekarang
+493a9e9d	Periksa sekarang
+434be054	wilayah {0}
+dae58fb2	{0} dtk

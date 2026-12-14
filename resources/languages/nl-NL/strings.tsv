@@ -2086,7 +2086,6 @@ a833a2ff	Beeld vullen
 e1603818	Voorbereiden
 d2b92596	Voorbereiden…
 ef42bcf4	Details behouden
-803b8572	Druk op Ctrl+F om in de handleiding te zoeken.
 bdf1d163	Zwart-wit
 8778d1c1	Zwart-wit eromheen
 094ce26d	Hard zwart-wit, met diepe schaduwen.
@@ -4770,3 +4769,59 @@ c5a7f22c	Voorhoofd
 c148dee2	Een clip kan niet aan zijn eigen gezicht worden verankerd.
 6738fad5	Video met het gezicht
 35243110	Hartvormige bril
+a8aa08bb	, op adres {0}
+4615cfa8	De afbeelding WORDT VERSTUURD naar de provider {0} (model {1}){2}.
+99279315	Providers openen
+e348b081	Providers openen om de sleutel in te stellen
+4c995d7e	De afbeelding "{0}" animeren en een video maken ({1})
+479c91b8	Deze afbeelding animeren
+58abbd77	Deze afbeelding animeren…
+dd8d8aee	Animatie met {0}
+d1fa52f0	Animaties
+e712caf2	Animaties die bezig of in behandeling zijn
+7af6c3d9	Waarschuwing voor verzending naar de cloud
+d33584d0	De animatie annuleren of niet meer wachten
+80c658b7	Annuleren of niet meer wachten
+c3dbc88f	Hoe de afbeelding moet bewegen (optioneel)
+2f971e23	Voltooid. De video is nog niet geïmporteerd.
+2a40aad8	Voltooid: de video staat in de bibliotheek van het project.
+edc79287	Geschatte kosten van de animatie
+91124537	Het duurde langer dan verwacht. Gebruik "Nu controleren" om de provider te raadplegen.
+1a878a55	Verwerpen
+e5c2ae1f	De taak verwerpen
+c4d24b32	Duur (seconden)
+8a1f4d57	Duur van {0} tot {1} seconden.
+f956ec9c	Duur van de video in seconden
+7318a86d	Naar de provider verstuurd. U kunt doorgaan met bewerken: zodra de video klaar is, komt hij in de bibliotheek van het project en, als u dat hebt gekozen, op de tijdlijn. De voortgang staat hieronder en bij Taken in het Centrum.
+1147e37b	Kies de regio.
+3384b510	Kies het model.
+2c9846f9	Geselecteerde afbeelding om te animeren
+4f7bedbc	Geselecteerde afbeelding: {0}
+4521716e	De video importeren
+6d8e6c71	De gegenereerde video importeren
+1864fb1a	Invoegen na de clip
+26d1089c	De video op de tijdlijn invoegen, direct na de clip
+adb20c75	Bericht van de animatie
+7aed40ef	Model om de afbeelding te animeren
+2dba78c1	Reden waarom animeren niet kan
+38165a6d	Reden van de uitgeschakelde knop
+befa55f9	Geen enkel model in de catalogus animeert afbeeldingen.
+297263fe	Het versturen kon niet worden bevestigd. Het wordt niet automatisch herhaald: gebruik "Nu controleren" om de provider te raadplegen.
+c7d5e5d5	De video kon niet worden geïmporteerd: 
+3c16d0ed	Invoegen is niet gelukt: controleer of het spoor niet is vergrendeld. De video staat in de bibliotheek.
+f32568ca	Het bestand van de afbeelding "{0}" is niet op de schijf gevonden.
+1225c758	De oorspronkelijke clip staat niet in het geopende project: de video staat alleen in de bibliotheek van het project.
+8f925add	De video is geïmporteerd in de bibliotheek van het project.
+c0cbcd31	De video is direct na de oorspronkelijke clip ingevoegd. Gebruik Ongedaan maken om terug te gaan.
+ca1a97f1	Om een afbeelding te animeren, schakelt u de cloud in en registreert u de sleutel van een provider bij Providers.
+ce2a9cdc	Prijs niet bevestigd: de provider rekent bij het versturen af en de kosten kunnen niet worden geschat.
+c97688c1	Zoeken in de handleiding (Ctrl+F)
+adcba465	Bewegingsprompt
+a89e62a7	Resolutie van de video
+4c34ae43	Selecteer op de tijdlijn een afbeeldingsclip om te animeren.
+0f8ec14a	Hier kunnen alleen afbeeldingen worden geanimeerd. Exporteer voor een video het frame als afbeelding en importeer het.
+bb2e9e58	Taken bij de provider gecontroleerd.
+26718f30	De taak nu controleren
+493a9e9d	Nu controleren
+434be054	regio {0}
+dae58fb2	{0} s

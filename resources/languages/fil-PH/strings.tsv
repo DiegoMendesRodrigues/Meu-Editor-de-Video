@@ -2086,7 +2086,6 @@ a833a2ff	Punuin ang frame
 e1603818	Naghahanda
 d2b92596	Naghahanda…
 ef42bcf4	I-preserve ang detalye
-803b8572	Pindutin ang Ctrl+F para maghanap sa manual.
 bdf1d163	Black and white
 8778d1c1	Black and white sa paligid
 094ce26d	Matigas na black and white, na may malalalim na anino.
@@ -4770,3 +4769,59 @@ c5a7f22c	Noo
 c148dee2	Hindi maaaring i-angkla ang isang clip sa sarili nitong mukha.
 6738fad5	Video na may mukha
 35243110	Salamin na puso
+a8aa08bb	, sa address na {0}
+4615cfa8	IPAPADALA ang larawan sa provider na {0} (modelo {1}){2}.
+99279315	Buksan ang Mga Provider
+e348b081	Buksan ang Mga Provider para i-configure ang key
+4c995d7e	I-animate ang larawang "{0}" at gumawa ng video ({1})
+479c91b8	I-animate ang larawang ito
+58abbd77	I-animate ang larawang ito…
+dd8d8aee	Animation gamit ang {0}
+d1fa52f0	Mga Animation
+e712caf2	Mga animation na isinasagawa o nakabinbin
+7af6c3d9	Paunawa sa pagpapadala sa cloud
+d33584d0	Kanselahin ang animation o itigil ang paghihintay
+80c658b7	Kanselahin o itigil ang paghihintay
+c3dbc88f	Paano dapat gumalaw ang larawan (opsyonal)
+2f971e23	Tapos na. Hindi pa na-import ang video.
+2a40aad8	Tapos na: nasa library ng proyekto ang video.
+edc79287	Tinatayang gastos ng animation
+91124537	Natagalan nang higit sa inaasahan. Gamitin ang "Suriin ngayon" para tanungin ang provider.
+1a878a55	Itapon
+e5c2ae1f	Itapon ang gawain
+c4d24b32	Tagal (segundo)
+8a1f4d57	Tagal na {0} hanggang {1} segundo.
+f956ec9c	Tagal ng video sa segundo
+7318a86d	Naipadala sa provider. Maaari kang magpatuloy sa pag-edit: kapag handa na ang video, mapupunta ito sa library ng proyekto at, kung pinili mo, sa timeline. Makikita ang progreso sa ibaba at sa Mga Gawain, sa Central.
+1147e37b	Piliin ang rehiyon.
+3384b510	Piliin ang modelo.
+2c9846f9	Larawang napili para i-animate
+4f7bedbc	Napiling larawan: {0}
+4521716e	I-import ang video
+6d8e6c71	I-import ang nabuong video
+1864fb1a	Ipasok pagkatapos ng clip
+26d1089c	Ipasok ang video sa timeline, kasunod agad ng clip
+adb20c75	Mensahe ng animation
+7aed40ef	Modelo para i-animate ang larawan
+2dba78c1	Dahilan kung bakit hindi ma-animate
+38165a6d	Dahilan kung bakit naka-disable ang button
+befa55f9	Walang modelo sa catalog na nag-a-animate ng larawan.
+297263fe	Hindi makumpirma ang pagpapadala. Hindi ito uulitin nang kusa: gamitin ang "Suriin ngayon" para tanungin ang provider.
+c7d5e5d5	Hindi ma-import ang video: 
+3c16d0ed	Hindi maipasok: tiyaking hindi naka-lock ang track. Nanatili ang video sa library.
+f32568ca	Hindi nahanap sa disk ang file ng larawang "{0}".
+1225c758	Wala sa bukas na proyekto ang pinagmulang clip: nanatili lang sa library ng proyekto ang video.
+8f925add	Na-import ang video sa library ng proyekto.
+c0cbcd31	Naipasok ang video kasunod agad ng orihinal na clip. Gamitin ang I-undo para bumalik.
+ca1a97f1	Para mag-animate ng larawan, i-on ang cloud at ilagay ang key ng isang provider sa Mga Provider.
+ce2a9cdc	Hindi kumpirmado ang presyo: naniningil ang provider sa pagpapadala at hindi matantya ang gastos.
+c97688c1	Maghanap sa manwal (Ctrl+F)
+adcba465	Prompt ng galaw
+a89e62a7	Resolusyon ng video
+4c34ae43	Pumili sa timeline ng clip ng larawan na i-a-animate.
+0f8ec14a	Larawan lang ang maaaring i-animate dito. Para sa video, i-export ang frame bilang larawan at i-import ito.
+bb2e9e58	Nasuri sa provider ang mga gawain.
+26718f30	Suriin ang gawain ngayon
+493a9e9d	Suriin ngayon
+434be054	rehiyon {0}
+dae58fb2	{0} s

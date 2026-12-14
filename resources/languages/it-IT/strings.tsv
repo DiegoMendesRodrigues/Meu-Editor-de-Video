@@ -2084,7 +2084,6 @@ a833a2ff	Riempi fotogramma
 e1603818	Preparazione
 d2b92596	Preparazione…
 ef42bcf4	Mantieni i dettagli
-803b8572	Premi Ctrl+F per cercare nel manuale.
 bdf1d163	Bianco e nero
 8778d1c1	Bianco e nero intorno
 094ce26d	Bianco e nero duro, con ombre profonde.
@@ -4768,3 +4767,59 @@ c5a7f22c	Fronte
 c148dee2	Una clip non può essere ancorata al proprio viso.
 6738fad5	Video con il viso
 35243110	Occhiali a cuore
+a8aa08bb	, all'indirizzo {0}
+4615cfa8	L'immagine VERRÀ INVIATA al provider {0} (modello {1}){2}.
+99279315	Apri Provider
+e348b081	Apri Provider per configurare la chiave
+4c995d7e	Anima l'immagine "{0}" e genera un video ({1})
+479c91b8	Anima questa immagine
+58abbd77	Anima questa immagine…
+dd8d8aee	Animazione con {0}
+d1fa52f0	Animazioni
+e712caf2	Animazioni in corso o in sospeso
+7af6c3d9	Avviso di invio al cloud
+d33584d0	Annulla l'animazione o smetti di attendere
+80c658b7	Annulla o smetti di attendere
+c3dbc88f	Come deve muoversi l'immagine (facoltativo)
+2f971e23	Completata. Il video non è ancora stato importato.
+2a40aad8	Completata: il video è nella libreria del progetto.
+edc79287	Costo stimato dell'animazione
+91124537	Ci ha messo più del previsto. Usa "Verifica ora" per interrogare il provider.
+1a878a55	Scarta
+e5c2ae1f	Scarta l'attività
+c4d24b32	Durata (secondi)
+8a1f4d57	Durata da {0} a {1} secondi.
+f956ec9c	Durata del video in secondi
+7318a86d	Inviata al provider. Puoi continuare a modificare: quando il video sarà pronto, entrerà nella libreria del progetto e, se lo hai scelto, nella timeline. L'avanzamento appare qui sotto e in Attività, nel Centro.
+1147e37b	Scegli la regione.
+3384b510	Scegli il modello.
+2c9846f9	Immagine selezionata da animare
+4f7bedbc	Immagine selezionata: {0}
+4521716e	Importa il video
+6d8e6c71	Importa il video generato
+1864fb1a	Inserisci dopo la clip
+26d1089c	Inserisci il video nella timeline, subito dopo la clip
+adb20c75	Messaggio dell'animazione
+7aed40ef	Modello per animare l'immagine
+2dba78c1	Motivo per cui non si può animare
+38165a6d	Motivo del pulsante disattivato
+befa55f9	Nessun modello del catalogo anima immagini.
+297263fe	Impossibile confermare l'invio. Non verrà ripetuto automaticamente: usa "Verifica ora" per interrogare il provider.
+c7d5e5d5	Impossibile importare il video: 
+3c16d0ed	Impossibile inserire: controlla che la traccia non sia bloccata. Il video è rimasto nella libreria.
+f32568ca	Il file dell'immagine "{0}" non è stato trovato sul disco.
+1225c758	La clip di origine non è nel progetto aperto: il video è rimasto solo nella libreria del progetto.
+8f925add	Il video è stato importato nella libreria del progetto.
+c0cbcd31	Il video è stato inserito subito dopo la clip originale. Usa Annulla per tornare indietro.
+ca1a97f1	Per animare un'immagine, attiva il cloud e registra la chiave di un provider in Provider.
+ce2a9cdc	Prezzo non confermato: il provider addebita all'invio e il costo non può essere stimato.
+c97688c1	Cerca nel manuale (Ctrl+F)
+adcba465	Prompt di movimento
+a89e62a7	Risoluzione del video
+4c34ae43	Seleziona nella timeline una clip di immagine da animare.
+0f8ec14a	Qui si possono animare solo immagini. Per un video, esporta il fotogramma come immagine e importalo.
+bb2e9e58	Attività verificate presso il provider.
+26718f30	Verifica l'attività ora
+493a9e9d	Verifica ora
+434be054	regione {0}
+dae58fb2	{0} s

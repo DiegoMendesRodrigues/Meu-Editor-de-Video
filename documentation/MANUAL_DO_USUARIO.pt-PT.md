@@ -720,6 +720,13 @@ O **Histórico de consumo** lista cada operação com a data e a hora, o modelo,
 
 O separador **IA Remota** do painel Propriedades (à direita) envia pedidos às IAs remotas sem sair da edição. Escolha um modelo entre os dos fornecedores ativados, use como entrada o clipe selecionado na linha temporal (o ficheiro inteiro) ou multimédia do separador Biblioteca, escreva o pedido e envie. O envio pede o seu consentimento e aparece também na Central (Tarefas, Histórico de consumo e Biblioteca). Quando a tarefa termina, o resultado é transferido, entra automaticamente na biblioteca do projeto e é colocado na linha temporal, e o editor avisa-o disso; **Rever no monitor** mostra o resultado no monitor, e **Inserir na linha do tempo** leva-o para o projeto. **Anular** desfaz a inserção.
 
+**Animar esta imagem.** No topo do separador **IA Remota**, o cartão **Animar esta imagem** transforma um clipe de **imagem** da linha temporal num vídeo curto. Selecione o clipe, escolha o **Modelo de IA** (só aparecem os modelos que animam imagens e cujo fornecedor já tem chave; nos fornecedores por região, como o Alibaba, escolha também a **Região**), escreva, se quiser, como a imagem se deve mover, e ajuste a **Duração** e a **Resolução** dentro dos limites do modelo. O ecrã mostra o custo estimado (ou **Preço não confirmado**, quando o catálogo não traz o preço) e avisa para onde a imagem será enviada.
+
+- O envio só acontece depois de confirmar no diálogo, que mostra o fornecedor, o modelo, o destino, o custo estimado, a duração e a resolução, e avisa que a imagem será enviada para a nuvem. Sem confirmação, nada sai do computador. Com a nuvem desligada ou sem chave, o botão fica desativado e o ecrã indica o motivo e leva a **Fornecedores**.
+- A tarefa continua mesmo que feche a aplicação: ao reabrir, reaparece em **Animações**, onde pode **Verificar agora**, **Importar o vídeo** ou **Descartar**. Nenhuma chave nem endereço assinado é guardado no projeto.
+- O vídeo gerado entra como um **multimédia novo** da biblioteca (com a origem registada) e, se a opção estiver marcada, na linha temporal logo a seguir ao clipe original. A imagem original não é alterada. **Cancelar ou deixar de esperar** cancela no fornecedor quando este o permite; quando não permite, apenas deixa de acompanhar, e o fornecedor ainda pode concluir e cobrar.
+- Só é possível animar imagens aqui. Para animar o fotograma de um vídeo, exporte o fotograma como imagem e importe-o.
+
 ![Separador IA Remota das propriedades, com um modelo de vídeo escolhido e o pedido.](imagens/pt-PT/ia-remota-editor.jpg)
 
 ### Exemplo: vídeo e imagem com IA remota

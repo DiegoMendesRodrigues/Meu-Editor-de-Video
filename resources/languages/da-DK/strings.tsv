@@ -2086,7 +2086,6 @@ a833a2ff	Udfyld billede
 e1603818	Forbereder
 d2b92596	Forbereder…
 ef42bcf4	Bevar detaljer
-803b8572	Tryk på Ctrl+F for at søge i manualen.
 bdf1d163	Sort og hvid
 8778d1c1	Sort og hvid omkring
 094ce26d	Hård sort og hvid med dybe skygger.
@@ -4770,3 +4769,59 @@ c5a7f22c	Pande
 c148dee2	Et klip kan ikke forankres til sit eget ansigt.
 6738fad5	Video med ansigtet
 35243110	Hjertebriller
+a8aa08bb	, på adressen {0}
+4615cfa8	Billedet SENDES til udbyderen {0} (model {1}){2}.
+99279315	Åbn Udbydere
+e348b081	Åbn Udbydere for at konfigurere nøglen
+4c995d7e	Animer billedet "{0}" og generer en video ({1})
+479c91b8	Animer dette billede
+58abbd77	Animer dette billede…
+dd8d8aee	Animation med {0}
+d1fa52f0	Animationer
+e712caf2	Igangværende eller ventende animationer
+7af6c3d9	Advarsel om afsendelse til skyen
+d33584d0	Annuller animationen eller stop med at vente
+80c658b7	Annuller eller stop med at vente
+c3dbc88f	Hvordan billedet skal bevæge sig (valgfrit)
+2f971e23	Fuldført. Videoen er endnu ikke importeret.
+2a40aad8	Fuldført: videoen er i projektets bibliotek.
+edc79287	Anslået pris for animationen
+91124537	Det tog længere end forventet. Brug "Tjek nu" for at spørge udbyderen.
+1a878a55	Kassér
+e5c2ae1f	Kassér opgaven
+c4d24b32	Varighed (sekunder)
+8a1f4d57	Varighed fra {0} til {1} sekunder.
+f956ec9c	Videoens varighed i sekunder
+7318a86d	Sendt til udbyderen. Du kan fortsætte med at redigere: når videoen er klar, kommer den i projektets bibliotek og, hvis du har valgt det, på tidslinjen. Fremdriften vises nedenfor og under Opgaver i Centret.
+1147e37b	Vælg regionen.
+3384b510	Vælg modellen.
+2c9846f9	Billede valgt til animation
+4f7bedbc	Valgt billede: {0}
+4521716e	Importér videoen
+6d8e6c71	Importér den genererede video
+1864fb1a	Indsæt efter klippet
+26d1089c	Indsæt videoen på tidslinjen lige efter klippet
+adb20c75	Besked om animationen
+7aed40ef	Model til animation af billedet
+2dba78c1	Årsag til at der ikke kan animeres
+38165a6d	Årsag til den deaktiverede knap
+befa55f9	Ingen model i kataloget animerer billeder.
+297263fe	Afsendelsen kunne ikke bekræftes. Den gentages ikke automatisk: brug "Tjek nu" for at spørge udbyderen.
+c7d5e5d5	Videoen kunne ikke importeres: 
+3c16d0ed	Kunne ikke indsætte: tjek, at sporet ikke er låst. Videoen blev i biblioteket.
+f32568ca	Billedfilen "{0}" blev ikke fundet på disken.
+1225c758	Kildeklippet er ikke i det åbne projekt: videoen blev kun i projektets bibliotek.
+8f925add	Videoen blev importeret til projektets bibliotek.
+c0cbcd31	Videoen blev indsat lige efter det oprindelige klip. Brug Fortryd for at gå tilbage.
+ca1a97f1	For at animere et billede skal du slå skyen til og registrere en udbyders nøgle under Udbydere.
+ce2a9cdc	Pris ikke bekræftet: udbyderen opkræver ved afsendelse, og prisen kan ikke anslås.
+c97688c1	Søg i manualen (Ctrl+F)
+adcba465	Bevægelsesprompt
+a89e62a7	Videoens opløsning
+4c34ae43	Vælg et billedklip på tidslinjen for at animere.
+0f8ec14a	Kun billeder kan animeres her. For en video skal du eksportere billedet som billede og importere det.
+bb2e9e58	Opgaver hos udbyderen er tjekket.
+26718f30	Tjek opgaven nu
+493a9e9d	Tjek nu
+434be054	region {0}
+dae58fb2	{0} s

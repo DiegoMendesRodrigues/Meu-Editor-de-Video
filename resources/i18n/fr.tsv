@@ -1011,7 +1011,6 @@
 7f93c4ec	Encodeur : {0}
 7fb47d4c	L'enregistrement a échoué. {0}
 7fe9e5a9	Faites glisser les points ; cliquez pour créer ; le clic droit supprime
-803b8572	Appuyez sur Ctrl+F pour rechercher dans le manuel.
 803d8783	Aucun nouveau marqueur à ajouter.
 811994bb	Vitesse (0,1 à 16 ; 1 = normale)
 81290fc5	Ajouter un marqueur (M)
@@ -4450,3 +4449,59 @@ c5a7f22c	Front
 c148dee2	Un clip ne peut pas être ancré à son propre visage.
 6738fad5	Vidéo avec le visage
 35243110	Lunettes cœur
+a8aa08bb	, à l'adresse {0}
+4615cfa8	L'image SERA ENVOYÉE au fournisseur {0} (modèle {1}){2}.
+99279315	Ouvrir Fournisseurs
+e348b081	Ouvrir Fournisseurs pour configurer la clé
+4c995d7e	Animer l'image "{0}" et générer une vidéo ({1})
+479c91b8	Animer cette image
+58abbd77	Animer cette image…
+dd8d8aee	Animation avec {0}
+d1fa52f0	Animations
+e712caf2	Animations en cours ou en attente
+7af6c3d9	Avertissement d'envoi vers le cloud
+d33584d0	Annuler l'animation ou ne plus attendre
+80c658b7	Annuler ou ne plus attendre
+c3dbc88f	Comment l'image doit bouger (facultatif)
+2f971e23	Terminée. La vidéo n'a pas encore été importée.
+2a40aad8	Terminée : la vidéo est dans la bibliothèque du projet.
+edc79287	Coût estimé de l'animation
+91124537	Cela a pris plus de temps que prévu. Utilisez "Vérifier maintenant" pour interroger le fournisseur.
+1a878a55	Abandonner
+e5c2ae1f	Abandonner la tâche
+c4d24b32	Durée (secondes)
+8a1f4d57	Durée de {0} à {1} secondes.
+f956ec9c	Durée de la vidéo en secondes
+7318a86d	Envoyé au fournisseur. Vous pouvez continuer à monter : quand la vidéo sera prête, elle entrera dans la bibliothèque du projet et, si vous l'avez choisi, dans la timeline. La progression apparaît ci-dessous et dans Tâches, dans le Centre.
+1147e37b	Choisissez la région.
+3384b510	Choisissez le modèle.
+2c9846f9	Image sélectionnée pour l'animation
+4f7bedbc	Image sélectionnée : {0}
+4521716e	Importer la vidéo
+6d8e6c71	Importer la vidéo générée
+1864fb1a	Insérer après le clip
+26d1089c	Insérer la vidéo dans la timeline, juste après le clip
+adb20c75	Message de l'animation
+7aed40ef	Modèle pour animer l'image
+2dba78c1	Raison pour laquelle l'animation est impossible
+38165a6d	Raison du bouton désactivé
+befa55f9	Aucun modèle du catalogue n'anime les images.
+297263fe	Impossible de confirmer l'envoi. Il ne sera pas répété automatiquement : utilisez "Vérifier maintenant" pour interroger le fournisseur.
+c7d5e5d5	Impossible d'importer la vidéo : 
+3c16d0ed	Impossible d'insérer : vérifiez que la piste n'est pas verrouillée. La vidéo est restée dans la bibliothèque.
+f32568ca	Le fichier de l'image "{0}" est introuvable sur le disque.
+1225c758	Le clip d'origine n'est pas dans le projet ouvert : la vidéo n'est restée que dans la bibliothèque du projet.
+8f925add	La vidéo a été importée dans la bibliothèque du projet.
+c0cbcd31	La vidéo a été insérée juste après le clip d'origine. Utilisez Annuler pour revenir en arrière.
+ca1a97f1	Pour animer une image, activez le cloud et enregistrez la clé d'un fournisseur dans Fournisseurs.
+ce2a9cdc	Prix non confirmé : le fournisseur facture à l'envoi et le coût ne peut pas être estimé.
+c97688c1	Rechercher dans le manuel (Ctrl+F)
+adcba465	Prompt de mouvement
+a89e62a7	Résolution de la vidéo
+4c34ae43	Sélectionnez dans la timeline un clip image à animer.
+0f8ec14a	Seules les images peuvent être animées ici. Pour une vidéo, exportez l'image fixe en tant qu'image et importez-la.
+bb2e9e58	Tâches interrogées auprès du fournisseur.
+26718f30	Vérifier la tâche maintenant
+493a9e9d	Vérifier maintenant
+434be054	région {0}
+dae58fb2	{0} s

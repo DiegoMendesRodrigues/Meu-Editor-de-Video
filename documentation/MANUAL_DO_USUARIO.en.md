@@ -720,6 +720,13 @@ The **Usage history** lists each operation with the date and time, the model, th
 
 The **Remote AI** tab of the Properties panel (on the right) sends requests to remote AIs without leaving editing. Choose a model among those of the enabled providers, use as input the clip selected on the timeline (the whole file) or media from the Library tab, write the request and send. The send asks for your consent and also appears in the Center (Tasks, Usage history and Library). When the task finishes, the result is downloaded, goes into the project library on its own and is placed on the timeline, and the editor tells you so; **Review in monitor** shows the result in the monitor, and **Insert on timeline** takes it to the project. **Undo** reverts the insertion.
 
+**Animate this image.** At the top of the **Remote AI** tab, the **Animate this image** card turns an **image** clip on the timeline into a short video. Select the clip, choose the **AI model** (only models that animate images and whose provider already has a key are listed; for providers by region, such as Alibaba, also choose the **Region**), write, if you like, how the image should move, and adjust the **Duration** and the **Resolution** within the model's limits. The screen shows the estimated cost (or **Unconfirmed price**, when the catalog has no price) and says where the image will be sent.
+
+- The upload only happens after you confirm in the dialog, which shows the provider, the model, the destination, the estimated cost, the duration and the resolution, and warns that the image will be sent to the cloud. Without confirmation, nothing leaves the computer. With the cloud off or without a key, the button is disabled and the screen tells you why and takes you to **Providers**.
+- The task keeps going even if you close the application: when you reopen it, it reappears in **Animations**, where you can **Check now**, **Import the video** or **Discard**. No key or signed address is stored in the project.
+- The generated video enters the library as a **new media item** (with its origin recorded) and, if the option is checked, onto the timeline right after the original clip. The original image is not changed. **Cancel or stop waiting** cancels at the provider when it allows it; when it does not, it only stops tracking, and the provider may still finish and charge.
+- Only images can be animated here. To animate a frame of a video, export the frame as an image and import it.
+
 ![Remote AI tab of the properties, with a video model chosen and the request.](imagens/en/ia-remota-editor.jpg)
 
 ### Example: video and image with remote AI

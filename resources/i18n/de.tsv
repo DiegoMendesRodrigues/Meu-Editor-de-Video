@@ -1019,7 +1019,6 @@
 7f93c4ec	Encoder: {0}
 7fb47d4c	Die Aufnahme ist fehlgeschlagen. {0}
 7fe9e5a9	Punkte ziehen; klicken zum Erstellen; Rechtsklick entfernt
-803b8572	Drücken Sie Strg+F, um im Handbuch zu suchen.
 803d8783	Keine neuen Marker hinzuzufügen.
 811994bb	Geschwindigkeit (0,1 bis 16; 1 = normal)
 81290fc5	Marker hinzufügen (M)
@@ -4463,3 +4462,59 @@ c5a7f22c	Stirn
 c148dee2	Ein Clip kann nicht an seinem eigenen Gesicht verankert werden.
 6738fad5	Video mit dem Gesicht
 35243110	Herzbrille
+a8aa08bb	, unter der Adresse {0}
+4615cfa8	Das Bild WIRD an den Anbieter {0} GESENDET (Modell {1}){2}.
+99279315	Anbieter öffnen
+e348b081	Anbieter öffnen, um den Schlüssel einzurichten
+4c995d7e	Das Bild "{0}" animieren und ein Video erzeugen ({1})
+479c91b8	Dieses Bild animieren
+58abbd77	Dieses Bild animieren…
+dd8d8aee	Animation mit {0}
+d1fa52f0	Animationen
+e712caf2	Laufende oder ausstehende Animationen
+7af6c3d9	Hinweis zum Senden in die Cloud
+d33584d0	Die Animation abbrechen oder nicht mehr warten
+80c658b7	Abbrechen oder nicht mehr warten
+c3dbc88f	Wie sich das Bild bewegen soll (optional)
+2f971e23	Abgeschlossen. Das Video wurde noch nicht importiert.
+2a40aad8	Abgeschlossen: Das Video liegt in der Projektbibliothek.
+edc79287	Geschätzte Kosten der Animation
+91124537	Es hat länger gedauert als erwartet. Mit "Jetzt prüfen" fragen Sie den Anbieter ab.
+1a878a55	Verwerfen
+e5c2ae1f	Die Aufgabe verwerfen
+c4d24b32	Dauer (Sekunden)
+8a1f4d57	Dauer von {0} bis {1} Sekunden.
+f956ec9c	Videodauer in Sekunden
+7318a86d	An den Anbieter gesendet. Sie können weiterarbeiten: Sobald das Video fertig ist, gelangt es in die Projektbibliothek und, falls Sie das gewählt haben, auf die Zeitleiste. Der Fortschritt erscheint unten und unter Aufgaben in der Zentrale.
+1147e37b	Wählen Sie die Region.
+3384b510	Wählen Sie das Modell.
+2c9846f9	Zum Animieren ausgewähltes Bild
+4f7bedbc	Ausgewähltes Bild: {0}
+4521716e	Video importieren
+6d8e6c71	Erzeugtes Video importieren
+1864fb1a	Nach dem Clip einfügen
+26d1089c	Das Video direkt nach dem Clip in die Zeitleiste einfügen
+adb20c75	Meldung der Animation
+7aed40ef	Modell zum Animieren des Bildes
+2dba78c1	Grund, warum nicht animiert werden kann
+38165a6d	Grund für die deaktivierte Schaltfläche
+befa55f9	Kein Modell im Katalog animiert Bilder.
+297263fe	Das Senden konnte nicht bestätigt werden. Es wird nicht automatisch wiederholt: Mit "Jetzt prüfen" fragen Sie den Anbieter ab.
+c7d5e5d5	Das Video konnte nicht importiert werden: 
+3c16d0ed	Einfügen nicht möglich: Prüfen Sie, ob die Spur nicht gesperrt ist. Das Video blieb in der Bibliothek.
+f32568ca	Die Datei des Bildes "{0}" wurde auf dem Datenträger nicht gefunden.
+1225c758	Der Ausgangsclip ist nicht im geöffneten Projekt: Das Video blieb nur in der Projektbibliothek.
+8f925add	Das Video wurde in die Projektbibliothek importiert.
+c0cbcd31	Das Video wurde direkt nach dem Originalclip eingefügt. Mit Rückgängig gehen Sie zurück.
+ca1a97f1	Um ein Bild zu animieren, schalten Sie die Cloud ein und hinterlegen Sie unter Anbieter den Schlüssel eines Anbieters.
+ce2a9cdc	Preis nicht bestätigt: Der Anbieter berechnet beim Senden, und die Kosten lassen sich nicht schätzen.
+c97688c1	Im Handbuch suchen (Strg+F)
+adcba465	Bewegungs-Prompt
+a89e62a7	Videoauflösung
+4c34ae43	Wählen Sie auf der Zeitleiste einen Bildclip zum Animieren aus.
+0f8ec14a	Hier lassen sich nur Bilder animieren. Exportieren Sie bei einem Video das Einzelbild als Bild und importieren Sie es.
+bb2e9e58	Beim Anbieter abgefragte Aufgaben.
+26718f30	Aufgabe jetzt prüfen
+493a9e9d	Jetzt prüfen
+434be054	Region {0}
+dae58fb2	{0} s

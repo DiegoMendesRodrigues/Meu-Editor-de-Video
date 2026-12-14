@@ -1012,7 +1012,6 @@
 7f93c4ec	Encoder: {0}
 7fb47d4c	Recording failed. {0}
 7fe9e5a9	Drag the points; click to create; right-click removes
-803b8572	Press Ctrl+F to search the manual.
 803d8783	No new markers to add.
 811994bb	Speed (0.1 to 16; 1 = normal)
 81290fc5	Add marker (M)
@@ -4449,3 +4448,59 @@ c5a7f22c	Forehead
 c148dee2	A clip cannot be anchored to its own face.
 6738fad5	Video with the face
 35243110	Heart glasses
+a8aa08bb	, at address {0}
+4615cfa8	The image WILL BE SENT to the provider {0} (model {1}){2}.
+99279315	Open Providers
+e348b081	Open Providers to set up the key
+4c995d7e	Animate the image "{0}" and generate a video ({1})
+479c91b8	Animate this image
+58abbd77	Animate this image…
+dd8d8aee	Animation with {0}
+d1fa52f0	Animations
+e712caf2	Animations in progress or pending
+7af6c3d9	Cloud upload notice
+d33584d0	Cancel the animation or stop waiting
+80c658b7	Cancel or stop waiting
+c3dbc88f	How the image should move (optional)
+2f971e23	Finished. The video has not been imported yet.
+2a40aad8	Finished: the video is in the project library.
+edc79287	Estimated cost of the animation
+91124537	It took longer than expected. Use "Check now" to ask the provider.
+1a878a55	Discard
+e5c2ae1f	Discard the task
+c4d24b32	Duration (seconds)
+8a1f4d57	Duration from {0} to {1} seconds.
+f956ec9c	Video duration in seconds
+7318a86d	Sent to the provider. You can keep editing: when the video is ready, it goes into the project library and, if you chose so, onto the timeline. Progress appears below and in Tasks, in the Hub.
+1147e37b	Choose the region.
+3384b510	Choose the model.
+2c9846f9	Image selected for animation
+4f7bedbc	Selected image: {0}
+4521716e	Import the video
+6d8e6c71	Import the generated video
+1864fb1a	Insert after the clip
+26d1089c	Insert the video on the timeline, right after the clip
+adb20c75	Animation message
+7aed40ef	Model to animate the image
+2dba78c1	Reason it cannot be animated
+38165a6d	Reason the button is disabled
+befa55f9	No model in the catalog animates images.
+297263fe	Could not confirm the upload. It will not be retried automatically: use "Check now" to ask the provider.
+c7d5e5d5	Could not import the video: 
+3c16d0ed	Could not insert: check that the track is not locked. The video stayed in the library.
+f32568ca	The file of the image "{0}" was not found on disk.
+1225c758	The source clip is not in the open project: the video stayed only in the project library.
+8f925add	The video was imported into the project library.
+c0cbcd31	The video was inserted right after the original clip. Use Undo to go back.
+ca1a97f1	To animate an image, turn on the cloud and register a provider key in Providers.
+ce2a9cdc	Unconfirmed price: the provider charges on submission and the cost cannot be estimated.
+c97688c1	Search the manual (Ctrl+F)
+adcba465	Motion prompt
+a89e62a7	Video resolution
+4c34ae43	Select an image clip on the timeline to animate.
+0f8ec14a	Only images can be animated here. For a video, export the frame as an image and import it.
+bb2e9e58	Tasks checked with the provider.
+26718f30	Check the task now
+493a9e9d	Check now
+434be054	region {0}
+dae58fb2	{0} s

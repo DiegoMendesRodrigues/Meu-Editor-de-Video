@@ -333,7 +333,6 @@
 7f0ef377	Para refinar o recorte, aplique o efeito Refinar margens (separador Efeitos).
 7f22c681	Multicâmara: câmara 4
 7f6e6649	Volume da faixa
-803b8572	Prima Ctrl+F para procurar no manual.
 816f8dda	criar ficheiro de saída
 818512fa	ficheiro(s) em falta
 81f5e133	Clique no campo do atalho e prima a nova combinação de teclas.
@@ -2868,3 +2867,59 @@ c5a7f22c	Testa
 c148dee2	Um clipe não pode ser ancorado ao próprio rosto.
 6738fad5	Vídeo com o rosto
 35243110	Óculos de coração
+a8aa08bb	, no endereço {0}
+4615cfa8	A imagem VAI SER ENVIADA ao fornecedor {0} (modelo {1}){2}.
+99279315	Abrir Fornecedores
+e348b081	Abrir Fornecedores para configurar a chave
+4c995d7e	Animar a imagem "{0}" e gerar um vídeo ({1})
+479c91b8	Animar esta imagem
+58abbd77	Animar esta imagem…
+dd8d8aee	Animação com {0}
+d1fa52f0	Animações
+e712caf2	Animações em curso ou pendentes
+7af6c3d9	Aviso de envio para a nuvem
+d33584d0	Cancelar a animação ou deixar de esperar
+80c658b7	Cancelar ou deixar de esperar
+c3dbc88f	Como a imagem se deve mover (opcional)
+2f971e23	Concluída. O vídeo ainda não foi importado.
+2a40aad8	Concluída: o vídeo está na biblioteca do projeto.
+edc79287	Custo estimado da animação
+91124537	Demorou mais do que o esperado. Use "Verificar agora" para consultar o fornecedor.
+1a878a55	Descartar
+e5c2ae1f	Descartar a tarefa
+c4d24b32	Duração (segundos)
+8a1f4d57	Duração de {0} a {1} segundos.
+f956ec9c	Duração do vídeo em segundos
+7318a86d	Enviado ao fornecedor. Pode continuar a editar: quando o vídeo estiver pronto, entra na biblioteca do projeto e, se assim escolheu, na linha temporal. O progresso aparece abaixo e em Tarefas, na Central.
+1147e37b	Escolha a região.
+3384b510	Escolha o modelo.
+2c9846f9	Imagem selecionada para animar
+4f7bedbc	Imagem selecionada: {0}
+4521716e	Importar o vídeo
+6d8e6c71	Importar o vídeo gerado
+1864fb1a	Inserir depois do clipe
+26d1089c	Inserir o vídeo na linha temporal, logo a seguir ao clipe
+adb20c75	Mensagem da animação
+7aed40ef	Modelo para animar a imagem
+2dba78c1	Motivo de não ser possível animar
+38165a6d	Motivo do botão desativado
+befa55f9	Nenhum modelo do catálogo anima imagens.
+297263fe	Não foi possível confirmar o envio. Não será repetido automaticamente: use "Verificar agora" para consultar o fornecedor.
+c7d5e5d5	Não foi possível importar o vídeo: 
+3c16d0ed	Não foi possível inserir: verifique se a pista não está bloqueada. O vídeo ficou na biblioteca.
+f32568ca	O ficheiro da imagem "{0}" não foi encontrado no disco.
+1225c758	O clipe de origem não está no projeto aberto: o vídeo ficou apenas na biblioteca do projeto.
+8f925add	O vídeo foi importado para a biblioteca do projeto.
+c0cbcd31	O vídeo foi inserido logo a seguir ao clipe original. Use Anular para voltar atrás.
+ca1a97f1	Para animar uma imagem, ative a nuvem e registe a chave de um fornecedor em Fornecedores.
+ce2a9cdc	Preço não confirmado: o fornecedor cobra no envio e o custo não pode ser estimado.
+c97688c1	Procurar no manual (Ctrl+F)
+adcba465	Prompt de movimento
+a89e62a7	Resolução do vídeo
+4c34ae43	Selecione na linha temporal um clipe de imagem para animar.
+0f8ec14a	Só é possível animar imagens aqui. Para um vídeo, exporte o fotograma como imagem e importe-o.
+bb2e9e58	Tarefas consultadas no fornecedor.
+26718f30	Verificar a tarefa agora
+493a9e9d	Verificar agora
+434be054	região {0}
+dae58fb2	{0} s
