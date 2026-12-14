@@ -275,12 +275,16 @@ public sealed partial class TarefaViewModel(AiJobRecord job, CentralDeIaServico 
     /// <summary>Tarefa terminada (concluída, falha ou cancelada): pode ser excluída do histórico.</summary>
     public bool CanDelete => MeuEditorDeVideo.Application.AI.AiJobManager.IsFinal(Job.Status) || TrackingStopped;
 
-    public bool CanCancel => Job.Status is AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Queued or AiJobStatus.Unknown;
+    public bool CanCancel => Job.Status is AiJobStatus.Submitted or AiJobStatus.Running or AiJobStatus.Queued or AiJobStatus.Unknown || CancelRefused;
+
+    /// <summary>O provedor recusou o cancelamento: a tarefa segue acompanhada.</summary>
+    public bool CancelRefused => Job.Status == AiJobStatus.CancelRequested && Job.SafeErrorCode == MeuEditorDeVideo.Application.AI.AiJobManager.CancelRefusedCode;
 
     public string ErrorText => Job.SafeErrorCode switch
     {
         null => "",
         "offline" => "Sem conexão com a internet.",
+        MeuEditorDeVideo.Application.AI.AiJobManager.CancelRefusedCode => Translator.T("O provedor recusou o cancelamento: a tarefa continua e o vídeo será baixado ao concluir (pode ser cobrada)."),
         MeuEditorDeVideo.Application.AI.AiJobManager.TrackingStoppedCode => Translator.T("O provedor não confirmou o cancelamento: a tarefa pode concluir e ser cobrada."),
         _ => Translator.T("O provedor não concluiu a tarefa.") + CentralDeIaTexto.ReasonSuffix(Job),
     };

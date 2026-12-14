@@ -292,9 +292,9 @@ public sealed class AnimarImagemAlibabaTests : IDisposable
     }
 
     [Fact]
-    public async Task Cancelar_tarefa_em_execucao_e_recusado_pelo_provedor_e_avisa_que_ele_pode_cobrar()
+    public async Task Cancelar_tarefa_em_execucao_e_recusado_mas_o_acompanhamento_continua_e_o_video_e_baixado()
     {
-        var s = await NewSessionAsync(Server(TaskJson("RUNNING")));
+        var s = await NewSessionAsync(Server(TaskJson("RUNNING"), TaskJson("RUNNING"), Success));
         var info = Wan26(s.Servico);
         var sent = await s.Servico.SendAsync(info, Values(info), "Animar", editContext: Context);
         Assert.True(s.Catalog.Endpoints.Single(e => e.Id == info.Endpoint!.Id).SupportsCancel);
@@ -302,11 +302,34 @@ public sealed class AnimarImagemAlibabaTests : IDisposable
 
         var message = await s.Servico.CancelJobAsync(sent.Job!.Id);
 
-        Assert.Contains("pode concluir e cobrar", message);
+        Assert.Contains("recusou o cancelamento", message);
         Assert.Equal(before + 1, s.Handler.Requests.Count); // o pedido de cancelamento foi enviado e recusado (só tarefa na fila cancela)
         var job = s.Servico.Jobs.Single();
         Assert.Equal(AiJobStatus.CancelRequested, job.Status);
-        Assert.Equal(AiJobManager.TrackingStoppedCode, job.SafeErrorCode);
+        Assert.Equal(AiJobManager.CancelRefusedCode, job.SafeErrorCode);
+        Assert.True(s.Servico.HasRunningJobs); // continua acompanhada
+
+        await s.Servico.RefreshJobsAsync();
+        Assert.Equal(AiJobStatus.CancelRequested, s.Servico.Jobs.Single().Status); // ainda em execução: o aviso permanece
+        await s.Servico.RefreshJobsAsync();
+        await s.Servico.RefreshJobsAsync();
+        Assert.Equal(AiJobStatus.Completed, s.Servico.Jobs.Single().Status); // concluiu: o resultado é recebido
+    }
+
+    [Fact]
+    public async Task Segundo_cancelar_depois_da_recusa_para_de_esperar()
+    {
+        var s = await NewSessionAsync(Server(TaskJson("RUNNING")));
+        var info = Wan26(s.Servico);
+        var sent = await s.Servico.SendAsync(info, Values(info), "Animar", editContext: Context);
+        await s.Servico.CancelJobAsync(sent.Job!.Id);
+        var before = s.Handler.Requests.Count;
+
+        var message = await s.Servico.CancelJobAsync(sent.Job.Id);
+
+        Assert.Contains("pode concluir e cobrar", message);
+        Assert.Equal(before, s.Handler.Requests.Count);
+        Assert.Equal(AiJobManager.TrackingStoppedCode, s.Servico.Jobs.Single().SafeErrorCode);
         Assert.False(s.Servico.HasRunningJobs);
     }
 

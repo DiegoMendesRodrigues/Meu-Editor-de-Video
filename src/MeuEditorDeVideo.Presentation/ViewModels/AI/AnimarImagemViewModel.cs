@@ -47,6 +47,7 @@ public sealed partial class AnimacaoViewModel(AiJobRecord job, CentralDeIaServic
     {
         get
         {
+            if (_task.CancelRefused) return Translator.T("O provedor recusou o cancelamento: a tarefa continua e o vídeo será baixado ao concluir (pode ser cobrada).");
             if (TrackingStopped) return Translator.T("Acompanhamento interrompido: o provedor pode concluir e cobrar esta tarefa.");
             if (AutoPollingExpired) return Translator.T("Demorou mais que o esperado. Use \"Verificar agora\" para consultar o provedor.");
             if (Job.Status == AiJobStatus.Unknown)

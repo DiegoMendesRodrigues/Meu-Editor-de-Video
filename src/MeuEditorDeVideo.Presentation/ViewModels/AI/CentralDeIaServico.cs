@@ -682,6 +682,7 @@ public sealed class CentralDeIaServico
         return outcome switch
         {
             CancelOutcome.CancelledAtProvider => "Tarefa cancelada no provedor.",
+            CancelOutcome.CancelRefused => "O provedor recusou o cancelamento: a tarefa continua e o vídeo será baixado ao concluir (pode ser cobrada). Clique em Cancelar de novo para parar de esperar.",
             CancelOutcome.TrackingStopped => "Acompanhamento interrompido: o provedor pode concluir e cobrar esta tarefa.",
             _ => "",
         };

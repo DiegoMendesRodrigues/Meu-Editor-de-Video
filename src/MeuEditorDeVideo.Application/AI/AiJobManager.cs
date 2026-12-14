@@ -13,6 +13,9 @@ public enum CancelOutcome
 
     /// <summary>Sem cancelamento real: só o acompanhamento foi interrompido e o provedor ainda pode concluir e cobrar.</summary>
     TrackingStopped,
+
+    /// <summary>O provedor recusou cancelar (tarefa já em execução): o acompanhamento continua e o resultado será baixado ao concluir.</summary>
+    CancelRefused,
 }
 
 /// <summary>
@@ -24,6 +27,9 @@ public sealed class AiJobManager
 {
     /// <summary>Código de erro que marca "acompanhamento interrompido" numa tarefa em <see cref="AiJobStatus.CancelRequested"/>.</summary>
     public const string TrackingStoppedCode = "tracking-stopped";
+
+    /// <summary>O provedor recusou o cancelamento: a tarefa segue acompanhada e, se concluir, o resultado é baixado.</summary>
+    public const string CancelRefusedCode = "cancel-refused";
 
     private static readonly TimeSpan BaseDelay = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan MaxDelay = TimeSpan.FromSeconds(30);
@@ -168,6 +174,9 @@ public sealed class AiJobManager
         {
             Status = snapshot.Status, ActualCost = snapshot.ReportedCost ?? job.ActualCost, SafeErrorCode = snapshot.SafeErrorCode, UpdatedAt = _clock(),
         };
+        // Cancelamento recusado: enquanto a tarefa não termina, o aviso continua na tela.
+        if (job.Status == AiJobStatus.CancelRequested && job.SafeErrorCode == CancelRefusedCode && !IsFinal(updated.Status))
+            updated = updated with { Status = AiJobStatus.CancelRequested, SafeErrorCode = CancelRefusedCode };
         if (IsFinal(updated.Status))
         {
             _budget.Release(job.Id);
@@ -201,7 +210,9 @@ public sealed class AiJobManager
         if (job is null) return CancelOutcome.NotFound;
         if (IsFinal(job.Status)) return job.Status == AiJobStatus.Cancelled ? CancelOutcome.CancelledAtProvider : CancelOutcome.TrackingStopped;
 
-        if (endpointSupportsCancel && job.ProviderTaskId is not null && job.ProviderId is not null && _providers.Find(job.ProviderId) is { } adapter)
+        // Segundo clique depois de o provedor recusar: o usuário desiste de esperar.
+        var refused = job.Status == AiJobStatus.CancelRequested && job.SafeErrorCode == CancelRefusedCode;
+        if (endpointSupportsCancel && !refused && job.ProviderTaskId is not null && job.ProviderId is not null && _providers.Find(job.ProviderId) is { } adapter)
         {
             Upsert(job with { Status = AiJobStatus.CancelRequested, UpdatedAt = _clock() });
             try
@@ -214,6 +225,8 @@ public sealed class AiJobManager
                 }
             }
             catch (Exception ex) when (ex is CloudCallFailedException or NotSupportedException) { /* sem confirmação */ }
+            Upsert(job with { Status = AiJobStatus.CancelRequested, SafeErrorCode = CancelRefusedCode, UpdatedAt = _clock() });
+            return CancelOutcome.CancelRefused;
         }
         Upsert(job with { Status = AiJobStatus.CancelRequested, SafeErrorCode = TrackingStoppedCode, UpdatedAt = _clock() });
         return CancelOutcome.TrackingStopped;

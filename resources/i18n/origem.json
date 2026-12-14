@@ -2973,6 +2973,8 @@
  "O provedor não concluiu a tarefa.",
  "O provedor não confirmou o cancelamento: a tarefa pode concluir e ser cobrada.",
  "O provedor não devolveu nenhuma opção.",
+ "O provedor recusou o cancelamento: a tarefa continua e o vídeo será baixado ao concluir (pode ser cobrada).",
+ "O provedor recusou o cancelamento: a tarefa continua e o vídeo será baixado ao concluir (pode ser cobrada). Clique em Cancelar de novo para parar de esperar.",
  "O quadro seguinte já é de outro plano (corte de cena): não há o que acompanhar nessa direção.",
  "O que gravar",
  "O que o modelo faz",

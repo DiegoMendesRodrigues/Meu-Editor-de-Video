@@ -261,12 +261,12 @@ public class CloudJobsTests
     }
 
     [Fact]
-    public async Task Provedor_que_nao_confirma_o_cancelamento_cai_em_acompanhamento_interrompido()
+    public async Task Provedor_que_nao_confirma_o_cancelamento_segue_acompanhado()
     {
         var rig = new Rig();
         var (job, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.8m), "m");
         rig.Provider.OnCancel = () => new ProviderCancelResult(false);
-        Assert.Equal(CancelOutcome.TrackingStopped, await rig.Manager.CancelAsync(job.Id, endpointSupportsCancel: true));
+        Assert.Equal(CancelOutcome.CancelRefused, await rig.Manager.CancelAsync(job.Id, endpointSupportsCancel: true));
         Assert.NotEqual(AiJobStatus.Cancelled, rig.Manager.Jobs[0].Status);
     }
 
