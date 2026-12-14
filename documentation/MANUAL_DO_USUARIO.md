@@ -389,6 +389,8 @@ Efeitos visuais disponíveis:
 
 Nas abas **Efeitos** e **Cor**, a opção **Comparar antes/depois no monitor** mostra, à esquerda de uma linha no monitor, o vídeo sem efeitos e sem correção de cor, para você comparar. Arraste a alça da linha para a direita ou para a esquerda para mudar a divisão.
 
+**Animar um ajuste de efeito:** ao lado de cada controle deslizante de efeito visual há um botão ◇ (keyframe). Posicione o cursor no instante desejado e clique nele: o ajuste passa a ser animado e o botão vira ◆ onde há keyframe. Daí em diante, mover o controle em outro instante cria ou atualiza o keyframe ali, e o programa muda o valor gradualmente entre eles (antes do primeiro e depois do último keyframe vale o valor do keyframe mais próximo). Com o ajuste animado aparecem também os botões ◀ e ▶ (ir ao keyframe anterior ou seguinte), e ✕ (remover toda a animação do ajuste, mantendo o valor do instante atual). Clicar no ◆ remove o keyframe do instante. Os keyframes aparecem como losangos na base do clipe na linha do tempo e acompanham o clipe quando você o move. Ao dividir o clipe, cada parte fica com a animação certa; ao aparar o início, a animação acompanha o conteúdo; mudar a velocidade não altera os tempos dos keyframes. Só controles deslizantes de efeitos visuais podem ser animados (não seletores de estilo, cores, curvas nem efeitos de áudio). Um arquivo salvo com animação de efeitos e aberto numa versão anterior do programa perde só essa animação.
+
 Os cartões das opções já aplicadas ao clipe ficam com a borda em destaque. Um duplo clique num cartão aplicado desaplica a opção: remove o efeito ou, numa predefinição de cor, os ajustes que ela criou (desde que você não os tenha alterado).
 
 ### Cor

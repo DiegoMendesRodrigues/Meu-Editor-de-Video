@@ -227,6 +227,17 @@ Todas são `record`s imutáveis:
 
 O tipo do efeito é gravado no `.med`. **Nunca renomeie um tipo existente.**
 
+#### Keyframes de parâmetros de efeito
+
+- **Modelo:** `EffectInstance.Keyframes` (`ImmutableDictionary<string, ImmutableList<Keyframe>>`, vazio por padrão): chave = nome do parâmetro, valor = keyframes ordenados por tempo. Reaproveita `Keyframe`/`Easing` e o interpolador de `ClipAnimation` (`Evaluate`, `Upsert`); a lógica própria de efeitos está em `Domain/Effects/EffectAnimation.cs`. Os valores fixos (`Parameters`) não mudam: efeito sem animação e arquivos antigos ficam iguais. Com keyframes, `Parameters[chave]` guarda o valor fixo de antes (volta a valer ao remover a animação).
+- **Tempo:** `Keyframe.Offset` é um `MediaTime` (flicks) **relativo ao início do clipe**, como em `Clip.Keyframes`: mover o clipe leva a animação junto. Antes do primeiro e depois do último keyframe vale o valor do keyframe mais próximo.
+- **O que anima:** `EffectParameter.Animatable` (padrão: `Kind == Slider`; a semente `seed` dos efeitos `vfx.*` é `false`). Escolhas, cores, curvas, rodas de cor e efeitos de áudio ficam de fora (`EffectAnimation.IsAnimatable`; o áudio é montado por clipe, não por quadro). Efeitos de IA com sliders animam normalmente, porque recebem o efeito já avaliado.
+- **Avaliação:** `TimelineEvaluator` chama `EffectCatalog.ActiveEffects(clip, offset)`, que resolve cada efeito no instante (`EffectAnimation.ResolveAt`: os valores interpolados entram em `Parameters` e `Keyframes` vai vazio) e só depois testa `IsNeutral`. Como preview, exportação, miniaturas e o `IAiFrameProcessor` consomem o `VisualLayer.Effects` já resolvido, todos dão o mesmo quadro; nada em `EffectProcessor` precisou mudar. O cache de quadros do `PreviewEngine` é por número do quadro, então já inclui o tempo; os caches de IA são por mídia e instante de origem, não por parâmetros.
+- **Dividir:** a metade esquerda mantém os keyframes (os offsets não mudam); a direita usa `EffectAnimation.ShiftStart` (mesma regra de `TimelineOps.ShiftKeyframes` do clipe): offsets recuam pelo tamanho cortado e, se algum keyframe ficaria antes do início, entra um keyframe em 0 com o valor do instante do corte. **Aparar o início** usa a mesma regra (estender o início atrasa os keyframes); **aparar o fim** não mexe. **Velocidade:** `SetClipSpeedCommand` não reescala keyframes (igual à animação do clipe): os offsets são tempo de timeline. Efeitos animados impedem "Juntar os cortes" (`CanJoin` compara os efeitos).
+- **Comandos** (`Domain/Editing/EffectAnimationCommands.cs`, todos sobre `UpdateClipCommand`): `SetEffectKeyframeCommand` (cria/atualiza no offset; `OnlyIfAnimated` altera o valor fixo se o parâmetro ainda não tem animação; `MergeKey` por clipe, efeito, parâmetro e offset, então arrastar um slider vira uma entrada no histórico), `RemoveEffectKeyframeCommand` (o último removido deixa o valor como valor fixo) e `ClearEffectAnimationCommand` (o valor do instante vira o valor fixo).
+- **Interface:** `SliderParameterViewModel` (`InspectorItems.cs`) tem `CanAnimate`, `IsAnimated`, `HasKeyHere` e os comandos `ToggleKey`, `PreviousKey`, `NextKey`, `ClearKeys`, que chamam `IClipEditor.SetEffectKeyframe/RemoveEffectKeyframe/ClearEffectAnimation/GoToEffectKeyframe` (implementados em `ClipInspectorViewModel`; os demais editores usam o padrão vazio). O inspetor relê efeitos animados a cada mudança do cursor. `TimelineControl` desenha os keyframes dos efeitos junto com os do clipe.
+- **Limitações:** só efeitos visuais; a curva do keyframe de efeito não tem editor próprio (padrão `EaseInOut`, ou a do keyframe anterior); a navegação anterior/seguinte é por parâmetro.
+
 ### Validação
 
 `ProjectValidator.Validate` (`Domain/Model/ProjectValidator.cs`) confere a consistência do projeto. Ela é chamada ao abrir e ao salvar (ver [Formato de projeto .med](#formato-de-projeto-med)).
@@ -294,7 +305,7 @@ Erros de formato viram `MED-1002` (não é projeto ou está danificado). Erros d
 
 ### Versionamento e migrações
 
-- Versão atual gravada: `MedMigrator.Current = 1.4` (`Format/MedMigrations.cs`).
+- Versão atual gravada: `MedMigrator.Current = 1.6` (`Format/MedMigrations.cs`). A 1.6 acrescenta `EffectInstance.Keyframes` (campo opcional; `Migration1_5To1_6` não altera o JSON); um arquivo 1.6 aberto numa versão anterior perde só a animação dos efeitos. Fixtures: `v1.4.med`, `v1.5.med` e `v1.6.med`.
 - Migrações são `IMedMigration` (`From`, `To`, `Migrate(JsonObject)`), registradas em `MedMigrator.Default`. As existentes são `Migration1_0To1_1`, `Migration1_1To1_2` e `Migration1_2To1_3` (cor de identificação do clipe, `Clip.LabelColor`) e `Migration1_3To1_4` (reproduzir ao contrário `Clip.Reverse`, curva de velocidade `Clip.SpeedRamp`, `Clip.MotionBlur`, `Clip.OpticalFlow`, máscara de cor `Mask.EffectsOnly`, etiquetas `MediaAsset.Tags`, clipe desativado `Clip.Enabled` (padrão `true`), camada de ajuste `Clip.IsAdjustment` e clipe composto `Clip.NestedSequenceId`, que aponta para outra `Sequence` de `Project.Sequences`; todos com padrão neutro). Hoje nenhuma altera estrutura: campos novos têm valor neutro (volume 1, panorâmica 0, cor nula = automática etc.).
 - Regras de compatibilidade:
   - **Major maior que o suportado**: recusado (`MED-1003`).
@@ -1042,11 +1053,12 @@ Cada sistema tem o seu script, todos partindo de `dotnet publish src/MeuEditorDe
 **Efeito de imagem** (ex.: "Sépia suave"):
 
 1. Adicione a constante e a definição em `src/MeuEditorDeVideo.Domain/Effects/EffectCatalog.cs`: tipo estável (ex.: `fx.sepiaSoft`), nome, descrição, categoria e parâmetros (`EffectParameter` com faixa e padrão). O tipo é gravado no `.med`, então não o mude depois de publicado.
-2. Adicione o `case` em `src/MeuEditorDeVideo.ImageEngine/Effects/EffectProcessor.cs` (`switch (e.Type)`). Use `Value(e, "chave")` para ler os parâmetros. Se o efeito for neutro com os valores padrão, `IsNeutral` pula o processamento.
-3. Se o efeito afetar o canal alfa, marque `alpha = true` no `case`.
-4. Testes: acrescente casos em `tests/MeuEditorDeVideo.UnitTests/Visual/EffectCatalogTests.cs` e `EffectProcessorTests.cs`.
-5. A interface monta o painel a partir do catálogo. Confira em `ViewModels/Inspector/ClipInspectorViewModel.cs` se a categoria precisa de algum ajuste.
-6. Efeitos animados ou aleatórios (família `vfx.*`): o `case` fica em `VideoFx.Apply` (partes em `VideoFx.Cinema/Ambiente/Estilos.cs`). Use só o tempo do clipe (`ctx.ClipTime`) e o parâmetro `seed` (0–999, entra no `Hash`) para sortear, nunca `Random` nem relógio: assim a prévia e a exportação dão o mesmo quadro. Marque a `Family` da definição (`EffectFamilies`), crie predefinições na categoria de mesmo nome em `VideoEffectPresets` e gere as miniaturas (`MED_GERAR_MINIATURAS=1`). Estilos que deixam o quadro transparente avisam em `VideoFx.MakesTransparent`.
+2. Parâmetros `Slider` já podem ser animados por keyframes (botão ◇ no inspetor) sem código extra: o `EffectProcessor` recebe o efeito com os valores do instante. Para um slider que **não** deve animar (valor discreto, como uma semente), crie o parâmetro com `{ Animatable = false }`. Veja [Keyframes de parâmetros de efeito](#keyframes-de-parâmetros-de-efeito).
+3. Adicione o `case` em `src/MeuEditorDeVideo.ImageEngine/Effects/EffectProcessor.cs` (`switch (e.Type)`). Use `Value(e, "chave")` para ler os parâmetros. Se o efeito for neutro com os valores padrão, `IsNeutral` pula o processamento.
+4. Se o efeito afetar o canal alfa, marque `alpha = true` no `case`.
+5. Testes: acrescente casos em `tests/MeuEditorDeVideo.UnitTests/Visual/EffectCatalogTests.cs` e `EffectProcessorTests.cs`.
+6. A interface monta o painel a partir do catálogo. Confira em `ViewModels/Inspector/ClipInspectorViewModel.cs` se a categoria precisa de algum ajuste.
+7. Efeitos animados ou aleatórios (família `vfx.*`): o `case` fica em `VideoFx.Apply` (partes em `VideoFx.Cinema/Ambiente/Estilos.cs`). Use só o tempo do clipe (`ctx.ClipTime`) e o parâmetro `seed` (0–999, entra no `Hash`) para sortear, nunca `Random` nem relógio: assim a prévia e a exportação dão o mesmo quadro. Marque a `Family` da definição (`EffectFamilies`), crie predefinições na categoria de mesmo nome em `VideoEffectPresets` e gere as miniaturas (`MED_GERAR_MINIATURAS=1`). Estilos que deixam o quadro transparente avisam em `VideoFx.MakesTransparent`.
 
 **Efeito de áudio**: constante `audio.*` no catálogo e processamento em `src/MeuEditorDeVideo.AudioEngine/Dsp/AudioProcessors.cs`.
 

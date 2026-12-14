@@ -5,6 +5,7 @@ using MeuEditorDeVideo.Domain.Editing;
 using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
+using MeuEditorDeVideo.Presentation.ViewModels.Inspector;
 using MeuEditorDeVideo.RenderingEngine;
 using MeuEditorDeVideo.TimelineEngine;
 
@@ -316,5 +317,64 @@ public sealed class EffectAnimationTests
 
         // E o quadro varia no tempo.
         Assert.NotEqual(Render(project, S(8)).Pixels, Render(project, S(13)).Pixels);
+    }
+
+    // ---------------------------------------------------------------- inspetor
+
+    private sealed class SpyEditor : IClipEditor
+    {
+        public List<string> Calls { get; } = [];
+        public void UpdateClip(Func<Clip, Clip> change, string description, string? mergeKey = null) { }
+        public MediaTime Offset(Clip clip) => MediaTime.Zero;
+        public void UpdateEffect(Guid effectId, Func<EffectInstance, EffectInstance> change, string description, string? mergeKey) => Calls.Add("update");
+        public void RemoveEffect(Guid effectId) { }
+        public void MoveEffect(Guid effectId, int direction) { }
+        public void ChooseLut(EffectItemViewModel item) { }
+        public void SetEffectKeyframe(Guid effectId, string key, double value, bool onlyIfAnimated) => Calls.Add($"set:{key}:{value}:{onlyIfAnimated}");
+        public void RemoveEffectKeyframe(Guid effectId, string key) => Calls.Add($"remove:{key}");
+        public void ClearEffectAnimation(Guid effectId, string key) => Calls.Add($"clear:{key}");
+        public void GoToEffectKeyframe(Guid effectId, string key, bool forward) => Calls.Add($"go:{key}:{forward}");
+    }
+
+    [Fact]
+    public void Controle_do_inspetor_cria_keyframe_no_cursor_e_depois_edita_o_keyframe()
+    {
+        var editor = new SpyEditor();
+        var item = new EffectItemViewModel(editor, Fx());
+        var slider = item.Parameters.OfType<SliderParameterViewModel>().Single(p => p.Parameter.Key == Brightness);
+        Assert.True(slider.CanAnimate);
+        Assert.False(slider.IsAnimated);
+
+        slider.Value = 12; // sem animação: valor fixo, caminho de sempre
+        Assert.Equal(["update"], editor.Calls);
+        editor.Calls.Clear();
+
+        slider.ToggleKeyCommand.Execute(null);
+        Assert.Equal([$"set:{Brightness}:12:False"], editor.Calls);
+        editor.Calls.Clear();
+
+        var animated = Fx(new Keyframe(S(1), 10, Easing.Linear), new Keyframe(S(3), 30, Easing.Linear));
+        item.Load(animated, S(2));
+        Assert.True(slider.IsAnimated);
+        Assert.False(slider.HasKeyHere);
+        Assert.Equal(20, slider.Value, 4);
+
+        slider.Value = 25; // animado: cria/atualiza o keyframe no cursor
+        Assert.Equal([$"set:{Brightness}:25:True"], editor.Calls);
+
+        item.Load(animated, S(1));
+        Assert.True(slider.HasKeyHere);
+        editor.Calls.Clear();
+        slider.ToggleKeyCommand.Execute(null);
+        slider.NextKeyCommand.Execute(null);
+        slider.ClearKeysCommand.Execute(null);
+        Assert.Equal([$"remove:{Brightness}", $"go:{Brightness}:True", $"clear:{Brightness}"], editor.Calls);
+    }
+
+    [Fact]
+    public void Efeito_de_audio_e_parametros_discretos_nao_mostram_o_botao_de_keyframe()
+    {
+        var audio = new EffectItemViewModel(new SpyEditor(), EffectCatalog.Create(EffectCatalog.Equalizer));
+        Assert.All(audio.Parameters.OfType<SliderParameterViewModel>(), p => Assert.False(p.CanAnimate));
     }
 }
