@@ -159,6 +159,19 @@ public sealed class GerenciadorDeRegioesTests : IDisposable
     }
 
     [Fact]
+    public async Task Validacao_da_regiao_recusa_o_400_que_diz_que_o_endpoint_do_workspace_e_invalido()
+    {
+        using var handler = new FakeHandler(_ => FakeHandler.Json(400, """{"code":"InvalidParameter","message":"Workspace endpoint is invalid."}"""));
+        using var provider = new AlibabaProvider(_secrets, new CloudCatalogService(_paths), handler);
+        Assert.Equal(RegionSaveOutcome.Saved, provider.SaveRegion("sg", "ws-errado", Key));
+
+        var result = await provider.ValidateRegionAsync("sg", CancellationToken.None);
+
+        Assert.Equal(ProviderConnectionStatus.InvalidCredential, result.Status);
+        Assert.Equal("workspace-endpoint", result.ErrorCode);
+    }
+
+    [Fact]
     public async Task Api_Host_colado_inteiro_vira_o_workspace_id_e_o_accesskey_id_e_recusado()
     {
         Assert.Equal("llm-abc123", GerenciadorDeRegioesViewModel.NormalizeWorkspace("https://llm-abc123.us-east-1.maas.aliyuncs.com/compatible-mode/v1"));

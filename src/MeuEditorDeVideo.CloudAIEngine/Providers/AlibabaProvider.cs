@@ -182,6 +182,10 @@ internal sealed partial class AlibabaProvider : CloudProviderBase, ICloudRegiona
         {
             var (client, key) = Connect(regionId);
             var response = await client.SendAsync(HttpMethod.Get, TaskPathPrefix + "00000000-0000-0000-0000-000000000000", null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            // 400 com "Workspace endpoint is invalid": o endereço montado com o Workspace ID não é um endpoint válido do workspace.
+            if (response.Status == 400 && ProviderJson.BodyMessage(response.Body) is { } reason && reason.Contains("endpoint is invalid", StringComparison.OrdinalIgnoreCase))
+                return new ProviderConnection(Id, ProviderConnectionStatus.InvalidCredential, Clock(), ErrorCode: "workspace-endpoint",
+                    SafeErrorMessage: "O endereço do workspace foi recusado pelo provedor.");
             if (response.Status is 200 or 400 or 404) return new ProviderConnection(Id, ProviderConnectionStatus.Connected, Clock(), AccountLabel: Find(regionId)!.Name);
             throw ProviderJson.FromStatus(response.Status, response, key, false, ProviderJson.BodyMessage(response.Body));
         }
