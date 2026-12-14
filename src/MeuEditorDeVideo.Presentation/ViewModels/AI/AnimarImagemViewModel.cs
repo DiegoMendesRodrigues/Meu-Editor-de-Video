@@ -373,7 +373,7 @@ public sealed partial class AnimarImagemViewModel : ObservableObject, IDisposabl
     [RelayCommand]
     private async Task AnimateAsync()
     {
-        if (!CanSend || SelectedOption is not { } option || SelectedClip() is not { } selected || SelectedImage() is not { } image || BuildValues(image.OriginalPath) is not { } values)
+        if (!CanSend || SelectedOption is not { } option || SelectedClip() is not { } selected || SelectedImage() is not { } image || BuildValues(MeuEditorDeVideo.Presentation.Media.ImagemParaEnvio.Prepare(image.OriginalPath)) is not { } values)
         {
             Message = DisabledReason;
             return;
