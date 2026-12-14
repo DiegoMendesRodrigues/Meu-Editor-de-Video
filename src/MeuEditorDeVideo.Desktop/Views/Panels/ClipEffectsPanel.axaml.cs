@@ -49,13 +49,14 @@ public partial class ClipEffectsPanel : UserControl
     {
         var color = Mode == EffectsPanelMode.Color;
         Predefinicoes.IsVisible = color;
+        CategoriaEfeitos.IsVisible = !color;
         TituloAdicionar.Text = Translator.T(color ? "Ferramentas de cor" : "Adicionar efeito");
         TituloPilha.Text = Translator.T(color ? "Correções aplicadas (em ordem)" : "Efeitos aplicados (em ordem)");
         PilhaVazia.Text = Translator.T(color
             ? "Nenhuma correção de cor. Comece por \"Ajustes de cor\"; use \"Comparar antes/depois\" para avaliar."
             : "Nenhum efeito. Os efeitos se combinam na ordem da lista; use as setas para reordenar.");
 
-        Catalogo.Bind(ItemsControl.ItemsSourceProperty, new Binding(color ? nameof(ClipInspectorViewModel.LibraryColor) : nameof(ClipInspectorViewModel.LibraryBasicEffects)));
+        Catalogo.Bind(ItemsControl.ItemsSourceProperty, new Binding(color ? nameof(ClipInspectorViewModel.LibraryColor) : nameof(ClipInspectorViewModel.PanelEffects)));
         Pilha.Bind(ItemsControl.ItemsSourceProperty, new Binding(color ? nameof(ClipInspectorViewModel.ColorEffects) : nameof(ClipInspectorViewModel.OtherEffects)));
 
         if (_watched is not null) _watched.CollectionChanged -= OnStackChanged;

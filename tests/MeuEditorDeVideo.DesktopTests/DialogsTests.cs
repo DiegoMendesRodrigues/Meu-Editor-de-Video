@@ -810,7 +810,7 @@ public partial class DialogsTests
             var window = new HelpWindow(Manual());
             Layout(window);
             var leitor = Find<ScrollViewer>(window, l => l.Name == "Leitor");
-            foreach (var topic in new[] { window.Topics[window.Topics.Count / 3], window.Topics[window.Topics.Count / 2], window.Topics[window.Topics.Count - 4] })
+            foreach (var topic in new[] { window.Topics[window.Topics.Count / 3], window.Topics[window.Topics.Count / 2], window.Topics[window.Topics.Count * 2 / 3] })
             {
                 window.GoTo(topic.Title);
                 for (var i = 0; i < 6; i++) Dispatcher.UIThread.RunJobs();
@@ -818,6 +818,13 @@ public partial class DialogsTests
                 var y = topic.Topic.Target.TranslatePoint(new Avalonia.Point(0, 0), leitor)!.Value.Y;
                 Assert.InRange(y, -2, 24); // o título encosta no alto da área de leitura
             }
+            // Sem espaço sobrando depois do último parágrafo, as últimas seções só rolam até o fim do texto: seguem visíveis.
+            var ultimo = window.Topics[window.Topics.Count - 1];
+            window.GoTo(ultimo.Title);
+            for (var i = 0; i < 6; i++) Dispatcher.UIThread.RunJobs();
+            Layout(window);
+            var yUltimo = ultimo.Topic.Target.TranslatePoint(new Avalonia.Point(0, 0), leitor)!.Value.Y;
+            Assert.InRange(yUltimo, -2, leitor.Bounds.Height);
             window.Close();
         });
     }

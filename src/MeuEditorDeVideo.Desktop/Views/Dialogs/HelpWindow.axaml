@@ -14,9 +14,9 @@
         Background="{DynamicResource Med.WindowBackground}"
         Foreground="{DynamicResource Med.Text}">
     <!-- Ajuda offline (F1): o manual vem junto com o aplicativo (pasta "ajuda"); a busca é a do Ctrl+F. -->
-    <Grid Margin="12" ColumnDefinitions="260,6,*" RowDefinitions="*,Auto">
+    <Grid Margin="12" ColumnDefinitions="260,20,*" RowDefinitions="*,Auto">
         <DockPanel>
-            <Border DockPanel.Dock="Top" Background="{DynamicResource Med.Accent}" CornerRadius="4" Padding="10,5" Margin="0,0,0,6">
+            <Border DockPanel.Dock="Top" Background="{DynamicResource Med.Accent}" CornerRadius="4" Padding="10,15" Margin="0,0,0,20">
                 <TextBlock Text="Sumário" FontWeight="SemiBold" Foreground="White" />
             </Border>
             <ListBox x:Name="Sumario" AutomationProperties.Name="Sumário" SelectionChanged="Sumario_SelectionChanged"
@@ -51,13 +51,13 @@
                 <ScrollViewer x:Name="Leitor" AutomationProperties.Name="Conteúdo do manual" HorizontalScrollBarVisibility="Disabled"
                               VerticalScrollBarVisibility="Visible" AllowAutoHide="False" Background="Transparent">
                     <ScrollViewer.Resources>
-                        <x:Double x:Key="ScrollBarSize">20</x:Double>
-                        <x:Double x:Key="ScrollBarThickness">20</x:Double>
+                        <x:Double x:Key="ScrollBarSize">14</x:Double>
+                        <x:Double x:Key="ScrollBarThickness">14</x:Double>
                     </ScrollViewer.Resources>
                     <ScrollViewer.Styles>
                         <Style Selector="ScrollBar:vertical">
-                            <Setter Property="Width" Value="20" />
-                            <Setter Property="MinWidth" Value="20" />
+                            <Setter Property="Width" Value="14" />
+                            <Setter Property="MinWidth" Value="14" />
                         </Style>
                     </ScrollViewer.Styles>
                 </ScrollViewer>

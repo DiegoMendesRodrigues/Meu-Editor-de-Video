@@ -31,6 +31,9 @@ public sealed class ModifierTapDetector(MedModifiers target, TimeSpan? maxHold =
         if (modifier == MedModifiers.None) return false;
         if (down)
         {
+            // Estado preso (um "soltou" perdido, ex.: o outro programa estava em primeiro plano como administrador): passado o
+            // tempo máximo do toque, recomeça do zero em vez de nunca mais reconhecer o atalho.
+            if (_active && now - _startedAt > _maxHold) Reset();
             _held |= modifier;
             if (!_active)
             {

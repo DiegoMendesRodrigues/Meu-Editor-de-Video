@@ -91,9 +91,16 @@ public sealed partial class WindowsScreenFeed : IScreenFeed
         var info = new BitmapInfoHeader { Size = Marshal.SizeOf<BitmapInfoHeader>(), Width = _width, Height = -_height, Planes = 1, BitCount = 32 };
         var bitmap = CreateDIBSection(memoryDc, ref info, 0, out var bits, IntPtr.Zero, 0);
         var oldBitmap = bitmap != IntPtr.Zero ? SelectObject(memoryDc, bitmap) : IntPtr.Zero;
+        var live = false;
+        var liveOn = false;
+        var shown = new ZoomView(0, 0, _width, _height, 1, 1);
         try
         {
             if (bitmap == IntPtr.Zero) return;
+            // Tela principal inteira: o zoom é feito pela Lupa do Windows, então aparece na tela enquanto grava e já vem na captura.
+            // Qualquer outra área (janela, outro monitor, vários monitores) usa o zoom por software, só no arquivo gravado.
+            live = Math.Abs(_x) <= 1 && Math.Abs(_y) <= 1 && Math.Abs(GetSystemMetrics(0) - _width) <= 1 && Math.Abs(GetSystemMetrics(1) - _height) <= 1
+                   && MagInitialize();
             if (!_pipe.WaitForConnectionAsync(_cancel.Token).Wait(TimeSpan.FromSeconds(30), _cancel.Token)) return;
             var raw = new byte[_width * _height * 4];
             var scaled = new byte[raw.Length];
@@ -117,7 +124,24 @@ public sealed partial class WindowsScreenFeed : IScreenFeed
                 lock (_gate) view = _camera.Step(dt, cursorX, cursorY);
 
                 var frame = raw;
-                if (!view.IsIdentity)
+                if (live)
+                {
+                    // O quadro capturado já mostra o que a Lupa exibia no quadro anterior; o cursor é desenhado nessa mesma posição.
+                    var drawn = shown with { CursorScale = view.CursorScale };
+                    if (!view.IsIdentity || liveOn)
+                    {
+                        if (MagSetFullscreenTransform((float)view.Zoom, (int)Math.Round(_x + view.X), (int)Math.Round(_y + view.Y)))
+                            liveOn = !view.IsIdentity;
+                        else
+                        {
+                            live = false; // a Lupa não respondeu: segue com o zoom por software
+                            MagUninitialize();
+                        }
+                    }
+                    shown = view;
+                    view = drawn;
+                }
+                else if (!view.IsIdentity)
                 {
                     ZoomFrameComposer.Scale(raw, scaled, _width, _height, view);
                     frame = scaled;
@@ -143,6 +167,11 @@ public sealed partial class WindowsScreenFeed : IScreenFeed
         }
         finally
         {
+            if (live)
+            {
+                MagSetFullscreenTransform(1f, 0, 0);
+                MagUninitialize();
+            }
             if (oldBitmap != IntPtr.Zero) SelectObject(memoryDc, oldBitmap);
             if (bitmap != IntPtr.Zero) DeleteObject(bitmap);
             DeleteDC(memoryDc);
@@ -216,6 +245,21 @@ public sealed partial class WindowsScreenFeed : IScreenFeed
     [LibraryImport("user32.dll", EntryPoint = "GetCursorInfo")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool GetCursorInfo(ref CursorInfo info);
+
+    [LibraryImport("Magnification.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool MagInitialize();
+
+    [LibraryImport("Magnification.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool MagUninitialize();
+
+    [LibraryImport("Magnification.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool MagSetFullscreenTransform(float magnification, int xOffset, int yOffset);
+
+    [LibraryImport("user32.dll")]
+    private static partial int GetSystemMetrics(int index);
 
     [LibraryImport("user32.dll")]
     private static partial IntPtr GetDC(IntPtr hwnd);

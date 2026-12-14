@@ -99,10 +99,7 @@ public partial class HelpWindow : Window
         if (imageFolder is not null && !Directory.Exists(Path.Combine(imageFolder, "imagens")) && MeuEditorDeVideo.Application.Languages.LanguagePackStore.Find(Translator.Language) is not null)
             imageFolder = Path.Combine(AppContext.BaseDirectory, "ajuda");
         _content = MarkdownControls.Build(blocks, imageFolder);
-        // Espaço depois do último parágrafo: sem ele, as últimas seções do sumário não conseguiriam chegar ao alto da área de leitura.
-        var fim = new Border { Height = 0 };
-        Leitor.Content = new StackPanel { Children = { _content.Root, fim } };
-        Leitor.SizeChanged += (_, e) => fim.Height = Math.Max(0, e.NewSize.Height - 120);
+        Leitor.Content = _content.Root;
         Sumario.ItemsSource = _content.Topics.Where(t => t.Level is 2 or 3).Select(t => new HelpTopicItem(t)).ToList();
     }
 

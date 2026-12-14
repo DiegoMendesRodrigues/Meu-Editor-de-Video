@@ -9,7 +9,7 @@
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False"
         CanResize="True"
-        Background="{DynamicResource Med.WindowBackground}"
+        Background="{DynamicResource Med.Panel}"
         Foreground="{DynamicResource Med.Text}">
     <!-- Atalhos de teclado e Informações do sistema (menu Ajuda). -->
     <DockPanel Margin="12">
@@ -20,6 +20,6 @@
                     AutomationProperties.Name="Copiar para a área de transferência" />
         </DockPanel>
         <ScrollViewer x:Name="Visualizador" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                      Background="{DynamicResource Med.Background}" />
+                      Background="Transparent" />
     </DockPanel>
 </Window>

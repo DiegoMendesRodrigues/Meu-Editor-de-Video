@@ -91,4 +91,16 @@ public class ModifierTapDetectorTests
         Assert.Equal(MedModifiers.Shift, SharpHookGlobalHotkey.ModifierOf(KeyCode.VcLeftShift));
         Assert.Equal(MedModifiers.None, SharpHookGlobalHotkey.ModifierOf(KeyCode.VcA));
     }
+
+    [Fact]
+    public void Um_soltar_perdido_nao_impede_os_toques_seguintes()
+    {
+        var d = CtrlAlt();
+        // O Alt foi apertado e o "soltou" nunca chegou (o outro programa tinha o foco).
+        d.OnModifier(A, true, T0);
+        var depois = T0 + TimeSpan.FromSeconds(30);
+        d.OnModifier(C, true, depois);
+        d.OnModifier(A, true, depois + TimeSpan.FromMilliseconds(40));
+        Assert.True(d.OnModifier(A, false, depois + TimeSpan.FromMilliseconds(140)));
+    }
 }

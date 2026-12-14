@@ -124,9 +124,9 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         _loading = true;
         var all = servico.Accesses;
         _all = [.. all.GroupBy(a => a.Model.Id).Select(g => new ModeloLinhaViewModel(g.First().Model, [.. g], servico))];
-        ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, CentralDeIaTexto.ProviderLabel(p.Name), all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply))];
-        CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
-        CapabilityFilters = [.. all.SelectMany(a => a.DeclaredCapabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.DeclaredCapabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply))];
+        ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, CentralDeIaTexto.ProviderLabel(p.Name), all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply)).OrderBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)];
+        CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply)).OrderBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)];
+        CapabilityFilters = [.. all.SelectMany(a => a.DeclaredCapabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.DeclaredCapabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply)).OrderBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)];
         ShowOptions = ["Todos os modelos", "Habilitados", "Não habilitados"];
         SelectedShow = ShowOptions[1]; // abre em "Habilitados"
         SortOptions = ["Nome", "Preço (menor)", "Preço (maior)"];

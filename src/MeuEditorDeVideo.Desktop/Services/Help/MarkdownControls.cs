@@ -33,20 +33,22 @@ public static class MarkdownControls
         var topics = new List<HelpTopic>();
         var texts = new List<SelectableTextBlock>();
 
+        MdBlock? anterior = null;
         foreach (var block in blocks)
         {
             Control element = block switch
             {
                 MdHeading h => Heading(h, texts),
-                MdParagraph p => Paragraph(p.Inlines, texts, new Thickness(0, 0, 0, 8)),
+                MdParagraph p => Paragraph(p.Inlines, texts, new Thickness(0, 0, 0, 14)),
                 MdNote n => Note(n, texts),
                 MdList l => List(l, texts),
                 MdTable t => Table(t, texts),
-                MdImage i => Image(i, baseFolder, texts),
+                MdImage i => Image(i, baseFolder, texts, anterior is MdImage),
                 _ => new Border(),
             };
             if (block is MdHeading { Level: <= 3 } heading) topics.Add(new HelpTopic(heading.Text, heading.Level, element));
             root.Children.Add(element);
+            anterior = block;
         }
         return new MarkdownContent(root, topics, texts);
     }
@@ -97,7 +99,7 @@ public static class MarkdownControls
         {
             BorderThickness = new Thickness(3, 0, 0, 0),
             Padding = new Thickness(10, 6, 6, 6),
-            Margin = new Thickness(0, 4, 0, 10),
+            Margin = new Thickness(0, 4, 0, 16),
             Child = text,
         };
         Themed(border, Border.BorderBrushProperty, border, "Med.Accent");
@@ -107,7 +109,7 @@ public static class MarkdownControls
 
     private static Control List(MdList list, List<SelectableTextBlock> texts)
     {
-        var panel = new StackPanel { Margin = new Thickness(0, 0, 0, 10), Spacing = 3 };
+        var panel = new StackPanel { Margin = new Thickness(0, 0, 0, 16), Spacing = 9 };
         var number = 1;
         foreach (var item in list.Items)
         {
@@ -157,9 +159,10 @@ public static class MarkdownControls
     }
 
     /// <summary>Captura de tela com a descrição embaixo; se o arquivo faltar, fica só a descrição.</summary>
-    private static Control Image(MdImage image, string? baseFolder, List<SelectableTextBlock> texts)
+    private static Control Image(MdImage image, string? baseFolder, List<SelectableTextBlock> texts, bool depoisDeImagem)
     {
-        var panel = new StackPanel();
+        // Imagem logo depois de outra: 40 px de espaço entre a descrição da primeira e esta.
+        var panel = new StackPanel { Margin = new Thickness(0, depoisDeImagem ? 40 : 0, 0, 0) };
         var path = baseFolder is null ? null : Path.GetFullPath(Path.Combine(baseFolder, image.Path));
         if (path is not null && path.StartsWith(Path.GetFullPath(baseFolder!), StringComparison.OrdinalIgnoreCase) && File.Exists(path))
         {
@@ -171,7 +174,7 @@ public static class MarkdownControls
                     Source = bitmap,
                     Stretch = Stretch.Uniform,
                     MaxWidth = Math.Min(bitmap.PixelSize.Width, 900),
-                    HorizontalAlignment = HorizontalAlignment.Left,
+                    HorizontalAlignment = HorizontalAlignment.Center,
                     Margin = new Thickness(0, 6, 0, 0),
                 };
                 AutomationProperties.SetName(element, image.Alt);
@@ -184,6 +187,8 @@ public static class MarkdownControls
         }
         var caption = Paragraph([new MdInline(image.Alt)], texts, new Thickness(0, 2, 0, 12));
         caption.FontSize = 12;
+        caption.HorizontalAlignment = HorizontalAlignment.Center;
+        caption.TextAlignment = TextAlignment.Center;
         caption.FontStyle = FontStyle.Italic;
         Themed(caption, TextBlock.ForegroundProperty, caption, "Med.TextMuted");
         panel.Children.Add(caption);

@@ -59,6 +59,8 @@
                 </StackPanel>
 
                 <Border Classes="ins-secao"><TextBlock x:Name="TituloAdicionar" Classes="ins-section" /></Border>
+                <ComboBox x:Name="CategoriaEfeitos" Margin="0,0,0,8" HorizontalAlignment="Stretch" AutomationProperties.Name="Categoria de efeitos"
+                          ItemsSource="{Binding PanelEffectCategories}" SelectedItem="{Binding SelectedPanelEffectCategory}" />
                 <ItemsControl x:Name="Catalogo">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>

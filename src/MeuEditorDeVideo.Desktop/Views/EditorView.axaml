@@ -613,6 +613,9 @@
                             <ComboBox DockPanel.Dock="Top" Margin="4,0,4,8" AutomationProperties.Name="Categoria de filtros" HorizontalAlignment="Stretch"
                                       ItemsSource="{Binding FilterCategories}" SelectedItem="{Binding SelectedFilterCategory}"
                                       IsVisible="{Binding IsFilterSection}" />
+                            <ComboBox DockPanel.Dock="Top" Margin="4,0,4,8" AutomationProperties.Name="Categoria de cor" HorizontalAlignment="Stretch"
+                                      ItemsSource="{Binding ColorCategories}" SelectedItem="{Binding SelectedColorCategory}"
+                                      IsVisible="{Binding IsColorSection}" />
                             <Button DockPanel.Dock="Bottom" Content="Aplicar ao clipe selecionado" Margin="4,8,4,0" HorizontalAlignment="Stretch"
                                     AutomationProperties.Name="Aplicar ao clipe selecionado"
                                     Command="{Binding ApplySectionItemCommand}" CommandParameter="{Binding #ListaEfeitos.SelectedItem}" />

@@ -31,6 +31,7 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
         Timeline = timeline;
         Preview = preview;
         _dialogs = dialogs;
+        SelectedPanelEffectCategory = PanelEffectCategories[0];
 
         Animated =
         [
@@ -217,6 +218,31 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
 
     /// <summary>Efeitos básicos do catálogo (aba Efeitos das propriedades).</summary>
     public IReadOnlyList<LibraryEffectItem> LibraryBasicEffects => field ??= LibraryEffects.Where(e => e.Category == VideoEffectPresets.Utilities).ToList();
+
+    /// <summary>Categorias dos efeitos no painel de propriedades (as mesmas da seção Efeitos da biblioteca).</summary>
+    public IReadOnlyList<Option<string>> PanelEffectCategories { get; } =
+        VideoEffectPresets.Categories.Select(c => new Option<string>(c, Localization.Translator.T(c))).ToList();
+
+    /// <summary>Categoria mostrada na aba Efeitos das propriedades.</summary>
+    [ObservableProperty]
+    public partial Option<string>? SelectedPanelEffectCategory { get; set; }
+
+    partial void OnSelectedPanelEffectCategoryChanged(Option<string>? value) => OnPropertyChanged(nameof(PanelEffects));
+
+    /// <summary>Efeitos da categoria escolhida: o mesmo conteúdo da seção Efeitos da biblioteca.</summary>
+    public IReadOnlyList<LibraryEffectItem> PanelEffects =>
+        LibraryEffects.Where(e => e.Category == (SelectedPanelEffectCategory?.Value ?? VideoEffectPresets.Categories[0])).ToList();
+
+    /// <summary>Cor na biblioteca: predefinições e ferramentas de cor, como na aba Cor das propriedades.</summary>
+    public IReadOnlyList<LibraryEffectItem> LibraryColorAll =>
+    [
+        .. ColorPresets.All.Select(p => new LibraryEffectItem(p.PreviewKey, p.Name, p.Description, "") { Category = ColorPresetsCategory, HasPreview = true }),
+        .. LibraryColor.Select(i => i with { Category = ColorToolsCategory }),
+    ];
+
+    public const string ColorPresetsCategory = "Predefinições";
+
+    public const string ColorToolsCategory = "Ferramentas de cor";
 
     public IReadOnlyList<LibraryEffectItem> LibraryColor { get; } =
         EffectCatalog.All.Where(d => d.Category == EffectCategory.Color).Select(d => new LibraryEffectItem(d.Type, d.Name, d.Description, "") { HasPreview = true }).ToList();

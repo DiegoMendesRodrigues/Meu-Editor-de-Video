@@ -105,6 +105,7 @@ public sealed partial class EditorViewModel(
         OnPropertyChanged(nameof(IsEffectSection));
         OnPropertyChanged(nameof(IsVideoEffectSection));
         OnPropertyChanged(nameof(IsFilterSection));
+        OnPropertyChanged(nameof(IsColorSection));
         OnPropertyChanged(nameof(IsTextSection));
         OnPropertyChanged(nameof(IsGraphicsSection));
         OnPropertyChanged(nameof(SectionItems));
@@ -125,6 +126,22 @@ public sealed partial class EditorViewModel(
             if (SetProperty(ref field, value)) OnPropertyChanged(nameof(SectionItems));
         }
     }
+
+    /// <summary>Categorias da seção Cor: predefinições e ferramentas (as duas listas da aba Cor das propriedades).</summary>
+    public IReadOnlyList<Inspector.Option<string>> ColorCategories { get; } =
+        new[] { ClipInspectorViewModel.ColorPresetsCategory, ClipInspectorViewModel.ColorToolsCategory }.Select(c => new Inspector.Option<string>(c, Localization.Translator.T(c))).ToList();
+
+    public Inspector.Option<string>? SelectedColorCategory
+    {
+        get => field ??= ColorCategories[0];
+        set
+        {
+            if (SetProperty(ref field, value)) OnPropertyChanged(nameof(SectionItems));
+        }
+    }
+
+    /// <summary>Seção Cor: mostra a escolha de categoria.</summary>
+    public bool IsColorSection => SelectedSection == LibrarySection.Color;
 
     /// <summary>Categorias da seção Filtros (nome traduzido; o valor é a chave pt-BR).</summary>
     public IReadOnlyList<Inspector.Option<string>> FilterCategories { get; } =
@@ -163,7 +180,7 @@ public sealed partial class EditorViewModel(
         (LibrarySection.Transitions, { } i) => i.LibraryTransitions,
         (LibrarySection.Effects, { } i) => i.LibraryEffects.Where(e => e.Category == (SelectedEffectCategory?.Value ?? VideoEffectPresets.Categories[0])).ToList(),
         (LibrarySection.Filters, { } i) => i.LibraryFilters.Where(e => e.Category == (SelectedFilterCategory?.Value ?? FilterPresets.Categories[0])).ToList(),
-        (LibrarySection.Color, { } i) => i.LibraryColor,
+        (LibrarySection.Color, { } i) => i.LibraryColorAll.Where(e => e.Category == (SelectedColorCategory?.Value ?? ClipInspectorViewModel.ColorPresetsCategory)).ToList(),
         _ => [],
     };
 
@@ -173,6 +190,7 @@ public sealed partial class EditorViewModel(
     {
         if (item is null || Inspector is null) return;
         if (SelectedSection == LibrarySection.Transitions) Inspector.ApplyLibraryTransitionCommand.Execute(item.Key);
+        else if (SelectedSection == LibrarySection.Color && item.Key.StartsWith("preset:", StringComparison.Ordinal)) Inspector.ApplyColorPresetCommand.Execute(item.Key["preset:".Length..]);
         else Inspector.AddEffectCommand.Execute(item.Key);
     }
 

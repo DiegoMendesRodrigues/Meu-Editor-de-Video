@@ -172,9 +172,11 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
             {
                 _held |= modifier;
                 foreach (var entry in _entries.Where(x => x.Tap is not null)) entry.Tap!.OnModifier(modifier, true, _clock.Elapsed);
+                if (_entries.Any(x => x.Tap is not null)) _logger?.LogInformation("Atalho de zoom: {Modificador} apertado ({Codigo}).", modifier, code);
                 return;
             }
             foreach (var entry in _entries.Where(x => x.Tap is not null)) entry.Tap!.OnOtherInput();
+            if (_entries.Any(x => x.Tap is not null) && _held != MedModifiers.None) _logger?.LogInformation("Atalho de zoom: outra tecla com {Modificadores} apertados; o toque não vale.", _held);
             // Atalho com tecla: a tecla certa e, quando há modificadores pedidos, exatamente esses apertados.
             hit = _entries.Where(x => x.Code == code && x.Tap is null && (x.Modifiers is null || x.Modifiers == _held)).ToArray();
         }
@@ -192,6 +194,7 @@ public sealed class SharpHookGlobalHotkey : IGlobalHotkey, IDisposable
             _held &= ~modifier;
             foreach (var entry in _entries.Where(x => x.Tap is not null))
                 if (entry.Tap!.OnModifier(modifier, false, _clock.Elapsed)) fired.Add(entry);
+            if (_entries.Any(x => x.Tap is not null)) _logger?.LogInformation("Atalho de zoom: {Modificador} solto; toque reconhecido: {Reconhecido}.", modifier, fired.Count > 0);
         }
         foreach (var entry in fired)
             Dispatcher.UIThread.Post(entry.Pressed);

@@ -11,6 +11,7 @@ using MeuEditorDeVideo.Desktop.Services;
 using MeuEditorDeVideo.Presentation.Input;
 using MeuEditorDeVideo.Presentation.Localization;
 using MeuEditorDeVideo.Presentation.Services;
+using Microsoft.Extensions.Logging;
 
 namespace MeuEditorDeVideo.Desktop.Views.Dialogs;
 
@@ -49,6 +50,7 @@ public sealed class ScreenRecordWindow : Window
     private IDisposable? _zoomHotkey;
     private readonly ShortcutService? _shortcuts;
     private bool _zoomOn;
+    private bool _zoomPending;
     private WindowState _ownerState = WindowState.Maximized;
     private readonly bool _screenAvailable;
 
@@ -226,8 +228,16 @@ public sealed class ScreenRecordWindow : Window
     /// <summary>Liga ou desliga o zoom da gravação em andamento (atalho global ou chamada direta); falso se não há zoom disponível.</summary>
     public bool ToggleZoom()
     {
-        if (_recording is not { SupportsZoom: true } recording) return false;
+        var log = App.ServicesOrNull?.GetService(typeof(Microsoft.Extensions.Logging.ILogger<ScreenRecordWindow>)) as Microsoft.Extensions.Logging.ILogger;
+        if (_recording is not { SupportsZoom: true } recording)
+        {
+            // Antes da gravação começar (contagem) ou sem zoom disponível: lembra o pedido e aplica quando a gravação começar.
+            if (_recording is null && !_options.IsEnabled) _zoomPending = !_zoomPending;
+            log?.LogInformation("Zoom pedido, mas a gravação ainda não começou ou não tem zoom (gravação: {Existe}); pendente: {Pendente}.", _recording is not null, _zoomPending);
+            return false;
+        }
         _zoomOn = recording.ToggleZoom();
+        log?.LogInformation("Zoom da gravação {Estado}.", _zoomOn ? "ligado" : "desligado");
         Title = Translator.T(_zoomOn ? "Gravar tela — zoom ligado" : "Gravar tela");
         return true;
     }
@@ -324,6 +334,11 @@ public sealed class ScreenRecordWindow : Window
             _options.IsEnabled = true;
             _status.Text = ex.Message;
             return;
+        }
+        if (_zoomPending && _recording is { SupportsZoom: true } iniciada)
+        {
+            _zoomPending = false;
+            _zoomOn = iniciada.ToggleZoom();
         }
         _record.Content = "Parar";
         AutomationProperties.SetName(_record, "Parar");
@@ -496,6 +511,7 @@ public sealed class ScreenRecordWindow : Window
         _zoomHotkey?.Dispose();
         _zoomHotkey = null;
         _zoomOn = false;
+        _zoomPending = false;
     }
 
     /// <summary>Mostra a lista de janelas só no modo "Apenas uma janela", com as janelas abertas na tela escolhida.</summary>
