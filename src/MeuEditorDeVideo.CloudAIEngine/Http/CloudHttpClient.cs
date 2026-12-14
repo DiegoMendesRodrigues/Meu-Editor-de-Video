@@ -96,6 +96,9 @@ internal sealed class CloudHttpClient : IDisposable
         }
         catch (Exception ex) when (ex is HttpRequestException or HttpIOException or IOException)
         {
+            // Diagnóstico sem segredos: host, caminho, tipo da exceção (e da interna) e o tamanho do corpo enviado; a chave vai só no cabeçalho.
+            _logger?.LogWarning("Falha de conexão em {Method} {Host}{Path}: {Tipo} / {Interna} (corpo de {Bytes} bytes). {Mensagem}", method, Host, path,
+                ex.GetType().Name, ex.InnerException?.GetType().Name ?? "-", content?.Headers.ContentLength ?? 0, CloudRedaction.Snippet(ex.Message, 200, secret));
             throw new CloudProviderException(CloudErrorCodes.Network, "Falha de conexão com o provedor: " + CloudRedaction.Snippet(ex.Message, 160, secret), ambiguous: true, inner: ex);
         }
     }
