@@ -86,7 +86,16 @@ public sealed record AudioSegment(
 
     /// <summary>Trilha (volume e panorâmica do mixer).</summary>
     public Track Track { get; init; } = null!;
+
+    /// <summary>
+    /// Só nos compostos com velocidade, curva ou inversão: a "mídia" deste trecho é o áudio mixado da sequência aninhada
+    /// (<see cref="Asset"/> é um marcador sintético cujo Id é o do clipe composto); o mixer o trata como fonte de amostras.
+    /// </summary>
+    public NestedAudio? Nested { get; init; }
 }
+
+/// <summary>Sequência aninhada cujo áudio mixado serve de fonte de um clipe composto (impressão digital = referência do projeto).</summary>
+public sealed record NestedAudio(Project Project, Sequence Sequence);
 
 /// <summary>
 /// Traduz a sequência em "o que aparece/soa em cada instante" (§6.5, §7.2).
@@ -471,7 +480,9 @@ public static class TimelineEvaluator
     /// <summary>
     /// Som dos clipes compostos (nas trilhas visuais): os trechos da sequência aninhada são trazidos para o tempo da linha do
     /// tempo, com o clipe interno deslocado (keyframes e fades continuam valendo) e o volume do clipe composto aplicado. Só com
-    /// velocidade normal, sem ir ao contrário nem congelar; trilhas em solo silenciam o composto.
+    /// velocidade normal; trilhas em solo silenciam o composto. Congelar quadro não afeta o áudio (como num clipe de mídia).
+    /// Com velocidade diferente de 1×, curva ou inversão, o trecho sai como <see cref="AudioSegment.Nested"/>: o mixer mixa a
+    /// sequência aninhada num fluxo próprio e aplica velocidade/curva/inversão por cima, com o mesmo código dos clipes normais.
     /// </summary>
     private static void AddNestedAudio(Project project, Sequence sequence, MediaTime from, MediaTime to, bool anySolo, List<AudioSegment> result, int depth)
     {
@@ -483,9 +494,22 @@ public static class TimelineEvaluator
             {
                 if (clip.End <= from) continue;
                 if (clip.Start >= to) break;
-                if (!clip.IsCompound || !clip.Enabled || clip.Volume <= 0 || clip.Reverse || clip.FreezeAt is not null
-                    || clip.Speed != Rational.One || clip.SpeedRamp.Count >= 2) continue;
+                if (!clip.IsCompound || !clip.Enabled) continue;
+                var processed = clip.Reverse || clip.Speed != Rational.One || clip.SpeedRamp.Count >= 2;
+                if (clip.Volume <= 0 && !(processed && ClipAnimation.IsAnimated(clip, AnimatedProperty.Volume))) continue;
                 if (project.Sequences.Find(s => s.Id == clip.NestedSequenceId) is not { } nested || nested.Id == sequence.Id) continue;
+                if (processed)
+                {
+                    var marker = new MediaAsset { Id = clip.Id, Kind = MediaKind.Audio, Name = nested.Name, OriginalPath = "" };
+                    var s0 = MediaTime.Max(from, clip.Start);
+                    result.Add(new AudioSegment(clip.Id, marker, s0, MediaTime.Min(to, clip.End), SourceTimeAt(clip, s0), clip.Speed, clip.Volume)
+                    {
+                        Clip = clip,
+                        Track = track,
+                        Nested = new NestedAudio(project, nested),
+                    });
+                    continue;
+                }
                 var delta = clip.Start - clip.SourceIn;
                 var start = MediaTime.Max(from, clip.Start);
                 var end = MediaTime.Min(to, clip.End);
