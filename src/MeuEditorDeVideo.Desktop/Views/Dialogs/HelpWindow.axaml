@@ -60,7 +60,7 @@
 
         <!-- Busca no rodapé (Ctrl+F leva o foco para o campo): Enter vai para a próxima ocorrência, Shift+Enter para a anterior. -->
         <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,10,0,0" LastChildFill="True">
-            <Button DockPanel.Dock="Right" Content="Fechar" IsCancel="True" Click="Fechar_Click" Padding="18,4" Margin="12,0,0,0" />
+            <Button DockPanel.Dock="Right" Content="Fechar" IsCancel="True" Click="Fechar_Click" Padding="18,4" Margin="100,0,0,0" />
             <Border x:Name="BarraBusca" Padding="0">
                 <DockPanel LastChildFill="True">
                     <Button DockPanel.Dock="Right" Content="Próxima" Click="Proxima_Click" Padding="12,3" Margin="6,0,0,0"
@@ -69,7 +69,12 @@
                             AutomationProperties.Name="Ocorrência anterior" />
                     <TextBlock x:Name="ResultadoBusca" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0" MinWidth="48"
                                Foreground="{DynamicResource Med.TextMuted}" />
-                    <TextBox x:Name="CampoBusca" PlaceholderText="Procurar no manual (Ctrl+F)" AutomationProperties.Name="Procurar no manual" />
+                    <TextBox x:Name="CampoBusca" PlaceholderText="Procurar no manual (Ctrl+F)" AutomationProperties.Name="Procurar no manual">
+                        <TextBox.InnerLeftContent>
+                            <TextBlock Classes="med-icon" Text="&#xE71E;" FontSize="16" Margin="10,0,2,0" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource Med.TextMuted}" />
+                        </TextBox.InnerLeftContent>
+                    </TextBox>
                 </DockPanel>
             </Border>
         </DockPanel>
