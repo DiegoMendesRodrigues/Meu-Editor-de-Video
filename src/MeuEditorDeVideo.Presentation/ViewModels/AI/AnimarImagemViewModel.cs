@@ -210,14 +210,17 @@ public sealed partial class AnimarImagemViewModel : ObservableObject, IDisposabl
 
     /// <summary>
     /// O campo de imagem que recebe a imagem a animar: o primeiro campo de arquivo de imagem que não seja quadro final, referência ou
-    /// imagem intermediária. Os catálogos nomeiam o campo de formas diferentes (<c>first_frame</c>, <c>img_url</c>, <c>imagem</c>…).
+    /// imagem intermediária; se o endpoint só tem campos de referência, o primeiro deles. Os catálogos nomeiam o campo de formas diferentes
+    /// (<c>first_frame</c>, <c>img_url</c>, <c>image_url</c>, <c>frameImages</c>…): o nome vem do catálogo, não da interface.
     /// </summary>
-    public static string? ImageParameterOf(CloudEndpoint? endpoint) =>
-        endpoint?.Parameters
-            .Where(p => p.Type == CloudParameterType.Asset && (p.AssetKinds.Count == 0 || p.AssetKinds.Contains("image"))
-                && !p.Name.Contains("last", StringComparison.OrdinalIgnoreCase) && !p.Name.Contains("end", StringComparison.OrdinalIgnoreCase)
-                && !p.Name.Contains("ref", StringComparison.OrdinalIgnoreCase) && !p.Name.Contains("middle", StringComparison.OrdinalIgnoreCase))
-            .Select(p => p.Name).FirstOrDefault();
+    public static string? ImageParameterOf(CloudEndpoint? endpoint)
+    {
+        var images = endpoint?.Parameters.Where(p => p.Type == CloudParameterType.Asset && (p.AssetKinds.Count == 0 || p.AssetKinds.Contains("image"))).ToList() ?? [];
+        static bool Secondary(CloudEndpointParameter p) =>
+            p.Name.Contains("last", StringComparison.OrdinalIgnoreCase) || p.Name.Contains("end", StringComparison.OrdinalIgnoreCase)
+            || p.Name.Contains("ref", StringComparison.OrdinalIgnoreCase) || p.Name.Contains("middle", StringComparison.OrdinalIgnoreCase);
+        return (images.FirstOrDefault(p => !Secondary(p)) ?? images.FirstOrDefault())?.Name;
+    }
 
     /// <summary>Relê as opções (chave, provedor e região), as tarefas e a seleção. Chamado quando a Central ou a linha do tempo muda.</summary>
     public void Refresh()
