@@ -247,17 +247,26 @@ public class CloudJobsTests
     }
 
     [Fact]
-    public async Task Sem_cancelamento_real_so_o_acompanhamento_para_e_a_tarefa_nao_e_mais_consultada()
+    public async Task Sem_cancelamento_real_o_acompanhamento_continua_e_so_o_segundo_pedido_para_de_consultar()
     {
         var rig = new Rig();
         var (job, _) = await rig.Manager.SubmitAsync(Request(), CloudCapabilities.TextToVideo, Estimate(0.8m), "m");
-        Assert.Equal(CancelOutcome.TrackingStopped, await rig.Manager.CancelAsync(job.Id, endpointSupportsCancel: false));
+        Assert.Equal(CancelOutcome.CancelRefused, await rig.Manager.CancelAsync(job.Id, endpointSupportsCancel: false));
         var current = rig.Manager.Jobs[0];
         Assert.Equal(AiJobStatus.CancelRequested, current.Status); // nunca "Cancelled" sem confirmação
-        Assert.Equal(AiJobManager.TrackingStoppedCode, current.SafeErrorCode);
+        Assert.Equal(AiJobManager.CancelRefusedCode, current.SafeErrorCode);
         var before = rig.Provider.GetCalls;
         await rig.Manager.RefreshAsync(job.Id);
+        Assert.True(rig.Provider.GetCalls > before); // o resultado ainda pode chegar
+
+        Assert.Equal(CancelOutcome.TrackingStopped, await rig.Manager.CancelAsync(job.Id, endpointSupportsCancel: false));
+        Assert.Equal(AiJobManager.TrackingStoppedCode, rig.Manager.Jobs[0].SafeErrorCode);
+        before = rig.Provider.GetCalls;
+        await rig.Manager.RefreshAsync(job.Id);
         Assert.Equal(before, rig.Provider.GetCalls);
+
+        rig.Manager.ReopenStopped(TimeSpan.FromHours(2)); // ao reabrir o programa a tarefa volta a ser acompanhada
+        Assert.Equal(AiJobManager.CancelRefusedCode, rig.Manager.Jobs[0].SafeErrorCode);
     }
 
     [Fact]

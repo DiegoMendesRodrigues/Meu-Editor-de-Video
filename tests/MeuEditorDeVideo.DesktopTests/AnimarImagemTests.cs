@@ -322,6 +322,9 @@ public class AnimarImagemTests
 
                 var cancel = vm.CancelCommand.ExecuteAsync(task);
                 Pump(() => cancel.IsCompleted);
+                Assert.Contains("recusou o cancelamento", Assert.Single(vm.Tasks).StatusText);
+                var again = vm.CancelCommand.ExecuteAsync(Assert.Single(vm.Tasks)); // segundo clique: desiste de esperar
+                Pump(() => again.IsCompleted);
                 Assert.Contains("pode concluir e cobrar", vm.Message);
                 var stopped = Assert.Single(vm.Tasks);
                 Assert.True(stopped.TrackingStopped);

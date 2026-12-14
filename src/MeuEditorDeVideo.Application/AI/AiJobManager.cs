@@ -228,8 +228,25 @@ public sealed class AiJobManager
             Upsert(job with { Status = AiJobStatus.CancelRequested, SafeErrorCode = CancelRefusedCode, UpdatedAt = _clock() });
             return CancelOutcome.CancelRefused;
         }
+        // Provedor sem cancelamento: o pedido não pode ser feito, mas a tarefa já existe lá e pode ser cobrada. O primeiro clique
+        // mantém o acompanhamento (o resultado é baixado ao concluir); só o segundo clique desiste de esperar.
+        if (!refused && job.ProviderTaskId is not null)
+        {
+            Upsert(job with { Status = AiJobStatus.CancelRequested, SafeErrorCode = CancelRefusedCode, UpdatedAt = _clock() });
+            return CancelOutcome.CancelRefused;
+        }
         Upsert(job with { Status = AiJobStatus.CancelRequested, SafeErrorCode = TrackingStoppedCode, UpdatedAt = _clock() });
         return CancelOutcome.TrackingStopped;
+    }
+
+    /// <summary>
+    /// Retoma o acompanhamento de tarefas que ficaram "interrompidas" há menos de <paramref name="maxAge"/>: elas ainda podem concluir
+    /// no provedor, e o vídeo pago deve chegar ao usuário (o "parar de esperar" explícito continua valendo na sessão em que foi pedido).
+    /// </summary>
+    public void ReopenStopped(TimeSpan maxAge)
+    {
+        foreach (var job in Jobs.Where(j => j.Status == AiJobStatus.CancelRequested && j.SafeErrorCode == TrackingStoppedCode && j.ProviderTaskId is not null && _clock() - j.CreatedAt < maxAge))
+            Upsert(job with { SafeErrorCode = CancelRefusedCode, UpdatedAt = _clock() });
     }
 
     /// <summary>

@@ -530,14 +530,14 @@ public sealed class CentralDeIaTests
     }
 
     [Fact]
-    public async Task Cancelamento_sem_suporte_do_endpoint_diz_que_so_o_acompanhamento_parou()
+    public async Task Cancelamento_sem_suporte_do_endpoint_mantem_o_acompanhamento_e_avisa()
     {
         var f = new Fixture(cloud: true, providerEnabled: true, key: true);
         await f.Service.SendAsync(f.VideoAlfa, Fixture.Video(), "x");
 
         var message = await f.Service.CancelJobAsync(f.Service.Jobs[0].Id);
 
-        Assert.Contains("Acompanhamento interrompido", message);
+        Assert.Contains("recusou o cancelamento", message);
         // sem confirmação do provedor a tarefa nunca vira "Cancelada": o provedor ainda pode concluir e cobrar
         Assert.Equal(AiJobStatus.CancelRequested, f.Service.Jobs[0].Status);
     }

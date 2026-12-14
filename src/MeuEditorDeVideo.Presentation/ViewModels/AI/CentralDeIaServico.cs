@@ -612,6 +612,7 @@ public sealed class CentralDeIaServico
     {
         if (_resumed) return;
         _resumed = true;
+        _manager.ReopenStopped(AutoPollingLimit);
         await _manager.ResumeAsync(ct);
         await PurgeOldJobsAsync(ct);
         Sync();
