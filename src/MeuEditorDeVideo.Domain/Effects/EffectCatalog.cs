@@ -140,6 +140,9 @@ public static class EffectCatalog
     public const string Beauty = "ai.beauty";
     public const string Makeup = "ai.makeup";
 
+    /// <summary>Acessórios 2D (óculos, chapéus, bigode…) presos aos pontos do rosto (<see cref="AccessoryCatalog"/>).</summary>
+    public const string Accessory = "ai.accessory";
+
     /// <summary>Looks prontos da maquiagem (índice = valor do parâmetro "look").</summary>
     public static IReadOnlyList<string> MakeupLooks { get; } = ["Nenhum", "Natural", "Glamour", "Noite", "Rosado"];
     public const string Equalizer = "audio.eq";
@@ -307,6 +310,16 @@ public static class EffectCatalog
             new("eyecolor", "Cor dos olhos", ParameterKind.Slider, 0, 100, 0, "%"),
             new("irisColor", "Cor da íris", ParameterKind.Color, DefaultColor: (0.25, 0.5, 0.75)),
             new("freckles", "Sardas", ParameterKind.Slider, 0, 100, 0, "%"),
+        ]),
+        new(Accessory, "Acessórios no rosto", "Prende imagens 2D (óculos, chapéus, bigode, barba, nariz de palhaço, máscara…) aos pontos do rosto (modelo local) e acompanha o rosto no vídeo.", EffectCategory.Ai,
+        [
+            new("accessory", "Acessório", ParameterKind.Choice, 0, AccessoryCatalog.All.Count - 1, 0, Options: AccessoryCatalog.Names),
+            new("scale", "Escala", ParameterKind.Slider, 20, 300, 100, "%"),
+            new("offsetX", "Deslocar na horizontal", ParameterKind.Slider, -100, 100, 0, "%"),
+            new("offsetY", "Deslocar na vertical", ParameterKind.Slider, -100, 100, 0, "%"),
+            new("rotation", "Girar", ParameterKind.Slider, -180, 180, 0, "°"),
+            new("opacity", "Opacidade", ParameterKind.Slider, 0, 100, 100, "%"),
+            new("follow", "Seguir a inclinação da cabeça", ParameterKind.Choice, 0, 1, 0, Options: ["Sim", "Não"]),
         ]),
         new(CameraTrack, "Rastreamento de câmera", "Uma câmera virtual acompanha a cabeça ou o corpo da pessoa (modelo de segmentação local): corte automático, agitar e fundo desfocado.", EffectCategory.Ai,
         [
@@ -516,6 +529,7 @@ public static class EffectCatalog
             NightView => Value(e, "strength") <= 0 && Value(e, "denoise") <= 0,
             Beauty => Find(e.Type)!.Parameters.All(p => Math.Abs(Value(e, p.Key)) < 0.5),
             Makeup => Value(e, "look") < 0.5 && Find(e.Type)!.Parameters.Where(p => p.Kind == ParameterKind.Slider).All(p => Value(e, p.Key) < 0.5),
+            Accessory => Value(e, "opacity") < 0.5,
             ColorMatch => Value(e, "amount") <= 0 || new[] { "r", "g", "b" }.All(c => Math.Abs(Value(e, c + ".gain") - 1) < 1e-9 && Math.Abs(Value(e, c + ".offset")) < 1e-9),
             Lens => Math.Abs(Value(e, "distortion")) < 1e-9 && Value(e, "zoom") <= 0,
             VideoDenoise => Value(e, "strength") <= 0,

@@ -1,0 +1,15 @@
+oculos-redondos
+oculos-quadrados
+oculos-de-sol
+oculos-nerd
+chapeu-de-festa
+cartola
+bone
+coroa
+orelhas-de-gato
+orelhas-de-coelho
+bandana
+bigode
+barba
+nariz-de-palhaco
+mascara-de-heroi

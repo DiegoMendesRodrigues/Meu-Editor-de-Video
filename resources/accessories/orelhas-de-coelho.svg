@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="420" viewBox="0 0 360 420">
+
+
+<g transform="rotate(-10 110 380)"><ellipse cx="110" cy="190" rx="54" ry="178" fill="#f6f2f4" stroke="#c9bfc5" stroke-width="6"/>
+<ellipse cx="110" cy="200" rx="28" ry="140" fill="#ffb3cc"/></g>
+<g transform="rotate(10 250 380)"><ellipse cx="250" cy="190" rx="54" ry="178" fill="#f6f2f4" stroke="#c9bfc5" stroke-width="6"/>
+<ellipse cx="250" cy="200" rx="28" ry="140" fill="#ffb3cc"/></g>
+<path d="M60 404 Q180 384 300 404" fill="none" stroke="#d8749a" stroke-width="14" stroke-linecap="round"/>
+
+</svg>

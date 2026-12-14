@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300">
+
+
+<clipPath id="c"><path d="M100 24 L186 280 L14 280 Z"/></clipPath>
+<path d="M100 24 L186 280 L14 280 Z" fill="#ff5fa2"/>
+<g clip-path="url(#c)">
+<path d="M-20 96 L220 56 L220 98 L-20 138 Z" fill="#ffd23f"/>
+<path d="M-20 176 L220 136 L220 178 L-20 218 Z" fill="#3fc7ff"/>
+<path d="M-20 256 L220 216 L220 258 L-20 298 Z" fill="#ffd23f"/>
+<g fill="#fff"><circle cx="86" cy="160" r="6"/><circle cx="120" cy="210" r="6"/><circle cx="70" cy="238" r="6"/><circle cx="130" cy="120" r="5"/><circle cx="104" cy="82" r="5"/></g>
+</g>
+<ellipse cx="100" cy="282" rx="86" ry="10" fill="#d93f84"/>
+<g fill="#ffd23f"><circle cx="100" cy="22" r="16"/><circle cx="88" cy="14" r="8"/><circle cx="112" cy="12" r="8"/><circle cx="100" cy="30" r="9"/></g>
+
+</svg>

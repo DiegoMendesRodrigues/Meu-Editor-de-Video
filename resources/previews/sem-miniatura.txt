@@ -3,5 +3,6 @@ ai.beauty
 ai.makeup
 ai.cameratrack
 ai.faceblur
+ai.accessory
 vfx.flicker
 vfx.ending

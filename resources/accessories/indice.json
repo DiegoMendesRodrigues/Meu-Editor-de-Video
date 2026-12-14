@@ -1,0 +1,156 @@
+{
+  "descricao": "Acessórios 2D do efeito ai.accessory. A ordem é gravada nos projetos (índice no parâmetro accessory): só acrescente ao final; ids nunca mudam. Fonte da verdade em código: AccessoryCatalog.cs (conferido por teste).",
+  "creditos": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later",
+  "acessorios": [
+    {
+      "id": "oculos-redondos",
+      "nome": "Óculos redondos",
+      "ancora": "Eyes",
+      "categoria": "Óculos",
+      "fatorDeLargura": 1.55,
+      "pivoY": 0.5,
+      "arquivo": "oculos-redondos.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "oculos-quadrados",
+      "nome": "Óculos quadrados",
+      "ancora": "Eyes",
+      "categoria": "Óculos",
+      "fatorDeLargura": 1.55,
+      "pivoY": 0.5,
+      "arquivo": "oculos-quadrados.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "oculos-de-sol",
+      "nome": "Óculos de sol",
+      "ancora": "Eyes",
+      "categoria": "Óculos",
+      "fatorDeLargura": 1.6,
+      "pivoY": 0.5,
+      "arquivo": "oculos-de-sol.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "oculos-nerd",
+      "nome": "Óculos de nerd",
+      "ancora": "Eyes",
+      "categoria": "Óculos",
+      "fatorDeLargura": 1.55,
+      "pivoY": 0.5,
+      "arquivo": "oculos-nerd.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "chapeu-de-festa",
+      "nome": "Chapéu de festa",
+      "ancora": "Crown",
+      "categoria": "Cabeça",
+      "fatorDeLargura": 0.55,
+      "pivoY": 0.97,
+      "arquivo": "chapeu-de-festa.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "cartola",
+      "nome": "Cartola",
+      "ancora": "Crown",
+      "categoria": "Cabeça",
+      "fatorDeLargura": 1.0,
+      "pivoY": 0.94,
+      "arquivo": "cartola.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "bone",
+      "nome": "Boné",
+      "ancora": "Crown",
+      "categoria": "Cabeça",
+      "fatorDeLargura": 1.15,
+      "pivoY": 0.92,
+      "arquivo": "bone.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "coroa",
+      "nome": "Coroa",
+      "ancora": "Crown",
+      "categoria": "Cabeça",
+      "fatorDeLargura": 0.85,
+      "pivoY": 0.95,
+      "arquivo": "coroa.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "orelhas-de-gato",
+      "nome": "Orelhas de gato",
+      "ancora": "Crown",
+      "categoria": "Cabeça",
+      "fatorDeLargura": 1.05,
+      "pivoY": 0.9,
+      "arquivo": "orelhas-de-gato.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "orelhas-de-coelho",
+      "nome": "Orelhas de coelho",
+      "ancora": "Crown",
+      "categoria": "Cabeça",
+      "fatorDeLargura": 0.9,
+      "pivoY": 0.97,
+      "arquivo": "orelhas-de-coelho.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "bandana",
+      "nome": "Faixa (bandana)",
+      "ancora": "Forehead",
+      "categoria": "Cabeça",
+      "fatorDeLargura": 1.05,
+      "pivoY": 0.5,
+      "arquivo": "bandana.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "bigode",
+      "nome": "Bigode",
+      "ancora": "Mustache",
+      "categoria": "Pelos do rosto",
+      "fatorDeLargura": 1.7,
+      "pivoY": 0.5,
+      "arquivo": "bigode.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "barba",
+      "nome": "Barba",
+      "ancora": "Beard",
+      "categoria": "Pelos do rosto",
+      "fatorDeLargura": 1.0,
+      "pivoY": 0.48,
+      "arquivo": "barba.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "nariz-de-palhaco",
+      "nome": "Nariz de palhaço",
+      "ancora": "Nose",
+      "categoria": "Nariz",
+      "fatorDeLargura": 1.5,
+      "pivoY": 0.5,
+      "arquivo": "nariz-de-palhaco.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    },
+    {
+      "id": "mascara-de-heroi",
+      "nome": "Máscara de herói",
+      "ancora": "EyeMask",
+      "categoria": "Máscaras",
+      "fatorDeLargura": 1.5,
+      "pivoY": 0.5,
+      "arquivo": "mascara-de-heroi.svg",
+      "credito": "Autoria: Meu Editor de Vídeo, GPL-3.0-or-later"
+    }
+  ]
+}

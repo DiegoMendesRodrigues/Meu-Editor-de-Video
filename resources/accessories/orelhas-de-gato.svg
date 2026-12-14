@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Autoria: Meu Editor de Vídeo, GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
+
+
+<path d="M30 190 Q10 90 56 14 Q120 40 160 110 Z" fill="#3a3a44" stroke="#1f1f26" stroke-width="6" stroke-linejoin="round"/>
+<path d="M370 190 Q390 90 344 14 Q280 40 240 110 Z" fill="#3a3a44" stroke="#1f1f26" stroke-width="6" stroke-linejoin="round"/>
+<path d="M54 160 Q40 96 66 50 Q106 70 130 118 Z" fill="#ff9fc0"/>
+<path d="M346 160 Q360 96 334 50 Q294 70 270 118 Z" fill="#ff9fc0"/>
+<path d="M24 188 Q200 150 376 188" fill="none" stroke="#1f1f26" stroke-width="12" stroke-linecap="round"/>
+
+</svg>

@@ -169,6 +169,27 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         Assert.DoesNotContain("\"prompt\":\"", reader.ReadToEnd().Replace(" ", ""), StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public async Task Efeito_de_acessorio_no_rosto_e_gravado_e_lido_com_os_parametros()
+    {
+        var reference = BuildReferenceProject();
+        var accessory = EffectCatalog.WithValue(EffectCatalog.WithValue(EffectCatalog.Create(EffectCatalog.Accessory), "accessory", 7), "scale", 130);
+        var track = reference.MainSequence.Tracks[0];
+        var project = reference.WithSequence(reference.MainSequence with
+        {
+            Tracks = reference.MainSequence.Tracks.SetItem(0, track with { Clips = [track.Clips[0] with { Effects = track.Clips[0].Effects.Add(accessory) }] }),
+        });
+        Directory.CreateDirectory(_root);
+        var target = Path.Combine(_root, "acessorio.med");
+        var store = NewStore();
+        await store.SaveAsync(new SaveRequest(project, target, IncludeMedia: false, new Dictionary<Guid, string>()));
+
+        var loaded = (await store.LoadAsync(target)).Project.MainSequence.Tracks[0].Clips[0].Effects.Single(e => e.Type == EffectCatalog.Accessory);
+        Assert.Equal(7, EffectCatalog.Value(loaded, "accessory"));
+        Assert.Equal(130, EffectCatalog.Value(loaded, "scale"));
+        Assert.Equal(100, EffectCatalog.Value(loaded, "opacity")); // ausente no arquivo = padrão do catálogo
+    }
+
     [Theory]
     [InlineData("1.0")]
     [InlineData("1.1")]

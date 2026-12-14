@@ -178,6 +178,21 @@ public sealed partial class EffectItemViewModel : ObservableObject
         : Path.GetFileName(Effect.Resource);
     public ObservableCollection<EffectParameterViewModel> Parameters { get; } = [];
 
+    /// <summary>Acessórios no rosto: galeria com miniaturas (null nos demais efeitos).</summary>
+    public IReadOnlyList<AccessoryChoice>? AccessoryChoices => Effect.Type == EffectCatalog.Accessory ? AccessoryGallery.Choices : null;
+
+    public bool IsAccessory => Effect.Type == EffectCatalog.Accessory;
+
+    /// <summary>Índice do acessório escolhido na galeria (espelha o parâmetro "accessory").</summary>
+    [ObservableProperty]
+    public partial int AccessoryIndex { get; set; }
+
+    partial void OnAccessoryIndexChanged(int value)
+    {
+        if (!_updating && value >= 0 && IsAccessory)
+            Update(e => EffectCatalog.WithValue(e, "accessory", value), $"Acessório: {AccessoryCatalog.FromIndex(value).Name}", null);
+    }
+
     /// <summary>Curvas: um único editor com seletor de canal.</summary>
     public bool IsCurves => Effect.Type == EffectCatalog.Curves;
 
@@ -200,6 +215,7 @@ public sealed partial class EffectItemViewModel : ObservableObject
         {
             Enabled = effect.Enabled;
             foreach (var p in Parameters) p.Load(effect);
+            if (IsAccessory) AccessoryIndex = (int)Math.Round(EffectCatalog.Value(effect, "accessory"));
         }
         finally
         {
