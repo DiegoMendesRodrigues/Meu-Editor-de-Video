@@ -2,6 +2,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ins="using:MeuEditorDeVideo.Presentation.ViewModels.Inspector"
+                    xmlns:med="using:MeuEditorDeVideo.Presentation.Media"
                     xmlns:ctl="using:MeuEditorDeVideo.Desktop.Controls"
                     xmlns:conv="using:MeuEditorDeVideo.Desktop.Converters">
     <!-- Modelos do inspetor do clipe (painel C): propriedades, efeitos e parâmetros. Estilos em InspectorStyles.axaml. -->
@@ -154,6 +155,24 @@
                             <TextBlock Text="{Binding ResourceName}" Classes="ins-label" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding ResourceName}" />
                         </DockPanel>
                     </StackPanel>
+                    <!-- Acessórios no rosto: galeria com miniaturas (o ComboBox "Acessório" abaixo escolhe o mesmo valor) -->
+                    <ListBox ItemsSource="{Binding AccessoryChoices}" SelectedIndex="{Binding AccessoryIndex}" IsVisible="{Binding IsAccessory}"
+                             Margin="0,8,0,0" MaxHeight="230" IsEnabled="{Binding Enabled}" AutomationProperties.Name="Galeria de acessórios"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="med:AccessoryChoice">
+                                <StackPanel Width="96" ToolTip.Tip="{Binding Name}" AutomationProperties.Name="{Binding Name}">
+                                    <Image Source="{Binding Thumbnail, Converter={x:Static conv:BgraBitmaps.Instance}}" Width="96" Height="64" Stretch="Uniform" />
+                                    <TextBlock Text="{Binding Name}" Classes="ins-label" FontSize="11" TextAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
                     <ItemsControl ItemsSource="{Binding Parameters}" Margin="0,8,0,0" IsEnabled="{Binding Enabled}" />
                 </StackPanel>
             </StackPanel>

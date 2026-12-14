@@ -39,6 +39,7 @@ atalho reproducao.quadroAnterior
 atalho reproducao.reproduzir
 atalho reproducao.telaCheia
 atalho reproducao.voltarSegundo
+efeito ai.accessory
 efeito ai.background
 efeito ai.beauty
 efeito ai.cameratrack
@@ -185,6 +186,13 @@ enum TransitionKind WipeLeft
 enum TransitionKind WipeRight
 enum TransitionKind WipeUp
 enum TransitionKind Zoom
+parametro ai.accessory accessory
+parametro ai.accessory follow
+parametro ai.accessory offsetX
+parametro ai.accessory offsetY
+parametro ai.accessory opacity
+parametro ai.accessory rotation
+parametro ai.accessory scale
 parametro ai.background blur
 parametro ai.background choke
 parametro ai.background color

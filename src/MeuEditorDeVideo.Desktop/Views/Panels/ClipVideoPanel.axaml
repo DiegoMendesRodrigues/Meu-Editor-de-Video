@@ -202,10 +202,21 @@
                             <TextBlock Text="Desfocar rostos" Classes="ins-card-text" />
                         </StackPanel>
                     </Button>
+                    <Button Classes="ins-card" Command="{Binding StartRetouchCommand}" CommandParameter="accessory"
+                            AutomationProperties.Name="Acessórios no rosto" ToolTip.Tip="Óculos, chapéus, bigode, barba, nariz de palhaço e máscara presos ao rosto, que acompanham o rosto no vídeo">
+                        <StackPanel>
+                            <Border Classes="ins-thumb" Height="46">
+                                <TextBlock Classes="med-icon" Text="&#xE76E;" FontSize="22"
+                                           Foreground="{DynamicResource Med.Accent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <TextBlock Text="Acessórios no rosto" Classes="ins-card-text" />
+                        </StackPanel>
+                    </Button>
                 </UniformGrid>
                 <ContentControl Content="{Binding Beauty}" Focusable="False" />
                 <ContentControl Content="{Binding Makeup}" Focusable="False" />
                 <ContentControl Content="{Binding FaceBlurEffect}" Focusable="False" />
+                <ContentControl Content="{Binding Accessory}" Focusable="False" />
             </StackPanel>
         </ScrollViewer>
     </Grid>

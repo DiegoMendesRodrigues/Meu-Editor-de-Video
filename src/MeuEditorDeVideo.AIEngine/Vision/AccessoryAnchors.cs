@@ -138,7 +138,7 @@ public sealed class AccessorySmoother
         }
     }
 
-    internal static AccessoryPose Blend(AccessoryPose prev, AccessoryPose next)
+    public static AccessoryPose Blend(AccessoryPose prev, AccessoryPose next)
     {
         var move = Math.Sqrt(Math.Pow(next.X - prev.X, 2) + Math.Pow(next.Y - prev.Y, 2)) / Math.Max(1, prev.Measure);
         // Parado: 35% do novo valor por quadro (filtra o tremor); movimento largo (≥ 0,1 do tamanho): segue quase sem atraso.

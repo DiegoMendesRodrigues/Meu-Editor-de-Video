@@ -321,6 +321,37 @@ public class EditorViewTests
     }
 
     [Fact]
+    public void Acessorios_no_rosto_aparecem_na_aba_Video_com_galeria_e_trocam_o_acessorio()
+    {
+        var path = Run(fx =>
+        {
+            var (window, view) = Host(fx);
+            fx.Editor.Timeline!.Select(fx.BeachClip, additive: false);
+            Dispatcher.UIThread.RunJobs();
+            var inspector = fx.Editor.Inspector!;
+            Assert.Null(inspector.Accessory);
+
+            inspector.StartRetouchCommand.Execute("accessory");
+            Dispatcher.UIThread.RunJobs();
+            var item = Assert.IsType<MeuEditorDeVideo.Presentation.ViewModels.Inspector.EffectItemViewModel>(inspector.Accessory);
+            Assert.True(item.IsAccessory);
+            Assert.Equal(MeuEditorDeVideo.Domain.Effects.AccessoryCatalog.All.Count, item.AccessoryChoices!.Count);
+            Assert.All(item.AccessoryChoices, c => Assert.NotNull(c.Thumbnail));
+
+            item.AccessoryIndex = 4; // escolhido na galeria
+            Dispatcher.UIThread.RunJobs();
+            var effect = fx.Editor.Inspector!.Accessory!.Effect;
+            Assert.Equal(4, EffectCatalog.Value(effect, "accessory"));
+
+            SelectTab(view, 2);
+            var shot = Capture(window, "editor-painel-video-acessorios");
+            window.Close();
+            return shot;
+        });
+        Assert.True(File.Exists(path));
+    }
+
+    [Fact]
     public void Inspetor_mostra_cada_painel_com_o_clipe_selecionado()
     {
         var paths = Run(fx =>

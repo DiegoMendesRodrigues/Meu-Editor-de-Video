@@ -369,6 +369,23 @@ foreach ($m in $catalogo) {
     Add-Texto $textoModelo
 }
 
+# 4.1 Acessórios 2D (efeito "Acessórios no rosto"): tabela de créditos em resources/accessories/CREDITOS_ACESSORIOS.md
+Add-Secao '4.1. ACESSÓRIOS 2D INCLUÍDOS (efeito Acessórios no rosto)'
+$arqAcessorios = Join-Path $repo 'resources/accessories/CREDITOS_ACESSORIOS.md'
+if (Test-Path -LiteralPath $arqAcessorios -PathType Leaf) {
+    foreach ($linha in (Get-Content -LiteralPath $arqAcessorios -Encoding UTF8)) {
+        # Linhas de dados da tabela: | id | autor | licença | origem | (o cabeçalho e o separador não casam com o padrão)
+        $m = [regex]::Match($linha, '^\|\s*([a-z0-9-]+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$')
+        if (-not $m.Success -or $m.Groups[1].Value -eq 'id') { continue }
+        Add-Linha ''
+        Add-Linha "Acessório $($m.Groups[1].Value)"
+        Add-Linha "  Autoria: $($m.Groups[2].Value)"
+        Add-Linha "  Licença: $($m.Groups[3].Value)"
+        Add-Linha "  Origem: $($m.Groups[4].Value)"
+    }
+}
+else { Write-Aviso "Créditos dos acessórios não encontrados: $arqAcessorios" }
+
 # 5. Textos das licenças (uma vez por identificador SPDX dos pacotes sem arquivo próprio)
 Add-Secao '5. TEXTOS DAS LICENÇAS'
 foreach ($spdx in $gruposSpdx) {

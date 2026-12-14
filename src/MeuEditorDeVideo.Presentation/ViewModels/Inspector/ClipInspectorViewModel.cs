@@ -434,6 +434,7 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
         Beauty = OtherEffects.FirstOrDefault(e => e.Effect.Type == EffectCatalog.Beauty);
         Makeup = OtherEffects.FirstOrDefault(e => e.Effect.Type == EffectCatalog.Makeup);
         FaceBlurEffect = OtherEffects.FirstOrDefault(e => e.Effect.Type == EffectCatalog.FaceBlur);
+        Accessory = OtherEffects.FirstOrDefault(e => e.Effect.Type == EffectCatalog.Accessory);
     }
 
     /// <summary>Efeito de rastreamento de câmera do clipe (aba Vídeo), ou null.</summary>
@@ -452,6 +453,10 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     [ObservableProperty]
     public partial EffectItemViewModel? Makeup { get; set; }
 
+    /// <summary>Acessórios no rosto do clipe (aba Vídeo › Retocar), ou null.</summary>
+    [ObservableProperty]
+    public partial EffectItemViewModel? Accessory { get; set; }
+
     /// <summary>Adiciona a beleza ("beauty") ou a maquiagem ("makeup") ao clipe, se ainda não houver.</summary>
     [RelayCommand]
     public void StartRetouch(string kind)
@@ -461,6 +466,7 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
         {
             "makeup" => (EffectCatalog.Makeup, "Maquiagem"),
             "faceblur" => (EffectCatalog.FaceBlur, "Desfocar rostos"),
+            "accessory" => (EffectCatalog.Accessory, "Acessórios no rosto"),
             _ => (EffectCatalog.Beauty, "Beleza"),
         };
         if (cur.Clip.Effects.Any(e => e.Type == type)) return;

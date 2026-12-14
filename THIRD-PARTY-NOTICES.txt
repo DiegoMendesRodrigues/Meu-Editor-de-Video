@@ -42550,6 +42550,84 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 - - -
 
+4.1. ACESSÓRIOS 2D INCLUÍDOS (efeito Acessórios no rosto)
+---------------------------------------------------------
+
+Acessório oculos-redondos
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório oculos-quadrados
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório oculos-de-sol
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório oculos-nerd
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório chapeu-de-festa
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório cartola
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório bone
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório coroa
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório orelhas-de-gato
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório orelhas-de-coelho
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório bandana
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório bigode
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório barba
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório nariz-de-palhaco
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
+Acessório mascara-de-heroi
+  Autoria: Meu Editor de Vídeo
+  Licença: GPL-3.0-or-later
+  Origem: própria
+
 5. TEXTOS DAS LICENÇAS
 ----------------------
 
