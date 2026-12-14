@@ -1314,6 +1314,71 @@
                                       AutomationProperties.Name="IA remota">
                             <StackPanel Margin="12,8,12,12" Spacing="8" DataContext="{Binding IaRemota}" x:DataType="ai:IaRemotaEditorViewModel">
                                 <TextBlock Text="IA remota" FontWeight="SemiBold" />
+                                <!-- Animar esta imagem: imagem para vídeo por qualquer modelo do catálogo que declare a capacidade; o envio só ocorre depois do diálogo de consentimento. -->
+                                <Border Background="{DynamicResource Med.PanelAlt}" BorderBrush="{DynamicResource Med.Border}" BorderThickness="1" CornerRadius="4" Padding="8"
+                                        DataContext="{Binding Animar}" x:DataType="ai:AnimarImagemViewModel" AutomationProperties.Name="Animar esta imagem">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="Animar esta imagem" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding SelectionText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Imagem selecionada para animar" />
+                                        <StackPanel IsVisible="{Binding !HasOptions}" Spacing="6">
+                                            <TextBlock Text="{Binding DisabledReason}" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource Med.Danger}" AutomationProperties.Name="Motivo de não poder animar" />
+                                            <Button Content="Abrir Provedores" Command="{Binding OpenProvidersCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                    AutomationProperties.Name="Abrir Provedores para configurar a chave" />
+                                        </StackPanel>
+                                        <StackPanel IsVisible="{Binding HasOptions}" Spacing="6">
+                                            <TextBlock Text="Modelo" FontSize="11" />
+                                            <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding SelectedOption}" HorizontalAlignment="Stretch" AutomationProperties.Name="Modelo para animar a imagem" />
+                                            <StackPanel IsVisible="{Binding HasRegions}" Spacing="4">
+                                                <TextBlock Text="Região" FontSize="11" />
+                                                <ComboBox ItemsSource="{Binding RegionOptions}" SelectedItem="{Binding SelectedRegion}" HorizontalAlignment="Stretch" AutomationProperties.Name="Região do provedor" />
+                                            </StackPanel>
+                                            <TextBlock Text="Como a imagem deve se mover (opcional)" FontSize="11" />
+                                            <TextBox Text="{Binding Prompt}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="48" MaxLength="2000" AutomationProperties.Name="Prompt de movimento" />
+                                            <StackPanel IsVisible="{Binding HasDuration}" Spacing="4">
+                                                <TextBlock Text="Duração (segundos)" FontSize="11" />
+                                                <NumericUpDown Value="{Binding Duration}" Minimum="{Binding MinDuration}" Maximum="{Binding MaxDuration}" Increment="1" FormatString="0"
+                                                               AutomationProperties.Name="Duração do vídeo em segundos" />
+                                                <TextBlock Text="{Binding LimitsText}" Classes="med-muted" FontSize="10" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <StackPanel IsVisible="{Binding HasResolutions}" Spacing="4">
+                                                <TextBlock Text="Resolução" FontSize="11" />
+                                                <ComboBox ItemsSource="{Binding Resolutions}" SelectedItem="{Binding SelectedResolution}" HorizontalAlignment="Stretch" AutomationProperties.Name="Resolução do vídeo" />
+                                            </StackPanel>
+                                            <CheckBox IsChecked="{Binding InsertAfterClip}" Content="Inserir o vídeo na linha do tempo, logo depois do clipe" AutomationProperties.Name="Inserir depois do clipe" />
+                                            <TextBlock Text="{Binding EstimateText}" TextWrapping="Wrap" FontSize="11" AutomationProperties.Name="Custo estimado da animação" />
+                                            <TextBlock Text="{Binding DestinationText}" TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource Med.Accent}" AutomationProperties.Name="Aviso de envio à nuvem" />
+                                            <TextBlock Text="{Binding DisabledReason}" TextWrapping="Wrap" FontSize="11" Classes="med-muted" AutomationProperties.Name="Motivo do botão desabilitado" />
+                                            <Button Content="Animar esta imagem…" Command="{Binding AnimateCommand}" IsEnabled="{Binding CanSend}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                    AutomationProperties.Name="Animar esta imagem" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="11" IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                   AutomationProperties.Name="Mensagem da animação" />
+                                        <StackPanel IsVisible="{Binding HasTasks}" Spacing="4">
+                                            <TextBlock Text="Animações" FontWeight="SemiBold" FontSize="11" />
+                                            <ItemsControl ItemsSource="{Binding Tasks}" AutomationProperties.Name="Animações em andamento ou pendentes">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate x:DataType="ai:AnimacaoViewModel">
+                                                        <Border BorderBrush="{DynamicResource Med.Border}" BorderThickness="0,1,0,0" Padding="0,6,0,0" Margin="0,4,0,0">
+                                                            <StackPanel Spacing="3">
+                                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="11" TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding StatusText}" FontSize="10" TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding CostText}" Classes="med-muted" FontSize="10" />
+                                                                <Button Content="Verificar agora" IsVisible="{Binding CanCheck}" Command="{Binding $parent[ItemsControl].((ai:AnimarImagemViewModel)DataContext).CheckCommand}"
+                                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" AutomationProperties.Name="Verificar a tarefa agora" />
+                                                                <Button Content="Importar o vídeo" IsVisible="{Binding CanImport}" Command="{Binding $parent[ItemsControl].((ai:AnimarImagemViewModel)DataContext).ImportTaskCommand}" CommandParameter="{Binding}"
+                                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" AutomationProperties.Name="Importar o vídeo gerado" />
+                                                                <Button Content="Cancelar ou parar de esperar" IsVisible="{Binding CanCancel}" Command="{Binding $parent[ItemsControl].((ai:AnimarImagemViewModel)DataContext).CancelCommand}" CommandParameter="{Binding}"
+                                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" AutomationProperties.Name="Cancelar a animação ou parar de esperar" />
+                                                                <Button Content="Descartar" IsVisible="{Binding CanDiscard}" Command="{Binding $parent[ItemsControl].((ai:AnimarImagemViewModel)DataContext).DiscardCommand}" CommandParameter="{Binding}"
+                                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" AutomationProperties.Name="Descartar a tarefa" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
                                 <!-- Execuções no início da aba: ao enviar uma tarefa, o painel rola até aqui e o usuário vê o andamento. -->
                                 <StackPanel IsVisible="{Binding HasRuns}" Spacing="6">
                                     <TextBlock Text="Resultados enviados por aqui" FontWeight="SemiBold" />

@@ -67,13 +67,15 @@ public sealed class AiJobManager
     /// o envio: falha ambígua vira <see cref="AiJobStatus.Unknown"/>.
     /// </summary>
     public async Task<(AiJobRecord Job, BudgetDecision Budget)> SubmitAsync(
-        AiJobRequest request, string capabilityId, CloudCostEstimate estimate, string modelId, CancellationToken cancellationToken = default)
+        AiJobRequest request, string capabilityId, CloudCostEstimate estimate, string modelId, CancellationToken cancellationToken = default,
+        AiJobEditContext? editContext = null)
     {
         var now = _clock();
         var job = new AiJobRecord
         {
             Id = request.JobId, ProviderId = request.ProviderId, EndpointId = request.EndpointId, ModelId = modelId, CapabilityId = capabilityId,
             Status = AiJobStatus.Queued, CreatedAt = now, UpdatedAt = now, EstimatedCost = estimate.Expected, Currency = estimate.Currency,
+            EditContext = editContext,
         };
         var decision = _budget.TryReserve(job.Id, estimate);
         if (!decision.Allowed) return (job with { Status = AiJobStatus.Failed, SafeErrorCode = "budget-" + decision.Block }, decision);
@@ -274,7 +276,9 @@ public sealed class AiJobManager
     {
         var job = Find(id);
         if (job is null) return RemoveOutcome.NotFound;
-        if (!IsFinal(job.Status)) return RemoveOutcome.StillRunning;
+        var trackingStopped = job.Status == AiJobStatus.CancelRequested && job.SafeErrorCode == TrackingStoppedCode; // o usuário já parou de esperar
+        if (!IsFinal(job.Status) && !trackingStopped) return RemoveOutcome.StillRunning;
+        if (trackingStopped) _budget.Release(id);
         if (job.RemoteFileIds.Count > 0)
         {
             job = await CleanUpRemoteFilesAsync(job, cancellationToken).ConfigureAwait(false);

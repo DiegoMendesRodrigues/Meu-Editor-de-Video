@@ -42,11 +42,15 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
         _library = library;
         _navigation = navigation;
         _services = services;
+        Animar = new AnimarImagemViewModel(servico, timeline, navigation);
         _servico.Changed += OnServiceChanged;
         _timeline.Invalidated += OnTimelineInvalidated;
         _library.PropertyChanged += OnLibraryChanged;
         Refresh();
     }
+
+    /// <summary>"Animar esta imagem": imagem para vídeo por qualquer modelo do catálogo que declare a capacidade (card no topo da aba).</summary>
+    public AnimarImagemViewModel Animar { get; }
 
     public ObservableCollection<ModeloHabilitado> Models { get; } = [];
 
@@ -353,6 +357,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
 
     public void Dispose()
     {
+        Animar.Dispose();
         _servico.Changed -= OnServiceChanged;
         _timeline.Invalidated -= OnTimelineInvalidated;
         _library.PropertyChanged -= OnLibraryChanged;

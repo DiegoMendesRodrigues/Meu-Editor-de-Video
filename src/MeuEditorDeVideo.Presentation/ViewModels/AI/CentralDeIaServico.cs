@@ -118,6 +118,12 @@ public sealed class CentralDeIaServico
     private readonly TimeSpan _pollInterval;
     private bool _polling;
 
+    /// <summary>
+    /// Depois deste tempo a tarefa deixa de ser consultada sozinha (o provedor pode ter perdido a tarefa ou ela está presa). Ela continua
+    /// no histórico e o botão "Verificar agora" ainda a consulta; o aplicativo não cancela nada por conta própria.
+    /// </summary>
+    public static readonly TimeSpan AutoPollingLimit = TimeSpan.FromHours(2);
+
     public CentralDeIaServico(
         ICentralDeIaFonte fonte, ISettingsService settings, IDialogService dialogs, ISecretStore? secrets = null,
         ICloudUsageStore? usage = null, ICloudJobStore? jobs = null, Func<DateTimeOffset>? clock = null,
@@ -448,7 +454,8 @@ public sealed class CentralDeIaServico
     /// Valida, confere orçamento, pede o consentimento e só então chama o adaptador. Qualquer recusa antes do envio devolve um
     /// resultado sem chamar o provedor.
     /// </summary>
-    public async Task<EnvioResposta> SendAsync(AcessoInfo info, IReadOnlyDictionary<string, string> values, string purpose, CancellationToken ct = default)
+    public async Task<EnvioResposta> SendAsync(AcessoInfo info, IReadOnlyDictionary<string, string> values, string purpose, CancellationToken ct = default,
+        AiJobEditContext? editContext = null)
     {
         var access = Access(info.Provider.Id);
         if (access != CloudAiAccess.Allowed)
@@ -504,7 +511,7 @@ public sealed class CentralDeIaServico
                 .ToDictionary(v => v.Key, v => v.Value, StringComparer.Ordinal),
             Inputs = filesNow,
         };
-        var (job, budget) = await _manager.SubmitAsync(request, capability, estimate, info.Model.Id, ct);
+        var (job, budget) = await _manager.SubmitAsync(request, capability, estimate, info.Model.Id, ct, editContext);
         Sync();
         EnsurePolling();
         if (budget.Allowed) _ = RefreshBalancesAsync(CancellationToken.None); // o saldo baixou com o envio
@@ -606,7 +613,10 @@ public sealed class CentralDeIaServico
 
     /// <summary>Há tarefa em execução no provedor (com id para consultar)? Enquanto houver, o aplicativo atualiza sozinho.</summary>
     public bool HasRunningJobs => _manager.Jobs.Any(j => j.ProviderTaskId is not null && !AiJobManager.IsFinal(j.Status)
-        && !(j.Status == AiJobStatus.CancelRequested && j.SafeErrorCode == AiJobManager.TrackingStoppedCode));
+        && !(j.Status == AiJobStatus.CancelRequested && j.SafeErrorCode == AiJobManager.TrackingStoppedCode) && !AutoPollingExpired(j));
+
+    /// <summary>A tarefa passou de <see cref="AutoPollingLimit"/>: não é mais consultada sozinha, só por "Verificar agora".</summary>
+    public static bool AutoPollingExpired(AiJobRecord job) => !AiJobManager.IsFinal(job.Status) && DateTimeOffset.Now - job.CreatedAt > AutoPollingLimit;
 
     /// <summary>
     /// Enquanto existirem tarefas em execução, consulta o provedor a cada 10 segundos e atualiza a tela; para sozinho quando todas
@@ -1007,6 +1017,49 @@ public sealed class CentralDeIaServico
             ? "Mídia inserida na linha do tempo. Use Desfazer para voltar atrás."
             : "Não foi possível inserir: confira se a trilha não está bloqueada.";
     }
+
+    /// <summary>
+    /// Insere o resultado já importado logo depois do clipe de origem (no fim dele, na primeira trilha livre; o comando cria a trilha
+    /// "IA (nuvem)" acima se não houver), por uma ação que o Desfazer reverte. Se o clipe não existe mais no projeto aberto, a mídia
+    /// fica só na biblioteca e a mensagem diz isso.
+    /// </summary>
+    public string InsertAfterSourceClip(Guid jobId)
+    {
+        var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
+        if (job?.ResultAssetId is null || !Guid.TryParse(job.ResultAssetId, out var assetId)) return Translator.T("Importe o resultado para a biblioteca antes de inserir.");
+        var editor = _timeline?.Current;
+        var (sequence, clip) = FindSourceClip(job);
+        if (sequence is null || clip is null)
+            return Translator.T("O clipe de origem não está no projeto aberto: o vídeo ficou só na biblioteca do projeto.");
+        var command = new PlaceGeneratedMediaCommand(sequence.Id, assetId, clip.End, MediaTime.FromSeconds(5));
+        try
+        {
+            if (_projects?.Current is not null) _projects.Execute(command);
+            else if (editor is null || !editor.Execute(command)) return Translator.T("Não foi possível inserir: confira se a trilha não está bloqueada. O vídeo ficou na biblioteca.");
+            return Translator.T("O vídeo foi inserido logo depois do clipe original. Use Desfazer para voltar atrás.");
+        }
+        catch (MeuEditorDeVideo.Domain.Editing.EditRejectedException)
+        {
+            return Translator.T("Não foi possível inserir: confira se a trilha não está bloqueada. O vídeo ficou na biblioteca.");
+        }
+    }
+
+    private (Sequence? Sequence, Clip? Clip) FindSourceClip(AiJobRecord job)
+    {
+        var project = _projects?.Current?.Project ?? _timeline?.Current?.Project;
+        var sequence = project?.Sequences.FirstOrDefault();
+        var clip = job.EditContext?.ClipId is { } clipId ? sequence?.Tracks.SelectMany(t => t.Clips).FirstOrDefault(c => c.Id == clipId) : null;
+        return (sequence, clip);
+    }
+
+    /// <summary>O clipe de origem da tarefa está no projeto aberto agora? (Só então o resultado é tratado sozinho; senão espera o usuário.)</summary>
+    public bool HasSourceClip(AiJobRecord job) => FindSourceClip(job).Clip is not null;
+
+    /// <summary>Host para onde o pedido iria: o fixo do adaptador ou, em provedor regional, o da região escolhida. Vazio sem adaptador.</summary>
+    public string DestinationHost(AcessoInfo info, string? region) =>
+        _fonte.Providers.Find(info.Provider.Id) is { } adapter
+            ? HostOf(adapter, region is null ? new Dictionary<string, string>() : new Dictionary<string, string> { ["region"] = region })
+            : "";
 
     /// <summary>Atualiza as listas da interface a partir do gerenciador de tarefas e do histórico de consumo.</summary>
     private void Sync()
