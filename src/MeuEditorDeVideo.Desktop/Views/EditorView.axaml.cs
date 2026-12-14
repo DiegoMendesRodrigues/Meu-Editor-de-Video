@@ -143,6 +143,7 @@ public partial class EditorView : UserControl
 
     private void Unhook()
     {
+        GuardarEstadoPropriedades(); // a largura que o usuário escolheu sobrevive à recriação da tela
         if (_host is null) return;
         _host.RemoveHandler(KeyDownEvent, EditorView_PreviewKeyDown);
         _host.RemoveHandler(KeyDownEvent, EditorView_KeyDown);
@@ -155,6 +156,7 @@ public partial class EditorView : UserControl
         if (_editor is not null) _editor.PropertyChanged -= Editor_PropertyChanged;
         _editor = DataContext as EditorViewModel;
         if (_editor is not null) _editor.PropertyChanged += Editor_PropertyChanged;
+        RestaurarPropriedades();
         ObservarLinhaDoTempo();
     }
 
@@ -291,7 +293,11 @@ public partial class EditorView : UserControl
     private void AbasPropriedades_SelectionChanged(object? sender, SelectionChangedEventArgs e)
     {
         if (e.AddedItems.Count == 0 || e.AddedItems[0] is not TabItem escolhida) return;
-        if (!ReferenceEquals(escolhida, AbaManual) && !ReferenceEquals(escolhida, AbaAssistente)) return;
+        if (!ReferenceEquals(escolhida, AbaManual) && !ReferenceEquals(escolhida, AbaAssistente))
+        {
+            if (_editor is not null && !_propriedadesOcultas) _editor.PropertiesTabIndex = AbasPropriedades.SelectedIndex;
+            return;
+        }
         AbasPropriedades.SelectedItem = e.RemovedItems.Count > 0 && e.RemovedItems[0] is TabItem anterior && !ReferenceEquals(anterior, escolhida)
             ? anterior
             : AbasPropriedades.Items[0];
@@ -320,6 +326,25 @@ public partial class EditorView : UserControl
     /// Oculta o painel de Propriedades (os ícones das abas ficam numa barra à direita) ou o mostra de volta, com a largura que tinha.
     /// No modo de layout Vídeo o painel não se oculta.
     /// </summary>
+    /// <summary>Reaplica o estado do painel guardado no view model (a tela é recriada ao voltar de outra página).</summary>
+    private void RestaurarPropriedades()
+    {
+        if (_editor is not { PropertiesPanelOpen: true } vm) return;
+        if (vm.PropertiesPanelWidth >= 340) _larguraPropriedades = new GridLength(vm.PropertiesPanelWidth);
+        MostrarPropriedades(true);
+        var indice = vm.PropertiesTabIndex;
+        if (indice >= 0 && indice < AbasPropriedades.ItemCount && !ReferenceEquals(AbasPropriedades.Items[indice], AbaManual) && !ReferenceEquals(AbasPropriedades.Items[indice], AbaAssistente))
+            Dispatcher.UIThread.Post(() => AbasPropriedades.SelectedIndex = indice, DispatcherPriority.Loaded);
+    }
+
+    private void GuardarEstadoPropriedades()
+    {
+        if (_editor is null) return;
+        _editor.PropertiesPanelOpen = !_propriedadesOcultas;
+        var largura = _propriedadesOcultas ? _larguraPropriedades : ColunaPropriedades.Width;
+        if (largura.IsAbsolute) _editor.PropertiesPanelWidth = largura.Value;
+    }
+
     public void MostrarPropriedades(bool mostrar)
     {
         if (mostrar != _propriedadesOcultas) return;
@@ -338,6 +363,7 @@ public partial class EditorView : UserControl
         }
         PainelPropriedades.IsVisible = DivisorPropriedades.IsVisible = mostrar;
         BarraPropriedades.IsVisible = !mostrar;
+        GuardarEstadoPropriedades();
     }
 
     private void ModoLayout_Click(object? sender, RoutedEventArgs e)

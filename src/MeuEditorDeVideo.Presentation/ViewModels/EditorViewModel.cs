@@ -50,6 +50,18 @@ public sealed partial class EditorViewModel(
 {
     private ProjectSession? _session;
 
+    /// <summary>
+    /// Estado do painel de Propriedades (lado direito). A tela é recriada ao voltar de outra página (ex.: Central de IA), então o
+    /// estado fica aqui: só o usuário abre ou oculta o painel.
+    /// </summary>
+    public bool PropertiesPanelOpen { get; set; }
+
+    /// <summary>Largura do painel quando aberto (0 = a padrão).</summary>
+    public double PropertiesPanelWidth { get; set; }
+
+    /// <summary>Aba aberta no painel de Propriedades.</summary>
+    public int PropertiesTabIndex { get; set; }
+
     /// <summary>Biblioteca de mídias (painel A). Existe enquanto a tela de edição está aberta.</summary>
     [ObservableProperty]
     public partial MediaLibraryViewModel? Library { get; set; }

@@ -82,6 +82,29 @@ public class EditorViewTests
     }
 
     [Fact]
+    public void Propriedades_abertas_continuam_abertas_quando_a_tela_e_recriada_e_so_o_usuario_oculta()
+    {
+        Run(fx =>
+        {
+            var (window, view) = Host(fx, propriedadesAbertas: false);
+            view.MostrarPropriedades(true);
+            Dispatcher.UIThread.RunJobs();
+            window.Close();
+
+            // Voltar de outra página (ex.: Central de IA) cria uma tela nova para o mesmo editor: o painel segue aberto.
+            var (janela2, nova) = Host(fx, propriedadesAbertas: false);
+            Assert.True(nova.FindControl<Border>("PainelPropriedades")!.IsVisible);
+            Assert.False(nova.FindControl<Border>("BarraPropriedades")!.IsVisible);
+
+            // O usuário oculta: a próxima tela nova já nasce recolhida.
+            nova.MostrarPropriedades(false);
+            janela2.Close();
+            var (_, terceira) = Host(fx, propriedadesAbertas: false);
+            Assert.False(terceira.FindControl<Border>("PainelPropriedades")!.IsVisible);
+        });
+    }
+
+    [Fact]
     public void Propriedades_ocultam_para_uma_barra_de_icones_e_cada_icone_reabre_na_sua_aba()
     {
         Run(fx =>
