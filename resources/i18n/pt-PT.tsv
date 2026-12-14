@@ -2786,3 +2786,15 @@ ffe53f7c	Óculos de sol
 2b977e20	Óculos quadrados
 3b6b1737	Óculos redondos
 0826280f	Óculos, chapéus, bigode, barba, nariz de palhaço e máscara presos ao rosto, que acompanham o rosto no vídeo
+b3ac8399	Ajustar parâmetro do efeito
+9aed39f8	Este parâmetro não pode ser animado.
+782ef727	Instalar o modelo de pontos do rosto
+ffc218a5	Instalar o modelo de pontos do rosto ({0})
+17e7621c	Ir para o keyframe anterior de {0}
+36d23dc0	Ir para o keyframe seguinte de {0}
+8b95c5d2	Keyframe de efeito
+51b4b346	O efeito já não existe neste clipe.
+24570650	O retoque, o desfoque de rostos e os acessórios precisam do modelo de pontos do rosto (Face Mesh V2), que corre neste computador.
+68d60ac0	Remover a animação de {0}
+fdc1b623	Remover animação de efeito
+a26e5570	Remover keyframe de efeito

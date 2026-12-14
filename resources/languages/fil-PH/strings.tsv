@@ -4688,3 +4688,15 @@ ffe53f7c	Salaming pang-araw
 2b977e20	Parisukat na salamin
 3b6b1737	Bilog na salamin
 0826280f	Mga salamin, sombrero, bigote, balbas, ilong ng payaso at maskara na nakakabit sa mukha, na sumusunod sa mukha sa video
+b3ac8399	Ayusin ang parameter ng epekto
+9aed39f8	Hindi maaaring i-animate ang parameter na ito.
+782ef727	I-install ang modelo ng mga punto ng mukha
+ffc218a5	I-install ang modelo ng mga punto ng mukha ({0})
+17e7621c	Pumunta sa naunang keyframe ng {0}
+36d23dc0	Pumunta sa susunod na keyframe ng {0}
+8b95c5d2	Keyframe ng epekto
+51b4b346	Wala na ang epekto sa clip na ito.
+24570650	Kailangan ng retouch, pag-blur ng mga mukha at mga accessory ang modelo ng mga punto ng mukha (Face Mesh V2), na tumatakbo sa computer na ito.
+68d60ac0	Alisin ang animation ng {0}
+fdc1b623	Alisin ang animation ng epekto
+a26e5570	Alisin ang keyframe ng epekto

@@ -4367,3 +4367,15 @@ ffe53f7c	Sunglasses
 2b977e20	Square glasses
 3b6b1737	Round glasses
 0826280f	Glasses, hats, mustache, beard, clown nose and mask attached to the face, following the face in the video
+b3ac8399	Adjust effect parameter
+9aed39f8	This parameter cannot be animated.
+782ef727	Install the face landmark model
+ffc218a5	Install the face landmark model ({0})
+17e7621c	Go to previous keyframe of {0}
+36d23dc0	Go to next keyframe of {0}
+8b95c5d2	Effect keyframe
+51b4b346	The effect no longer exists on this clip.
+24570650	Retouching, face blur and accessories need the face landmark model (Face Mesh V2), which runs on this computer.
+68d60ac0	Remove the animation of {0}
+fdc1b623	Remove effect animation
+a26e5570	Remove effect keyframe

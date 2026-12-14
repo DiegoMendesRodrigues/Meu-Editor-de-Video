@@ -26,8 +26,11 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     private Guid? _clipId;
     private bool _updating;
 
-    public ClipInspectorViewModel(TimelineViewModel timeline, PreviewViewModel preview, IDialogService dialogs)
+    public ClipInspectorViewModel(TimelineViewModel timeline, PreviewViewModel preview, IDialogService dialogs,
+        AIEngine.Models.CatalogModelInstaller? installer = null, Core.AI.IModelRegistry? models = null,
+        Microsoft.Extensions.Logging.ILogger<ClipInspectorViewModel>? logger = null)
     {
+        InitFaceModel(installer, models, logger);
         Timeline = timeline;
         Preview = preview;
         _dialogs = dialogs;
@@ -915,5 +918,9 @@ public sealed partial class ClipInspectorViewModel : ObservableObject, IClipEdit
     [RelayCommand]
     private void CustomSpeed() => Timeline.SetSpeedCommand.Execute(null);
 
-    public void Dispose() => Timeline.Invalidated -= OnTimelineInvalidated;
+    public void Dispose()
+    {
+        Timeline.Invalidated -= OnTimelineInvalidated;
+        if (_models is not null) _models.Changed -= OnFaceModelsChanged;
+    }
 }

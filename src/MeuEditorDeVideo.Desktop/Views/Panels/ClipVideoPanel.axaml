@@ -171,6 +171,14 @@
                 <Border Classes="ins-secao"><TextBlock Text="Retocar" Classes="ins-section" /></Border>
                 <TextBlock Classes="ins-label" TextWrapping="Wrap" Margin="0,0,0,6"
                            Text="Beleza (pele, rosto, olhos, nariz, boca e sobrancelhas) e maquiagem virtual. Usa o modelo de pontos do rosto (aba IA › Modelos › Face Mesh V2)." />
+                <StackPanel IsVisible="{Binding FaceModelNeedsInstall}" Margin="0,0,0,6">
+                    <TextBlock Classes="ins-label" TextWrapping="Wrap"
+                               Text="O retoque, o desfoque de rostos e os acessórios precisam do modelo de pontos do rosto (Face Mesh V2), que roda neste computador." />
+                    <Button Content="{Binding FaceModelInstallText}" Command="{Binding InstallFaceModelCommand}" Classes="ins-small" Margin="0,4,0,0"
+                            AutomationProperties.Name="Instalar o modelo de pontos do rosto" />
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding FaceModelInstallProgress}" IsVisible="{Binding IsInstallingFaceModel}" Height="8" Margin="0,4,0,0"
+                                 AutomationProperties.Name="Progresso da instalação do modelo" />
+                </StackPanel>
                 <UniformGrid Columns="2" Margin="0,0,0,6">
                     <Button Classes="ins-card" Command="{Binding StartRetouchCommand}" CommandParameter="beauty"
                             AutomationProperties.Name="Retocar: beleza" ToolTip.Tip="Pele suave, menos linhas e bolsas; ajustes de rosto, olhos, nariz, boca e sobrancelhas">

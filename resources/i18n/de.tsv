@@ -4381,3 +4381,15 @@ ffe53f7c	Sonnenbrille
 2b977e20	Eckige Brille
 3b6b1737	Runde Brille
 0826280f	Brillen, Hüte, Schnurrbart, Bart, Clownsnase und Maske, am Gesicht befestigt, folgen dem Gesicht im Video
+b3ac8399	Effektparameter anpassen
+9aed39f8	Dieser Parameter kann nicht animiert werden.
+782ef727	Modell für Gesichtspunkte installieren
+ffc218a5	Modell für Gesichtspunkte installieren ({0})
+17e7621c	Zum vorherigen Keyframe von {0} springen
+36d23dc0	Zum nächsten Keyframe von {0} springen
+8b95c5d2	Effekt-Keyframe
+51b4b346	Der Effekt existiert in diesem Clip nicht mehr.
+24570650	Retusche, Gesichtsunschärfe und Zubehör benötigen das Modell für Gesichtspunkte (Face Mesh V2), das auf diesem Computer läuft.
+68d60ac0	Animation von {0} entfernen
+fdc1b623	Effektanimation entfernen
+a26e5570	Effekt-Keyframe entfernen

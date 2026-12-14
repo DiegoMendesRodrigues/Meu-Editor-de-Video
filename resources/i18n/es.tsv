@@ -4146,3 +4146,15 @@ ffe53f7c	Gafas de sol
 2b977e20	Gafas cuadradas
 3b6b1737	Gafas redondas
 0826280f	Gafas, sombreros, bigote, barba, nariz de payaso y máscara fijados al rostro, que siguen el rostro en el vídeo
+b3ac8399	Ajustar parámetro del efecto
+9aed39f8	Este parámetro no se puede animar.
+782ef727	Instalar el modelo de puntos del rostro
+ffc218a5	Instalar el modelo de puntos del rostro ({0})
+17e7621c	Ir al fotograma clave anterior de {0}
+36d23dc0	Ir al fotograma clave siguiente de {0}
+8b95c5d2	Fotograma clave de efecto
+51b4b346	El efecto ya no existe en este clip.
+24570650	El retoque, el desenfoque de rostros y los accesorios necesitan el modelo de puntos del rostro (Face Mesh V2), que se ejecuta en este equipo.
+68d60ac0	Eliminar la animación de {0}
+fdc1b623	Eliminar animación de efecto
+a26e5570	Eliminar fotograma clave de efecto

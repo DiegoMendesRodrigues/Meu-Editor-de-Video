@@ -4368,3 +4368,15 @@ ffe53f7c	Lunettes de soleil
 2b977e20	Lunettes carrées
 3b6b1737	Lunettes rondes
 0826280f	Lunettes, chapeaux, moustache, barbe, nez de clown et masque fixés au visage, qui suivent le visage dans la vidéo
+b3ac8399	Ajuster le paramètre de l'effet
+9aed39f8	Ce paramètre ne peut pas être animé.
+782ef727	Installer le modèle de points du visage
+ffc218a5	Installer le modèle de points du visage ({0})
+17e7621c	Aller à l'image clé précédente de {0}
+36d23dc0	Aller à l'image clé suivante de {0}
+8b95c5d2	Image clé d'effet
+51b4b346	L'effet n'existe plus sur ce clip.
+24570650	La retouche, le flou des visages et les accessoires nécessitent le modèle de points du visage (Face Mesh V2), qui s'exécute sur cet ordinateur.
+68d60ac0	Supprimer l'animation de {0}
+fdc1b623	Supprimer l'animation d'effet
+a26e5570	Supprimer l'image clé d'effet

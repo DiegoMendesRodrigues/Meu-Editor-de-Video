@@ -4688,3 +4688,15 @@ ffe53f7c	Güneş gözlüğü
 2b977e20	Kare gözlük
 3b6b1737	Yuvarlak gözlük
 0826280f	Yüze sabitlenen ve videoda yüzü takip eden gözlük, şapka, bıyık, sakal, palyaço burnu ve maske
+b3ac8399	Efekt parametresini ayarla
+9aed39f8	Bu parametre canlandırılamaz.
+782ef727	Yüz noktaları modelini yükle
+ffc218a5	Yüz noktaları modelini yükle ({0})
+17e7621c	{0} için önceki keyframe'e git
+36d23dc0	{0} için sonraki keyframe'e git
+8b95c5d2	Efekt keyframe'i
+51b4b346	Efekt artık bu klipte yok.
+24570650	Rötuş, yüz bulanıklaştırma ve aksesuarlar, bu bilgisayarda çalışan yüz noktaları modelini (Face Mesh V2) gerektirir.
+68d60ac0	{0} animasyonunu kaldır
+fdc1b623	Efekt animasyonunu kaldır
+a26e5570	Efekt keyframe'ini kaldır

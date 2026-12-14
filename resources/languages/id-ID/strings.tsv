@@ -4688,3 +4688,15 @@ ffe53f7c	Kacamata hitam
 2b977e20	Kacamata persegi
 3b6b1737	Kacamata bulat
 0826280f	Kacamata, topi, kumis, jenggot, hidung badut, dan topeng yang menempel di wajah dan mengikuti wajah di dalam video
+b3ac8399	Sesuaikan parameter efek
+9aed39f8	Parameter ini tidak dapat dianimasikan.
+782ef727	Pasang model titik wajah
+ffc218a5	Pasang model titik wajah ({0})
+17e7621c	Ke keyframe sebelumnya dari {0}
+36d23dc0	Ke keyframe berikutnya dari {0}
+8b95c5d2	Keyframe efek
+51b4b346	Efek tidak lagi ada di klip ini.
+24570650	Retus, pengaburan wajah, dan aksesori memerlukan model titik wajah (Face Mesh V2), yang berjalan di komputer ini.
+68d60ac0	Hapus animasi {0}
+fdc1b623	Hapus animasi efek
+a26e5570	Hapus keyframe efek

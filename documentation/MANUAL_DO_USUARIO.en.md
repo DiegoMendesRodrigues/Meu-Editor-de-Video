@@ -391,6 +391,8 @@ Available visual effects:
 
 In the **Effects** and **Color** tabs, the **Compare before/after in the monitor** option shows, to the left of a line in the monitor, the video without effects and without color correction, so you can compare. Drag the line's handle right or left to change the split.
 
+**Animating an effect setting:** next to each visual effect slider there is a ◇ (keyframe) button. Place the playhead at the desired moment and click it: the setting becomes animated and the button turns into ◆ wherever there is a keyframe. From then on, moving the slider at another moment creates or updates the keyframe there, and the program changes the value gradually between them (before the first and after the last keyframe, the value of the nearest keyframe applies). With the setting animated, the ◀ and ▶ buttons also appear (go to the previous or next keyframe), and ✕ (remove the whole animation of the setting, keeping the value at the current moment). Clicking ◆ removes the keyframe at that moment. Keyframes appear as diamonds at the bottom of the clip on the timeline and follow the clip when you move it. When you split the clip, each part keeps the right animation; when you trim the start, the animation follows the content; changing the speed does not alter the keyframe times. Only visual effect sliders can be animated (not style selectors, colors, curves or audio effects). A file saved with effect animation and opened in an earlier version of the program loses only that animation.
+
 The cards of options already applied to the clip have a highlighted border. Double-clicking an applied card removes the option: it removes the effect or, for a color preset, the adjustments it created (as long as you have not changed them).
 
 ### Color
