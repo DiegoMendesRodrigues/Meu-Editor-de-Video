@@ -248,6 +248,21 @@ public static class TimelineEvaluator
                 Transform = tr with { X = tr.X + follow.Dx, Y = tr.Y + follow.Dy, ScaleX = tr.ScaleX * follow.Scale, ScaleY = tr.ScaleY * follow.Scale },
             };
         }
+        if (sequence is not null && clip.FaceLink is { } face && FaceAnchorMath.Resolve(project, sequence, face, t) is { } anchor)
+        {
+            // Sem rosto além do tempo de espera, o elemento some (regra em FaceAnchorMath).
+            if (!anchor.Visible) return null;
+            var tr = layer.Transform;
+            layer = layer with
+            {
+                Transform = tr with
+                {
+                    X = tr.X + anchor.X, Y = tr.Y + anchor.Y,
+                    ScaleX = tr.ScaleX * anchor.Scale, ScaleY = tr.ScaleY * anchor.Scale,
+                    RotationDegrees = tr.RotationDegrees + anchor.RotationDegrees,
+                },
+            };
+        }
         return layer;
     }
 

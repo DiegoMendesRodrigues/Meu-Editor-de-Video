@@ -118,6 +118,12 @@ public sealed record Clip
     /// <summary>Segue o movimento rastreado de outro clipe (RF150).</summary>
     public TrackerLink? MotionLink { get; init; }
 
+    /// <summary>Rosto principal por quadro deste clipe de vídeo, medido para os elementos ancorados a ele (formato 1.7).</summary>
+    public FaceTrack? FaceTrack { get; init; }
+
+    /// <summary>Âncora a um ponto do rosto de outro clipe (formato 1.7).</summary>
+    public FaceLink? FaceLink { get; init; }
+
     /// <summary>Estabilização de vídeo (RF075).</summary>
     public Stabilization? Stabilization { get; init; }
 

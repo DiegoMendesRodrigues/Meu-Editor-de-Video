@@ -122,6 +122,15 @@ enum Easing EaseInOut
 enum Easing EaseOut
 enum Easing Hold
 enum Easing Linear
+enum FaceAnchorPoint Chin
+enum FaceAnchorPoint EyesCenter
+enum FaceAnchorPoint Forehead
+enum FaceAnchorPoint LeftCheek
+enum FaceAnchorPoint LeftEye
+enum FaceAnchorPoint Mouth
+enum FaceAnchorPoint Nose
+enum FaceAnchorPoint RightCheek
+enum FaceAnchorPoint RightEye
 enum MaskKind Ellipse
 enum MaskKind Path
 enum MaskKind Rectangle

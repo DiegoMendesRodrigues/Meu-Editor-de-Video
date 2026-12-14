@@ -29,6 +29,7 @@ public static class AiEngineServiceCollectionExtensions
         services.AddSingleton(sp => new MatteCache(Path.Combine(sp.GetRequiredService<IAppPaths>().Cache, "mattes")));
         services.AddSingleton<ISegmentationService, SegmentationService>();
         services.AddSingleton<IFaceLandmarkService, FaceLandmarkService>();
+        services.AddSingleton<IFaceAnchorService, FaceAnchorService>();
         services.AddSingleton<IAiFrameProcessor, AiFrameProcessor>();
         services.AddSingleton<ISceneDetectionService, SceneDetectionService>();
         services.AddSingleton<IReframeService, ReframeService>();

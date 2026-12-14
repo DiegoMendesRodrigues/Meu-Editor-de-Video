@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using System.IO;
 using System.IO.Compression;
 using MeuEditorDeVideo.Core.Projects;
+using MeuEditorDeVideo.Domain.Editing;
 using MeuEditorDeVideo.Domain.Effects;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
@@ -153,8 +154,51 @@ public sealed class MedFormatCompatibilityTests : IDisposable
         var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.6.med"));
 
         Assert.Equal("1.6", loaded.FormatVersionOnDisk);
+        Assert.True(loaded.WasMigrated); // 1.6 → 1.7 (âncora ao rosto)
+        AssertReference(loaded.Project);
+    }
+
+    [Fact]
+    public async Task Arquivo_gravado_pela_versao_1_7_abre_com_os_mesmos_dados()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.7.med"));
+
+        Assert.Equal("1.7", loaded.FormatVersionOnDisk);
         Assert.False(loaded.WasMigrated);
         AssertReference(loaded.Project);
+        Assert.Null(Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips).FaceLink);
+    }
+
+    [Fact]
+    public async Task Arquivo_1_6_abre_sem_ancora_ao_rosto()
+    {
+        var loaded = await NewStore().LoadAsync(Path.Combine(FixtureFolder, "v1.6.med"));
+
+        Assert.True(loaded.WasMigrated); // 1.6 → 1.7 (âncora ao rosto): campos novos, ausentes = sem âncora
+        var clip = Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips);
+        Assert.Null(clip.FaceLink);
+        Assert.Null(clip.FaceTrack);
+    }
+
+    [Fact]
+    public async Task Ancora_ao_rosto_sobrevive_a_gravar_e_abrir_o_arquivo()
+    {
+        var reference = BuildReferenceProject();
+        var clip = reference.MainSequence.Tracks[0].Clips[0];
+        var link = new FaceLink { ClipId = Guid.NewGuid(), Point = FaceAnchorPoint.Mouth, OffsetY = 12, Smoothing = 0.3, ReferenceTime = MediaTime.FromSeconds(1) };
+        var track = new FaceTrack { Samples = [FaceAnchorMath.Found(MediaTime.Zero, 0.1, 3, Enum.GetValues<FaceAnchorPoint>().Select(_ => (0.5, 0.5)))] };
+        var anchored = reference.WithSequence(reference.MainSequence with
+        {
+            Tracks = reference.MainSequence.Tracks.SetItem(0, reference.MainSequence.Tracks[0] with { Clips = [clip with { FaceLink = link, FaceTrack = track }] }),
+        });
+        Directory.CreateDirectory(_root);
+        var target = Path.Combine(_root, "ancora-ao-rosto.med");
+        await NewStore().SaveAsync(new SaveRequest(anchored, target, IncludeMedia: false, new Dictionary<Guid, string>()));
+
+        var loaded = await NewStore().LoadAsync(target);
+        var back = Assert.Single(loaded.Project.MainSequence.Tracks[0].Clips);
+        Assert.Equal(link, back.FaceLink);
+        Assert.Equal(track.Samples[0].Points, back.FaceTrack!.Samples[0].Points);
     }
 
     [Fact]
