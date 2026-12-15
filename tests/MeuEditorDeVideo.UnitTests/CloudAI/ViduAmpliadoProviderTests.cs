@@ -286,6 +286,15 @@ public sealed class ViduAmpliadoProviderTests : IDisposable
         Assert.Empty(h.Requests);
     }
 
+    [Fact]
+    public async Task Recusa_4xx_sem_mensagem_mostra_o_reason_do_corpo()
+    {
+        var h = new FakeHandler(_ => FakeHandler.Json(400, """{"code":400,"reason":"BadRequest"}"""));
+        var result = await Vidu(h).SubmitAsync(Req("vidu-create-q2-t2v", "viduq2", "text-to-video", new() { ["prompt"] = "x" }), default);
+        Assert.False(result.Accepted);
+        Assert.Contains("BadRequest", result.ProviderMessage ?? "", StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("AuditSubmitIllegal", "refused-by-model")]
     [InlineData("TaskPromptPolicyViolation", "refused-by-model")]
