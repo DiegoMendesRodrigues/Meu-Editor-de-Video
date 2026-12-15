@@ -163,6 +163,7 @@ public static class ExplicacaoDeOpcoes
         ["mp3"] = "Áudio MP3 comprimido, aberto por quase todos os programas e aparelhos.",
         ["wav"] = "Áudio WAV sem compressão: qualidade fiel e arquivo grande; serve para edição.",
         ["flac"] = "Áudio FLAC comprimido sem perda de qualidade: fiel como o WAV, com arquivo menor.",
+        ["ogg_opus"] = "Áudio OGG Opus comprimido, de boa qualidade com arquivo pequeno; aberto pela maioria dos programas atuais.",
     };
 
     private static (string Text, object[] Args) SampleRate(string value) =>
@@ -487,6 +488,7 @@ public static class ExplicacaoDeOpcoes
             ["1.5k"] = "Imagem de cerca de 1500 pixels no lado maior: mais detalhe, com custo intermediário.",
             ["2k"] = "Imagem de cerca de 2000 pixels no lado maior: mais detalhe e custo maior.",
             ["3k"] = "Imagem de cerca de 3000 pixels no lado maior (por volta de 8 megapixels): muito detalhe, com custo e tempo maiores.",
+            ["4k"] = "Imagem de cerca de 4000 pixels no lado maior: o máximo de detalhe, com o maior custo e tempo.",
             ["1024x1024"] = "Quadrado de 1024×1024. Serve para ícones, avatares e publicações de feed.",
             ["1024x1536"] = "Vertical de 1024×1536 (2:3). Serve para retratos, pôsteres e Stories.",
             ["1536x1024"] = "Horizontal de 1536×1024 (3:2). Serve para fotos de paisagem e capas.",
