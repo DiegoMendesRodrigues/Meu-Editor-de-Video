@@ -287,6 +287,16 @@ public sealed class ViduAmpliadoProviderTests : IDisposable
     }
 
     [Fact]
+    public void Primeiro_e_ultimo_quadro_exigem_outro_arquivo_e_nao_servem_ao_cartao_animar()
+    {
+        var catalog = _catalog.Current;
+        var se = catalog.Endpoints.Single(e => e.Id == "vidu-create-q2-pro-se");
+        var i2v = catalog.Endpoints.Single(e => e.Id == "vidu-create-q2-pro-i2v");
+        Assert.True(MeuEditorDeVideo.Presentation.ViewModels.AI.AnimarImagemViewModel.NeedsOtherFile(se, "start_image"));
+        Assert.False(MeuEditorDeVideo.Presentation.ViewModels.AI.AnimarImagemViewModel.NeedsOtherFile(i2v, "image"));
+    }
+
+    [Fact]
     public async Task Recusa_local_do_vidu_2_0_explica_o_motivo_ao_usuario()
     {
         var h = Created();

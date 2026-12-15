@@ -219,8 +219,15 @@ public sealed partial class AnimarImagemViewModel : ObservableObject, IDisposabl
 
     private IEnumerable<OpcaoDeAnimacao> Candidates() =>
         _servico.Accesses
-            .Where(a => a.Endpoint is not null && a.DeclaredCapabilities.Contains(CloudCapabilities.ImageToVideo) && ImageParameterOf(a.Endpoint) is not null)
+            .Where(a => a.Endpoint is not null && a.DeclaredCapabilities.Contains(CloudCapabilities.ImageToVideo) && ImageParameterOf(a.Endpoint) is { } image && !NeedsOtherFile(a.Endpoint, image))
             .Select(a => new OpcaoDeAnimacao(a, ImageParameterOf(a.Endpoint!)!, new AcessoViewModel(a, _servico).CanUse));
+
+    /// <summary>
+    /// O endpoint exige outro arquivo além da imagem a animar (ex.: quadro final no primeiro/último quadro)? O cartão só tem uma imagem, então
+    /// esse endpoint não serve aqui (ele continua disponível na aba IA remota, onde cada arquivo é escolhido).
+    /// </summary>
+    public static bool NeedsOtherFile(CloudEndpoint endpoint, string imageParameter) =>
+        endpoint.Parameters.Any(p => p.Type == CloudParameterType.Asset && p.Required && !string.Equals(p.Name, imageParameter, StringComparison.Ordinal));
 
     /// <summary>
     /// O campo de imagem que recebe a imagem a animar: o primeiro campo de arquivo de imagem que não seja quadro final, referência ou
