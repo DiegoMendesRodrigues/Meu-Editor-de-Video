@@ -42312,6 +42312,25 @@ Origem: https://github.com/ZHKKKe/MODNet — exportação ONNX: Xenova/modnet
 4. MODELOS DE IA OPCIONAIS (baixados pelo usuário em Ferramentas › Modelos de IA › Baixar modelos)
 --------------------------------------------------------------------------------------------------
 
+APISR 4× (anime e animação) 1.0
+  Id: apisr-grl-x4
+  Origem: Kiteretsu77/APISR 4x GRL GAN (exportação ONNX Xenova/4x_APISR_GRL_GAN_generator-onnx)
+  URL: https://huggingface.co/Xenova/4x_APISR_GRL_GAN_generator-onnx/resolve/5e55535f4fce1f4b3e4ab1c24835b86f08e7ba8f/onnx/model.onnx
+  Licença: GPL-3.0
+
+- - -
+APISR: Anime Production-oriented Image Super-Resolution (4x GRL GAN)
+Copyright (c) Kiteretsu77 e colaboradores
+
+Licenciado sob a GNU General Public License, versão 3 (GPL-3.0).
+O texto completo da licença acompanha o aplicativo (LICENSE.txt) e está em
+https://www.gnu.org/licenses/gpl-3.0.html. O Meu Editor de Vídeo é distribuído sob
+GPL-3.0-or-later, compatível com esta licença.
+
+Origem: https://github.com/Kiteretsu77/APISR
+O modelo é uma conversão para ONNX dos pesos do projeto original (Xenova/4x_APISR_GRL_GAN_generator-onnx).
+- - -
+
 Face Mesh V2 (pontos do rosto) 2.0
   Id: facemesh-v2
   Origem: Google MediaPipe Face Mesh V2 (exportação ONNX fernandotonon/QtMeshEditor-facemesh-onnx)
@@ -42347,6 +42366,61 @@ GTCRN (melhoria de voz) 1.0
 MIT License
 
 Copyright (c) 2024 Xiaobin Rong (GTCRN); exportação ONNX de streaming: andrelgomes/gtcrn-stream
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+- - -
+
+LaMa (remover objetos) 1.0
+  Id: lama-inpaint
+  Origem: advimman/lama big-lama (exportação ONNX Carve/LaMa-ONNX)
+  URL: https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx
+  Licença: Apache-2.0
+
+- - -
+LaMa: Resolution-robust Large Mask Inpainting with Fourier Convolutions
+Copyright (c) Samsung AI Center Moscow (advimman/lama); exportação ONNX de Carve Photos (Carve/LaMa-ONNX)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+- - -
+
+MI-GAN (remover objetos, rápido) 2.0
+  Id: migan-inpaint
+  Origem: Picsart-AI-Research/MI-GAN, gerador de 512 × 512 (exportação ONNX FreeHugsForRobots/ps-inpaint-migan)
+  URL: https://huggingface.co/FreeHugsForRobots/ps-inpaint-migan/resolve/42eef60d02d0736f0edf7574ebbeba6802d9f533/migan-512-generator.onnx
+  Licença: MIT
+
+- - -
+MI-GAN: A Simple Baseline for Image Inpainting on Mobile Devices (ICCV 2023)
+Copyright (c) 2024 Picsart AI Research (PAIR)
+Exportação ONNX do gerador de 512 x 512: FreeHugsForRobots/ps-inpaint-migan (licença MIT)
+
+MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -42433,6 +42507,117 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+- - -
+
+Real-ESRGAN rápido 4× (geral) 1.0
+  Id: realesr-general-x4v3
+  Origem: xinntao/Real-ESRGAN realesr-general-x4v3 (exportação ONNX FuryTMP/RealESR_Gx4_fp16)
+  URL: https://huggingface.co/FuryTMP/RealESR_Gx4_fp16/resolve/3767133b06ab19a3636b342d44f5d2da5c3a132e/RealESR_Gx4_fp16.onnx
+  Licença: BSD-3-Clause
+
+- - -
+Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data
+Copyright (c) 2021, Xintao Wang
+All rights reserved.
+
+BSD 3-Clause License
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Origem: https://github.com/xinntao/Real-ESRGAN
+Os modelos realesr-general-x4v3 e RealESRGAN_x4plus são pesos do projeto original, convertidos para ONNX por terceiros (ver "source" no catálogo).
+- - -
+
+Real-ESRGAN completo 4× (RRDBNet) 1.0
+  Id: realesrgan-x4plus
+  Origem: xinntao/Real-ESRGAN RealESRGAN_x4plus (exportação ONNX SceneWorks/real-esrgan-onnx)
+  URL: https://huggingface.co/SceneWorks/real-esrgan-onnx/resolve/09f741bac80a246b407da3ee902bf5f3291b602f/real_esrgan_x4.onnx
+  Licença: BSD-3-Clause
+
+- - -
+Real-ESRGAN: Training Real-World Blind Super-Resolution with Pure Synthetic Data
+Copyright (c) 2021, Xintao Wang
+All rights reserved.
+
+BSD 3-Clause License
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Origem: https://github.com/xinntao/Real-ESRGAN
+Os modelos realesr-general-x4v3 e RealESRGAN_x4plus são pesos do projeto original, convertidos para ONNX por terceiros (ver "source" no catálogo).
+- - -
+
+SAM 2.1 Tiny (seleção inteligente de objetos) 2.1
+  Id: sam2-tiny
+  Origem: facebookresearch/sam2 (SAM 2.1 Hiera-Tiny) — exportação ONNX com módulos de vídeo: square-zero-labs/sam2.1-tiny-video-onnx
+  URL: https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx/resolve/3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce/onnx/vision_encoder.onnx
+  Licença: Apache-2.0
+
+- - -
+SAM 2: Segment Anything in Images and Videos
+Copyright (c) Meta Platforms, Inc. and affiliates (facebookresearch/sam2)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Origem: https://github.com/facebookresearch/sam2 (pesos facebook/sam2.1-hiera-tiny, Apache-2.0)
+Exportação ONNX com módulos de vídeo: https://huggingface.co/square-zero-labs/sam2.1-tiny-video-onnx (Apache-2.0),
+revisão 3b2984dd865f6e9d2cc6aed0be6a5a5c2eb352ce.
 - - -
 
 Silero VAD 5 5.0
@@ -42553,6 +42738,11 @@ SOFTWARE.
 4.1. ACESSÓRIOS 2D INCLUÍDOS (efeito Acessórios no rosto)
 ---------------------------------------------------------
 
+Acessório ---
+  Autoria: ---
+  Licença: ---
+  Origem: ---
+
 Acessório oculos-redondos
   Autoria: Meu Editor de Vídeo
   Licença: GPL-3.0-or-later
@@ -42630,6 +42820,11 @@ Acessório mascara-de-heroi
 
 4.2. STICKERS 2D INCLUÍDOS (aba Elementos › Stickers)
 -----------------------------------------------------
+
+Sticker ---
+  Autoria: ---
+  Licença: ---
+  Origem: ---
 
 Sticker estrela
   Autoria: Meu Editor de Vídeo
