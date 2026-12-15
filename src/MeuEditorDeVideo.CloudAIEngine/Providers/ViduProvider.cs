@@ -36,8 +36,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// NÃO CONFIRMADO: host das URLs de resultado (aceitos só subdomínios de vidu.com, em HTTPS e sem a chave) e a extensão/tipo do arquivo
 /// de imagem e de áudio (sem extensão conhecida, o tipo é deduzido dos primeiros bytes); formato exato do saldo (a documentação mostra
 /// <c>remaining_credits</c> e <c>remains</c>; a leitura é tolerante e, sem número reconhecível, o saldo fica desconhecido); parâmetros do
-/// <c>start-end2video</c> do Q3 (a página só mostra o caminho e os modelos); o vidu2.0 (só aparece no mapa de modelos, na tabela de preços e
-/// numa nota de resolução, sem página: usamos os campos do Q1 e só as combinações 4 s em 360/720/1080p e 8 s em 720p); o corpo de
+/// <c>start-end2video</c> do Q3 (a página só mostra o caminho e os modelos); o vidu2.0 foi retirado do catálogo em 15/12/2026 (a Vidu recusou o envio como "créditos insuficientes" mesmo com saldo; modelo provavelmente não liberado); o corpo de
 /// <c>reference2video</c> sem <c>subjects</c> para viduq3-turbo, viduq2 e viduq1 (a página mostra só exemplos de resposta com <c>images</c>); o
 /// viduq2-pro-fast em <c>img2video</c> (citado nas novidades e nos preços, ausente da página); <c>timing_prompts</c> como array JSON (a
 /// página o tipa como texto, mas a resposta de exemplo traz um array); o número máximo de eventos em <c>timing_prompts</c> (limitado aqui a 20).
@@ -147,7 +146,6 @@ internal sealed partial class ViduProvider : CloudProviderBase, ICloudBalancePro
             // Regra da documentação: o modo fora de pico não aceita áudio ligado.
             if (request.Parameters.GetValueOrDefault("off_peak") == "true" && request.Parameters.GetValueOrDefault("audio") != "false")
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O modo fora de pico exige o áudio desligado.");
-            CheckCombination(endpoint, request.ProviderModelId, values);
 
             var body = new JsonObject { ["model"] = request.ProviderModelId };
             var images = new JsonArray();
@@ -186,19 +184,6 @@ internal sealed partial class ViduProvider : CloudProviderBase, ICloudBalancePro
         catch (CloudProviderException ex)
         {
             return RejectOrThrow(ex);
-        }
-    }
-
-    /// <summary>Regras que o catálogo não expressa: combinações de parâmetros e a lista de efeitos sonoros temporizados.</summary>
-    private static void CheckCombination(CloudEndpoint endpoint, string model, IReadOnlyDictionary<string, string> values)
-    {
-        string? Value(string name) => values.TryGetValue(name, out var v) && !string.IsNullOrWhiteSpace(v) ? v : endpoint.Parameters.FirstOrDefault(p => p.Name == name)?.Default;
-        // vidu2.0: 4 s em 360p, 720p ou 1080p e 8 s só em 720p (mapa de modelos e tabela de preços).
-        if (model == "vidu2.0")
-        {
-            var seconds = Value("duration");
-            if (seconds is not ("4" or "8")) throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O Vidu 2.0 gera vídeos de 4 ou 8 segundos.");
-            if (seconds == "8" && Value("resolution") != "720p") throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O Vidu 2.0 gera 8 segundos só em 720p.");
         }
     }
 

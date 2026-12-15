@@ -4312,10 +4312,6 @@ b90e922e	Tamaño exacto (píxeles)
 d466c5e1	minuto de pista de salida
 d80f2de9	minuto de audio de salida
 6662492e	vídeo de 5 s 1080p
-c5adf7d9	vídeo de hasta 4 s 1080p
-e180d4db	vídeo de hasta 4 s 360p
-36cd9e4d	vídeo de hasta 4 s 720p
-031e3278	vídeo de hasta 8 s 720p
 ab425ed8	Audio OGG Opus comprimido, de buena calidad con archivo pequeño; lo abren la mayoría de los programas actuales.
 a802fbb0	audio de hasta 10 s
 0194fdef	audio de hasta 5 s

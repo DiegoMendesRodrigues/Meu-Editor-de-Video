@@ -4534,10 +4534,6 @@ b90e922e	Taille exacte (pixels)
 d466c5e1	minute de piste de sortie
 d80f2de9	minute d'audio de sortie
 6662492e	vidéo de 5 s en 1080p
-c5adf7d9	vidéo de 4 s maximum en 1080p
-e180d4db	vidéo de 4 s maximum en 360p
-36cd9e4d	vidéo de 4 s maximum en 720p
-031e3278	vidéo de 8 s maximum en 720p
 ab425ed8	Audio OGG Opus compressé, de bonne qualité avec un petit fichier ; ouvert par la plupart des programmes actuels.
 a802fbb0	audio de 10 s maximum
 0194fdef	audio de 5 s maximum

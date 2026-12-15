@@ -59,7 +59,7 @@ public sealed class ViduAmpliadoProviderTests : IDisposable
         Assert.Empty(CloudCatalogValidator.Validate(catalog, DateTimeOffset.UtcNow));
         var accesses = catalog.Accesses.Where(a => a.ProviderId == "vidu").ToList();
         foreach (var model in new[] { "viduq4-preview", "viduq3", "viduq3-turbo", "viduq3-mix", "viduq2", "viduq2-pro", "viduq2-turbo", "viduq2-pro-fast",
-                     "viduq1", "viduq1-classic", "vidu2.0", "audio1.0" })
+                     "viduq1", "viduq1-classic", "audio1.0" })
             Assert.Contains(accesses, a => a.ProviderModelId == model);
         Assert.Equal(accesses.Select(a => a.Id).Distinct().Count(), accesses.Count);
         Assert.All(accesses, a =>
@@ -191,19 +191,6 @@ public sealed class ViduAmpliadoProviderTests : IDisposable
     }
 
     [Fact]
-    public async Task Vidu_2_0_aceita_4_s_em_qualquer_resolucao_e_8_s_so_em_720p()
-    {
-        var h = Created();
-        Assert.True((await Vidu(h).SubmitAsync(Req("vidu-create-v2-i2v", "vidu2.0", "image-to-video", new() { ["duration"] = "4", ["resolution"] = "1080p" }, Png("image")), default)).Accepted);
-        using (var body = BodyOf(h)) Assert.Equal("vidu2.0", body.RootElement.GetProperty("model").GetString());
-        Assert.True((await Vidu(h).SubmitAsync(Req("vidu-create-v2-i2v", "vidu2.0", "image-to-video", new() { ["duration"] = "8", ["resolution"] = "720p" }, Png("image")), default)).Accepted);
-        var denied = await Vidu(h).SubmitAsync(Req("vidu-create-v2-i2v", "vidu2.0", "image-to-video", new() { ["duration"] = "8", ["resolution"] = "1080p" }, Png("image")), default);
-        Assert.False(denied.Accepted);
-        Assert.False((await Vidu(h).SubmitAsync(Req("vidu-create-v2-se", "vidu2.0", "keyframes", new() { ["duration"] = "8" }, Png("start_image"), Png("end_image")), default)).Accepted); // 8 s com a resolução padrão (360p)
-        Assert.Equal(2, h.Requests.Count);
-    }
-
-    [Fact]
     public async Task Imagem_viduq2_texto_vai_sem_images_e_referencia_envia_de_1_a_7()
     {
         var h = Created();
@@ -297,13 +284,13 @@ public sealed class ViduAmpliadoProviderTests : IDisposable
     }
 
     [Fact]
-    public async Task Recusa_local_do_vidu_2_0_explica_o_motivo_ao_usuario()
+    public async Task Recusa_local_explica_o_motivo_ao_usuario()
     {
         var h = Created();
-        var result = await Vidu(h).SubmitAsync(Req("vidu-create-v2-i2v", "vidu2.0", "image-to-video", new() { ["duration"] = "8", ["resolution"] = "1080p" }, Png("image")), default);
+        var result = await Vidu(h).SubmitAsync(Req("vidu-create-audio-timing", "audio1.0", "sound-effects", new() { ["timing_prompts"] = "isto não é json", ["duration"] = "8" }), default);
         Assert.False(result.Accepted);
         Assert.Equal("invalid-parameters", result.SafeErrorCode);
-        Assert.Contains("8 segundos só em 720p", result.ProviderMessage ?? "", StringComparison.Ordinal);
+        Assert.Contains("JSON válido", result.ProviderMessage ?? "", StringComparison.Ordinal);
         Assert.Empty(h.Requests);
     }
 
@@ -412,14 +399,6 @@ public sealed class ViduAmpliadoProviderTests : IDisposable
         Assert.Equal((decimal)usd, estimate.Expected!.Value, 4);
         Assert.True(estimate.Maximum > estimate.Expected);
     }
-
-    [Theory]
-    [InlineData("4", "360p", 0.1)]
-    [InlineData("4", "720p", 0.2)]
-    [InlineData("8", "720p", 0.5)]
-    [InlineData("3", "1080p", 0.5)]
-    public void Preco_do_vidu_2_0_usa_a_faixa_de_duracao(string seconds, string resolution, double usd) =>
-        Assert.Equal((decimal)usd, Cost("vidu-v2-i2v", new() { ["duration"] = seconds, ["resolution"] = resolution }).Expected!.Value, 4);
 
     [Theory]
     [InlineData("vidu-audio-t2a", "3", 0.05)]

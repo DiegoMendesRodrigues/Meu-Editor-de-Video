@@ -4533,10 +4533,6 @@ b90e922e	Exact size (pixels)
 d466c5e1	minute of output track
 d80f2de9	minute of output audio
 6662492e	5 s 1080p video
-c5adf7d9	video up to 4 s 1080p
-e180d4db	video up to 4 s 360p
-36cd9e4d	video up to 4 s 720p
-031e3278	video up to 8 s 720p
 ab425ed8	Compressed OGG Opus audio, good quality with a small file; opened by most current programs.
 a802fbb0	audio up to 10 s
 0194fdef	audio up to 5 s

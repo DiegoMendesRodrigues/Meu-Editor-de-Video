@@ -4547,10 +4547,6 @@ b90e922e	Genaue Größe (Pixel)
 d466c5e1	Minute Ausgabespur
 d80f2de9	Minute Ausgabeaudio
 6662492e	5-s-Video in 1080p
-c5adf7d9	Video bis 4 s in 1080p
-e180d4db	Video bis 4 s in 360p
-36cd9e4d	Video bis 4 s in 720p
-031e3278	Video bis 8 s in 720p
 ab425ed8	Komprimiertes OGG-Opus-Audio, gute Qualität bei kleiner Datei; wird von den meisten aktuellen Programmen geöffnet.
 a802fbb0	Audio bis 10 s
 0194fdef	Audio bis 5 s
