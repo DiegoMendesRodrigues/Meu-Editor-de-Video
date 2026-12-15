@@ -4857,3 +4857,4 @@ d80f2de9	minuto ng output na audio
 ab425ed8	Naka-compress na OGG Opus audio, magandang kalidad na maliit ang file; nabubuksan ng karamihan ng mga kasalukuyang program.
 a802fbb0	audio na hanggang 10 s
 0194fdef	audio na hanggang 5 s
+ff725c07	Na-import sa library ang "{0}" at {1} pang track mula sa parehong resulta (kategorya "{2}"). Wala pa ang mga ito sa timeline.
