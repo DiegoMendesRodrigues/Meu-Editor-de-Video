@@ -35,6 +35,25 @@ public class AiHelpKnowledgeTests
         Assert.All(sections, s => Assert.False(string.IsNullOrWhiteSpace(s.ManualTopic)));
     }
 
+    [Fact]
+    public void Todo_modelo_com_acesso_habilitado_tem_secao_e_lista_todos_os_provedores_que_o_oferecem()
+    {
+        var sections = new AiHelpKnowledge(() => Catalog, () => []).Sections("pt-BR");
+        var providers = Catalog.Providers.ToDictionary(p => p.Id);
+        foreach (var group in Catalog.Accesses.Where(a => a.IsEnabled).GroupBy(a => a.ModelId))
+        {
+            var model = Catalog.Models.Single(m => m.Id == group.Key);
+            var text = string.Join("\n", sections.Where(s => s.Title == $"Modelo: {model.Name}").Select(s => s.Text));
+            Assert.NotEmpty(text);
+            foreach (var access in group)
+                Assert.Contains(providers[access.ProviderId].Name, text);
+        }
+        var all = string.Join("\n", sections.Select(s => s.Title + "\n" + s.Text));
+        foreach (var nome in new[] { "Seedream", "Seed Audio 1.5", "Vidu Q3", "BytePlus", "Vidu", "Alibaba" })
+            Assert.Contains(nome, all);
+        if (Environment.GetEnvironmentVariable("MED_DUMP_AJUDA_IA") is { Length: > 0 } dump) File.WriteAllText(dump, all);
+    }
+
     [Theory]
     [InlineData("en", "Provider: ", "Model comparison for: Text to video")]
     [InlineData("es", "Proveedor: ", "Comparación de modelos para: Texto a vídeo")]

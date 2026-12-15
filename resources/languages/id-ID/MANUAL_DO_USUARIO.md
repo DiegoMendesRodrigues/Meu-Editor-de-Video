@@ -1,6 +1,6 @@
-# Panduan pengguna — Meu Editor de Vídeos
+# Panduan pengguna — Meu Editor de Vídeo
 
-Panduan ini menjelaskan cara memasang, menggunakan, dan mengonfigurasi Meu Editor de Vídeos. Panduan ini ditulis untuk orang yang belum pernah menyunting video. Nama menu dan tombol sama dengan yang tampil di layar.
+Panduan ini menjelaskan cara memasang, menggunakan, dan mengonfigurasi Meu Editor de Vídeo. Panduan ini ditulis untuk orang yang belum pernah menyunting video. Nama menu dan tombol sama dengan yang tampil di layar.
 
 Teks yang **dicetak tebal** adalah nama menu, tombol, dan opsi. Simbol › memisahkan tingkat menu: **Berkas › Ekspor…** berarti buka menu Berkas lalu pilih Ekspor.
 
@@ -8,26 +8,43 @@ Teks yang **dicetak tebal** adalah nama menu, tombol, dan opsi. Simbol › memis
 
 **Versi 1.5.0 (7 Desember 2026): AI jarak jauh dan di cloud.** Fitur utamanya adalah **Pusat AI Jarak Jauh dan Cloud**, yang menghubungkan editor ke penyedia kecerdasan buatan eksternal (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, dan Kie.ai) untuk membuat gambar, video, dan suara serta menulis teks, dengan kunci API Anda sendiri. Fitur ini nonaktif secara default, dan tidak ada yang keluar dari komputer Anda tanpa izin Anda pada setiap pengiriman. Lihat detailnya di **Pusat AI Jarak Jauh dan Cloud**, di bagian **Kecerdasan buatan**.
 
+![Katalog model, dengan filter, daftar model, dan formulir model yang dipilih.](imagens/en/central-catalogo.jpg)
+
 - **Ringkasan, Penyedia, dan Katalog model:** daftarkan kunci setiap penyedia, lihat saldo, dan saring model berdasarkan penyedia, jenis konten, dan apa yang dilakukan model.
 - **Pembanding harga dan Simulator biaya:** perkirakan biayanya sebelum mengirim apa pun.
 - **Persetujuan pada setiap pengiriman, batas biaya, dan Riwayat konsumsi:** Anda melihat apa yang akan dikirim, mengendalikan pengeluaran, dan memantau konsumsi per periode dan per penyedia.
 - **Tugas dan Penampil uji:** pantau pembuatan, batalkan jika penyedia mengizinkan, dan lihat serta dengarkan hasilnya sebelum memutuskan apa yang akan dilakukan dengannya.
 - **Pustaka hasil:** setiap hasil yang selesai diunduh sekali saja ke folder Library, dengan gambar mini, filter, dan tombol untuk menyisipkan ke proyek.
-- **AI jarak jauh di editor:** tab **AI** di pustaka editor mengirim permintaan ke AI jarak jauh menggunakan klip yang dipilih dan media Anda, lalu menempatkan hasilnya sendiri di pustaka proyek dan di lini masa.
+- **AI jarak jauh di editor:** tab **AI Jarak Jauh** di panel Properti mengirim permintaan ke AI jarak jauh menggunakan klip yang dipilih dan media Anda, lalu menempatkan hasilnya sendiri di pustaka proyek dan di garis waktu.
 - **Model AI Lokal:** menu **Alat › Model AI Lokal** mengelola model yang berjalan di komputer Anda, yang tetap berfungsi tanpa internet.
+
+**Versi berikutnya (dalam pengembangan): AI lokal untuk warna, suara, pembesaran, dan masker.** Semuanya berjalan di komputer Anda, tanpa mengirim apa pun ke internet.
+
+- **Warna dengan AI:** **Koreksi warna otomatis**, palet warna sekali klik, dan **Cocokkan warna** di tab **AI Lokal › Warna**; peningkatan gambar kini juga menerima model Real-ESRGAN dan APISR.
+- **Perbesar video (4×):** memperbesar bagian klip dengan model yang dipilih untuk komputer Anda (kartu grafis atau prosesor), dengan perkiraan waktu.
+- **Suara:** **Tingkatkan suara** dan **Sempurnakan suara** secara waktu nyata, skenario siap pakai yang dikalibrasi dari audio klip, pengurangan derau dengan AI, dan pemisahan suara dan musik. Audio asli tetap di garis waktu, pada trek yang dibisukan.
+- **Masker cerdas:** **Kuas pintar** menggambar masker objek dengan beberapa klik; **Ikuti objek** membuat masker mengikuti objek di video (dan berhenti sendiri pada pergantian adegan); **Gunakan objek** menerapkan warna, keburaman, atau hitam putih hanya pada objek atau hanya pada latar belakang.
+- **Hapus objek, warna objek, dan lapisan sendiri:** dengan masker, **Hapus objek** (MI-GAN) mengisi ruang dengan latar belakang, **Koreksi warna objek** mengoreksi hanya warnanya, dan **Objek di lapisan sendiri** membawanya ke trek di atas. Pelacakan mendapat **Lanjutkan di adegan berikutnya** dan perkiraan waktu yang lebih akurat.
+- **Lebih banyak efek visual:** sebelas efek baru dalam delapan keluarga (Warna dan gambar, Sinematik, Pencahayaan, Distorsi dan glitch, Partikel dan suasana, Gerakan dan kamera, Komposisi dan Transformasi visual), dengan 59 preset siap pakai di galeri pustaka: **Duotone**, **Isolasi warna**, **Tilt-shift**, **Fokus lembut**, **Sinema**, **Pencahayaan**, **Sinyal digital**, **Suasana**, **Kamera**, **Komposisi**, dan **Gaya artistik**. Efek dengan pengacakan memiliki **Seed**, agar hasilnya sama di monitor dan di ekspor.
+- **Aksesori wajah:** di **Video › Retusai**, efek baru **Aksesori wajah** menempelkan kacamata, topi, mahkota, telinga, kumis, janggut, hidung badut, dan masker ke wajah (15 model 2D, digambar untuk program). Aksesori mengikuti wajah di video, bingkai demi bingkai.
+- **Zoom pada perekaman layar:** selama perekaman, satu ketukan **Ctrl+Alt** memperbesar layar 25 %, menggandakan ukuran kursor, dan membuat gambar mengikuti mouse; ketukan lagi mengembalikannya ke normal. Jendela perekaman menampilkan tombol pintasan sebelum mulai (di Windows).
+- **Tiga penyedia AI jarak jauh baru:** **Alibaba** (Wan 3.0, Wan 2.7, dan Wan 2.6, dengan pengelola wilayah), **BytePlus** (Seedance 2.5, 2.0, dan 1.0) dan **Vidu** (Vidu Q3 Pro, Q3 Turbo, dan Q3 Pro Fast). Lihat **Pusat AI Jarak Jauh dan Cloud**.
+- **Hapus objek lebih cepat dan lebih aman:** model MI-GAN (sekitar 27 MB) mengisi latar belakang di kartu grafis, dalam sekitar 0,04 dtk per bingkai, dan program memberi tahu saat pelacakan masker berakhir sebelum klip selesai. **Asisten virtual** juga terbuka di dalam Pusat AI.
+- **Asisten virtual** kini juga menjawab tentang AI: penyedia, model, harga, dan perbandingan Pusat AI serta AI lokal.
+- Garis biru memisahkan bagian-bagian tab Properti, dan tugas yang lama menampilkan pemberitahuan kemajuan di bagian atas panel.
 
 **Versi 1.4.1 (4 Desember 2026).**
 
 - Pengunduhan model AI mencoba lagi sendiri setelah kegagalan jaringan dan menjelaskan apa yang harus dilakukan ketika berkas sudah tidak tersedia.
 - Jendela suara (teks dan suara) kini menggunakan bahasa antarmuka dan mencakup bahasa Prancis dan Jerman.
-- Galeri **Filter**, **Efek**, dan **Warna** menampilkan gambar mini yang dibuat dari bingkai video asli, dan tab **AI** menampilkan hasil **Hapus latar**.
+- Galeri **Filter**, **Efek**, dan **Warna** menampilkan gambar mini yang dibuat dari bingkai video asli, dan tab **AI Lokal** menampilkan hasil **Hapus latar**.
 - Enam bahasa lagi dapat diinstal dari situs (Italia, Indonesia, Turki, Tagalog, Belanda, dan Denmark), dengan manual dalam bahasa yang sama.
 - Program berjalan di Windows 11 dan Linux (Debian 12 atau lebih baru, Ubuntu 22.04 atau lebih baru), dengan paket untuk Debian dan Ubuntu, Fedora, dan Arch Linux.
 - Kesalahan saat menutup editor diperbaiki, dan teks serta terjemahan ditinjau ulang di keenam bahasa.
 
 ## Langkah pertama
 
-Meu Editor de Vídeos berjalan di Windows 11 64-bit dan di Linux 64-bit (Debian 12 atau yang lebih baru, Ubuntu 22.04 atau yang lebih baru). Di Windows, gunakan salah satu dari dua berkas pemasang berikut:
+Meu Editor de Vídeo berjalan di Windows 11 64-bit dan di Linux 64-bit (Debian 12 atau yang lebih baru, Ubuntu 22.04 atau yang lebih baru). Di Windows, gunakan salah satu dari dua berkas pemasang berikut:
 
 - **MeuEditorDeVideo-…-Setup.exe**: pemasang lengkap. Direkomendasikan untuk sebagian besar orang.
 - **MeuEditorDeVideo-…-x64.msi**: paket Windows Installer, untuk Anda yang lebih suka memasang melalui cara standar Windows.
@@ -90,9 +107,9 @@ Setelah membuat atau membuka proyek, layar pengeditan akan muncul. Layar ini ter
 ![Jendela pengeditan: pustaka, monitor, panel Properti, dan garis waktu.](imagens/en/edicao.jpg)
 
 - **Bilah atas** (di bagian atas jendela): di sebelah kiri, menu **Berkas**, **Sunting**, **Tampilan**, **Proyek**, **Alat**, dan **Bantuan**, serta tombol **Simpan**, **Batalkan**, dan **Ulangi**; di tengah, nama proyek; di sebelah kanan, **Tema**, **Antrean render**, **Ekspor**, dan tombol untuk meminimalkan, memaksimalkan, dan menutup jendela. Seret bilah untuk memindahkan jendela dan klik dua kali untuk memaksimalkan atau memulihkannya.
-- **Pustaka Media** (di sebelah kiri): di bagian atas terdapat tab Pustaka Media, Video, Gambar, Audio, Elemen Grafis, Teks, Transisi, Efek, Warna, dan AI. Arahkan kursor ke sebuah tab untuk melihat nama lengkapnya. Media yang diimpor tampil dalam bentuk kisi, dengan miniatur dan durasi.
+- **Pustaka media** (di sebelah kiri): di bagian atas terdapat tab Pustaka Media, Video, Gambar, Audio, Elemen Grafis, Teks, Transisi, Efek, dan Warna. Arahkan kursor ke sebuah tab untuk melihat nama lengkapnya. Media yang diimpor tampil dalam bentuk kisi, dengan miniatur dan durasi.
 - **Pratinjau** (di tengah, bagian atas): menampilkan hasil video. Di bagian atas terdapat resolusi pratinjau, tombol Proxy, dan tombol **Maksimalkan monitor**, yang membuat pratinjau menutupi pustaka dan garis waktu (panel Properti tetap terlihat; klik lagi untuk memulihkan); di bagian bawah, bilah posisi (seret untuk pergi ke titik mana pun), tombol putar, jeda, dan maju bingkai demi bingkai, volume, tangkapan bingkai (menyimpan bingkai saat ini dalam PNG atau JPEG, dengan resolusi proyek; juga tersedia di **Berkas › Ekspor bingkai saat ini…**), dan layar penuh.
-- **Properti** (di sebelah kanan): menampilkan informasi dan pengaturan dari item yang dipilih. Dibagi menjadi tab: **Proyek** (resolusi, laju bingkai, durasi, jumlah media dan klip, berkas), **Media**, **Video**, **Teks**, **Komposisi**, **AI**, **Audio**, **Efek**, **Warna**, dan **Riwayat**. Di pojok kanan bawah, pintasan **Manual pengguna** dan **Asisten virtual** membuka bantuan dengan satu klik.
+- **Properti** (di sebelah kanan): menampilkan informasi dan pengaturan dari item yang dipilih. Dibagi menjadi tab: **Proyek** (resolusi, laju bingkai, durasi, jumlah media dan klip, berkas), **Media**, **Video**, **Teks**, **Komposisi**, **AI Lokal**, **AI Jarak Jauh**, **Audio**, **Efek**, **Warna**, dan **Riwayat**. Di pojok kanan bawah, pintasan **Manual pengguna** dan **Asisten virtual** membuka bantuan dengan satu klik.
 - **Garis waktu** (di bagian bawah): tempat Anda menyusun video. Setiap garis horizontal adalah sebuah trek. Ada bilah alat tepat di atasnya.
 
 > Saat nama proyek tampil dengan tanda "● belum disimpan", ada perubahan yang belum tersimpan. Gunakan **Berkas › Simpan** atau Ctrl+S.
@@ -101,29 +118,33 @@ Setelah membuat atau membuka proyek, layar pengeditan akan muncul. Layar ini ter
 
 ![Panel Properti diciutkan: hanya strip ikon tab, di sebelah kanan.](imagens/en/painel-recolhido.jpg)
 
-Panel Properti di sebelah kanan dapat diciutkan: sebagai gantinya muncul strip sempit yang hanya berisi ikon tab dan, di bawah, pintasan **Manual pengguna** dan **Asisten virtual**. Program dimulai dengan cara ini. Klik **»** di kanan atas panel yang terbuka untuk menciutkannya, **«** di atas strip untuk membukanya lagi, atau ikon sebuah tab untuk membuka panel langsung pada tab itu.
+Panel Properti di sebelah kanan dapat diciutkan: sebagai gantinya muncul strip sempit yang hanya berisi ikon tab (Proyek, Media, Video, Teks, Komposisi, AI Lokal, AI Jarak Jauh, Audio, Efek, Warna, Riwayat) dan, di bawah, pintasan **Manual pengguna** dan **Asisten virtual**. Program dimulai dengan cara ini, dan dengan panel diciutkan, pratinjau dan garis waktu mendapat lebih banyak ruang.
+
+- **Ciutkan:** dengan panel terbuka, klik tombol **»** di pojok kanan atas panel. (Pada mode tata letak **Video**, panel tidak dapat diciutkan.)
+- **Buka lagi:** klik tombol **«** di atas strip; panel kembali dengan lebar sebelumnya.
+- **Buka langsung pada sebuah tab:** klik ikon tab yang diinginkan (misalnya **Warna**) dan panel terbuka langsung pada tab itu. **Manual pengguna** dan **Asisten virtual** membuka bantuan tanpa memperluas panel.
 
 ### Menu
 
 ![Menu Alat terbuka di bilah menu editor.](imagens/en/menus.jpg)
 
 - **Berkas**: proyek baru, **baru dari templat**, buka, impor media, impor urutan gambar, simpan, simpan sebagai, buat salinan cadangan, ekspor, antrean render, ekspor bingkai saat ini (PNG atau JPEG) dan lima proyek terbaru.
-- **Edit**: urungkan dan ulangi; pilih semua; pisah; **gabungkan potongan** (membatalkan pemisahan: klik di penggaris pada titik potongan; hanya tersedia saat kedua sisi merupakan kelanjutan dari media yang sama, tanpa penyesuaian yang berbeda); potong, salin, tempel di kursor dan duplikat; hapus, hapus dan tutup celah (hanya di trek klip) dan **hapus dan gabungkan** (menutup celah di semua trek, menjaga sinkronisasi; trek terkunci tidak bergerak dan operasi ditolak jika klip dari trek lain menempati bagian dari rentang yang dihapus).
+- **Sunting**: urungkan dan ulangi; pilih semua; pisah; **gabungkan potongan** (membatalkan pemisahan: klik di penggaris pada titik potongan; hanya tersedia saat kedua sisi merupakan kelanjutan dari media yang sama, tanpa penyesuaian yang berbeda); potong, salin, tempel di kursor dan duplikat; hapus, hapus dan tutup celah (hanya di trek klip) dan **hapus dan gabungkan** (menutup celah di semua trek, menjaga sinkronisasi; trek terkunci tidak bergerak dan operasi ditolak jika klip dari trek lain menempati bagian dari rentang yang dihapus).
 - **Tampilan**:
   - **Mode tata letak**: **Standar**; **Garis waktu** (garis waktu memenuhi seluruh lebar); **Video** (monitor menempati separuh kanan, seluruh tinggi).
   - **Kualitas pemutaran**: Otomatis, Penuh, 1/2 atau 1/4.
   - **Tingkat zoom video**: Sesuaikan (muat di monitor) atau 10% sampai 400%; di atas ukuran monitor muncul bilah gulir.
   - **Putar/Jeda**, **Berhenti** (kembali ke titik tempat pemutaran dimulai) dan **Rentang pemutaran berulang** (mengulang pilihan garis waktu atau, tanpa pilihan, seluruh proyek).
   - **Penggaris**: penggaris dalam piksel video di atas dan di sisi kiri gambar.
-- **Proyek**: kemas media ke dalam proyek, **bingkai ulang otomatis**, **simpan sebagai templat**, **lapisan penyesuaian**, **klip gabungan**, **layar terbagi**, **multikamera** dan cari media yang hilang (lihat [Lapisan penyesuaian, klip gabungan, layar terbagi dan multikamera](#camadas-de-ajuste-clipes-compostos-tela-dividida-e-multicamera)).
+- **Proyek**: kemas media ke dalam proyek, **bingkai ulang otomatis**, **simpan sebagai templat**, **lapisan penyesuaian**, **klip gabungan**, **layar terbagi**, **multikamera** dan cari media yang hilang (lihat [Lapisan penyesuaian, klip gabungan, layar terbagi dan multikamera](#camadas-de-ajuste-clipes-compostos-tela-dividida-e-multicâmera)).
   - **Simpan sebagai templat…** menyimpan salinan proyek yang tersimpan ke templat Anda. **Berkas › Baru dari templat…** memilih templat (milik Anda atau dari paket), menanyakan lokasi penyimpanan proyek baru dan membuka salinannya; templat tetap utuh.
-  - **Bingkai ulang otomatis…** mengubah format proyek (9:16 untuk Reels, TikTok dan Shorts; 1:1; 4:5; 16:9) dan memposisikan ulang setiap klip video dan gambar agar menutupi bingkai baru. Pada **Lacak**, pilih **Wajah**, **Seluruh tubuh** atau **Tengah bingkai**. Untuk melacak orang, program menggunakan model penghapusan latar belakang dan membuat keyframe posisi, yang dapat Anda sesuaikan nanti di tab Video. Teks tetap seperti semula. Kemajuannya muncul di tab **AI**, dan semuanya dibatalkan dengan satu Ctrl+Z.
+  - **Bingkai ulang otomatis…** mengubah format proyek (9:16 untuk Reels, TikTok dan Shorts; 1:1; 4:5; 16:9) dan memposisikan ulang setiap klip video dan gambar agar menutupi bingkai baru. Pada **Lacak**, pilih **Wajah**, **Seluruh tubuh** atau **Tengah bingkai**. Untuk melacak orang, program menggunakan model penghapusan latar belakang dan membuat keyframe posisi, yang dapat Anda sesuaikan nanti di tab Video. Teks tetap seperti semula. Kemajuannya muncul di tab **AI Lokal**, dan semuanya dibatalkan dengan satu Ctrl+Z.
 - **Alat**: mixer audio, editor subtitel, impor dan ekspor subtitel, **teks ke ucapan**, **analisis media**, **rekam layar, webcam dan mikrofon**, **paket konten**, model AI dan pengaturan.
-  - **Rekam layar, webcam dan mikrofon…** merekam desktop, webcam di sudut layar dan suara dari mikrofon, sekaligus, ke dalam berkas MP4. Dengan lebih dari satu monitor, pilih di **Layar yang direkam** layar mana yang akan direkam (atau semua). Lalu, di **Yang direkam**, pilih **Seluruh layar** atau **Hanya satu jendela**; dalam kasus ini, pilih di **Jendela yang direkam** salah satu jendela yang terbuka di layar yang dipilih (jendela yang diminimalkan tidak muncul; biarkan tetap terbuka dan terlihat selama perekaman). Webcam menempati sepersepuluh lebar layar yang direkam. Saat Anda mengklik **Rekam**, program diminimalkan dan hitungan 5, 4, 3, 2, 1 muncul di tengah layar sebelum perekaman dimulai. Untuk berhenti, tekan **F10** (berfungsi dengan program apa pun yang berada di latar depan); program kembali tampil. Rekaman disimpan ke folder **Rekaman** (di samping proyek atau di Video › Meu Editor de Vídeos), masuk ke pustaka (kategori Rekaman) dan, jika opsinya dicentang, ke garis waktu di kursor. Tanpa layar, hanya webcam yang direkam. Di Linux dengan Wayland, layar tidak dapat direkam dan F10 hanya berfungsi saat program berada di latar depan.
+  - **Rekam layar, webcam dan mikrofon…** merekam desktop, webcam di sudut layar dan suara dari mikrofon, sekaligus, ke dalam berkas MP4. Dengan lebih dari satu monitor, pilih di **Layar yang direkam** layar mana yang akan direkam (atau semua). Lalu, di **Yang direkam**, pilih **Seluruh layar** atau **Hanya satu jendela**; dalam kasus ini, pilih di **Jendela yang direkam** salah satu jendela yang terbuka di layar yang dipilih (jendela yang diminimalkan tidak muncul; biarkan tetap terbuka dan terlihat selama perekaman). Webcam menempati sepersepuluh lebar layar yang direkam. Saat Anda mengklik **Rekam**, program diminimalkan dan hitungan 5, 4, 3, 2, 1 muncul di tengah layar sebelum perekaman dimulai. Untuk berhenti, tekan **F10** (berfungsi dengan program apa pun yang berada di latar depan); program kembali tampil. Rekaman disimpan ke folder **Rekaman** (di samping proyek atau di Video › Meu Editor de Vídeo), masuk ke pustaka (kategori Rekaman) dan, jika opsinya dicentang, ke garis waktu di kursor. Tanpa layar, hanya webcam yang direkam. Di Linux dengan Wayland, layar tidak dapat direkam dan F10 hanya berfungsi saat program berada di latar depan. **Zoom selama perekaman (Windows):** saat perekaman berlangsung, ketuk **Ctrl+Alt** sekali (kedua tombol bersamaan, tanpa tombol lain) untuk memperbesar layar 25 %: kursor menjadi dua kali lebih besar, berada di tengah gambar yang diperbesar, dan gambar mengikuti mouse. Ketukan baru mengembalikannya ke normal. Zoom masuk ke berkas yang direkam. Tombol-tombolnya muncul di jendela sebelum merekam dan dapat diubah di **Pengaturan › Pintasan**.
   - **Paket konten…** memasang, mengekspor dan menghapus paket stiker, judul dan templat proyek (berkas .medpack). Paket adalah ZIP dengan folder `figurinhas` (PNG, GIF, WebP, JPEG atau SVG), `titulos` (.medtitle) dan `modelos` (.med) dan, secara opsional, `pacote.json` dengan nama (misalnya `{"nome": "Festa Junina"}`). Item yang Anda simpan sendiri masuk ke paket **Item saya**; gunakan **Ekspor…** untuk membagikannya.
   - **Teks ke ucapan…** mengubah teks menjadi narasi dengan suara yang terpasang di komputer, tanpa internet. Ketik teksnya, pilih **Suara** dan **Kecepatan**, lalu klik **Buat dan sisipkan**: audionya masuk ke pustaka (kategori Narasi) dan dimasukkan di posisi kursor, pada trek audio bebas pertama atau pada trek baru bernama Narasi. Untuk mendapatkan lebih banyak suara, seperti yang berbahasa Portugis, pasang di **Pengaturan Windows › Waktu dan bahasa › Ucapan**. Di Linux, narasi menggunakan espeak-ng (pasang paket `espeak-ng`).
   - **Analisis media** memberi label pada semua media di pustaka: tipe, orientasi (horizontal, vertikal, persegi), resolusi (HD, Full HD, 4K), durasi (pendek, panjang) dan suara. Dengan model yang terpasang, juga **ada ucapan** atau **tanpa ucapan**, jumlah **adegan** dan **orang** atau **tanpa orang**. Label muncul saat kursor diarahkan ke media dan kotak **Cari…** di pustaka juga mencari di dalamnya.
-- **Bantuan**: **Manual pengguna** (F1), **Asisten virtual** (Shift+F1), **Pintasan keyboard…**, **Informasi sistem…**, **Buka folder log**, **Lisensi pihak ketiga**, **Tentang Meu Editor de Vídeos**, **Dukungan Teknis** (membuka halaman layanan di browser, dalam bahasa program), **Periksa pembaruan** (memeriksa melalui internet apakah versi yang dipublikasikan sama dengan yang terpasang dan, sesuai sama atau berbeda, menampilkan "Anda sudah menggunakan versi terbaru!" atau jendela **Versi baru tersedia**, dengan versi, bahasa, sistem yang didukung, penulis dan tautan untuk mengunduh di Microsoft Store dan situs AplicativosIA.Online; saat mengklik **Tutup jendela ini**, tanggal pemeriksaan disimpan). Di **Tentang Meu Editor de Vídeos**, ikon LinkedIn membuka profil penulis di browser. Di sana juga ada tautan **Kunjungi situs kami** (situs program, dalam bahasa antarmuka) dan **Kunjungi GitHub Meu Editor de Vídeos** (kode sumber).
+- **Bantuan**: **Manual pengguna** (F1), **Asisten virtual** (Shift+F1), **Pintasan keyboard…**, **Informasi sistem…**, **Buka folder log**, **Lisensi pihak ketiga**, **Tentang Meu Editor de Vídeo**, **Dukungan Teknis** (membuka halaman layanan di browser, dalam bahasa program), **Periksa pembaruan** (memeriksa melalui internet apakah versi yang dipublikasikan sama dengan yang terpasang dan, sesuai sama atau berbeda, menampilkan "Anda sudah menggunakan versi terbaru!" atau jendela **Versi baru tersedia**, dengan versi, bahasa, sistem yang didukung, penulis dan tautan untuk mengunduh di Microsoft Store dan situs AplicativosIA.Online; saat mengklik **Tutup jendela ini**, tanggal pemeriksaan disimpan). Di **Tentang Meu Editor de Vídeo**, ikon LinkedIn membuka profil penulis di browser. Di sana juga ada tautan **Kunjungi situs kami** (situs program, dalam bahasa antarmuka) dan **Kunjungi GitHub Meu Editor de Vídeo** (kode sumber).
 
 **Manual pengguna** membuka manual ini di dalam program, tanpa internet. Daftar di sebelah kiri membawa ke setiap topik dan Ctrl+F mencari sebuah kata. Jendela dapat tetap terbuka saat Anda mengedit.
 
@@ -135,7 +156,7 @@ Mengimpor berarti membawa ke proyek berkas yang akan Anda gunakan, seperti video
 
 ### Format yang diterima
 
-![Pustaka media dengan resolusi dan frame rate setiap berkas.](imagens/en/formatos.jpg)
+![Pustaka media dengan resolusi dan laju bingkai setiap berkas.](imagens/en/formatos.jpg)
 
 - **Video**: MP4, M4V, MOV, MKV, WebM, AVI, WMV, FLV, MPG dan MPEG, M2TS, MTS, TS, 3GP, OGV, MXF dan VOB.
 - **Audio**: MP3, WAV, AAC, M4A, FLAC, OGG, OGA, Opus, WMA, AIFF, AIF, AC3 dan AMR.
@@ -157,14 +178,14 @@ Anda juga dapat menyeret berkas atau folder dari File Explorer dan melepaskannya
 
 Untuk urutan gambar, gunakan **Berkas › Impor urutan gambar…**. Program mengenali penomorannya secara otomatis.
 
-Setiap media yang diimpor mendapat miniatur. Saat memilih media, tab **Media** pada properti menampilkan durasi, resolusi, frame rate dan data lain dari berkas.
+Setiap media yang diimpor mendapat miniatur. Saat memilih media, tab **Media** pada properti menampilkan durasi, resolusi, laju bingkai dan data lain dari berkas.
 
 ### Mengatur pustaka
 
 ![Menu konteks sebuah media di pustaka.](imagens/en/organizar.jpg)
 
 - Gunakan kotak **Cari…** untuk menemukan media berdasarkan nama, kategori atau label yang dibuat di **Alat › Analisis media** (misalnya "ucapan", "orang" atau "vertikal").
-- Klik kanan pada media untuk **Ganti nama…**, **Atur kategori…**, **Hapus kategori**, **Tambah ke linimasa** atau **Hapus dari proyek**.
+- Klik kanan pada media untuk **Ganti nama…**, **Atur kategori…**, **Hapus kategori**, **Tambah ke garis waktu** atau **Hapus dari proyek**.
 - Menghapus media dari proyek tidak menghapus berkas dari komputer.
 
 ### Media hilang
@@ -198,7 +219,7 @@ Garis waktu adalah tempat video dirakit dari kiri ke kanan. **Kursor** (garis ve
 ![Klip video, audio, dan teks yang ditempatkan di trek garis waktu.](imagens/en/colocar.jpg)
 
 - Seret media dari pustaka ke sebuah trek.
-- Atau pilih media di pustaka lalu klik **Tambah ke linimasa** di bilah alat. Gambar dan audio masuk di posisi kursor: gambar masuk ke trek Gambar bebas, jika tidak ada ke trek video kosong; audio masuk ke trek audio bebas pada bagian itu. Jika tidak ada yang cocok, program membuat trek baru.
+- Atau pilih media di pustaka lalu klik **Tambah ke garis waktu** di bilah alat. Gambar dan audio masuk di posisi kursor: gambar masuk ke trek Gambar bebas, jika tidak ada ke trek video kosong; audio masuk ke trek audio bebas pada bagian itu. Jika tidak ada yang cocok, program membuat trek baru.
 
 ### Memindahkan, memotong, dan membagi
 
@@ -207,7 +228,7 @@ Garis waktu adalah tempat video dirakit dari kiri ke kanan. **Kursor** (garis ve
 - **Pindahkan**: seret klip ke posisi lain di trek atau ke trek lain dengan jenis yang sama.
 - **Potong awal atau akhir**: seret tepi klip untuk memperpendek atau memperpanjang bagian yang dipakai.
 - **Pisah**: letakkan kursor di titik yang diinginkan lalu klik **Pisah** di bilah alat, atau tekan S. Klip dipotong menjadi dua bagian di titik itu.
-- **Gabungkan potongan** (menu Edit): menggabungkan kembali dua bagian klip yang dipisah. Letakkan kursor di titik potongan; hanya berfungsi jika kedua bagian merupakan kelanjutan dari media yang sama, tanpa penyesuaian yang berbeda.
+- **Gabungkan potongan** (menu Sunting): menggabungkan kembali dua bagian klip yang dipisah. Letakkan kursor di titik potongan; hanya berfungsi jika kedua bagian merupakan kelanjutan dari media yang sama, tanpa penyesuaian yang berbeda.
 - **Hapus**: pilih klip lalu tekan Delete. Anda juga bisa memakai tombol **Hapus pilihan**.
 - **Hapus dan tutup celah**: menghapus klip dan menarik klip berikutnya untuk mengisi kekosongan. Gunakan Shift+Delete.
 - **Potong dan perbesar**: pilih klip video atau gambar lalu klik tombol potong di bilah tombol garis waktu. Di jendela yang terbuka, seret di atas bingkai untuk menandai area yang harus tetap di video: seret di dalam area untuk memindahkannya, gunakan pegangan di sudut dan tepi untuk mengubah ukuran, atau seret di luar area untuk menggambar area lain. Bilah waktu menelusuri klip untuk memilih bingkai referensi. Di **Rasio aspek**, pilih **Bebas**, rasio proyek, rasio asli, atau rasio tetap (16:9, 9:16, 1:1, 4:3, 3:4, 4:5); dengan rasio tetap, hanya sudut yang mengubah ukuran. **Ukuran** menampilkan area dalam piksel video. Saat Anda klik **Terapkan**, area yang ditandai diperbesar untuk mengisi bingkai, di tengah; jika rasionya berbeda dari proyek, akan tersisa pita kosong. Rotasi serta keyframe posisi dan skala klip dihapus, dan ukuran proyek tidak berubah. **Atur ulang** kembali ke bingkai penuh. Ctrl+Z membatalkan.
@@ -220,7 +241,7 @@ Garis waktu adalah tempat video dirakit dari kiri ke kanan. **Kursor** (garis ve
 ![Bilah alat garis waktu, dengan magnet penempelan aktif.](imagens/en/ima.jpg)
 
 - **Magnet penempelan** (tombol N): saat aktif, klip "menempel" ke tepi klip lain dan ke kursor, sehingga memudahkan menyambung bagian tanpa menyisakan celah. Tombolnya ada di bilah alat.
-- **Edit bergulir (ripple)**: saat aktif, memindahkan atau memotong klip akan mendorong klip berikutnya, tanpa menyisakan lubang.
+- **Edit bergulir (ripple)**: saat aktif, memindahkan atau memotong klip akan mendorong klip berikutnya, tanpa menyisakan lubang. **Garis waktu magnetis** (tombol di samping ripple) melangkah lebih jauh: setelah setiap pengeditan, klip pada trek video dan gambar saling menyambung, tanpa celah dan tanpa tumpang tindih, menurut urutan awal; klip pertama trek tetap di tempatnya, audio yang ditautkan ke video ikut bergeser (jika tidak bertabrakan dengan klip lain), dan trek audio, teks, subtitel, efek, serta trek terkunci tidak berubah. Saat diaktifkan, apa yang sudah ada di garis waktu disambungkan sekaligus, dan **Batalkan** mengembalikan ke keadaan sebelumnya.
 
 ### Trek
 
@@ -232,7 +253,7 @@ Trek adalah garis horizontal di garis waktu. Untuk menambah trek, klik tombol **
 - **Trek audio**
 - **Trek gambar**
 - **Trek teks**
-- **Trek subtitle**
+- **Trek subtitel**
 - **Trek efek**
 
 Di setiap trek, pada header di kiri, ada tiga tombol:
@@ -263,7 +284,7 @@ Klik kanan pada klip dan pilih **Aktifkan/nonaktifkan klip**. Klip yang dinonakt
 ![Menu Proyek, dengan lapisan penyesuaian, klip gabungan, layar terbagi dan multikamera.](imagens/en/camadas.jpg)
 
 - **Lapisan penyesuaian** (**Proyek › Tambah lapisan penyesuaian**): membuat, di kursor, sebuah klip berdurasi 5 detik di trek efek. Efek dan koreksi warna yang ditambahkan padanya berlaku untuk **semua trek di bawahnya**, selama durasi klip. Pilih lapisan lalu tambahkan efek di tab **Efek** dan **Warna**. Opasitas lapisan mengatur kekuatan efek dan masker membatasi area. Regangkan atau pindahkan lapisan seperti klip lainnya.
-- **Klip gabungan** (**Proyek › Buat klip gabungan…** atau menu konteks): menyatukan klip yang dipilih (bersama audio yang ditautkan) menjadi satu klip, yang dipindahkan, dipotong, dan diberi efek sebagai satu kesatuan. Trek dan posisi asli disimpan di dalamnya. **Batalkan klip gabungan** mengembalikan klip ke garis waktu, di trek baru, hanya dengan bagian yang ditampilkan klip gabungan tersebut. Suara klip gabungan hanya diputar pada kecepatan normal.
+- **Klip gabungan** (**Proyek › Buat klip gabungan…** atau menu konteks): menyatukan klip yang dipilih (bersama audio yang ditautkan) menjadi satu klip, yang dipindahkan, dipotong, dan diberi efek sebagai satu kesatuan. Trek dan posisi asli disimpan di dalamnya. **Batalkan klip gabungan** mengembalikan klip ke garis waktu, di trek baru, hanya dengan bagian yang ditampilkan klip gabungan tersebut. Suara klip gabungan mengikuti kecepatan, kurva kecepatan (Time Warp), dan pembalikan klip gabungan itu sendiri, seperti pada klip biasa.
 - **Layar terbagi** (**Proyek › Layar terbagi**): pilih 2 sampai 4 klip video atau gambar, masing-masing di trek yang berbeda, lalu pilih sebuah templat: **2 berdampingan**, **2 bertumpuk**, **3 kolom**, **3 baris**, **1 besar dan 2 kecil**, atau **4 dalam kisi**. Setiap klip (sesuai urutan trek, dari atas ke bawah) diperbesar untuk menutupi bagiannya dari bingkai, dan kelebihannya dipotong. Atur posisi dan pemotongan kemudian di tab Video.
 - **Multikamera** (**Proyek › Multikamera**): letakkan setiap kamera di trek video, yang disinkronkan (misalnya dengan **Sinkronkan menurut audio**). Saat memutar atau berhenti, pilih **Kamera 1** sampai **Kamera 4** (Alt+1 sampai Alt+4, dengan fokus di garis waktu) untuk menampilkan kamera itu **mulai dari kursor**: program memotong semua kamera di kursor dan menonaktifkan yang lain. Kamera 1 adalah trek video paling atas yang memiliki klip di kursor. Audio tidak berubah.
 
@@ -322,11 +343,11 @@ Tab ini berisi pengaturan gerakan dan waktu klip:
 - **3D (perspektif)**: putaran X, putaran Y, dan kedalaman, untuk memberi kesan kedalaman pada klip. Tombol **Balik kartu 3D** membuat klip berputar seperti kartu. Ini bukan model 3D lengkap.
 - **Animasi siap pakai**: efek gerak siap diterapkan, seperti masuk dari kiri, muncul dengan zoom, Ken Burns (zoom perlahan), berdenyut, berputar, berayun, memantul, serta muncul dan menghilang.
 - **Pemotongan**: memotong tepi video dari kiri, atas, kanan, dan bawah. Kontrol hanya menyembunyikan tepi; ukuran proyek tetap sama. Agar video benar-benar berukuran hasil pemotongan, klik **Terapkan pemotongan ke video**: proyek akan berukuran area yang dipotong, dalam piksel video asli (rekaman 1920×1080 tanpa 25% dari kiri menjadi 1440×1080), area yang dipotong mengisi bingkai, dan ekspor keluar dengan dimensi tersebut. Teks dan klip lain mengikuti. Klip tidak boleh diputar atau memiliki keyframe posisi atau skala. Ctrl+Z membatalkan.
-- **Campuran**: mode campuran dengan lapisan lain, seperti Kalikan, Layar, Timpa, Cahaya lembut, Tambah, Gelapkan, Cerahkan, dan Selisih.
+- **Campuran**: mode campuran dengan lapisan lain, seperti Kalikan, Layar, Timpa, Cahaya lembut, Tambah, Gelapkan, Cerahkan, dan Selisih. Tepat di bawahnya, **Track Matte** menggunakan trek lain sebagai sumber matte (masker) klip, untuk isian teks, pengungkapan logo, transisi luma, dan efek berlapis: pilih di **Pilih trek** trek yang berfungsi sebagai masker (video, gambar, teks, atau subtitel) dan di **Susun menggunakan** modenya, **Alpha Matte** (tampil di tempat trek menutupi, menurut transparansi) atau **Luma Matte** (tampil di tempat trek terang; yang gelap menghilang); **Balik** menampilkan klip di tempat trek tidak menutupi. Selama sebuah klip menggunakan trek sebagai masker, trek itu tidak tampil sendiri, dan tanpa klip trek sumber pada momen itu, masker kosong.
 - **Fade**: **Pudar masuk** dan **Pudar keluar**, 0 sampai 10 detik, agar klip muncul dan menghilang dengan halus.
-- **Kecepatan**: kecepatan prasetel atau kecepatan lain. Di bawah 1×, opsi **Gerak lambat yang dihaluskan** mencampur bingkai berdekatan untuk mengurangi lompatan. **Putar mundur** menampilkan klip dari akhir ke awal, dengan audio tertaut juga dibalik (juga di menu konteks klip; klip mendapat simbol ◀ di garis waktu). Tidak berlaku untuk bingkai beku. Untuk video panjang, gunakan proxy agar pemutaran mundur lancar.
+- **Kecepatan**: kecepatan prasetel atau kecepatan lain. Di bawah 1×, opsi **Gerak lambat yang dihaluskan** mencampur bingkai berdekatan untuk mengurangi lompatan. **Putar mundur** menampilkan klip dari akhir ke awal, dengan audio tertaut juga dibalik (juga di menu konteks klip; klip mendapat simbol ◀ di garis waktu). Tidak berlaku untuk bingkai beku. Saat diputar mundur, program mendekode bagian sebelumnya dalam blok dan memakai hingga 192 MB memori per video; untuk video panjang, gunakan proxy agar pemutaran lebih lancar.
   - **Gerak lambat dengan interpolasi (aliran optik)**: di bawah 1×, membuat bingkai perantara yang mengikuti gerakan, sehingga lebih halus daripada sekadar campuran. Tidak memerlukan model, tetapi membuat pemutaran dan ekspor lebih lambat.
-  - **Kurva**: kurva kecepatan (speed ramping). Pilih **Montase**, **Pahlawan**, **Peluru**, **Lompat**, **Percepat**, atau **Perlambat** agar klip mempercepat dan memperlambat di dalamnya, tanpa mengubah durasi atau bagian video yang digunakan. **Konstan (tanpa kurva)** kembali ke normal. Dengan kurva, audio klip dibisukan. Memangkas atau membagi klip juga mengembalikan kecepatan konstan.
+  - **Kurva**: kurva kecepatan (speed ramping). Pilih **Montase**, **Pahlawan**, **Peluru**, **Lompat**, **Percepat**, atau **Perlambat** agar klip mempercepat dan memperlambat di dalamnya, tanpa mengubah durasi atau bagian video yang digunakan. **Konstan (tanpa kurva)** kembali ke normal. Untuk gerak lambat yang mempercepat dan memperlambat dengan halus (Time Warp), pilih **Lambat di tengah**, **Mempercepat di akhir**, atau **Denyut**, atau centang **Time Warp: haluskan kurva** pada kurva mana pun; grafik di bawahnya adalah editor kurva: sumbu horizontal adalah waktu klip dan sumbu vertikal adalah kecepatan (dari 0,1× sampai 10×, dengan garis putus-putus di 1×). Seret sebuah titik untuk mengubah momen dan kecepatannya; klik dua kali di tempat kosong untuk membuat titik dan klik dua kali pada sebuah titik (atau pilih lalu gunakan Delete) untuk menghapusnya, dengan selalu menyisakan paling sedikit dua titik. Dengan keyboard, Tab berpindah dari satu titik ke titik lain dan tombol panah menggerakkan titik yang dipilih (dengan Shift, dalam langkah lebih besar). Teks di bawah grafik menampilkan titik yang dipilih dalam angka, dan satu seretan penuh dihitung sebagai satu Batalkan. Durasi klip di garis waktu tidak berubah. Dengan kurva, audio klip mengikuti kecepatan (menjadi lebih tinggi saat mempercepat dan lebih rendah saat memperlambat; opsi mempertahankan nada tidak berlaku dengan kurva). Saat klip dibagi atau dipangkas, setiap bagian tetap memiliki potongan kurva yang tepat, tanpa mengubah apa yang tampil pada tiap momen; **Gabungkan potongan** menyatukan kembali bagian dari kurva yang sama.
   - **Buram gerak**: jejak gerak ketika posisi, skala, atau rotasi dianimasikan dengan keyframe. Pada 100%, jejak mencakup interval satu bingkai penuh.
 - **Bekukan bingkai**, **Ulangi potongan**, **Isi bingkai**, **Putar 90°**, dan **Cerminkan horizontal dan vertikal**.
 - **Transisi masuk**: menerapkan transisi antara klip ini dan klip sebelumnya di trek yang sama. Agar bisa digunakan, kedua klip harus bersebelahan. Anda memilih transisi dan **Durasi transisi**. Jika tidak ada klip bersebelahan sebelumnya (gambar, stiker, atau teks yang berdiri sendiri), transisi menjadi transisi masuk: dimulai di awal klip dan memunculkannya di atas trek di bawahnya.
@@ -337,13 +358,14 @@ Tab ini berisi pengaturan gerakan dan waktu klip:
   - **Goyang**: getaran kamera di sekitar target.
   - **Latar belakang buram**: memburamkan semua yang bukan orang tersebut.
 
-  Pelacakan menggunakan model pemotongan orang yang sama dengan tab **AI** (pasang di **Model AI**, jika belum ada). Tanpa model atau tanpa orang di bingkai, kamera tetap di tengah dan latar belakang tidak diburamkan. Efek ini juga muncul di daftar efek yang diterapkan pada tab **Efek**.
+  Pelacakan menggunakan model pemotongan orang yang sama dengan tab **AI Lokal** (pasang di **Model AI**, jika belum ada). Tanpa model atau tanpa orang di bingkai, kamera tetap di tengah dan latar belakang tidak diburamkan. Efek ini juga muncul di daftar efek yang diterapkan pada tab **Efek**.
 - **Retusai**: retusan wajah orang, bingkai demi bingkai. Klik **Kecantikan**, **Rias**, atau **Buramkan wajah** untuk menambahkan efek ke klip; penyesuaiannya muncul tepat di bawahnya.
   - **Buramkan wajah**: menemukan wajah di setiap bingkai dan menyembunyikannya dengan **Buram**, **Pikselasi**, atau **Bilah hitam**. Sesuaikan **Intensitas** dan **Ukuran area**. Berfungsi dengan satu wajah per bingkai.
   - **Kecantikan**: **Kulit · haluskan** dan **Kulit · cerahkan**, **Baris ekspresi** dan **Kantung mata** (menghaluskan area ini), serta penyesuaian bentuk: **Wajah · ramping**, **Mata · perbesar**, **Hidung · ramping**, **Mulut · ukuran**, dan **Alis · naikkan** (nilai negatif melakukan kebalikannya).
   - **Rias**: pilih **Look** siap pakai (Alami, Glamor, Malam, atau Merah muda) atau **Tidak ada**, dan sesuaikan setiap item: **Bulu mata**, **Bayangan mata**, **Delineador**, **Alis**, **Lipstik**, **Blush**, **Garis tepi**, **Sorotan**, **Warna mata**, dan **Bintik-bintik**. Bayangan, alis, lipstik, blush, dan iris memiliki warna sendiri. Item dengan nilai di atas 0% menggunakan nilai dan warnanya sendiri; dengan 0%, berlaku apa yang ditetapkan look.
+  - **Aksesori wajah**: pilih sebuah aksesori di galeri dan sesuaikan **Skala**, **Geser horizontal**, **Geser vertikal**, **Putar**, dan **Opasitas**. Dengan **Ikuti kemiringan kepala** aktif, aksesori ikut berputar bersama wajah. Efeknya 2D (posisi, ukuran, dan putaran pada bidang) dan memakai wajah terbesar di bingkai; tanpa wajah, tidak ada yang muncul.
 
-Retusan menggunakan model **Face Mesh V2**, yang menemukan 478 titik wajah. Pasang di **Alat › Model AI › Unduh model…** (sekitar 5 MB). Jika model pemotongan orang terpasang, model itu membantu menemukan kepala di bingkai. Tanpa model Face Mesh atau tanpa wajah yang terlihat, bingkai tetap seperti semula. Retusan bekerja paling baik jika wajah menghadap ke depan dan memenuhi sebagian besar gambar.
+  Retusan menggunakan model **Face Mesh V2**, yang menemukan 478 titik wajah. Pasang di **Alat › Model AI Lokal › Unduh model…** (sekitar 5 MB). Jika model pemotongan orang terpasang, model itu membantu menemukan kepala di bingkai. Tanpa model Face Mesh atau tanpa wajah yang terlihat, bingkai tetap seperti semula. Retusan bekerja paling baik jika wajah menghadap ke depan dan memenuhi sebagian besar gambar.
 
 Transisi yang tersedia adalah: Potongan langsung, Larut, Gelap lalu terang (fade), Zoom, Geser (ke kiri, kanan, atas, dan bawah), Dorong (ke kiri dan kanan), Tirai (ke kiri, kanan, atas, dan bawah), Lingkaran, Belah ketupat, Jam, dan Tirai.
 
@@ -361,9 +383,15 @@ Efek visual yang tersedia:
 - **Bingkai ulang 360°**: mengubah video 360° (equirektangular, dengan lebar dua kali tingginya) menjadi tampilan biasa. Atur **Arah**, **Kemiringan**, **Putaran** dan **Bidang pandang**, lalu pilih **Rasio tampilan** (16:9, 9:16, 1:1, 4:3 atau 4:5). Buat keyframe pada nilai-nilai ini agar kamera virtual bergerak melalui video.
 - **Koreksi lensa**: memperbaiki kelengkungan garis lurus yang disebabkan lensa sudut lebar dan kamera aksi (nilai negatif) atau telefoto (nilai positif). **Zoom untuk menyembunyikan tepi** memperbesar gambar untuk menghilangkan sudut kosong.
 - **Pengurangan noise video**: menghaluskan butiran rekaman dalam kondisi minim cahaya. **Pertahankan detail** menjaga lebih banyak tekstur.
-- **Visualisasi audio**: batang (normal atau cermin) atau gelombang yang bergerak mengikuti suara musik. Saat menambahkan, pilih musik dari pustaka; musik harus ada di linimasa. Atur jumlah batang, tinggi, warna, dan opasitas. Gunakan pada klip video atau gambar (misalnya, latar belakang).
+- **Keluarga efek siap pakai:** di galeri pustaka, efek baru dibagi dalam delapan keluarga: **Warna dan gambar**, **Sinematik**, **Pencahayaan**, **Distorsi dan glitch**, **Partikel dan suasana**, **Gerakan dan kamera**, **Komposisi**, dan **Transformasi visual**. Setiap keluarga memiliki preset; saat menerapkan salah satunya, penyesuaiannya muncul di daftar **Efek diterapkan** dan dapat diubah.
+- **Warna dan gambar:** **Duotone** (dua warna, satu di bayangan dan satu di sorotan), **Isolasi warna** (hanya satu warna yang tetap berwarna), **Tilt-shift** (satu pita tajam dan sisanya buram, seperti pada miniatur), dan **Fokus lembut**.
+- **Efek dengan gaya** (masing-masing memiliki pemilih gaya dan penyesuaian): **Sinema** (butiran film, film terbakar, anamorfik, bokeh, aberasi kromatik), **Pencahayaan** (sinar, sapuan cahaya, kilatan, denyut), **Sinyal digital** (derau, interferensi, layar tabung, data rusak), **Suasana** (debu, kabut, asap, percikan, bara, glitter, daun), **Kamera** (buram gerak dan zoom, dolly zoom, kamera genggam, jejak, garis kecepatan), **Komposisi** (sudut membulat, pantulan air, bingkai ganda), dan **Gaya artistik** (kartun, sketsa, komik, kontur neon, siluet, kamera termal, hologram, sinar-X, cat air, lukisan minyak).
+- Efek dengan pengacakan (butiran, percikan, derau, dan lainnya) memiliki penyesuaian **Seed (mengubah pengacakan)**: dengan seed yang sama, hasilnya sama di monitor dan di ekspor, dan seed lain mengubah pengacakan. Efek ini beranimasi sendiri mengikuti waktu klip.
+- **Visualisasi audio**: batang (normal atau cermin) atau gelombang yang bergerak mengikuti suara musik. Saat menambahkan, pilih musik dari pustaka; musik harus ada di garis waktu. Atur jumlah batang, tinggi, warna, dan opasitas. Gunakan pada klip video atau gambar (misalnya, latar belakang).
 
 Di tab **Efek** dan **Warna**, opsi **Bandingkan sebelum/sesudah di monitor** menampilkan, di sebelah kiri garis pada monitor, video tanpa efek dan tanpa koreksi warna, untuk perbandingan. Seret pegangan garis ke kanan atau kiri untuk mengubah pembagiannya.
+
+**Menganimasikan penyesuaian efek:** di samping setiap penggeser efek visual ada tombol ◇ (keyframe). Letakkan kursor di momen yang diinginkan lalu klik: penyesuaian mulai dianimasikan dan tombol menjadi ◆ di tempat ada keyframe. Sejak itu, menggerakkan penggeser di momen lain membuat atau memperbarui keyframe di sana, dan program mengubah nilai secara bertahap di antaranya (sebelum keyframe pertama dan setelah yang terakhir berlaku nilai keyframe terdekat). Dengan penyesuaian teranimasi, muncul juga tombol ◀ dan ▶ (menuju keyframe sebelumnya atau berikutnya), dan ✕ (menghapus seluruh animasi penyesuaian, mempertahankan nilai pada momen saat ini). Mengklik ◆ menghapus keyframe di momen itu. Keyframe tampil sebagai belah ketupat di dasar klip pada garis waktu dan ikut bergerak bersama klip saat Anda memindahkannya. Saat klip dibagi, setiap bagian memiliki animasi yang tepat; saat awal dipangkas, animasi mengikuti isi; mengubah kecepatan tidak mengubah waktu keyframe. Hanya penggeser efek visual yang dapat dianimasikan (bukan pemilih gaya, warna, kurva, maupun efek audio). Berkas yang disimpan dengan animasi efek dan dibuka di versi program yang lebih lama hanya kehilangan animasi itu.
 
 Kartu opsi yang sudah diterapkan pada klip tampil dengan tepi yang disorot. Klik ganda pada kartu yang sudah diterapkan akan membatalkan opsinya: menghapus efek atau, pada preset warna, penyesuaian yang dibuatnya (selama Anda belum mengubahnya).
 
@@ -382,7 +410,12 @@ Di bawah, pada **Alat warna** (dan pada bagian **Warna** di pustaka), terdapat a
 - **LUT 3D (.cube)**: menerapkan tabel warna format .cube, yang sering dipakai untuk memberi gaya pada video. Pilih intensitasnya dengan penggeser.
 - **HSL**: menyesuaikan rona, saturasi, dan luminansi setiap rentang warna (merah, oranye, kuning, hijau, sian, biru, ungu, dan magenta) tanpa mengubah yang lain, misalnya hanya biru langit. Abu-abu, hitam, dan putih tidak berubah.
 - **HDR**: tampilan HDR, yang memulihkan bayangan dan sorotan serta memperkuat detail. Memiliki intensitas, bayangan, sorotan, detail, dan kecerahan warna.
-- **Cocokkan warna**: menyamakan warna dan kontras sebuah klip dengan klip lain. Pilih klip dan gunakan **Cocokkan warna dengan klip sebelumnya** di tab **AI**: program membandingkan tiga bingkai dari setiap klip dan membuat efeknya, dengan gain dan offset per kanal. Atur **Intensitas** untuk mendapatkan titik tengah.
+- **Penglihatan malam**: memperbaiki video yang direkam pada malam hari. Pada **Gelap**, mencerahkan bayangan dan memulihkan detail tanpa membuat cahaya terlalu terang; pada **Terang**, mengurangi derau dan mengendalikan papan nama dan lampu jalan yang sangat terang. Memiliki jenis adegan, intensitas, kurangi derau, dan lindungi sorotan.
+- **Koreksi warna otomatis** dan **Palet warna**: di tab **AI Lokal**, pada bagian **Warna**, tombol **Koreksi warna otomatis** menganalisis beberapa bingkai klip dan menambahkan efek **Penyesuaian warna** dengan eksposur, kontras, dominasi warna, dan saturasi yang sudah disesuaikan (tanpa model AI, hanya di komputer ini); jika warna sudah seimbang, tidak ada yang diubah. Di bawahnya, **Palet warna** (Hitam dan putih, Sinema, Hangat, Dingin, dan lainnya) menerapkan sebuah gaya dengan satu klik. Nilainya tetap dapat diedit di tab **Warna**, dan **Batalkan** (Ctrl+Z) membatalkan semuanya.
+- **Cocokkan warna**: menyamakan warna dan kontras sebuah klip dengan klip lain. Pilih klip dan gunakan **Cocokkan warna dengan klip sebelumnya** di tab **AI Lokal**: program membandingkan tiga bingkai dari setiap klip dan membuat efeknya, dengan gain dan offset per kanal. Atur **Intensitas** untuk mendapatkan titik tengah.
+
+
+![Tab AI Lokal, bagian Warna: Koreksi warna otomatis, palet warna sekali klik, dan Cocokkan warna dengan klip sebelumnya.](imagens/en/ia-local-cor.jpg)
 
 ### Masker, pelacakan, dan stabilisasi
 
@@ -391,10 +424,25 @@ Di bawah, pada **Alat warna** (dan pada bagian **Warna** di pustaka), terdapat a
 Fitur ini ada di tab **Komposisi**. Fitur ini berfungsi untuk video, gambar, teks, dan elemen grafis.
 
 - **Masker**: buat bentuk dengan **+ Persegi panjang**, **+ Elips** atau **+ Bebas** (titik, dengan Ctrl+klik di monitor). Masker memotong bagian klip yang tampil. Anda dapat menjumlahkan, mengurangi, atau mengambil irisan masker, membalik masker, dan menghaluskan kontur.
+- **Kuas pintar**: di **+ Kuas pintar**, gerakkan kuas di atas objek apa pun di monitor (seseorang, topi, mobil) dan AI langsung menggambar masker objek itu. Klik atau seret untuk menyertakan; **Alt+klik** atau klik kanan mengecualikan bagian yang terlewat. **Enter** (atau **Terima**, di bilah di atas monitor) membuat masker, **Esc** membatalkan, dan **Backspace** membatalkan titik terakhir. Masker yang dibuat adalah masker bebas biasa: atur titik, penghalusan, pembalikan, dan bentuk kunci seperti pada masker lain. Bingkai yang dipakai adalah bingkai di kursor, dan memindahkan kursor membatalkan kuas. Jika model pemilihan pintar (SAM 2, sekitar 190 MB) belum terpasang, bagian itu sendiri menampilkan tombol **Pasang model pemilihan pintar**. Semuanya berjalan di komputer ini.
+- **Ikuti objek di video**: dengan masker bebas dipilih, di **Ikuti objek di video** pilih **Arah** (dari kursor sampai akhir, sampai awal, atau seluruh klip) dan **Mode** (Cepat, Seimbang, atau Presisi) lalu klik **Ikuti objek**. Masker mengikuti objek dan mendapat bentuk kunci. Untuk memperbaiki, sesuaikan bentuknya pada satu bingkai dan ikuti lagi dari sana. Dengan kartu grafis memerlukan sekitar 0,2 dtk per bingkai yang diproses; dengan prosesor, sekitar 2 dtk. Pelacakan menampilkan perkiraan waktu sebelum mulai dan berhenti sendiri pada pergantian adegan (masker tidak diubah setelah itu). Jika objek menghilang pada pergantian adegan, pelacakan berhenti di sana; **Lanjutkan di adegan berikutnya** membawa kursor ke bingkai pertama adegan berikutnya dan mengaktifkan kuas pintar, dengan satu titik di tempat objek tadi berada, agar Anda menandai objek lagi dan melacak dari sana. Perkiraan waktu menyesuaikan dengan waktu yang diukur pada pelacakan terakhir, tidak termasuk pemuatan model.
+- **Gunakan objek**: dengan masker dipilih, tombol **Warna hanya pada objek**, **Buramkan latar belakang**, **Latar belakang hitam-putih**, dan **Isolasi objek** menggabungkan masker (opsi Balik dan Masker warna) dengan sebuah efek dalam satu pengeditan, dan masker yang dilacak tetap berlaku sepanjang video. Efek klip kini hanya berlaku di dalam (atau hanya di luar) masker. Tiga tombol lagi: **Koreksi warna objek** menganalisis hanya piksel objek (mengikuti masker beranimasi) dan menerapkan koreksi warna padanya, dengan satu klik; **Objek di lapisan sendiri** menyalin objek ke trek baru di atas klip, untuk memindahkan, memutar, memperbesar, atau menerapkan efek padanya tanpa menyentuh latar belakang; dan **Hapus objek** mengisi area masker, di semua bingkai klip, dengan latar belakang yang kemungkinan ada di belakangnya (model MI-GAN, dipasang lewat tombol yang muncul di tempat itu juga; berjalan di kartu grafis, sekitar 0,04 dtk per bingkai (di prosesor, sekitar 0,5 dtk), dan perkiraan waktu muncul sebelum mulai; jika pelacakan masker berakhir sebelum klip selesai, program memberi tahu. Model LaMa, yang lebih lambat dan hanya di prosesor, tetap diterima jika sudah terpasang). Video baru menggantikan video klip, tanpa masker, dan **Batalkan** mengembalikan yang asli.
 - **Masker warna (hanya efek)**: jika dicentang, masker tidak memotong klip; masker membatasi koreksi warna dan efek hanya pada areanya (misalnya, mencerahkan hanya wajah atau mengaburkan hanya sebuah papan). Tepi masker yang dihaluskan membuat transisinya.
 - **Bentuk kunci**: dengan tombol **◇ Bentuk kunci**, masker berubah bentuk seiring waktu.
 - **Pelacakan gerakan**: tandai sebuah objek di monitor, klik **Lacak**, dan program akan mengikuti objek tersebut. Klip lain kemudian dapat mengikuti gerakannya dengan opsi **Ikuti**. Gunakan **Lepaskan** untuk mematikannya.
+- **Tambatkan ke wajah**: dengan teks, gambar, bentuk, atau stiker dipilih (di trek di atas video yang berisi orang), pilih videonya, **titik wajah** (tengah mata, mata kiri atau kanan, hidung, mulut, dahi, dagu, atau pipi; kiri dan kanan seperti yang Anda lihat di layar) dan klik **Tambatkan**. Program mengukur wajah sekali, di komputer Anda, dan elemen itu mulai mengikuti titik tersebut. Atur **Offset X** dan **Y**, **Penghalusan**, dan centang **Ikuti skala wajah** serta **Ikuti kemiringan kepala** jika mau. Baris status menampilkan **Wajah ditemukan** atau **Tidak ada wajah pada frame ini**: tanpa wajah, elemen tetap 0,5 dtk di posisi terakhir lalu menghilang, dan muncul lagi saat wajah kembali. Hanya wajah utama di bingkai yang diikuti. **Ulangi analisis** mengukur lagi, **Lepaskan** mematikan, dan **Hapus analisis** juga menghapus ukuran dari video. Ini menggunakan model titik wajah (yang sama dengan **Video › Retusai**); tanpanya, tombol **Pasang model titik wajah** muncul di tab itu sendiri. Tidak ada yang dikirim ke cloud.
 - **Stabilisasi**: **Analisis dan stabilkan** mengukur gerakan kamera dan mengompensasi getaran. Atur **Kehalusan** dan **Perbesaran** gambar. Gunakan **Hapus stabilisasi** untuk membatalkan.
+
+
+![Kuas pintar di monitor: kontur objek muncul seketika, dengan bilah Batalkan titik, Terima, dan Batal di luar video.](imagens/en/mascaras-pincel.jpg)
+
+![Tab Komposisi: Gunakan objek (Warna hanya pada objek, Buramkan latar belakang, Latar belakang hitam-putih, Isolasi objek) dan Ikuti objek di video, dengan arah, mode, dan perkiraan waktu.](imagens/en/mascaras-acompanhar.jpg)
+
+![Tab Komposisi, bagian Masker: **+ Kuas pintar**, **+ Persegi panjang**, **+ Elips**, dan **+ Bebas**, masker di daftar, dan tombol untuk mengedit, membuat bentuk kunci, dan menghapus.](imagens/en/mascaras-formas.jpg)
+
+![Tab Komposisi: kombinasi, ikuti, balik, masker warna (hanya efek), kontur lembut, haluskan tepi, kecilkan/perbesar, dan opasitas.](imagens/en/mascaras-ajustes.jpg)
+
+![Tab Komposisi: Pelacakan gerakan, Ikuti gerakan, dan Stabilisasi.](imagens/en/rastreamento.jpg)
 
 ### Elemen grafis dan bentuk
 
@@ -404,7 +452,9 @@ Di bagian **Elemen Grafis** pada pustaka, klik ganda sebuah bentuk untuk menyisi
 
 Anda juga dapat mengimpor grafik vektor dengan tombol **Impor SVG…**.
 
-Di **Stiker** muncul stiker dari paket yang terpasang. Program sudah menyertakan paket **Dasar**, dengan 96 stiker: penggunaan umum (panah, lingkaran sorot, benar dan salah, balon ucapan, hati, bintang, emoji, tombol Berlangganan dan Suka, lencana seperti Baru dan Penawaran, dan lainnya), bentuk geometris (lingkaran, persegi, persegi panjang, segitiga, belah ketupat, segi lima, dan heksagon), penanda peta dengan puncak persegi, bulat, heksagonal, belah ketupat, bintang, hati, atau segitiga, serta penanda titik minat kota (bandara, halte bus, kereta dan MRT, rumah sakit, polisi, pemadam kebakaran, sekolah, museum, taman, restoran, hotel, dan lainnya). Paket ini tidak dapat dihapus, tetapi dapat diekspor. Klik salah satunya untuk menyisipkannya di kursor selama 3 detik, dengan 40% ukuran (atur di tab Video), pada trek gambar bebas (atau pada trek baru bernama Stiker). Gambar juga masuk ke pustaka, pada kategori Stiker.
+Di **Stiker** ada 14 gambar milik program (bintang, hati, api, petir, mahkota kecil, kacamata hati, bibir, balon ucapan dan balon pikiran, panah, tanda seru, kilau, awan, dan air mata). Klik sebuah stiker untuk menyisipkannya di kursor selama 4 detik (stiker juga masuk ke pustaka, pada kategori Stiker) dan gunakan **Tambatkan ke wajah atau pelacakan…** untuk membuka tab **Komposisi** dengan stiker itu dipilih dan menambatkannya ke titik wajah atau ke pelacakan.
+
+Di **Stiker** (paket) muncul stiker dari paket yang terpasang. Program sudah menyertakan paket **Dasar**, dengan 96 stiker: penggunaan umum (panah, lingkaran sorot, benar dan salah, balon ucapan, hati, bintang, emoji, tombol Berlangganan dan Suka, lencana seperti Baru dan Penawaran, dan lainnya), bentuk geometris (lingkaran, persegi, persegi panjang, segitiga, belah ketupat, segi lima, dan heksagon), penanda peta dengan puncak persegi, bulat, heksagonal, belah ketupat, bintang, hati, atau segitiga, serta penanda titik minat kota (bandara, halte bus, kereta dan MRT, rumah sakit, polisi, pemadam kebakaran, sekolah, museum, taman, restoran, hotel, dan lainnya). Paket ini tidak dapat dihapus, tetapi dapat diekspor. Klik salah satunya untuk menyisipkannya di kursor selama 3 detik, dengan 40% ukuran (atur di tab Video), pada trek gambar bebas (atau pada trek baru bernama Stiker). Gambar juga masuk ke pustaka, pada kategori Stiker.
 
 ### Teks dan subtitel
 
@@ -420,7 +470,7 @@ Di bagian **Teks** pada pustaka, klik ganda sebuah templat untuk menyisipkannya 
 - **Kredit bergulir**: daftar kredit yang naik melintasi layar selama klip.
 - **Subtitel**: subtitel pada trek subtitel, dengan kotak gelap di bagian bawah bingkai.
 
-Pilih teks di linimasa untuk mengeditnya. Tab **Teks** pada properti memiliki:
+Pilih teks di garis waktu untuk mengeditnya. Tab **Teks** pada properti memiliki:
 
 - **Konten**: teksnya. Tekan Enter untuk membuat baris baru.
 - **Font**: font Windows atau font yang ditambahkan ke program dengan **+ Font** (file .ttf atau .otf).
@@ -437,8 +487,8 @@ Untuk memakai ulang teks siap pakai (gaya, animasi, dan durasi), pilih teks lalu
 
 Subtitel adalah teks dengan waktu tampil, yang diatur pada trek subtitel. Untuk bekerja dengannya:
 
-- **Alat › Impor subtitel (SRT/VTT)…**: membawa file subtitel yang sudah jadi.
-- **Alat › Ekspor subtitel (SRT/VTT)…**: menyimpan subtitel proyek sebagai file SRT atau VTT.
+- **Alat › Impor subtitel (SRT/VTT)…**: membawa file subtitel yang sudah jadi (SRT, VTT, atau ASS/SSA). Subtitel yang diimpor dan yang dibuat oleh AI masuk ke trek subtitel tersendiri, yang Anda kelola, beri gaya, ratakan, dan ekspor secara terpisah.
+- **Alat › Ekspor subtitel (SRT/VTT)…**: menyimpan subtitel proyek sebagai file SRT, VTT, atau ASS; pada ekspor video, file subtitel di sampingnya juga dapat berupa SubStation Alpha (.ass).
 - **Alat › Editor subtitel**: membuka jendela untuk melihat dan mengedit semua subtitel. Anda dapat menambah, menghapus, dan mengedit teks serta waktunya, pergi ke subtitel tertentu, dan menggeser semuanya sekaligus, dalam detik.
 - **Buat subtitel**: membuat subtitel secara otomatis dari ucapan. Lihat bagian Kecerdasan buatan.
 
@@ -461,14 +511,14 @@ Buka mixer di **Alat › Mixer audio** atau dengan tombol pada bilah alat. Mixer
 
 Pilih klip audio, atau video yang memiliki suara, lalu gunakan tab **Audio**:
 
-- **Bentuk gelombang**: di bagian atas tab tampil audio klip, dengan kursor linimasa berwarna merah. Klik atau seret di atasnya untuk pindah ke bagian lain dari audio; kursor linimasa dan monitor ikut mengikuti.
+- **Bentuk gelombang**: di bagian atas tab tampil audio klip, dengan kursor garis waktu berwarna merah. Klik atau seret di atasnya untuk pindah ke bagian lain dari audio; kursor garis waktu dan monitor ikut mengikuti.
 - **Volume**: 100% adalah volume asli. Dengan tombol ◇, Anda membuat keyframe volume. Dengan begitu, musik dapat dikecilkan saat ada narasi, misalnya.
 - **Pudar masuk** dan **Pudar keluar**: fade 0 sampai 10 detik, agar suara mulai dan berakhir dengan halus.
 - **Normalisasi loudness**: menyesuaikan volume ke target loudness (standar EBU R128), tanpa melewati puncak yang aman. Pilih **Target loudness** sebelum menerapkan.
 - **Hapus kesunyian**: memotong bagian senyap dari klip. Sesuaikan **Ambang**, di bawahnya suara dianggap sebagai kesunyian, dan **Durasi minimum** kesunyian.
 - **Ketukan**: dengan musik dipilih, **Tandai ketukan** membuat penanda di setiap ketukan dan **Potong video pada ketukan** membagi klip video dan gambar yang diputar bersama musik itu di setiap ketukan (untuk montase yang mengikuti irama). Sesuaikan **Sensitivitas**: semakin tinggi, semakin banyak ketukan yang ditemukan.
-- **Redam di bawah ucapan**: dengan musik dipilih, klik **Redam di bawah ucapan** dan aplikasi akan menurunkan volume musik pada bagian yang ada ucapan di lintasan lain (narasi, wawancara). Pilih **Pengurangan** (default −12 dB) dan **Transisi** (durasi turun dan naik). Hasilnya berupa keyframe volume, yang dapat Anda sesuaikan; **Hapus peredaman** menghapus animasi ini. Jika model deteksi ucapan sudah terinstal, deteksinya lebih akurat; tanpanya, aplikasi menggunakan tingkat suara.
-- **Sinkronkan menurut audio**: jika Anda merekam momen yang sama dengan dua kamera atau perekam suara, pilih kedua klip dan klik **Sinkronkan**. Aplikasi akan menyelaraskan kedua suara. Klip di lintasan paling atas tetap diam, dan yang lain dipindahkan.
+- **Redam di bawah ucapan**: dengan musik dipilih, klik **Redam di bawah ucapan** dan program akan menurunkan volume musik pada bagian yang ada ucapan di trek lain (narasi, wawancara). Pilih **Pengurangan** (default −12 dB) dan **Transisi** (durasi turun dan naik). Hasilnya berupa keyframe volume, yang dapat Anda sesuaikan; **Hapus peredaman** menghapus animasi ini. Jika model deteksi ucapan sudah terpasang, deteksinya lebih akurat; tanpanya, program menggunakan tingkat suara.
+- **Sinkronkan menurut audio**: jika Anda merekam momen yang sama dengan dua kamera atau perekam suara, pilih kedua klip dan klik **Sinkronkan**. Program akan menyelaraskan kedua suara. Klip di trek paling atas tetap diam, dan yang lain dipindahkan.
 - **Pertahankan nada pada kecepatan**: saat klip dipercepat atau diperlambat, suara tetap memiliki nada yang alami.
 
 ### Efek audio
@@ -490,19 +540,19 @@ Efek diterapkan sesuai urutan yang ditampilkan di daftar **Efek audio diterapkan
 
 ## Kecerdasan buatan
 
-![Bagian AI di pustaka dan tab Kecerdasan buatan pada properti.](imagens/en/ia.jpg)
+![Tab AI Lokal pada properti, dengan Latar belakang dan orang, Adegan, dan Warna.](imagens/en/ia.jpg)
 
-Fitur kecerdasan buatan yang dijelaskan di bagian ini berjalan sepenuhnya di komputer Anda. Tidak ada video, audio, gambar, atau teks yang dikirim ke internet. AI di cloud adalah fitur terpisah, opsional, dan nonaktif secara default: lihat **Pusat AI (AI di cloud)**, lebih jauh di bagian ini.
+Fitur kecerdasan buatan yang dijelaskan di bagian ini berjalan sepenuhnya di komputer Anda. Tidak ada video, audio, gambar, atau teks yang dikirim ke internet. AI di cloud adalah fitur terpisah, opsional, dan nonaktif secara default: lihat **Pusat AI (AI di cloud)**, topik berikutnya.
 
-Fitur-fitur ini berada di tab **AI** pada properti, saat Anda memilih klip di linimasa. Bagian **AI** di pustaka merangkum fitur-fitur ini dan memiliki tombol **Kelola model AI…**, yang membuka pengelola model.
+Fitur-fitur ini berada di tab **AI Lokal** pada properti, saat Anda memilih klip di garis waktu. Model lokal dikelola di **Alat › Model AI Lokal**. Tab **AI Jarak Jauh** (panel Properti, di sebelah kanan) adalah untuk AI jarak jauh: pilih model dari penyedia yang diaktifkan (yang sudah memiliki kunci), gunakan klip yang dipilih di garis waktu (seluruh berkas) dan media di tab Pustaka sebagai masukan, lalu kirim. Pengiriman meminta persetujuan Anda dan juga muncul di Pusat AI Jarak Jauh dan Cloud (Tugas, Riwayat konsumsi, Pustaka). Hasilnya ditinjau di dalam monitor editor, dengan **Tinjau di monitor**, dan **Sisipkan ke lini masa** membawanya ke proyek.
 
 ### Model yang diperlukan
 
-Setiap fitur menggunakan model AI. Model **Hapus latar** sudah termasuk di aplikasi. Model lainnya perlu diinstal, sekali saja, melalui alat **Unduh model AI**. Saat model sebuah fitur belum terinstal, tombolnya nonaktif dan muncul pesan "Tidak tersedia — instal model di Alat › Model AI.".
+Setiap fitur menggunakan model AI. Model **Hapus latar** sudah termasuk di aplikasi. Model lainnya perlu dipasang, sekali saja, melalui alat **Unduh model AI**. Saat model sebuah fitur belum terpasang, tombolnya nonaktif dan muncul pesan "Tidak tersedia — pasang model di Alat › Model AI.".
 
 ![Jendela Unduh model AI dengan model opsional.](imagens/en/modelos-ia.jpg)
 
-| Fitur | Model | Perlu diinstal | Diproses di |
+| Fitur | Model | Perlu dipasang | Diproses di |
 |---|---|---|---|
 | Hapus latar | MODNet | Tidak, sudah termasuk di aplikasi | CPU atau GPU |
 | Hitung masker di latar belakang | MODNet | Tidak, sudah termasuk di aplikasi | CPU atau GPU |
@@ -513,12 +563,17 @@ Setiap fitur menggunakan model AI. Model **Hapus latar** sudah termasuk di aplik
 | Hapus potongan tanpa ucapan | Silero VAD 5 | Ya, sekitar 2,3 MB | Hanya CPU |
 | Deteksi adegan | TransNetV2 | Ya, sekitar 31 MB | CPU atau GPU |
 | Tingkatkan gambar | Swin2SR ringan 2× | Ya, sekitar 8 MB | CPU atau GPU |
+| Perbesar video 4× (cepat) | Real-ESRGAN umum | Ya, sekitar 2 MB | CPU atau GPU |
+| Perbesar video 4× (lengkap) | Real-ESRGAN RRDBNet | Ya, sekitar 64 MB | CPU atau GPU (kartu grafis khusus) |
+| Perbesar video 4× (anime) | APISR | Ya, sekitar 6 MB | CPU atau GPU |
 | Retusai (kecantikan dan riasan) dan buramkan wajah | Face Mesh V2 | Ya, sekitar 5 MB | Hanya CPU |
+| Kuas pintar dan ikuti objek | SAM 2.1 Tiny | Ya, sekitar 181 MB | CPU atau GPU |
+| Hapus objek | MI-GAN (LaMa) | Ya, sekitar 27 MB (LaMa: 198 MB) | CPU atau GPU |
 | Asisten virtual (jawaban dalam bahasa alami) | Phi-4-mini-instruct | Ya, sekitar 3,2 GB | CPU atau GPU |
 
 Deteksi adegan tetap berfungsi tanpa model TransNetV2, dengan membandingkan gambar dari video. Dalam kasus ini, akurasinya lebih rendah.
 
-Pengenalan ucapan (subtitel) menggunakan Silero VAD untuk menemukan bagian yang berisi ucapan. Saat menginstal Whisper, Silero VAD ikut diinstal secara otomatis.
+Pengenalan ucapan (subtitel) menggunakan Silero VAD untuk menemukan bagian yang berisi ucapan. Saat memasang Whisper, Silero VAD ikut dipasang secara otomatis.
 
 > Model dalam tabel memakan ruang di disk dan juga memori saat digunakan. Whisper, misalnya, membutuhkan sekitar 1,5 GB memori bebas.
 
@@ -526,7 +581,7 @@ Pengenalan ucapan (subtitel) menggunakan Silero VAD untuk menemukan bagian yang 
 
 ![Tab Kecerdasan buatan, dengan Hapus latar di bagian atas.](imagens/en/remover-fundo.jpg)
 
-Memisahkan orang dari latar belakang dan membuat latar belakang menjadi transparan, atau menggantinya dengan yang lain. Gunakan di tab **AI**, dengan **Hapus latar dengan AI**. Gambar di atas tombol menunjukkan hasilnya: orang yang sudah dipotong, di atas pola papan catur yang menandakan transparansi.
+Memisahkan orang dari latar belakang dan membuat latar belakang menjadi transparan, atau menggantinya dengan yang lain. Gunakan di tab **AI Lokal**, dengan **Hapus latar dengan AI**. Gambar di atas tombol menunjukkan hasilnya: orang yang sudah dipotong, di atas pola papan catur yang menandakan transparansi.
 
 - **Latar belakang baru**: pilih **Transparan**, **Warna solid**, **Buram** atau **Gambar atau video dari pustaka**. Pada opsi terakhir, pilih berkas di **Media latar belakang**.
 - **Pertahankan**: biarkan orang (latar depan) atau latar belakang, untuk menghapus orang tersebut.
@@ -540,53 +595,74 @@ Gunakan **Lacak orang dengan AI** untuk membuat pelacakan orang. Setelah itu, di
 
 ### Buat subtitel
 
+![Tab AI Lokal, bagian Subtitel otomatis: bahasa ucapan dan tombol Buat subtitel.](imagens/en/ia-local-legendas.jpg)
+
 Membuat subtitel secara otomatis dari ucapan di klip.
 
-1. Pilih klip dan buka tab **AI**.
+1. Pilih klip dan buka tab **AI Lokal**.
 2. Di **Bahasa ucapan**, pilih Portugis, Inggris, Spanyol, Prancis, Jerman, atau bahasa otomatis. Daftar sudah berisi bahasa antarmuka yang dipilih.
 3. Klik **Buat subtitel dengan AI**.
-4. Subtitel muncul di lintasan subtitel. Tinjau di **Editor subtitel**.
+4. Subtitel muncul di trek subtitel. Tinjau di **Editor subtitel**.
 
 Pengenalan berjalan di prosesor dan memakan waktu sekitar 4 menit untuk video 10 menit. Pantau kemajuannya di bilah progres tab.
 
 ### Isolasi suara dan kurangi derau
 
-- **Isolasi suara dengan AI**: memisahkan suara dari lingkungan. Aplikasi membuat dua lintasan baru, satu berisi suara dan satu berisi lingkungan.
-- **Kurangi derau dengan AI**: mengurangi derau latar belakang, dengan **Kekuatan reduksi noise** yang dipilih. Berguna untuk rekaman dengan desis atau dengung.
+![Tab AI Lokal, bagian Suara: membisukan audio asli, mengisolasi suara dan mengurangi derau, dengan intensitasnya.](imagens/en/ia-local-isolar-voz.jpg)
 
-Operasi ini dilakukan dengan audio klip, sesuai dengan bunyinya di linimasa. Penanda **Bisukan audio asli** mencegah suara lama terdengar bersamaan dengan yang baru.
+- **Isolasi suara dengan AI**: memisahkan suara dari lingkungan. Program membuat dua trek baru, satu berisi suara dan satu berisi lingkungan.
+- **Kurangi derau dengan AI**: mengurangi derau latar belakang, dengan **Kekuatan reduksi noise** yang dipilih. Berguna untuk rekaman dengan desis atau dengung.
+- **Tingkatkan suara**: menambahkan ke tumpukan klip audio pengurangan derau, ekualiser (pemotongan bass dan kehadiran) dan kompresor, yang sudah dikalibrasi. Kontrol **Kejernihan** dan **Kekayaan** (0 sampai 100) menyesuaikan efek seketika, selama pemutaran. Tidak ada berkas audio yang ditulis ulang, dan efeknya tetap dapat diedit di tab **Efek**; **Hapus peningkatan** menghapus semuanya sekaligus.
+- **Skenario siap pakai**: **Vlog luar ruangan** (lebih banyak pengurangan derau dan pemotongan bass, untuk angin dan lalu lintas), **Wawancara grup** (suara lebih merata, tanpa reverb), **Pengisi suara dalam ruangan** (suara penuh dan hangat, dengan reverb pendek) dan **Suara dengan musik latar**. Setiap skenario hanya memilih nilai **Kejernihan**, **Kekayaan**, dan **Penyempurnaan**; setelah itu Anda menyesuaikannya sesuka hati. Pada **Suara dengan musik latar**, program juga mencari ucapan di klip suara (model deteksi ucapan) dan menurunkan musik yang diputar bersamanya, di trek audio lain, pada bagian yang ada ucapan, seperti pada **Redam di bawah ucapan**. Tanpa musik atau tanpa model, hanya suara yang disesuaikan dan program memberi tahu.
+- **Kalibrasi dan AI pada skenario**: dengan **Kalibrasi dari audio klip** aktif, program mengukur suara asli (derau latar, gemuruh bass seperti angin dan lalu lintas, nada suara, variasi volume, dan gaung ruangan) dan menyesuaikan **Kejernihan**, **Kekayaan**, dan **Penyempurnaan** dengan ukuran itu, bukan memakai nilai tetap; tanpa ucapan yang jelas, program memakai nilai skenario. Dengan **Kurangi derau dengan AI terlebih dahulu**, audio melewati sekali pengurangan derau dengan AI (GTCRN), pada trek baru (yang asli dibisukan jika kotak Bisukan audio asli dicentang), dan efek waktu nyata diterapkan ke audio baru, tanpa pengurangan derau biasa. Pada **Suara dengan musik latar**, jika musik tercampur dalam jalur yang sama, program memisahkan suara dan lingkungan dengan model yang sama, mengolah suara, dan menurunkan lingkungan pada bagian yang ada ucapan. Ini memerlukan model peningkatan suara; **Batalkan** (Ctrl+Z) membatalkan setiap langkah.
+- **Sempurnakan suara**: memberi kehangatan, kecerahan, dan reverb pendek pada suara, juga secara waktu nyata, dengan kontrol **Penyempurnaan** (0 sampai 100) dan tombol **Hapus penyempurnaan**. Pengurangan derau dengan AI (GTCRN) tetap merupakan langkah yang memproses bagian klip dan diterapkan sekali; peningkatan dan penyempurnaan adalah efek waktu nyata.
+
+Operasi ini dilakukan dengan audio klip, sesuai dengan bunyinya di garis waktu. Penanda **Bisukan audio asli** mencegah suara lama terdengar bersamaan dengan yang baru.
+
+
+![Tab AI Lokal: Suara, Tingkatkan suara (skenario siap pakai, kejernihan dan kekayaan) dan Sempurnakan suara.](imagens/en/ia-local-voz.jpg)
 
 ### Hapus potongan tanpa ucapan
 
-Menemukan bagian tanpa ucapan dan menghapusnya dari klip. Gunakan **Jeda minimum** untuk menentukan durasi jeda minimum yang akan dipotong, lalu klik **Hapus potongan tanpa ucapan dengan AI**. Fitur ini memerlukan model Silero VAD yang sudah terinstal; tanpanya, tombol menjadi tidak tersedia. Untuk memotong keheningan tanpa AI, gunakan tab **Audio** (**Hapus kesunyian**).
+Menemukan bagian tanpa ucapan dan menghapusnya dari klip. Gunakan **Jeda minimum** untuk menentukan durasi jeda minimum yang akan dipotong, lalu klik **Hapus potongan tanpa ucapan dengan AI**. Fitur ini memerlukan model Silero VAD yang sudah terpasang; tanpanya, tombol menjadi tidak tersedia. Untuk memotong keheningan tanpa AI, gunakan tab **Audio** (**Hapus kesunyian**).
 
 ### Deteksi adegan
 
 Mencari perubahan adegan di video dan membuat penanda di setiap perubahan.
 
-1. Pilih klip dan buka tab **AI**.
+1. Pilih klip dan buka tab **AI Lokal**.
 2. Sesuaikan **Sensitivitas** adegan. Semakin tinggi, semakin banyak adegan yang ditemukan.
 3. Centang **Pisahkan klip di setiap adegan**, jika ingin klip dipotong di setiap adegan.
 4. Klik **Deteksi adegan**.
 
 ### Tingkatkan gambar
 
-Memperbesar foto 2× dengan merekonstruksi detailnya. Pilih gambar, buka tab **AI**, dan klik **Tingkatkan gambar dengan AI**. Klip mulai menggunakan gambar baru. Untuk kembali ke gambar asli, gunakan **Batalkan**.
+Memperbesar foto 2× dengan merekonstruksi detailnya. Pilih gambar, buka tab **AI Lokal**, dan klik **Tingkatkan gambar dengan AI**. Jika model belum terpasang, tombol **Pasang model peningkatan** muncul di tab itu sendiri. Klip mulai menggunakan gambar baru. Untuk kembali ke gambar asli, gunakan **Batalkan**. Tanpa model Swin2SR, fitur ini memakai salah satu model pembesaran video yang sudah terpasang (Real-ESRGAN atau APISR): foto hingga 2 megapiksel menjadi 4× lebih besar dan yang lebih besar menjadi 2×.
+
+Memperbesar bagian klip video 4× dengan merekonstruksi detailnya, dan menghasilkan video baru (dengan audio asli) yang mulai dipakai oleh klip; untuk kembali ke yang asli, gunakan **Batalkan**. Pilih klip, buka tab **AI Lokal**, bagian **Perbesar video (4×)**, pilih model, lalu klik **Perbesar video**. Aplikasi menilai komputer Anda (kartu grafis, memori) dan menunjukkan model yang paling sesuai, dengan perkiraan waktu: **Real-ESRGAN cepat** cocok untuk video biasa dan komputer tanpa kartu khusus; **Real-ESRGAN lengkap** memberi kesetiaan terbaik pada video nyata, tetapi memerlukan kartu grafis khusus; **APISR** untuk anime dan kartun. Opsi **Batasi hingga 4K** mengurangi hasil menjadi 3840 × 2160 jika 4× akan melampauinya. Pekerjaan berjalan di komputer ini, bingkai demi bingkai, dan dapat dibatalkan.
+
+
+![Tab AI Lokal: Perbesar video (4×), dengan rekomendasi model untuk komputer, perkiraan waktu, dan tombol untuk memasang model.](imagens/en/ia-local-ampliar.jpg)
+
+### Membatalkan pemrosesan
+
+Saat fitur AI sedang berjalan, muncul bilah progres. Klik **Batalkan pemrosesan AI** untuk menghentikan.
 
 ### Asisten virtual
 
-Menjawab pertanyaan tentang aplikasi dan pengeditan video berdasarkan manual ini, dalam bahasa aplikasi dan tanpa internet. Buka di **Bantuan › Asisten virtual** (Shift+F1): panel muncul di sebelah kanan editor. Ketik pertanyaan dan tekan Enter (Shift+Enter membuat baris baru); jika belum ada percakapan, panel akan menyarankan beberapa pertanyaan.
+Menjawab pertanyaan tentang program dan pengeditan video berdasarkan manual ini, dalam bahasa program dan tanpa internet. Buka di **Bantuan › Asisten virtual** (Shift+F1): panel muncul di sebelah kanan editor. Ketik pertanyaan dan tekan Enter (Shift+Enter membuat baris baru); jika belum ada percakapan, panel menyarankan beberapa pertanyaan. Asisten juga terbuka di dalam Pusat AI, dengan tombol **Asisten virtual**.
 
 ![Asisten virtual menjawab pertanyaan, dengan bagian manual yang ditunjukkan.](imagens/en/assistente.jpg)
 
-- Dengan model bahasa **Phi-4-mini** terinstal, asisten menulis jawaban singkat hanya menggunakan bagian manual yang ditemukannya dan menampilkan **Sumber di manual**: klik untuk membuka manual di bagian tersebut. Tombol berhenti menghentikan jawaban.
-- Tanpa model, asisten menampilkan bagian manual yang membahas topiknya, dengan cuplikan dari masing-masing dan tombol **Buka di manual**. Peringatan di bagian atas panel menginstal model (sekitar 3,2 GB, diunduh sekali saja dari sumber resmi) tanpa keluar dari editor; **Jangan sekarang** menyembunyikan peringatan.
+- Selain manual, asisten mengenal **AI editor**: penyedia, model, fungsi masing-masing, harga, dan parameter **Pusat AI**, serta **AI lokal** (apa yang diaktifkan setiap model, ukuran, lisensi, dan penggunaan). Tanyakan, misalnya, "model mana yang membuat video dari teks dan berapa harganya di setiap penyedia?", "AI lokal mana yang mengurangi derau suara?" atau "AI lokal atau AI di cloud: mana yang dipilih?". Nilainya berasal dari katalog yang digunakan, dengan tanggal pemeriksaan; asisten tidak mengarang harga yang tidak ada di katalog.
+- Dengan model bahasa **Phi-4-mini** terpasang, asisten menulis jawaban singkat hanya menggunakan bagian manual yang ditemukannya dan menampilkan **Sumber di manual**: klik untuk membuka manual di bagian tersebut. Tombol berhenti menghentikan jawaban.
+- Tanpa model, asisten menampilkan bagian manual yang membahas topiknya, dengan cuplikan dari masing-masing dan tombol **Buka di manual**. Peringatan di bagian atas panel memasang model (sekitar 3,2 GB, diunduh sekali saja dari sumber resmi) tanpa keluar dari editor; **Jangan sekarang** menyembunyikan peringatan.
 - Model menggunakan kartu grafis jika **Perangkat AI** diatur ke **GPU (DirectML)** (di **Pengaturan › Performa**) atau prosesor. Pertanyaan pertama membutuhkan beberapa detik tambahan, karena model perlu dimuat; saat panel ditutup, model dikeluarkan dari memori.
 - **Percakapan baru** menghapus percakapan. Jawaban dapat berisi kesalahan: periksa di bagian yang ditunjukkan.
 
-### Pusat AI (AI di cloud)
+## Pusat AI (AI di cloud)
 
-**Pusat AI** mengumpulkan, di satu tempat, AI yang berjalan di komputer Anda dan AI di cloud. Buka di **Alat › Pusat AI**. AI di cloud bersifat **opsional dan dimatikan**: selama Anda tidak menyalakannya, tidak ada yang keluar dari komputer Anda, dan editor serta semua fitur AI yang dijelaskan di atas tetap berfungsi normal, bahkan tanpa internet.
+**Pusat AI Jarak Jauh dan Cloud** mengumpulkan, di satu tempat, AI yang berjalan di komputer Anda dan AI di cloud. Buka di **Alat › Pusat AI Jarak Jauh dan Cloud**. AI di cloud bersifat **opsional dan dimatikan**: selama Anda tidak menyalakannya, tidak ada yang keluar dari komputer Anda, dan editor serta semua fitur AI yang dijelaskan di atas tetap berfungsi normal, bahkan tanpa internet. Tombol **Asisten virtual**, di sudut kanan strip tab Pusat, membuka asisten di panel sebelah kanan, di atas konten; asisten menjawab berdasarkan manual dan katalog AI.
 
 ![Ringkasan Pusat AI Jarak Jauh dan Cloud, dengan penyedia, pengeluaran bulan ini, dan tindakan cepat.](imagens/en/central-visao-geral.jpg)
 
@@ -602,9 +678,11 @@ Pusat ini memiliki sembilan bagian, dalam tab di bagian atas: **Ringkasan**, **P
 
 Di **Penyedia**, pilih penyedia, tempel kunci API di **Tempel kunci API**, dan klik **Simpan kunci**: program menguji kunci pada penyedia dan mengaktifkan cloud serta penyedia itu (Anda dapat menonaktifkannya kapan saja). Kunci disimpan di brankas kredensial sistem (Credential Manager di Windows, Secret Service di Linux), tidak pernah di berkas konfigurasi atau berkas proyek. Jika sistem tidak memiliki brankas, AI di cloud tidak tersedia; bagian lain program tidak berubah. **Hapus kunci** menghapus kunci dari brankas. Setiap penyedia menampilkan teks **Siap digunakan** dengan saldo akun yang sebenarnya jika penyedia menginformasikannya (dalam dolar, kredit, atau karakter, tergantung penyedia) atau nilai yang masih muat dalam batas biaya Anda.
 
+Tiga penyedia ditambahkan: **Alibaba** (Model Studio, dengan model Wan 3.0, Wan 2.7, dan Wan 2.6), **BytePlus** (ModelArk, dengan Seedance 2.5, 2.0, dan 1.0) dan **Vidu** (Vidu Q3 Pro, Q3 Turbo, dan Q3 Pro Fast). **Alibaba** memisahkan sumber daya per wilayah, dan kunci API, model yang diaktifkan, dan alamatnya harus berasal dari wilayah yang sama. Karena itu kartu Alibaba, di **Penyedia**, memiliki pengelola wilayah: pilih **Wilayah** (Singapura, Beijing, Virginia, Tokyo, Frankfurt, atau Hong Kong), isi **Workspace ID** dan **Kunci API**, lalu klik **Simpan dan validasi**. Program menyusun sendiri alamat yang benar untuk wilayah itu (Anda tidak mengetik alamat), menampilkan model yang tersedia di sana, memvalidasi koneksi, dan menyimpan kunci hanya di brankas sistem, satu per wilayah. Anda dapat mengonfigurasi lebih dari satu wilayah; saat mengirim permintaan, pilih ke wilayah mana permintaan itu dikirim. Tombol **?** di samping **Wilayah**, **Workspace ID**, dan **Kunci API** menjelaskan setiap pengenal dan di mana menemukannya di konsol penyedia. Harga Vidu dan BytePlus adalah perkiraan yang dikonversi dari tabel resmi dan muncul sebagai menunggu validasi sampai diperiksa dengan kunci asli. Tips tentang Alibaba: **Workspace ID** adalah bagian pertama dari **API Host** yang ditampilkan konsol di Workspace Management (pada alamat `meu-workspace.ap-southeast-1.maas.aliyuncs.com`, itu adalah `meu-workspace`); jika mau, tempel seluruh API Host di kolom. Jangan gunakan **AccessKey ID** (diawali `LTAI`), yang merupakan kredensial lain. **BytePlus** kini juga menghasilkan **gambar** (Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite, 4.5, dan 4.0) dan **audio** (Seed-Audio 1.5: teks ke audio, audio atau gambar referensi, dan pemisahan trek; pada pemisahan, semua trek masuk ke pustaka proyek). **Vidu** kini menawarkan video Q4 Preview, Q3, Q2, Q1, dan 2.0 (termasuk dengan gambar referensi), **gambar** (Q2 dan Q1), dan **audio** (Audio 1.0, teks ke audio dan efek suara dengan waktu). Saat **Membatalkan** tugas yang tidak dapat dibatalkan oleh penyedia, aplikasi tetap memantau dan mengunduh hasilnya saat selesai (tugas dapat ditagih); klik **Batal** yang kedua berhenti menunggu. **Cara menggunakan Vidu:** API Vidu adalah produk terpisah, ditagih dengan **kredit** yang dibeli dalam paket di situs platform (platform.vidu.com); langganan situs atau aplikasi Vidu biasa tidak memberikan kredit API. Buat akun, buat **kunci API** di konsol, beli kredit, dan tempel kunci di kartu Vidu, di **Penyedia**. Setiap pembuatan menghabiskan kredit akun, dan aplikasi menampilkan perkiraan sebelum mengirim. Harga di aplikasi adalah perkiraan yang menunggu validasi (1 kredit setara dengan US$ 0,005 pada tabel resmi; paket dapat lebih murah per kredit). Tanpa kredit di akun, pembuatan tidak dilakukan.
+
 ![Katalog model, dengan filter, daftar model, dan formulir model yang dipilih.](imagens/en/central-catalogo.jpg)
 
-**Katalog model** menampilkan setiap model satu kali, dengan penyedia yang menawarkannya, harga masing-masing, dan kemampuan setiap akses. Gunakan **Filter** (**Penyedia**, **Jenis konten**, dan **Apa yang dilakukan model**), pencarian **Cari model, kemampuan, atau deskripsi…**, filter **Tampilkan** (semua, diaktifkan, atau tidak diaktifkan), dan **Urutkan berdasarkan**; **Hapus filter** kembali ke awal. Setiap model menampilkan apakah **Diaktifkan** atau **Tidak diaktifkan**. Akses yang belum divalidasi dengan kunci asli muncul sebagai menunggu validasi; akses itu dapat dipakai segera setelah penyedia memiliki kunci, tetapi pengiriman bisa gagal, dan program memberi tahu hal itu sebelum Anda memberi persetujuan. Saat Anda memilih model, formulir di sebelahnya menampilkan kolomnya (prompt, rasio aspek, durasi, berkas referensi…), dengan tombol **?** yang menjelaskan setiap kolom dan batas yang diperiksa program sebelum pengiriman.
+**Katalog model** menampilkan setiap model satu kali, dengan penyedia yang menawarkannya, harga masing-masing, dan kemampuan setiap akses. Gunakan **Filter** (**Penyedia**, **Jenis konten**, dan **Apa yang dilakukan model**), pencarian **Cari model, kemampuan, atau deskripsi…**, filter **Tampilkan** (semua, diaktifkan, atau tidak diaktifkan), dan **Urutkan berdasarkan**; **Hapus filter** kembali ke awal. Setiap model menampilkan apakah **Diaktifkan** atau **Tidak diaktifkan**. Akses yang belum divalidasi dengan kunci asli muncul sebagai menunggu validasi; akses itu dapat dipakai segera setelah penyedia memiliki kunci, tetapi pengiriman bisa gagal, dan program memberi tahu hal itu sebelum Anda memberi persetujuan. Saat Anda memilih model, formulir di sebelahnya menampilkan kolomnya (prompt, rasio aspek, durasi, berkas referensi…), dengan tombol **?** yang menjelaskan setiap kolom dan batas yang diperiksa program sebelum pengiriman. Untuk mengeluarkan sebuah model dari daftar yang dipakai (**AI jarak jauh** di editor dan **Animasikan gambar ini**) tanpa menghapusnya dari katalog, buka model itu lalu klik **Sembunyikan model ini dari daftar**. Untuk melihatnya lagi, pilih **Tersembunyi** pada filter **Tampilkan** lalu klik **Tampilkan model ini di daftar**.
 
 ![Pembanding harga, dengan harga terendah di antara penyedia untuk model yang sama.](imagens/en/central-comparador.jpg)
 
@@ -629,7 +707,7 @@ Pembuatan video dan gambar biasanya memakan waktu beberapa menit. Di **Tugas** A
 
 ![Tugas di cloud, dengan satu video dan satu gambar selesai, satu tugas berjalan, dan satu gagal.](imagens/en/central-tarefas.jpg)
 
-- **Hasil.** Setiap tugas yang selesai menampilkan, di bawah biaya, jenis dan nama berkas yang dihasilkan. **Sisipkan ke garis tugas** mengunduh berkas, memeriksa jenis dan ukurannya, lalu menaruhnya di **Penampil uji**, di samping daftar: sebuah monitor dan garis tugas (lini masa yang sama dengan editor) dari proyek sementara, hanya untuk halaman itu, yang tidak mengubah proyek yang terbuka dan hilang saat Anda keluar dari halaman. Gunakan untuk melihat dan mendengar apa yang dihasilkan AI sebelum memutuskan. **Sisipkan ke lini masa** mengimpor berkas ke pustaka proyek, di kategori **AI (cloud)** (proyek menyimpan dari mana asalnya, tetapi bukan teks permintaannya), dan menaruhnya di kursor, pada trek yang kosong dan tidak terkunci (atau pada trek baru); **Batalkan** membatalkannya. **Batal** dan **Hapus** berdampingan, dengan ukuran yang sama.
+- **Hasil.** Setiap tugas yang selesai menampilkan, di bawah biaya, jenis dan nama berkas yang dihasilkan. **Sisipkan ke garis tugas** mengunduh berkas, memeriksa jenis dan ukurannya, lalu menaruhnya di **Penampil uji**, di samping daftar: sebuah monitor dan garis tugas (garis waktu yang sama dengan editor) dari proyek sementara, hanya untuk halaman itu, yang tidak mengubah proyek yang terbuka dan hilang saat Anda keluar dari halaman. Gunakan untuk melihat dan mendengar apa yang dihasilkan AI sebelum memutuskan. **Sisipkan ke lini masa** mengimpor berkas ke pustaka proyek, di kategori **AI (cloud)** (proyek menyimpan dari mana asalnya, tetapi bukan teks permintaannya), dan menaruhnya di kursor, pada trek yang kosong dan tidak terkunci (atau pada trek baru); **Batalkan** membatalkannya. **Batal** dan **Hapus** berdampingan, dengan ukuran yang sama.
 - **Pustaka.** Saat tugas selesai, aplikasi mengunduh hasilnya sendiri, hanya sekali, ke folder **Library**, di dalam folder proyek yang dikonfigurasi (nama folder selalu ini, dalam bahasa apa pun), dalam satu subfolder per penyedia, yang dibuat aplikasi jika belum ada. Berkas diberi nama "tanggal jam model jenis nama yang diterima dari penyedia", dengan tanggal tanpa garis miring atau titik dua. Pustaka dibagikan oleh semua proyek. Bagian **Pustaka** (tepat setelah Ringkasan) mencantumkan hasil dengan gambar mini di sebelah kiri, filter tanggal, penyedia, dan **Jenis** (setiap opsi menampilkan jumlah hasil yang ada), dan setiap baris memiliki **Hapus** (menghapus berkas dari komputer), **Sisipkan ke garis pustaka** (menampilkan di penampil Pustaka, yang memiliki garisnya sendiri, terpisah dari bagian Tugas, tanpa menyentuh proyek), dan **Sisipkan ke lini masa** (mengimpor ke proyek yang terbuka dan menaruhnya di akhir sekuens).
 
 ![Pustaka hasil AI, dengan gambar mini, filter, dan tombol setiap hasil.](imagens/en/central-biblioteca.jpg)
@@ -640,26 +718,29 @@ Pembuatan video dan gambar biasanya memakan waktu beberapa menit. Di **Tugas** A
 
 ### AI jarak jauh di editor
 
-Bagian **AI** di pustaka editor (panel kiri) mengirim permintaan ke AI jarak jauh tanpa keluar dari pengeditan. Pilih model di antara model penyedia yang diaktifkan, gunakan sebagai masukan klip yang dipilih di lini masa (seluruh berkas) atau media dari tab Pustaka, tulis permintaan, lalu kirim. Pengiriman meminta persetujuan Anda dan juga muncul di Pusat (Tugas, Riwayat konsumsi, dan Pustaka). Saat tugas selesai, hasilnya diunduh, masuk sendiri ke pustaka proyek dan ditempatkan di lini masa, dan editor memberi tahu hal itu; **Tinjau di monitor** menampilkan hasil di monitor, dan **Sisipkan ke lini masa** membawanya ke proyek. **Batalkan** membatalkan penyisipan.
+Tab **AI Jarak Jauh** pada panel Properti (di sebelah kanan) mengirim permintaan ke AI jarak jauh tanpa keluar dari pengeditan. Pilih model di antara model penyedia yang diaktifkan, gunakan sebagai masukan klip yang dipilih di garis waktu (seluruh berkas) atau media dari tab Pustaka, tulis permintaan, dan kirim. Pengiriman meminta persetujuan Anda dan juga muncul di Pusat (Tugas, Riwayat konsumsi, dan Pustaka). Saat tugas selesai, hasilnya diunduh, masuk sendiri ke pustaka proyek dan ditempatkan di garis waktu, dan editor memberi tahu hal itu; **Tinjau di monitor** menampilkan hasilnya di monitor, dan **Sisipkan ke lini masa** membawanya ke proyek. **Batalkan** membatalkan penyisipan.
 
-![Bagian AI di pustaka editor, dengan model video yang dipilih dan permintaannya.](imagens/en/ia-remota-editor.jpg)
+**Animasikan gambar ini.** Di bagian atas tab **AI Jarak Jauh**, kartu **Animasikan gambar ini** mengubah klip **gambar** di garis waktu menjadi video pendek. Pilih klip, pilih **Model AI** (hanya model yang menganimasikan gambar dan yang penyedianya sudah memiliki kunci yang muncul; pada penyedia per wilayah, seperti Alibaba, pilih juga **Wilayah**), tulis, jika mau, bagaimana gambar harus bergerak, dan atur **Durasi** dan **Resolusi** dalam batas model. Layar menampilkan perkiraan biaya (atau **Harga belum dikonfirmasi**, saat katalog tidak memuat harganya) dan memberi tahu ke mana gambar akan dikirim.
+
+- Pengiriman hanya terjadi setelah Anda mengonfirmasi di dialog, yang menampilkan penyedia, model, tujuan, perkiraan biaya, durasi, dan resolusi, dan memberi tahu bahwa gambar akan dikirim ke cloud. Tanpa konfirmasi, tidak ada yang keluar dari komputer. Dengan cloud dimatikan atau tanpa kunci, tombol dinonaktifkan dan layar menyebutkan alasannya serta membawa ke **Penyedia**.
+- Tugas tetap berjalan meskipun Anda menutup aplikasi: saat dibuka kembali, tugas muncul lagi di **Animasi**, tempat Anda dapat **Periksa sekarang**, **Impor video**, atau **Buang**. Tidak ada kunci atau alamat bertanda tangan yang disimpan di proyek.
+- Video yang dihasilkan masuk sebagai **media baru** di pustaka (dengan asal tercatat) dan, jika opsinya dicentang, ke garis waktu tepat setelah klip asli. Gambar asli tidak diubah. **Batalkan atau berhenti menunggu** membatalkan di penyedia jika penyedia mengizinkan; jika tidak, hanya berhenti memantau, dan penyedia masih dapat menyelesaikan dan menagih.
+- Hanya gambar yang dapat dianimasikan di sini. Untuk menganimasikan bingkai video, ekspor bingkai sebagai gambar lalu impor.
+
+![Tab AI Jarak Jauh pada properti, dengan model video yang dipilih dan permintaannya.](imagens/en/ia-remota-editor.jpg)
 
 ### Contoh: video dan gambar dengan AI jarak jauh
 
-Contoh ini memakai dua model dari penyedia yang berbeda. Sebelum mulai, aktifkan cloud dan simpan kunci API setiap penyedia, seperti dijelaskan di **Penyedia, katalog, pembanding, dan simulator**.
+Contoh ini menggunakan dua model dari penyedia yang berbeda. Sebelum mulai, aktifkan cloud dan simpan kunci API setiap penyedia, seperti dijelaskan di **Penyedia, katalog, pembanding, dan simulator**.
 
-1. **Video 4 detik dengan dua orang berjalan di pantai (Seedance 2.0 Mini).** Di **Katalog model**, pilih **Seedance 2.0 Mini** dan penyedia yang memiliki kunci (misalnya, yang termurah di **Pembanding**). Tulis permintaan (misalnya, "dua orang berjalan bersama di pantai saat senja, ombak tenang, bidikan lebar"), pilih resolusi 720p, durasi 4 detik, dan, jika mau, matikan audio yang dihasilkan. Periksa perkiraan biaya (sekitar US$ 0,33 untuk 4 detik pada 720p) dan klik untuk mengirim.
-2. **Gambar seorang remaja di hutan (Nano Banana 2).** Pilih **Nano Banana 2**, tulis permintaan (misalnya, "potret realistis seorang remaja di hutan hijau, cahaya lembut di antara pepohonan") dan kirim.
+1. **Video 4 detik dengan dua orang berjalan di pantai (Seedance 2.0 Mini).** Di **Katalog model**, pilih **Seedance 2.0 Mini** dan penyedia yang memiliki kunci (misalnya, yang berharga terendah di **Pembanding**). Tulis permintaannya (misalnya, "dua orang berjalan bersama di pantai saat senja, ombak tenang, bidikan lebar"), pilih resolusi 720p, durasi 4 detik dan, jika mau, matikan audio yang dihasilkan. Periksa perkiraan biaya (sekitar US$ 0,33 untuk 4 detik pada 720p) dan klik untuk mengirim.
+2. **Gambar seorang remaja di hutan (Nano Banana 2).** Pilih **Nano Banana 2**, tulis permintaannya (misalnya, "potret realistis seorang remaja di hutan hijau, cahaya lembut di antara pepohonan") dan kirim.
 3. Di jendela persetujuan, periksa penyedia, teks, dan biaya, lalu klik **Kirim**. Pantau di **Tugas**: video biasanya memakan satu atau dua menit, dan gambar beberapa detik.
-4. Setelah tugas selesai, hasilnya diunduh ke **Pustaka**. Gunakan **Sisipkan ke garis tugas** untuk melihat dan mendengar sebelum memutuskan, dan **Sisipkan ke lini masa** untuk membawanya ke proyek.
+4. Saat tugas selesai, hasilnya diunduh ke **Pustaka**. Gunakan **Sisipkan ke garis tugas** untuk melihat dan mendengar sebelum memutuskan, dan **Sisipkan ke lini masa** untuk membawanya ke proyek.
 
 ![Bingkai video contoh yang dibuat dengan Seedance 2.0 Mini: dua orang berjalan di pantai.](imagens/en/ia-exemplo-video.jpg)
 
 ![Gambar contoh yang dibuat dengan Nano Banana 2: seorang remaja di hutan.](imagens/en/ia-exemplo-imagem.jpg)
-
-### Batalkan pemrosesan
-
-Saat fitur AI berjalan, bilah progres akan muncul. Klik **Batalkan pemrosesan AI** untuk menghentikan.
 
 ## Ekspor video
 
@@ -770,27 +851,27 @@ Buka pengaturan di **Alat › Pengaturan…** (pintasan Ctrl+,). Pengaturan diba
 - **Folder standar**: folder proyek dan folder ekspor.
 - **Simpan otomatis**: mengaktifkan atau menonaktifkan salinan pemulihan dan menetapkan intervalnya.
 
-Nama, bahasa, tema, dan preferensi pembaruan disimpan di Registri Windows, di `HKEY_CURRENT_USER\Software\Meu Editor de Vídeos`.
+Nama, bahasa, tema, dan preferensi pembaruan disimpan di Registri Windows, di `HKEY_CURRENT_USER\Software\Meu Editor de Vídeo`.
 
 ### Tab Performa
 
 ![Tab Performa, dengan perangkat keras yang terdeteksi.](imagens/en/desempenho.jpg)
 
 - **Perangkat keras terdeteksi**: menampilkan prosesor, memori, kartu grafis, disk, dan apakah kartu grafis dapat mendekode serta meng-encode video. Program juga menunjukkan keterbatasan komputer dan rekomendasi penggunaannya.
-- **Pratinjau**: **Kualitas pratinjau standar** dapat berupa **Otomatis**, **Lengkap**, **1/2 resolusi**, atau **1/4 resolusi**. Pada opsi Otomatis, program memilih sesuai komputer dan proyek, dan mengurangi resolusi saat pemutaran jika komputer tidak mampu mengikutinya. **Memori untuk bingkai pratinjau** menentukan ruang yang dipakai untuk menyimpan bingkai yang sudah siap.
-- **Proxy**: **Gunakan proxy di pratinjau jika tersedia** dan **Otomatis buat proxy untuk video di atas 1080p**.
+- **Pratinjau**: **Kualitas standar pratinjau** dapat berupa **Otomatis**, **Penuh**, **1/2 resolusi**, atau **1/4 resolusi**. Pada opsi Otomatis, program memilih sesuai komputer dan proyek, dan menurunkan resolusi selama pemutaran jika komputer tidak dapat mengimbangi. **Memori untuk bingkai pratinjau** menentukan berapa banyak ruang yang dipakai untuk menyimpan bingkai yang sudah siap.
+- **Proxy**: **Gunakan proxy di pratinjau jika ada** dan **Buat proxy otomatis untuk video di atas 1080p**.
 - **Akselerasi**: **Gunakan kartu grafis untuk mendekode dan meng-encode video** dan **Render antrean ekspor di latar belakang**.
-- **Kecerdasan buatan**: **Perangkat AI** dapat berupa **GPU (DirectML), dengan cadangan CPU**, atau **Hanya CPU**. Dengan opsi GPU, jika kartu atau driver gagal, model dimuat otomatis ke prosesor. Tombol **Kelola model…** membuka jendela model AI.
+- **Kecerdasan buatan**: **Perangkat AI** dapat berupa **GPU (DirectML), dengan cadangan ke CPU**, atau **Hanya CPU**. Dengan opsi GPU, jika kartu atau driver gagal, model dimuat di prosesor secara otomatis. Tombol **Kelola model…** membuka jendela model AI.
 
 ### Tab Cache
 
-Cache menyimpan miniatur, bentuk gelombang, proxy, dan masker AI agar tidak perlu dihitung ulang. Di tab ini Anda dapat melihat ruang yang dipakai setiap area, menetapkan **Batas cache** dalam GB (default 4 GB), dan memakai **Terapkan batas sekarang** atau **Hapus cache**.
+Cache menyimpan gambar mini, bentuk gelombang, proxy, dan masker AI, agar tidak perlu dihitung ulang. Di tab ini Anda melihat berapa banyak ruang yang dipakai setiap area, menentukan **Batas cache** dalam GB (default 4 GB), dan dapat memakai **Terapkan batas sekarang** atau **Bersihkan cache**.
 
-Saat batas terlampaui, item yang paling lama tidak digunakan akan dihapus. Proyek dan media asli tidak pernah dihapus oleh pembersihan cache.
+Saat batas terlampaui, item yang paling lama tidak dipakai dihapus. Proyek dan media asli tidak pernah dihapus oleh pembersihan cache.
 
 ### Tab Pintasan
 
-Tab ini menampilkan semua aksi program, dikelompokkan per kategori. Untuk mengganti pintasan:
+Tab ini menampilkan semua tindakan program, dikelompokkan per kategori. Untuk mengganti sebuah pintasan:
 
 1. Klik kolom pintasan.
 2. Tekan kombinasi tombol yang baru.
@@ -836,9 +917,10 @@ Ini adalah pintasan standar. Anda dapat mengubahnya di **Alat › Pengaturan… 
 | Kelompokkan | Ctrl+G |
 | Batalkan pengelompokan | Ctrl+Shift+G |
 | Tambah penanda | M |
+| Zoom perekaman layar (aktif dan nonaktif) | Ctrl+Alt (satu ketukan) |
 | Aktifkan/nonaktifkan magnet | N |
-| Perbesar linimasa | Ctrl++ (tombol plus) |
-| Perkecil linimasa | Ctrl+- (tombol minus) |
+| Perbesar garis waktu | Ctrl++ (tombol plus) |
+| Perkecil garis waktu | Ctrl+- (tombol minus) |
 | Sesuaikan ke jendela | Shift+Z |
 | Multikamera: kamera 1 sampai 4 | Alt+1 sampai Alt+4 |
 | Hentikan perekaman layar | F10 |
@@ -846,7 +928,7 @@ Ini adalah pintasan standar. Anda dapat mengubahnya di **Alat › Pengaturan… 
 
 ## Privasi
 
-Meu Editor de Vídeos dibuat untuk berjalan di komputer Anda:
+Meu Editor de Vídeo dibuat untuk berjalan di komputer Anda:
 
 - Video, foto, audio, teks, dan proyek Anda hanya diproses di komputer Anda.
 - Fitur kecerdasan buatan (AI) juga berjalan di komputer Anda. Tidak ada konten yang dikirim ke internet, kecuali jika Anda menyalakan AI di cloud (lihat di bawah).
@@ -857,13 +939,13 @@ Ada empat pengecualian. Di **Bantuan › Periksa pembaruan** (dan setiap 30 hari
 
 Pengecualian keempat adalah **AI di cloud** di **Pusat AI**, yang bersifat opsional dan dimatikan. Hanya setelah Anda menyalakannya, menyimpan kunci API penyedia, dan mengonfirmasi jendela persetujuan, program mengirim ke penyedia yang dipilih tepat apa yang ditampilkan jendela itu (berkas, bingkai, atau teks), langsung ke alamat penyedia, melalui koneksi aman. Program tidak memakai server perantara dan tidak menyimpan kunci di luar brankas kredensial sistem. Apa yang dilakukan penyedia dengan data (retensi, penggunaan) mengikuti persyaratan dan kebijakan privasinya, dan penagihan dilakukan olehnya. Anda dapat mematikan AI di cloud kapan saja.
 
-Untuk melihat lisensi dan komponen pihak ketiga yang digunakan, buka **Bantuan › Tentang Meu Editor de Vídeos**. Teks lengkap lisensi ada di **Bantuan › Lisensi pihak ketiga**.
+Untuk melihat lisensi dan komponen pihak ketiga yang digunakan, buka **Bantuan › Tentang Meu Editor de Vídeo**. Teks lengkap lisensi ada di **Bantuan › Lisensi pihak ketiga**.
 
 ## Pemecahan masalah
 
 ### Fitur AI berstatus "Tidak tersedia"
 
-Model untuk fitur ini belum dipasang. Buka **Alat › Model AI…**, klik **Unduh model…**, pilih model, lalu klik **Pasang**. Alat ini memasang dependensi terlebih dahulu, jika ada. Untuk fitur Hapus latar, tidak perlu pemasangan apa pun.
+Model untuk fitur ini belum dipasang. Buka **Alat › Model AI Lokal**, klik **Unduh model…**, pilih model, lalu klik **Pasang**. Alat ini memasang dependensi terlebih dahulu, jika ada. Untuk fitur Hapus latar, tidak perlu pemasangan apa pun.
 
 ### AI di cloud tidak mengirim atau tugas gagal
 
@@ -876,7 +958,7 @@ Buka **Unduh model…** lagi dan klik **Pasang**. Unduhan dilanjutkan dari titik
 ### Pratinjau macet atau lambat
 
 - Di bagian atas monitor, pada **Resolusi pratinjau**, pilih **1/2** atau **1/4**.
-- Aktifkan penggunaan proxy dengan membuat proxy dari video besar menggunakan **Buat proxy edit (540p)**.
+- Aktifkan penggunaan proxy dengan membuat proxy dari video besar menggunakan **Buat proxy penyuntingan (540p)**.
 - Tutup program berat lainnya saat menyunting.
 - Di **Pengaturan › Performa**, pastikan akselerasi kartu grafis aktif.
 
@@ -892,7 +974,7 @@ Program tidak dapat membaca format ini. Ubah berkas ke format umum, seperti MP4 
 
 ### Ekspor gagal
 
-- Baca pesan di Antrean render. Pesan tersebut menunjukkan penyebabnya.
+- Baca pesan di antrean render. Pesan tersebut menunjukkan penyebabnya.
 - Jika muncul pesan codec tidak kompatibel dengan format, pilih codec atau format lain.
 - Jika kesalahan berkaitan dengan kartu grafis, pilih encoder **Perangkat lunak (paling kompatibel)** dan ekspor ulang.
 - Jika berkas tidak dapat dibuka di perangkat lain, gunakan templat **Komputer dan laptop** atau format MP4 dengan H.264.
@@ -911,4 +993,4 @@ Di Linux dengan Wayland (default di Ubuntu dan Debian dengan GNOME), sistem tida
 
 ### Pertanyaan tentang versi yang terpasang
 
-Buka **Bantuan › Tentang Meu Editor de Vídeos** untuk melihat versi program, lisensi, informasi privasi, serta daftar komponen dan model AI yang digunakan. Di jendela yang sama, **Kunjungi situs web kami** membuka situs Meu Editor de Vídeos dalam bahasa Anda, dan **GitHub** membuka kode sumbernya. Untuk menghubungi dukungan, gunakan **Bantuan › Dukungan Teknis**.
+Buka **Bantuan › Tentang Meu Editor de Vídeo** untuk melihat versi program, lisensi, informasi privasi, serta daftar komponen dan model AI yang digunakan. Di jendela yang sama, **Kunjungi situs kami** membuka situs Meu Editor de Vídeo dalam bahasa Anda, dan **GitHub** membuka kode sumbernya. Untuk menghubungi dukungan, gunakan **Bantuan › Dukungan Teknis**.

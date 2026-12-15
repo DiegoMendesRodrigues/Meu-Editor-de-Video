@@ -1,6 +1,6 @@
-# Manuale utente — Meu Editor de Vídeos
+# Manuale utente — Meu Editor de Vídeo
 
-Questo manuale spiega come installare, usare e configurare Meu Editor de Vídeos. È scritto per chi non ha mai montato un video. I nomi di menu e pulsanti sono gli stessi che compaiono sullo schermo.
+Questo manuale spiega come installare, usare e configurare Meu Editor de Vídeo. È scritto per chi non ha mai montato un video. I nomi di menu e pulsanti sono gli stessi che compaiono sullo schermo.
 
 I testi in **grassetto** sono nomi di menu, pulsanti e opzioni. Il simbolo › separa i livelli di un menu: **File › Esporta…** significa aprire il menu File e scegliere Esporta.
 
@@ -8,26 +8,43 @@ I testi in **grassetto** sono nomi di menu, pulsanti e opzioni. Il simbolo › s
 
 **Versione 1.5.0 (7 dicembre 2026): IA remote e nel cloud.** La grande novità è il **Centro delle IA remote e nel cloud**, che collega l'editor a provider esterni di intelligenza artificiale (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen e Kie.ai) per generare immagini, video e voci e per scrivere testi, con la tua chiave API. È disattivato per impostazione predefinita, e nulla lascia il tuo computer senza la tua autorizzazione a ogni invio. Trovi i dettagli in **Centro delle IA remote e nel cloud**, nella sezione **Intelligenza artificiale**.
 
+![Catalogo dei modelli, con i filtri, l'elenco dei modelli e il modulo del modello scelto.](imagens/en/central-catalogo.jpg)
+
 - **Panoramica, Provider e Catalogo dei modelli:** registra la chiave di ogni provider, controlla il saldo e filtra i modelli per provider, tipo di contenuto e cosa fa il modello.
 - **Confronto dei prezzi e Simulatore di costi:** stima il costo prima di inviare qualsiasi cosa.
 - **Consenso a ogni invio, limiti di costo e Cronologia dei consumi:** vedi che cosa verrà inviato, controlli quanto spendi e segui il consumo per periodo e per provider.
 - **Attività e Visualizzatore di test:** segui la generazione, annulla quando il provider lo permette e guarda e ascolta il risultato prima di decidere che cosa farne.
 - **Libreria dei risultati:** ogni risultato completato viene scaricato una sola volta nella cartella Library, con miniatura, filtri e pulsanti per inserirlo nel progetto.
-- **IA remota nell'editor:** la scheda **IA** della libreria dell'editor invia richieste alle IA remote usando la clip selezionata e i tuoi file multimediali, e inserisce da sola il risultato nella libreria del progetto e nella timeline.
+- **IA remota nell'editor:** la scheda **IA remota** del pannello Proprietà invia richieste alle IA remote usando la clip selezionata e i tuoi file multimediali, e inserisce da sola il risultato nella libreria del progetto e nella linea temporale.
 - **Modelli di IA locali:** il menu **Strumenti › Modelli di IA locali** gestisce i modelli che girano sul tuo computer e che continuano a funzionare senza internet.
+
+**Prossima versione (in sviluppo): IA locale per colore, voce, ingrandimento e maschere.** Tutto gira sul tuo computer, senza inviare nulla a internet.
+
+- **Colore con l'IA:** **Correggi il colore automaticamente**, palette di colori con un clic e **Abbina colore** nella scheda **IA locale › Colore**; il miglioramento dell'immagine ora accetta anche i modelli Real-ESRGAN e APISR.
+- **Ingrandire il video (4×):** ingrandisce il tratto della clip con il modello scelto per il tuo computer (scheda video o processore), con il tempo stimato.
+- **Voce:** **Migliora la voce** e **Abbellisci la voce** in tempo reale, scenari pronti calibrati sull'audio della clip, riduzione del rumore con l'IA e separazione di voce e musica. L'audio originale resta nella linea temporale, in una traccia silenziata.
+- **Maschere intelligenti:** il **Pennello intelligente** disegna la maschera dell'oggetto con pochi clic; **Traccia oggetto** fa seguire alla maschera l'oggetto nel video (e si ferma da sola a uno stacco di scena); **Usa l'oggetto** applica colore, sfocatura o bianco e nero solo all'oggetto o solo allo sfondo.
+- **Rimuovere l'oggetto, colore dell'oggetto e livello proprio:** con una maschera, **Rimuovi l'oggetto** (MI-GAN) riempie lo spazio con lo sfondo, **Correggi il colore dell'oggetto** corregge solo il suo colore e **Oggetto su un livello proprio** lo porta su una traccia superiore. Il tracciamento ha ottenuto **Continua nell'inquadratura successiva** e la stima del tempo più precisa.
+- **Più effetti visivi:** undici nuovi effetti in otto famiglie (Colore e immagine, Cinematografici, Illuminazione, Distorsione e glitch, Particelle e atmosfera, Movimento e camera, Composizione e Trasformazione visiva), con 59 preset pronti nelle gallerie della libreria: **Duotone**, **Isola colore**, **Tilt-shift**, **Messa a fuoco morbida**, **Cinema**, **Illuminazione**, **Segnale digitale**, **Ambiente**, **Camera**, **Composizione** e **Stile artistico**. Gli effetti con sorteggio hanno un **Seed**, perché il risultato sia identico nel monitor e nell'esportazione.
+- **Accessori sul viso:** in **Video › Ritocco**, il nuovo effetto **Accessori sul viso** applica al viso occhiali, cappelli, corona, orecchie, baffi, barba, naso da clown e maschera (15 modelli 2D, disegnati per il programma). L'accessorio segue il viso nel video, fotogramma per fotogramma.
+- **Zoom nella registrazione dello schermo:** durante la registrazione, un tocco su **Ctrl+Alt** ingrandisce lo schermo del 25 %, raddoppia la dimensione del cursore e fa seguire al mouse l'immagine; un altro tocco torna alla normalità. La finestra di registrazione mostra i tasti di scelta rapida prima di iniziare (su Windows).
+- **Tre nuovi provider di IA remota:** **Alibaba** (Wan 3.0, Wan 2.7 e Wan 2.6, con un gestore di regioni), **BytePlus** (Seedance 2.5, 2.0 e 1.0) e **Vidu** (Vidu Q3 Pro, Q3 Turbo e Q3 Pro Fast). Vedi il **Centro delle IA remote e nel cloud**.
+- **Rimuovere l'oggetto più veloce e più sicuro:** il modello MI-GAN (circa 27 MB) riempie lo sfondo sulla scheda video, in circa 0,04 s per fotogramma, e il programma avvisa quando il tracciamento della maschera finisce prima della fine della clip. L'**Assistente virtuale** si apre anche dentro il Centro delle IA.
+- L'**Assistente virtuale** ora risponde anche sulle IA: provider, modelli, prezzi e confronti del Centro delle IA e le IA locali.
+- Un tratto blu separa le sezioni delle schede delle Proprietà, e le attività lunghe mostrano un avviso di avanzamento in cima al pannello.
 
 **Versione 1.4.1 (4 dicembre 2026).**
 
 - Il download dei modelli di IA riprova da solo dopo un errore di rete e spiega che cosa fare quando il file non è più online.
 - La finestra del parlato (sottotitoli e voce) ora usa la lingua dell'interfaccia e include francese e tedesco.
-- Le gallerie di **Filtri**, **Effetti** e **Colore** mostrano miniature create con fotogrammi di video reali, e la scheda **IA** mostra il risultato di **Rimuovi sfondo**.
+- Le gallerie di **Filtri**, **Effetti** e **Colore** mostrano miniature create con fotogrammi di video reali, e la scheda **IA locale** mostra il risultato di **Rimuovi sfondo**.
 - Altre sei lingue possono essere installate dal sito (italiano, indonesiano, turco, tagalog, olandese e danese), con il manuale nella stessa lingua.
 - Il programma funziona su Windows 11 e su Linux (Debian 12 o successivo, Ubuntu 22.04 o successivo), con pacchetti per Debian e Ubuntu, Fedora e Arch Linux.
 - Corretto l'errore alla chiusura dell'editor, e testi e traduzioni rivisti nelle sei lingue.
 
 ## Primi passi
 
-Meu Editor de Vídeos funziona su Windows 11 a 64 bit e su Linux a 64 bit (Debian 12 o successivo, Ubuntu 22.04 o successivo). Su Windows, usa uno dei due file di installazione:
+Meu Editor de Vídeo funziona su Windows 11 a 64 bit e su Linux a 64 bit (Debian 12 o successivo, Ubuntu 22.04 o successivo). Su Windows, usa uno dei due file di installazione:
 
 - **MeuEditorDeVideo-…-Setup.exe**: installer completo. Consigliato alla maggior parte delle persone.
 - **MeuEditorDeVideo-…-x64.msi**: pacchetto di Windows Installer, per chi preferisce installare con il metodo standard di Windows.
@@ -90,9 +107,9 @@ Dopo aver creato o aperto un progetto, compare la schermata di montaggio. È div
 ![Finestra di montaggio: libreria, monitor, pannello Proprietà e linea temporale.](imagens/en/edicao.jpg)
 
 - **Barra superiore** (in cima alla finestra): a sinistra, i menu **File**, **Modifica**, **Visualizza**, **Progetto**, **Strumenti** e **Aiuto** e i pulsanti **Salva**, **Annulla** e **Ripeti**; al centro, il nome del progetto; a destra, **Tema**, **Coda di rendering**, **Esporta** e i pulsanti per ridurre a icona, ingrandire e chiudere la finestra. Trascina la barra per spostare la finestra e fai doppio clic su di essa per ingrandirla o ripristinarla.
-- **Libreria multimediale** (a sinistra): in alto ci sono le schede Libreria multimediale, Video, Immagini, Audio, Elementi grafici, Testi, Transizioni, Effetti, Colore e IA. Passa il mouse su una scheda per vedere il nome completo. I file multimediali importati compaiono in una griglia, con miniatura e durata.
+- **Libreria multimediale** (a sinistra): in alto ci sono le schede Libreria multimediale, Video, Immagini, Audio, Elementi grafici, Testi, Transizioni, Effetti e Colore. Passa il mouse su una scheda per vedere il nome completo. I file multimediali importati compaiono in una griglia, con miniatura e durata.
 - **Anteprima** (al centro, in alto): mostra il risultato del video. In alto ci sono la risoluzione dell'anteprima, il pulsante Proxy e il pulsante **Massimizza il monitor**, che fa coprire all'anteprima la libreria e la linea temporale (il pannello Proprietà resta visibile; fai di nuovo clic per ripristinare); in basso, la barra di posizione (trascina per andare in qualsiasi punto), i pulsanti per riprodurre, mettere in pausa e avanzare fotogramma per fotogramma, il volume, l'acquisizione di un fotogramma (salva il fotogramma corrente in PNG o JPEG, alla risoluzione del progetto; anche in **File › Esporta fotogramma corrente…**) e lo schermo intero.
-- **Proprietà** (a destra): mostra le informazioni e le impostazioni dell'elemento selezionato. È divisa in schede: **Progetto** (risoluzione, frequenza di fotogrammi, durata, numero di file multimediali e clip, file), **Media**, **Video**, **Testo**, **Composizione**, **IA**, **Audio**, **Effetti**, **Colore** e **Cronologia**. Nell'angolo in basso a destra, le scorciatoie **Manuale utente** e **Assistente virtuale** aprono la guida con un clic.
+- **Proprietà** (a destra): mostra le informazioni e le impostazioni dell'elemento selezionato. È divisa in schede: **Progetto** (risoluzione, frequenza di fotogrammi, durata, numero di file multimediali e clip, file), **Media**, **Video**, **Testo**, **Composizione**, **IA locale**, **IA remota**, **Audio**, **Effetti**, **Colore** e **Cronologia**. Nell'angolo in basso a destra, le scorciatoie **Manuale utente** e **Assistente virtuale** aprono la guida con un clic.
 - **Linea temporale** (in basso): dove monti il video. Ogni riga orizzontale è una traccia. Subito sopra c'è una barra degli strumenti.
 
 > Quando il nome del progetto compare con il contrassegno "● non salvato", ci sono modifiche non ancora registrate. Usa **File › Salva** oppure Ctrl+S.
@@ -101,7 +118,11 @@ Dopo aver creato o aperto un progetto, compare la schermata di montaggio. È div
 
 ![Pannello Proprietà compresso: solo la striscia con le icone delle schede, a destra.](imagens/en/painel-recolhido.jpg)
 
-Il pannello Proprietà, a destra, può restare compresso: al suo posto appare una striscia stretta con le sole icone delle schede e, in basso, le scorciatoie **Manuale utente** e **Assistente virtuale**. Il programma si apre così. Fai clic su **»** in alto a destra nel pannello aperto per comprimerlo, su **«** in alto nella striscia per riaprirlo, oppure sull'icona di una scheda per aprire il pannello direttamente su quella scheda.
+Il pannello Proprietà, a destra, può restare compresso: al suo posto appare una striscia stretta con le sole icone delle schede (Progetto, Media, Video, Testo, Composizione, IA locale, IA remota, Audio, Effetti, Colore, Cronologia) e, in basso, le scorciatoie **Manuale utente** e **Assistente virtuale**. Il programma si apre così, e con il pannello compresso l'anteprima e la linea temporale guadagnano spazio.
+
+- **Comprimere:** con il pannello aperto, fai clic sul pulsante **»** nell'angolo in alto a destra. (Nella modalità di layout **Video** il pannello non si comprime.)
+- **Riaprire:** fai clic sul pulsante **«** in cima alla striscia; il pannello torna con la larghezza che aveva.
+- **Aprire direttamente su una scheda:** fai clic sull'icona della scheda che vuoi (per esempio **Colore**) e il pannello si apre già su di essa. **Manuale utente** e **Assistente virtuale** aprono la guida senza espandere il pannello.
 
 ### Menu
 
@@ -117,13 +138,13 @@ Il pannello Proprietà, a destra, può restare compresso: al suo posto appare un
   - **Righello**: righelli in pixel del video in alto e a sinistra dell'immagine.
 - **Progetto**: includi i file multimediali nel progetto, **riquadra automaticamente**, **salva come modello**, **livello di regolazione**, **clip composta**, **schermo diviso**, **multicamera** e individua file multimediali mancanti (vedi [Livelli di regolazione, clip composte, schermo diviso e multicamera](#livelli-di-regolazione-clip-composte-schermo-diviso-e-multicamera)).
   - **Salva come modello…** salva una copia del progetto salvato tra i tuoi modelli. **File › Nuovo da modello…** sceglie un modello (tuo o di un pacchetto), chiede dove salvare il nuovo progetto e apre la copia; il modello resta intatto.
-  - **Riquadra automaticamente…** cambia il formato del progetto (9:16 per Reels, TikTok e Shorts; 1:1; 4:5; 16:9) e riposiziona ogni clip video e immagine in modo da coprire il nuovo quadro. In **Segui**, scegli **Volto**, **Figura intera** o **Centro del fotogramma**. Per seguire la persona, il programma usa il modello di rimozione dello sfondo e crea keyframe di posizione, che puoi regolare in seguito nella scheda Video. I testi restano come sono. L'avanzamento compare nella scheda **IA**, e tutto si annulla con un solo Ctrl+Z.
+  - **Riquadra automaticamente…** cambia il formato del progetto (9:16 per Reels, TikTok e Shorts; 1:1; 4:5; 16:9) e riposiziona ogni clip video e immagine in modo da coprire il nuovo quadro. In **Segui**, scegli **Volto**, **Figura intera** o **Centro del fotogramma**. Per seguire la persona, il programma usa il modello di rimozione dello sfondo e crea keyframe di posizione, che puoi regolare in seguito nella scheda Video. I testi restano come sono. L'avanzamento compare nella scheda **IA locale**, e tutto si annulla con un solo Ctrl+Z.
 - **Strumenti**: mixer audio, editor di sottotitoli, importa ed esporta sottotitoli, **sintesi vocale**, **analizza file multimediale**, **registra schermo, webcam e microfono**, **pacchetti di contenuti**, modelli di IA e impostazioni.
-  - **Registra schermo, webcam e microfono…** registra il desktop, una webcam in un angolo dello schermo e l'audio di un microfono, tutto contemporaneamente, in un file MP4. Con più di un monitor, scegli in **Schermo da registrare** quale schermo registrare (oppure tutti). Poi, in **Cosa registrare**, scegli **Schermo intero** o **Una sola finestra**; in quest'ultimo caso, scegli in **Finestra da registrare** una delle finestre aperte sullo schermo scelto (le finestre ridotte a icona non compaiono; lasciala aperta e visibile durante la registrazione). La webcam occupa un decimo della larghezza dello schermo registrato. Quando fai clic su **Registra**, il programma viene ridotto a icona e un conto alla rovescia 5, 4, 3, 2, 1 compare al centro dello schermo prima dell'inizio della registrazione. Per fermarla, premi **F10** (funziona con qualsiasi programma in primo piano); il programma ricompare. La registrazione va nella cartella **Registrazioni** (accanto al progetto o in Video › Meu Editor de Vídeos), entra nella libreria (categoria Registrazioni) e, se l'opzione è selezionata, nella linea temporale sul cursore. Senza lo schermo, registra solo la webcam. Su Linux con Wayland, lo schermo non può essere registrato e F10 funziona solo con il programma in primo piano.
+  - **Registra schermo, webcam e microfono…** registra il desktop, una webcam in un angolo dello schermo e l'audio di un microfono, tutto contemporaneamente, in un file MP4. Con più di un monitor, scegli in **Schermo da registrare** quale schermo registrare (oppure tutti). Poi, in **Cosa registrare**, scegli **Schermo intero** o **Una sola finestra**; in quest'ultimo caso, scegli in **Finestra da registrare** una delle finestre aperte sullo schermo scelto (le finestre ridotte a icona non compaiono; lasciala aperta e visibile durante la registrazione). La webcam occupa un decimo della larghezza dello schermo registrato. Quando fai clic su **Registra**, il programma viene ridotto a icona e un conto alla rovescia 5, 4, 3, 2, 1 compare al centro dello schermo prima dell'inizio della registrazione. Per fermarla, premi **F10** (funziona con qualsiasi programma in primo piano); il programma ricompare. La registrazione va nella cartella **Registrazioni** (accanto al progetto o in Video › Meu Editor de Vídeo), entra nella libreria (categoria Registrazioni) e, se l'opzione è selezionata, nella linea temporale sul cursore. Senza lo schermo, registra solo la webcam. Su Linux con Wayland, lo schermo non può essere registrato e F10 funziona solo con il programma in primo piano. **Zoom durante la registrazione (Windows):** con la registrazione in corso, dai un tocco su **Ctrl+Alt** (i due tasti insieme, senza altri tasti) per ingrandire lo schermo del 25 %: il cursore raddoppia di dimensione, resta al centro dell'immagine ingrandita e l'immagine segue il mouse. Un nuovo tocco torna alla normalità. Lo zoom finisce nel file registrato. I tasti compaiono nella finestra prima di registrare e possono essere cambiati in **Impostazioni › Scorciatoie**.
   - **Pacchetti di contenuti…** installa, esporta e rimuove pacchetti di sticker, titoli e modelli di progetto (file .medpack). Un pacchetto è uno ZIP con le cartelle `figurinhas` (PNG, GIF, WebP, JPEG o SVG), `titulos` (.medtitle) e `modelos` (.med) e, facoltativamente, un `pacote.json` con il nome (per esempio `{"nome": "Festa Junina"}`). Gli elementi che salvi tu stesso restano nel pacchetto **I miei elementi**; usa **Esporta…** per condividerlo.
   - **Sintesi vocale…** trasforma un testo in narrazione con le voci installate nel computer, senza internet. Digita il testo, scegli la **Voce** e la **Velocità** e fai clic su **Genera e inserisci**: l'audio va nella libreria (categoria Narrazione) e viene inserito nella posizione del cursore, nella prima traccia audio libera o in una nuova traccia chiamata Narrazione. Per avere più voci, come quelle in portoghese, installale in **Impostazioni di Windows › Ora e lingua › Voce**. Su Linux, la narrazione usa espeak-ng (installa il pacchetto `espeak-ng`).
   - **Analizza file multimediale** assegna etichette a tutti i file multimediali della libreria: tipo, orientamento (orizzontale, verticale, quadrato), risoluzione (HD, Full HD, 4K), durata (breve, lungo) e audio. Con i modelli installati, anche **parlato** o **senza parlato**, il numero di **scene** e **persona** o **senza persone**. Le etichette compaiono passando il mouse sul file multimediale e anche la casella **Cerca…** della libreria le utilizza nella ricerca.
-- **Aiuto**: **Manuale utente** (F1), **Assistente virtuale** (Shift+F1), **Scorciatoie da tastiera…**, **Informazioni di sistema…**, **Apri cartella dei log**, **Licenze di terze parti**, **Informazioni su Meu Editor de Vídeos**, **Supporto tecnico** (apre la pagina di assistenza nel browser, nella lingua del programma), **Verifica aggiornamenti** (controlla via internet se la versione pubblicata è uguale a quella installata e, a seconda che sia uguale o diversa, mostra "Hai la versione più recente!" oppure la finestra **Nuova versione disponibile**, con la versione, le lingue, i sistemi supportati, l'autore e i link per scaricarla dal Microsoft Store e dal sito AplicativosIA.Online; quando fai clic su **Chiudi questa finestra**, la data della verifica viene salvata). In **Informazioni su Meu Editor de Vídeos**, l'icona di LinkedIn apre il profilo dell'autore nel browser. Lì si trovano anche i link **Visita il nostro sito web** (il sito del programma, nella lingua dell'interfaccia) e **Visita Meu Editor de Vídeos su GitHub** (il codice sorgente).
+- **Aiuto**: **Manuale utente** (F1), **Assistente virtuale** (Shift+F1), **Scorciatoie da tastiera…**, **Informazioni di sistema…**, **Apri cartella dei log**, **Licenze di terze parti**, **Informazioni su Meu Editor de Vídeo**, **Supporto tecnico** (apre la pagina di assistenza nel browser, nella lingua del programma), **Verifica aggiornamenti** (controlla via internet se la versione pubblicata è uguale a quella installata e, a seconda che sia uguale o diversa, mostra "Hai la versione più recente!" oppure la finestra **Nuova versione disponibile**, con la versione, le lingue, i sistemi supportati, l'autore e i link per scaricarla dal Microsoft Store e dal sito AplicativosIA.Online; quando fai clic su **Chiudi questa finestra**, la data della verifica viene salvata). In **Informazioni su Meu Editor de Vídeo**, l'icona di LinkedIn apre il profilo dell'autore nel browser. Lì si trovano anche i link **Visita il nostro sito web** (il sito del programma, nella lingua dell'interfaccia) e **Visita Meu Editor de Vídeo su GitHub** (il codice sorgente).
 
 Il **Manuale utente** apre questo manuale all'interno del programma, senza internet. L'elenco a sinistra porta a ciascun argomento e Ctrl+F cerca una parola. La finestra può restare aperta mentre monti.
 
@@ -220,7 +241,7 @@ La linea temporale è il punto in cui il video viene montato da sinistra a destr
 ![Barra degli strumenti della linea temporale, con la calamita di allineamento attiva.](imagens/en/ima.jpg)
 
 - **Calamita di allineamento** (tasto N): quando è attiva, la clip "si aggancia" ai bordi delle altre clip e al cursore, il che facilita l'incastro delle parti senza lasciare spazi. Il pulsante si trova nella barra degli strumenti.
-- **Modifica a cascata (ripple)**: quando è attiva, spostare o rifilare una clip spinge le clip successive, senza lasciare buchi.
+- **Modifica a cascata (ripple)**: quando è attiva, spostare o rifilare una clip spinge le clip successive, senza lasciare buchi. La **linea temporale magnetica** (il pulsante accanto al ripple) va oltre: dopo ogni modifica, le clip delle tracce video e immagine si incastrano l'una nell'altra, senza lacune e senza sovrapposizioni, nell'ordine di inizio; la prima clip della traccia resta dov'era, l'audio collegato a un video segue lo spostamento (se non si scontra con un'altra clip) e le tracce audio, testo, sottotitoli, effetti e le tracce bloccate non cambiano. Quando la attivi, ciò che c'è già sulla linea temporale viene incastrato in una volta sola, e **Annulla** torna allo stato precedente.
 
 ### Tracce
 
@@ -263,7 +284,7 @@ Fai clic con il pulsante destro sulla clip e scegli **Attiva/disattiva clip**. U
 ![Menu Progetto, con livello di regolazione, clip composta, schermo diviso e multicamera.](imagens/en/camadas.jpg)
 
 - **Livello di regolazione** (**Progetto › Aggiungi livello di regolazione**): crea, sul cursore, una clip di 5 secondi in una traccia effetti. Gli effetti e la correzione del colore applicati a questa clip valgono per **tutte le tracce sottostanti**, per la durata della clip. Seleziona il livello e aggiungi effetti nelle schede **Effetti** e **Colore**. L'opacità del livello dosa l'effetto e le maschere limitano l'area. Allunga o sposta il livello come qualsiasi clip.
-- **Clip composta** (**Progetto › Crea clip composta…** o menu contestuale): unisce le clip selezionate (con gli audio collegati) in un'unica clip, che si sposta, si taglia e riceve effetti come un tutt'uno. Le tracce e le posizioni originali vengono conservate al suo interno. **Scomponi clip composta** riporta le clip sulla linea temporale, in nuove tracce, solo con il tratto che la clip composta mostrava. L'audio della clip composta viene riprodotto solo a velocità normale.
+- **Clip composta** (**Progetto › Crea clip composta…** o menu contestuale): unisce le clip selezionate (con gli audio collegati) in un'unica clip, che si sposta, si taglia e riceve effetti come un tutt'uno. Le tracce e le posizioni originali vengono conservate al suo interno. **Scomponi clip composta** riporta le clip sulla linea temporale, in nuove tracce, solo con il tratto che la clip composta mostrava. L'audio della clip composta segue la velocità, la curva di velocità (Time Warp) e l'inversione della clip composta stessa, come quello di una clip normale.
 - **Schermo diviso** (**Progetto › Schermo diviso**): seleziona da 2 a 4 clip video o immagine, ciascuna in una traccia diversa, e scegli un modello: **2 affiancati**, **2 in verticale**, **3 colonne**, **3 fasce**, **1 grande e 2 piccoli** o **4 in griglia**. Ogni clip (nell'ordine delle tracce, dall'alto verso il basso) viene ingrandita per coprire la propria parte del fotogramma e ritagliata nell'eccesso. Regola poi la posizione e il ritaglio nella scheda Video.
 - **Multicamera** (**Progetto › Multicamera**): colloca ogni camera in una traccia video, sincronizzate (per esempio con **Sincronizza tramite audio**). Durante la riproduzione o in pausa, scegli **Camera 1** fino a **Camera 4** (Alt+1 fino ad Alt+4, con il focus sulla linea temporale) per mostrare quella camera **a partire dal cursore**: il programma taglia tutte le camere sul cursore e disattiva le altre. La camera 1 è la traccia video più alta con una clip sul cursore. L'audio non cambia.
 
@@ -322,11 +343,11 @@ Questa scheda raccoglie le impostazioni di movimento e di tempo della clip:
 - **3D (prospettiva)**: rotazione X, rotazione Y e profondità, per dare alla clip una sensazione di profondità. Il pulsante **Ribalta scheda 3D** fa ruotare la clip come una carta. Non è un modello 3D completo.
 - **Animazioni predefinite**: effetti di movimento già pronti da applicare, come entrare da sinistra, comparire con zoom, Ken Burns (zoom lento), pulsare, ruotare, oscillare, rimbalzare e comparire e scomparire.
 - **Ritaglio**: taglia i bordi del video da sinistra, dall'alto, da destra e dal basso. I controlli nascondono soltanto i bordi; le dimensioni del progetto restano le stesse. Perché il video abbia davvero le dimensioni ritagliate, fai clic su **Applica ritaglio al video**: il progetto assume le dimensioni dell'area ritagliata, in pixel del video originale (una registrazione 1920×1080 senza il 25% a sinistra diventa 1440×1080), l'area ritagliata riempie il fotogramma e l'esportazione esce con queste dimensioni. Testi e altre clip la seguono. La clip non può essere ruotata né avere keyframe di posizione o scala. Ctrl+Z annulla.
-- **Miscela**: modalità di miscelazione con altri livelli, come Moltiplica, Scherma, Sovrapponi, Luce soffusa, Aggiungi, Scurisci, Schiarisci e Differenza.
+- **Miscela**: modalità di miscelazione con altri livelli, come Moltiplica, Scherma, Sovrapponi, Luce soffusa, Aggiungi, Scurisci, Schiarisci e Differenza. Subito sotto, **Track Matte** usa un'altra traccia come fonte matte (maschera) della clip, per riempimenti di testo, rivelazioni di logo, transizioni luma ed effetti a livelli: scegli in **Seleziona traccia** la traccia che serve da maschera (video, immagine, testo o sottotitoli) e in **Comporre usando** la modalità, **Alpha Matte** (compare dove la traccia copre, in base alla trasparenza) o **Luma Matte** (compare dove la traccia è chiara; lo scuro scompare); **Inverti** mostra la clip dove la traccia non copre. Finché una clip usa la traccia come maschera, questa non compare da sola, e senza una clip della traccia sorgente in quell'istante la maschera è vuota.
 - **Dissolvenze**: **Dissolvenza in apertura** e **Dissolvenza in uscita**, da 0 a 10 secondi, perché la clip compaia e scompaia in modo graduale.
-- **Velocità**: velocità predefinite o un'altra velocità. Sotto 1×, l'opzione **Slow motion fluido** mescola i fotogrammi vicini per ridurre gli scatti. **Riproduci al contrario** mostra la clip dalla fine all'inizio, con anche l'audio collegato invertito (anche nel menu contestuale della clip; la clip riceve il simbolo ◀ sulla linea temporale). Non vale per i fermo immagine. Nei video lunghi, usa i proxy perché la riproduzione al contrario risulti fluida.
+- **Velocità**: velocità predefinite o un'altra velocità. Sotto 1×, l'opzione **Slow motion fluido** mescola i fotogrammi vicini per ridurre gli scatti. **Riproduci al contrario** mostra la clip dalla fine all'inizio, con anche l'audio collegato invertito (anche nel menu contestuale della clip; la clip riceve il simbolo ◀ sulla linea temporale). Non vale per i fermo immagine. Al contrario, il programma decodifica il tratto precedente a blocchi e usa fino a 192 MB di memoria per video; nei video lunghi, usa i proxy perché la riproduzione risulti più fluida.
   - **Slow motion per interpolazione (flusso ottico)**: sotto 1×, crea i fotogrammi intermedi seguendo il movimento, il che risulta più fluido della semplice miscelazione. Non richiede un modello, ma rende più lente la riproduzione e l'esportazione.
-  - **Curva**: curva di velocità (speed ramping). Scegli **Montaggio**, **Eroe**, **Proiettile**, **Salto**, **Accelera** o **Rallenta** perché la clip acceleri e rallenti al suo interno, senza cambiare la durata né il tratto di video utilizzato. **Costante (senza curva)** torna alla normalità. Con una curva, l'audio della clip resta muto. Anche rifilare o dividere la clip riporta alla velocità costante.
+  - **Curva**: curva di velocità (speed ramping). Scegli **Montaggio**, **Eroe**, **Proiettile**, **Salto**, **Accelera** o **Rallenta** perché la clip acceleri e rallenti al suo interno, senza cambiare la durata né il tratto di video utilizzato. **Costante (senza curva)** torna alla normalità. Per uno slow motion che accelera e rallenta in modo graduale (Time Warp), scegli **Lenta a metà**, **Accelera alla fine** o **Impulso**, oppure seleziona **Time Warp: leviga la curva** in qualsiasi curva; il grafico sottostante è un editor della curva: l'asse orizzontale è il tempo della clip e quello verticale la velocità (da 0,1× a 10×, con la linea tratteggiata a 1×). Trascina un punto per cambiarne l'istante e la velocità; fai doppio clic in un punto vuoto per creare un punto e fai doppio clic su un punto (oppure selezionalo e usa Delete) per rimuoverlo, restando sempre almeno due punti. Con la tastiera, Tab passa da un punto all'altro e le frecce spostano il punto selezionato (con Shift, a passi più grandi). Il testo sotto il grafico mostra il punto selezionato in numeri, e un intero trascinamento vale un solo Annulla. La durata della clip sulla linea temporale non cambia. Con una curva, l'audio della clip segue la velocità (diventa più acuto quando accelera e più grave quando rallenta; l'opzione di mantenere il tono non vale con una curva). Quando dividi o rifili la clip, ogni parte conserva il pezzo giusto della curva, senza cambiare ciò che compare in ogni istante; **Unisci i tagli** riunisce di nuovo parti della stessa curva.
   - **Sfocatura di movimento**: scia di movimento quando la posizione, la scala o la rotazione sono animate con keyframe. Al 100%, la scia copre l'intervallo di un fotogramma intero.
 - **Fermo immagine**, **Ripeti segmento**, **Riempi fotogramma**, **Ruota di 90°** e **Rifletti** in orizzontale e in verticale.
 - **Transizione in entrata**: applica una transizione tra questa clip e la clip che la precede nella stessa traccia. Per usarla, le due clip devono essere a contatto. Scegli la transizione e la **Durata della transizione**. Se non c'è una clip a contatto prima (un'immagine, uno sticker o un testo isolato), la transizione è di entrata: comincia all'inizio della clip e la rivela sopra le tracce sottostanti.
@@ -337,13 +358,14 @@ Questa scheda raccoglie le impostazioni di movimento e di tempo della clip:
   - **Scuoti**: tremolio della camera attorno al bersaglio.
   - **Sfondo sfocato**: sfoca tutto ciò che non è la persona.
 
-  Il tracciamento usa lo stesso modello di ritaglio della persona della scheda **IA** (installalo in **Modelli di IA**, se non lo hai ancora). Senza il modello o senza una persona nel fotogramma, la camera resta al centro e lo sfondo non viene sfocato. L'effetto compare anche nell'elenco degli effetti applicati della scheda **Effetti**.
+  Il tracciamento usa lo stesso modello di ritaglio della persona della scheda **IA locale** (installalo in **Modelli di IA**, se non lo hai ancora). Senza il modello o senza una persona nel fotogramma, la camera resta al centro e lo sfondo non viene sfocato. L'effetto compare anche nell'elenco degli effetti applicati della scheda **Effetti**.
 - **Ritocco**: ritocco del volto della persona, fotogramma per fotogramma. Fai clic su **Bellezza**, **Trucco** o **Sfoca volti** per aggiungere l'effetto alla clip; le regolazioni compaiono subito sotto.
   - **Sfoca volti**: trova il volto in ogni fotogramma e lo nasconde con **Sfocatura**, **Pixelizza** o **Barra nera**. Regola l'**Intensità** e la **Dimensione dell'area**. Funziona con un volto per fotogramma.
   - **Bellezza**: **Pelle · levigare** e **Pelle · schiarire**, **Linee di espressione** e **Borse sotto gli occhi** (attenuano queste zone), e regolazioni della forma: **Viso · assottiglia**, **Occhi · ingrandire**, **Naso · assottigliare**, **Bocca · dimensione** e **Sopracciglia · solleva** (i valori negativi fanno il contrario).
   - **Trucco**: scegli un **Look** già pronto (Naturale, Glamour, Notte o Rosato) oppure **Nessuno**, e regola ogni voce: **Ciglia**, **Ombretto**, **Eyeliner**, **Sopracciglia**, **Rossetto**, **Blush**, **Contorno**, **Luci**, **Colore degli occhi** e **Lentiggini**. Ombretto, sopracciglia, rossetto, blush e iride hanno un colore proprio. Una voce con valore superiore allo 0% usa il proprio valore e il proprio colore; con lo 0%, vale ciò che definisce il look.
+  - **Accessori sul viso**: scegli un accessorio nella galleria e regola **Scala**, **Sposta in orizzontale**, **Sposta in verticale**, **Ruota** e **Opacità**. Con **Segui l'inclinazione della testa** attivo, l'accessorio ruota insieme al viso. L'effetto è 2D (posizione, dimensione e rotazione sul piano) e usa il viso più grande del fotogramma; senza viso, non compare nulla.
 
-  Il ritocco usa il modello **Face Mesh V2**, che individua 478 punti del volto. Installalo in **Strumenti › Modelli di IA › Scarica modelli…** (circa 5 MB). Se il modello di ritaglio della persona è installato, aiuta a trovare la testa nel fotogramma. Senza il modello Face Mesh o senza un volto visibile, il fotogramma resta com'è. Il ritocco funziona meglio con il volto di fronte e che occupa una buona parte dell'immagine.
+  Il ritocco usa il modello **Face Mesh V2**, che individua 478 punti del volto. Installalo in **Strumenti › Modelli di IA locali › Scarica modelli…** (circa 5 MB). Se il modello di ritaglio della persona è installato, aiuta a trovare la testa nel fotogramma. Senza il modello Face Mesh o senza un volto visibile, il fotogramma resta com'è. Il ritocco funziona meglio con il volto di fronte e che occupa una buona parte dell'immagine.
 
 Le transizioni disponibili sono: Taglio netto, Dissolvenza incrociata, Dissolvenza in nero e in chiaro (fade), Zoom, Scorrimento (a sinistra, a destra, in alto e in basso), Spinta (a sinistra e a destra), Tendina (a sinistra, a destra, in alto e in basso), Cerchio, Rombo, Orologio e Veneziana.
 
@@ -361,9 +383,15 @@ Effetti visivi disponibili:
 - **Riquadra 360°**: trasforma un video a 360° (equirettangolare, con larghezza pari al doppio dell'altezza) in una vista comune. Regola la **Direzione**, l'**Inclinazione**, la **Rotazione** e il **Campo visivo** e scegli le **Proporzioni della vista** (16:9, 9:16, 1:1, 4:3 o 4:5). Crea keyframe su questi valori perché la camera virtuale si muova nel video.
 - **Correzione dell'obiettivo**: corregge la curvatura delle linee rette causata dagli obiettivi grandangolari e dalle action camera (valori negativi) o dai teleobiettivi (positivi). **Zoom per nascondere i bordi** ingrandisce l'immagine per eliminare gli angoli vuoti.
 - **Riduzione del rumore video**: attenua la grana delle riprese con poca luce. **Mantieni i dettagli** conserva più texture.
+- **Famiglie di effetti già pronti:** nelle gallerie della libreria, i nuovi effetti sono in otto famiglie: **Colore e immagine**, **Cinematografici**, **Illuminazione**, **Distorsione e glitch**, **Particelle e atmosfera**, **Movimento e camera**, **Composizione** e **Trasformazione visiva**. Ogni famiglia ha dei preset; quando ne applichi uno, le regolazioni compaiono nell'elenco **Effetti applicati** e possono essere modificate.
+- **Colore e immagine:** **Duotone** (due colori, uno nelle ombre e uno nelle luci), **Isola colore** (solo un colore resta a colori), **Tilt-shift** (una fascia nitida e il resto sfocato, come in una miniatura) e **Messa a fuoco morbida**.
+- **Effetti con stili** (ognuno ha un selettore di stile e delle regolazioni): **Cinema** (grana della pellicola, bruciatura della pellicola, anamorfico, bokeh, aberrazione cromatica), **Illuminazione** (raggi, scansione di luce, flash, impulso), **Segnale digitale** (rumore, interferenza, schermo a tubo, corruzione dei dati), **Ambiente** (polvere, nebbia, fumo, scintille, braci, glitter, foglie), **Camera** (sfocatura di movimento e di zoom, dolly zoom, camera a mano, scie, linee di velocità), **Composizione** (angoli arrotondati, riflesso nell'acqua, doppia cornice) e **Stile artistico** (cartone animato, schizzo, fumetto, contorno neon, silhouette, termocamera, ologramma, raggi X, acquerello, pittura a olio).
+- Gli effetti con sorteggio (grana, scintille, rumore e altri) hanno la regolazione **Seed (cambia il sorteggio)**: con lo stesso seed il risultato è identico nel monitor e nell'esportazione, e un altro seed cambia il sorteggio. Questi effetti si animano da soli secondo il tempo della clip.
 - **Visualizzatore audio**: barre (normali o speculari) o un'onda che danzano con il suono di un brano. Quando lo aggiungi, scegli il brano dalla libreria; deve essere sulla linea temporale. Regola il numero di barre, l'altezza, il colore e l'opacità. Usalo su una clip video o immagine (per esempio, uno sfondo).
 
 Nelle schede **Effetti** e **Colore**, l'opzione **Confronta prima/dopo sul monitor** mostra, a sinistra di una linea nel monitor, il video senza effetti e senza correzione del colore, così puoi confrontare. Trascina la maniglia della linea verso destra o verso sinistra per cambiare la divisione.
+
+**Animare una regolazione di un effetto:** accanto a ogni cursore di effetto visivo c'è un pulsante ◇ (keyframe). Posiziona il cursore sull'istante desiderato e fai clic su di esso: la regolazione diventa animata e il pulsante diventa ◆ dove c'è un keyframe. Da quel momento, muovere il cursore in un altro istante crea o aggiorna il keyframe in quel punto, e il programma cambia il valore gradualmente tra l'uno e l'altro (prima del primo e dopo l'ultimo keyframe vale il valore del keyframe più vicino). Con la regolazione animata compaiono anche i pulsanti ◀ e ▶ (vai al keyframe precedente o successivo) e ✕ (rimuovi tutta l'animazione della regolazione, mantenendo il valore dell'istante corrente). Fare clic su ◆ rimuove il keyframe dell'istante. I keyframe compaiono come rombi alla base della clip sulla linea temporale e seguono la clip quando la sposti. Quando dividi la clip, ogni parte conserva l'animazione giusta; quando rifili l'inizio, l'animazione segue il contenuto; cambiare la velocità non altera i tempi dei keyframe. Si possono animare solo i cursori degli effetti visivi (non i selettori di stile, i colori, le curve né gli effetti audio). Un file salvato con animazione degli effetti e aperto in una versione precedente del programma perde solo questa animazione.
 
 Le schede delle opzioni già applicate alla clip hanno il bordo evidenziato. Un doppio clic su una scheda applicata disapplica l'opzione: rimuove l'effetto oppure, in un preset di colore, le regolazioni che ha creato (purché tu non le abbia modificate).
 
@@ -382,7 +410,12 @@ Più in basso, in **Strumenti colore** (e nella sezione **Colore** della libreri
 - **LUT 3D (.cube)**: applica una tabella di colori nel formato .cube, molto usata per dare uno stile al video. Scegli l'intensità con il cursore.
 - **HSL**: regola tinta, saturazione e luminanza di ogni gamma di colore (rosso, arancione, giallo, verde, ciano, blu, viola e magenta) senza toccare le altre, per esempio solo il blu del cielo. Grigi, nero e bianco non cambiano.
 - **HDR**: aspetto HDR, che recupera ombre e luci e rafforza i dettagli. Ha intensità, ombre, luci, dettagli e vividezza.
-- **Abbina colore**: uniforma il colore e il contrasto di una clip a quelli di un'altra. Seleziona la clip e usa **Abbina colore alla clip precedente** nella scheda **IA**: il programma confronta tre fotogrammi di ciascuna clip e crea l'effetto, con guadagno e spostamento per canale. Regola l'**Intensità** per ottenere una via di mezzo.
+- **Visione notturna**: migliora i video girati di notte. In **Scura**, schiarisce le ombre e recupera i dettagli senza bruciare le luci; in **Illuminata**, riduce il rumore e controlla insegne e lampioni molto chiari. Ha tipo di scena, intensità, riduci rumore e proteggi luci.
+- **Correggi il colore automaticamente** e **Palette di colori**: nella scheda **IA locale**, nella sezione **Colore**, il pulsante **Correggi il colore automaticamente** analizza alcuni fotogrammi della clip e aggiunge un effetto **Regolazioni colore** con esposizione, contrasto, dominante di colore e saturazione già a posto (senza modello di IA, solo su questo computer); se il colore è già equilibrato, non viene modificato nulla. Sotto, le **Palette di colori** (Bianco e nero, Cinema, Caldo, Freddo e altre) applicano uno stile con un clic. I valori restano modificabili nella scheda **Colore**, e **Annulla** (Ctrl+Z) annulla tutto.
+- **Abbina colore**: uniforma il colore e il contrasto di una clip a quelli di un'altra. Seleziona la clip e usa **Abbina colore alla clip precedente** nella scheda **IA locale**: il programma confronta tre fotogrammi di ciascuna clip e crea l'effetto, con guadagno e spostamento per canale. Regola l'**Intensità** per ottenere una via di mezzo.
+
+
+![Scheda IA locale, sezione Colore: Correggi il colore automaticamente, palette di colori con un clic e Abbina colore alla clip precedente.](imagens/en/ia-local-cor.jpg)
 
 ### Maschere, tracciamento e stabilizzazione
 
@@ -391,10 +424,25 @@ Più in basso, in **Strumenti colore** (e nella sezione **Colore** della libreri
 Queste funzioni si trovano nella scheda **Composizione**. Funzionano per video, immagini, testi ed elementi grafici.
 
 - **Maschere**: crea una forma con **+ Rettangolo**, **+ Ellisse** o **+ Libera** (punti, con Ctrl+clic nel monitor). La maschera ritaglia ciò che appare della clip. Puoi sommare, sottrarre o fare l'intersezione di maschere, invertire la maschera e ammorbidire il contorno.
+- **Pennello intelligente**: in **+ Pennello intelligente**, passa il pennello su qualsiasi oggetto nel monitor (una persona, un cappello, un'auto) e l'IA ne disegna subito la maschera. Fai clic o trascina per includere; **Alt+clic** o il tasto destro esclude ciò che è rimasto fuori. **Invio** (oppure **Accetta**, nella barra sopra il monitor) crea la maschera, **Esc** annulla e **Backspace** annulla l'ultimo punto. La maschera creata è una normale maschera libera: regola i punti, la levigatura, l'inversione e la forma chiave come nelle altre. Il fotogramma usato è quello del cursore, e spostare il cursore annulla il pennello. Se il modello di selezione intelligente (SAM 2, circa 190 MB) non è ancora installato, la sezione stessa mostra il pulsante **Installa il modello di selezione intelligente**. Tutto gira su questo computer.
+- **Traccia l'oggetto nel video**: con una maschera libera selezionata, in **Traccia l'oggetto nel video** scegli la **Direzione** (dal cursore alla fine, all'inizio, oppure clip intera) e la **Modalità** (Veloce, Bilanciato o Preciso) e fai clic su **Traccia oggetto**. La maschera segue l'oggetto e riceve delle forme chiave. Per correggere, regola la forma in un fotogramma e traccia di nuovo da lì. Con la scheda video richiede circa 0,2 s per fotogramma elaborato; sul processore, circa 2 s. Il tracciamento mostra il tempo stimato prima di iniziare e si ferma da solo a uno stacco di scena (da lì in poi la maschera non viene modificata). Se l'oggetto scompare a uno stacco di scena, il tracciamento si ferma lì; **Continua nell'inquadratura successiva** porta il cursore al primo fotogramma dell'inquadratura seguente e attiva il pennello intelligente, già con un punto dove si trovava l'oggetto, perché tu segni di nuovo l'oggetto e tracci da lì. Il tempo stimato si adatta al tempo misurato nell'ultimo tracciamento, escluso il caricamento del modello.
+- **Usa l'oggetto**: con una maschera selezionata, i pulsanti **Colore solo sull'oggetto**, **Sfoca lo sfondo**, **Sfondo in bianco e nero** e **Isola l'oggetto** combinano la maschera (opzioni Inverti e Maschera colore) con un effetto in un'unica modifica, e la maschera tracciata continua a valere lungo il video. Gli effetti della clip valgono solo dentro (o solo fuori) la maschera. Altri tre pulsanti: **Correggi il colore dell'oggetto** analizza solo i pixel dell'oggetto (seguendo la maschera animata) e applica a esso la correzione del colore, con un clic; **Oggetto su un livello proprio** copia l'oggetto in una nuova traccia sopra la clip, per spostarlo, ruotarlo, ingrandirlo o applicargli effetti senza toccare lo sfondo; e **Rimuovi l'oggetto** riempie l'area della maschera, in tutti i fotogrammi della clip, con lo sfondo che probabilmente c'è dietro (modello MI-GAN, installato dal pulsante che compare lì stesso; gira sulla scheda video, circa 0,04 s per fotogramma (sul processore, circa 0,5 s), e il tempo stimato compare prima di iniziare; se il tracciamento della maschera finisce prima della fine della clip, il programma avvisa. Il modello LaMa, più lento e solo sul processore, resta accettato se è già installato). Il nuovo video sostituisce quello della clip, senza la maschera, e **Annulla** torna all'originale.
 - **Maschera colore (solo effetti)**: se attivata, la maschera non ritaglia la clip; limita la correzione del colore e gli effetti alla sua area (per esempio, schiarire solo il volto o sfocare solo una targa). Il bordo ammorbidito della maschera crea la transizione.
-- **Forma chiave**: con il pulsante **◇ Keyframe di forma**, la maschera cambia forma nel tempo.
+- **Forma chiave**: con il pulsante **◇ Forma chiave**, la maschera cambia forma nel tempo.
 - **Tracciamento del movimento**: segna un oggetto nel monitor, fai clic su **Traccia** e il programma segue quell'oggetto. Un'altra clip può quindi **Segui** il movimento, con l'opzione **Segui**. Usa **Rilascia** per disattivare.
+- **Ancora al viso**: con un testo, un'immagine, una forma o uno sticker selezionato (in una traccia sopra un video con una persona), scegli il video, il **punto del viso** (centro degli occhi, occhio sinistro o destro, naso, bocca, fronte, mento o guance; sinistro e destro sono come li vedi sullo schermo) e fai clic su **Ancora**. Il programma misura il viso una sola volta, sul tuo computer, e l'elemento inizia a seguire il punto. Regola lo **Scostamento X** e **Y**, la **Levigatura** e seleziona **Segui la scala del viso** e **Segui l'inclinazione della testa** se vuoi. La riga di stato mostra **Viso trovato** o **Nessun viso in questo fotogramma**: senza viso, l'elemento resta 0,5 s nell'ultima posizione e poi scompare, e ricompare quando il viso torna. Viene seguito solo il viso principale del fotogramma. **Ripeti analisi** misura di nuovo, **Rilascia** disattiva e **Cancella analisi** cancella anche la misura del video. Questo usa il modello dei punti del viso (lo stesso di **Video › Ritocco**); senza di esso, il pulsante **Installa il modello dei punti del viso** compare nella scheda stessa. Nulla viene inviato al cloud.
 - **Stabilizzazione**: **Analizza e stabilizza** misura il movimento della camera e compensa le vibrazioni. Regola la **Morbidezza** e l'**Ingrandimento** dell'immagine. Usa **Rimuovi stabilizzazione** per annullare.
+
+
+![Pennello intelligente nel monitor: il contorno dell'oggetto compare subito, con la barra Annulla punto, Accetta e Annulla fuori dal video.](imagens/en/mascaras-pincel.jpg)
+
+![Scheda Composizione: Usa l'oggetto (Colore solo sull'oggetto, Sfoca lo sfondo, Sfondo in bianco e nero, Isola l'oggetto) e Traccia l'oggetto nel video, con direzione, modalità e tempo stimato.](imagens/en/mascaras-acompanhar.jpg)
+
+![Scheda Composizione, sezione Maschere: **+ Pennello intelligente**, **+ Rettangolo**, **+ Ellisse** e **+ Libera**, la maschera nell'elenco e i pulsanti per modificare, creare una forma chiave e rimuovere.](imagens/en/mascaras-formas.jpg)
+
+![Scheda Composizione: combinazione, segui, inverti, maschera colore (solo effetti), contorno morbido, ammorbidisci bordo, contrai/espandi e opacità.](imagens/en/mascaras-ajustes.jpg)
+
+![Scheda Composizione: Tracciamento del movimento, Segui il movimento e Stabilizzazione.](imagens/en/rastreamento.jpg)
 
 ### Elementi grafici e forme
 
@@ -403,6 +451,8 @@ Queste funzioni si trovano nella scheda **Composizione**. Funzionano per video, 
 Nella sezione **Elementi grafici** della libreria, fai doppio clic su una forma per inserirla sul cursore. Le forme disponibili sono: Rettangolo, Rettangolo arrotondato, Cerchio, Linea, Freccia, Stella, Esagono, Fumetto e Cuore. Puoi regolare il riempimento e il colore del contorno nella scheda **Composizione**.
 
 È anche possibile importare una grafica vettoriale con il pulsante **Importa SVG…**.
+
+In **Stickers** ci sono 14 disegni propri del programma (stella, cuore, fiamma, fulmine, piccola corona, occhiali a cuore, labbra, fumetti di parola e di pensiero, freccia, punto esclamativo, scintillio, nuvola e lacrima). Fai clic su uno sticker per inserirlo sul cursore per 4 secondi (entra anche nella libreria, nella categoria Stickers) e usa **Ancora al viso o al tracciamento…** per aprire la scheda **Composizione** con esso selezionato e fissarlo a un punto del viso o a un tracciamento.
 
 In **Sticker** compaiono gli sticker dei pacchetti installati. Il programma include già il pacchetto **Base**, con 96 sticker: di uso comune (frecce, cerchio di evidenziazione, giusto e sbagliato, fumetti, cuore, stella, emoji, pulsanti Iscriviti e Mi piace, bollini come Novità e Offerta, tra gli altri), forme geometriche (cerchio, quadrato, rettangolo, triangolo, rombo, pentagono ed esagono), segnaposto di mappa con la sommità quadrata, rotonda, esagonale, a rombo, a stella, a cuore o a triangolo, e segnaposto di punti di interesse della città (aeroporto, stazioni di autobus, treno e metropolitana, ospedale, polizia, vigili del fuoco, scuola, museo, parco, ristorante, hotel, tra gli altri). Non può essere rimosso, ma può essere esportato. Fai clic su uno di essi per inserirlo sul cursore per 3 secondi, con il 40% della dimensione (regolabile nella scheda Video), in una traccia immagine libera (o in una nuova traccia chiamata Sticker). L'immagine entra anche nella libreria, nella categoria Sticker.
 
@@ -437,8 +487,8 @@ Per riutilizzare un testo già pronto (stile, animazioni e durata), selezionalo 
 
 I sottotitoli sono testi con un orario, organizzati nella traccia dei sottotitoli. Per lavorare con essi:
 
-- **Strumenti › Importa sottotitoli (SRT/VTT)…**: porta un file di sottotitoli già pronto.
-- **Strumenti › Esporta sottotitoli (SRT/VTT)…**: salva i sottotitoli del progetto come file SRT o VTT.
+- **Strumenti › Importa sottotitoli (SRT/VTT)…**: porta un file di sottotitoli già pronto (SRT, VTT o ASS/SSA). I sottotitoli importati e quelli generati dall'IA entrano in una traccia di sottotitoli propria, che puoi gestire, stilizzare, allineare ed esportare a parte.
+- **Strumenti › Esporta sottotitoli (SRT/VTT)…**: salva i sottotitoli del progetto come file SRT, VTT o ASS; nell'esportazione del video, il file di sottotitoli accanto può essere anche SubStation Alpha (.ass).
 - **Strumenti › Editor di sottotitoli**: apre una finestra per vedere e modificare tutti i sottotitoli. Puoi aggiungere, rimuovere e modificare il testo e gli orari, andare a un sottotitolo specifico e spostarli tutti insieme, in secondi.
 - **Genera sottotitoli**: crea i sottotitoli automaticamente a partire dal parlato. Vedi la sezione Intelligenza artificiale.
 
@@ -490,11 +540,11 @@ Gli effetti vengono applicati nell'ordine in cui compaiono nell'elenco **Effetti
 
 ## Intelligenza artificiale
 
-![Sezione IA della libreria e scheda Intelligenza artificiale delle proprietà.](imagens/en/ia.jpg)
+![Scheda IA locale delle proprietà, con Sfondo e persone, Scene e Colore.](imagens/en/ia.jpg)
 
 Le funzioni di intelligenza artificiale descritte in questa sezione funzionano solo sul tuo computer. Nessun video, audio, immagine o testo viene inviato a internet. L'IA nel cloud è una funzione a sé, facoltativa e disattivata di default: vedi **Centrale IA (IA nel cloud)**, più avanti in questa sezione.
 
-Le funzioni si trovano nella scheda **IA** delle proprietà, quando selezioni una clip sulla linea temporale. La sezione **IA** della libreria riassume le funzioni e ha il pulsante **Gestisci modelli di IA…**, che apre il gestore dei modelli.
+Le funzioni si trovano nella scheda **IA locale** delle proprietà, quando selezioni una clip sulla linea temporale. I modelli locali si gestiscono in **Strumenti › Modelli di IA locali**. La scheda **IA remota** (pannello Proprietà, a destra) è quella dell'IA remota: scegli un modello tra i provider abilitati (quelli che hanno già una chiave), usa la clip selezionata sulla linea temporale (l'intero file) e i file multimediali della scheda Libreria come input, e invia. L'invio richiede il tuo consenso e compare anche nel Centro delle IA remote e nel cloud (Attività, Cronologia dei consumi, Libreria). Il risultato si rivede dentro il monitor dell'editor, con **Rivedi nel monitor**, e **Inserisci nella linea temporale** lo porta nel progetto.
 
 ### Modelli necessari
 
@@ -513,7 +563,12 @@ Ogni funzione usa un modello di IA. Il modello di **Rimuovi sfondo** è già inc
 | Rimuovi segmenti senza parlato | Silero VAD 5 | Sì, circa 2,3 MB | Solo CPU |
 | Rileva scene | TransNetV2 | Sì, circa 31 MB | CPU o GPU |
 | Migliora immagine | Swin2SR leggero 2× | Sì, circa 8 MB | CPU o GPU |
+| Ingrandisci video 4× (veloce) | Real-ESRGAN generale | Sì, circa 2 MB | CPU o GPU |
+| Ingrandisci video 4× (completo) | Real-ESRGAN RRDBNet | Sì, circa 64 MB | CPU o GPU (scheda dedicata) |
+| Ingrandisci video 4× (anime) | APISR | Sì, circa 6 MB | CPU o GPU |
 | Ritocca (bellezza e trucco) e sfoca i volti | Face Mesh V2 | Sì, circa 5 MB | Solo CPU |
+| Pennello intelligente e traccia oggetto | SAM 2.1 Tiny | Sì, circa 181 MB | CPU o GPU |
+| Rimuovi oggetto | MI-GAN (LaMa) | Sì, circa 27 MB (LaMa: 198 MB) | CPU o GPU |
 | Assistente virtuale (risposte in linguaggio naturale) | Phi-4-mini-instruct | Sì, circa 3,2 GB | CPU o GPU |
 
 Il rilevamento delle scene funziona anche senza il modello TransNetV2, confrontando le immagini del video. In questo caso la precisione è minore.
@@ -526,7 +581,7 @@ Il riconoscimento del parlato (sottotitoli) usa Silero VAD per trovare le parti 
 
 ![Scheda Intelligenza artificiale, con Rimuovi sfondo in alto.](imagens/en/remover-fundo.jpg)
 
-Separa la persona dallo sfondo e rende lo sfondo trasparente, oppure lo sostituisce con qualcos'altro. Usalo nella scheda **IA**, con **Rimuovi sfondo con IA**. L'immagine sopra il pulsante mostra il risultato: la persona ritagliata, sulla scacchiera che indica la trasparenza.
+Separa la persona dallo sfondo e rende lo sfondo trasparente, oppure lo sostituisce con qualcos'altro. Usalo nella scheda **IA locale**, con **Rimuovi sfondo con IA**. L'immagine sopra il pulsante mostra il risultato: la persona ritagliata, sulla scacchiera che indica la trasparenza.
 
 - **Nuovo sfondo**: scegli **Trasparente**, **Colore pieno**, **Sfocatura** oppure **Immagine o video della libreria**. In quest'ultimo caso, scegli il file in **Media di sfondo**.
 - **Mantieni**: lascia la persona (primo piano) oppure lo sfondo, per rimuovere la persona.
@@ -540,9 +595,11 @@ Usa **Traccia persona con IA** per creare un tracciamento della persona. Poi, ne
 
 ### Genera sottotitoli
 
+![Scheda IA locale, sezione Sottotitoli automatici: la lingua del parlato e il pulsante Genera sottotitoli.](imagens/en/ia-local-legendas.jpg)
+
 Crea automaticamente i sottotitoli a partire dal parlato della clip.
 
-1. Seleziona la clip e vai alla scheda **IA**.
+1. Seleziona la clip e vai alla scheda **IA locale**.
 2. In **Lingua del parlato**, scegli portoghese, inglese, spagnolo, francese, tedesco o la lingua automatica. L'elenco ha già selezionata la lingua dell'interfaccia.
 3. Fai clic su **Genera sottotitoli con IA**.
 4. I sottotitoli compaiono nella traccia dei sottotitoli. Rivedili nell'**Editor di sottotitoli**.
@@ -551,10 +608,19 @@ Il riconoscimento viene eseguito sul processore e richiede circa 4 minuti per un
 
 ### Isola voce e riduci rumore
 
+![Scheda IA locale, sezione Voce: disattivare l'audio originale, isolare la voce e ridurre il rumore, con l'intensità.](imagens/en/ia-local-isolar-voz.jpg)
+
 - **Isola voce con IA**: separa la voce dall'ambiente. Il programma crea due nuove tracce, una con la voce e una con l'ambiente.
 - **Riduci rumore con IA**: attenua il rumore di fondo, con l'**Intensità della riduzione del rumore** scelta. Utile per registrazioni con fruscio o ronzio.
+- **Migliora la voce**: aggiunge alla pila della clip audio riduzione del rumore, equalizzatore (taglio dei bassi e presenza) e compressore, già calibrati. I controlli **Chiarezza** e **Ricchezza** (da 0 a 100) regolano gli effetti subito, durante la riproduzione. Nessun file audio viene riscritto, e gli effetti restano modificabili nella scheda **Effetti**; **Rimuovi miglioramento** li toglie tutti insieme.
+- **Scenari pronti**: **Vlog all'aperto** (più riduzione del rumore e taglio dei bassi, per vento e traffico), **Intervista di gruppo** (voci più uniformi, senza riverbero), **Voce fuori campo in ambiente interno** (voce piena e calda, con riverbero breve) e **Voce con musica di sottofondo**. Ogni scenario sceglie solo i valori di **Chiarezza**, **Ricchezza** e **Abbellimento**; poi li regoli a piacere. In **Voce con musica di sottofondo**, il programma cerca anche il parlato nella clip di voce (modello di rilevamento del parlato) e abbassa la musica che suona insieme, in un'altra traccia audio, nei tratti con parlato, come in **Attenua sotto il parlato**. Senza musica o senza il modello, viene regolata solo la voce e il programma avvisa.
+- **Calibrazione e IA negli scenari**: con **Calibra in base all'audio della clip** attivo, il programma misura il suono originale (rumore di fondo, rombo dei bassi come vento e traffico, tono della voce, variazione di volume e riverbero della stanza) e regola **Chiarezza**, **Ricchezza** e **Abbellimento** su queste misure, invece di usare valori fissi; senza parlato chiaro, usa i valori dello scenario. Con **Riduci prima il rumore con l'IA**, l'audio passa una volta dalla riduzione del rumore con IA (GTCRN), in una nuova traccia (l'originale viene silenziato se la casella Disattiva l'audio originale è selezionata), e gli effetti in tempo reale vanno sul nuovo audio, senza la normale riduzione del rumore. In **Voce con musica di sottofondo**, se la musica è mescolata nella stessa traccia, il programma separa voce e ambiente con lo stesso modello, tratta la voce e abbassa l'ambiente nei tratti con parlato. Questo richiede il modello di miglioramento della voce; **Annulla** (Ctrl+Z) torna indietro di ogni passaggio.
+- **Abbellisci la voce**: dà calore, brillantezza e un riverbero breve alla voce, anch'esso in tempo reale, con il controllo **Abbellimento** (da 0 a 100) e il pulsante **Rimuovi abbellimento**. La riduzione del rumore con IA (GTCRN) resta un passaggio che elabora il tratto e si applica una sola volta; il miglioramento e l'abbellimento sono effetti in tempo reale.
 
 Queste operazioni vengono eseguite sull'audio della clip, così come suona sulla linea temporale. La casella **Disattiva l'audio originale** evita di sentire il vecchio suono insieme al nuovo.
+
+
+![Scheda IA locale: Voce, Migliora la voce (scenari pronti, chiarezza e ricchezza) e Abbellisci la voce.](imagens/en/ia-local-voz.jpg)
 
 ### Rimuovi segmenti senza parlato
 
@@ -564,33 +630,43 @@ Trova i segmenti senza parlato e li rimuove dalla clip. Usa **Pausa minima** per
 
 Cerca i cambi di scena del video e crea un marcatore su ciascuno.
 
-1. Seleziona la clip e vai alla scheda **IA**.
+1. Seleziona la clip e vai alla scheda **IA locale**.
 2. Regola la **Sensibilità** delle scene. Più è alta, più scene vengono trovate.
 3. Seleziona **Dividi la clip a ogni scena**, se vuoi che la clip venga tagliata a ogni scena.
 4. Fai clic su **Rileva scene**.
 
 ### Migliora immagine
 
-Ingrandisce una foto 2× ricostruendo i dettagli. Seleziona l'immagine, vai alla scheda **IA** e fai clic su **Migliora immagine con IA**. La clip passa a usare la nuova immagine. Per tornare all'originale, usa **Annulla**.
+Ingrandisce una foto 2× ricostruendo i dettagli. Seleziona l'immagine, vai alla scheda **IA locale** e fai clic su **Migliora immagine con IA**. Se il modello non è ancora installato, il pulsante **Installa il modello di miglioramento** compare nella scheda stessa. La clip passa a usare la nuova immagine. Per tornare all'originale, usa **Annulla**. Senza il modello Swin2SR, la funzione usa uno dei modelli di ingrandimento video già installati (Real-ESRGAN o APISR): le foto fino a 2 megapixel escono 4× più grandi e quelle più grandi escono 2×.
+
+Ingrandisce 4× il tratto della clip video ricostruendo i dettagli, e genera un nuovo video (con l'audio originale) che la clip passa a usare; per tornare all'originale, usa **Annulla**. Seleziona la clip, vai alla scheda **IA locale**, sezione **Ingrandisci video (4×)**, scegli il modello e fai clic su **Ingrandisci video**. L'applicazione valuta il tuo computer (scheda video, memoria) e indica il modello più adatto, con una stima del tempo: **Real-ESRGAN veloce** va bene per i video comuni e per i computer senza scheda dedicata; **Real-ESRGAN completo** dà la migliore fedeltà nei video reali, ma richiede una scheda video dedicata; **APISR** è per anime e cartoni animati. L'opzione **Limita a 4K** riduce il risultato a 3840 × 2160 quando 4× andrebbe oltre. Il lavoro viene eseguito su questo computer, fotogramma per fotogramma, e può essere annullato.
+
+
+![Scheda IA locale: Ingrandisci video (4×), con la raccomandazione del modello per il computer, il tempo stimato e il pulsante per installare il modello.](imagens/en/ia-local-ampliar.jpg)
+
+### Annullare un'elaborazione
+
+Mentre una funzione di IA è in esecuzione, compare una barra di progresso. Fai clic su **Annulla elaborazione IA** per interrompere.
 
 ### Assistente virtuale
 
-Risponde ai dubbi sul programma e sul montaggio video in base a questo manuale, nella lingua del programma e senza internet. Aprilo da **Aiuto › Assistente virtuale** (Shift+F1): il pannello compare a destra dell'editor. Digita la domanda e premi Invio (Shift+Invio va a capo); senza conversazione, il pannello suggerisce alcune domande.
+Risponde ai dubbi sul programma e sul montaggio video in base a questo manuale, nella lingua del programma e senza internet. Aprilo da **Aiuto › Assistente virtuale** (Shift+F1): il pannello compare a destra dell'editor. Digita la domanda e premi Invio (Shift+Invio va a capo); senza conversazione, il pannello suggerisce alcune domande. L'assistente si apre anche dentro il Centro delle IA, con il pulsante **Assistente virtuale**.
 
 ![Assistente virtuale che risponde a una domanda, con la sezione del manuale indicata.](imagens/en/assistente.jpg)
 
+- Oltre al manuale, l'assistente conosce le **IA dell'editor**: i provider, i modelli, che cosa fa ciascuno, i prezzi e i parametri della **Centrale IA**, e le **IA locali** (che cosa abilita ogni modello, dimensione, licenza e uso). Chiedi, per esempio, "quale modello genera video a partire da un testo e quanto costa presso ogni provider?", "quale IA locale riduce il rumore della voce?" oppure "IA locale o IA nel cloud: quale scegliere?". I valori provengono dal catalogo in uso, con la data di verifica; l'assistente non inventa prezzi che il catalogo non riporta.
 - Con il modello linguistico **Phi-4-mini** installato, l'assistente scrive una risposta breve usando solo i brani del manuale che ha trovato e mostra la **Fonte nel manuale**: fai clic su di essa per aprire il manuale in quella sezione. Il pulsante di stop interrompe la risposta.
 - Senza il modello, l'assistente mostra le sezioni del manuale che trattano l'argomento, con un estratto di ciascuna e il pulsante **Apri nel manuale**. L'avviso in cima al pannello installa il modello (circa 3,2 GB, scaricati una sola volta dalle fonti ufficiali) senza uscire dall'editor; **Non ora** nasconde l'avviso.
 - Il modello usa la scheda video quando il **Dispositivo IA** è **GPU (DirectML)** (in **Impostazioni › Prestazioni**) oppure il processore. La prima domanda richiede qualche secondo in più, perché il modello viene caricato; alla chiusura del pannello, esce dalla memoria.
 - **Nuova conversazione** cancella la conversazione. Le risposte possono contenere errori: verifica nella sezione indicata.
 
-### Centrale IA (IA nel cloud)
+## Centrale IA (IA nel cloud)
 
-La **Centrale IA** riunisce, in un unico posto, l'IA che gira sul tuo computer e l'IA nel cloud. Aprila da **Strumenti › Centrale IA**. L'IA nel cloud è **facoltativa e disattivata per impostazione predefinita**: finché non la attivi, nulla lascia il tuo computer, e l'editor e tutte le funzioni di IA descritte sopra funzionano normalmente, anche senza internet.
+Il **Centro delle IA remote e nel cloud** riunisce, in un unico posto, l'IA che gira sul tuo computer e l'IA nel cloud. Aprilo da **Strumenti › Centro delle IA remote e nel cloud**. L'IA nel cloud è **facoltativa e disattivata per impostazione predefinita**: finché non la attivi, nulla lascia il tuo computer, e l'editor e tutte le funzioni di IA descritte sopra funzionano normalmente, anche senza internet. Il pulsante **Assistente virtuale**, nell'angolo destro della fascia di schede del Centro, apre l'assistente in un pannello a destra, sopra il contenuto; risponde in base al manuale e al catalogo delle IA.
 
 ![Panoramica del Centro delle IA remote e nel cloud, con il provider, la spesa del mese e le azioni rapide.](imagens/en/central-visao-geral.jpg)
 
-Il Centro ha nove sezioni, in schede in alto: **Panoramica**, **Libreria**, **Provider**, **Catalogo dei modelli**, **Confronto**, **Simulatore di costi**, **Cronologia dei consumi**, **Attività** e **Impostazioni IA**. Il pulsante **Torna all'editor** riporta alla finestra di montaggio. I prossimi paragrafi spiegano ogni parte; per la procedura passo passo di un esempio completo, vedi **Esempio: video e immagine con IA remota**.
+Il Centro ha nove sezioni, in schede in alto: **Panoramica**, **Libreria**, **Provider**, **Catalogo dei modelli**, **Confronto**, **Simulatore di costi**, **Cronologia dei consumi**, **Attività** e **Impostazioni IA**. Il pulsante **Torna all'editor** riporta alla finestra di montaggio. Le prossime sottosezioni spiegano ogni parte; per la procedura passo passo di un esempio completo, vedi **Esempio: video e immagine con IA remota**.
 
 - **Che cos'è il cloud.** Provider come OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, Magnific, HeyGen, Kie.ai ed ElevenLabs offrono modelli che generano immagini, video e voci oppure scrivono testi. Per usarli ti serve un account API **del provider stesso**, con fatturazione separata: gli abbonamenti alle app di consumo (come ChatGPT Plus o Claude Pro) non danno accesso alle API.
 - **Panoramica.** Mostra se il cloud è attivo o disattivato (**Attiva o disattiva il cloud**), quanti provider sono collegati e quanti accessi sono pronti, la spesa del mese rispetto al limite e le **Azioni rapide**: **Crea video**, **Crea immagine**, **Crea copione** e **Narrazione (TTS)**. Il riquadro informativo in alto si chiude con la **✕** e non ricompare. Finché non è stata inserita nessuna chiave API, le azioni rapide, il **Confronto** e il **Simulatore di costi** restano disattivati (il suggerimento "Nessun provider abilitato" lo spiega).
@@ -602,9 +678,11 @@ Il Centro ha nove sezioni, in schede in alto: **Panoramica**, **Libreria**, **Pr
 
 In **Provider**, scegli il provider, incolla la chiave API in **Incolla la chiave API** e fai clic su **Salva chiave**: il programma verifica la chiave presso il provider e attiva il cloud e quel provider (puoi disattivarli quando vuoi). La chiave viene conservata nell'archivio credenziali del sistema (Credential Manager su Windows, Secret Service su Linux), mai in un file di configurazione o di progetto. Se il sistema non ha un archivio credenziali, l'IA nel cloud non è disponibile; il resto del programma non cambia. **Rimuovi chiave** cancella la chiave dall'archivio. Ogni provider mostra il testo **Pronto per l'uso** con il saldo reale dell'account quando il provider lo comunica (in dollari, crediti o caratteri, a seconda del provider) oppure l'importo che rientra ancora nei tuoi limiti di costo.
 
+Sono stati aggiunti tre provider: **Alibaba** (Model Studio, con i modelli Wan 3.0, Wan 2.7 e Wan 2.6), **BytePlus** (ModelArk, con Seedance 2.5, 2.0 e 1.0) e **Vidu** (Vidu Q3 Pro, Q3 Turbo e Q3 Pro Fast). **Alibaba** separa le risorse per regione, e la chiave API, il modello abilitato e l'indirizzo devono essere della stessa regione. Per questo la scheda di Alibaba, in **Provider**, ha il gestore delle regioni: scegli la **Regione** (Singapore, Pechino, Virginia, Tokyo, Francoforte o Hong Kong), indica il **Workspace ID** e la **Chiave API** e fai clic su **Salva e convalida**. Il programma monta da solo l'indirizzo giusto della regione (non digiti nessun indirizzo), mostra i modelli disponibili in essa, convalida la connessione e conserva la chiave solo nell'archivio del sistema, una per regione. È possibile configurare più di una regione; quando invii una richiesta, scegli a quale va. I pulsanti **?** accanto a **Regione**, **Workspace ID** e **Chiave API** spiegano ogni identificativo e dove trovarlo nella console del provider. I prezzi di Vidu e BytePlus sono stime convertite dalle tabelle ufficiali e compaiono come in attesa di convalida finché non vengono verificati con una chiave reale. Suggerimento su Alibaba: il **Workspace ID** è la prima parte dell'**API Host** che la console mostra in Workspace Management (nell'indirizzo `meu-workspace.ap-southeast-1.maas.aliyuncs.com`, è `meu-workspace`); se preferisci, incolla nel campo l'intero API Host. Non usare l'**AccessKey ID** (inizia con `LTAI`), che è un'altra credenziale. **BytePlus** ora genera anche **immagini** (Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite, 4.5 e 4.0) e **audio** (Seed-Audio 1.5: da testo ad audio, audio o immagine di riferimento e separazione delle tracce; nella separazione, tutte le tracce entrano nella libreria del progetto). **Vidu** ha iniziato a offrire video Q4 Preview, Q3, Q2, Q1 e 2.0 (anche con immagini di riferimento), **immagini** (Q2 e Q1) e **audio** (Audio 1.0, da testo ad audio ed effetti sonori con tempi). Quando **Annulli** un'attività che il provider non riesce ad annullare, l'applicazione continua a seguirla e scarica il risultato al termine (l'attività può essere addebitata); un secondo clic su **Annulla** smette di attendere. **Come usare Vidu:** l'API di Vidu è un prodotto a parte, addebitato in **crediti** acquistati in pacchetti sul sito della piattaforma (platform.vidu.com); un abbonamento al sito o all'app comune di Vidu non dà crediti API. Crea l'account, genera la **chiave API** nella console, acquista crediti e incolla la chiave nella scheda di Vidu, in **Provider**. Ogni generazione consuma crediti dell'account, e l'applicazione mostra la stima prima dell'invio. I prezzi dell'applicazione sono stime in attesa di convalida (1 credito equivale a 0,005 USD nella tabella ufficiale; i pacchetti possono costare meno per credito). Senza crediti nell'account, la generazione non viene eseguita.
+
 ![Catalogo dei modelli, con i filtri, l'elenco dei modelli e il modulo del modello scelto.](imagens/en/central-catalogo.jpg)
 
-Il **Catalogo dei modelli** mostra ogni modello una sola volta, con i provider che lo offrono, i prezzi di ciascuno e le capacità di ogni accesso. Usa i **Filtri** (**Provider**, **Tipo di contenuto** e **Cosa fa il modello**), la ricerca **Cerca modello, funzione o descrizione…**, il filtro **Mostra** (tutti, abilitati o non abilitati) e **Ordina per**; **Cancella filtri** riporta tutto all'inizio. Ogni modello indica se è **Abilitato** o **Non abilitato**. Un accesso non ancora convalidato con una chiave reale appare come in attesa di convalida; può essere usato appena il provider ha una chiave, ma l'invio può non riuscire, e il programma te lo segnala prima che tu dia il consenso. Quando scegli un modello, il modulo accanto mostra i suoi campi (prompt, proporzioni, durata, file di riferimento…), con il pulsante **?** che spiega ogni campo e i limiti che il programma controlla prima dell'invio.
+Il **Catalogo dei modelli** mostra ogni modello una sola volta, con i provider che lo offrono, i prezzi di ciascuno e le capacità di ogni accesso. Usa i **Filtri** (**Provider**, **Tipo di contenuto** e **Cosa fa il modello**), la ricerca **Cerca modello, funzione o descrizione…**, il filtro **Mostra** (tutti, abilitati o non abilitati) e **Ordina per**; **Cancella filtri** riporta tutto all'inizio. Ogni modello indica se è **Abilitato** o **Non abilitato**. Un accesso non ancora convalidato con una chiave reale appare come in attesa di convalida; può essere usato appena il provider ha una chiave, ma l'invio può non riuscire, e il programma te lo segnala prima che tu dia il consenso. Quando scegli un modello, il modulo accanto mostra i suoi campi (prompt, proporzioni, durata, file di riferimento…), con il pulsante **?** che spiega ogni campo e i limiti che il programma controlla prima dell'invio. Per togliere un modello dagli elenchi di utilizzo (**IA remota** nell'editor e **Anima questa immagine**) senza eliminarlo dal catalogo, apri il modello e fai clic su **Nascondi questo modello dagli elenchi**. Per rivederlo, scegli **Nascosti** nel filtro **Mostra** e fai clic su **Mostra questo modello negli elenchi**.
 
 ![Confronto dei prezzi, con il prezzo minore tra i provider di uno stesso modello.](imagens/en/central-comparador.jpg)
 
@@ -629,8 +707,8 @@ La generazione di video e di immagini richiede di solito qualche minuto. In **At
 
 ![Attività nel cloud, con un video e un'immagine completati, un'attività in esecuzione e una con errore.](imagens/en/central-tarefas.jpg)
 
-- **Risultato.** Ogni attività completata mostra, sotto il costo, il tipo e il nome del file generato. **Inserisci nella linea delle attività** scarica il file, controlla il tipo e la dimensione e lo mette nel **Visualizzatore di test**, accanto all'elenco: un monitor e una linea delle attività (la stessa timeline dell'editor) di un progetto temporaneo, solo di quella pagina, che non tocca il progetto aperto e sparisce quando esci. Usalo per vedere e ascoltare ciò che l'IA ha generato prima di decidere. **Inserisci nella timeline** importa il file nella libreria del progetto, nella categoria **IA (cloud)** (il progetto conserva da dove proviene, ma non il testo della richiesta), e lo mette sul cursore, in una traccia libera e sbloccata (o in una traccia nuova); **Annulla** lo annulla. **Annulla** ed **Elimina** stanno affiancati, con la stessa dimensione.
-- **Libreria.** Quando un'attività si completa, l'applicazione scarica da sola il risultato, una sola volta, nella cartella **Library**, dentro la cartella dei progetti configurata (il nome della cartella è sempre questo, in qualsiasi lingua), in una sottocartella per provider, che l'applicazione crea se non esistono. Il file si chiama "data ora modello tipo nome ricevuto dal provider", con la data senza barre né due punti. La Libreria è condivisa da tutti i progetti. La sezione **Libreria** (subito dopo Panoramica) elenca i risultati con una miniatura a sinistra, filtri di date, provider e **Tipo** (ogni opzione indica quanti risultati esistono), e ogni riga ha **Elimina** (cancella il file dal computer), **Inserisci nella linea della libreria** (mostra nel visualizzatore della Libreria, che ha una propria linea, separata dalla sezione Attività, senza toccare il progetto) e **Inserisci nella timeline** (importa nel progetto aperto e mette alla fine della sequenza).
+- **Risultato.** Ogni attività completata mostra, sotto il costo, il tipo e il nome del file generato. **Inserisci nella linea delle attività** scarica il file, controlla il tipo e la dimensione e lo mette nel **Visualizzatore di test**, accanto all'elenco: un monitor e una linea delle attività (la stessa linea temporale dell'editor) di un progetto temporaneo, solo di quella pagina, che non tocca il progetto aperto e sparisce quando esci. Usalo per vedere e ascoltare ciò che l'IA ha generato prima di decidere. **Inserisci nella linea temporale** importa il file nella libreria del progetto, nella categoria **IA (cloud)** (il progetto conserva da dove proviene, ma non il testo della richiesta), e lo mette sul cursore, in una traccia libera e sbloccata (o in una traccia nuova); **Annulla** lo annulla. **Annulla** ed **Elimina** stanno affiancati, con la stessa dimensione.
+- **Libreria.** Quando un'attività si completa, l'applicazione scarica da sola il risultato, una sola volta, nella cartella **Library**, dentro la cartella dei progetti configurata (il nome della cartella è sempre questo, in qualsiasi lingua), in una sottocartella per provider, che l'applicazione crea se non esistono. Il file si chiama "data ora modello tipo nome ricevuto dal provider", con la data senza barre né due punti. La Libreria è condivisa da tutti i progetti. La sezione **Libreria** (subito dopo Panoramica) elenca i risultati con una miniatura a sinistra, filtri di date, provider e **Tipo** (ogni opzione indica quanti risultati esistono), e ogni riga ha **Elimina** (cancella il file dal computer), **Inserisci nella linea della libreria** (mostra nel visualizzatore della Libreria, che ha una propria linea, separata dalla sezione Attività, senza toccare il progetto) e **Inserisci nella linea temporale** (importa nel progetto aperto e mette alla fine della sequenza).
 
 ![Libreria dei risultati delle IA, con le miniature, i filtri e i pulsanti di ogni risultato.](imagens/en/central-biblioteca.jpg)
 
@@ -640,9 +718,16 @@ La **Cronologia dei consumi** elenca ogni operazione con la data e l'ora, il mod
 
 ### IA remota nell'editor
 
-La sezione **IA** della libreria dell'editor (pannello sinistro) invia richieste alle IA remote senza uscire dal montaggio. Scegli un modello tra quelli dei provider abilitati, usa come input la clip selezionata nella timeline (il file intero) o i file multimediali della scheda Libreria, scrivi la richiesta e invia. L'invio chiede il tuo consenso e compare anche nel Centro (Attività, Cronologia dei consumi e Libreria). Quando l'attività termina, il risultato viene scaricato, entra da solo nella libreria del progetto e viene messo nella timeline, e l'editor lo segnala; **Rivedi nel monitor** mostra il risultato nel monitor, e **Inserisci nella timeline** lo porta nel progetto. **Annulla** annulla l'inserimento.
+La scheda **IA remota** del pannello Proprietà (a destra) invia richieste alle IA remote senza uscire dal montaggio. Scegli un modello tra quelli dei provider abilitati, usa come input la clip selezionata nella linea temporale (il file intero) o i file multimediali della scheda Libreria, scrivi la richiesta e invia. L'invio chiede il tuo consenso e compare anche nel Centro (Attività, Cronologia dei consumi e Libreria). Quando l'attività termina, il risultato viene scaricato, entra da solo nella libreria del progetto e viene messo nella linea temporale, e l'editor lo segnala; **Rivedi nel monitor** mostra il risultato nel monitor, e **Inserisci nella linea temporale** lo porta nel progetto. **Annulla** annulla l'inserimento.
 
-![Sezione IA della libreria dell'editor, con un modello di video scelto e la richiesta.](imagens/en/ia-remota-editor.jpg)
+**Anima questa immagine.** In cima alla scheda **IA remota**, la scheda **Anima questa immagine** trasforma una clip di **immagine** della linea temporale in un breve video. Seleziona la clip, scegli il **Modello di IA** (compaiono solo i modelli che animano immagini e il cui provider ha già una chiave; nei provider per regione, come Alibaba, scegli anche la **Regione**), scrivi, se vuoi, come l'immagine deve muoversi, e regola la **Durata** e la **Risoluzione** entro i limiti del modello. La schermata mostra il costo stimato (oppure **Prezzo non confermato**, quando il catalogo non riporta il prezzo) e avvisa dove verrà inviata l'immagine.
+
+- L'invio avviene solo dopo la tua conferma nella finestra di dialogo, che mostra il provider, il modello, la destinazione, il costo stimato, la durata e la risoluzione, e avvisa che l'immagine verrà inviata al cloud. Senza conferma, nulla esce dal computer. Con il cloud disattivato o senza chiave, il pulsante è disabilitato e la schermata ne spiega il motivo e porta a **Provider**.
+- L'attività continua anche se chiudi l'applicazione: alla riapertura, riappare in **Animazioni**, dove puoi **Verifica ora**, **Importa il video** o **Scarta**. Nessuna chiave né indirizzo firmato viene conservato nel progetto.
+- Il video generato entra come un **nuovo file multimediale** della libreria (con l'origine registrata) e, se l'opzione è selezionata, nella linea temporale subito dopo la clip originale. L'immagine originale non viene modificata. **Annulla o smetti di attendere** annulla presso il provider quando lo permette; quando non lo permette, smette solo di seguire, e il provider può ancora completare e addebitare.
+- Da qui si possono animare solo immagini. Per animare il fotogramma di un video, esporta il fotogramma come immagine e importalo.
+
+![Scheda IA remota delle proprietà, con un modello di video scelto e la richiesta.](imagens/en/ia-remota-editor.jpg)
 
 ### Esempio: video e immagine con IA remota
 
@@ -651,15 +736,11 @@ Questo esempio usa due modelli di provider diversi. Prima di iniziare, attiva il
 1. **Video di 4 secondi con due persone che camminano sulla spiaggia (Seedance 2.0 Mini).** Nel **Catalogo dei modelli**, scegli **Seedance 2.0 Mini** e un provider con chiave (per esempio quello con il prezzo minore nel **Confronto**). Scrivi la richiesta (per esempio, "due persone che camminano insieme su una spiaggia al tramonto, onde lievi, campo largo"), scegli la risoluzione 720p, la durata di 4 secondi e, se vuoi, disattiva l'audio generato. Controlla la stima del costo (circa 0,33 USD per 4 secondi in 720p) e fai clic per inviare.
 2. **Immagine di un adolescente nel bosco (Nano Banana 2).** Scegli **Nano Banana 2**, scrivi la richiesta (per esempio, "ritratto realistico di un adolescente in un bosco verde, luce morbida tra gli alberi") e invia.
 3. Nella finestra di consenso, controlla il provider, il testo e il costo e fai clic su **Invia**. Segui l'avanzamento in **Attività**: il video richiede di solito uno o due minuti, e l'immagine pochi secondi.
-4. Quando le attività terminano, il risultato viene scaricato nella **Libreria**. Usa **Inserisci nella linea delle attività** per vedere e ascoltare prima di decidere e **Inserisci nella timeline** per portarlo nel progetto.
+4. Quando le attività terminano, il risultato viene scaricato nella **Libreria**. Usa **Inserisci nella linea delle attività** per vedere e ascoltare prima di decidere e **Inserisci nella linea temporale** per portarlo nel progetto.
 
 ![Fotogramma del video di esempio generato con Seedance 2.0 Mini: due persone che camminano sulla spiaggia.](imagens/en/ia-exemplo-video.jpg)
 
 ![Immagine di esempio generata con Nano Banana 2: un adolescente nel bosco.](imagens/en/ia-exemplo-imagem.jpg)
-
-### Annullare un'elaborazione
-
-Mentre una funzione di IA è in esecuzione, compare una barra di progresso. Fai clic su **Annulla elaborazione IA** per interrompere.
 
 ## Esportare il video
 
@@ -770,7 +851,7 @@ Apri le impostazioni in **Strumenti › Impostazioni…** (scorciatoia Ctrl+,). 
 - **Cartelle predefinite**: la cartella dei progetti e la cartella delle esportazioni.
 - **Salvataggio automatico**: attivare o disattivare la copia di recupero e definire l'intervallo.
 
-Il nome, la lingua, il tema e la preferenza sugli aggiornamenti restano nel Registro di Windows, in `HKEY_CURRENT_USER\Software\Meu Editor de Vídeos`.
+Il nome, la lingua, il tema e la preferenza sugli aggiornamenti restano nel Registro di Windows, in `HKEY_CURRENT_USER\Software\Meu Editor de Vídeo`.
 
 ### Scheda Prestazioni
 
@@ -836,6 +917,7 @@ Queste sono le scorciatoie predefinite. Puoi cambiarle in **Strumenti › Impost
 | Raggruppa | Ctrl+G |
 | Separa | Ctrl+Shift+G |
 | Aggiungi marcatore | M |
+| Zoom della registrazione dello schermo (attiva e disattiva) | Ctrl+Alt (un tocco) |
 | Attiva/disattiva calamita | N |
 | Ingrandisci la linea temporale | Ctrl++ (tasto più) |
 | Riduci la linea temporale | Ctrl+- (tasto meno) |
@@ -846,7 +928,7 @@ Queste sono le scorciatoie predefinite. Puoi cambiarle in **Strumenti › Impost
 
 ## Privacy
 
-Meu Editor de Vídeos è stato progettato per funzionare sul tuo computer:
+Meu Editor de Vídeo è stato progettato per funzionare sul tuo computer:
 
 - I tuoi video, le foto, gli audio, i testi e i progetti vengono elaborati solo sul tuo computer.
 - Anche le funzioni di intelligenza artificiale girano sul tuo computer. Nessun contenuto viene inviato a internet, a meno che tu non attivi l'IA nel cloud (vedi sotto).
@@ -857,13 +939,13 @@ Esistono quattro eccezioni. In **Aiuto › Verifica aggiornamenti** (e ogni 30 g
 
 La quarta eccezione è l'**IA nel cloud** della **Centrale IA**, facoltativa e disattivata per impostazione predefinita. Solo dopo che l'hai attivata, hai inserito la chiave API di un provider e confermato la finestra di consenso, il programma invia al provider scelto esattamente ciò che quella finestra ha mostrato (file, fotogrammi o testo), direttamente all'indirizzo del provider, tramite connessione sicura. Il programma non usa server intermedi e non conserva la chiave fuori dall'archivio credenziali del sistema. Ciò che il provider fa con i dati (conservazione, utilizzo) segue i suoi termini e la sua informativa sulla privacy, e la fatturazione è a carico del provider. Puoi disattivare l'IA nel cloud in qualsiasi momento.
 
-Per vedere le licenze e i componenti di terze parti utilizzati, apri **Aiuto › Informazioni su Meu Editor de Vídeos**. Il testo completo delle licenze si trova in **Aiuto › Licenze di terze parti**.
+Per vedere le licenze e i componenti di terze parti utilizzati, apri **Aiuto › Informazioni su Meu Editor de Vídeo**. Il testo completo delle licenze si trova in **Aiuto › Licenze di terze parti**.
 
 ## Risoluzione dei problemi
 
 ### La funzione di IA è "Non disponibile"
 
-Il modello della funzione non è ancora stato installato. Vai in **Strumenti › Modelli di IA…**, fai clic su **Scarica modelli…**, scegli i modelli e fai clic su **Installa**. Lo strumento installa prima le dipendenze, se ce ne sono. Per la funzione Rimuovi sfondo non è necessaria alcuna installazione.
+Il modello della funzione non è ancora stato installato. Vai in **Strumenti › Modelli di IA locali**, fai clic su **Scarica modelli…**, scegli i modelli e fai clic su **Installa**. Lo strumento installa prima le dipendenze, se ce ne sono. Per la funzione Rimuovi sfondo non è necessaria alcuna installazione.
 
 ### L'IA nel cloud non invia o l'attività non è riuscita
 
@@ -911,4 +993,4 @@ Su Linux con Wayland (l'impostazione predefinita su Ubuntu e Debian con GNOME), 
 
 ### Dubbi sulla versione installata
 
-Apri **Aiuto › Informazioni su Meu Editor de Vídeos** per vedere la versione del programma, la licenza, le informazioni sulla privacy e l'elenco dei componenti e dei modelli di IA utilizzati. Nella stessa finestra, **Visita il nostro sito web** apre il sito di Meu Editor de Vídeos nella tua lingua e **GitHub** apre il codice sorgente. Per parlare con il supporto, usa **Aiuto › Supporto tecnico**.
+Apri **Aiuto › Informazioni su Meu Editor de Vídeo** per vedere la versione del programma, la licenza, le informazioni sulla privacy e l'elenco dei componenti e dei modelli di IA utilizzati. Nella stessa finestra, **Visita il nostro sito web** apre il sito di Meu Editor de Vídeo nella tua lingua e **GitHub** apre il codice sorgente. Per parlare con il supporto, usa **Aiuto › Supporto tecnico**.

@@ -1,6 +1,6 @@
-# Gebruikershandleiding — Meu Editor de Vídeos
+# Gebruikershandleiding — Meu Editor de Vídeo
 
-Deze handleiding legt uit hoe je Meu Editor de Vídeos installeert, gebruikt en instelt. Ze is geschreven voor wie nog nooit video heeft bewerkt. De namen van menu's en knoppen zijn dezelfde als die op het scherm verschijnen.
+Deze handleiding legt uit hoe je Meu Editor de Vídeo installeert, gebruikt en instelt. Ze is geschreven voor wie nog nooit video heeft bewerkt. De namen van menu's en knoppen zijn dezelfde als die op het scherm verschijnen.
 
 Teksten in **vet** zijn namen van menu's, knoppen en opties. Het symbool › scheidt de niveaus van een menu: **Bestand › Exporteren…** betekent: open het menu Bestand en kies Exporteren.
 
@@ -8,26 +8,43 @@ Teksten in **vet** zijn namen van menu's, knoppen en opties. Het symbool › sch
 
 **Versie 1.5.0 (7 december 2026): externe AI en AI in de cloud.** De grote nieuwigheid is het **Centrum voor externe en cloud-AI's**, dat de editor verbindt met externe aanbieders van kunstmatige intelligentie (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen en Kie.ai) om afbeeldingen, video en stem te genereren en teksten te schrijven, met uw eigen API-sleutel. Het staat standaard uit, en er verlaat niets uw computer zonder uw toestemming bij elke verzending. Zie de details in **Centrum voor externe en cloud-AI's**, in het gedeelte **Kunstmatige intelligentie**.
 
+![Modelcatalogus, met de filters, de lijst met modellen en het formulier van het gekozen model.](imagens/en/central-catalogo.jpg)
+
 - **Overzicht, Aanbieders en Modelcatalogus:** registreer de sleutel van elke aanbieder, bekijk het saldo en filter de modellen op aanbieder, soort inhoud en wat het model doet.
 - **Prijsvergelijker en Kostensimulator:** schat de kosten voordat u iets verzendt.
 - **Toestemming bij elke verzending, kostenlimieten en Verbruiksgeschiedenis:** u ziet wat er wordt verzonden, bepaalt hoeveel u uitgeeft en volgt het verbruik per periode en per aanbieder.
 - **Taken en Testviewer:** volg de generatie, annuleer wanneer de aanbieder dat toestaat en bekijk en beluister het resultaat voordat u beslist wat u ermee doet.
 - **Bibliotheek met resultaten:** elk voltooid resultaat wordt slechts één keer gedownload naar de map Library, met miniatuur, filters en knoppen om het in het project in te voegen.
-- **Externe AI in de editor:** het tabblad **AI** van de bibliotheek van de editor stuurt verzoeken naar de externe AI's met de geselecteerde clip en uw media, en plaatst het resultaat automatisch in de bibliotheek van het project en op de tijdlijn.
+- **Externe AI in de editor:** het tabblad **Externe AI** van het paneel Eigenschappen stuurt verzoeken naar de externe AI's met de geselecteerde clip en uw media, en plaatst het resultaat automatisch in de bibliotheek van het project en op de tijdlijn.
 - **Lokale AI-modellen:** het menu **Hulpmiddelen › Lokale AI-modellen** beheert de modellen die op uw computer draaien en die zonder internet blijven werken.
+
+**Volgende versie (in ontwikkeling): lokale AI voor kleur, stem, vergroting en maskers.** Alles draait op uw computer, zonder iets naar internet te sturen.
+
+- **Kleur met AI:** **Kleur automatisch corrigeren**, kleurenpaletten met één klik en **Kleur afstemmen** op het tabblad **Lokale AI › Kleur**; de beeldverbetering accepteert nu ook Real-ESRGAN- en APISR-modellen.
+- **Video vergroten (4×):** vergroot het stuk van de clip met het model dat voor uw computer is gekozen (videokaart of processor), met geschatte tijd.
+- **Stem:** **Stem verbeteren** en **Stem verfraaien** in realtime, kant-en-klare scenario's die zijn afgestemd op het geluid van de clip, ruisonderdrukking met AI en scheiding van stem en muziek. Het originele geluid blijft op de tijdlijn, op een gedempt spoor.
+- **Slimme maskers:** het **Slim penseel** tekent het masker van het object met enkele klikken; **Object volgen** laat het masker het object in de video volgen (en stopt vanzelf bij een scènewisseling); **Object gebruiken** past kleur, vervaging of zwart-wit alleen op het object of alleen op de achtergrond toe.
+- **Object verwijderen, kleur van het object en eigen laag:** met een masker vult **Object verwijderen** (MI-GAN) de ruimte met de achtergrond, corrigeert **Kleur van het object corrigeren** alleen de kleur ervan en brengt **Object op een eigen laag** het naar een spoor erboven. Het volgen kreeg **Doorgaan in de volgende opname** en een nauwkeurigere tijdschatting.
+- **Meer visuele effecten:** elf nieuwe effecten in acht families (Kleur en beeld, Filmisch, Verlichting, Vervorming en glitch, Deeltjes en omgeving, Beweging en camera, Compositie en Visuele transformatie), met 59 kant-en-klare voorinstellingen in de galerijen van de bibliotheek: **Duotone**, **Kleur isoleren**, **Tilt-shift**, **Zachte focus**, **Bioscoop**, **Verlichting**, **Digitaal signaal**, **Omgeving**, **Camera**, **Compositie** en **Artistieke stijl**. De effecten met toeval hebben een **Seed**, zodat het resultaat in de monitor en bij de export gelijk is.
+- **Accessoires op het gezicht:** in **Video › Retoucheren** zet het nieuwe effect **Accessoires op het gezicht** brillen, hoeden, kroon, oren, snor, baard, clownsneus en masker op het gezicht (15 2D-modellen, getekend voor het programma). Het accessoire volgt het gezicht in de video, frame voor frame.
+- **Zoom bij schermopname:** tijdens de opname vergroot een tik op **Ctrl+Alt** het scherm met 25 %, verdubbelt de grootte van de cursor en laat het beeld de muis volgen; nog een tik zet alles terug. Het opnamevenster toont de sneltoetsen voordat u begint (op Windows).
+- **Drie nieuwe aanbieders van externe AI:** **Alibaba** (Wan 3.0, Wan 2.7 en Wan 2.6, met een regiobeheerder), **BytePlus** (Seedance 2.5, 2.0 en 1.0) en **Vidu** (Vidu Q3 Pro, Q3 Turbo en Q3 Pro Fast). Zie het **Centrum voor externe en cloud-AI's**.
+- **Object verwijderen sneller en veiliger:** het model MI-GAN (ongeveer 27 MB) vult de achtergrond op de videokaart, in ongeveer 0,04 s per frame, en het programma waarschuwt wanneer het volgen van het masker eindigt voor het einde van de clip. De **Virtuele assistent** opent ook binnen het Centrum voor AI's.
+- De **Virtuele assistent** antwoordt nu ook over de AI's: aanbieders, modellen, prijzen en vergelijkingen van het Centrum voor AI en de lokale AI's.
+- Een blauwe lijn scheidt de secties van de tabbladen van Eigenschappen, en de langdurige taken tonen een voortgangsmelding bovenaan het paneel.
 
 **Versie 1.4.1 (4 december 2026).**
 
 - Het downloaden van de AI-modellen probeert het automatisch opnieuw na een netwerkfout en legt uit wat u moet doen als het bestand offline is gehaald.
 - Het spraakvenster (ondertitels en stem) gebruikt direct de taal van de interface en bevat nu Frans en Duits.
-- De galerijen **Filters**, **Effecten** en **Kleur** tonen miniaturen gemaakt met echte videobeelden, en het tabblad **AI** toont het resultaat van **Achtergrond verwijderen**.
+- De galerijen **Filters**, **Effecten** en **Kleur** tonen miniaturen gemaakt met echte videobeelden, en het tabblad **Lokale AI** toont het resultaat van **Achtergrond verwijderen**.
 - Nog zes talen kunnen vanaf de site worden geïnstalleerd (Italiaans, Indonesisch, Turks, Tagalog, Nederlands en Deens), met de handleiding in dezelfde taal.
 - Het programma draait op Windows 11 en Linux (Debian 12 of nieuwer, Ubuntu 22.04 of nieuwer), met pakketten voor Debian en Ubuntu, Fedora en Arch Linux.
 - De fout bij het sluiten van de editor is verholpen, en teksten en vertalingen zijn herzien in de zes talen.
 
 ## Eerste stappen
 
-Meu Editor de Vídeos draait op 64-bits Windows 11 en op 64-bits Linux (Debian 12 of nieuwer, Ubuntu 22.04 of nieuwer). Gebruik op Windows een van de twee installatiebestanden:
+Meu Editor de Vídeo draait op 64-bits Windows 11 en op 64-bits Linux (Debian 12 of nieuwer, Ubuntu 22.04 of nieuwer). Gebruik op Windows een van de twee installatiebestanden:
 
 - **MeuEditorDeVideo-…-Setup.exe**: volledig installatieprogramma. Aanbevolen voor de meeste mensen.
 - **MeuEditorDeVideo-…-x64.msi**: pakket voor Windows Installer, voor wie liever installeert via de standaardmethode van Windows.
@@ -90,9 +107,9 @@ Na het maken of openen van een project verschijnt het bewerkingsscherm. Het is v
 ![Bewerkingsvenster: bibliotheek, monitor, paneel Eigenschappen en tijdlijn.](imagens/en/edicao.jpg)
 
 - **Bovenste balk** (bovenaan het venster): links de menu's **Bestand**, **Bewerken**, **Beeld**, **Project**, **Hulpmiddelen** en **Help** en de knoppen **Opslaan**, **Ongedaan maken** en **Opnieuw**; in het midden de projectnaam; rechts **Thema**, **Renderwachtrij**, **Exporteren** en de knoppen om het venster te minimaliseren, maximaliseren en sluiten. Sleep de balk om het venster te verplaatsen en dubbelklik erop om te maximaliseren of te herstellen.
-- **Mediabibliotheek** (links): bovenaan staan de tabbladen Mediabibliotheek, Video's, Afbeeldingen, Audio, Grafische elementen, Teksten, Overgangen, Effecten, Kleur en AI. Houd de muisaanwijzer boven een tabblad om de volledige naam te zien. Geïmporteerde media verschijnen in een raster, met miniatuur en duur.
+- **Mediabibliotheek** (links): bovenaan staan de tabbladen Mediabibliotheek, Video's, Afbeeldingen, Audio, Grafische elementen, Teksten, Overgangen, Effecten en Kleur. Houd de muisaanwijzer boven een tabblad om de volledige naam te zien. Geïmporteerde media verschijnen in een raster, met miniatuur en duur.
 - **Voorbeeld** (midden, bovenaan): toont het resultaat van de video. Bovenaan staan de resolutie van het voorbeeld, de knop Proxy en de knop **Monitor maximaliseren**, die het voorbeeld over de bibliotheek en de tijdlijn legt (het paneel Eigenschappen blijft zichtbaar; klik nogmaals om te herstellen). Onderaan staan de positiebalk (sleep naar elk gewenst punt), de knoppen afspelen, pauzeren en één beeld vooruit, het volume, het vastleggen van een beeld (slaat het huidige beeld op als PNG of JPEG, in de resolutie van het project; ook via **Bestand › Huidig beeld exporteren…**) en volledig scherm.
-- **Eigenschappen** (rechts): toont de informatie en instellingen van het geselecteerde item. Het is verdeeld in tabbladen: **Project** (resolutie, framesnelheid, duur, aantal media en clips, bestand), **Media**, **Video**, **Tekst**, **Compositie**, **AI**, **Audio**, **Effecten**, **Kleur** en **Geschiedenis**. Rechtsonder staan de snelkoppelingen **Gebruikershandleiding** en **Virtuele assistent**, waarmee je met één klik de hulp opent.
+- **Eigenschappen** (rechts): toont de informatie en instellingen van het geselecteerde item. Het is verdeeld in tabbladen: **Project** (resolutie, framesnelheid, duur, aantal media en clips, bestand), **Media**, **Video**, **Tekst**, **Compositie**, **Lokale AI**, **Externe AI**, **Audio**, **Effecten**, **Kleur** en **Geschiedenis**. Rechtsonder staan de snelkoppelingen **Gebruikershandleiding** en **Virtuele assistent**, waarmee je met één klik de hulp opent.
 - **Tijdlijn** (onderaan): hier stel je de video samen. Elke horizontale lijn is een spoor. Er staat een werkbalk net boven de tijdlijn.
 
 > Wanneer de projectnaam de markering "● niet opgeslagen" toont, zijn er wijzigingen die nog niet zijn weggeschreven. Gebruik **Bestand › Opslaan** of Ctrl+S.
@@ -101,7 +118,11 @@ Na het maken of openen van een project verschijnt het bewerkingsscherm. Het is v
 
 ![Ingeklapt paneel Eigenschappen: alleen de strook met tabbladpictogrammen, rechts.](imagens/en/painel-recolhido.jpg)
 
-Het paneel Eigenschappen aan de rechterkant kan ingeklapt blijven: in plaats daarvan verschijnt een smalle strook met alleen de pictogrammen van de tabbladen en onderaan de snelkoppelingen **Gebruikershandleiding** en **Virtuele assistent**. Het programma start zo. Klik op **»** rechtsboven in het geopende paneel om het in te klappen, op **«** bovenaan de strook om het weer te openen, of op het pictogram van een tabblad om het paneel direct op dat tabblad te openen.
+Het paneel Eigenschappen aan de rechterkant kan ingeklapt blijven: in plaats daarvan verschijnt een smalle strook met alleen de pictogrammen van de tabbladen (Project, Media, Video, Tekst, Compositie, Lokale AI, Externe AI, Audio, Effecten, Kleur, Geschiedenis) en onderaan de snelkoppelingen **Gebruikershandleiding** en **Virtuele assistent**. Het programma start zo, en met het ingeklapte paneel krijgen het voorbeeld en de tijdlijn meer ruimte.
+
+- **Inklappen:** klik bij een geopend paneel op de knop **»** rechtsboven. (In de indelingsmodus **Video** wordt het paneel niet ingeklapt.)
+- **Weer openen:** klik op de knop **«** bovenaan de strook; het paneel komt terug met de breedte die het had.
+- **Direct op een tabblad openen:** klik op het pictogram van het gewenste tabblad (bijvoorbeeld **Kleur**) en het paneel opent direct daarop. **Gebruikershandleiding** en **Virtuele assistent** openen de hulp zonder het paneel uit te vouwen.
 
 ### Menu's
 
@@ -117,13 +138,13 @@ Het paneel Eigenschappen aan de rechterkant kan ingeklapt blijven: in plaats daa
   - **Liniaal**: linialen in pixels van de video boven en links van het beeld.
 - **Project**: media in het project opnemen, **automatisch opnieuw kaderen**, **opslaan als sjabloon**, **aanpassingslaag**, **samengestelde clip**, **gesplitst scherm**, **multicamera** en ontbrekende media zoeken (zie [Aanpassingslagen, samengestelde clips, gesplitst scherm en multicamera](#camadas-de-ajuste-clipes-compostos-tela-dividida-e-multicamera)).
   - **Opslaan als sjabloon…** slaat een kopie op van het opgeslagen project in uw sjablonen. **Bestand › Nieuw op basis van sjabloon…** kiest een sjabloon (uw eigen of uit een pakket), vraagt waar het nieuwe project moet worden opgeslagen en opent de kopie; het sjabloon blijft intact.
-  - **Automatisch opnieuw kaderen…** wijzigt het formaat van het project (9:16 voor Reels, TikTok en Shorts; 1:1; 4:5; 16:9) en positioneert elke videoclip en afbeelding opnieuw zodat het nieuwe kader wordt gevuld. Kies bij **Volgen** **Gezicht**, **Volledig lichaam** of **Midden van het kader**. Om de persoon te volgen, gebruikt het programma het model voor achtergrondverwijdering en maakt het positie-keyframes, die u later kunt aanpassen op het tabblad Video. De teksten blijven zoals ze zijn. De voortgang verschijnt op het tabblad **AI**, en alles wordt ongedaan gemaakt met één enkele Ctrl+Z.
+  - **Automatisch opnieuw kaderen…** wijzigt het formaat van het project (9:16 voor Reels, TikTok en Shorts; 1:1; 4:5; 16:9) en positioneert elke videoclip en afbeelding opnieuw zodat het nieuwe kader wordt gevuld. Kies bij **Volgen** **Gezicht**, **Volledig lichaam** of **Midden van het kader**. Om de persoon te volgen, gebruikt het programma het model voor achtergrondverwijdering en maakt het positie-keyframes, die u later kunt aanpassen op het tabblad Video. De teksten blijven zoals ze zijn. De voortgang verschijnt op het tabblad **Lokale AI**, en alles wordt ongedaan gemaakt met één enkele Ctrl+Z.
 - **Hulpmiddelen**: audiomixer, ondertitel-editor, ondertitels importeren en exporteren, **tekst-naar-spraak**, **media analyseren**, **scherm, webcam en microfoon opnemen**, **contentpakketten**, AI-modellen en instellingen.
-  - **Scherm, webcam en microfoon opnemen…** neemt het bureaublad op, een webcam in een hoek van het scherm en het geluid van een microfoon, alles tegelijk, in één MP4-bestand. Met meer dan één monitor kiest u bij **Op te nemen scherm** welk scherm u opneemt (of alle). Kies daarna bij **Wat opnemen** **Hele scherm** of **Één venster**; in dit geval kiest u bij **Venster om op te nemen** een van de geopende vensters op het gekozen scherm (geminimaliseerde vensters verschijnen niet; laat het open en zichtbaar tijdens de opname). De webcam neemt een tiende van de breedte van het opgenomen scherm in beslag. Wanneer u op **Opnemen** klikt, wordt het programma geminimaliseerd en verschijnt in het midden van het scherm een aftelling 5, 4, 3, 2, 1 voordat de opname begint. Om te stoppen drukt u op **F10** (werkt met elk programma op de voorgrond); het programma verschijnt weer. De opname gaat naar de map **Opnamen** (naast het project of in Video's › Meu Editor de Vídeos), komt in de bibliotheek (categorie Opnamen) en, als de optie is aangevinkt, op de tijdlijn bij de afspeelkop. Zonder het scherm wordt alleen de webcam opgenomen. Op Linux met Wayland kan het scherm niet worden opgenomen en werkt F10 alleen wanneer het programma op de voorgrond staat.
+  - **Scherm, webcam en microfoon opnemen…** neemt het bureaublad op, een webcam in een hoek van het scherm en het geluid van een microfoon, alles tegelijk, in één MP4-bestand. Met meer dan één monitor kiest u bij **Op te nemen scherm** welk scherm u opneemt (of alle). Kies daarna bij **Wat opnemen** **Hele scherm** of **Één venster**; in dit geval kiest u bij **Venster om op te nemen** een van de geopende vensters op het gekozen scherm (geminimaliseerde vensters verschijnen niet; laat het open en zichtbaar tijdens de opname). De webcam neemt een tiende van de breedte van het opgenomen scherm in beslag. Wanneer u op **Opnemen** klikt, wordt het programma geminimaliseerd en verschijnt in het midden van het scherm een aftelling 5, 4, 3, 2, 1 voordat de opname begint. Om te stoppen drukt u op **F10** (werkt met elk programma op de voorgrond); het programma verschijnt weer. De opname gaat naar de map **Opnamen** (naast het project of in Video's › Meu Editor de Vídeo), komt in de bibliotheek (categorie Opnamen) en, als de optie is aangevinkt, op de tijdlijn bij de afspeelkop. Zonder het scherm wordt alleen de webcam opgenomen. Op Linux met Wayland kan het scherm niet worden opgenomen en werkt F10 alleen wanneer het programma op de voorgrond staat. **Zoom tijdens de opname (Windows):** tik tijdens de opname één keer op **Ctrl+Alt** (de twee toetsen samen, zonder andere toets) om het scherm met 25 % te vergroten: de cursor wordt twee keer zo groot, blijft in het midden van het vergrote beeld en het beeld volgt de muis. Nog een tik zet alles terug. De zoom komt in het opgenomen bestand. De toetsen worden in het venster getoond voordat u opneemt en kunnen worden gewijzigd in **Instellingen › Sneltoetsen**.
   - **Contentpakketten…** installeert, exporteert en verwijdert pakketten met stickers, titels en projectsjablonen (.medpack-bestanden). Een pakket is een ZIP met de mappen `figurinhas` (PNG, GIF, WebP, JPEG of SVG), `titulos` (.medtitle) en `modelos` (.med) en optioneel een `pacote.json` met de naam (bijvoorbeeld `{"nome": "Festa Junina"}`). De items die u zelf opslaat, komen in het pakket **Mijn items**; gebruik **Exporteren…** om het te delen.
   - **Tekst-naar-spraak…** zet een tekst om in voice-over met de stemmen die op de computer zijn geïnstalleerd, zonder internet. Typ de tekst, kies de **Stem** en de **Snelheid** en klik op **Genereren en invoegen**: het geluid gaat naar de bibliotheek (categorie Voice-over) en komt op de positie van de afspeelkop, op het eerste vrije audiospoor of op een nieuw spoor genaamd Voice-over. Voor meer stemmen, zoals die in het Portugees, installeert u ze via **Instellingen van Windows › Tijd en taal › Spraak**. Op Linux gebruikt de voice-over espeak-ng (installeer het pakket `espeak-ng`).
   - **Media analyseren** geeft labels aan alle media in de bibliotheek: type, oriëntatie (liggend, staand, vierkant), resolutie (HD, Full HD, 4K), duur (kort, lang) en geluid. Met de geïnstalleerde modellen ook **spraak** of **geen spraak**, het aantal **scènes** en **persoon** of **geen personen**. De labels verschijnen wanneer u met de muis over de media gaat, en het vak **Zoeken…** van de bibliotheek zoekt er ook in.
-- **Help**: **Gebruikershandleiding** (F1), **Virtuele assistent** (Shift+F1), **Toetsenbordsneltoetsen…**, **Systeeminformatie…**, **Logmap openen**, **Licenties van derden**, **Over Meu Editor de Vídeos**, **Technische ondersteuning** (opent de supportpagina in de browser, in de taal van het programma), **Controleren op updates** (controleert via internet of de gepubliceerde versie gelijk is aan de geïnstalleerde en toont, naargelang die gelijk of verschillend is, "U hebt de nieuwste versie!" of het venster **Nieuwe versie beschikbaar**, met de versie, de talen, de ondersteunde systemen, de auteur en de links om te downloaden in de Microsoft Store en op de site AplicativosIA.Online; wanneer u op **Sluit dit venster** klikt, wordt de datum van de controle opgeslagen). In **Over Meu Editor de Vídeos** opent het LinkedIn-icoon het profiel van de auteur in de browser. Daar staan ook de links **Bezoek onze website** (de website van het programma, in de taal van de interface) en **Bezoek de GitHub-pagina van Meu Editor de Vídeos** (de broncode).
+- **Help**: **Gebruikershandleiding** (F1), **Virtuele assistent** (Shift+F1), **Toetsenbordsneltoetsen…**, **Systeeminformatie…**, **Logmap openen**, **Licenties van derden**, **Over Meu Editor de Vídeo**, **Technische ondersteuning** (opent de supportpagina in de browser, in de taal van het programma), **Controleren op updates** (controleert via internet of de gepubliceerde versie gelijk is aan de geïnstalleerde en toont, naargelang die gelijk of verschillend is, "U hebt de nieuwste versie!" of het venster **Nieuwe versie beschikbaar**, met de versie, de talen, de ondersteunde systemen, de auteur en de links om te downloaden in de Microsoft Store en op de site AplicativosIA.Online; wanneer u op **Sluit dit venster** klikt, wordt de datum van de controle opgeslagen). In **Over Meu Editor de Vídeo** opent het LinkedIn-icoon het profiel van de auteur in de browser. Daar staan ook de links **Bezoek onze website** (de website van het programma, in de taal van de interface) en **Bezoek de GitHub-pagina van Meu Editor de Vídeo** (de broncode).
 
 De **Gebruikershandleiding** opent deze handleiding in het programma, zonder internet. De lijst links leidt naar elk onderwerp en met Ctrl+F zoekt u een woord. Het venster kan open blijven terwijl u bewerkt.
 
@@ -220,7 +241,7 @@ De tijdlijn is de plek waar de video van links naar rechts wordt opgebouwd. De *
 ![Werkbalk van de tijdlijn, met de uitlijnmagneet ingeschakeld.](imagens/en/ima.jpg)
 
 - **Uitlijnmagneet** (toets N): als die is ingeschakeld, "plakt" de clip aan de randen van andere clips en aan de afspeelkop, wat het makkelijker maakt om delen aan elkaar te passen zonder gaten. De knop staat in de werkbalk.
-- **Cascadebewerking (ripple)**: als die is ingeschakeld, schuift het verplaatsen of bijsnijden van een clip de volgende clips op, zonder gaten achter te laten.
+- **Cascadebewerking (ripple)**: als die is ingeschakeld, schuift het verplaatsen of bijsnijden van een clip de volgende clips op, zonder gaten achter te laten. De **magnetische tijdlijn** (knop naast de ripple) gaat verder: na elke bewerking sluiten de clips op de video- en afbeeldingssporen op elkaar aan, zonder gaten en zonder overlappingen, in volgorde van begin; de eerste clip van het spoor blijft waar hij was, de audio die aan een video is gekoppeld volgt de verschuiving (als die niet botst met een andere clip) en audio-, tekst-, ondertitel-, effectsporen en vergrendelde sporen veranderen niet. Bij het inschakelen wordt wat al op de tijdlijn staat in één keer aaneengesloten, en **Ongedaan maken** brengt de vorige toestand terug.
 
 ### Sporen
 
@@ -263,7 +284,7 @@ Klik met de rechtermuisknop op de clip en kies **Clip in-/uitschakelen**. Een ui
 ![Menu Project, met aanpassingslaag, samengestelde clip, gesplitst scherm en multicamera.](imagens/en/camadas.jpg)
 
 - **Aanpassingslaag** (**Project › Aanpassingslaag toevoegen**): maakt op de afspeelkop een clip van 5 seconden op een effectspoor. De effecten en de kleurcorrectie die je erop zet, gelden voor **alle sporen eronder**, gedurende de duur van de clip. Selecteer de laag en voeg effecten toe op de tabbladen **Effecten** en **Kleur**. De dekking van de laag bepaalt de sterkte van het effect en de maskers beperken het gebied. Rek de laag uit of verplaats hem zoals elke andere clip.
-- **Samengestelde clip** (**Project › Samengestelde clip maken…** of het contextmenu): voegt de geselecteerde clips (met hun gekoppelde audio) samen tot één clip, die als één geheel wordt verplaatst, bijgesneden en voorzien van effecten. De oorspronkelijke sporen en posities worden erin bewaard. **Samengestelde clip ongedaan maken** zet de clips terug op de tijdlijn, op nieuwe sporen, en alleen met het stuk dat de samengestelde clip toonde. Het geluid van de samengestelde clip speelt alleen af op normale snelheid.
+- **Samengestelde clip** (**Project › Samengestelde clip maken…** of het contextmenu): voegt de geselecteerde clips (met hun gekoppelde audio) samen tot één clip, die als één geheel wordt verplaatst, bijgesneden en voorzien van effecten. De oorspronkelijke sporen en posities worden erin bewaard. **Samengestelde clip ongedaan maken** zet de clips terug op de tijdlijn, op nieuwe sporen, en alleen met het stuk dat de samengestelde clip toonde. Het geluid van de samengestelde clip volgt de snelheid, de snelheidscurve (Time Warp) en de omkering van de samengestelde clip zelf, zoals bij een gewone clip.
 - **Gesplitst scherm** (**Project › Gesplitst scherm**): selecteer 2 tot 4 video- of afbeeldingsclips, elk op een ander spoor, en kies een sjabloon: **2 naast elkaar**, **2 onder elkaar**, **3 kolommen**, **3 stroken**, **1 groot en 2 kleine** of **4 in een raster**. Elke clip (in de volgorde van de sporen, van boven naar beneden) wordt vergroot tot zijn deel van het beeld en wat erbuiten valt, wordt bijgesneden. Pas daarna de positie en de bijsnijding aan op het tabblad Video.
 - **Multicamera** (**Project › Multicamera**): zet elke camera op een videospoor, gesynchroniseerd (bijvoorbeeld met **Synchroniseren op audio**). Kies tijdens het afspelen of wanneer het stilstaat **Camera 1** tot **Camera 4** (Alt+1 tot Alt+4, met de focus op de tijdlijn) om die camera te tonen **vanaf de afspeelkop**: het programma snijdt alle camera's op de afspeelkop en schakelt de andere uit. Camera 1 is het hoogste videospoor met een clip op de afspeelkop. Het geluid verandert niet.
 
@@ -322,11 +343,11 @@ Dit tabblad bevat de instellingen voor beweging en tijd van de clip:
 - **3D (perspectief)**: draaiing X, draaiing Y en diepte, om de clip een gevoel van diepte te geven. De knop **3D-kaart omdraaien** laat de clip draaien als een kaart. Dit is geen volledig 3D-model.
 - **Kant-en-klare animaties**: kant-en-klare bewegingseffecten om toe te passen, zoals van links binnenkomen, inzoomen, Ken Burns (langzame zoom), pulseren, draaien, schudden, stuiteren en verschijnen en verdwijnen.
 - **Bijsnijden**: snijdt de randen van de video af aan de linker-, boven-, rechter- en onderkant. De bedieningselementen verbergen alleen de randen; de projectgrootte blijft gelijk. Klik op **Bijsnijden op video toepassen** om de video echt op het bijgesneden formaat te zetten: het project krijgt dan de grootte van het bijgesneden gebied, in pixels van de originele video (een opname van 1920×1080 zonder de linker 25% wordt 1440×1080), het bijgesneden gebied vult het beeld en de export heeft deze afmetingen. Teksten en andere clips volgen mee. De clip mag niet gedraaid zijn en geen keyframes voor positie of schaal hebben. Ctrl+Z maakt dit ongedaan.
-- **Mix**: mengmodus met andere lagen, zoals Vermenigvuldigen, Scherm, Overlappen, Zacht licht, Toevoegen, Verdonkeren, Lichter maken en Verschil.
+- **Mix**: mengmodus met andere lagen, zoals Vermenigvuldigen, Scherm, Overlappen, Zacht licht, Toevoegen, Verdonkeren, Lichter maken en Verschil. Net eronder gebruikt **Track Matte** een ander spoor als matte (masker) van de clip, voor tekstvullingen, logo-onthullingen, luma-overgangen en effecten in lagen: kies bij **Spoor kiezen** het spoor dat als masker dient (video, afbeelding, tekst of ondertitel) en bij **Samenstellen met** de modus, **Alpha Matte** (verschijnt waar het spoor bedekt, via de transparantie) of **Luma Matte** (verschijnt waar het spoor licht is; het donkere verdwijnt); **Omkeren** toont de clip waar het spoor niet bedekt. Zolang een clip het spoor als masker gebruikt, verschijnt dat spoor niet zelf, en zonder clip van het bronspoor op dat moment is het masker leeg.
 - **Fades**: **Infaden** en **Geleidelijk uitfaden**, van 0 tot 10 seconden, zodat de clip zacht kan verschijnen en verdwijnen.
-- **Snelheid**: vooraf ingestelde snelheden of een andere snelheid. Onder 1× mengt de optie **Vloeiende slow motion** naburige frames om sprongen te verminderen. **Achteruit afspelen** toont de clip van het einde naar het begin, met de gekoppelde audio ook omgekeerd (ook in het contextmenu van de clip; de clip krijgt het symbool ◀ op de tijdlijn). Dit geldt niet voor bevroren frames. Gebruik bij lange video's proxy's, zodat achteruit afspelen soepel verloopt.
+- **Snelheid**: vooraf ingestelde snelheden of een andere snelheid. Onder 1× mengt de optie **Vloeiende slow motion** naburige frames om sprongen te verminderen. **Achteruit afspelen** toont de clip van het einde naar het begin, met de gekoppelde audio ook omgekeerd (ook in het contextmenu van de clip; de clip krijgt het symbool ◀ op de tijdlijn). Dit geldt niet voor bevroren frames. Bij achteruit afspelen decodeert het programma het voorgaande stuk in blokken en gebruikt het tot 192 MB geheugen per video; gebruik bij lange video's proxy's, zodat het afspelen soepeler verloopt.
   - **Slow motion met interpolatie (optische stroom)**: onder 1× maakt tussenliggende frames die de beweging volgen, wat vloeiender oogt dan een eenvoudige mix. Er is geen model nodig, maar afspelen en exporteren worden trager.
-  - **Curve**: snelheidscurve (speed ramping). Kies **Montage**, **Held**, **Kogel**, **Sprong**, **Versnellen** of **Vertragen**, zodat de clip binnenin versnelt en vertraagt, zonder de duur of het gebruikte deel van de video te wijzigen. **Constant (geen curve)** zet het terug naar normaal. Met een curve is de audio van de clip gedempt. Bijsnijden of splitsen van de clip zet de snelheid ook terug op constant.
+  - **Curve**: snelheidscurve (speed ramping). Kies **Montage**, **Held**, **Kogel**, **Sprong**, **Versnellen** of **Vertragen**, zodat de clip binnenin versnelt en vertraagt, zonder de duur of het gebruikte deel van de video te wijzigen. **Constant (geen curve)** zet het terug naar normaal. Voor een slow motion die soepel versnelt en vertraagt (Time Warp) kiest u **Langzaam in het midden**, **Versnelt aan het einde** of **Puls**, of vinkt u **Time Warp: de curve afvlakken** aan bij een willekeurige curve; de grafiek eronder is een editor van de curve: de horizontale as is de tijd van de clip en de verticale de snelheid (van 0,1× tot 10×, met de stippellijn bij 1×). Sleep een punt om het moment en de snelheid ervan te wijzigen; dubbelklik op een lege plek om een punt te maken en dubbelklik op een punt (of selecteer het en gebruik Delete) om het te verwijderen, waarbij er altijd minstens twee punten overblijven. Met het toetsenbord gaat Tab van het ene punt naar het andere en verplaatsen de pijltjes het geselecteerde punt (met Shift in grotere stappen). De tekst onder de grafiek toont het geselecteerde punt in cijfers, en een volledige sleepbeweging telt als één keer Ongedaan maken. De duur van de clip op de tijdlijn verandert niet. Met een curve volgt de audio van de clip de snelheid (wordt hoger bij versnellen en lager bij vertragen; de optie om de toonhoogte te behouden geldt niet bij een curve). Bij het splitsen of bijsnijden van de clip houdt elk deel het juiste stuk van de curve, zonder te veranderen wat op elk moment te zien is; **Knipsels samenvoegen** voegt delen van dezelfde curve weer samen.
   - **Bewegingsonscherpte**: bewegingsspoor wanneer positie, schaal of rotatie met keyframes zijn geanimeerd. Bij 100% beslaat het spoor het interval van een heel frame.
 - **Frame bevriezen**, **Segment herhalen**, **Beeld vullen**, **90° draaien** en **Spiegelen** horizontaal en verticaal.
 - **Inkomende overgang**: past een overgang toe tussen deze clip en de clip die er op dezelfde spoor voor staat. Om dit te gebruiken, moeten de twee clips aan elkaar grenzen. Je kiest de overgang en de **Duur van de overgang**. Als er geen aansluitende clip ervoor staat (een op zichzelf staande afbeelding, sticker of tekst), is de overgang een inkomende overgang: hij begint aan het begin van de clip en onthult hem over de sporen eronder.
@@ -337,13 +358,14 @@ Dit tabblad bevat de instellingen voor beweging en tijd van de clip:
   - **Schudden**: cameratrilling rond het doel.
   - **Vervaagde achtergrond**: vervaagt alles wat niet de persoon is.
 
-  Tracking gebruikt hetzelfde model voor persoonsuitsnijding als het tabblad **AI** (installeer het via **AI-modellen**, als je het nog niet hebt). Zonder model of zonder persoon in beeld blijft de camera in het midden en wordt de achtergrond niet vervaagd. Het effect verschijnt ook in de lijst met toegepaste effecten op het tabblad **Effecten**.
+  Tracking gebruikt hetzelfde model voor persoonsuitsnijding als het tabblad **Lokale AI** (installeer het via **AI-modellen**, als je het nog niet hebt). Zonder model of zonder persoon in beeld blijft de camera in het midden en wordt de achtergrond niet vervaagd. Het effect verschijnt ook in de lijst met toegepaste effecten op het tabblad **Effecten**.
 - **Retoucheren**: retouchering van het gezicht van de persoon, frame voor frame. Klik op **Schoonheid**, **Make-up** of **Gezichten vervagen** om het effect aan de clip toe te voegen; de instellingen verschijnen direct eronder.
   - **Gezichten vervagen**: zoekt het gezicht in elk frame en verbergt het met **Vervaging**, **Pixeleren** of **Zwarte balk**. Stel de **Intensiteit** en de **Gebiedsgrootte** in. Werkt met één gezicht per frame.
   - **Schoonheid**: **Huid · gladmaken** en **Huid · verhelderen**, **Lachlijnen** en **Wallen onder de ogen** (maken die gebieden zachter), en vormaanpassingen: **Gezicht · smaller**, **Ogen · vergroten**, **Neus · smaller**, **Mond · grootte** en **Wenkbrauwen · optillen** (negatieve waarden doen het tegenovergestelde).
   - **Make-up**: kies een kant-en-klare **Look** (Natuurlijk, Glamour, Nacht of Roze) of **Geen**, en pas elk onderdeel aan: **Wimpers**, **Oogschaduw**, **Eyeliner**, **Wenkbrauwen**, **Lippenstift**, **Blush**, **Omtrek**, **Hooglichten**, **Oogkleur** en **Sproeten**. Oogschaduw, wenkbrauwen, lippenstift, blush en iris hebben elk hun eigen kleur. Een onderdeel met een waarde boven 0% gebruikt zijn eigen waarde en kleur; bij 0% geldt wat de look bepaalt.
+  - **Accessoires op het gezicht**: kies een accessoire in de galerij en pas **Schaal**, **Horizontaal verschuiven**, **Verticaal verschuiven**, **Draaien** en **Dekking** aan. Met **Hoofdkanteling volgen** ingeschakeld draait het accessoire mee met het gezicht. Het effect is 2D (positie, grootte en draaiing in het vlak) en gebruikt het grootste gezicht in het beeld; zonder gezicht verschijnt er niets.
 
-Retoucheren gebruikt het model **Face Mesh V2**, dat 478 punten van het gezicht vindt. Installeer het via **Hulpmiddelen › AI-modellen › Modellen downloaden…** (ongeveer 5 MB). Als het model voor persoonsuitsnijding is geïnstalleerd, helpt het om het hoofd in het beeld te vinden. Zonder het Face Mesh-model of zonder zichtbaar gezicht blijft het beeld zoals het is. Retoucheren werkt het best met een gezicht dat recht naar voren is gericht en een groot deel van het beeld beslaat.
+  Retoucheren gebruikt het model **Face Mesh V2**, dat 478 punten van het gezicht vindt. Installeer het via **Hulpmiddelen › Lokale AI-modellen › Modellen downloaden…** (ongeveer 5 MB). Als het model voor persoonsuitsnijding is geïnstalleerd, helpt het om het hoofd in het beeld te vinden. Zonder het Face Mesh-model of zonder zichtbaar gezicht blijft het beeld zoals het is. Retoucheren werkt het best met een gezicht dat recht naar voren is gericht en een groot deel van het beeld beslaat.
 
 De beschikbare overgangen zijn: Harde snede, Dissolve, Naar zwart faden en weer terug (fade), Zoom, Schuiven (naar links, rechts, boven en onder), Duwen (naar links en rechts), Gordijn (naar links, rechts, boven en onder), Cirkel, Ruit, Klok en Jaloezieën.
 
@@ -361,9 +383,15 @@ Beschikbare visuele effecten:
 - **360° opnieuw kaderen**: zet een 360°-video (equirectangulair, met een breedte die gelijk is aan het dubbele van de hoogte) om in een gewone weergave. Pas de **Richting**, de **Kanteling**, de **Draaiing** en het **Gezichtsveld** aan en kies de **Beeldverhouding van de weergave** (16:9, 9:16, 1:1, 4:3 of 4:5). Maak keyframes van deze waarden zodat de virtuele camera door de video beweegt.
 - **Lenscorrectie**: corrigeert de kromming van rechte lijnen veroorzaakt door groothoeklenzen en actiecamera's (negatieve waarden) of door telelenzen (positieve waarden). **Zoom om de randen te verbergen** vergroot het beeld om lege hoeken weg te werken.
 - **Videoruisonderdrukking**: verzacht de korrel van opnames bij weinig licht. **Details behouden** behoudt meer textuur.
+- **Families van kant-en-klare effecten:** in de galerijen van de bibliotheek staan de nieuwe effecten in acht families: **Kleur en beeld**, **Filmisch**, **Verlichting**, **Vervorming en glitch**, **Deeltjes en omgeving**, **Beweging en camera**, **Compositie** en **Visuele transformatie**. Elke familie heeft voorinstellingen; bij het toepassen van een voorinstelling verschijnen de aanpassingen in de lijst **Toegepaste effecten** en kunnen ze worden gewijzigd.
+- **Kleur en beeld:** **Duotone** (twee kleuren, een in de schaduwen en een in de highlights), **Kleur isoleren** (alleen een kleur blijft in kleur), **Tilt-shift** (een scherpe strook en de rest vervaagd, zoals bij een miniatuur) en **Zachte focus**.
+- **Effecten met stijlen** (elk heeft een stijlkiezer en aanpassingen): **Bioscoop** (filmkorrel, filmbrand, anamorfisch, bokeh, chromatische aberratie), **Verlichting** (stralen, lichtveeg, flits, puls), **Digitaal signaal** (ruis, interferentie, beeldbuisscherm, datacorruptie), **Omgeving** (stof, mist, rook, vonken, gloeiende kooltjes, glitter, bladeren), **Camera** (bewegings- en zoomonscherpte, dollyzoom, handcamera, sporen, snelheidslijnen), **Compositie** (afgeronde hoeken, weerspiegeling in water, dubbel kader) en **Artistieke stijl** (tekenfilm, schets, stripboek, neonomtrek, silhouet, warmtecamera, hologram, röntgen, aquarel, olieverfschilderij).
+- De effecten met toeval (korrel, vonken, ruis en andere) hebben de instelling **Seed (verandert de loting)**: met dezelfde seed is het resultaat in de monitor en bij de export gelijk, en een andere seed verandert de loting. Deze effecten animeren vanzelf volgens de tijd van de clip.
 - **Audiovisualizer**: balken (normaal of gespiegeld) of een golf die meedansen met het geluid van een muziekstuk. Bij het toevoegen kies je het muziekstuk uit de bibliotheek; het moet op de tijdlijn staan. Pas het aantal balken, de hoogte, de kleur en de dekking aan. Gebruik dit op een videoclip of afbeeldingsclip (bijvoorbeeld een achtergrond).
 
 Op de tabbladen **Effecten** en **Kleur** toont de optie **Voor/na vergelijken in de monitor** links van een lijn in de monitor de video zonder effecten en zonder kleurcorrectie, zodat je kunt vergelijken. Sleep het handvat van de lijn naar rechts of links om de verdeling te wijzigen.
+
+**Een effectaanpassing animeren:** naast elke schuifregelaar van een visueel effect staat een knop ◇ (keyframe). Zet de afspeelkop op het gewenste moment en klik erop: de aanpassing wordt geanimeerd en de knop wordt ◆ waar een keyframe staat. Vanaf dan maakt of wijzigt het verplaatsen van de regelaar op een ander moment daar een keyframe, en het programma verandert de waarde geleidelijk tussen de keyframes (vóór het eerste en na het laatste keyframe geldt de waarde van het dichtstbijzijnde keyframe). Bij een geanimeerde aanpassing verschijnen ook de knoppen ◀ en ▶ (naar het vorige of volgende keyframe gaan) en ✕ (alle animatie van de aanpassing verwijderen, met behoud van de waarde van het huidige moment). Klikken op ◆ verwijdert het keyframe van dat moment. De keyframes verschijnen als ruitjes onderaan de clip op de tijdlijn en gaan mee met de clip wanneer je die verplaatst. Bij het splitsen van de clip krijgt elk deel de juiste animatie; bij het bijsnijden van het begin volgt de animatie de inhoud; het wijzigen van de snelheid verandert de tijden van de keyframes niet. Alleen schuifregelaars van visuele effecten kunnen worden geanimeerd (geen stijlkiezers, kleuren, curves of audio-effecten). Een bestand dat met effectanimatie is opgeslagen en in een eerdere versie van het programma wordt geopend, verliest alleen die animatie.
 
 De kaarten van opties die al op de clip zijn toegepast, krijgen een opvallende rand. Dubbelklik op een toegepaste kaart om de optie ongedaan te maken: het effect wordt verwijderd, of bij een kleurvoorinstelling de aanpassingen die die heeft gemaakt (zolang je ze niet hebt gewijzigd).
 
@@ -382,7 +410,12 @@ Hieronder, bij **Kleurhulpmiddelen** (en in de sectie **Kleur** van de bibliothe
 - **3D-LUT (.cube)**: past een kleurtabel in het .cube-formaat toe, die veel wordt gebruikt om de video een stijl te geven. Kies de intensiteit met de schuifregelaar.
 - **HSL**: past kleurtoon, verzadiging en luminantie van elk kleurbereik aan (rood, oranje, geel, groen, cyaan, blauw, paars en magenta) zonder de andere te wijzigen, bijvoorbeeld alleen het blauw van de lucht. Grijs, zwart en wit veranderen niet.
 - **HDR**: HDR-uitstraling, die schaduwen en highlights herstelt en de details versterkt. Heeft intensiteit, schaduwen, highlights, details en levendigheid.
-- **Kleur afstemmen**: stemt de kleur en het contrast van een clip af op die van een andere. Selecteer de clip en gebruik **Kleur afstemmen op vorige clip** op het tabblad **AI**: het programma vergelijkt drie frames van elke clip en maakt het effect, met versterking en verschuiving per kanaal. Pas de **Intensiteit** aan voor een middenweg.
+- **Nachtzicht**: verbetert video's die 's nachts zijn opgenomen. Bij **Donker** maakt het de schaduwen lichter en herstelt het details zonder de lichten te overbelichten; bij **Goed verlicht** vermindert het de ruis en beheerst het zeer heldere uithangborden en lantaarnpalen. Heeft scènetype, intensiteit, ruis verminderen en highlights beschermen.
+- **Kleur automatisch corrigeren** en **Kleurenpaletten**: op het tabblad **Lokale AI**, in de sectie **Kleur**, analyseert de knop **Kleur automatisch corrigeren** enkele frames van de clip en voegt een effect **Kleuraanpassingen** toe met belichting, contrast, kleurzweem en verzadiging die al zijn afgesteld (zonder AI-model, alleen op deze computer); als de kleur al in balans is, verandert er niets. Daaronder passen de **Kleurenpaletten** (Zwart-wit, Cinema, Warm, Koel en andere) met één klik een stijl toe. De waarden blijven bewerkbaar op het tabblad **Kleur**, en **Ongedaan maken** (Ctrl+Z) draait alles terug.
+- **Kleur afstemmen**: stemt de kleur en het contrast van een clip af op die van een andere. Selecteer de clip en gebruik **Kleur afstemmen op vorige clip** op het tabblad **Lokale AI**: het programma vergelijkt drie frames van elke clip en maakt het effect, met versterking en verschuiving per kanaal. Pas de **Intensiteit** aan voor een middenweg.
+
+
+![Tabblad Lokale AI, sectie Kleur: Kleur automatisch corrigeren, kleurenpaletten met één klik en Kleur afstemmen op vorige clip.](imagens/en/ia-local-cor.jpg)
 
 ### Maskers, volgen en stabilisatie
 
@@ -391,10 +424,25 @@ Hieronder, bij **Kleurhulpmiddelen** (en in de sectie **Kleur** van de bibliothe
 Deze functies staan op het tabblad **Compositie**. Ze werken voor video's, afbeeldingen, teksten en grafische elementen.
 
 - **Maskers**: maak een vorm met **+ Rechthoek**, **+ Ellips** of **+ Vrije vorm** (punten, met Ctrl+klik in de monitor). Het masker snijdt af wat van de clip zichtbaar is. Je kunt maskers optellen, aftrekken of de doorsnede nemen, het masker omkeren en de contour verzachten.
+- **Slim penseel**: bij **+ Slim penseel** haal je het penseel over een willekeurig object in de monitor (een persoon, een hoed, een auto) en de AI tekent het masker ervan meteen. Klik of sleep om op te nemen; **Alt+klik** of de rechtermuisknop sluit uit wat is blijven staan. **Enter** (of **Accepteren**, in de balk boven de monitor) maakt het masker, **Esc** annuleert en **Backspace** maakt het laatste punt ongedaan. Het gemaakte masker is een gewoon vrij masker: pas de punten, de verzachting, de omkering en de vormsleutel aan zoals bij de andere. Het gebruikte frame is dat van de cursor, en het verplaatsen van de cursor annuleert het penseel. Als het model voor slimme selectie (SAM 2, ongeveer 190 MB) nog niet is geïnstalleerd, toont de sectie zelf de knop **Model voor slimme selectie installeren**. Alles draait op deze computer.
+- **Het object in de video volgen**: kies met een geselecteerd vrij masker bij **Het object in de video volgen** de **Richting** (van de cursor naar het einde, naar het begin, of de hele clip) en de **Modus** (Snel, Evenwichtig of Nauwkeurig) en klik op **Object volgen**. Het masker volgt het object en krijgt vormsleutels. Om te corrigeren past u de vorm op een frame aan en volgt u opnieuw vanaf daar. Met een videokaart duurt het ongeveer 0,2 s per verwerkt frame; op de processor ongeveer 2 s. Het volgen toont de geschatte tijd voordat het begint en stopt vanzelf bij een scènewisseling (het masker wordt vanaf daar niet meer gewijzigd). Als het object bij een scènewisseling verdwijnt, stopt het volgen daar; **Doorgaan in de volgende opname** brengt de cursor naar het eerste frame van de volgende opname en schakelt het slimme penseel in, al met een punt waar het object was, zodat u het object opnieuw markeert en vanaf daar volgt. De geschatte tijd past zich aan de gemeten tijd van het laatste volgen aan, zonder het laden van het model mee te rekenen.
+- **Object gebruiken**: met een geselecteerd masker combineren de knoppen **Kleur alleen op het object**, **Achtergrond vervagen**, **Zwart-witte achtergrond** en **Object vrijstellen** het masker (opties Omkeren en Kleurmasker) met een effect in één bewerking, en het gevolgde masker blijft gelden gedurende de video. De effecten van de clip gelden dan alleen binnen (of alleen buiten) het masker. Nog drie knoppen: **Kleur van het object corrigeren** analyseert alleen de pixels van het object (volgens het geanimeerde masker) en past daar met één klik de kleurcorrectie op toe; **Object op een eigen laag** kopieert het object naar een nieuw spoor boven de clip, om het te verplaatsen, draaien, vergroten of van effecten te voorzien zonder de achtergrond aan te raken; en **Object verwijderen** vult het gebied van het masker, in alle frames van de clip, met de achtergrond die waarschijnlijk erachter zit (model MI-GAN, geïnstalleerd met de knop die daar zelf verschijnt; draait op de videokaart, ongeveer 0,04 s per frame (op de processor ongeveer 0,5 s), en de geschatte tijd verschijnt voordat het begint; als het volgen van het masker eindigt voor het einde van de clip, waarschuwt het programma. Het model LaMa, langzamer en alleen op de processor, wordt nog steeds geaccepteerd als het al is geïnstalleerd). De nieuwe video vervangt die van de clip, zonder het masker, en **Ongedaan maken** brengt het origineel terug.
 - **Kleurmasker (alleen effecten)**: als dit is ingeschakeld, snijdt het masker de clip niet bij; het beperkt de kleurcorrectie en de effecten tot het gebied ervan (bijvoorbeeld alleen het gezicht lichter maken of alleen een bord vervagen). De verzachte rand van het masker zorgt voor de overgang.
 - **Vormsleutel**: met de knop **◇ Vormsleutel** verandert het masker in de loop van de tijd van vorm.
 - **Bewegingsvolging**: markeer een object in de monitor, klik op **Volgen** en het programma volgt dat object. Een andere clip kan dan de beweging volgen met de optie **Volgen**. Gebruik **Loslaten** om uit te schakelen.
+- **Aan het gezicht verankeren**: kies met een geselecteerde tekst, afbeelding, vorm of sticker (op een spoor boven een video met een persoon) de video, het **gezichtspunt** (midden van de ogen, linker- of rechteroog, neus, mond, voorhoofd, kin of wangen; links en rechts zijn zoals u het op het scherm ziet) en klik op **Verankeren**. Het programma meet het gezicht één keer, op uw computer, en het element volgt dan het punt. Pas de **X-verschuiving** en **Y-verschuiving**, de **Afvlakking** aan en vink **De schaal van het gezicht volgen** en **Hoofdkanteling volgen** aan als u wilt. De statusregel toont **Gezicht gevonden** of **Geen gezicht in dit beeld**: zonder gezicht blijft het element 0,5 s op de laatste positie en verdwijnt dan, en het verschijnt weer wanneer het gezicht terugkomt. Alleen het hoofdgezicht in het beeld wordt gevolgd. **Opnieuw analyseren** meet opnieuw, **Loslaten** schakelt uit en **Analyse wissen** wist ook de meting van de video. Dit gebruikt het model voor gezichtspunten (hetzelfde als **Video › Retoucheren**); zonder dat model verschijnt de knop **Het gezichtspuntenmodel installeren** op het tabblad zelf. Er wordt niets naar de cloud verzonden.
 - **Stabilisatie**: **Analyseren en stabiliseren** meet de beweging van de camera en compenseert trillingen. Pas de **Zachtheid** en de **Vergroting** van het beeld aan. Gebruik **Stabilisatie verwijderen** om ongedaan te maken.
+
+
+![Slim penseel in de monitor: de contour van het object verschijnt meteen, met de balk Punt ongedaan maken, Accepteren en Annuleren buiten de video.](imagens/en/mascaras-pincel.jpg)
+
+![Tabblad Compositie: Object gebruiken (Kleur alleen op het object, Achtergrond vervagen, Zwart-witte achtergrond, Object vrijstellen) en Het object in de video volgen, met richting, modus en geschatte tijd.](imagens/en/mascaras-acompanhar.jpg)
+
+![Tabblad Compositie, sectie Maskers: **+ Slim penseel**, **+ Rechthoek**, **+ Ellips** en **+ Vrije vorm**, het masker in de lijst en de knoppen om te bewerken, een vormsleutel te maken en te verwijderen.](imagens/en/mascaras-formas.jpg)
+
+![Tabblad Compositie: combinatie, volgen, omkeren, kleurmasker (alleen effecten), zachte contour, rand verzachten, inkrimpen/uitbreiden en dekking.](imagens/en/mascaras-ajustes.jpg)
+
+![Tabblad Compositie: Bewegingsvolging, Beweging volgen en Stabilisatie.](imagens/en/rastreamento.jpg)
 
 ### Grafische elementen en vormen
 
@@ -403,6 +451,8 @@ Deze functies staan op het tabblad **Compositie**. Ze werken voor video's, afbee
 In de sectie **Grafische elementen** van de bibliotheek dubbelklik je op een vorm om die op de cursor in te voegen. De beschikbare vormen zijn: Rechthoek, Afgeronde rechthoek, Cirkel, Lijn, Pijl, Ster, Zeshoek, Tekstballon en Hart. Je kunt de opvulling en de omtrekkleur aanpassen op het tabblad **Compositie**.
 
 Je kunt ook een vectorafbeelding importeren met de knop **SVG importeren…**.
+
+Onder **Stickers** staan 14 eigen tekeningen van het programma (ster, hart, vlam, bliksem, kleine kroon, hartjesbril, lippen, spraak- en gedachtewolkjes, pijl, uitroepteken, glinstering, wolk en traan). Klik op een sticker om die op de cursor in te voegen gedurende 4 seconden (hij komt ook in de bibliotheek, in de categorie Stickers) en gebruik **Aan het gezicht of aan tracking verankeren…** om het tabblad **Compositie** te openen met de sticker geselecteerd en hem vast te zetten aan een punt van het gezicht of aan een tracking.
 
 Onder **Stickers** staan de stickers van de geïnstalleerde pakketten. Het programma bevat al het pakket **Basis**, met 96 stickers: voor algemeen gebruik (pijlen, markeringscirkel, goed en fout, tekstballonnen, hart, ster, emoji's, knoppen Abonneren en Leuk vinden, labels zoals Nieuw en Aanbieding, en meer), geometrische vormen (cirkel, vierkant, rechthoek, driehoek, ruit, vijfhoek en zeshoek), kaartspelden met een vierkante, ronde, zeshoekige, ruitvormige, sterachtige, hartvormige of driehoekige kop, en kaartspelden voor interessepunten in de stad (luchthaven, bushaltes, trein en metro, ziekenhuis, politie, brandweer, school, museum, park, restaurant, hotel, en meer). Het pakket kan niet worden verwijderd, maar wel worden geëxporteerd. Klik op een sticker om die op de cursor in te voegen gedurende 3 seconden, op 40% van de grootte (aan te passen op het tabblad **Video**), op een vrij beeldspoor (of op een nieuw spoor met de naam **Stickers**). De afbeelding komt ook in de bibliotheek, in de categorie **Stickers**.
 
@@ -437,8 +487,8 @@ Om een kant-en-klare tekst opnieuw te gebruiken (stijl, animaties en duur), sele
 
 Ondertitels zijn teksten met tijdstip, geordend op het ondertitelspoor. Om ermee te werken:
 
-- **Hulpmiddelen › Ondertitels importeren (SRT/VTT)…**: haalt een klaar ondertitelbestand binnen.
-- **Hulpmiddelen › Ondertitels exporteren (SRT/VTT)…**: slaat de ondertitels van het project op als SRT- of VTT-bestand.
+- **Hulpmiddelen › Ondertitels importeren (SRT/VTT)…**: haalt een klaar ondertitelbestand binnen (SRT, VTT of ASS/SSA). De geïmporteerde ondertitels en die door de AI gegenereerd zijn komen op een eigen ondertitelspoor, dat u apart beheert, opmaakt, uitlijnt en exporteert.
+- **Hulpmiddelen › Ondertitels exporteren (SRT/VTT)…**: slaat de ondertitels van het project op als SRT-, VTT- of ASS-bestand; bij het exporteren van de video kan het ondertitelbestand naast de video ook SubStation Alpha (.ass) zijn.
 - **Hulpmiddelen › Ondertitel-editor**: opent een venster om alle ondertitels te bekijken en te bewerken. Je kunt ondertitels toevoegen en verwijderen, de tekst en de tijdstippen bewerken, naar een bepaalde ondertitel gaan en alle ondertitels in één keer verschuiven, in seconden.
 - **Ondertitels genereren**: maakt automatisch ondertitels op basis van de spraak. Zie de sectie Kunstmatige intelligentie.
 
@@ -490,11 +540,11 @@ De effecten worden toegepast in de volgorde waarin ze staan in de lijst **Toegep
 
 ## Kunstmatige intelligentie
 
-![Sectie AI van de bibliotheek en het tabblad Kunstmatige intelligentie van de eigenschappen.](imagens/en/ia.jpg)
+![Tabblad Lokale AI van de eigenschappen, met Achtergrond en personen, Scènes en Kleur.](imagens/en/ia.jpg)
 
-De AI-functies die in deze sectie worden beschreven draaien alleen op uw eigen computer. Er wordt geen video, audio, afbeelding of tekst naar het internet verstuurd. AI in de cloud is een afzonderlijke, optionele functie die standaard is uitgeschakeld: zie **AI-centrum (AI in de cloud)**, verderop in deze sectie.
+De AI-functies die in deze sectie worden beschreven draaien alleen op uw eigen computer. Er wordt geen video, audio, afbeelding of tekst naar het internet verstuurd. AI in de cloud is een afzonderlijke, optionele functie die standaard is uitgeschakeld: zie **AI-centrum (AI in de cloud)**, het volgende onderwerp.
 
-De functies staan op het tabblad **AI** van de eigenschappen, wanneer u een clip op de tijdlijn selecteert. De sectie **AI** van de bibliotheek geeft een overzicht van de functies en heeft de knop **AI-modellen beheren…**, die de modelbeheerder opent.
+De functies staan op het tabblad **Lokale AI** van de eigenschappen, wanneer u een clip op de tijdlijn selecteert. De lokale modellen worden beheerd via **Hulpmiddelen › Lokale AI-modellen**. Het tabblad **Externe AI** (paneel Eigenschappen, rechts) is voor de externe AI: kies een model van de ingeschakelde aanbieders (die al een sleutel hebben), gebruik de op de tijdlijn geselecteerde clip (het hele bestand) en de media van het tabblad Bibliotheek als invoer, en verzend. De verzending vraagt om uw toestemming en verschijnt ook in het Centrum voor externe en cloud-AI's (Taken, Verbruiksgeschiedenis, Bibliotheek). Het resultaat wordt bekeken in de monitor van de editor, met **Controleren in de monitor**, en **Invoegen op de tijdlijn** brengt het naar het project.
 
 ### Benodigde modellen
 
@@ -513,7 +563,12 @@ Elke functie gebruikt een AI-model. Het model van **Achtergrond verwijderen** is
 | Segmenten zonder spraak verwijderen | Silero VAD 5 | Ja, ongeveer 2,3 MB | Alleen CPU |
 | Scènes detecteren | TransNetV2 | Ja, ongeveer 31 MB | CPU of GPU |
 | Afbeelding verbeteren | Swin2SR licht 2× | Ja, ongeveer 8 MB | CPU of GPU |
+| Video 4× vergroten (snel) | Real-ESRGAN algemeen | Ja, ongeveer 2 MB | CPU of GPU |
+| Video 4× vergroten (volledig) | Real-ESRGAN RRDBNet | Ja, ongeveer 64 MB | CPU of GPU (aparte videokaart) |
+| Video 4× vergroten (anime) | APISR | Ja, ongeveer 6 MB | CPU of GPU |
 | Retoucheren (schoonheid en make-up) en gezichten vervagen | Face Mesh V2 | Ja, ongeveer 5 MB | Alleen CPU |
+| Slim penseel en object volgen | SAM 2.1 Tiny | Ja, ongeveer 181 MB | CPU of GPU |
+| Object verwijderen | MI-GAN (LaMa) | Ja, ongeveer 27 MB (LaMa: 198 MB) | CPU of GPU |
 | Virtuele assistent (antwoorden in natuurlijke taal) | Phi-4-mini-instruct | Ja, ongeveer 3,2 GB | CPU of GPU |
 
 Scènedetectie werkt ook zonder het TransNetV2-model, door de beelden van de video met elkaar te vergelijken. In dat geval is de nauwkeurigheid lager.
@@ -524,9 +579,9 @@ Spraakherkenning (ondertitels) gebruikt Silero VAD om de fragmenten met spraak t
 
 ### Achtergrond verwijderen
 
-![Tabblad AI, met Achtergrond verwijderen bovenaan.](imagens/en/remover-fundo.jpg)
+![Tabblad Kunstmatige intelligentie, met Achtergrond verwijderen bovenaan.](imagens/en/remover-fundo.jpg)
 
-Scheidt de persoon van de achtergrond en maakt de achtergrond transparant, of vervangt deze door iets anders. Gebruik het tabblad **AI**, met **Achtergrond verwijderen met AI**. De afbeelding boven de knop toont het resultaat: de uitgeknipte persoon, op het schaakbordpatroon dat transparantie aangeeft.
+Scheidt de persoon van de achtergrond en maakt de achtergrond transparant, of vervangt deze door iets anders. Gebruik het tabblad **Lokale AI**, met **Achtergrond verwijderen met AI**. De afbeelding boven de knop toont het resultaat: de uitgeknipte persoon, op het schaakbordpatroon dat transparantie aangeeft.
 
 - **Nieuwe achtergrond**: kies **Transparant**, **Egale kleur**, **Vervaging** of **Afbeelding of video uit de bibliotheek**. Bij die laatste kiest u het bestand bij **Achtergrondmedia**.
 - **Behouden**: laat de persoon (voorgrond) of de achtergrond staan, om de persoon te verwijderen.
@@ -540,9 +595,11 @@ Gebruik **Persoon volgen met AI** om een volging van de persoon te maken. Daarna
 
 ### Ondertitels genereren
 
+![Tabblad Lokale AI, sectie Automatische ondertitels: de spraaktaal en de knop Ondertitels genereren.](imagens/en/ia-local-legendas.jpg)
+
 Maakt automatisch ondertitels op basis van de spraak in de clip.
 
-1. Selecteer de clip en ga naar het tabblad **AI**.
+1. Selecteer de clip en ga naar het tabblad **Lokale AI**.
 2. Kies bij **Spraaktaal** Portugees, Engels, Spaans, Frans, Duits of de automatische taal. De lijst staat standaard op de geselecteerde interfacetaal.
 3. Klik op **Ondertitels genereren met AI**.
 4. De ondertitels verschijnen op het ondertitelspoor. Controleer ze in de **Ondertitel-editor**.
@@ -551,10 +608,19 @@ De herkenning draait op de processor en duurt ongeveer 4 minuten voor een video 
 
 ### Stem isoleren en ruis verminderen
 
+![Tabblad Lokale AI, sectie Stem: de originele audio dempen, de stem isoleren en ruis verminderen, met de intensiteit.](imagens/en/ia-local-isolar-voz.jpg)
+
 - **Stem isoleren met AI**: scheidt de stem van de omgeving. Het programma maakt twee nieuwe sporen aan, één met de stem en één met de omgeving.
 - **Ruis verminderen met AI**: vermindert de achtergrondruis, met de gekozen **Sterkte van ruisonderdrukking**. Handig voor opnames met gesis of gezoem.
+- **Stem verbeteren**: voegt aan de stapel van de audioclip ruisonderdrukking, equalizer (afsnijding van lage tonen en presence) en compressor toe, al afgesteld. De regelaars **Helderheid** en **Rijkdom** (0 tot 100) passen de effecten meteen aan, tijdens het afspelen. Er wordt geen audiobestand herschreven, en de effecten blijven bewerkbaar op het tabblad **Effecten**; **Verbetering verwijderen** haalt ze allemaal in één keer weg.
+- **Kant-en-klare scenario's**: **Vlog buiten** (meer ruisonderdrukking en afsnijding van lage tonen, voor wind en verkeer), **Groepsinterview** (gelijkmatiger stemmen, zonder galm), **Voice-over binnenshuis** (volle, warme stem, met korte galm) en **Stem met achtergrondmuziek**. Elk scenario kiest alleen de waarden van **Helderheid**, **Rijkdom** en **Verfraaiing**; daarna past u ze naar wens aan. Bij **Stem met achtergrondmuziek** zoekt het programma ook de spraak in de stemclip (model voor spraakdetectie) en verlaagt het de muziek die tegelijk op een ander audiospoor speelt in de fragmenten met spraak, zoals bij **Dempen onder spraak**. Zonder muziek of zonder het model wordt alleen de stem aangepast en waarschuwt het programma.
+- **Kalibratie en AI in de scenario's**: met **Kalibreren op de audio van de clip** ingeschakeld meet het programma het oorspronkelijke geluid (achtergrondruis, laag gerommel zoals wind en verkeer, toon van de stem, volumeverschillen en galm van de ruimte) en stemt het **Helderheid**, **Rijkdom** en **Verfraaiing** af op die metingen, in plaats van vaste waarden te gebruiken; zonder duidelijke spraak gebruikt het de waarden van het scenario. Met **Ruis eerst verminderen met AI** gaat de audio één keer door de AI-ruisonderdrukking (GTCRN), naar een nieuw spoor (het origineel wordt gedempt als het vakje Originele audio dempen is aangevinkt), en de realtime-effecten gaan naar de nieuwe audio, zonder de gewone ruisonderdrukking. Bij **Stem met achtergrondmuziek**, als de muziek in hetzelfde spoor is gemengd, scheidt het programma stem en omgeving met hetzelfde model, behandelt de stem en verlaagt de omgeving in de fragmenten met spraak. Dit vereist het model voor stemverbetering; **Ongedaan maken** (Ctrl+Z) draait elke stap terug.
+- **Stem verfraaien**: geeft de stem warmte, glans en een korte galm, ook in realtime, met de regelaar **Verfraaiing** (0 tot 100) en de knop **Verfraaiing verwijderen**. De AI-ruisonderdrukking (GTCRN) blijft een stap die het fragment verwerkt en één keer wordt toegepast; de verbetering en de verfraaiing zijn realtime-effecten.
 
 Deze bewerkingen worden uitgevoerd op de audio van de clip, zoals die op de tijdlijn klinkt. Met het vinkje **Originele audio dempen** hoort u het oude geluid niet samen met het nieuwe.
+
+
+![Tabblad Lokale AI: Stem, Stem verbeteren (kant-en-klare scenario's, helderheid en rijkdom) en Stem verfraaien.](imagens/en/ia-local-voz.jpg)
 
 ### Segmenten zonder spraak verwijderen
 
@@ -564,29 +630,39 @@ Zoekt de segmenten zonder spraak en verwijdert ze uit de clip. Gebruik **Minimal
 
 Zoekt de scènewisselingen van de video en maakt bij elke wisseling een markering.
 
-1. Selecteer de clip en ga naar het tabblad **AI**.
+1. Selecteer de clip en ga naar het tabblad **Lokale AI**.
 2. Stel de **Gevoeligheid voor scènes** in. Hoe hoger, hoe meer scènes er worden gevonden.
 3. Vink **De clip splitsen bij elke scène** aan als u wilt dat de clip bij elke scène wordt geknipt.
 4. Klik op **Scènes detecteren**.
 
 ### Afbeelding verbeteren
 
-Vergroot een foto 2× door de details te reconstrueren. Selecteer de afbeelding, ga naar het tabblad **AI** en klik op **Afbeelding verbeteren met AI**. De clip gebruikt daarna de nieuwe afbeelding. Om terug te gaan naar het origineel, gebruikt u **Ongedaan maken**.
+Vergroot een foto 2× door de details te reconstrueren. Selecteer de afbeelding, ga naar het tabblad **Lokale AI** en klik op **Afbeelding verbeteren met AI**. Als het model nog niet is geïnstalleerd, verschijnt de knop **Het verbeteringsmodel installeren** op het tabblad zelf. De clip gebruikt daarna de nieuwe afbeelding. Om terug te gaan naar het origineel, gebruikt u **Ongedaan maken**. Zonder het Swin2SR-model gebruikt de functie een van de al geïnstalleerde modellen voor videovergroting (Real-ESRGAN of APISR): foto's tot 2 megapixel worden 4× groter en grotere worden 2×.
+
+Vergroot het stuk van de videoclip 4× door de details te reconstrueren, en maakt een nieuwe video (met de originele audio) die de clip daarna gebruikt; om terug te gaan naar het origineel gebruikt u **Ongedaan maken**. Selecteer de clip, ga naar het tabblad **Lokale AI**, sectie **Video vergroten (4×)**, kies het model en klik op **Video vergroten**. De toepassing beoordeelt uw computer (videokaart, geheugen) en geeft het meest geschikte model aan, met een tijdschatting: **Real-ESRGAN snel** is voor gewone video's en computers zonder aparte videokaart; **Real-ESRGAN volledig** geeft de beste getrouwheid bij echte video's, maar vraagt een aparte videokaart; **APISR** is voor anime en tekenfilms. De optie **Beperken tot 4K** beperkt het resultaat tot 3840 × 2160 wanneer 4× daarboven zou uitkomen. Het werk draait op deze computer, frame voor frame, en kan worden geannuleerd.
+
+
+![Tabblad Lokale AI: Video vergroten (4×), met de aanbeveling van het model voor de computer, de geschatte tijd en de knop om het model te installeren.](imagens/en/ia-local-ampliar.jpg)
+
+### Een verwerking annuleren
+
+Terwijl een AI-functie draait, verschijnt een voortgangsbalk. Klik op **AI-verwerking annuleren** om te stoppen.
 
 ### Virtuele assistent
 
-Beantwoordt vragen over het programma en over videobewerking, op basis van deze handleiding, in de taal van het programma en zonder internet. Open de assistent via **Help › Virtuele assistent** (Shift+F1): het paneel verschijnt rechts van de editor. Typ de vraag en druk op Enter (Shift+Enter maakt een nieuwe regel); zonder gesprek stelt het paneel enkele vragen voor.
+Beantwoordt vragen over het programma en over videobewerking, op basis van deze handleiding, in de taal van het programma en zonder internet. Open de assistent via **Help › Virtuele assistent** (Shift+F1): het paneel verschijnt rechts van de editor. Typ de vraag en druk op Enter (Shift+Enter maakt een nieuwe regel); zonder gesprek stelt het paneel enkele vragen voor. De assistent opent ook binnen het AI-centrum, met de knop **Virtuele assistent**.
 
 ![Virtuele assistent die een vraag beantwoordt, met het aangegeven gedeelte van de handleiding.](imagens/en/assistente.jpg)
 
+- Naast de handleiding kent de assistent de **AI's van de editor**: de aanbieders, de modellen, wat elk doet, de prijzen en de parameters van het **AI-centrum**, en de **lokale AI's** (wat elk model mogelijk maakt, grootte, licentie en gebruik). Vraag bijvoorbeeld "welk model genereert video op basis van tekst en wat kost het bij elke aanbieder?", "welke lokale AI vermindert de ruis van de stem?" of "lokale AI of AI in de cloud: wat kies ik?". De waarden komen uit de catalogus in gebruik, met de datum van controle; de assistent verzint geen prijs die de catalogus niet bevat.
 - Met het taalmodel **Phi-4-mini** geïnstalleerd schrijft de assistent een kort antwoord, met alleen de fragmenten van de handleiding die hij heeft gevonden, en toont hij de **Bron in de handleiding**: klik erop om de handleiding bij dat gedeelte te openen. De stopknop onderbreekt het antwoord.
 - Zonder het model toont de assistent de gedeelten van de handleiding die het onderwerp behandelen, elk met een fragment en de knop **Openen in de handleiding**. De melding bovenaan het paneel installeert het model (ongeveer 3,2 GB, eenmalig gedownload van de officiële bronnen) zonder de editor te verlaten; **Nu niet** verbergt de melding.
 - Het model gebruikt de videokaart wanneer het **AI-apparaat** op **GPU (DirectML)** staat (onder **Instellingen › Prestaties**), anders de processor. De eerste vraag duurt een paar seconden langer, omdat het model wordt geladen; bij het sluiten van het paneel verdwijnt het uit het geheugen.
 - **Nieuw gesprek** wist het gesprek. De antwoorden kunnen fouten bevatten: controleer ze in het aangegeven gedeelte.
 
-### AI-centrum (AI in de cloud)
+## AI-centrum (AI in de cloud)
 
-Het **AI-centrum** brengt de AI die op uw computer draait en de AI in de cloud samen op één plek. Open het via **Hulpmiddelen › AI-centrum**. AI in de cloud is **optioneel en staat uit**: zolang u die niet inschakelt, verlaat niets uw computer, en de editor en alle hierboven beschreven AI-functies werken gewoon, ook zonder internet.
+Het **Centrum voor externe en cloud-AI's** brengt de AI die op uw computer draait en de AI in de cloud samen op één plek. Open het via **Hulpmiddelen › Centrum voor externe en cloud-AI's**. AI in de cloud is **optioneel en staat uit**: zolang u die niet inschakelt, verlaat niets uw computer, en de editor en alle hierboven beschreven AI-functies werken gewoon, ook zonder internet. De knop **Virtuele assistent**, rechts in de tabbalk van het Centrum, opent de assistent in een paneel rechts, over de inhoud; hij antwoordt op basis van de handleiding en de catalogus van AI's.
 
 ![Overzicht van het Centrum voor externe en cloud-AI's, met de aanbieder, de uitgaven van de maand en de snelle acties.](imagens/en/central-visao-geral.jpg)
 
@@ -602,9 +678,11 @@ Het Centrum heeft negen onderdelen, in tabbladen bovenaan: **Overzicht**, **Bibl
 
 Kies in **Aanbieders** de aanbieder, plak de API-sleutel in **Plak de API-sleutel** en klik op **Sleutel opslaan**: het programma test de sleutel bij de aanbieder en schakelt de cloud en die aanbieder in (u kunt ze uitschakelen wanneer u wilt). De sleutel wordt bewaard in de wachtwoordkluis van het systeem (Credential Manager in Windows, Secret Service in Linux), nooit in een configuratie- of projectbestand. Als het systeem geen kluis heeft, is AI in de cloud niet beschikbaar; de rest van het programma verandert niet. **Sleutel verwijderen** wist de sleutel uit de kluis. Elke aanbieder toont de tekst **Klaar voor gebruik** met het echte saldo van het account wanneer de aanbieder er een opgeeft (in dollars, tegoeden of tekens, afhankelijk van de aanbieder) of het bedrag dat nog binnen uw kostenlimieten past.
 
+Er zijn drie aanbieders toegevoegd: **Alibaba** (Model Studio, met de modellen Wan 3.0, Wan 2.7 en Wan 2.6), **BytePlus** (ModelArk, met Seedance 2.5, 2.0 en 1.0) en **Vidu** (Vidu Q3 Pro, Q3 Turbo en Q3 Pro Fast). **Alibaba** scheidt de bronnen per regio, en de API-sleutel, het ingeschakelde model en het adres moeten uit dezelfde regio komen. Daarom heeft de kaart van Alibaba, in **Aanbieders**, de regiobeheerder: kies de **Regio** (Singapore, Peking, Virginia, Tokio, Frankfurt of Hongkong), vul de **Workspace ID** en de **API-sleutel** in en klik op **Bewaren en valideren**. Het programma stelt zelf het juiste adres van de regio samen (u typt geen adres), toont de modellen die erin beschikbaar zijn, valideert de verbinding en bewaart de sleutel alleen in de kluis van het systeem, één per regio. Er kan meer dan één regio worden ingesteld; kies bij het verzenden van een verzoek in welke het gaat. De knoppen **?** naast **Regio**, **Workspace ID** en **API-sleutel** leggen elke identificatie uit en waar u die vindt in de console van de aanbieder. De prijzen van Vidu en BytePlus zijn schattingen, omgerekend uit de officiële tabellen, en verschijnen als wachtend op validatie totdat ze met een echte sleutel zijn gecontroleerd. Tip over Alibaba: de **Workspace ID** is het eerste deel van de **API Host** die de console toont in Workspace Management (in het adres `meu-workspace.ap-southeast-1.maas.aliyuncs.com` is dat `meu-workspace`); u kunt ook de hele API Host in het veld plakken. Gebruik niet de **AccessKey ID** (begint met `LTAI`), want dat is een andere referentie. **BytePlus** genereert nu ook **afbeeldingen** (Seedream 5.5, 5.0 Pro, 5.0 Flash, 5.0 Lite, 4.5 en 4.0) en **audio** (Seed-Audio 1.5: tekst naar audio, referentieaudio of -afbeelding en scheiden van sporen; bij het scheiden komen alle sporen in de bibliotheek van het project). **Vidu** biedt nu video Q4 Preview, Q3, Q2, Q1 en 2.0 (ook met referentieafbeeldingen), **afbeeldingen** (Q2 en Q1) en **audio** (Audio 1.0, tekst naar audio en geluidseffecten met timing). Als u een taak **Annuleert** die de aanbieder niet kan annuleren, blijft de toepassing de taak volgen en downloadt ze het resultaat zodra het klaar is (de taak kan in rekening worden gebracht); een tweede klik op **Annuleren** stopt met wachten. **Vidu gebruiken:** de API van Vidu is een apart product, gefactureerd in **tegoeden** die in pakketten worden gekocht op de site van het platform (platform.vidu.com); een abonnement op de site of de gewone app van Vidu geeft geen API-tegoeden. Maak het account aan, genereer de **API-sleutel** in de console, koop tegoeden en plak de sleutel in de kaart van Vidu, in **Aanbieders**. Elke generatie verbruikt tegoeden van het account, en de toepassing toont de schatting voordat ze verzendt. De prijzen in de toepassing zijn schattingen die op validatie wachten (1 tegoed komt overeen met US$ 0,005 in de officiële tabel; de pakketten kunnen per tegoed goedkoper uitvallen). Zonder tegoeden op het account wordt de generatie niet uitgevoerd.
+
 ![Modelcatalogus, met de filters, de lijst met modellen en het formulier van het gekozen model.](imagens/en/central-catalogo.jpg)
 
-De **Modelcatalogus** toont elk model één keer, met de aanbieders die het aanbieden, de prijzen van elk en de mogelijkheden van elke toegang. Gebruik de **Filters** (**Aanbieder**, **Soort inhoud** en **Wat het model doet**), de zoekopdracht **Zoek model, mogelijkheid of beschrijving…**, het filter **Weergeven** (alle, ingeschakelde of niet-ingeschakelde) en **Sorteren op**; **Filters wissen** begint opnieuw. Elk model toont of het **Ingeschakeld** of **Niet ingeschakeld** is. Een toegang die nog niet met een echte sleutel is gevalideerd, staat als wachtend op validatie; hij kan worden gebruikt zodra de aanbieder een sleutel heeft, maar de verzending kan mislukken, en het programma waarschuwt daarvoor voordat u toestemming geeft. Als u een model kiest, toont het formulier ernaast de velden ervan (prompt, beeldverhouding, duur, referentiebestanden…), met de knop **?** die elk veld uitlegt, en limieten die het programma controleert vóór de verzending.
+De **Modelcatalogus** toont elk model één keer, met de aanbieders die het aanbieden, de prijzen van elk en de mogelijkheden van elke toegang. Gebruik de **Filters** (**Aanbieder**, **Soort inhoud** en **Wat het model doet**), de zoekopdracht **Zoek model, mogelijkheid of beschrijving…**, het filter **Weergeven** (alle, ingeschakelde of niet-ingeschakelde) en **Sorteren op**; **Filters wissen** begint opnieuw. Elk model toont of het **Ingeschakeld** of **Niet ingeschakeld** is. Een toegang die nog niet met een echte sleutel is gevalideerd, staat als wachtend op validatie; hij kan worden gebruikt zodra de aanbieder een sleutel heeft, maar de verzending kan mislukken, en het programma waarschuwt daarvoor voordat u toestemming geeft. Als u een model kiest, toont het formulier ernaast de velden ervan (prompt, beeldverhouding, duur, referentiebestanden…), met de knop **?** die elk veld uitlegt, en limieten die het programma controleert vóór de verzending. Om een model uit de keuzelijsten (**AI op afstand** in de editor en **Deze afbeelding animeren**) te halen zonder het uit de catalogus te verwijderen, opent u het model en klikt u op **Dit model uit de lijsten verbergen**. Om het weer te zien, kiest u **Verborgen** in het filter **Weergeven** en klikt u op **Dit model in de lijsten tonen**.
 
 ![Prijsvergelijker, met de laagste prijs tussen de aanbieders van hetzelfde model.](imagens/en/central-comparador.jpg)
 
@@ -640,9 +718,16 @@ De **Verbruiksgeschiedenis** toont elke bewerking met datum en tijd, het model, 
 
 ### Externe AI in de editor
 
-Het onderdeel **AI** van de bibliotheek van de editor (linkerpaneel) stuurt verzoeken naar de externe AI's zonder het bewerken te verlaten. Kies een model uit die van de ingeschakelde aanbieders, gebruik als invoer de op de tijdlijn geselecteerde clip (het hele bestand) of media van het tabblad Bibliotheek, schrijf het verzoek en verzend. De verzending vraagt om uw toestemming en verschijnt ook in het Centrum (Taken, Verbruiksgeschiedenis en Bibliotheek). Wanneer de taak is voltooid, wordt het resultaat gedownload, komt het automatisch in de bibliotheek van het project en wordt het op de tijdlijn geplaatst, en de editor meldt dat; **Controleren in de monitor** toont het resultaat in de monitor, en **Invoegen op de tijdlijn** brengt het naar het project. **Ongedaan maken** maakt het invoegen ongedaan.
+Het tabblad **Externe AI** van het paneel Eigenschappen (rechts) stuurt verzoeken naar de externe AI's zonder het bewerken te verlaten. Kies een model uit die van de ingeschakelde aanbieders, gebruik als invoer de op de tijdlijn geselecteerde clip (het hele bestand) of media van het tabblad Bibliotheek, schrijf het verzoek en verzend. De verzending vraagt om uw toestemming en verschijnt ook in het Centrum (Taken, Verbruiksgeschiedenis en Bibliotheek). Wanneer de taak is voltooid, wordt het resultaat gedownload, komt het automatisch in de bibliotheek van het project en wordt het op de tijdlijn geplaatst, en de editor meldt dat; **Controleren in de monitor** toont het resultaat in de monitor, en **Invoegen op de tijdlijn** brengt het naar het project. **Ongedaan maken** maakt het invoegen ongedaan.
 
-![Onderdeel AI van de bibliotheek van de editor, met een gekozen videomodel en het verzoek.](imagens/en/ia-remota-editor.jpg)
+**Deze afbeelding animeren.** Bovenaan het tabblad **Externe AI** verandert de kaart **Deze afbeelding animeren** een **afbeeldingsclip** van de tijdlijn in een korte video. Selecteer de clip, kies het **AI-model** (alleen de modellen die afbeeldingen animeren en waarvan de aanbieder al een sleutel heeft, verschijnen; kies bij aanbieders per regio, zoals Alibaba, ook de **Regio**), schrijf, als u wilt, hoe de afbeelding moet bewegen en pas de **Duur** en de **Resolutie** aan binnen de limieten van het model. Het scherm toont de geschatte kosten (of **Prijs niet bevestigd**, wanneer de catalogus de prijs niet bevat) en waarschuwt waarheen de afbeelding wordt verzonden.
+
+- De verzending gebeurt pas nadat u in het dialoogvenster hebt bevestigd, dat de aanbieder, het model, de bestemming, de geschatte kosten, de duur en de resolutie toont en waarschuwt dat de afbeelding naar de cloud wordt verzonden. Zonder bevestiging verlaat niets de computer. Met de cloud uitgeschakeld of zonder sleutel is de knop uitgeschakeld en geeft het scherm de reden en leidt het naar **Aanbieders**.
+- De taak loopt door, ook als u de toepassing sluit: bij het heropenen verschijnt ze weer in **Animaties**, waar u **Nu controleren**, **De video importeren** of **Verwerpen** kunt kiezen. Er wordt geen sleutel of ondertekend adres in het project bewaard.
+- De gegenereerde video komt als **nieuwe media** in de bibliotheek (met de herkomst geregistreerd) en, als de optie is aangevinkt, op de tijdlijn direct na de oorspronkelijke clip. De oorspronkelijke afbeelding wordt niet gewijzigd. **Annuleren of niet meer wachten** annuleert bij de aanbieder wanneer die dat toestaat; wanneer dat niet kan, stopt het alleen met volgen, en de aanbieder kan de taak nog afronden en in rekening brengen.
+- Alleen afbeeldingen kunnen hier worden geanimeerd. Om een frame van een video te animeren, exporteert u het frame als afbeelding en importeert u het.
+
+![Tabblad Externe AI van de eigenschappen, met een gekozen videomodel en het verzoek.](imagens/en/ia-remota-editor.jpg)
 
 ### Voorbeeld: video en afbeelding met externe AI
 
@@ -656,10 +741,6 @@ Dit voorbeeld gebruikt twee modellen van verschillende aanbieders. Schakel voord
 ![Beeld van de voorbeeldvideo gegenereerd met Seedance 2.0 Mini: twee mensen die op het strand lopen.](imagens/en/ia-exemplo-video.jpg)
 
 ![Voorbeeldafbeelding gegenereerd met Nano Banana 2: een tiener in het bos.](imagens/en/ia-exemplo-imagem.jpg)
-
-### Een verwerking annuleren
-
-Terwijl een AI-functie draait, verschijnt een voortgangsbalk. Klik op **AI-verwerking annuleren** om te stoppen.
 
 ## De video exporteren
 
@@ -770,7 +851,7 @@ Open de instellingen via **Hulpmiddelen › Instellingen…** (sneltoets Ctrl+,)
 - **Standaardmappen**: de map van de projecten en de map van de exports.
 - **Automatisch opslaan**: de herstelkopie in- of uitschakelen en het interval instellen.
 
-De naam, de taal, het thema en de updatevoorkeur worden opgeslagen in het Windows-register, in `HKEY_CURRENT_USER\Software\Meu Editor de Vídeos`.
+De naam, de taal, het thema en de updatevoorkeur worden opgeslagen in het Windows-register, in `HKEY_CURRENT_USER\Software\Meu Editor de Vídeo`.
 
 ### Tabblad Prestaties
 
@@ -836,6 +917,7 @@ Dit zijn de standaard sneltoetsen. U kunt ze wijzigen via **Hulpmiddelen › Ins
 | Groeperen | Ctrl+G |
 | Groepering opheffen | Ctrl+Shift+G |
 | Markering toevoegen | M |
+| Zoom van de schermopname (aan en uit) | Ctrl+Alt (één tik) |
 | Magneet in- of uitschakelen | N |
 | Inzoomen op de tijdlijn | Ctrl++ (plustoets) |
 | Uitzoomen op de tijdlijn | Ctrl+- (mintoets) |
@@ -846,7 +928,7 @@ Dit zijn de standaard sneltoetsen. U kunt ze wijzigen via **Hulpmiddelen › Ins
 
 ## Privacy
 
-Meu Editor de Vídeos is ontworpen om op je computer te werken:
+Meu Editor de Vídeo is ontworpen om op je computer te werken:
 
 - Je video's, foto's, audiobestanden, teksten en projecten worden alleen op je computer verwerkt.
 - De AI-functies draaien ook op je computer. Er wordt geen inhoud naar internet gestuurd, tenzij je de AI in de cloud inschakelt (zie hieronder).
@@ -857,13 +939,13 @@ Er zijn vier uitzonderingen. Bij **Help › Controleren op updates** (en elke 30
 
 De vierde uitzondering is de **AI in de cloud** van het **AI-centrum**, die optioneel is en standaard is uitgeschakeld. Pas nadat je die hebt ingeschakeld, de API-sleutel van een aanbieder hebt opgeslagen en het toestemmingsvenster hebt bevestigd, stuurt het programma aan de gekozen aanbieder precies wat dat venster toonde (bestanden, beelden of tekst), rechtstreeks naar het adres van de aanbieder, via een beveiligde verbinding. Het programma gebruikt geen tussenserver en bewaart de sleutel niet buiten de wachtwoordkluis van het systeem. Wat de aanbieder met de gegevens doet (bewaring, gebruik) valt onder zijn voorwaarden en privacybeleid, en de facturering gebeurt door hem. Je kunt de AI in de cloud op elk moment uitschakelen.
 
-Om de licenties en de gebruikte componenten van derden te bekijken, open je **Help › Over Meu Editor de Vídeos**. De volledige tekst van de licenties staat onder **Help › Licenties van derden**.
+Om de licenties en de gebruikte componenten van derden te bekijken, open je **Help › Over Meu Editor de Vídeo**. De volledige tekst van de licenties staat onder **Help › Licenties van derden**.
 
 ## Probleemoplossing
 
 ### De AI-functie staat op "Niet beschikbaar"
 
-Het AI-model van deze functie is nog niet geïnstalleerd. Ga naar **Hulpmiddelen › AI-modellen…**, klik op **Modellen downloaden…**, kies de modellen en klik op **Installeren**. Het hulpmiddel installeert eerst de afhankelijkheden, als die er zijn. Voor de functie Achtergrond verwijderen is geen installatie nodig.
+Het AI-model van deze functie is nog niet geïnstalleerd. Ga naar **Hulpmiddelen › Lokale AI-modellen**, klik op **Modellen downloaden…**, kies de modellen en klik op **Installeren**. Het hulpmiddel installeert eerst de afhankelijkheden, als die er zijn. Voor de functie Achtergrond verwijderen is geen installatie nodig.
 
 ### Cloud-AI verzendt niet of de taak is mislukt
 
@@ -911,4 +993,4 @@ Op Linux met Wayland (de standaard op Ubuntu en op Debian met GNOME) staat het s
 
 ### Vragen over de geïnstalleerde versie
 
-Open **Help › Over Meu Editor de Vídeos** om de programmaversie, de licentie, de privacygegevens en de lijst met componenten en AI-modellen die worden gebruikt te bekijken. In hetzelfde venster opent **Bezoek onze website** de website van Meu Editor de Vídeos in jouw taal, en **GitHub** opent de broncode. Voor contact met de ondersteuning gebruik je **Help › Technische ondersteuning**.
+Open **Help › Over Meu Editor de Vídeo** om de programmaversie, de licentie, de privacygegevens en de lijst met componenten en AI-modellen die worden gebruikt te bekijken. In hetzelfde venster opent **Bezoek onze website** de website van Meu Editor de Vídeo in jouw taal, en **GitHub** opent de broncode. Voor contact met de ondersteuning gebruik je **Help › Technische ondersteuning**.
