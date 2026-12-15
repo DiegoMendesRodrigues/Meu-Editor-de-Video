@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": 19,
-  "updatedAt": "2026-12-13T00:00:00Z",
+  "version": 20,
+  "updatedAt": "2026-12-15T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
     {
@@ -1372,6 +1372,24 @@
         "video"
       ],
       "version": "Q3"
+    },
+    {
+      "id": "seedream-5-0-flash",
+      "manufacturerId": "bytedance",
+      "name": "Seedream 5.0 Flash",
+      "version": "5.0",
+      "categories": [
+        "image"
+      ]
+    },
+    {
+      "id": "seedream-4-0",
+      "manufacturerId": "bytedance",
+      "name": "Seedream 4.0",
+      "version": "4.0",
+      "categories": [
+        "image"
+      ]
     }
   ],
   "accesses": [
@@ -4642,6 +4660,106 @@
       ],
       "availability": "underEvaluation",
       "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedream-5-5",
+      "modelId": "seedream-5-5",
+      "providerId": "byteplus",
+      "providerModelId": "dola-seedream-5-5-261028",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-image-seedream-5-5"
+      ],
+      "pricingProfileId": "byteplus-seedream-5-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedream-5-0-pro",
+      "modelId": "seedream-5-0-pro",
+      "providerId": "byteplus",
+      "providerModelId": "dola-seedream-5-0-pro-260628",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-image-seedream-5-0-pro"
+      ],
+      "pricingProfileId": "byteplus-seedream-5-0-pro",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedream-5-0-flash",
+      "modelId": "seedream-5-0-flash",
+      "providerId": "byteplus",
+      "providerModelId": "dola-seedream-5-0-flash-260915",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-image-seedream-5-0-flash"
+      ],
+      "pricingProfileId": "byteplus-seedream-5-0-flash",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedream-5-0-lite",
+      "modelId": "seedream-5-0-lite",
+      "providerId": "byteplus",
+      "providerModelId": "seedream-5-0-260128",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-image-seedream-5-0-lite"
+      ],
+      "pricingProfileId": "byteplus-seedream-5-0-lite",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedream-4-5",
+      "modelId": "seedream-4-5",
+      "providerId": "byteplus",
+      "providerModelId": "seedream-4-5-251128",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-image-seedream-4-5"
+      ],
+      "pricingProfileId": "byteplus-seedream-4-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seedream-4-0",
+      "modelId": "seedream-4-0",
+      "providerId": "byteplus",
+      "providerModelId": "seedream-4-0-250828",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-image-seedream-4-0"
+      ],
+      "pricingProfileId": "byteplus-seedream-4-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api",
+      "isEnabled": true
+    },
+    {
+      "id": "byteplus-seed-audio-1-5",
+      "modelId": "seed-audio-1-5",
+      "providerId": "byteplus",
+      "providerModelId": "dola-seed-audio-1-5-261128",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "byteplus-audio-generate",
+        "byteplus-audio-reference",
+        "byteplus-audio-separate"
+      ],
+      "pricingProfileId": "byteplus-seed-audio-1-5",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-audio-api",
       "isEnabled": true
     }
   ],
@@ -22797,6 +22915,902 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/start-end-to-video"
+    },
+    {
+      "id": "byteplus-image-seedream-5-5",
+      "providerId": "byteplus",
+      "modelId": "seedream-5-5",
+      "operation": "generateImage",
+      "httpMethod": "POST",
+      "path": "/api/v3/images/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "imagem de saída",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem: assunto, cenário, estilo, luz e a proporção desejada (por exemplo \"16:9\"). Em português ou inglês, até cerca de 600 palavras."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/tiff",
+            "image/gif",
+            "image/heic",
+            "image/heif"
+          ],
+          "maxItems": 10,
+          "help": "Imagens de referência (até 10) para transformar ou combinar. Em branco, o modelo cria só a partir do texto. Cada imagem tem até 30 MB e proporção entre 1:16 e 16:1."
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "1K",
+            "1.5K",
+            "2K"
+          ],
+          "default": "2K",
+          "help": "Nível de resolução; a proporção vem do pedido (escreva no prompt). Valores maiores dão mais detalhe, demoram mais e podem custar mais."
+        },
+        {
+          "name": "exact_size",
+          "type": "text",
+          "maxLength": 11,
+          "help": "Opcional: tamanho exato em pixels, no formato largura x altura (por exemplo 2048x2048). Se preenchido, vale no lugar do nível acima. O total de pixels e a proporção têm limites por modelo."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "png",
+            "jpeg"
+          ],
+          "default": "png",
+          "help": "Formato do arquivo: PNG sem perdas (aceita fundo transparente) ou JPEG, menor."
+        },
+        {
+          "name": "background",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "transparent",
+            "opaque"
+          ],
+          "default": "auto",
+          "help": "Fundo da imagem. \"auto\" deixa o modelo decidir; \"transparent\" gera PNG com fundo transparente (precisa do formato PNG); \"opaque\" gera fundo comum."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, a imagem recebe a marca \"AI generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api"
+    },
+    {
+      "id": "byteplus-image-seedream-5-0-pro",
+      "providerId": "byteplus",
+      "modelId": "seedream-5-0-pro",
+      "operation": "generateImage",
+      "httpMethod": "POST",
+      "path": "/api/v3/images/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "imagem de saída",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem: assunto, cenário, estilo, luz e a proporção desejada (por exemplo \"16:9\"). Em português ou inglês, até cerca de 600 palavras."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/tiff",
+            "image/gif",
+            "image/heic",
+            "image/heif"
+          ],
+          "maxItems": 10,
+          "help": "Imagens de referência (até 10) para transformar ou combinar. Em branco, o modelo cria só a partir do texto. Cada imagem tem até 30 MB e proporção entre 1:16 e 16:1."
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "1K",
+            "1.5K",
+            "2K"
+          ],
+          "default": "2K",
+          "help": "Nível de resolução; a proporção vem do pedido (escreva no prompt). Valores maiores dão mais detalhe, demoram mais e podem custar mais."
+        },
+        {
+          "name": "exact_size",
+          "type": "text",
+          "maxLength": 11,
+          "help": "Opcional: tamanho exato em pixels, no formato largura x altura (por exemplo 2048x2048). Se preenchido, vale no lugar do nível acima. O total de pixels e a proporção têm limites por modelo."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "png",
+            "jpeg"
+          ],
+          "default": "jpeg",
+          "help": "Formato do arquivo: PNG sem perdas (aceita fundo transparente) ou JPEG, menor."
+        },
+        {
+          "name": "background",
+          "type": "choice",
+          "choices": [
+            "transparent",
+            "opaque"
+          ],
+          "default": "opaque",
+          "help": "Fundo da imagem: \"opaque\" é o comum; \"transparent\" só funciona com UMA imagem de referência PNG que já tenha transparência e com o formato PNG."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, a imagem recebe a marca \"AI generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api"
+    },
+    {
+      "id": "byteplus-image-seedream-5-0-flash",
+      "providerId": "byteplus",
+      "modelId": "seedream-5-0-flash",
+      "operation": "generateImage",
+      "httpMethod": "POST",
+      "path": "/api/v3/images/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "imagem de saída",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem: assunto, cenário, estilo, luz e a proporção desejada (por exemplo \"16:9\"). Em português ou inglês, até cerca de 600 palavras."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/tiff",
+            "image/gif",
+            "image/heic",
+            "image/heif"
+          ],
+          "maxItems": 10,
+          "help": "Imagens de referência (até 10) para transformar ou combinar. Em branco, o modelo cria só a partir do texto. Cada imagem tem até 30 MB e proporção entre 1:16 e 16:1."
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "1K",
+            "1.5K",
+            "2K"
+          ],
+          "default": "2K",
+          "help": "Nível de resolução; a proporção vem do pedido (escreva no prompt). Valores maiores dão mais detalhe, demoram mais e podem custar mais."
+        },
+        {
+          "name": "exact_size",
+          "type": "text",
+          "maxLength": 11,
+          "help": "Opcional: tamanho exato em pixels, no formato largura x altura (por exemplo 2048x2048). Se preenchido, vale no lugar do nível acima. O total de pixels e a proporção têm limites por modelo."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "png",
+            "jpeg"
+          ],
+          "default": "jpeg",
+          "help": "Formato do arquivo: PNG sem perdas (aceita fundo transparente) ou JPEG, menor."
+        },
+        {
+          "name": "background",
+          "type": "choice",
+          "choices": [
+            "transparent",
+            "opaque"
+          ],
+          "default": "opaque",
+          "help": "Fundo da imagem: \"opaque\" é o comum; \"transparent\" só funciona com UMA imagem de referência PNG que já tenha transparência e com o formato PNG."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, a imagem recebe a marca \"AI generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api"
+    },
+    {
+      "id": "byteplus-image-seedream-5-0-lite",
+      "providerId": "byteplus",
+      "modelId": "seedream-5-0-lite",
+      "operation": "generateImage",
+      "httpMethod": "POST",
+      "path": "/api/v3/images/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "imagem de saída",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem: assunto, cenário, estilo, luz e a proporção desejada (por exemplo \"16:9\"). Em português ou inglês, até cerca de 600 palavras."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/tiff",
+            "image/gif",
+            "image/heic",
+            "image/heif"
+          ],
+          "maxItems": 14,
+          "help": "Imagens de referência (até 14) para transformar ou combinar. Em branco, o modelo cria só a partir do texto. Cada imagem tem até 30 MB e proporção entre 1:16 e 16:1."
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "2K",
+            "3K",
+            "4K"
+          ],
+          "default": "2K",
+          "help": "Nível de resolução; a proporção vem do pedido (escreva no prompt). Valores maiores dão mais detalhe, demoram mais e podem custar mais."
+        },
+        {
+          "name": "exact_size",
+          "type": "text",
+          "maxLength": 11,
+          "help": "Opcional: tamanho exato em pixels, no formato largura x altura (por exemplo 2048x2048). Se preenchido, vale no lugar do nível acima. O total de pixels e a proporção têm limites por modelo."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "png",
+            "jpeg"
+          ],
+          "default": "jpeg",
+          "help": "Formato do arquivo: PNG sem perdas (aceita fundo transparente) ou JPEG, menor."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, a imagem recebe a marca \"AI generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api"
+    },
+    {
+      "id": "byteplus-image-seedream-4-5",
+      "providerId": "byteplus",
+      "modelId": "seedream-4-5",
+      "operation": "generateImage",
+      "httpMethod": "POST",
+      "path": "/api/v3/images/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "imagem de saída",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem: assunto, cenário, estilo, luz e a proporção desejada (por exemplo \"16:9\"). Em português ou inglês, até cerca de 600 palavras."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/tiff",
+            "image/gif",
+            "image/heic",
+            "image/heif"
+          ],
+          "maxItems": 14,
+          "help": "Imagens de referência (até 14) para transformar ou combinar. Em branco, o modelo cria só a partir do texto. Cada imagem tem até 30 MB e proporção entre 1:16 e 16:1."
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "2K",
+            "4K"
+          ],
+          "default": "2K",
+          "help": "Nível de resolução; a proporção vem do pedido (escreva no prompt). Valores maiores dão mais detalhe, demoram mais e podem custar mais."
+        },
+        {
+          "name": "exact_size",
+          "type": "text",
+          "maxLength": 11,
+          "help": "Opcional: tamanho exato em pixels, no formato largura x altura (por exemplo 2048x2048). Se preenchido, vale no lugar do nível acima. O total de pixels e a proporção têm limites por modelo."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, a imagem recebe a marca \"AI generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api"
+    },
+    {
+      "id": "byteplus-image-seedream-4-0",
+      "providerId": "byteplus",
+      "modelId": "seedream-4-0",
+      "operation": "generateImage",
+      "httpMethod": "POST",
+      "path": "/api/v3/images/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "imagem de saída",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem: assunto, cenário, estilo, luz e a proporção desejada (por exemplo \"16:9\"). Em português ou inglês, até cerca de 600 palavras."
+        },
+        {
+          "name": "reference_images",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/tiff",
+            "image/gif",
+            "image/heic",
+            "image/heif"
+          ],
+          "maxItems": 14,
+          "help": "Imagens de referência (até 14) para transformar ou combinar. Em branco, o modelo cria só a partir do texto. Cada imagem tem até 30 MB e proporção entre 1:16 e 16:1."
+        },
+        {
+          "name": "size",
+          "type": "choice",
+          "choices": [
+            "1K",
+            "2K",
+            "4K"
+          ],
+          "default": "2K",
+          "help": "Nível de resolução; a proporção vem do pedido (escreva no prompt). Valores maiores dão mais detalhe, demoram mais e podem custar mais."
+        },
+        {
+          "name": "exact_size",
+          "type": "text",
+          "maxLength": 11,
+          "help": "Opcional: tamanho exato em pixels, no formato largura x altura (por exemplo 2048x2048). Se preenchido, vale no lugar do nível acima. O total de pixels e a proporção têm limites por modelo."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, a imagem recebe a marca \"AI generated\" no canto inferior direito."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/image-generation-api"
+    },
+    {
+      "id": "byteplus-audio-generate",
+      "providerId": "byteplus",
+      "modelId": "seed-audio-1-5",
+      "operation": "generateAudio",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minuto de áudio",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-speech",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "music-generation",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "sound-effects",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 10000,
+          "help": "Descreva o áudio ou escreva o texto a ser falado: narração, música ou efeitos sonoros, com estilo, clima e instrumentos. Até 10.000 caracteres."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "wav",
+            "mp3",
+            "ogg_opus"
+          ],
+          "default": "wav",
+          "help": "Formato do áudio gerado: WAV (sem perdas, padrão), MP3 ou OGG Opus."
+        },
+        {
+          "name": "sample_rate",
+          "type": "choice",
+          "choices": [
+            "8000",
+            "16000",
+            "24000",
+            "32000",
+            "44100",
+            "48000"
+          ],
+          "help": "Taxa de amostragem em Hz. Em branco usa 44100 (48000 no OGG Opus, que só aceita 48000)."
+        },
+        {
+          "name": "speech_rate",
+          "type": "integer",
+          "min": -50,
+          "max": 100,
+          "help": "Velocidade da fala: de -50 (cerca de metade) a 100 (cerca do dobro). 0 mantém a velocidade."
+        },
+        {
+          "name": "loudness_rate",
+          "type": "integer",
+          "min": -50,
+          "max": 100,
+          "help": "Volume: de -50 (cerca de metade) a 100 (cerca do dobro). 0 mantém o volume."
+        },
+        {
+          "name": "pitch_rate",
+          "type": "integer",
+          "min": -12,
+          "max": 12,
+          "help": "Tom da voz em semitons, de -12 (mais grave) a 12 (mais agudo). 0 mantém o tom."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o áudio recebe um identificador sonoro de conteúdo gerado por IA."
+        },
+        {
+          "name": "duracao_estimada",
+          "type": "integer",
+          "min": 2,
+          "max": 360,
+          "default": "60",
+          "help": "Só para o cálculo do custo (não é enviada): quantos segundos de áudio você espera receber. O provedor cobra pelo tempo real do resultado."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-audio-api"
+    },
+    {
+      "id": "byteplus-audio-reference",
+      "providerId": "byteplus",
+      "modelId": "seed-audio-1-5",
+      "operation": "generateAudioReference",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minuto de áudio",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-speech",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "music-generation",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "sound-effects",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 10000,
+          "help": "Descreva o áudio ou escreva o texto a ser falado, com a voz ou o estilo das referências. Até 10.000 caracteres."
+        },
+        {
+          "name": "reference_audios",
+          "type": "asset",
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/wav",
+            "audio/mpeg"
+          ],
+          "maxItems": 6,
+          "help": "Áudios de referência de voz ou estilo (até 6, WAV ou MP3, de 2 a 30 segundos e até 15 MB cada; no máximo 180 segundos no total). Não podem ser combinados com imagem."
+        },
+        {
+          "name": "speaker_ids",
+          "type": "text",
+          "maxLength": 700,
+          "help": "Opcional: ids de voz do provedor (speaker://ID), separados por espaço ou vírgula. Contam junto com os áudios de referência (máximo 6 no total). Não podem ser combinados com imagem."
+        },
+        {
+          "name": "reference_image",
+          "type": "asset",
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "image/bmp",
+            "image/tiff",
+            "image/gif",
+            "image/heic",
+            "image/heif"
+          ],
+          "help": "Imagem de referência (uma só, até 10 MB) que inspira o áudio. Não pode ser combinada com áudios nem ids de voz."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "wav",
+            "mp3",
+            "ogg_opus"
+          ],
+          "default": "wav",
+          "help": "Formato do áudio gerado: WAV (sem perdas, padrão), MP3 ou OGG Opus."
+        },
+        {
+          "name": "sample_rate",
+          "type": "choice",
+          "choices": [
+            "8000",
+            "16000",
+            "24000",
+            "32000",
+            "44100",
+            "48000"
+          ],
+          "help": "Taxa de amostragem em Hz. Em branco usa 44100 (48000 no OGG Opus, que só aceita 48000)."
+        },
+        {
+          "name": "speech_rate",
+          "type": "integer",
+          "min": -50,
+          "max": 100,
+          "help": "Velocidade da fala: de -50 (cerca de metade) a 100 (cerca do dobro). 0 mantém a velocidade."
+        },
+        {
+          "name": "loudness_rate",
+          "type": "integer",
+          "min": -50,
+          "max": 100,
+          "help": "Volume: de -50 (cerca de metade) a 100 (cerca do dobro). 0 mantém o volume."
+        },
+        {
+          "name": "pitch_rate",
+          "type": "integer",
+          "min": -12,
+          "max": 12,
+          "help": "Tom da voz em semitons, de -12 (mais grave) a 12 (mais agudo). 0 mantém o tom."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o áudio recebe um identificador sonoro de conteúdo gerado por IA."
+        },
+        {
+          "name": "duracao_estimada",
+          "type": "integer",
+          "min": 2,
+          "max": 360,
+          "default": "60",
+          "help": "Só para o cálculo do custo (não é enviada): quantos segundos de áudio você espera receber. O provedor cobra pelo tempo real do resultado."
+        }
+      ],
+      "constraints": [
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "reference_audios",
+            "reference_image"
+          ],
+          "message": "A imagem de referência não pode ser usada junto de áudios de referência."
+        },
+        {
+          "kind": "mutuallyExclusive",
+          "parameters": [
+            "speaker_ids",
+            "reference_image"
+          ],
+          "message": "A imagem de referência não pode ser usada junto de ids de voz."
+        },
+        {
+          "kind": "requiresAny",
+          "parameters": [
+            "reference_audios",
+            "speaker_ids",
+            "reference_image"
+          ],
+          "message": "Informe ao menos um áudio, um id de voz ou uma imagem de referência."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-audio-api"
+    },
+    {
+      "id": "byteplus-audio-separate",
+      "providerId": "byteplus",
+      "modelId": "seed-audio-1-5",
+      "operation": "separateAudio",
+      "httpMethod": "POST",
+      "path": "/api/v3/contents/generations",
+      "auth": "bearerToken",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "synchronous",
+      "supportsCancel": false,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": false,
+      "billingUnit": "minuto de trilha",
+      "capabilities": [
+        {
+          "capabilityId": "audio-isolation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 10000,
+          "help": "Descreva as trilhas que você quer separar, por exemplo \"voz, música de fundo e efeitos\". Até 10.000 caracteres."
+        },
+        {
+          "name": "source_audio",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "audio"
+          ],
+          "mediaTypes": [
+            "audio/wav",
+            "audio/mpeg"
+          ],
+          "help": "O áudio a separar (WAV ou MP3, de 2 a 360 segundos, até 90 MB). O resultado traz até 6 trilhas: a primeira vira o resultado da tarefa e as demais ficam na mesma pasta."
+        },
+        {
+          "name": "output_format",
+          "type": "choice",
+          "choices": [
+            "wav",
+            "mp3",
+            "ogg_opus"
+          ],
+          "default": "wav",
+          "help": "Formato do áudio gerado: WAV (sem perdas, padrão), MP3 ou OGG Opus."
+        },
+        {
+          "name": "watermark",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o áudio recebe um identificador sonoro de conteúdo gerado por IA."
+        },
+        {
+          "name": "duracao_estimada",
+          "type": "integer",
+          "min": 2,
+          "max": 360,
+          "default": "60",
+          "help": "Só para o cálculo do custo (não é enviada): quantos segundos de áudio você espera receber. O provedor cobra pelo tempo real do resultado."
+        }
+      ],
+      "constraints": [],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-audio-api"
     }
   ],
   "pricingProfiles": [
@@ -27202,6 +28216,201 @@
           "effectiveAt": "2026-12-13T00:00:00Z",
           "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
           "verifiedAt": "2026-12-13T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedream-5-5",
+      "metrics": [
+        {
+          "metricId": "image-1k",
+          "unit": "imagem de saída 1K",
+          "unitPrice": 0.02,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída conforme o total de pixels (921.600 a 2.601.123,84 px: US$ 0,020). O nível 1K cai nesta faixa.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-1-5k",
+          "unit": "imagem de saída 1.5K",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída conforme o total de pixels. NÃO CONFIRMADO: os pixels exatos do nível 1.5K não foram lidos; por cautela usa-se a faixa acima de 2.601.123,84 px (US$ 0,035).",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem de saída 2K",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída conforme o total de pixels (até 4.624.220,16 px: US$ 0,035). O nível 2K (cerca de 4,2 a 4,5 milhões de px) cai nesta faixa.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-exact-size",
+          "unit": "imagem de saída em tamanho exato",
+          "unitPrice": 0.079,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída; com largura x altura informadas usa-se o maior valor da tabela (até 8.294.400 px: US$ 0,079).",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "input-image",
+          "unit": "adicional por imagem de entrada",
+          "unitPrice": 0.008,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): cobrado por imagem de referência enviada (US$ 0,008).",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedream-5-0-pro",
+      "metrics": [
+        {
+          "metricId": "image-1k",
+          "unit": "imagem de saída 1K",
+          "unitPrice": 0.045,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída até 2,61 milhões de px (US$ 0,045); acima disso US$ 0,09.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-1-5k",
+          "unit": "imagem de saída 1.5K",
+          "unitPrice": 0.09,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): NÃO CONFIRMADO: pixels exatos do nível 1.5K; por cautela usa-se a faixa acima de 2,61 milhões de px (US$ 0,09).",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem de saída 2K",
+          "unitPrice": 0.09,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída acima de 2,61 milhões de px (US$ 0,09); o nível 2K tem cerca de 4,2 milhões de px.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-exact-size",
+          "unit": "imagem de saída em tamanho exato",
+          "unitPrice": 0.09,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): com largura x altura informadas usa-se o maior valor da tabela (US$ 0,09).",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "input-image-after-first",
+          "unit": "adicional por imagem de entrada (da segunda em diante)",
+          "unitPrice": 0.003,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): a primeira imagem de entrada é grátis; as demais custam US$ 0,003 cada.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedream-5-0-flash",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem de saída",
+          "unitPrice": 0.018,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,018); imagens de entrada são grátis.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedream-5-0-lite",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem de saída",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,035); imagens de entrada são grátis.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedream-4-5",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem de saída",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,04); imagens de entrada são grátis.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seedream-4-0",
+      "metrics": [
+        {
+          "metricId": "image",
+          "unit": "imagem de saída",
+          "unitPrice": 0.03,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,03); imagens de entrada são grátis.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "byteplus-seed-audio-1-5",
+      "metrics": [
+        {
+          "metricId": "audio-minute",
+          "unit": "minuto de áudio de saída",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): preço por minuto de saída (usage.duration_ms): texto para áudio e referência sem vídeo US$ 0,15. O tempo de saída só se conhece depois: a estimativa usa a duração informada.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "audio-separation-minute",
+          "unit": "minuto de trilha de saída",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "ESTIMATIVA (aguardando validação): separação de trilhas: US$ 0,05 por trilha de saída; usage.duration_ms já soma as trilhas, então a estimativa considera até 6 trilhas.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
         }
       ]
     }
