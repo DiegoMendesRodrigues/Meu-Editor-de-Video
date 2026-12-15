@@ -4509,3 +4509,35 @@ de68f944	Impossible de joindre la région pour le moment. Vérifiez la connexion
 00f0f4b3	Le fournisseur n'a pas confirmé l'annulation : la tâche peut se terminer et être facturée.
 6f2a25cb	Le fournisseur a refusé l'annulation : la tâche continue et la vidéo sera téléchargée à la fin (elle peut être facturée).
 16dca803	Le fournisseur a refusé l'annulation : la tâche continue et la vidéo sera téléchargée à la fin (elle peut être facturée). Cliquez de nouveau sur Annuler pour cesser d'attendre.
+4ac6b608	Durée attendue de l'audio (s)
+7bf5d211	Effets sonores et durées
+6d906db8	Image d'environ 4000 pixels sur le grand côté : le maximum de détails, avec le coût et le temps les plus élevés.
+0130b75a	Intensité du mouvement
+9dd8a034	Mouvement discret : scène plus calme et stable.
+50306114	Mouvement intense : action ample ; peut déformer davantage les détails.
+cf5f4b43	Mouvement modéré : équilibre entre calme et action.
+df647662	Le modèle décide de la quantité de mouvement à donner aux éléments de la scène.
+b90e922e	Taille exacte (pixels)
+57c3520c	Volume de l'audio
+3a944c16	supplément par image d'entrée
+74cf699a	supplément par image d'entrée (à partir de la deuxième)
+47bf99a9	supplément : prix de la 1re seconde en 1080p
+567e88cb	supplément : prix de la 1re seconde en 540p
+5998b4fd	supplément : prix de la 1re seconde en 720p
+30271be5	supplément : audio direct (par tâche)
+09d459cd	image 1080p
+4ce21750	image de sortie
+374a0d70	image de sortie 1.5K
+1b505f1b	image de sortie 1K
+78ebf183	image de sortie 2K
+3bcedf21	image de sortie en taille exacte
+d466c5e1	minute de piste de sortie
+d80f2de9	minute d'audio de sortie
+6662492e	vidéo de 5 s en 1080p
+c5adf7d9	vidéo de 4 s maximum en 1080p
+e180d4db	vidéo de 4 s maximum en 360p
+36cd9e4d	vidéo de 4 s maximum en 720p
+031e3278	vidéo de 8 s maximum en 720p
+ab425ed8	Audio OGG Opus compressé, de bonne qualité avec un petit fichier ; ouvert par la plupart des programmes actuels.
+a802fbb0	audio de 10 s maximum
+0194fdef	audio de 5 s maximum

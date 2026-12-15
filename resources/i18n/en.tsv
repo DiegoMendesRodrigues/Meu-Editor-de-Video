@@ -4508,3 +4508,35 @@ de68f944	Could not reach the region right now. Check the connection and verify t
 00f0f4b3	The provider did not confirm the cancellation: the task may finish and be charged.
 6f2a25cb	The provider refused the cancellation: the task continues and the video will be downloaded when it finishes (it may be charged).
 16dca803	The provider refused the cancellation: the task continues and the video will be downloaded when it finishes (it may be charged). Click Cancel again to stop waiting.
+4ac6b608	Expected audio duration (s)
+7bf5d211	Sound effects and timings
+6d906db8	Image of about 4000 pixels on the longest side: maximum detail, with the highest cost and time.
+0130b75a	Motion intensity
+9dd8a034	Subtle motion: calmer, more stable scene.
+50306114	Intense motion: broad action; may distort details more.
+cf5f4b43	Moderate motion: balance between calm and action.
+df647662	The model decides how much motion to give the elements of the scene.
+b90e922e	Exact size (pixels)
+57c3520c	Audio volume
+3a944c16	extra per input image
+74cf699a	extra per input image (from the second onward)
+47bf99a9	extra: price of the 1st second at 1080p
+567e88cb	extra: price of the 1st second at 540p
+5998b4fd	extra: price of the 1st second at 720p
+30271be5	extra: direct audio (per task)
+09d459cd	1080p image
+4ce21750	output image
+374a0d70	1.5K output image
+1b505f1b	1K output image
+78ebf183	2K output image
+3bcedf21	exact-size output image
+d466c5e1	minute of output track
+d80f2de9	minute of output audio
+6662492e	5 s 1080p video
+c5adf7d9	video up to 4 s 1080p
+e180d4db	video up to 4 s 360p
+36cd9e4d	video up to 4 s 720p
+031e3278	video up to 8 s 720p
+ab425ed8	Compressed OGG Opus audio, good quality with a small file; opened by most current programs.
+a802fbb0	audio up to 10 s
+0194fdef	audio up to 5 s

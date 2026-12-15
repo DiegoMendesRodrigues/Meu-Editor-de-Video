@@ -4829,3 +4829,35 @@ de68f944	Hindi makakonekta sa rehiyon ngayon. Suriin ang koneksyon at tingnan an
 00f0f4b3	Hindi kinumpirma ng provider ang pagkansela: maaaring matapos at singilin ang gawain.
 6f2a25cb	Tinanggihan ng provider ang pagkansela: magpapatuloy ang gawain at made-download ang video kapag natapos (maaaring singilin).
 16dca803	Tinanggihan ng provider ang pagkansela: magpapatuloy ang gawain at made-download ang video kapag natapos (maaaring singilin). I-click muli ang Kanselahin para huminto sa paghihintay.
+4ac6b608	Inaasahang haba ng audio (s)
+7bf5d211	Mga sound effect at timing
+6d906db8	Larawang humigit-kumulang 4000 pixel sa pinakamahabang gilid: pinakamataas na detalye, pinakamataas din ang gastos at oras.
+0130b75a	Lakas ng galaw
+9dd8a034	Banayad na galaw: mas kalmado at matatag na eksena.
+50306114	Matinding galaw: malawak na aksyon; maaaring mas masira ang mga detalye.
+cf5f4b43	Katamtamang galaw: balanse sa pagitan ng kalmado at aksyon.
+df647662	Ang modelo ang magpapasya kung gaano karaming galaw ang ibibigay sa mga elemento ng eksena.
+b90e922e	Eksaktong laki (pixel)
+57c3520c	Lakas ng audio
+3a944c16	dagdag bawat input na larawan
+74cf699a	dagdag bawat input na larawan (mula sa pangalawa)
+47bf99a9	dagdag: presyo ng 1st segundo sa 1080p
+567e88cb	dagdag: presyo ng 1st segundo sa 540p
+5998b4fd	dagdag: presyo ng 1st segundo sa 720p
+30271be5	dagdag: direktang audio (bawat gawain)
+09d459cd	1080p na larawan
+4ce21750	output na larawan
+374a0d70	output na larawan 1.5K
+1b505f1b	output na larawan 1K
+78ebf183	output na larawan 2K
+3bcedf21	output na larawan sa eksaktong laki
+d466c5e1	minuto ng output na soundtrack
+d80f2de9	minuto ng output na audio
+6662492e	5 s na video sa 1080p
+c5adf7d9	video na hanggang 4 s sa 1080p
+e180d4db	video na hanggang 4 s sa 360p
+36cd9e4d	video na hanggang 4 s sa 720p
+031e3278	video na hanggang 8 s sa 720p
+ab425ed8	Naka-compress na OGG Opus audio, magandang kalidad na maliit ang file; nabubuksan ng karamihan ng mga kasalukuyang program.
+a802fbb0	audio na hanggang 10 s
+0194fdef	audio na hanggang 5 s

@@ -4522,3 +4522,35 @@ de68f944	Die Region ist derzeit nicht erreichbar. Prüfen Sie die Verbindung und
 00f0f4b3	Der Anbieter hat die Stornierung nicht bestätigt: Die Aufgabe kann abgeschlossen und berechnet werden.
 6f2a25cb	Der Anbieter hat die Stornierung abgelehnt: Die Aufgabe läuft weiter und das Video wird nach Abschluss heruntergeladen (es kann berechnet werden).
 16dca803	Der Anbieter hat die Stornierung abgelehnt: Die Aufgabe läuft weiter und das Video wird nach Abschluss heruntergeladen (es kann berechnet werden). Klicken Sie erneut auf Abbrechen, um nicht mehr zu warten.
+4ac6b608	Erwartete Audiodauer (s)
+7bf5d211	Soundeffekte und Zeiten
+6d906db8	Bild mit etwa 4000 Pixeln an der längeren Seite: maximale Details, mit den höchsten Kosten und der längsten Dauer.
+0130b75a	Bewegungsintensität
+9dd8a034	Dezente Bewegung: ruhigere, stabilere Szene.
+50306114	Intensive Bewegung: große Action; kann Details stärker verzerren.
+cf5f4b43	Mittlere Bewegung: Gleichgewicht zwischen Ruhe und Action.
+df647662	Das Modell entscheidet, wie viel Bewegung die Elemente der Szene erhalten.
+b90e922e	Genaue Größe (Pixel)
+57c3520c	Audiolautstärke
+3a944c16	Aufpreis pro Eingabebild
+74cf699a	Aufpreis pro Eingabebild (ab dem zweiten)
+47bf99a9	Aufpreis: Preis der 1. Sekunde in 1080p
+567e88cb	Aufpreis: Preis der 1. Sekunde in 540p
+5998b4fd	Aufpreis: Preis der 1. Sekunde in 720p
+30271be5	Aufpreis: direktes Audio (pro Aufgabe)
+09d459cd	1080p-Bild
+4ce21750	Ausgabebild
+374a0d70	Ausgabebild 1.5K
+1b505f1b	Ausgabebild 1K
+78ebf183	Ausgabebild 2K
+3bcedf21	Ausgabebild in genauer Größe
+d466c5e1	Minute Ausgabespur
+d80f2de9	Minute Ausgabeaudio
+6662492e	5-s-Video in 1080p
+c5adf7d9	Video bis 4 s in 1080p
+e180d4db	Video bis 4 s in 360p
+36cd9e4d	Video bis 4 s in 720p
+031e3278	Video bis 8 s in 720p
+ab425ed8	Komprimiertes OGG-Opus-Audio, gute Qualität bei kleiner Datei; wird von den meisten aktuellen Programmen geöffnet.
+a802fbb0	Audio bis 10 s
+0194fdef	Audio bis 5 s

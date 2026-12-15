@@ -4829,3 +4829,35 @@ de68f944	Der kunne ikke oprettes forbindelse til regionen lige nu. Kontrollér f
 00f0f4b3	Udbyderen bekræftede ikke annulleringen: opgaven kan blive færdig og blive faktureret.
 6f2a25cb	Udbyderen afviste annulleringen: opgaven fortsætter, og videoen hentes, når den er færdig (den kan blive faktureret).
 16dca803	Udbyderen afviste annulleringen: opgaven fortsætter, og videoen hentes, når den er færdig (den kan blive faktureret). Klik på Annuller igen for at stoppe med at vente.
+4ac6b608	Forventet lydlængde (s)
+7bf5d211	Lydeffekter og timing
+6d906db8	Billede på ca. 4000 pixel på den længste led: maksimal detalje, med højest pris og tid.
+0130b75a	Bevægelsesintensitet
+9dd8a034	Diskret bevægelse: roligere og mere stabil scene.
+50306114	Intens bevægelse: kraftig action; kan forvrænge detaljerne mere.
+cf5f4b43	Moderat bevægelse: balance mellem ro og action.
+df647662	Modellen bestemmer, hvor meget bevægelse scenens elementer får.
+b90e922e	Nøjagtig størrelse (pixel)
+57c3520c	Lydstyrke
+3a944c16	tillæg pr. inputbillede
+74cf699a	tillæg pr. inputbillede (fra det andet og frem)
+47bf99a9	tillæg: pris for 1. sekund i 1080p
+567e88cb	tillæg: pris for 1. sekund i 540p
+5998b4fd	tillæg: pris for 1. sekund i 720p
+30271be5	tillæg: direkte lyd (pr. opgave)
+09d459cd	1080p-billede
+4ce21750	outputbillede
+374a0d70	outputbillede 1.5K
+1b505f1b	outputbillede 1K
+78ebf183	outputbillede 2K
+3bcedf21	outputbillede i nøjagtig størrelse
+d466c5e1	minut output-lydspor
+d80f2de9	minut outputlyd
+6662492e	5 s video i 1080p
+c5adf7d9	video på op til 4 s i 1080p
+e180d4db	video på op til 4 s i 360p
+36cd9e4d	video på op til 4 s i 720p
+031e3278	video på op til 8 s i 720p
+ab425ed8	Komprimeret OGG Opus-lyd, god kvalitet med lille fil; åbnes af de fleste nuværende programmer.
+a802fbb0	lyd på op til 10 s
+0194fdef	lyd på op til 5 s

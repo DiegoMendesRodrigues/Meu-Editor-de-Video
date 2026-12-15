@@ -4829,3 +4829,35 @@ de68f944	Tidak dapat menghubungi wilayah saat ini. Periksa koneksi dan pastikan 
 00f0f4b3	Penyedia tidak mengonfirmasi pembatalan: tugas dapat selesai dan ditagih.
 6f2a25cb	Penyedia menolak pembatalan: tugas berlanjut dan video akan diunduh setelah selesai (mungkin ditagih).
 16dca803	Penyedia menolak pembatalan: tugas berlanjut dan video akan diunduh setelah selesai (mungkin ditagih). Klik Batal lagi untuk berhenti menunggu.
+4ac6b608	Durasi audio yang diharapkan (s)
+7bf5d211	Efek suara dan waktu
+6d906db8	Gambar sekitar 4000 piksel pada sisi terpanjang: detail maksimum, dengan biaya dan waktu terbesar.
+0130b75a	Intensitas gerakan
+9dd8a034	Gerakan halus: adegan lebih tenang dan stabil.
+50306114	Gerakan intens: aksi luas; dapat mendistorsi detail lebih banyak.
+cf5f4b43	Gerakan sedang: keseimbangan antara tenang dan aksi.
+df647662	Model menentukan seberapa besar gerakan pada elemen adegan.
+b90e922e	Ukuran persis (piksel)
+57c3520c	Volume audio
+3a944c16	tambahan per gambar masukan
+74cf699a	tambahan per gambar masukan (mulai dari yang kedua)
+47bf99a9	tambahan: harga detik ke-1 1080p
+567e88cb	tambahan: harga detik ke-1 540p
+5998b4fd	tambahan: harga detik ke-1 720p
+30271be5	tambahan: audio langsung (per tugas)
+09d459cd	gambar 1080p
+4ce21750	gambar keluaran
+374a0d70	gambar keluaran 1.5K
+1b505f1b	gambar keluaran 1K
+78ebf183	gambar keluaran 2K
+3bcedf21	gambar keluaran dengan ukuran persis
+d466c5e1	menit trek keluaran
+d80f2de9	menit audio keluaran
+6662492e	video 5 s 1080p
+c5adf7d9	video hingga 4 s 1080p
+e180d4db	video hingga 4 s 360p
+36cd9e4d	video hingga 4 s 720p
+031e3278	video hingga 8 s 720p
+ab425ed8	Audio OGG Opus terkompresi, kualitas baik dengan file kecil; dapat dibuka oleh sebagian besar program saat ini.
+a802fbb0	audio hingga 10 s
+0194fdef	audio hingga 5 s

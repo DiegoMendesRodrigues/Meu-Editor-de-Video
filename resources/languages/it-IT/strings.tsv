@@ -4827,3 +4827,35 @@ de68f944	Al momento non è possibile contattare la regione. Verifica la connessi
 00f0f4b3	Il fornitore non ha confermato l'annullamento: l'attività può concludersi e venire addebitata.
 6f2a25cb	Il fornitore ha rifiutato l'annullamento: l'attività continua e il video verrà scaricato al termine (può essere addebitata).
 16dca803	Il fornitore ha rifiutato l'annullamento: l'attività continua e il video verrà scaricato al termine (può essere addebitata). Fai di nuovo clic su Annulla per smettere di aspettare.
+4ac6b608	Durata prevista dell'audio (s)
+7bf5d211	Effetti sonori e tempi
+6d906db8	Immagine di circa 4000 pixel sul lato maggiore: il massimo dettaglio, con il costo e i tempi più alti.
+0130b75a	Intensità del movimento
+9dd8a034	Movimento discreto: scena più calma e stabile.
+50306114	Movimento intenso: azione ampia; può distorcere di più i dettagli.
+cf5f4b43	Movimento moderato: equilibrio tra calma e azione.
+df647662	Il modello decide quanto movimento dare agli elementi della scena.
+b90e922e	Dimensione esatta (pixel)
+57c3520c	Volume dell'audio
+3a944c16	supplemento per immagine di input
+74cf699a	supplemento per immagine di input (dalla seconda in poi)
+47bf99a9	supplemento: prezzo del 1º secondo in 1080p
+567e88cb	supplemento: prezzo del 1º secondo in 540p
+5998b4fd	supplemento: prezzo del 1º secondo in 720p
+30271be5	supplemento: audio diretto (per attività)
+09d459cd	immagine 1080p
+4ce21750	immagine di output
+374a0d70	immagine di output 1.5K
+1b505f1b	immagine di output 1K
+78ebf183	immagine di output 2K
+3bcedf21	immagine di output a dimensione esatta
+d466c5e1	minuto di colonna sonora di output
+d80f2de9	minuto di audio di output
+6662492e	video da 5 s 1080p
+c5adf7d9	video fino a 4 s 1080p
+e180d4db	video fino a 4 s 360p
+36cd9e4d	video fino a 4 s 720p
+031e3278	video fino a 8 s 720p
+ab425ed8	Audio OGG Opus compresso, di buona qualità con file piccolo; aperto dalla maggior parte dei programmi attuali.
+a802fbb0	audio fino a 10 s
+0194fdef	audio fino a 5 s

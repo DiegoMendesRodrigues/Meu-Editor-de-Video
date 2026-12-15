@@ -2927,3 +2927,35 @@ de68f944	Não foi possível contactar a região neste momento. Verifique a liga�
 00f0f4b3	O fornecedor não confirmou o cancelamento: a tarefa pode concluir-se e ser cobrada.
 6f2a25cb	O fornecedor recusou o cancelamento: a tarefa continua e o vídeo será transferido ao concluir (pode ser cobrada).
 16dca803	O fornecedor recusou o cancelamento: a tarefa continua e o vídeo será transferido ao concluir (pode ser cobrada). Clique em Cancelar de novo para deixar de esperar.
+4ac6b608	Duração esperada do áudio (s)
+7bf5d211	Efeitos sonoros e tempos
+6d906db8	Imagem de cerca de 4000 píxeis no lado maior: o máximo de detalhe, com o maior custo e tempo.
+0130b75a	Intensidade do movimento
+9dd8a034	Movimento discreto: cena mais calma e estável.
+50306114	Movimento intenso: ação ampla; pode distorcer mais os detalhes.
+cf5f4b43	Movimento moderado: equilíbrio entre calma e ação.
+df647662	O modelo decide quanto movimento dar aos elementos da cena.
+b90e922e	Tamanho exato (píxeis)
+57c3520c	Volume do áudio
+3a944c16	adicional por imagem de entrada
+74cf699a	adicional por imagem de entrada (da segunda em diante)
+47bf99a9	adicional: preço do 1.º segundo em 1080p
+567e88cb	adicional: preço do 1.º segundo em 540p
+5998b4fd	adicional: preço do 1.º segundo em 720p
+30271be5	adicional: áudio direto (por tarefa)
+09d459cd	imagem 1080p
+4ce21750	imagem de saída
+374a0d70	imagem de saída 1.5K
+1b505f1b	imagem de saída 1K
+78ebf183	imagem de saída 2K
+3bcedf21	imagem de saída em tamanho exato
+d466c5e1	minuto de banda sonora de saída
+d80f2de9	minuto de áudio de saída
+6662492e	vídeo de 5 s 1080p
+c5adf7d9	vídeo até 4 s 1080p
+e180d4db	vídeo até 4 s 360p
+36cd9e4d	vídeo até 4 s 720p
+031e3278	vídeo até 8 s 720p
+ab425ed8	Áudio OGG Opus comprimido, de boa qualidade com ficheiro pequeno; aberto pela maioria dos programas atuais.
+a802fbb0	áudio até 10 s
+0194fdef	áudio até 5 s

@@ -4829,3 +4829,35 @@ de68f944	Şu anda bölgeye ulaşılamıyor. Bağlantıyı kontrol edin ve Worksp
 00f0f4b3	Sağlayıcı iptali onaylamadı: görev tamamlanabilir ve ücretlendirilebilir.
 6f2a25cb	Sağlayıcı iptali reddetti: görev devam ediyor ve video bittiğinde indirilecek (ücretlendirilebilir).
 16dca803	Sağlayıcı iptali reddetti: görev devam ediyor ve video bittiğinde indirilecek (ücretlendirilebilir). Beklemeyi bırakmak için İptal'e tekrar tıklayın.
+4ac6b608	Beklenen ses süresi (sn)
+7bf5d211	Ses efektleri ve zamanlama
+6d906db8	Uzun kenarı yaklaşık 4000 piksel olan görüntü: en yüksek ayrıntı, en yüksek maliyet ve süre.
+0130b75a	Hareket yoğunluğu
+9dd8a034	Hafif hareket: daha sakin ve kararlı sahne.
+50306114	Yoğun hareket: geniş aksiyon; ayrıntıları daha fazla bozabilir.
+cf5f4b43	Orta hareket: sakinlik ve aksiyon arasında denge.
+df647662	Model, sahnedeki öğelere ne kadar hareket vereceğine karar verir.
+b90e922e	Tam boyut (piksel)
+57c3520c	Ses düzeyi
+3a944c16	giriş görüntüsü başına ek ücret
+74cf699a	giriş görüntüsü başına ek ücret (ikinciden itibaren)
+47bf99a9	ek: 1. saniye fiyatı 1080p
+567e88cb	ek: 1. saniye fiyatı 540p
+5998b4fd	ek: 1. saniye fiyatı 720p
+30271be5	ek: doğrudan ses (görev başına)
+09d459cd	1080p görüntü
+4ce21750	çıktı görüntüsü
+374a0d70	1.5K çıktı görüntüsü
+1b505f1b	1K çıktı görüntüsü
+78ebf183	2K çıktı görüntüsü
+3bcedf21	tam boyutlu çıktı görüntüsü
+d466c5e1	dakika çıktı müziği
+d80f2de9	dakika çıktı sesi
+6662492e	5 sn 1080p video
+c5adf7d9	en fazla 4 sn 1080p video
+e180d4db	en fazla 4 sn 360p video
+36cd9e4d	en fazla 4 sn 720p video
+031e3278	en fazla 8 sn 720p video
+ab425ed8	Sıkıştırılmış OGG Opus ses, küçük dosyada iyi kalite; çoğu güncel program tarafından açılır.
+a802fbb0	en fazla 10 sn ses
+0194fdef	en fazla 5 sn ses

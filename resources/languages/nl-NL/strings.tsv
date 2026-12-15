@@ -4829,3 +4829,35 @@ de68f944	De regio is nu niet bereikbaar. Controleer de verbinding en de Workspac
 00f0f4b3	De aanbieder heeft de annulering niet bevestigd: de taak kan nog worden voltooid en in rekening worden gebracht.
 6f2a25cb	De aanbieder heeft de annulering geweigerd: de taak loopt door en de video wordt gedownload zodra die klaar is (er kunnen kosten worden berekend).
 16dca803	De aanbieder heeft de annulering geweigerd: de taak loopt door en de video wordt gedownload zodra die klaar is (er kunnen kosten worden berekend). Klik nogmaals op Annuleren om niet langer te wachten.
+4ac6b608	Verwachte duur van de audio (s)
+7bf5d211	Geluidseffecten en timing
+6d906db8	Afbeelding van ongeveer 4000 pixels aan de langste zijde: maximale detail, met de hoogste kosten en tijd.
+0130b75a	Intensiteit van de beweging
+9dd8a034	Subtiele beweging: rustigere, stabielere scène.
+50306114	Intense beweging: veel actie; kan details sterker vervormen.
+cf5f4b43	Matige beweging: evenwicht tussen rust en actie.
+df647662	Het model bepaalt hoeveel beweging de elementen van de scène krijgen.
+b90e922e	Exacte grootte (pixels)
+57c3520c	Audiovolume
+3a944c16	toeslag per invoerafbeelding
+74cf699a	toeslag per invoerafbeelding (vanaf de tweede)
+47bf99a9	toeslag: prijs van de 1e seconde in 1080p
+567e88cb	toeslag: prijs van de 1e seconde in 540p
+5998b4fd	toeslag: prijs van de 1e seconde in 720p
+30271be5	toeslag: directe audio (per taak)
+09d459cd	afbeelding 1080p
+4ce21750	uitvoerafbeelding
+374a0d70	uitvoerafbeelding 1.5K
+1b505f1b	uitvoerafbeelding 1K
+78ebf183	uitvoerafbeelding 2K
+3bcedf21	uitvoerafbeelding in exacte grootte
+d466c5e1	minuut uitvoersoundtrack
+d80f2de9	minuut uitvoeraudio
+6662492e	video van 5 s 1080p
+c5adf7d9	video tot 4 s 1080p
+e180d4db	video tot 4 s 360p
+36cd9e4d	video tot 4 s 720p
+031e3278	video tot 8 s 720p
+ab425ed8	Gecomprimeerde OGG Opus-audio, van goede kwaliteit met een klein bestand; wordt door de meeste huidige programma's geopend.
+a802fbb0	audio tot 10 s
+0194fdef	audio tot 5 s

@@ -495,6 +495,13 @@ public static class ExplicacaoDeOpcoes
             ["1280*720"] = "Horizontal HD de 1280×720 (16:9). Serve para vídeos de TV e YouTube.",
             ["720*1280"] = "Vertical HD de 720×1280 (9:16). Serve para vídeos de celular, Reels e Stories.",
         },
+        ["movement_amplitude"] = new(Cmp)
+        {
+            ["auto"] = "O modelo decide quanto movimento dar aos elementos da cena.",
+            ["small"] = "Movimento discreto: cena mais calma e estável.",
+            ["medium"] = "Movimento moderado: equilíbrio entre calma e ação.",
+            ["large"] = "Movimento intenso: ação ampla; pode distorcer mais os detalhes.",
+        },
         ["style"] = new(Cmp)
         {
             ["anime"] = "Estilo de animação japonesa: contornos marcados, olhos grandes e cores vivas.",

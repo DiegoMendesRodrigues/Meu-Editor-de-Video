@@ -188,6 +188,8 @@ public static class NomesDeCampos
         ["loudness_rate"] = "Volume do áudio",
         ["pitch_rate"] = "Tom da voz",
         ["duracao_estimada"] = "Duração esperada do áudio (s)",
+        ["movement_amplitude"] = "Intensidade do movimento",
+        ["timing_prompts"] = "Efeitos sonoros e tempos",
         ["start_image"] = "Imagem inicial",
         ["last_frame"] = "Último quadro",
         ["first_frame"] = "Primeiro quadro",
