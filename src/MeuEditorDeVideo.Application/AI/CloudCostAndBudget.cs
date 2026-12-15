@@ -45,7 +45,17 @@ public static class CloudCostCalculator
         if (billing.StartsWith("image", StringComparison.Ordinal))
         {
             var count = Math.Max(1, Number(values, "num_images", "quantidade", "quantity", "n") ?? 1);
-            return Estimate(Pick(priced, values), count, now);
+            return WithInputImages(Estimate(Pick(priced, values), count, now), metrics, values);
+        }
+        if (billing.Contains("minut", StringComparison.Ordinal))
+        {
+            // Áudio cobrado pelo minuto de SAÍDA, que só se conhece depois: a duração vem do campo "duracao_estimada" (segundos; padrão
+            // 60). A separação de trilhas cobra a soma das trilhas (até 6), então a estimativa conservadora multiplica por 6.
+            var separation = billing.Contains("trilha", StringComparison.Ordinal) || billing.Contains("track", StringComparison.Ordinal);
+            var candidates = priced.Where(m => Has(m, "separa") == separation).ToList();
+            var metric = (candidates.Count > 0 ? candidates : priced).MaxBy(m => m.UnitPrice)!;
+            var seconds = Math.Max(1m, Number(values, "duracao_estimada") ?? 60m);
+            return Estimate(metric, seconds / 60m * (separation ? 6m : 1m), now);
         }
         if (billing.StartsWith("token", StringComparison.Ordinal))
         {
@@ -66,6 +76,24 @@ public static class CloudCostCalculator
             return metric is null ? Estimate(null, 0, now) : Estimate(metric, Math.Max(0.001m, (values.GetValueOrDefault("text")?.Length ?? values.GetValueOrDefault("texto")?.Length ?? 0) / 1000m), now);
         }
         return Estimate(null, 0, now);
+    }
+
+    /// <summary>
+    /// Soma ao custo de saída o das imagens de entrada, quando o acesso tem métricas "adicional" com "input-image" no id (e
+    /// "after-first" quando a primeira imagem é grátis). Cada caminho do campo <c>reference_images</c> é uma imagem.
+    /// </summary>
+    private static CloudCostEstimate WithInputImages(CloudCostEstimate estimate, IReadOnlyList<CloudPriceMetric> metrics, IReadOnlyDictionary<string, string> values)
+    {
+        if (estimate.Expected is not { } expected || estimate.Maximum is not { } maximum) return estimate;
+        var images = values.GetValueOrDefault("reference_images")?.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Length ?? 0;
+        var extra = 0m;
+        foreach (var m in metrics.Where(m => IsAdditive(m) && Has(m, "input-image") && string.Equals(m.Currency, estimate.Currency, StringComparison.Ordinal)))
+            extra += m.UnitPrice * (Has(m, "after-first") ? Math.Max(0, images - 1) : images);
+        return extra == 0 ? estimate : estimate with
+        {
+            Expected = expected + extra, Minimum = (estimate.Minimum ?? expected) + extra, Maximum = Math.Round(maximum + extra * MaxFactor, 4),
+            Assumptions = [.. estimate.Assumptions, string.Create(CultureInfo.InvariantCulture, $"input-images={images};input-extra={extra}")],
+        };
     }
 
     /// <summary>Métrica mostrada na lista do catálogo ("a partir de"): a mais barata das métricas básicas (sem adicionais nem entrada em cache).</summary>

@@ -19,6 +19,13 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// <c>last_frame</c> ou <c>reference_image</c>) mais <c>resolution</c>, <c>ratio</c>, <c>duration</c>, <c>seed</c>, <c>watermark</c> e
 /// <c>generate_audio</c>; consultar <c>GET /contents/generations/tasks/{id}</c> (queued, running, succeeded, failed, expired, cancelled; o vídeo
 /// vem em <c>content.video_url</c> e vale 24 horas); <c>DELETE</c> no mesmo caminho cancela só tarefas na fila (em execução não é aceito).
+/// IMAGEM (Seedream) e ÁUDIO (Seed-Audio 1.5), consultados em 15/12/2026 em ai.byteplus.com/ark/region:ap-southeast-1/docs
+/// (image-generation-api.md e generate-audio-api.md): <c>POST /api/v3/images/generations</c> e <c>POST /api/v3/contents/generations</c>,
+/// ambos SÍNCRONOS (a resposta já traz URLs de resultado, válidas por 24 horas); o resultado fica em memória e o download usa a mesma
+/// proteção do vídeo (HTTPS, só subdomínios de bytepluses.com, sem a chave). Ver <c>BytePlusProvider.Image.cs</c> e <c>.Audio.cs</c>.
+/// FICAM DE FORA: decomposição em camadas (<c>layer_decomposition</c>), geração em sequência, streaming e <c>safety_identifier</c> (imagem);
+/// vídeo de referência e dublagem/tradução de vídeo (áudio: a API só aceita vídeo por URL pública HTTP(S) ou TOS e o aplicativo não envia
+/// mídia local a URL pública).
 /// NÃO CONFIRMADO: host das URLs de resultado (aceitos só subdomínios de bytepluses.com, em HTTPS e sem a chave); a rota de listagem usada
 /// para validar a chave (<c>GET /contents/generations/tasks?page_size=1</c>); vídeo e áudio de referência (só imagens, em Base64).
 /// </summary>
@@ -27,6 +34,8 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
     public const string Id = "byteplus";
     public const string ApiHost = "ark.ap-southeast.bytepluses.com";
     public const string TasksPath = "/api/v3/contents/generations/tasks";
+    public const string ImagesPath = "/api/v3/images/generations";
+    public const string AudioPath = "/api/v3/contents/generations";
 
     public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "*.bytepluses.com" };
 
@@ -44,7 +53,7 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
     {
         _catalog = catalog;
         _handler = handler;
-        _options = options ?? new CloudHttpOptions { RequestTimeout = TimeSpan.FromSeconds(90), MaxResponseBytes = 8 * 1024 * 1024 };
+        _options = options ?? new CloudHttpOptions { RequestTimeout = TimeSpan.FromSeconds(300), MaxResponseBytes = 8 * 1024 * 1024 };
         _api = new CloudHttpClient(ApiHost, _options, handler is null ? null : new ProviderJson.SharedHandler(handler), logger);
     }
 
@@ -79,7 +88,11 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Identificador de modelo fora do padrão do ModelArk.");
             var endpoint = _catalog?.Current.Endpoints.FirstOrDefault(e => e.Id == request.EndpointId && e.ProviderId == Id)
                 ?? throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "Endpoint desconhecido no catálogo.");
-            if (endpoint.Path != TasksPath || endpoint.HttpMethod != "POST")
+            if (endpoint.HttpMethod != "POST")
+                throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint do catálogo não corresponde a um serviço do ModelArk.");
+            if (endpoint.Path == ImagesPath) return await SubmitImageAsync(request, endpoint, key, cancellationToken).ConfigureAwait(false);
+            if (endpoint.Path == AudioPath) return await SubmitAudioAsync(request, endpoint, key, cancellationToken).ConfigureAwait(false);
+            if (endpoint.Path != TasksPath)
                 throw new CloudProviderException(CloudErrorCodes.InvalidParameters, "O endpoint do catálogo não corresponde ao serviço de vídeo do ModelArk.");
 
             CheckInputs(endpoint, request.Inputs);
@@ -147,6 +160,7 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
 
     public override async Task<ProviderJobSnapshot> GetJobAsync(string providerTaskId, CancellationToken cancellationToken)
     {
+        if (IsSyncTask(providerTaskId)) return GetStoredJob(providerTaskId);
         var key = RequireKey();
         using var doc = await FetchAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false);
         switch (ProviderJson.Text(doc.RootElement, "status"))
@@ -167,6 +181,7 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
     /// <summary>DELETE cancela só tarefa na fila; em execução o provedor recusa e o acompanhamento continua.</summary>
     public override async Task<ProviderCancelResult> CancelAsync(string providerTaskId, CancellationToken cancellationToken)
     {
+        if (IsSyncTask(providerTaskId)) return new ProviderCancelResult(false); // requisição síncrona: sem cancelamento
         var key = RequireKey();
         RequireTaskId(providerTaskId);
         var response = await _api.SendAsync(HttpMethod.Delete, TasksPath + "/" + Uri.EscapeDataString(providerTaskId), null, null, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
@@ -177,6 +192,7 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
 
     public override async Task<ProviderResult> DownloadResultAsync(string providerTaskId, string destinationDirectory, CancellationToken cancellationToken)
     {
+        if (IsSyncTask(providerTaskId)) return await DownloadStoredAsync(providerTaskId, destinationDirectory, cancellationToken).ConfigureAwait(false);
         var key = RequireKey();
         Uri url;
         using (var doc = await FetchAsync(providerTaskId, key, cancellationToken).ConfigureAwait(false))
