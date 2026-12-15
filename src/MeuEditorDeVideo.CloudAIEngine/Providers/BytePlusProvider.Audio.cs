@@ -14,9 +14,8 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 //  - byteplus-audio-generate: só texto (fala, música ou efeitos descritos no prompt);
 //  - byteplus-audio-reference: texto + 0 a 6 áudios de referência (Base64 wav/mp3, até 15 MB cada, 2 a 30 s, total até 180 s; ids de voz
 //    "speaker://ID") OU 1 imagem de referência (a imagem não vai junto de áudio);
-//  - byteplus-audio-separate: texto (as trilhas desejadas) + 1 áudio de 2 a 360 s, até 90 MB; devolve até 6 trilhas. DECISÃO: o fluxo do
-//    aplicativo importa UM arquivo por tarefa; este adaptador devolve a primeira trilha e grava as demais na mesma pasta de resultados
-//    (byteplus-aud_...-2.wav etc.), sem estender o contrato dos adaptadores.
+//  - byteplus-audio-separate: texto (as trilhas desejadas) + 1 áudio de 2 a 360 s, até 90 MB; devolve até 6 trilhas. DECISÃO: o adaptador devolve a primeira trilha como resultado e as demais em
+//    <c>ProviderResult.Extras</c>; o aplicativo guarda e importa todas para a biblioteca do projeto (só a primeira vai à linha do tempo).
 // FICAM DE FORA: vídeo de referência e dublagem/tradução de vídeo (a API só aceita vídeo por URL pública HTTP(S) ou TOS e o aplicativo não
 // envia mídia local a URL pública); legendas (<c>include</c>: subtitles.srt/jsonl), que o aplicativo não usa; <c>file://ID</c> de voz
 // personalizada; saída pcm (áudio bruto, sem cabeçalho, que o aplicativo não importa).

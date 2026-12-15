@@ -285,6 +285,20 @@ public sealed class AiJobManager
         return job is null ? null : Upsert(job with { ResultFileName = fileName, ResultMediaKind = mediaKind, UpdatedAt = _clock() });
     }
 
+    /// <summary>Grava os nomes dos arquivos de resultado além do primeiro (só nomes, sem pasta).</summary>
+    public AiJobRecord? SetExtraResultFiles(Guid id, IReadOnlyList<string> fileNames)
+    {
+        var job = Find(id);
+        return job is null ? null : Upsert(job with { ExtraResultFiles = fileNames, UpdatedAt = _clock() });
+    }
+
+    /// <summary>Liga mais uma mídia importada (trilha extra) à tarefa.</summary>
+    public AiJobRecord? AddExtraResultAsset(Guid id, Guid assetId)
+    {
+        var job = Find(id);
+        return job is null ? null : Upsert(job with { ExtraResultAssetIds = [.. job.ExtraResultAssetIds, assetId.ToString()], UpdatedAt = _clock() });
+    }
+
     /// <summary>Resultado de excluir uma tarefa do histórico.</summary>
     public enum RemoveOutcome
     {

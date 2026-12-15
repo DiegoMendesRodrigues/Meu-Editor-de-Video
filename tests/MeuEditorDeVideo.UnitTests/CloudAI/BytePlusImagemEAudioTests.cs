@@ -449,6 +449,8 @@ public sealed class BytePlusImagemEAudioTests : IDisposable
         var result = await provider.DownloadResultAsync(ok.ProviderTaskId!, dir, default);
         Assert.Equal("audio/wav", result.DeclaredMediaType);
         Assert.Equal(2, Directory.GetFiles(dir).Length);
+        var extra = Assert.Single(result.Extras!); // a segunda trilha vai em Extras, para o aplicativo importar todas
+        Assert.True(File.Exists(extra.LocalPath));
         Assert.Null(handler.Requests[1].Header("Authorization"));
 
         // ajustes de voz não existem na separação; 1 s; arquivo de 91 MB; sem áudio; dois áudios

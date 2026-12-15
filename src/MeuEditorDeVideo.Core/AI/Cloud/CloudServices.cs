@@ -133,6 +133,12 @@ public sealed record AiJobRecord
 
     /// <summary>Tipo do arquivo gerado: Video, Audio, Image ou AnimatedGif (nome do <c>MediaKind</c>).</summary>
     public string? ResultMediaKind { get; init; }
+
+    /// <summary>Nomes dos arquivos de resultado além do primeiro (ex.: as outras trilhas da separação de áudio).</summary>
+    public IReadOnlyList<string> ExtraResultFiles { get; init; } = [];
+
+    /// <summary>Ids das mídias já importadas a partir de <see cref="ExtraResultFiles"/>.</summary>
+    public IReadOnlyList<string> ExtraResultAssetIds { get; init; } = [];
     public string? SafeErrorCode { get; init; }
 
     /// <summary>Motivo informado pelo provedor numa recusa (sem a chave, curto, texto simples); vazio quando ele não disse nada.</summary>
@@ -200,7 +206,7 @@ public sealed record ProviderJobSnapshot(AiJobStatus Status, double? Progress, d
 public sealed record ProviderCancelResult(bool Confirmed);
 
 /// <summary>Arquivo baixado do provedor, para validação e importação (conteúdo não confiável).</summary>
-public sealed record ProviderResult(string LocalPath, string? DeclaredMediaType, long SizeBytes);
+public sealed record ProviderResult(string LocalPath, string? DeclaredMediaType, long SizeBytes, IReadOnlyList<ProviderResult>? Extras = null);
 
 /// <summary>
 /// Adaptador de um provedor. Cada operação é separada para que o adaptador só implemente o que o endpoint suporta;

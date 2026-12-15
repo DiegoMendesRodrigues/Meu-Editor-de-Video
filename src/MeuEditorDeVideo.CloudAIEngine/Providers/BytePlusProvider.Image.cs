@@ -219,22 +219,25 @@ internal sealed partial class BytePlusProvider
             : new ProviderJobSnapshot(AiJobStatus.Completed, 1.0, stored.Cost, null);
     }
 
-    /// <summary>Baixa as URLs do resultado (a primeira é o arquivo devolvido; as demais, trilhas extras, ficam na mesma pasta).</summary>
+    /// <summary>Baixa as URLs do resultado: a primeira é o arquivo devolvido e as demais (trilhas extras) vão em <see cref="ProviderResult.Extras"/>.</summary>
     private async Task<ProviderResult> DownloadStoredAsync(string id, string directory, CancellationToken ct)
     {
         RequireTaskId(id);
         if (!_results.TryGetValue(id, out var stored)) throw new CloudProviderException(CloudErrorCodes.NotFound, "Resultado não encontrado.");
         if (stored.ErrorCode is { } code) throw new CloudProviderException(code, "A operação não gerou resultado utilizável.");
         ProviderResult? first = null;
+        var extras = new List<ProviderResult>();
         for (var i = 0; i < stored.Urls.Count; i++)
         {
             var taskStem = stored.Urls.Count == 1 ? id : $"{id}-{i + 1}";
             var downloaded = await ProviderJson.DownloadAsync(_handler, stored.Urls[i], AllowedDownloadHosts, directory, "byteplus", taskStem, _options, MaxResultBytes, ct).ConfigureAwait(false);
             var fixedResult = NormalizeExtension(downloaded, stored.Format);
-            first ??= fixedResult;
+            if (first is null) first = fixedResult;
+            else extras.Add(fixedResult);
         }
         _results.TryRemove(id, out _);
-        return first ?? throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "O resultado não trouxe arquivos.");
+        if (first is null) throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "O resultado não trouxe arquivos.");
+        return extras.Count == 0 ? first : first with { Extras = extras };
     }
 
     /// <summary>URL sem extensão conhecida (".bin"): usa o formato declarado na resposta para dar nome e tipo ao arquivo.</summary>

@@ -790,14 +790,24 @@ public sealed class CentralDeIaServico
         Directory.CreateDirectory(temp);
         var result = await adapter.DownloadResultAsync(job.ProviderTaskId!, temp, ct);
         var (full, kind) = GeneratedMediaValidator.ValidateAny(result, temp);
+        // Resultado com vários arquivos (ex.: as trilhas da separação de áudio): cada um é validado e guardado como o primeiro.
+        var extras = (result.Extras ?? []).Select(e => GeneratedMediaValidator.ValidateAny(e, temp)).ToList();
         if (_library is null)
         {
             _manager.SetResultFile(job.Id, Path.GetFileName(full), kind);
+            if (extras.Count > 0) _manager.SetExtraResultFiles(job.Id, [.. extras.Select(e => Path.GetFileName(e.FullPath))]);
             Sync();
             return (full, temp);
         }
         var model = Catalog.Models.FirstOrDefault(m => m.Id == job.ModelId)?.Name ?? job.ModelId;
         var entry = _library.Add(full, kind, DateTimeOffset.Now, job.ProviderId ?? "", providerName, job.ModelId, model, job.Id, job.CapabilityId, job.EndpointId);
+        if (extras.Count > 0)
+        {
+            var names = new List<string>();
+            foreach (var (extraPath, extraKind) in extras)
+                names.Add(Path.GetFileName(_library.FullPath(_library.Add(extraPath, extraKind, DateTimeOffset.Now, job.ProviderId ?? "", providerName, job.ModelId, model, job.Id, job.CapabilityId, job.EndpointId))));
+            _manager.SetExtraResultFiles(job.Id, names);
+        }
         try { if (Directory.Exists(temp) && !Directory.EnumerateFileSystemEntries(temp).Any()) Directory.Delete(temp); }
         catch (IOException) { /* pasta vazia sobrando: inofensiva */ }
         var path = _library.FullPath(entry);
@@ -870,13 +880,40 @@ public sealed class CentralDeIaServico
             if (GeneratedMediaValidator.IsText(path)) return TextNotMedia;
             var asset = await _importer.ImportAsync(job, new ProviderResult(path, null, new FileInfo(path).Length), folder, prompt: null, ct);
             _manager.SetResult(job.Id, asset.Id);
+            // Outras trilhas do mesmo resultado (separação de áudio): todas entram na biblioteca do projeto.
+            var extraCount = await ImportExtraResultsAsync(job.Id, ct);
             Sync();
-            return $"\"{asset.Name}\" foi importado para a biblioteca (categoria \"{GeneratedMediaImporter.Category}\"). Ainda não está na linha do tempo.";
+            return extraCount > 0
+                ? $"\"{asset.Name}\" e mais {extraCount} faixa(s) do mesmo resultado foram importadas para a biblioteca (categoria \"{GeneratedMediaImporter.Category}\"). Ainda não estão na linha do tempo."
+                : $"\"{asset.Name}\" foi importado para a biblioteca (categoria \"{GeneratedMediaImporter.Category}\"). Ainda não está na linha do tempo.";
         }
         catch (Exception ex) when (IsResultError(ex))
         {
             return ExplainResultError(ex);
         }
+    }
+
+    /// <summary>Importa as trilhas extras do resultado que ainda não entraram no projeto; devolve quantas foram importadas agora.</summary>
+    private async Task<int> ImportExtraResultsAsync(Guid jobId, CancellationToken ct)
+    {
+        if (_importer is null) return 0;
+        var job = _manager.Jobs.FirstOrDefault(j => j.Id == jobId);
+        if (job is null) return 0;
+        var providerName = Catalog.Providers.FirstOrDefault(p => p.Id == job.ProviderId)?.Name ?? job.ProviderId ?? "";
+        var imported = 0;
+        foreach (var name in job.ExtraResultFiles.Skip(job.ExtraResultAssetIds.Count))
+        {
+            var folders = new List<string>();
+            if (_library is not null) folders.Add(_library.ProviderFolder(providerName));
+            if (_resultsRoot is not null) folders.Add(ResultFolder(job));
+            var folder = folders.FirstOrDefault(f => File.Exists(Path.Combine(f, name)));
+            if (folder is null) break;
+            var path = Path.Combine(folder, name);
+            var asset = await _importer.ImportAsync(job, new ProviderResult(path, null, new FileInfo(path).Length), folder, prompt: null, ct);
+            _manager.AddExtraResultAsset(job.Id, asset.Id);
+            imported++;
+        }
+        return imported;
     }
 
     /// <summary>Importa (se preciso) e insere o resultado na linha do tempo do editor, no cursor, por uma ação que pode ser desfeita.</summary>
