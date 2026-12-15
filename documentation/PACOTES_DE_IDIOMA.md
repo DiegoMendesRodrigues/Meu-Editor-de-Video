@@ -76,6 +76,9 @@ temporária e só então troca a pasta do idioma (se algo falhar, o idioma anter
    - `language.json`: `{ "code": "it-IT", "name": "Italiano", "englishName": "Italian", "version": "1.0.0" }`;
    - `strings.tsv`: as traduções (parta de `resources/i18n/en.tsv` ou `origem.json`);
    - `MANUAL_DO_USUARIO.md`: o manual traduzido (parta de `documentation/MANUAL_DO_USUARIO.md`).
+     Sempre que o manual em português mudar, atualize também o de cada pacote (o teste só confere a quantidade de títulos, então o manual
+     envelhece sem aviso): mantenha o mesmo layout de linhas do original, traduza o que mudou e suba a `version` do pacote. Em 15/12/2026 os
+     seis manuais dos pacotes foram refeitos a partir do manual atual (versão 1.1.89).
 2. Gere o pacote e o índice:
 
    ```powershell

@@ -135,6 +135,10 @@ Step by step, silent installation, uninstalling and the development environment 
   Real-ESRGAN and APISR (4×) and **video upscaling (4×)**, with the model recommended for your graphics card and memory
   and an estimated time.
 - **Smart masks** (SAM 2.1 Tiny): object selection with a brush and tracking of the object through the video.
+- **Optional cloud AI** (AI Center, off by default): OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, ElevenLabs, Magnific,
+  HeyGen, Kie.ai, Alibaba Cloud Model Studio, BytePlus ModelArk (Seedance, Seedream, Seed Audio) and Vidu, through your own API key. Compare
+  prices, simulate the cost, set spending limits, track and cancel tasks, animate an image from the editor, and hide models you do not
+  use from the lists. Nothing is sent without your consent for each operation.
 - **Virtual assistant** (Help › Virtual assistant, Shift+F1): answers questions about the program and video editing
   from the manual, in the interface language, and about the **AIs of the editor**: AI Center providers, models, what they do and
   their prices, the local AIs and comparisons between them. With the optional **Phi-4-mini** model installed, it writes the answer

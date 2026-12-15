@@ -136,6 +136,10 @@ estão em [Observações por sistema](#observações-por-sistema).
   Real-ESRGAN e APISR (4×) e **ampliação de vídeo (4×)**, com o modelo recomendado para a sua placa de vídeo e memória e
   tempo estimado.
 - **Máscaras inteligentes** (SAM 2.1 Tiny): seleção de objetos com um pincel e acompanhamento do objeto no vídeo.
+- **IA na nuvem opcional** (Central de IA, desligada por padrão): OpenAI, Anthropic, fal.ai, Runware, WaveSpeedAI, ElevenLabs,
+  Magnific, HeyGen, Kie.ai, Alibaba Cloud Model Studio, BytePlus ModelArk (Seedance, Seedream e Seed Audio) e Vidu, com a sua própria
+  chave de API. Compare preços, simule o custo, defina limites de gasto, acompanhe e cancele tarefas, anime uma imagem no editor e
+  oculte das listas os modelos que você não usa. Nada é enviado sem o seu consentimento a cada operação.
 - **Assistente virtual** (Ajuda › Assistente virtual, Shift+F1): responde dúvidas sobre o programa e a edição de vídeo
   a partir do manual, no idioma da interface, e sobre as **IAs do editor**: provedores, modelos, o que fazem e seus preços
   na Central de IA, as IAs locais e comparações entre elas. Com o modelo opcional **Phi-4-mini** instalado, escreve a resposta em

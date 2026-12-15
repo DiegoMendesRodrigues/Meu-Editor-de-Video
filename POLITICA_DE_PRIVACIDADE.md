@@ -47,7 +47,7 @@ privacidade dos próprios sites. Depois de instalados, os modelos funcionam sem 
 ## IA na nuvem (opcional)
 
 A **Central de IA** (Ferramentas › Central de IA) permite usar modelos de provedores externos — hoje OpenAI, Anthropic,
-fal.ai, Runware, WaveSpeedAI, Magnific, HeyGen, Kie.ai e ElevenLabs, e outros que forem acrescentados ao catálogo — para gerar imagem, vídeo,
+fal.ai, Runware, WaveSpeedAI, Magnific, HeyGen, Kie.ai, ElevenLabs, Alibaba Cloud (Model Studio), BytePlus (ModelArk) e Vidu, e outros que forem acrescentados ao catálogo — para gerar imagem, vídeo,
 voz e texto. Esse recurso é diferente de todo o resto do aplicativo, porque **dados saem do seu computador**.
 
 **O que garantimos:**
@@ -72,7 +72,7 @@ voz e texto. Esse recurso é diferente de todo o resto do aplicativo, porque **d
   de referência) guardam o arquivo enviado na **sua conta** até ele ser apagado: o aplicativo o apaga quando a tarefa termina
   e, se não houver conexão naquele momento, repete a tentativa depois; os identificadores desses arquivos ficam no histórico
   local de tarefas até a limpeza. Outros provedores guardam o arquivo pelo prazo das regras deles (segundo a documentação,
-  24 horas na Kie.ai e 7 dias na WaveSpeedAI).
+  24 horas na Kie.ai e 7 dias na WaveSpeedAI). Na Vidu, imagens locais seguem dentro da própria requisição (codificadas em Base64), sem endereço público.
 - **Conteúdo recebido não é confiável.** Antes de importar, o aplicativo confere o tipo real, o tamanho e o local do arquivo
   baixado e nunca executa o que recebe.
 - **Sem telemetria.** O aplicativo não envia ao desenvolvedor informação sobre o seu uso da IA na nuvem.
@@ -85,7 +85,7 @@ não apaga cópias que o provedor tenha guardado. Não envie conteúdo que você
 de terceiros sem base legal e sem informar os envolvidos.
 
 **Endereços contatados com a IA na nuvem ligada:** apenas os dos provedores que você habilitou, e os endereços de download
-dos resultados que eles próprios devolvem, quando pertencem a uma lista fixa do programa. Para atualizar o catálogo de
+dos resultados que eles próprios devolvem, quando pertencem a uma lista fixa do programa (por exemplo, os resultados da BytePlus vêm de endereços da própria BytePlus ou do serviço de armazenamento dela, em volces.com, e ficam disponíveis por 24 horas; o aplicativo baixa o arquivo para o seu computador). Para atualizar o catálogo de
 modelos e preços, o aplicativo pode consultar o site oficial do programa, só quando você pede, sem enviar dados do projeto.
 
 ## Microsoft Store
