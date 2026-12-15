@@ -72,7 +72,7 @@ public sealed class BytePlusEViduProviderTests : IDisposable
         var vidu = catalog.Accesses.Where(a => a.ProviderId == "vidu").Select(a => a.ProviderModelId).ToHashSet();
         Assert.Contains("viduq3-turbo", vidu);
         Assert.Contains("viduq3-pro", vidu);
-        Assert.Equal(["/ent/v2/img2video", "/ent/v2/start-end2video", "/ent/v2/text2video"],
+        Assert.Equal(["/ent/v2/img2video", "/ent/v2/reference2image", "/ent/v2/reference2video", "/ent/v2/start-end2video", "/ent/v2/text2audio", "/ent/v2/text2video", "/ent/v2/timing2audio"],
             catalog.Endpoints.Where(e => e.ProviderId == "vidu").Select(e => e.Path).Distinct().Order());
     }
 

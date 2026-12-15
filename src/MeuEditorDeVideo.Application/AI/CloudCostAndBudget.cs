@@ -38,8 +38,27 @@ public static class CloudCostCalculator
 
         if (billing.Contains("second", StringComparison.Ordinal) || billing.Contains("segundo", StringComparison.Ordinal))
         {
-            var metric = Pick(priced, values);
             var seconds = Seconds(endpoint, values);
+            // Tabela por faixa de duração (Vidu: áudio até 5 s ou até 10 s; Vidu 2.0 até 4 s ou até 8 s): preço fechado da menor faixa que cobre a duração.
+            var tiered = priced.Where(m => TierLimit(m) is not null).ToList();
+            if (tiered.Count > 0)
+            {
+                var pool = ByRequest(tiered, values);
+                var tier = pool.Where(m => TierLimit(m) >= seconds).OrderBy(TierLimit).ThenByDescending(m => m.UnitPrice).FirstOrDefault()
+                    ?? pool.OrderByDescending(TierLimit).First();
+                return Estimate(tier, 1, now);
+            }
+            var metric = Pick(priced, values);
+            // Preço do 1º segundo diferente do dos seguintes (Vidu Q2): métrica adicional "<id>-first" com o preço TOTAL do 1º segundo.
+            var first = metrics.FirstOrDefault(m => m.MetricId == metric.MetricId + "-first");
+            // Áudio direto ligado soma um valor fixo por tarefa (métrica adicional "extra-audio").
+            var extra = values.GetValueOrDefault("audio") == "true" ? metrics.FirstOrDefault(m => m.MetricId == "extra-audio") : null;
+            if (first is not null || extra is not null)
+            {
+                var total = first is null ? metric.UnitPrice * seconds : first.UnitPrice + Math.Max(0m, seconds - 1m) * metric.UnitPrice;
+                total += extra?.UnitPrice ?? 0m;
+                return Estimate(metric with { UnitPrice = total }, 1, now);
+            }
             return Estimate(metric, metric.MetricId.EndsWith("-5s", StringComparison.Ordinal) ? seconds / 5m : seconds, now);
         }
         if (billing.StartsWith("image", StringComparison.Ordinal))
@@ -103,17 +122,30 @@ public static class CloudCostCalculator
     /// <summary>Escolhe a métrica pelo que foi pedido (resolução, tamanho, qualidade, áudio); na dúvida, a mais cara.</summary>
     private static CloudPriceMetric Pick(IReadOnlyList<CloudPriceMetric> priced, IReadOnlyDictionary<string, string> values)
     {
-        IReadOnlyList<CloudPriceMetric> pool = priced;
-        var wanted = new[] { "resolution", "resolucao", "size", "quality" }
-            .Select(n => values.GetValueOrDefault(n)).Where(v => !string.IsNullOrWhiteSpace(v)).Select(v => Normalize(v)).ToList();
-        var byRequest = priced.Where(m => wanted.Any(w => Normalize(m.MetricId + " " + m.Unit).Contains(w, StringComparison.Ordinal))).ToList();
-        if (byRequest.Count > 0) pool = byRequest;
+        var pool = ByRequest(priced, values);
 
         // Preço com e sem áudio: o padrão dos modelos é gerar com áudio.
         var withoutAudio = new[] { "generate_audio", "audio", "settings.audio" }.Any(n => values.GetValueOrDefault(n) == "false");
         if (pool.Any(m => AudioVariant(m) == true) && pool.Any(m => AudioVariant(m) == false))
             pool = [.. pool.Where(m => AudioVariant(m) is null || AudioVariant(m) == !withoutAudio)];
         return pool.MaxBy(m => m.UnitPrice)!;
+    }
+
+    /// <summary>Restringe às métricas da resolução/tamanho/qualidade pedidos; sem correspondência, devolve todas.</summary>
+    private static IReadOnlyList<CloudPriceMetric> ByRequest(IReadOnlyList<CloudPriceMetric> priced, IReadOnlyDictionary<string, string> values)
+    {
+        var wanted = new[] { "resolution", "resolucao", "size", "quality" }
+            .Select(n => values.GetValueOrDefault(n)).Where(v => !string.IsNullOrWhiteSpace(v)).Select(v => Normalize(v)).ToList();
+        var byRequest = priced.Where(m => wanted.Any(w => Normalize(m.MetricId + " " + m.Unit).Contains(w, StringComparison.Ordinal))).ToList();
+        return byRequest.Count > 0 ? byRequest : priced;
+    }
+
+    /// <summary>Limite de duração, em segundos, de uma métrica de faixa (id terminado em <c>-ate-Ns</c>); <c>null</c> para as demais.</summary>
+    private static int? TierLimit(CloudPriceMetric m)
+    {
+        var id = m.MetricId;
+        var at = id.LastIndexOf("-ate-", StringComparison.Ordinal);
+        return at >= 0 && id.EndsWith('s') && int.TryParse(id.AsSpan(at + 5, id.Length - at - 6), NumberStyles.None, CultureInfo.InvariantCulture, out var n) ? n : null;
     }
 
     /// <summary><c>true</c> = preço com áudio, <c>false</c> = sem áudio, <c>null</c> = a métrica não distingue.</summary>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 20,
+  "version": 21,
   "updatedAt": "2026-12-15T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -1390,6 +1390,114 @@
       "categories": [
         "image"
       ]
+    },
+    {
+      "id": "vidu-q3",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q3",
+      "categories": [
+        "video"
+      ],
+      "version": "Q3"
+    },
+    {
+      "id": "vidu-q3-mix",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q3 Mix",
+      "categories": [
+        "video"
+      ],
+      "version": "Q3"
+    },
+    {
+      "id": "vidu-q2",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q2",
+      "categories": [
+        "video"
+      ],
+      "version": "Q2"
+    },
+    {
+      "id": "vidu-q2-pro",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q2 Pro",
+      "categories": [
+        "video"
+      ],
+      "version": "Q2"
+    },
+    {
+      "id": "vidu-q2-turbo",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q2 Turbo",
+      "categories": [
+        "video"
+      ],
+      "version": "Q2"
+    },
+    {
+      "id": "vidu-q2-pro-fast",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q2 Pro Fast",
+      "categories": [
+        "video"
+      ],
+      "version": "Q2"
+    },
+    {
+      "id": "vidu-q1",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q1",
+      "categories": [
+        "video"
+      ],
+      "version": "Q1"
+    },
+    {
+      "id": "vidu-q1-classic",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q1 Classic",
+      "categories": [
+        "video"
+      ],
+      "version": "Q1"
+    },
+    {
+      "id": "vidu-2-0",
+      "manufacturerId": "vidu",
+      "name": "Vidu 2.0",
+      "categories": [
+        "video"
+      ],
+      "version": "2.0"
+    },
+    {
+      "id": "vidu-image-q2",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q2 Imagem",
+      "categories": [
+        "image"
+      ],
+      "version": "Q2"
+    },
+    {
+      "id": "vidu-image-q1",
+      "manufacturerId": "vidu",
+      "name": "Vidu Q1 Imagem",
+      "categories": [
+        "image"
+      ],
+      "version": "Q1"
+    },
+    {
+      "id": "vidu-audio-1-0",
+      "manufacturerId": "vidu",
+      "name": "Vidu Áudio 1.0",
+      "categories": [
+        "audio"
+      ],
+      "version": "1.0"
     }
   ],
   "accesses": [
@@ -4760,6 +4868,356 @@
       "pricingProfileId": "byteplus-seed-audio-1-5",
       "availability": "underEvaluation",
       "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-audio-api",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q4-i2v",
+      "modelId": "vidu-q4",
+      "providerId": "vidu",
+      "providerModelId": "viduq4-preview",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q4-i2v"
+      ],
+      "pricingProfileId": "vidu-q4-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-ref",
+      "modelId": "vidu-q3",
+      "providerId": "vidu",
+      "providerModelId": "viduq3",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-ref"
+      ],
+      "pricingProfileId": "vidu-q3-ref",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-turbo-ref",
+      "modelId": "vidu-q3-turbo",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-turbo",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-turbo-ref"
+      ],
+      "pricingProfileId": "vidu-q3-turbo-ref",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q3-mix-ref",
+      "modelId": "vidu-q3-mix",
+      "providerId": "vidu",
+      "providerModelId": "viduq3-mix",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q3-mix-ref"
+      ],
+      "pricingProfileId": "vidu-q3-mix-ref",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-t2v",
+      "modelId": "vidu-q2",
+      "providerId": "vidu",
+      "providerModelId": "viduq2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-t2v"
+      ],
+      "pricingProfileId": "vidu-q2-t2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-ref",
+      "modelId": "vidu-q2",
+      "providerId": "vidu",
+      "providerModelId": "viduq2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-ref"
+      ],
+      "pricingProfileId": "vidu-q2-ref",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/reference-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-pro-ref",
+      "modelId": "vidu-q2-pro",
+      "providerId": "vidu",
+      "providerModelId": "viduq2-pro",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-pro-ref"
+      ],
+      "pricingProfileId": "vidu-q2-pro-ref",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/reference-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-pro-i2v",
+      "modelId": "vidu-q2-pro",
+      "providerId": "vidu",
+      "providerModelId": "viduq2-pro",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-pro-i2v"
+      ],
+      "pricingProfileId": "vidu-q2-pro-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-turbo-i2v",
+      "modelId": "vidu-q2-turbo",
+      "providerId": "vidu",
+      "providerModelId": "viduq2-turbo",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-turbo-i2v"
+      ],
+      "pricingProfileId": "vidu-q2-turbo-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-pro-fast-i2v",
+      "modelId": "vidu-q2-pro-fast",
+      "providerId": "vidu",
+      "providerModelId": "viduq2-pro-fast",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-pro-fast-i2v"
+      ],
+      "pricingProfileId": "vidu-q2-pro-fast-i2v",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-turbo-se",
+      "modelId": "vidu-q2-turbo",
+      "providerId": "vidu",
+      "providerModelId": "viduq2-turbo",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-turbo-se"
+      ],
+      "pricingProfileId": "vidu-q2-turbo-se",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-pro-se",
+      "modelId": "vidu-q2-pro",
+      "providerId": "vidu",
+      "providerModelId": "viduq2-pro",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-pro-se"
+      ],
+      "pricingProfileId": "vidu-q2-pro-se",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q2-pro-fast-se",
+      "modelId": "vidu-q2-pro-fast",
+      "providerId": "vidu",
+      "providerModelId": "viduq2-pro-fast",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q2-pro-fast-se"
+      ],
+      "pricingProfileId": "vidu-q2-pro-fast-se",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q1-t2v",
+      "modelId": "vidu-q1",
+      "providerId": "vidu",
+      "providerModelId": "viduq1",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q1-t2v"
+      ],
+      "pricingProfileId": "vidu-q1",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/text-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q1-ref",
+      "modelId": "vidu-q1",
+      "providerId": "vidu",
+      "providerModelId": "viduq1",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q1-ref"
+      ],
+      "pricingProfileId": "vidu-q1",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/reference-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q1-classic-i2v",
+      "modelId": "vidu-q1-classic",
+      "providerId": "vidu",
+      "providerModelId": "viduq1-classic",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q1-classic-i2v"
+      ],
+      "pricingProfileId": "vidu-q1",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/image-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q1-se",
+      "modelId": "vidu-q1",
+      "providerId": "vidu",
+      "providerModelId": "viduq1",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q1-se"
+      ],
+      "pricingProfileId": "vidu-q1",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-q1-classic-se",
+      "modelId": "vidu-q1-classic",
+      "providerId": "vidu",
+      "providerModelId": "viduq1-classic",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-q1-classic-se"
+      ],
+      "pricingProfileId": "vidu-q1",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/start-end-to-video",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-v2-i2v",
+      "modelId": "vidu-2-0",
+      "providerId": "vidu",
+      "providerModelId": "vidu2.0",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-v2-i2v"
+      ],
+      "pricingProfileId": "vidu-2-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/overview/model-map",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-v2-se",
+      "modelId": "vidu-2-0",
+      "providerId": "vidu",
+      "providerModelId": "vidu2.0",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-v2-se"
+      ],
+      "pricingProfileId": "vidu-2-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/overview/model-map",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-image-q2-t2i",
+      "modelId": "vidu-image-q2",
+      "providerId": "vidu",
+      "providerModelId": "viduq2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-image-q2-t2i"
+      ],
+      "pricingProfileId": "vidu-image-q2-t2i",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/image-generation",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-image-q2-ref",
+      "modelId": "vidu-image-q2",
+      "providerId": "vidu",
+      "providerModelId": "viduq2",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-image-q2-ref"
+      ],
+      "pricingProfileId": "vidu-image-q2-ref",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/image-generation",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-image-q1-ref",
+      "modelId": "vidu-image-q1",
+      "providerId": "vidu",
+      "providerModelId": "viduq1",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-image-q1-ref"
+      ],
+      "pricingProfileId": "vidu-image-q1-ref",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/image-generation",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-audio-t2a",
+      "modelId": "vidu-audio-1-0",
+      "providerId": "vidu",
+      "providerModelId": "audio1.0",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-audio-t2a"
+      ],
+      "pricingProfileId": "vidu-audio-1-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/audio-generation/text-to-audio",
+      "isEnabled": true
+    },
+    {
+      "id": "vidu-audio-timing",
+      "modelId": "vidu-audio-1-0",
+      "providerId": "vidu",
+      "providerModelId": "audio1.0",
+      "accessType": "officialApi",
+      "endpointIds": [
+        "vidu-create-audio-timing"
+      ],
+      "pricingProfileId": "vidu-audio-1-0",
+      "availability": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/audio-generation/timing-to-audio",
       "isEnabled": true
     }
   ],
@@ -23811,6 +24269,2116 @@
       "validatedAt": null,
       "status": "underEvaluation",
       "documentationUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/generate-audio-api"
+    },
+    {
+      "id": "vidu-create-q4-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q4",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 20000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 3,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (3 a 16)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p",
+            "2K",
+            "4K"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q4-preview/image-to-video"
+    },
+    {
+      "id": "vidu-create-q3-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-q3",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 7,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir: de 1 a 7 (PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 3,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (3 a 16)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1",
+            "auto"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video"
+    },
+    {
+      "id": "vidu-create-q3-turbo-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-turbo",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 7,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir: de 1 a 7 (PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 3,
+          "max": 16,
+          "default": "5",
+          "help": "Duração em segundos (3 a 16)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1",
+            "auto"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video"
+    },
+    {
+      "id": "vidu-create-q3-mix-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-q3-mix",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 7,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir: de 1 a 7 (PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 3,
+          "max": 15,
+          "default": "5",
+          "help": "Duração em segundos (3 a 15)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1",
+            "auto"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q3/reference-to-video"
+    },
+    {
+      "id": "vidu-create-q2-t2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/text2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/text-to-video"
+    },
+    {
+      "id": "vidu-create-q2-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-q2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 3,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir: de 1 a 3 (PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1",
+            "auto"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/reference-to-video"
+    },
+    {
+      "id": "vidu-create-q2-pro-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-q2-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 7,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir: de 1 a 7 (PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1",
+            "auto"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/reference-to-video"
+    },
+    {
+      "id": "vidu-create-q2-pro-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q2-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 2000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/image-to-video"
+    },
+    {
+      "id": "vidu-create-q2-turbo-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q2-turbo",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 2000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/image-to-video"
+    },
+    {
+      "id": "vidu-create-q2-pro-fast-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q2-pro-fast",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 2000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/image-to-video"
+    },
+    {
+      "id": "vidu-create-q2-turbo-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q2-turbo",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP). As duas imagens devem ter resolução parecida."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/start-end-to-video"
+    },
+    {
+      "id": "vidu-create-q2-pro-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q2-pro",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP). As duas imagens devem ter resolução parecida."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "540p",
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/start-end-to-video"
+    },
+    {
+      "id": "vidu-create-q2-pro-fast-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q2-pro-fast",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP). As duas imagens devem ter resolução parecida."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 1,
+          "max": 10,
+          "default": "5",
+          "help": "Duração em segundos (1 a 10)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "720p",
+            "1080p"
+          ],
+          "default": "720p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q2/start-end-to-video"
+    },
+    {
+      "id": "vidu-create-q1-t2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q1",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/text2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 5,
+          "default": "5",
+          "help": "Duração em segundos (somente 5)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "true",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/text-to-video"
+    },
+    {
+      "id": "vidu-create-q1-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-q1",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "omni-reference",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 5000,
+          "help": "Descreva o que você quer ver: assunto, ação, cenário, estilo e iluminação. Quanto mais específico, melhor tende a ser o resultado."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 7,
+          "help": "Imagens de referência (personagens, objetos, cenário ou estilo) que o modelo deve seguir: de 1 a 7 (PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 5,
+          "default": "5",
+          "help": "Duração em segundos (somente 5)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "3:4",
+            "4:3",
+            "1:1",
+            "auto"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) do vídeo."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "movement_amplitude",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "auto",
+          "help": "Quanto movimento o modelo deve dar aos elementos da cena; 'auto' deixa o modelo decidir."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/reference-to-video"
+    },
+    {
+      "id": "vidu-create-q1-classic-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-q1-classic",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 2000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 5,
+          "default": "5",
+          "help": "Duração em segundos (somente 5)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "audio",
+          "type": "boolean",
+          "default": "false",
+          "help": "Se ligado, o vídeo sai com som (falas e efeitos); desligado, sai mudo."
+        },
+        {
+          "name": "movement_amplitude",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "auto",
+          "help": "Quanto movimento o modelo deve dar aos elementos da cena; 'auto' deixa o modelo decidir."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/image-to-video"
+    },
+    {
+      "id": "vidu-create-q1-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q1",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP). As duas imagens devem ter resolução parecida."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 5,
+          "default": "5",
+          "help": "Duração em segundos (somente 5)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "movement_amplitude",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "auto",
+          "help": "Quanto movimento o modelo deve dar aos elementos da cena; 'auto' deixa o modelo decidir."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/start-end-to-video"
+    },
+    {
+      "id": "vidu-create-q1-classic-se",
+      "providerId": "vidu",
+      "modelId": "vidu-q1-classic",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 5000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP). As duas imagens devem ter resolução parecida."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 5,
+          "max": 5,
+          "default": "5",
+          "help": "Duração em segundos (somente 5)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "movement_amplitude",
+          "type": "choice",
+          "choices": [
+            "auto",
+            "small",
+            "medium",
+            "large"
+          ],
+          "default": "auto",
+          "help": "Quanto movimento o modelo deve dar aos elementos da cena; 'auto' deixa o modelo decidir."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/video-models/vidu-q1/start-end-to-video"
+    },
+    {
+      "id": "vidu-create-v2-i2v",
+      "providerId": "vidu",
+      "modelId": "vidu-2-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/img2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 2000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP; proporção entre 1:4 e 4:1; até 10 MB neste aplicativo)."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 4,
+          "max": 8,
+          "default": "4",
+          "help": "Duração em segundos: 4 ou 8 (8 s só em 720p)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "360p",
+            "720p",
+            "1080p"
+          ],
+          "default": "360p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/overview/model-map"
+    },
+    {
+      "id": "vidu-create-v2-se",
+      "providerId": "vidu",
+      "modelId": "vidu-2-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/start-end2video",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de vídeo",
+      "capabilities": [
+        {
+          "capabilityId": "keyframes",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "image-to-video",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "maxLength": 2000,
+          "help": "Descreva o movimento e a cena que você quer a partir da imagem."
+        },
+        {
+          "name": "start_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do primeiro quadro (PNG, JPEG ou WEBP)."
+        },
+        {
+          "name": "end_image",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "help": "Imagem do último quadro (PNG, JPEG ou WEBP). As duas imagens devem ter resolução parecida."
+        },
+        {
+          "name": "duration",
+          "type": "integer",
+          "min": 4,
+          "max": 8,
+          "default": "4",
+          "help": "Duração em segundos: 4 ou 8 (8 s só em 720p)."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "360p",
+            "720p",
+            "1080p"
+          ],
+          "default": "360p",
+          "help": "Resolução do vídeo: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/overview/model-map"
+    },
+    {
+      "id": "vidu-create-image-q2-t2i",
+      "providerId": "vidu",
+      "modelId": "vidu-image-q2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "text-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem que você quer: assunto, cenário, estilo e iluminação."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "3:4",
+            "4:3",
+            "21:9",
+            "2:3",
+            "3:2"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) da imagem."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p",
+            "2K",
+            "4K"
+          ],
+          "default": "1080p",
+          "help": "Resolução da imagem: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/image-generation"
+    },
+    {
+      "id": "vidu-create-image-q2-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-image-q2",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem que você quer gerar a partir das referências: o que manter e o que mudar."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 7,
+          "help": "Imagens de referência (de 1 a 7; PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "3:4",
+            "4:3",
+            "21:9",
+            "2:3",
+            "3:2"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) da imagem."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p",
+            "2K",
+            "4K"
+          ],
+          "default": "1080p",
+          "help": "Resolução da imagem: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/image-generation"
+    },
+    {
+      "id": "vidu-create-image-q1-ref",
+      "providerId": "vidu",
+      "modelId": "vidu-image-q1",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/reference2image",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "imagem",
+      "capabilities": [
+        {
+          "capabilityId": "image-to-image",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 2000,
+          "help": "Descreva a imagem que você quer gerar a partir das referências: o que manter e o que mudar."
+        },
+        {
+          "name": "images",
+          "type": "asset",
+          "required": true,
+          "assetKinds": [
+            "image"
+          ],
+          "mediaTypes": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "maxItems": 7,
+          "help": "Imagens de referência (de 1 a 7; PNG, JPEG ou WEBP; mínimo 128 x 128 px; proporção entre 1:4 e 4:1; até 10 MB cada neste aplicativo)."
+        },
+        {
+          "name": "aspect_ratio",
+          "type": "choice",
+          "choices": [
+            "16:9",
+            "9:16",
+            "1:1",
+            "3:4",
+            "4:3"
+          ],
+          "default": "16:9",
+          "help": "Proporção (largura:altura) da imagem."
+        },
+        {
+          "name": "resolution",
+          "type": "choice",
+          "choices": [
+            "1080p"
+          ],
+          "default": "1080p",
+          "help": "Resolução da imagem: valores maiores dão mais nitidez e custam mais."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/image-generation"
+    },
+    {
+      "id": "vidu-create-audio-t2a",
+      "providerId": "vidu",
+      "modelId": "vidu-audio-1-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/text2audio",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de áudio",
+      "capabilities": [
+        {
+          "capabilityId": "sound-effects",
+          "availability": "underEvaluation"
+        },
+        {
+          "capabilityId": "music-generation",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "prompt",
+          "type": "text",
+          "required": true,
+          "maxLength": 1500,
+          "help": "Descreva o som ou a música que você quer ouvir (ambiente, instrumentos, clima)."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "min": 2,
+          "max": 10,
+          "default": "10",
+          "help": "Duração do áudio em segundos (2 a 10)."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/audio-generation/text-to-audio"
+    },
+    {
+      "id": "vidu-create-audio-timing",
+      "providerId": "vidu",
+      "modelId": "vidu-audio-1-0",
+      "operation": "createTask",
+      "httpMethod": "POST",
+      "path": "/ent/v2/timing2audio",
+      "auth": "apiKeyHeader",
+      "inputFormat": "application/json",
+      "outputFormat": "application/json",
+      "execution": "asyncPolling",
+      "supportsCancel": true,
+      "supportsCallbacks": false,
+      "supportsTaskQuery": true,
+      "billingUnit": "segundo de áudio",
+      "capabilities": [
+        {
+          "capabilityId": "sound-effects",
+          "availability": "underEvaluation"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "timing_prompts",
+          "type": "text",
+          "required": true,
+          "maxLength": 12000,
+          "help": "Lista em JSON dos efeitos sonoros e de quando cada um toca, por exemplo [{\"from\":0,\"to\":3,\"prompt\":\"Pássaros ao amanhecer\"},{\"from\":2.5,\"to\":6,\"prompt\":\"Um trem passando ao longe\"}]. 'from' e 'to' são segundos dentro da duração; os efeitos podem se sobrepor; cada descrição tem até 1500 caracteres."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "min": 2,
+          "max": 10,
+          "default": "10",
+          "help": "Duração do áudio em segundos (2 a 10)."
+        },
+        {
+          "name": "seed",
+          "type": "integer",
+          "min": 0,
+          "max": 2147483647,
+          "help": "Número que fixa o sorteio do modelo: o mesmo valor com o mesmo pedido tende a repetir o resultado, sem garantia de ser idêntico. Em branco o resultado é aleatório."
+        }
+      ],
+      "validatedAt": null,
+      "status": "underEvaluation",
+      "documentationUrl": "https://platform.vidu.com/docs/api-reference/audio-generation/timing-to-audio"
     }
   ],
   "pricingProfiles": [
@@ -28410,6 +30978,951 @@
           "conditions": "ESTIMATIVA (aguardando validação): separação de trilhas: US$ 0,05 por trilha de saída; usage.duration_ms já soma as trilhas, então a estimativa considera até 6 trilhas.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q4-i2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.045,
+          "currency": "USD",
+          "conditions": "9 créditos por segundo (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "16 créditos por segundo (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "16 créditos por segundo (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-2k",
+          "unit": "segundo de vídeo 2K",
+          "unitPrice": 0.16,
+          "currency": "USD",
+          "conditions": "32 créditos por segundo (2K). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-4k",
+          "unit": "segundo de vídeo 4K",
+          "unitPrice": 0.32,
+          "currency": "USD",
+          "conditions": "64 créditos por segundo (4K). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-ref",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.035,
+          "currency": "USD",
+          "conditions": "7 créditos por segundo (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.06,
+          "currency": "USD",
+          "conditions": "12 créditos por segundo (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "15 créditos por segundo (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-turbo-ref",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.02,
+          "currency": "USD",
+          "conditions": "4 créditos por segundo (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "10 créditos por segundo (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.065,
+          "currency": "USD",
+          "conditions": "13 créditos por segundo (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q3-mix-ref",
+      "metrics": [
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.12,
+          "currency": "USD",
+          "conditions": "24 créditos por segundo (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.145,
+          "currency": "USD",
+          "conditions": "29 créditos por segundo (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-turbo-i2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.01,
+          "currency": "USD",
+          "conditions": "6 créditos no 1º segundo e +2 por segundo depois (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-540p-first",
+          "unit": "adicional: preço do 1º segundo 540p",
+          "unitPrice": 0.03,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (540p): 6 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "8 créditos no 1º segundo e +10 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 8 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "35 créditos no 1º segundo e +10 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.175,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 35 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "extra-audio",
+          "unit": "adicional: áudio direto (por tarefa)",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Com o áudio direto ligado, a documentação soma 15 créditos à tarefa. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-pro-i2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "13 créditos no 1º segundo e +5 por segundo depois (540p). A documentação cobra 8 no 1º segundo, 10 no 2º e +5 a partir do 3º; aqui vale 13 no 1º e +5 (exato de 2 s em diante; 5 créditos a mais só em 1 s). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-540p-first",
+          "unit": "adicional: preço do 1º segundo 540p",
+          "unitPrice": 0.065,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (540p): 13 créditos; os segundos seguintes usam o preço por segundo. A documentação cobra 8 no 1º segundo, 10 no 2º e +5 a partir do 3º; aqui vale 13 no 1º e +5 (exato de 2 s em diante; 5 créditos a mais só em 1 s). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "15 créditos no 1º segundo e +10 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 15 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "55 créditos no 1º segundo e +15 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.275,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 55 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "extra-audio",
+          "unit": "adicional: áudio direto (por tarefa)",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Com o áudio direto ligado, a documentação soma 15 créditos à tarefa. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-pro-fast-i2v",
+      "metrics": [
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.01,
+          "currency": "USD",
+          "conditions": "8 créditos no 1º segundo e +2 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 8 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.02,
+          "currency": "USD",
+          "conditions": "16 créditos no 1º segundo e +4 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 16 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "extra-audio",
+          "unit": "adicional: áudio direto (por tarefa)",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Com o áudio direto ligado, a documentação soma 15 créditos à tarefa. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-turbo-se",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.01,
+          "currency": "USD",
+          "conditions": "6 créditos no 1º segundo e +2 por segundo depois (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-540p-first",
+          "unit": "adicional: preço do 1º segundo 540p",
+          "unitPrice": 0.03,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (540p): 6 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "8 créditos no 1º segundo e +10 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 8 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "35 créditos no 1º segundo e +10 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.175,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 35 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-pro-se",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "13 créditos no 1º segundo e +5 por segundo depois (540p). A documentação cobra 8 no 1º segundo, 10 no 2º e +5 a partir do 3º; aqui vale 13 no 1º e +5 (exato de 2 s em diante; 5 créditos a mais só em 1 s). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-540p-first",
+          "unit": "adicional: preço do 1º segundo 540p",
+          "unitPrice": 0.065,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (540p): 13 créditos; os segundos seguintes usam o preço por segundo. A documentação cobra 8 no 1º segundo, 10 no 2º e +5 a partir do 3º; aqui vale 13 no 1º e +5 (exato de 2 s em diante; 5 créditos a mais só em 1 s). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "15 créditos no 1º segundo e +10 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 15 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "55 créditos no 1º segundo e +15 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.275,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 55 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-pro-fast-se",
+      "metrics": [
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.01,
+          "currency": "USD",
+          "conditions": "8 créditos no 1º segundo e +2 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 8 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.02,
+          "currency": "USD",
+          "conditions": "16 créditos no 1º segundo e +4 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 16 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-t2v",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.01,
+          "currency": "USD",
+          "conditions": "10 créditos no 1º segundo e +2 por segundo depois (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-540p-first",
+          "unit": "adicional: preço do 1º segundo 540p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (540p): 10 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "15 créditos no 1º segundo e +5 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 15 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "20 créditos no 1º segundo e +10 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 20 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-ref",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "15 créditos no 1º segundo e +5 por segundo depois (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-540p-first",
+          "unit": "adicional: preço do 1º segundo 540p",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (540p): 15 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "25 créditos no 1º segundo e +5 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.125,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 25 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "75 créditos no 1º segundo e +10 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.375,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 75 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "extra-audio",
+          "unit": "adicional: áudio direto (por tarefa)",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Com o áudio direto ligado, a documentação soma 15 créditos à tarefa. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q2-pro-ref",
+      "metrics": [
+        {
+          "metricId": "video-540p",
+          "unit": "segundo de vídeo 540p",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "20 créditos no 1º segundo e +5 por segundo depois (540p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-540p-first",
+          "unit": "adicional: preço do 1º segundo 540p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (540p): 20 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p",
+          "unit": "segundo de vídeo 720p",
+          "unitPrice": 0.025,
+          "currency": "USD",
+          "conditions": "30 créditos no 1º segundo e +5 por segundo depois (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-first",
+          "unit": "adicional: preço do 1º segundo 720p",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (720p): 30 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p",
+          "unit": "segundo de vídeo 1080p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "85 créditos no 1º segundo e +10 por segundo depois (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-first",
+          "unit": "adicional: preço do 1º segundo 1080p",
+          "unitPrice": 0.425,
+          "currency": "USD",
+          "conditions": "Preço total do 1º segundo (1080p): 85 créditos; os segundos seguintes usam o preço por segundo. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "extra-audio",
+          "unit": "adicional: áudio direto (por tarefa)",
+          "unitPrice": 0.075,
+          "currency": "USD",
+          "conditions": "Com o áudio direto ligado, a documentação soma 15 créditos à tarefa. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-q1",
+      "metrics": [
+        {
+          "metricId": "video-1080p-5s",
+          "unit": "vídeo de 5 s 1080p",
+          "unitPrice": 0.4,
+          "currency": "USD",
+          "conditions": "80 créditos por vídeo de 5 s (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-2-0",
+      "metrics": [
+        {
+          "metricId": "video-360p-ate-4s",
+          "unit": "vídeo de até 4 s 360p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "20 créditos por vídeo de até 4 s (360p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-ate-4s",
+          "unit": "vídeo de até 4 s 720p",
+          "unitPrice": 0.2,
+          "currency": "USD",
+          "conditions": "40 créditos por vídeo de até 4 s (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-720p-ate-8s",
+          "unit": "vídeo de até 8 s 720p",
+          "unitPrice": 0.5,
+          "currency": "USD",
+          "conditions": "100 créditos por vídeo de até 8 s (720p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "video-1080p-ate-4s",
+          "unit": "vídeo de até 4 s 1080p",
+          "unitPrice": 0.5,
+          "currency": "USD",
+          "conditions": "100 créditos por vídeo de até 4 s (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-image-q2-t2i",
+      "metrics": [
+        {
+          "metricId": "image-1080p",
+          "unit": "imagem 1080p",
+          "unitPrice": 0.03,
+          "currency": "USD",
+          "conditions": "6 créditos por imagem (1080p). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k",
+          "unit": "imagem 2K",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "8 créditos por imagem (2K). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k",
+          "unit": "imagem 4K",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "10 créditos por imagem (4K). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-image-q2-ref",
+      "metrics": [
+        {
+          "metricId": "image-1080p-ref-1-3",
+          "unit": "imagem 1080p",
+          "unitPrice": 0.04,
+          "currency": "USD",
+          "conditions": "8 créditos por imagem (1080p, 1 a 3 imagens de entrada). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-1080p-ref-4-7",
+          "unit": "imagem 1080p",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "10 créditos por imagem (1080p, 4 a 7 imagens de entrada). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k-ref-1-3",
+          "unit": "imagem 2K",
+          "unitPrice": 0.06,
+          "currency": "USD",
+          "conditions": "12 créditos por imagem (2K, 1 a 3 imagens de entrada). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-2k-ref-4-7",
+          "unit": "imagem 2K",
+          "unitPrice": 0.08,
+          "currency": "USD",
+          "conditions": "16 créditos por imagem (2K, 4 a 7 imagens de entrada). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k-ref-1-3",
+          "unit": "imagem 4K",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "20 créditos por imagem (4K, 1 a 3 imagens de entrada). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "image-4k-ref-4-7",
+          "unit": "imagem 4K",
+          "unitPrice": 0.15,
+          "currency": "USD",
+          "conditions": "30 créditos por imagem (4K, 4 a 7 imagens de entrada). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-image-q1-ref",
+      "metrics": [
+        {
+          "metricId": "image-1080p",
+          "unit": "imagem 1080p",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "20 créditos por imagem (1080p, 1 a 7 imagens de entrada). Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "vidu-audio-1-0",
+      "metrics": [
+        {
+          "metricId": "audio-ate-5s",
+          "unit": "áudio de até 5 s",
+          "unitPrice": 0.05,
+          "currency": "USD",
+          "conditions": "10 créditos por áudio de até 5 s. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
+          "verifiedAt": "2026-12-15T00:00:00Z"
+        },
+        {
+          "metricId": "audio-ate-10s",
+          "unit": "áudio de até 10 s",
+          "unitPrice": 0.1,
+          "currency": "USD",
+          "conditions": "20 créditos por áudio de até 10 s. Tabela oficial: 1 crédito = US$ 0,005 (aguardando validação com a cobrança real; confira na sua conta). Preço normal: o modo fora de pico não é oferecido aqui.",
+          "effectiveAt": "2026-12-15T00:00:00Z",
+          "sourceUrl": "https://platform.vidu.com/docs/overview/pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
         }
       ]
