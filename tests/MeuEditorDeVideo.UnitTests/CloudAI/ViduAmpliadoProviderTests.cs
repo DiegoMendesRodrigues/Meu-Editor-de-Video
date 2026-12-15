@@ -287,6 +287,17 @@ public sealed class ViduAmpliadoProviderTests : IDisposable
     }
 
     [Fact]
+    public async Task Recusa_local_do_vidu_2_0_explica_o_motivo_ao_usuario()
+    {
+        var h = Created();
+        var result = await Vidu(h).SubmitAsync(Req("vidu-create-v2-i2v", "vidu2.0", "image-to-video", new() { ["duration"] = "5", ["resolution"] = "720p" }, Png("image")), default);
+        Assert.False(result.Accepted);
+        Assert.Equal("invalid-parameters", result.SafeErrorCode);
+        Assert.Contains("4 ou 8 segundos", result.ProviderMessage ?? "", StringComparison.Ordinal);
+        Assert.Empty(h.Requests);
+    }
+
+    [Fact]
     public async Task Recusa_4xx_sem_mensagem_mostra_o_reason_do_corpo()
     {
         var h = new FakeHandler(_ => FakeHandler.Json(400, """{"code":400,"reason":"BadRequest"}"""));

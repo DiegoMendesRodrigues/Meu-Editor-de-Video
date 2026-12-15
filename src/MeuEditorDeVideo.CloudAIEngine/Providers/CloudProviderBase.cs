@@ -81,7 +81,9 @@ internal abstract partial class CloudProviderBase(ISecretStore? secrets, ILogger
     {
         if (ex.Ambiguous || ex.Retryable) throw ex;
         Logger?.LogInformation("{Provider}: envio rejeitado ({Code}).", ProviderId, ex.Code);
-        return new ProviderSubmitResult(false, null, ex.Code, null, ex.ProviderMessage);
+        // Recusa local (parâmetro inválido ou arquivo grande demais, antes de qualquer chamada): a mensagem é nossa, já segura, e explica o motivo ao usuário.
+        var message = ex.ProviderMessage ?? (ex.HttpStatus is null && ex.Code is CloudErrorCodes.InvalidParameters or CloudErrorCodes.TooLarge ? ex.Message : null);
+        return new ProviderSubmitResult(false, null, ex.Code, null, message);
     }
 
     protected ProviderConnection ToConnection(CloudProviderException ex)
