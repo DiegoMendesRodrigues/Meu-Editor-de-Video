@@ -1181,6 +1181,7 @@ public static class CentralDeIaTexto
     {
         "billing" => Translator.T("Cobrança recusada: confira o plano e os créditos da sua conta no provedor."),
         "unauthorized" => Translator.T("A chave de API foi recusada pelo provedor."),
+        "model-not-activated" => Translator.T("Este modelo não está ativado na sua conta do provedor: ative-o na página de ativação de modelos do console do provedor e tente de novo."),
         _ => "",
     };
 

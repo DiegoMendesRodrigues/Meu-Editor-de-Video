@@ -189,6 +189,12 @@ internal sealed partial class BytePlusProvider
         {
             // corpo sem o formato de erro: só o status vale
         }
+        // Modelo não ativado na conta (ModelNotOpen, OperationDenied.ServiceNotOpen, InvalidEndpointOrModel.NotFound) e conta em atraso: o texto do
+        // provedor traz o id da conta, então só o código curto vai para a tela.
+        if (code is "ModelNotOpen" or "OperationDenied.ServiceNotOpen" or "InvalidEndpointOrModel.NotFound")
+            return new CloudProviderException(CloudErrorCodes.ModelNotActivated, "O modelo não está ativado na conta do provedor.", false, null, response.Status).WithProviderMessage("BytePlus: " + code, key);
+        if (code is "AccountOverdueError")
+            return new CloudProviderException(CloudErrorCodes.Billing, "A conta do provedor está com saldo em atraso.", false, null, response.Status).WithProviderMessage("BytePlus: " + code, key);
         if (code is not null && ErrorFor(code) == CloudErrorCodes.Refused)
             return new CloudProviderException(CloudErrorCodes.Refused, "O provedor recusou o conteúdo (moderação).", false, null, response.Status).WithProviderMessage(message, key);
         var text = $"O provedor respondeu {response.Status}" + (code is null ? "." : $" ({CloudRedaction.Snippet(code, 40, key)}).");

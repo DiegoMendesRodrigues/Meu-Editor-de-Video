@@ -26,7 +26,7 @@ namespace MeuEditorDeVideo.CloudAIEngine.Providers;
 /// FICAM DE FORA: decomposição em camadas (<c>layer_decomposition</c>), geração em sequência, streaming e <c>safety_identifier</c> (imagem);
 /// vídeo de referência e dublagem/tradução de vídeo (áudio: a API só aceita vídeo por URL pública HTTP(S) ou TOS e o aplicativo não envia
 /// mídia local a URL pública).
-/// NÃO CONFIRMADO: host das URLs de resultado (aceitos só subdomínios de bytepluses.com, em HTTPS e sem a chave); a rota de listagem usada
+/// NÃO CONFIRMADO: host das URLs de resultado além do observado em uso real (o vídeo vem de ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com; aceitos só subdomínios de bytepluses.com e volces.com, em HTTPS e sem a chave); a rota de listagem usada
 /// para validar a chave (<c>GET /contents/generations/tasks?page_size=1</c>); vídeo e áudio de referência (só imagens, em Base64).
 /// </summary>
 internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
@@ -37,7 +37,7 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
     public const string ImagesPath = "/api/v3/images/generations";
     public const string AudioPath = "/api/v3/contents/generations";
 
-    public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "*.bytepluses.com" };
+    public static readonly IReadOnlySet<string> AllowedDownloadHosts = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "*.bytepluses.com", "*.volces.com" };
 
     private const long MaxImageBytes = 20L * 1024 * 1024;
     private const long MaxResultBytes = 2048L * 1024 * 1024;
@@ -120,6 +120,7 @@ internal sealed partial class BytePlusProvider : CloudProviderBase, IDisposable
 
             using var json = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
             var response = await _api.SendAsync(HttpMethod.Post, TasksPath, null, json, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
+            if (response.Status is >= 400 and < 500 && response.Status != 408 && response.Status != 429) throw FromErrorBody(response, key);
             using var doc = ProviderJson.Parse(response, key, ambiguousOnFailure: true);
             if (ProviderJson.Text(doc.RootElement, "id") is not { Length: > 0 } id || !TaskIdOk(id))
                 throw new CloudProviderException(CloudErrorCodes.UnexpectedSchema, "A resposta de criação não trouxe um id de tarefa utilizável.", ambiguous: true);

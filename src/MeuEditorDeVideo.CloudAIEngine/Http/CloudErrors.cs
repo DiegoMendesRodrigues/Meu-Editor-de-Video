@@ -10,6 +10,9 @@ internal static class CloudErrorCodes
     public const string BadRequest = "bad-request";
     public const string Unauthorized = "unauthorized";
     public const string Billing = "billing";
+
+    /// <summary>O modelo existe, mas a conta do usuário ainda não o ativou no provedor (ex.: BytePlus ModelNotOpen).</summary>
+    public const string ModelNotActivated = "model-not-activated";
     public const string Forbidden = "forbidden";
     public const string NotFound = "not-found";
     public const string Conflict = "conflict";

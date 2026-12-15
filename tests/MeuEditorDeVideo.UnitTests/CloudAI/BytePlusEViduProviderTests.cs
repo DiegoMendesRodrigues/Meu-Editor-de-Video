@@ -188,6 +188,33 @@ public sealed class BytePlusEViduProviderTests : IDisposable
         Assert.Equal("host-not-allowed", ex.Code);
     }
 
+    [Theory]
+    [InlineData("ModelNotOpen", 404, "model-not-activated")]
+    [InlineData("OperationDenied.ServiceNotOpen", 403, "model-not-activated")]
+    [InlineData("AccountOverdueError", 403, "billing")]
+    public async Task BytePlus_modelo_nao_ativado_e_conta_em_atraso_viram_codigos_claros_sem_o_id_da_conta(string code, int status, string expected)
+    {
+        var body = $$$"""{"error":{"code":"{{{code}}}","message":"Your account 2100000000 has not activated the model x. {{{Key}}}"}}""";
+        var result = await BytePlus(new FakeHandler(_ => FakeHandler.Json(status, body))).SubmitAsync(
+            Request("byteplus", "byteplus-create-seedance-2-0-fast", "dreamina-seedance-2-0-fast-260128", "text-to-video", new() { ["prompt"] = "x" }), default);
+        Assert.False(result.Accepted);
+        Assert.Equal(expected, result.SafeErrorCode);
+        Assert.DoesNotContain("2100000000", result.ProviderMessage ?? "", StringComparison.Ordinal);
+        Assert.DoesNotContain(Key, result.ProviderMessage ?? "", StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task BytePlus_baixa_o_video_do_armazenamento_volces_observado_em_uso_real()
+    {
+        var video = new byte[] { 0, 0, 0, 24, 102, 116, 121, 112, 9 };
+        var handler = new FakeHandler(r => r.Uri.Host == "ark.ap-southeast.bytepluses.com"
+            ? FakeHandler.Json(200, """{"id":"cgt-1","status":"succeeded","content":{"video_url":"https://ark-content-generation-ap-southeast-1.tos-ap-southeast-1.volces.com/x/v.mp4?sig=1"}}""")
+            : new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(video) });
+        var result = await BytePlus(handler).DownloadResultAsync("cgt-1", Path.Combine(_paths.Root, "saida-volces"), default);
+        Assert.Equal(video, await File.ReadAllBytesAsync(result.LocalPath));
+        Assert.Null(handler.Requests[1].Header("Authorization"));
+    }
+
     [Fact]
     public async Task BytePlus_conexao_ok_e_chave_recusada_aparece_como_invalida()
     {
