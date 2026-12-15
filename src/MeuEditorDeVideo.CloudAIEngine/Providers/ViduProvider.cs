@@ -169,7 +169,8 @@ internal sealed partial class ViduProvider : CloudProviderBase, ICloudBalancePro
             using var content = new StringContent(json, Encoding.UTF8, "application/json");
             var response = await _api.SendAsync(HttpMethod.Post, endpoint.Path, null, content, AuthHeaders(key), key, cancellationToken).ConfigureAwait(false);
             if (response.Status is >= 400 and < 500 && ReasonCode(Reason(response.Body)) is { } known)
-                throw new CloudProviderException(known, known == CloudErrorCodes.Billing ? "A conta da Vidu está sem créditos." : "A Vidu recusou o conteúdo enviado (moderação).", httpStatus: response.Status);
+                throw new CloudProviderException(known, known == CloudErrorCodes.Billing ? "A conta da Vidu está sem créditos." : "A Vidu recusou o conteúdo enviado (moderação).", httpStatus: response.Status)
+                    .WithProviderMessage("Vidu: " + Reason(response.Body), key); // só o código curto (ex.: CreditInsufficient), nunca o texto livre do corpo
             // 4xx sem mensagem legível: o corpo da Vidu traz só "reason" (ex.: "BadRequest", "InvalidModel"); mostra-o para o usuário saber o motivo.
             if (response.Status is >= 400 and < 500 && ProviderJson.BodyMessage(response.Body) is null && Reason(response.Body) is { Length: > 0 } reason)
                 throw ProviderJson.FromStatus(response.Status, response, key, false, reason);
