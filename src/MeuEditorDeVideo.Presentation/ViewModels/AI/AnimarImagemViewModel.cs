@@ -218,7 +218,7 @@ public sealed partial class AnimarImagemViewModel : ObservableObject, IDisposabl
     // ------------------------------------------------------------ montagem das opções
 
     private IEnumerable<OpcaoDeAnimacao> Candidates() =>
-        _servico.Accesses
+        _servico.VisibleAccesses
             .Where(a => a.Endpoint is not null && a.DeclaredCapabilities.Contains(CloudCapabilities.ImageToVideo) && ImageParameterOf(a.Endpoint) is { } image && !NeedsOtherFile(a.Endpoint, image))
             .Select(a => new OpcaoDeAnimacao(a, ImageParameterOf(a.Endpoint!)!, new AcessoViewModel(a, _servico).CanUse));
 

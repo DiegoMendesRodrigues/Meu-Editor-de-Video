@@ -28,6 +28,18 @@ public sealed record CloudAiSettings
     /// <summary>Preço desconhecido bloqueia o envio (padrão) ou exige confirmação reforçada.</summary>
     public bool BlockWhenPriceUnknown { get; init; } = true;
 
+    /// <summary>Modelos que o usuário escondeu (ids do catálogo): não aparecem nas listas de uso (IA remota, Animar), mas seguem no Catálogo, em "Ocultos".</summary>
+    public IReadOnlyList<string> HiddenModels { get; init; } = [];
+
+    public bool IsModelHidden(string modelId) => HiddenModels.Contains(modelId, StringComparer.Ordinal);
+
+    public CloudAiSettings WithModelHidden(string modelId, bool hidden) => this with
+    {
+        HiddenModels = hidden
+            ? [.. HiddenModels.Where(m => m != modelId), modelId]
+            : [.. HiddenModels.Where(m => m != modelId)],
+    };
+
     public bool IsProviderEnabled(string providerId) =>
         Enabled && EnabledProviders.Contains(providerId, StringComparer.Ordinal);
 

@@ -530,6 +530,7 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
+                        <Button Content="{Binding HideButtonText}" Command="{Binding ToggleHiddenCommand}" HorizontalAlignment="Left" AutomationProperties.Name="Ocultar ou mostrar o modelo nas listas" />
                         <TextBlock Text="{Binding SelectedAccess.BlockedReason}" Classes="ia-error" AutomationProperties.Name="Motivo do bloqueio"
                                    IsVisible="{Binding SelectedAccess.BlockedReason, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                     </StackPanel>

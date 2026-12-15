@@ -4859,3 +4859,617 @@ a802fbb0	audio hingga 10 s
 0194fdef	audio hingga 5 s
 ff725c07	"{0}" dan {1} trek lain dari hasil yang sama diimpor ke pustaka (kategori "{2}"). Belum ada di lini masa.
 e76284cb	Model ini belum diaktifkan di akun Anda pada penyedia: aktifkan di halaman aktivasi model pada konsol penyedia, lalu coba lagi.
+d4b414b1	"quality" memberi kualitas dan detail lebih tinggi; "fast" lebih cepat dan lebih murah.
+2556c2f6	"quality" memberi tipografi, konsistensi, dan detail yang lebih baik; "fast" lebih murah dan cepat, cocok untuk banyak gambar.
+9873ac30	"single" menghasilkan satu adegan berkelanjutan; "multi" menghasilkan beberapa adegan (hanya berlaku jika perluasan prompt diaktifkan).
+12a79696	"transparent" menghasilkan latar belakang transparan (gunakan PNG atau WEBP); "opaque" menghasilkan latar belakang solid.
+dec4a41f	"upscale" menaikkan resolusi gambar referensi (hingga 4x per sisi) tanpa prompt. Jika kosong, menghasilkan atau mengedit seperti biasa.
+dfb77b97	'factor' mengalikan ukuran dengan faktor yang diberikan; 'target' memperbesar hingga resolusi target.
+7b53ef7a	Rekaman dari komputer Anda yang suaranya akan dipisahkan (MP3, WAV, FLAC, OGG, atau M4A). Batas ukuran belum dikonfirmasi oleh penyedia; aplikasi menerima hingga 10 MB.
+5d3506ff	Gambar bingkai tidak dapat dikombinasikan dengan referensi.
+4b75f0de	Gambar referensi tidak dapat digunakan bersama id suara.
+dc451de5	Gambar referensi tidak dapat digunakan bersama audio referensi.
+83c09392	Menambahkan tanda air konten buatan AI ke video.
+a8e1d0a1	Tinggi nada suara dalam semiton (-12 hingga 12); 0 tidak mengubah apa pun.
+4e38a97a	Tinggi hasil, dalam piksel. Antara 512 dan 2048 dikirim apa adanya; ukuran lain harus ada di tabel dimensi. Harus dikirim bersama lebar dan tidak dapat digunakan bersama "resolution".
+87825dca	Tinggi hasil, dalam piksel. Sisi dari 177 hingga 11.600 px, rasio dari 1:8 hingga 8:1. Harus dikirim bersama lebar dan tidak dapat digunakan bersama "resolution".
+4425b68e	Tinggi hasil, dalam piksel. Kelipatan 32; rasio dari 1:6 hingga 6:1. Harus dikirim bersama lebar dan tidak dapat digunakan bersama "resolution".
+e581c1e7	Tinggi hasil, dalam piksel. Patuhi batas yang ditampilkan di bawah kolom.
+2fe71986	Tinggi hasil, dalam piksel. Gunakan salah satu pasangan yang diterima (misalnya 1280x704 pada 720p, 1920x1088 pada 1080p). Harus dikirim bersama lebar dan tidak dapat digunakan bersama "resolution".
+d73a85c1	Tinggi hasil, dalam piksel. Gunakan salah satu pasangan yang diterima, misalnya 1920x1080, 1080x1920, 1440x1440, 1280x720. Harus dikirim bersama lebar dan tidak dapat digunakan bersama "resolution".
+3e7b9ee6	Tinggi maksimum hasil, dalam piksel. Berfungsi sebagai batas: rasio dipertahankan, sehingga keluaran bisa lebih rendah.
+93325370	File audio (atau video) dari komputer Anda yang akan ditranskripsi menjadi teks. Format yang diterima: flac, mp3, mp4, m4a, ogg, wav, dan webm; ukuran maksimum 25 MB (untuk file lebih besar, gunakan format yang lebih ringkas atau bagi file).
+f26bcb1e	File audio dengan ucapan asli. Intonasi dan emosinya dipertahankan; hanya suaranya yang berubah.
+433936c8	File audio tempat suara akan dipisahkan dari derau dan suara lain.
+642b1c3a	File audio atau video dari komputer Anda yang akan ditranskripsi menjadi teks.
+fc67a89c	Mengaktifkan filter moderasi opsional dari penyedia, yang memblokir kategori konten tambahan.
+b1a07007	Mencari informasi di web untuk gambar: "auto" model yang memutuskan, "force" selalu mencari, "off" tidak mencari.
+864a4db8	Hal-hal yang TIDAK Anda inginkan muncul di video, misalnya 'teks di layar, blur'.
+e2baf47e	Cara membuat video: hanya dari teks, menganimasikan gambar awal, atau dipandu gambar, video, dan audio referensi. Fungsi tiap opsi ditampilkan di daftar.
+39911ac2	Cara menggunakan referensi: 'auto' membiarkan model memutuskan, 'reference' membuat video baru yang dipandu referensi, 'edit' mengedit video referensi, dan 'extend' memperpanjangnya. Hanya berlaku jika ada referensi.
+4cd760db	Kompresi 0 hingga 100 untuk JPEG atau WebP: nilai lebih kecil menghasilkan file lebih kecil dengan kualitas lebih rendah.
+6e819e73	Konsistensi penyampaian: nilai rendah membuat ucapan lebih ekspresif dan bervariasi; nilai tinggi membuatnya lebih stabil dan dapat diprediksi.
+7b260cd1	Kontras dan kekayaan detail (tampilan HDR).
+ea234350	Kontainer file: MP4 bisa diputar di mana saja; MOV dirancang untuk pascaproduksi dan mungkin tidak terbuka di beberapa browser dan pemutar.
+a630ae8b	Kontainer file: MP4 bisa diputar di mana saja; MOV dirancang untuk pascaproduksi dan mungkin tidak terbuka di beberapa pemutar.
+61ede389	Membuat efek yang berulang tanpa sambungan yang terdengar (loop).
+ad6e7ec1	Kode bahasa ISO 639-1 (misalnya 'pt', 'en') untuk memaksa bahasa ucapan.
+1d1633ad	Dari 0 hingga 1: semakin tinggi, semakin mirip ucapan dengan suara asli yang dipilih.
+f9c06616	Dari 0 hingga 1: nilai di bawah 0,5 membuat ucapan lebih ekspresif dan bervariasi; di atas 0,5 membuatnya lebih stabil dan konsisten.
+f559fd26	Menentukan bagaimana penyedia menyempurnakan teks Anda sebelum membuat gambar. Fungsi tiap opsi ditampilkan di daftar.
+f2b204c4	Menentukan latar belakang gambar: dipilih model, solid, atau transparan. Fungsi tiap opsi ditampilkan di daftar.
+d323d905	Menentukan apakah model berpikir sebelum menjawab permintaan: selalu, tidak pernah, atau saat diperlukan. Fungsi tiap opsi ditampilkan di daftar.
+901e9c66	Menentukan apakah model menulis ulang teks Anda dengan lebih detail sebelum membuat video. Fungsi tiap opsi ditampilkan di daftar.
+7196c722	Menentukan apakah penyedia menuliskan angka, tanggal, dan singkatan secara lengkap sebelum diucapkan (misalnya, "12" menjadi "dua belas"). Fungsi tiap opsi ditampilkan di daftar.
+af9466d6	Membiarkan model bernalar sebelum menjawab. Jawaban lebih baik untuk tugas sulit, tetapi lebih lambat dan lebih mahal.
+d827c62e	Membiarkan model menulis ulang dan memperkaya teks Anda sebelum membuat; biasanya memperbaiki hasil, tetapi sedikit mengubah apa yang Anda tulis.
+77106c49	Membiarkan penyedia menulis ulang dan memperkaya prompt Anda sebelum membuat.
+e232a52c	Jelaskan aksi atau gerakan yang diinginkan dari gambar.
+7aa327fd	Jelaskan adegan dan gerakan video. Dengan gambar awal, jelaskan hanya apa yang harus bergerak.
+e43abbb9	Jelaskan adegan dan gerakan. Dialog yang ditulis di prompt diucapkan di video (audio tidak dapat dimatikan). Prompt dalam bahasa Inggris yang didukung.
+cdac391e	Jelaskan adegan, gerakan kamera, gaya, dan suasana video. Semakin spesifik, semakin baik hasilnya.
+5faead4e	Jelaskan pengeditan yang diinginkan pada gambar: apa yang diubah dan apa yang dipertahankan.
+71f53fd6	Jelaskan pengeditan yang diinginkan atau gambar baru yang akan dibuat dari gambar referensi.
+86d3a264	Jelaskan pengeditan atau gambar baru dari gambar yang dikirim: apa yang diubah dan apa yang dipertahankan.
+c1105f9e	Jelaskan gambar yang ingin Anda hasilkan dari referensi: apa yang dipertahankan dan apa yang diubah.
+f7d8f85e	Jelaskan gambar yang Anda inginkan: subjek, latar, gaya, dan pencahayaan.
+8b0b1a77	Jelaskan gambar: subjek, latar, gaya, cahaya, dan rasio yang diinginkan (misalnya "16:9"). Dalam bahasa Portugis atau Inggris, hingga sekitar 600 kata.
+adb5dccc	Jelaskan perubahan yang ditunjukkan pada bingkai yang diedit (misalnya, warna baru objek) dan bagaimana perubahan itu harus menyebar ke seluruh video.
+e88fea9a	Jelaskan musiknya: genre, suasana, instrumen, tempo, dan kegunaannya (misalnya, "musik latar piano dan string yang tenang untuk adegan fajar"). Minimal 10 karakter.
+5062e734	Jelaskan musiknya: genre, suasana, instrumen, tempo, dan, jika mau, liriknya. Semakin detail, semakin dekat dengan yang Anda bayangkan.
+de18fe43	Jelaskan trek yang ingin Anda pisahkan, misalnya "suara, musik latar, dan efek". Hingga 10.000 karakter.
+0038e5ee	Jelaskan adegan, aksi, kamera, dan suara. Teks dalam tanda kutip diucapkan sebagai dialog. Gunakan 'Shot 1 / Shot 2' untuk beberapa adegan.
+3f718e98	Jelaskan bagaimana gambar harus bergerak (aksi, kamera, lingkungan).
+e59d5f43	Jelaskan bagaimana gambar harus bergerak: aksi, kamera, dan suara.
+a14f1844	Jelaskan pengeditan yang diinginkan dengan bahasa alami (misalnya, ganti warna kemeja menjadi biru).
+6566ba2a	Jelaskan genre, suasana, instrumen, vokal, dan, jika mau, lirik lagu (hingga 4.100 karakter).
+d4c47e0d	Jelaskan efek suara yang diinginkan, misalnya 'langkah kaki di kerikil' atau 'guntur di kejauhan'.
+92c7dfad	Jelaskan efek suara yang Anda inginkan: apa yang menghasilkan suara, lingkungan, dan intensitasnya (misalnya, "langkah kaki pelan di kerikil basah, pada malam hari"). Semakin spesifik, semakin sesuai hasilnya.
+8e036bbf	Jelaskan elemen yang ditambahkan dan bagaimana elemen itu harus menyatu dengan adegan (cahaya, bayangan, gerakan). Disarankan, meskipun dokumentasi tidak menandainya wajib.
+b0cf2b44	Jelaskan gaya musik (genre, suasana, instrumen). Model membuat sendiri penanda gaya dan lirik dari teks ini.
+de5e441c	Jelaskan gerakan yang diinginkan dari gambar.
+63d552d7	Jelaskan gerakan dan adegan yang Anda inginkan dari gambar (hingga 1500 karakter).
+ae1ceb3d	Jelaskan gerakan dan adegan yang Anda inginkan dari gambar.
+6986b01e	Jelaskan gerakan, aksi, dan kamera. Dengan beberapa gambar, sebut sebagai @image1, @image2.
+9263c18a	Jelaskan apa yang ingin Anda hasilkan. Semakin spesifik (subjek, latar, gaya, pencahayaan), hasilnya cenderung semakin baik.
+fdd60d56	Jelaskan apa yang ingin Anda hasilkan. Semakin spesifik (subjek, latar, gaya, pencahayaan), hasilnya cenderung semakin baik. Sebut media masukan sebagai image 1, video 1, audio 1.
+c191b7af	Jelaskan apa yang ingin Anda hasilkan. Semakin spesifik (subjek, latar, gaya, pencahayaan), hasilnya cenderung semakin baik. Wajib, kecuali pada peningkatan resolusi (upscale).
+3aa0fb97	Jelaskan apa yang Anda inginkan di video. Sebut media referensi sebagai Image 1, Video 1, Audio 1 (dinomori mulai dari 1). Semakin spesifik, semakin baik.
+edbb50ae	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik.
+d58dfc68	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Sebut referensi sebagai @Image 1, @Video 1, atau @Audio 1 (sesuai urutan pengiriman) dan jelaskan kegunaan masing-masing.
+3243749f	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Sebut referensi sebagai @Image1, @Video1, @Audio1 sesuai urutan pengiriman.
+09e78af1	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Sebut referensi menurut jenis dan posisi, seperti Image 1 atau Audio 1.
+13923802	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan kelanjutannya: aksi, kamera, cahaya, dan suasana.
+e9e1f35c	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan kelanjutannya: aksi, kamera, cahaya, dan suara. Audio dibuat bersama gambar.
+a542cd5c	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan pengeditannya (ganti subjek, latar, suasana, gaya). Sebut video sebagai @Video1, gambar sebagai @Image1, dan audio sebagai @Audio1.
+1b22f117	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan pengeditan yang diterapkan pada video (ganti subjek, latar, gaya...).
+7ba18e54	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan pengeditan yang diterapkan pada video.
+3ff13099	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan subjek, aksi, kamera, dan suara.
+2f10d87c	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan subjek, aksi, gerakan kamera, dan gaya visual.
+cbc30621	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan aksi, kamera, dan suara dari gambar.
+c7e77b4a	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Jelaskan gerakan, adegan, dan trek suara (audio dibuat bersamaan).
+b3c0d1c8	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Sebutkan apa yang diubah pada gambar (misalnya: ganti latar dengan pantai saat matahari terbenam).
+e662fe46	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Sebutkan apa yang diubah pada gambar.
+efe76f80	Jelaskan apa yang ingin Anda dapatkan: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Boleh menyertakan trek suara yang diinginkan: audio dibuat bersama video.
+5387a9a6	Jelaskan apa yang ingin Anda lihat: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik.
+3b35cdfd	Jelaskan apa yang ingin Anda lihat: subjek, aksi, latar, gaya, dan pencahayaan. Semakin spesifik, hasilnya cenderung semakin baik. Wajib jika tidak ada gambar yang dikirim.
+5e34e35c	Jelaskan suara atau musik yang ingin Anda dengar (suasana sekitar, instrumen, nuansa).
+fbc0fb70	Jelaskan suara yang Anda inginkan (misalnya, "langkah kaki di kerikil basah"). Semakin spesifik, semakin baik hasilnya.
+eae4faa7	Jelaskan video yang diinginkan.
+38b0772f	Jelaskan video: subjek, aksi, kamera, dan suara.
+c5a0f376	Jelaskan video: adegan, aksi, kamera. Wajib pada mode satu adegan (multi_shots nonaktif). Menerima hingga 2500 karakter.
+5f58673c	Jelaskan video: siapa yang tampil, aksi, kamera, latar, dan suara.
+25e0d416	Jelaskan audio yang akan dibuat. Untuk ucapan, tulis semua dialog secara lengkap dalam tanda kutip; instruksi dialog yang tidak lengkap dapat membuat permintaan gagal.
+db6be002	Jelaskan audio atau tulis teks yang akan diucapkan, dengan suara atau gaya dari referensi. Hingga 10.000 karakter.
+51656f02	Jelaskan audio atau tulis teks yang akan diucapkan: narasi, musik, atau efek suara, dengan gaya, suasana, dan instrumen. Hingga 10.000 karakter.
+c40f8a49	Jelaskan audio. Dialog harus dalam tanda kutip; prompt yang hanya berisi musik atau efek suara ditolak. Mendukung linimasa.
+1b1cb3aa	Durasi musik dalam milidetik (3.000 hingga 600.000, yaitu 3 s hingga 10 min). Jika kosong, model yang memilih.
+7a39c58e	Durasi musik dalam milidetik (dari 3.000 hingga 600.000, yaitu 3 s hingga 10 min). Tidak ada durasi otomatis.
+9f505380	Durasi musik dalam detik (dari 5 hingga 240).
+19aa5e97	Durasi keluaran dalam detik (2 hingga 15). Jika kosong, mengikuti durasi video yang dikirim.
+f2deecf3	Durasi keluaran dalam detik (3 hingga 30). Jika kosong, mengikuti durasi video yang dikirim.
+a501960c	Durasi efek dalam detik (dari 0,5 hingga 22). Kosong: model memutuskan berdasarkan teks.
+6c8dd8f0	Durasi efek dalam detik (dari 0,5 hingga 30). Jika kosong, model memilih durasi berdasarkan teks.
+b3ed0fb2	Durasi efek, dalam detik (dari 0,5 hingga 22). Efek yang lebih panjang lebih mahal.
+99c64710	Durasi hasil, dalam detik. Rentang yang diterima ditampilkan di bawah kolom. Jika model menerima -1, model memilih durasinya.
+5d7f448d	Durasi video dalam detik (1 hingga 15).
+3e6f7dc7	Durasi video dalam detik (3 hingga 15). Pada beberapa adegan, harus berupa jumlah durasi adegan.
+59f864ad	Durasi video dalam detik (dari 0,92 hingga 15). Dapat melebihi permintaan hingga 0,7 s.
+3aca746a	Durasi video dalam detik (dari 2 hingga 15).
+7bde8bdc	Durasi video dalam detik (dari 2 hingga 45).
+8debf1e4	Durasi video dalam detik (dari 3 hingga 15).
+af8bebd2	Durasi video dalam detik (dari 6 hingga 30).
+3270c50f	Durasi video dalam detik.
+16f65bc1	Durasi video dalam detik. 10 s tidak tersedia pada 1080P.
+90820239	Durasi video dalam detik. Dengan -1, model memilih durasinya dan tagihan mengikuti waktu yang benar-benar dihasilkan.
+f7e38a43	Durasi video dalam detik: 6, 8, atau 10.
+2d7dfc8e	Durasi video, dalam detik (2 sampai 45). Jika kosong, model memilih berdasarkan deskripsi. Saat mengedit, harus dikosongkan (otomatis).
+ca2bcb12	Durasi video, dalam detik (5 sampai 20). Jika kosong, model memilih berdasarkan prompt dan masukan; menentukan durasi memungkinkan Anda mengetahui biayanya sebelumnya.
+825ecc99	Durasi video, dalam detik (5 sampai 30), atau "auto" agar model yang menentukan (8 sampai 30 s). Di atas 15 s memerlukan peningkatan "turbo" atau "quality". Biaya naik seiring durasi.
+d85066a5	Durasi video, dalam detik. 10 detik lebih mahal daripada 5.
+d10fb6ca	Durasi video, dalam detik. Rentang yang diterima muncul di bawah kolom.
+f45581af	Durasi audio dalam detik (2 sampai 10).
+7194865d	Durasi dalam detik (1 sampai 10).
+d93fd4da	Durasi dalam detik (1 sampai 16).
+e4f09b86	Durasi dalam detik (2 sampai 12).
+0382f30a	Durasi dalam detik (2 sampai 15).
+da179ea8	Durasi dalam detik (2 sampai 30). -1 membiarkan model memilih (5 detik secara default). Dengan video masukan, jumlah masukan dan keluaran dihitung dalam tagihan.
+acd65526	Durasi dalam detik (2 sampai 30). Semakin panjang, semakin mahal dan lama. Dengan video referensi, jumlah videonya ditambah keluaran harus maksimal 30 s.
+e98a723c	Durasi dalam detik (2 sampai 30). Semakin panjang, semakin mahal dan lama. Ini adalah panjang bagian baru; hasil akhirnya adalah video asli ditambah bagian ini.
+792195e3	Durasi dalam detik (3 sampai 15).
+1191ead8	Durasi dalam detik (3 sampai 15). Semakin panjang, semakin mahal dan lama.
+feab837c	Durasi dalam detik (3 sampai 16).
+df547897	Durasi dalam detik (3 sampai 30). Semakin panjang, semakin mahal dan lama.
+9ad6ed69	Durasi dalam detik (3 sampai 30). Semakin panjang, semakin mahal dan lama. Ini adalah panjang bagian baru.
+5f0c316a	Durasi dalam detik (4 sampai 15). -1 membiarkan model memilih.
+4adc01d9	Durasi dalam detik (4 sampai 15). Semakin panjang, semakin mahal dan lama.
+89537e98	Durasi dalam detik (4 sampai 30). -1 membiarkan model memilih.
+21f07284	Durasi dalam detik (4 sampai 30). Semakin panjang, semakin mahal dan lama.
+c8f9c614	Durasi dalam detik (4 sampai 30). Semakin panjang, semakin mahal dan lama. Ini adalah panjang bagian baru yang ditambahkan ke video.
+4b479a04	Durasi dalam detik (5 sampai 20). Semakin panjang, semakin mahal dan lama.
+cc1edcad	Durasi dalam detik (hanya 5).
+fe81a4e7	Durasi yang diminta dalam detik (1 sampai 360); durasi sebenarnya bisa berbeda. Tagihan dibulatkan ke atas dan minimal 10 s, meskipun audionya lebih pendek.
+b4069675	Emosi ucapan: senang, sedih, marah, takut, jijik, terkejut, atau netral.
+ea4c6333	Hanya menghasilkan mask, bukan gambar yang dipotong.
+c7c21236	Juga menghasilkan mask dari potongan.
+229cbb52	Stabilitas suara (0 sampai 1): nilai tinggi terdengar lebih rata; nilai rendah lebih ekspresif dan bervariasi.
+a4a720c0	Gaya model: realisme, mengalir, zen, fleksibel, super realistis, atau potret editorial.
+526506b4	Gaya gerakan: 'fun' lebih kreatif dan jenaka, 'normal' seimbang, dan 'spicy' lebih intens dan dinamis.
+0872b415	Gaya gerakan: 'fun' lebih kreatif, 'normal' seimbang, dan 'spicy' lebih intens (tidak tersedia dengan gambar yang diunggah).
+8bd84637	Gaya visual video, seperti animasi Jepang, 3D, plastisin, komik, atau cyberpunk. Fungsi tiap opsi muncul di daftar.
+c49e0ab4	Rentang dinamis: SDR adalah video biasa; HDR (10 bit HLG) memerlukan 1080p atau 4k dan dikenai biaya tambahan per detik.
+a01dd3d6	Kemiripan dengan suara yang dipilih: nilai tinggi membuat hasilnya terdengar lebih mirip suara aslinya.
+ed02c352	Filter keamanan penyedia yang memblokir gambar berkonten dewasa atau tidak pantas. Jika aktif, pembuatan bisa ditolak saat hasilnya diblokir; jika nonaktif, penyedia tidak melakukan pemeriksaan ini.
+45e31c6c	Filter keamanan penyedia. Jika aktif, pembuatan bisa ditolak saat kontennya diblokir; jika nonaktif, penyedia tidak melakukan pemeriksaan tambahan.
+c80db1e5	Bentuk gambar: persegi, vertikal (portrait), atau horizontal (landscape).
+5b6dd7f5	Format keluaran: mp4 menampilkan subjek di atas latar yang dipilih (atau putih); webm menghasilkan video transparan dengan kanal alfa; matte menghasilkan video hitam putih dari mask (putih = subjek).
+1d5211c6	Format kompresi file video. H.264 terbuka di hampir semua perangkat; H.265 menghasilkan file lebih kecil. Fungsi tiap opsi muncul di daftar.
+1a8f0953	Format file gambar: PNG menjaga kualitas dan mendukung transparansi; JPEG menghasilkan file lebih kecil.
+b75ce1c1	Format file gambar: PNG menjaga kualitas dan mendukung transparansi; JPEG menghasilkan file lebih kecil; WEBP ringan dan modern.
+bcdc37bc	Format file video yang dihasilkan: MP4 (H.264) paling kompatibel; WEBM dan MOV adalah alternatif.
+49031b00	Format file video: MP4 paling kompatibel; MOV umum dalam pengeditan profesional.
+ff2bfd63	Format file audio (opsi ogg_opus dari API tidak disertakan karena tidak dikenali oleh adaptor).
+c22a64d8	Format file audio yang dihasilkan. MP3 cocok untuk hampir semua keperluan; WAV tidak kehilangan kualitas.
+7716847e	Format file audio yang dihasilkan. MP3 lebih kecil dan cocok untuk hampir semua keperluan; WAV tidak kehilangan kualitas. Beberapa format memerlukan paket berbayar yang lebih besar.
+9d46d30c	Format file audio yang dihasilkan: MP3 menghasilkan file lebih kecil; WAV menjaga kualitas tanpa kompresi.
+d89e0cab	Format file audio: namanya menunjukkan codec, laju sampel, dan laju bit (lebih tinggi = kualitas lebih baik dan file lebih besar).
+5643689d	Format file audio; default API tidak didokumentasikan (disarankan mp3). PCM tidak disertakan karena bukan file yang dapat diputar.
+e663da7c	Format file yang dihasilkan (misalnya PNG atau JPEG untuk gambar, MP4 untuk video).
+02a1b1e2	Format file yang dihasilkan. PNG menjaga transparansi dan kualitas; JPG/JPEG menghasilkan file lebih kecil.
+f4b6f420	Format file yang dihasilkan. PNG menjaga transparansi dan kualitas; JPG/JPEG menghasilkan file lebih kecil. 'auto' menghasilkan JPEG.
+5cdf99a4	Format file yang dihasilkan. PNG menjaga transparansi dan kualitas; JPG/JPEG menghasilkan file lebih kecil. 'auto' memakai JPEG, atau PNG jika latarnya transparan.
+d8a3ba61	Format file yang dihasilkan: JPG lebih kecil dan tanpa transparansi; PNG menjaga kualitas dan transparansi; WEBP ringkas dan mendukung transparansi.
+0befda34	Format file yang dihasilkan: PNG tidak kehilangan kualitas, JPEG menghasilkan file lebih kecil, dan WebP menyeimbangkan keduanya.
+1c020e22	Format file. GIF animasi ada di API tetapi tidak disertakan dalam daftar ini karena memerlukan kolom animasi.
+9c13fa7f	Format file: PNG tanpa kehilangan (mendukung latar transparan) atau JPEG, yang lebih kecil.
+61b789bf	Format file: PNG tanpa kehilangan, JPG lebih kecil, WebP seimbang.
+9587739e	Format hasil dengan latar transparan: WebP tanpa kehilangan atau PNG.
+65e02c07	Format hasil: PNG atau WebP menyimpan transparansi.
+b08b7e6e	Format audio yang dihasilkan: MP3 lebih kecil; WAV tanpa kompresi.
+b6ab129e	Format audio yang dihasilkan: WAV (tanpa kehilangan, default), MP3, atau OGG Opus.
+0f8c1e8d	Format audio: MP3 lebih kecil; WAV tidak kehilangan kualitas.
+5284a875	Latar gambar. "auto" membiarkan model memutuskan; "transparent" menghasilkan PNG dengan latar transparan (memerlukan format PNG); "opaque" menghasilkan latar biasa.
+28db7a2f	Latar gambar: "opaque" adalah yang biasa; "transparent" hanya berfungsi dengan SATU gambar referensi PNG yang sudah transparan dan dengan format PNG.
+6b04af78	Latar gambar: "transparent" menghasilkan transparansi (gunakan PNG, WEBP, atau SVG), "opaque" latar solid, "auto" membiarkan model memutuskan.
+5447e67a	Latar gambar: 'auto' membiarkan model memutuskan, 'transparent' menghasilkan latar transparan (berguna untuk potongan di atas video), dan 'opaque' memaksa latar solid. Tidak berlaku bersama mask.
+7be87b66	Latar gambar: 'auto' membiarkan model memutuskan, 'transparent' menghasilkan latar transparan (berguna untuk potongan di atas video), dan 'opaque' memaksa latar solid. Hanya berfungsi di 1K.
+8c844b33	Latar gambar: 'auto' membiarkan model memutuskan, 'transparent' menghasilkan latar transparan (berguna untuk potongan di atas video), dan 'opaque' memaksa latar solid. Transparan hanya berlaku dengan PNG.
+0bfc18ce	Latar gambar: 'transparent' menghasilkan PNG dengan latar transparan (memerlukan format png); 'opaque' memaksa latar solid.
+e3ffcd53	Latar gambar: 'transparent' menghasilkan latar transparan (gunakan PNG atau WebP); 'opaque' memaksa latar solid.
+90464deb	Latar gambar: otomatis membiarkan model memutuskan; transparan menghasilkan PNG dengan kanal alfa (tidak berlaku dengan JPEG); buram selalu mengisi latar.
+8e5cff95	Latar gambar: transparan menghasilkan PNG dengan kanal alfa; buram mengisi latar; otomatis membiarkan model memutuskan.
+50b22734	Memastikan musik tanpa vokal.
+7954765c	Menghasilkan versi tanpa suara vokal, hanya instrumental.
+bd646e3f	Menghasilkan video dalam HDR (warna dan kecerahan lebih luas). Biasanya ada biaya tambahan.
+6ade2285	Juga menghasilkan trek audio video.
+57ed6487	Juga menghasilkan ucapan, efek, dan suara lingkungan. Jika aktif, video lebih mahal.
+26eeeebe	Juga menghasilkan suara video (efek dan, jika model mengizinkan, ucapan).
+19b1f2cc	Juga menghasilkan suara video (efek, suara lingkungan, dan ucapan). Menonaktifkannya mengurangi harga.
+315eaf28	Juga menghasilkan suara video. Jika tidak ditentukan, berlaku default xAI (dengan audio).
+29e5a6e3	Juga menghasilkan audio video (suara lingkungan dan suara orang). Jika nonaktif, video tanpa suara; menghasilkan audio bisa lebih mahal.
+e838d182	Juga menghasilkan audio video (suara lingkungan, suara orang, dan musik). Jika nonaktif, video tanpa suara.
+cfc7a163	Juga menghasilkan audio video (suara lingkungan, suara orang, dan musik). Jika nonaktif, video tanpa suara. Menghasilkan audio bisa lebih mahal, tergantung penyedia.
+791ea030	Menghasilkan suara yang berulang tanpa sambungan yang terasa, berguna untuk suasana dan latar.
+591837b8	Pengenal suara tujuan di ElevenLabs: rekaman yang dikirim akan dibuat ulang dengan suara ini. Klik "Carregar opções" saat daftar tersedia, atau salin id dari pustaka suara di situs.
+f1dd55f1	Pengenal suara di ElevenLabs. Klik "Carregar opções" untuk memilih di antara suara akun Anda dan pustaka standar, atau tempel id yang disalin dari situs.
+a1bfab8d	Pengenal suara di HeyGen (suara publik atau klon dari akun Anda). Klik "Carregar opções" untuk memilih di antara suara yang tersedia, atau tempel id.
+6a98fe5f	Pengenal suara di HeyGen. Klik "Carregar opções" untuk memilih di antara suara akun Anda dan suara publik, atau tempel id. Jika kosong, memakai suara default avatar.
+7642cb7c	Pengenal avatar ("look") di HeyGen. Klik "Carregar opções" untuk memilih di antara avatar akun Anda dan avatar publik, atau tempel id yang disalin dari panel HeyGen.
+6923ad16	Bahasa ucapan (kode 2 huruf). Jika kosong, HeyGen mendeteksi bahasa dari teks. Untuk bahasa Portugis, gunakan "pt".
+b8d7fe22	Bahasa ucapan, untuk pelafalan yang benar. Jika kosong, bahasa terdeteksi otomatis; tentukan pada teks pendek atau bahasa campuran.
+4c2e71de	Bahasa ucapan; 'auto' mendeteksi dari teks. Untuk bahasa Portugis gunakan pt-BR (Brasil) atau pt-PT (Portugal).
+ae57b7d8	Bahasa keluaran terjemahan, ditulis seperti yang tercantum di HeyGen (misalnya "Spanish (Spain)", "English (United States)" atau "Portuguese (Brazil)"). Satu terjemahan per permintaan.
+118c5a9f	Bahasa yang diucapkan dalam video asli, dengan format yang sama. Jika kosong, HeyGen mendeteksinya sendiri.
+3745a1df	Bahasa yang diucapkan dalam audio, dalam kode ISO: pt (Portugis), en (Inggris), es (Spanyol), fr (Prancis), de (Jerman), it (Italia), ja (Jepang)… Biarkan kosong agar model mengetahuinya sendiri.
+af71bc2d	Bahasa yang diucapkan, dalam kode 2 huruf: pt (Portugis), en (Inggris), es (Spanyol), fr (Prancis)… Mengisinya meningkatkan akurasi dan kecepatan; jika kosong, model mendeteksinya sendiri.
+b1ae25db	Gambar yang akan diperbesar (JPEG atau PNG, hingga 10 MB). Hasilnya bisa mencapai 25,3 juta piksel.
+321813bb	Gambar yang akan diperbesar (JPEG, PNG, atau WebP, hingga 10 MB).
+01b621ff	Gambar yang akan diperbesar (PNG atau JPEG, hingga 50 MB, sisi 16 sampai 16384 px, rasio antara 1:8 dan 8:1).
+11af1bcd	Gambar yang akan diperbesar dan ditingkatkan.
+51f99420	Gambar yang akan diperbesar dan dipulihkan.
+fdccaf41	Gambar yang akan diperbesar.
+bac05f68	Gambar yang akan diedit (wajib, hingga 50 MB dan 8192 px per sisi). Keluaran mempertahankan dimensinya. Aplikasi mengirim file hingga 20 MB.
+d9f03e89	Gambar yang latarnya akan dihapus; hasilnya memiliki latar transparan.
+5cd0fa3d	Gambar yang latarnya akan dihapus (PNG, JPG, atau WebP, hingga 5 MB, 256 sampai 4096 px per sisi, hingga 16 megapiksel).
+95322a5c	Gambar yang latarnya akan dihapus (PNG, JPG, WebP, atau SVG; hingga 20 MB dan 16 megapiksel; sisi antara 256 dan 4096 px).
+f63461d2	Gambar yang latarnya akan dihapus.
+8d7fb7ac	Gambar awal video (JPEG, PNG, atau WebP, hingga 10 MB).
+c775b2ca	Gambar awal video (dari komputer Anda, hingga 10 MB, minimal 300×300 piksel). Jika kosong, video dibuat hanya dari teks.
+ced02564	Gambar awal video (hanya dalam mode "gambar ke video"; hingga 5 MB). Video dimulai dari gambar ini.
+4811cfde	Gambar awal video: model menganimasikannya sesuai teks permintaan.
+d86d78e8	Gambar awal: model mengubahnya sesuai permintaan, bukan membuat dari nol. Gunakan bersama "strength" untuk menentukan seberapa banyak gambar asli harus berubah.
+9317f5be	Gambar referensi (hanya satu, hingga 10 MB) yang menginspirasi audio. Tidak dapat digabungkan dengan audio atau id suara.
+864e69a9	Gambar referensi tidak dapat digabungkan dengan magicPrompt.
+3e3364e3	Gambar bingkai pertama (1 gambar) atau bingkai pertama dan terakhir (2 gambar, dalam urutan itu). Jika kosong, video dibuat hanya dari teks.
+6c6fcf5d	Gambar bingkai pertama (PNG, JPEG, atau WEBP).
+de405f0b	Gambar bingkai pertama (PNG, JPEG, atau WEBP; rasio antara 1:4 dan 4:1; hingga 10 MB di aplikasi ini).
+37dc55ee	Gambar bingkai pertama (gambar ke video). Hingga 20 MB di aplikasi ini.
+89e36d23	Gambar bingkai pertama video: video dimulai dari gambar ini. Tidak dapat digunakan bersama referensi di bawah.
+ab66adeb	Gambar bingkai pertama video; video mengikuti format gambar ini.
+e33055fb	Gambar bingkai pertama: video dimulai dari gambar ini (hanya bingkai pertama yang diterima). Tidak dapat digabungkan dengan referensi.
+c4cf35d9	Gambar bingkai pertama: video dimulai dari gambar ini.
+00bd326f	Gambar bingkai pertama; rasio video mengikuti rasio gambar ini.
+30c72f83	Gambar bingkai pertama; menentukan ukuran video.
+97fa338d	Gambar bingkai terakhir (PNG, JPEG, atau WEBP).
+51de8006	Gambar bingkai terakhir (PNG, JPEG, atau WEBP). Kedua gambar harus memiliki resolusi yang mirip.
+850f3275	Gambar bingkai terakhir (opsional; dapat digunakan sendiri).
+6a84b2d7	Gambar bingkai terakhir: video berakhir pada gambar ini.
+49e09b51	Gambar bingkai terakhir: video berakhir pada gambar ini. Juga memerlukan bingkai pertama dan tidak dapat digunakan bersama referensi.
+3a25926b	Gambar bingkai terakhir; juga memerlukan bingkai pertama.
+c08a1002	Gambar akhir opsional (hanya bersama gambar awal): video berakhir pada gambar ini. Hingga 5 MB.
+54972b79	Gambar akhir: video berakhir pada gambar ini, dimulai dari gambar awal.
+71229a67	Gambar yang dikunci sebagai bingkai terakhir video (ditagih sebagai gambar tambahan).
+41720954	Gambar awal video (sebaiknya 720p atau lebih besar, dalam 16:9 atau 9:16; rasio lain akan dipotong).
+7bc4b539	Gambar awal video.
+2c42c76c	Gambar opsional untuk bingkai terakhir yang diinginkan dari bagian baru.
+c83976fc	Gambar opsional untuk bingkai terakhir yang diinginkan: bagian baru berjalan dari akhir video hingga gambar ini.
+b610b2e2	Gambar opsional untuk bingkai terakhir: video bertransisi dari bingkai pertama hingga gambar ini.
+b7a75971	Gambar opsional untuk diletakkan di belakang subjek (diregangkan hingga memenuhi bingkai). Hanya berlaku dengan format mp4.
+1cc2748a	Gambar yang akan menjadi bingkai pertama video (hingga 10 MB).
+c6357255	Gambar input yang akan diedit (1 hingga 5).
+7ebc49c1	Gambar bingkai: satu gambar menjadi bingkai pertama; dua gambar menjadi bingkai pertama dan terakhir. Tidak dapat digabungkan dengan referensi atau video sumber.
+5672b252	Gambar referensi dari komputer Anda: model menggunakan isinya bersama teks permintaan. Jika kosong, gambar dibuat hanya dari teks.
+8921a467	Gambar yang digunakan sebagai bingkai video: yang pertama adalah awal video dan, jika model menerima gambar kedua, itu adalah akhirnya. Jika kosong, video dibuat hanya dari teks.
+39fa4d2b	Gambar yang akan diedit atau dijadikan referensi (1 hingga 10, hingga 10 MB masing-masing). Setiap gambar input ditagih terpisah.
+1c0ec8e2	Gambar yang akan diedit atau dijadikan referensi (hingga 10).
+838832bf	Gambar yang akan diedit atau dijadikan referensi (hingga 14). Yang pertama adalah gambar utama.
+b73d043c	Gambar yang akan diedit atau dijadikan referensi (hingga 14). Yang pertama adalah yang utama.
+33ddbb30	Gambar yang akan diedit atau dijadikan referensi (hingga 16).
+15b20917	Gambar yang akan diedit atau dijadikan referensi.
+4125db97	Gambar yang akan diedit atau dijadikan referensi. Dengan mask, yang pertama adalah gambar dasar.
+3b884f62	Gambar yang akan diedit atau dijadikan referensi. Jumlah maksimum belum dikonfirmasi dalam dokumentasi.
+0dc880d4	Gambar yang akan diedit atau dijadikan referensi. Jumlah maksimum belum dikonfirmasi.
+2e53222e	Gambar input (hingga 16) untuk diedit atau dijadikan referensi.
+a2d8d048	Gambar bingkai tidak dapat digabungkan dengan gambar referensi.
+2645d45e	Gambar referensi (1 hingga 10, 20 MB masing-masing, sisi minimum 128 px) untuk mengedit atau memandu hasil. Aplikasi mengirim file hingga 20 MB.
+d2a0657d	Gambar referensi (hingga 10) untuk diubah atau digabungkan. Jika kosong, model membuat hanya dari teks. Setiap gambar hingga 30 MB dengan rasio antara 1:16 dan 16:1.
+3ed19280	Gambar referensi (hingga 10).
+5126bbbc	Gambar referensi (hingga 10). Tidak dapat digabungkan dengan bingkai pertama/terakhir.
+6ad77ffd	Gambar referensi (hingga 10). Diperlukan minimal satu gambar, video, atau audio referensi.
+d67577ad	Gambar referensi (hingga 10, hingga 30 MB masing-masing) yang digunakan model bersama teks. Jika kosong, gambar dibuat hanya dari teks.
+67e50ea1	Gambar referensi (hingga 10; masing-masing hingga 10 MB di aplikasi ini). Tidak dapat digabungkan dengan bingkai pertama/terakhir.
+ccce3cd5	Gambar referensi (hingga 14) untuk diubah atau digabungkan. Jika kosong, model membuat hanya dari teks. Setiap gambar hingga 30 MB dengan rasio antara 1:16 dan 16:1.
+9805b4c2	Gambar referensi (hingga 14, 20 MB masing-masing) untuk mengedit atau memandu hasil. Pada peningkatan resolusi, hanya 1. Aplikasi mengirim file hingga 20 MB.
+8cb5a236	Gambar referensi (hingga 30). Tidak dapat digabungkan dengan bingkai pertama/terakhir.
+53d416e0	Gambar referensi (hingga 5, 25 MB masing-masing): yang pertama adalah gambar yang diedit dan yang lain memandu pengeditan. Aplikasi mengirim file hingga 20 MB.
+e55d99ff	Gambar referensi (hingga 50) untuk karakter, objek, atau gaya, disebut dalam prompt sebagai Image 1, Image 2, dst.
+adca29ad	Gambar referensi (hingga 8, 20 MB masing-masing) untuk karakter, objek, atau gaya, disebut dalam prompt sebagai image 1, image 2. Aplikasi mengirim file hingga 20 MB.
+97c4fb96	Gambar referensi (hingga 8, hingga 30 MB masing-masing) yang digunakan model bersama teks. Jika kosong, gambar dibuat hanya dari teks.
+77af6645	Gambar referensi (hingga 9). Tidak dapat digabungkan dengan bingkai pertama/terakhir.
+462164d5	Gambar referensi (1 hingga 7; PNG, JPEG, atau WEBP; minimum 128 x 128 px; rasio antara 1:4 dan 4:1; hingga 10 MB masing-masing di aplikasi ini).
+8ddd32dd	Gambar referensi (karakter, objek, latar, atau gaya) yang harus diikuti model dalam video.
+7d7e724b	Gambar referensi (karakter, objek, latar, atau gaya) yang harus diikuti model dalam video. Jangan digabungkan dengan bingkai pertama/terakhir.
+a7c33dfd	Gambar referensi (karakter, objek, latar, atau gaya) yang harus diikuti model: 1 hingga 3 (PNG, JPEG, atau WEBP; minimum 128 x 128 px; rasio antara 1:4 dan 4:1; hingga 10 MB masing-masing di aplikasi ini).
+61af160b	Gambar referensi (karakter, objek, latar, atau gaya) yang harus diikuti model: 1 hingga 7 (PNG, JPEG, atau WEBP; minimum 128 x 128 px; rasio antara 1:4 dan 4:1; hingga 10 MB masing-masing di aplikasi ini).
+04b143c4	Gambar referensi (karakter, objek, latar, atau gaya) yang harus diikuti video. Hanya pada mode "referências"; hingga 9, hingga 5 MB masing-masing.
+1724083f	Gambar referensi tidak dapat digabungkan dengan bingkai pertama.
+1f4d5ee4	Gambar referensi tidak dapat digabungkan dengan bingkai terakhir.
+394701ef	Gambar referensi opsional (hingga 10) berisi subjek, objek, atau gaya yang dibawa ke dalam hasil edit.
+fe77ae3b	Gambar referensi opsional (hingga 10) untuk memandu pengeditan.
+19b5ca6d	Gambar referensi opsional (hingga 4; hingga 3 jika ada mask) yang memandu pengeditan.
+37fc94c5	Gambar referensi opsional untuk memandu pengeditan (identitas karakter, gaya...).
+d047a500	Gambar referensi atau gambar yang akan diedit (hingga 14: hingga 10 objek dan 4 karakter). Jika kosong, gambar dibuat hanya dari teks.
+29229ada	Gambar bingkai yang sudah diedit (1 hingga 10, 15 MB masing-masing), dengan rasio yang sama dengan video (toleransi 1%). Model menyebarkan perubahan ke seluruh video. Aplikasi mengirim file hingga 20 MB.
+143a7491	Gambar perantara yang harus dilalui video, di antara bingkai pertama dan terakhir.
+739d95a6	Gambar untuk dianimasikan (hingga 7, JPEG/PNG/WebP, hingga 10 MB). Dengan resolusi 1080p hanya 1 gambar yang diterima; mode 'spicy' tidak berlaku dengan gambar yang diunggah.
+0b56f93d	Gambar yang menjaga karakter, produk, atau latar tetap konsisten dan memandu gaya serta komposisi. Tanpa referensi apa pun, permintaan menjadi teks ke video.
+45db1c2f	Menyertakan watermark penyedia pada hasil.
+a42a3613	Berikan minimal satu audio, satu id suara, atau satu gambar referensi.
+cf5730e3	Berikan prompt atau minimal satu gambar.
+52510cbd	Berikan teks atau gambar input.
+97151926	Instruksi perilaku untuk model teks: perannya, nada, dan aturan yang harus diikuti. Berlaku untuk seluruh jawaban.
+c8144495	Instruksi pengeditan: jelaskan apa yang diubah pada gambar yang dikirim dan apa yang dipertahankan.
+56f932ca	Instruksi sistem opsional yang menentukan gaya atau 'persona' hasil, misalnya 'fotografia realista, cores frias'.
+efc65c5d	Instruksi gaya umum yang diterapkan pada seluruh pembuatan, sebelum prompt.
+3d618a8d	Seberapa kuat musik mengikuti teks (0 hingga 200).
+4dd762d1	Lebar hasil, dalam piksel. Antara 512 dan 2048 keluar sesuai yang dikirim; ukuran lain harus ada di tabel dimensi. Harus dikirim bersama tinggi dan tidak dapat digunakan dengan "resolution".
+af46165e	Lebar hasil, dalam piksel. Sisi 177 hingga 11.600 px, rasio 1:8 hingga 8:1. Harus dikirim bersama tinggi dan tidak dapat digunakan dengan "resolution".
+3819b8c5	Lebar hasil, dalam piksel. Kelipatan 32; rasio 1:6 hingga 6:1. Harus dikirim bersama tinggi dan tidak dapat digunakan dengan "resolution".
+3ca8a308	Lebar hasil, dalam piksel. Patuhi batas yang ditampilkan di bawah kolom.
+c74d0800	Lebar hasil, dalam piksel. Gunakan salah satu pasangan yang diterima (misalnya 1280x704 pada 720p, 1920x1088 pada 1080p). Harus dikirim bersama tinggi dan tidak dapat digunakan dengan "resolution".
+3eb5b1b0	Lebar hasil, dalam piksel. Gunakan salah satu pasangan yang diterima, misalnya 1920x1080, 1080x1920, 1440x1440, 1280x720. Harus dikirim bersama tinggi dan tidak dapat digunakan dengan "resolution".
+c00cdf55	Lebar dan tinggi harus dikirim bersama (pasangan yang diterima: 832x480, 480x832, 624x624, 1280x720, 720x1280, 960x960, 1920x1080, 1080x1920, 1440x1440, dan lainnya).
+f0977f29	Lebar dan tinggi harus dikirim bersama.
+388e583a	Lebar maksimum hasil, dalam piksel. Berfungsi sebagai batas: rasio video dipertahankan, sehingga keluaran bisa lebih sempit.
+b813b707	Pembacaan angka dan singkatan: 'auto' memutuskan sendiri; 'on' selalu mengeja lengkap; 'off' membaca apa adanya.
+53152c9a	Mengaktifkan filter keamanan penyedia. Filter ini dapat memblokir hasil yang dianggap tidak pantas.
+378dadce	Jika aktif, video dibuat dalam beberapa shot (masing-masing dengan teks dan durasi sendiri); jika nonaktif, menggunakan satu prompt.
+e798a09c	Membersihkan derau latar pada audio input sebelum suara diganti.
+b8c2764a	Daftar JSON efek suara dan kapan masing-masing diputar, misalnya [{"from":0,"to":3,"prompt":"Pássaros ao amanhecer"},{"from":2.5,"to":6,"prompt":"Um trem passando ao longe"}]. 'from' dan 'to' adalah detik dalam durasi; efek boleh tumpang tindih; setiap deskripsi hingga 1500 karakter.
+4aa600cd	Menandai di transkrip suara yang bukan ucapan, seperti tawa dan tepuk tangan.
+c0680466	Meningkatkan kejelasan ucapan sebelum diterjemahkan, mengurangi derau latar.
+ffc1521b	Meningkatkan kejelasan ucapan pada audio sebelum disinkronkan, mengurangi derau latar.
+df89b2ea	Mode pembuatan: quality memberi hasil terbaik; fast lebih murah dan cepat, bagus untuk draf.
+f243b818	Mode draf: membuat lebih cepat dan murah, dengan kualitas lebih rendah. Bagus untuk menguji prompt.
+eae5cd04	Mode draf: membuat pratinjau murah, hanya dalam 480p, untuk disetujui sebelum membuat versi akhir.
+4e44c9e8	Mesin pemrosesan Magnific. "automatic" membiarkan penyedia memilih; yang lain mengubah gaya penghalusan.
+40d3c333	Gerakan kamera video (misalnya diam, mendekat, memutar).
+dcf20248	Pengali ukuran (1 hingga 10), digunakan pada mode 'factor'. Mis.: 2 menggandakan lebar dan tinggi.
+f9ebafef	Mask PNG dengan ukuran yang sama dengan gambar dasar: menentukan area yang diubah.
+6247cc68	Mask PNG dengan ukuran yang sama dengan gambar pertama: putih adalah area yang dapat diedit dan hitam dipertahankan. Memerlukan gambar input dan rasio 'auto'.
+47aa8678	Mask PNG opsional untuk gambar pertama: putih diedit dan hitam dipertahankan. Jangan gunakan bersama gambar penanda.
+ced9c9b9	Mask PNG untuk pengeditan lokal: putih adalah area yang diedit dan hitam dipertahankan; dimensi sama dengan referensi pertama. Tidak berlaku pada 4K/8K.
+ee94ab38	Mask pengeditan: putih adalah area yang diubah dan hitam dipertahankan. Berlaku untuk gambar referensi pertama dan harus memiliki rasio yang sama (toleransi 3%).
+66fe08b4	Mask opsional dengan dimensi yang sama dengan gambar: putih adalah area yang diedit dan hitam dipertahankan.
+1544dc6e	Mask opsional untuk gambar pertama: area putih dibuat ulang dan area hitam dipertahankan. Harus memiliki rasio yang sama dengan gambar pertama dan tidak dapat digunakan bersama rasio.
+56ae99af	Mask opsional: putih menandai area yang diedit dan hitam menandai area yang tetap seperti semula.
+84bd0603	Metode pembuatan: 'euler' lebih cepat; 'heun' dapat memberi kualitas lebih baik dan lebih lama.
+26b9f460	Ketajaman hasil: nilai rendah memberi tampilan lebih halus dan alami; 5 adalah maksimum.
+b7b4469d	Nama suara (default 'Rachel'). Contoh: Aria, Roger, Sarah, Laura, Charlie, George, Callum, River, Liam, Charlotte, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily, Bill.
+f3aefa2f	Tingkat detail waktu pada transkrip: tidak ada, per kata, atau per karakter.
+4ca2bf84	Tingkat detail kreatif. Nilai tinggi menambah lebih banyak tekstur.
+45dd7a5b	Tingkat kualitas hasil. Kualitas lebih tinggi biasanya lebih mahal dan lebih lama.
+c8ac43e6	Tingkat resolusi yang ditagih: 1k dan 1.5k berbiaya sama; 2k berbiaya dua kali lipat.
+b6156d40	Tingkat resolusi: 1k dan 1.5k berbiaya sama; 3k adalah yang terbesar (sekitar 8,3 megapiksel) dan termahal.
+6498e1e7	Tingkat resolusi; rasio berasal dari permintaan (tulis di prompt). Nilai lebih besar memberi lebih banyak detail, lebih lama, dan bisa lebih mahal.
+1063ef75	Jumlah langkah pembuatan: lebih banyak langkah dapat memberi lebih banyak detail, tetapi lebih lama.
+afb4c81a	Angka yang mengunci pengacakan pembuatan: dengan permintaan dan angka yang sama, hasil cenderung berulang.
+43ec06c7	Angka yang mengunci pengacakan pembuatan: dengan teks, suara, dan angka yang sama, hasil cenderung berulang.
+5f2953d5	Angka yang mengunci pengacakan model: nilai yang sama dengan permintaan yang sama cenderung mengulang hasil, tanpa jaminan identik. Jika kosong, hasilnya acak.
+e8f1492c	Angka yang mengunci pengacakan model: nilai yang sama dengan permintaan yang sama cenderung mengulang hasil. Jika kosong (atau -1, bila diterima), hasilnya acak.
+f5cfe665	Angka yang mengunci pengacakan model: nilai yang sama dengan permintaan yang sama cenderung mengulang hasil. Jika kosong, hasilnya acak.
+ee545231	Angka yang mengunci pengacakan model: nilai yang sama dengan permintaan yang sama cenderung mengulang hasil. Jika kosong atau -1, hasilnya acak.
+cb8c520b	Angka yang mengunci pengacakan model: nilai yang sama dengan permintaan yang sama cenderung mengulang hasil. Jika kosong, hasilnya acak.
+5b090b79	Angka yang mengunci pengacakan hasil: permintaan yang sama dengan seed yang sama cenderung menghasilkan hasil yang sama. Biarkan kosong agar berbeda setiap kali.
+5a269008	Angka yang mengunci pengacakan: nilai yang sama cenderung memberi hasil yang mirip (tidak ada jaminan keluaran identik). Jika kosong, -1 atau 0, dipilih secara acak.
+c402b6aa	Model menulis ulang teks Anda sebelum membuat: standard menulis ulang secara penuh dan lebih baik mengikuti permintaan panjang; fast menulis ulang secara ringan, membuat jauh lebih cepat, dan kurang mengikuti permintaan yang kompleks.
+5a7354c8	Seberapa besar gambar masukan boleh berubah: 0 mempertahankan aslinya, 1 hampir mengabaikan aslinya.
+55a66a4a	Seberapa patuh model pada prompt: nilai tinggi mengikuti teks dengan ketat; nilai rendah memberi kebebasan kreatif lebih besar.
+f34c2944	Seberapa banyak detail baru yang boleh dikarang model. Nilai tinggi mengubah gambar lebih banyak.
+54361b41	Seberapa setia hasil terhadap gambar asli.
+130fe03b	Seberapa besar video boleh berubah: nilai lebih kecil mempertahankan lebih banyak dari aslinya; 1 adalah bawaan dan nilai hingga 1,5 menerapkan pengeditan dengan lebih kuat.
+8b6c5a36	Apa yang TIDAK boleh muncul di video (hingga 500 karakter).
+17b6ef83	Apa yang TIDAK boleh muncul di video (misalnya: teks, tanda air, gambar buram). Opsional.
+64e077d3	Apa yang akan dipisahkan dari rekaman, dalam satu kalimat (misalnya "suara wanita itu" atau "suara gitar"). Model hanya memisahkan suara itu dari sisanya.
+31813137	Apa yang harus dihindari model pada hasil, misalnya: buram, teks pada gambar, tanda air, tangan cacat.
+326dda31	Apa yang TIDAK Anda inginkan di video (misalnya "buram, terdistorsi, teks di layar").
+2045c534	Teks yang akan diucapkan avatar (hingga 5.000 karakter).
+a45b514e	Teks yang akan diucapkan (1 hingga 10.000 karakter), berupa teks biasa. Semakin alami tanda bacanya, semakin alami ucapannya.
+edb9228d	Video dari komputer Anda yang bibirnya akan disesuaikan dengan ucapan baru (MP4 atau WebM, hingga 50 MB). Berkas dikirim ke akun HeyGen Anda hanya setelah persetujuan Anda.
+878f9437	Video dari komputer Anda yang akan diterjemahkan dan didubbing (MP4 atau WebM, hingga 50 MB). Berkas dikirim ke akun HeyGen Anda hanya setelah persetujuan Anda.
+bca50253	Audio yang akan dipisahkan (WAV atau MP3, 2 hingga 360 detik, hingga 90 MB). Hasilnya berisi hingga 6 trek: yang pertama menjadi hasil tugas dan sisanya tetap di folder yang sama.
+a8755a5e	Audio dari komputer Anda yang akan "diucapkan" oleh orang di video (MP3 atau WAV, hingga 50 MB).
+a0d2ab2b	Di mana mengedit: "auto" membuat model menemukan wilayahnya, "none" menganggap seluruh gambar. (API juga menerima kotak [x1,y1,x2,y2], belum dikonfirmasi.)
+3985ee56	Opsional: deskripsikan gambar untuk memandu detail yang ditambahkan.
+e6f8dee0	Opsional: id suara dari penyedia (speaker://ID), dipisahkan spasi atau koma. Dihitung bersama audio referensi (maksimum 6 secara total). Tidak dapat digabung dengan gambar.
+60c36805	Opsional: ukuran tepat dalam piksel, dengan format lebar x tinggi (misalnya 2048x2048). Jika diisi, berlaku menggantikan tingkat di atas. Total piksel dan rasio aspek memiliki batas per model.
+3ea82e20	PNG transparan opsional dengan lingkaran, panah, atau anotasi di atas gambar pertama, yang menunjukkan di mana dan bagaimana mengedit. Jangan gunakan bersama masker.
+7966ad1f	Langkah pembuatan (3 hingga 60): lebih banyak langkah dapat meningkatkan kualitas dan memakan waktu lebih lama.
+d0921a74	Langkah penghalusan gambar: lebih banyak langkah cenderung memberi kualitas lebih baik, tetapi lebih lama dan bisa lebih mahal.
+7f4601ce	Mengizinkan model mencari gambar di web sebagai dasar. Biaya tambahan US$ 0,014 per penggunaan.
+2e174e0f	Mengizinkan model merujuk internet untuk menjawab. Dapat menaikkan biaya.
+5f772d2e	Mengizinkan model merujuk web secara langsung agar setia pada fakta. Biaya tambahan US$ 0,014 per penggunaan.
+ad924c59	Mengizinkan model merujuk informasi terkini di web agar fakta dan referensi akurat.
+ea7039b7	Mengizinkan model merujuk internet untuk menyusun video. Hanya berlaku untuk teks ke video, tanpa gambar atau video masukan.
+1e665ba3	Mengizinkan model membagi video menjadi beberapa potongan (shot), bukan satu pengambilan gambar yang berkelanjutan.
+ab08aee8	Gambar pertama video (opsional). Tidak dapat digabung dengan gambar referensi.
+500d4af6	Rasio aspek (lebar:tinggi) gambar.
+52c25f59	Rasio aspek (lebar:tinggi) hasil, misalnya 16:9 untuk layar lebar dan 9:16 untuk vertikal.
+fefe62b3	Rasio aspek (lebar:tinggi) hasil, misalnya 16:9 untuk layar lebar dan 9:16 untuk vertikal. Otomatis mengikuti referensi.
+7c653c47	Rasio aspek (lebar:tinggi) hasil, misalnya 16:9 untuk layar lebar dan 9:16 untuk vertikal. Jika kosong, mengikuti rasio aspek gambar yang dikirim.
+52521a0a	Rasio aspek (lebar:tinggi) hasil, misalnya 16:9 untuk layar lebar dan 9:16 untuk vertikal. Jika kosong, mengikuti rasio aspek gambar yang dikirim; jangan gunakan bersama masker.
+28c1b4ad	Rasio aspek (lebar:tinggi) hasil, misalnya 16:9 untuk layar lebar dan 9:16 untuk vertikal. Jika kosong, mengikuti video yang dikirim.
+407eac72	Rasio aspek (lebar:tinggi) video.
+33c8a32a	Rasio aspek (lebar:tinggi) video. "adaptive" membiarkan model memilih sesuai permintaan dan gambar yang dikirim.
+03b35f71	Rasio aspek (lebar:tinggi). "adaptive" membiarkan model memilih sesuai permintaan atau mempertahankan rasio aspek gambar pada bingkai pertama.
+1e1f12f3	Rasio aspek gambar (lebar:tinggi): 16:9 horizontal, 9:16 vertikal (Reels, Shorts), 1:1 persegi. 'auto' membiarkan model memilih berdasarkan teks.
+48301253	Rasio aspek gambar (persegi, horizontal, vertikal...).
+beab7714	Rasio aspek gambar atau video (lebar:tinggi): 16:9 horizontal, 9:16 vertikal (Reels, Shorts), 1:1 persegi.
+e6375d6e	Rasio aspek hasil (lebar:tinggi): 16:9 horizontal, 9:16 vertikal (Reels, Shorts), 1:1 persegi. Pada 'auto' (atau 'adaptive'), bila ada, model mengikuti gambar masukan.
+4595afef	Rasio aspek video (horizontal, vertikal, persegi). Dengan gambar awal atau referensi, "adaptive" mengikuti gambar.
+9be56866	Rasio aspek video (horizontal, vertikal, persegi...).
+0502c54c	Rasio aspek video (lebar:tinggi).
+7713e337	Rasio aspek video (lebar:tinggi): 16:9 horizontal, 9:16 vertikal, 1:1 persegi.
+4520e90c	Rasio aspek video. 'auto' mengikuti gambar.
+80f00e3b	Rasio aspek video: 16:9 horizontal atau 9:16 vertikal (Reels, Shorts).
+c18ca81f	Rasio aspek video: horizontal (16:9), vertikal untuk ponsel (9:16) atau persegi (1:1). Dengan gambar awal, rasio aspek mengikuti gambar.
+42a04002	Rasio aspek video; 'adaptive' memilih sendiri (dan mengikuti media masukan, jika ada).
+9ab37a65	Bingkai awal atau akhir tidak dapat digabung dengan berkas referensi.
+cfb2730d	Bingkai awal atau akhir tidak dapat digabung dengan gambar atau video referensi.
+e8fb2f5b	Bingkai per detik keluaran (15 hingga 240). Jika kosong, mempertahankan milik video asli; nilai lain melakukan interpolasi bingkai dan biayanya sedikit lebih tinggi.
+fc399843	Bingkai per detik video (24, 25, 48 atau 50): 24 dan 25 adalah standar sinema; 48 dan 50 memberi gerakan lebih mulus. Tidak mengubah harga.
+682233d8	Bingkai per detik video. 24 adalah standar sinema; nilai lebih besar membuat gerakan lebih mulus dan bisa lebih mahal.
+519072a1	Kualitas pengeditan: "very_low" paling murah, "high" paling detail dan jauh lebih mahal.
+153fd95e	Kualitas gambar: "very_low" paling murah (hingga 4 MP), "high" paling detail dan paling mahal.
+9e93805e	Kualitas render: low cepat dan murah, medium seimbang, high lebih detail dan jauh lebih mahal.
+ccd3c9be	Kualitas render: tingkat lebih tinggi menambah detail dan lebih mahal (max paling mahal).
+a196e06d	Kualitas sinkronisasi: "speed" lebih cepat dan lebih murah; "precision" lebih mengikuti bibir, dengan waktu tunggu dan biaya lebih besar. Fungsi tiap opsi terlihat di daftar.
+1fb037bd	Kualitas terjemahan dan dubbing: "speed" lebih cepat dan lebih murah; "precision" lebih akurat, dengan waktu tunggu dan biaya lebih besar. Fungsi tiap opsi terlihat di daftar.
+d16ecf5d	Kualitas MP3 dalam format codec_laju-sampel_bitrate: angka lebih besar memberi suara lebih baik dan berkas lebih besar.
+6518ae33	Kualitas hasil. 'low' lebih cepat dan murah; 'high' lebih detail dan lebih mahal.
+13acf904	Kualitas video. 1080p dan 4K lebih mahal (4K tiga kali lipat).
+326f734f	Kualitas video. 480P lebih murah dan 1080P paling tajam dan paling mahal.
+1d463740	Kualitas video. Resolusi lebih tinggi lebih mahal per detik.
+98611148	Kualitas: 'std' membuat dalam 720p, 'pro' dalam 1080p dan '4K' dalam 2160p (lebih lambat dan lebih mahal).
+96212765	Berapa gambar yang dibuat sekaligus (1 hingga 10). Setiap gambar dikenai biaya.
+1d61660c	Berapa gambar yang dibuat sekaligus (1 hingga 4).
+a45a6338	Berapa gambar yang dibuat sekaligus (1 hingga 4). Setiap gambar dikenai biaya.
+3fb1257c	Berapa gambar yang dibuat sekaligus. Setiap gambar dikenai biaya.
+dde6e1b4	Berapa orang yang berbicara di audio. Membantu memisahkan suara; jika kosong, model memperkirakan sendiri.
+59518c8b	Berapa kali model mencoba sebelum memilih pemisahan terbaik (1 hingga 8): nilai lebih besar meningkatkan hasil dan memakan waktu lebih lama.
+e85fdb14	Berapa kali gambar diperbesar. Pembesaran lebih besar lebih mahal.
+34d90c0e	Berapa kali resolusi diperbesar: 1 hanya meningkatkan kualitas, 2 menggandakan dan 4 mengalikan empat (lebih mahal dan lebih lambat).
+33067a6a	Berapa kali lebar dan tinggi diperbesar: 1 meningkatkan kualitas tanpa menambah ukuran, 2 menggandakan dan 4 mengalikan empat (lebih mahal dan lebih lambat).
+448b7ad4	Jumlah data per detik video: yang tinggi memberi kualitas gambar lebih baik dan berkas lebih besar. Fungsi tiap opsi terlihat di daftar.
+e039684c	Jumlah derau yang dipakai saat pembuatan (0 hingga 1): nilai lebih kecil menjaga gambar lebih setia; nilai lebih besar mengarang lebih banyak detail.
+4374fae9	Jumlah tekstur halus per area. Nilai tinggi menghasilkan lebih banyak pola.
+9e28d45a	Seberapa banyak HeyGen menulis ulang teks Anda untuk memperbaiki hasil. Fungsi tiap opsi terlihat di daftar.
+422da698	Seberapa banyak gerakan yang diberikan model pada elemen adegan; 'auto' membiarkan model memutuskan.
+059ba8c6	Seberapa banyak model "berpikir" sebelum membuat: penalaran lebih banyak memperbaiki prompt kompleks, tetapi lebih lama dan bisa lebih mahal.
+77134017	Seberapa banyak model "berpikir" sebelum membuat: penalaran lebih banyak cenderung lebih baik mengikuti permintaan kompleks, tetapi lebih lama dan lebih mahal. Fungsi tiap opsi terlihat di daftar.
+fdeffecb	Seberapa banyak model 'berpikir' sebelum menggambar. Tingkat lebih tinggi memperbaiki komposisi kompleks, tetapi lebih lama dan lebih mahal.
+373a4ea6	Seberapa patuh model pada teks: nilai tinggi mengikuti prompt dengan ketat; nilai rendah memberi lebih banyak kebebasan.
+44edc3be	Seberapa banyak model merencanakan sebelum menggambar: lebih tinggi memperbaiki tata letak permintaan yang detail dan sedikit lebih lama, tanpa mengubah harga.
+8b8ac4a2	Seberapa banyak model bernalar sebelum menjawab. Upaya lebih besar cenderung memperbaiki jawaban sulit, tetapi lebih mahal dan lebih lama.
+4770f609	Seberapa harfiah model mengikuti teks (0 hingga 1). Nilai tinggi memberi hasil lebih setia dan kurang bervariasi.
+d0d1ff2e	Seberapa harfiah model mengikuti teks: nilai tinggi lebih baik mengikuti permintaan, dengan variasi lebih sedikit; nilai rendah memberi lebih banyak kebebasan dan variasi.
+ebe046ae	Seberapa patuh model pada teks: nilai tinggi lebih baik mengikuti permintaan, dengan kreativitas lebih sedikit; nilai rendah memberi lebih banyak kebebasan.
+8983eb56	Seberapa patuh hasil pada teks (0 hingga 1): nilai tinggi kurang bervariasi; nilai rendah memberi lebih banyak kebebasan.
+0f5f4af2	Menulis ulang otomatis prompt yang akan ditolak oleh kebijakan konten.
+8152c3de	Penulisan ulang otomatis prompt: "on" selalu memperbaiki teks, "auto" memutuskan berdasarkan isi, "off" memakai teks persis seperti ditulis. Tidak berlaku dengan gambar referensi.
+d34f53f4	Penulisan ulang teks Anda oleh penyedia: 'disabled' tidak mengubah; 'balanced' cepat (sekitar 1 s); 'quality' memakan hingga 30 s dan memperkaya lebih banyak.
+c7a8c0c0	Menghaluskan warna tepi objek untuk menghindari halo dari latar belakang lama.
+15a301fb	Wilayah Alibaba Cloud tempat model dijalankan. Alibaba memisahkan sumber daya per wilayah: kunci API, Workspace, dan alamat harus dari wilayah YANG SAMA. Hanya boleh memilih wilayah yang sudah Anda konfigurasikan di Penyedia › Alibaba Cloud Model Studio › Wilayah. Tombol "?" pada setiap wilayah di sana menjelaskan kodenya dan alamat yang dipakai.
+45738f02	Resolusi target pembesaran: semakin tinggi, semakin detail dan semakin mahal.
+c85d52cf	Resolusi target pembesaran: semakin tinggi, semakin banyak piksel pada keluaran.
+1ca8c566	Resolusi target: 4k terbesar dan empat kali lebih mahal dari 1080p; 2k dua kali lipat.
+8206d6da	Resolusi gambar. Resolusi lebih tinggi lebih mahal.
+9c83f336	Resolusi gambar: nilai lebih besar memberi ketajaman lebih tinggi dan lebih mahal.
+be355769	Resolusi tujuan pada mode 'target' (2160p setara 4K).
+ef3818ac	Resolusi video. 1080p dan 2k sekitar 3 kali lebih mahal dari 768p dan, pada teks dan referensi, memerlukan rasio aspek 16:9 atau 9:16.
+5ea11913	Resolusi video. 1080p bisa lebih mahal.
+c4f5d752	Resolusi video: 1080P lebih tajam, lebih lama dan lebih mahal.
+96f3ecbd	Resolusi video: 768p adalah bawaan asli; 480p lebih cepat dan murah; 540p menengah; 1080p kualitas terbaik dan dua kali lipat harga 768p.
+806ce17b	Resolusi video: 768p adalah ukuran asli; 480p lebih cepat dan murah; 540p menengah; 1080p kualitas terbaik, paling lambat dan paling mahal.
+f6b23ee0	Resolusi video: nilai lebih besar memberi ketajaman lebih tinggi dan lebih mahal.
+99167a48	Resolusi video: nilai lebih besar memberi ketajaman lebih tinggi, lebih lama dan jauh lebih mahal.
+50397f7c	Resolusi video: nilai lebih besar memberi ketajaman lebih tinggi, lebih lama dan jauh lebih mahal. 4k adalah asli (3840x2160).
+d759eac1	Resolusi video: nilai lebih besar memberi ketajaman lebih tinggi, lebih lama dan lebih mahal.
+39f84ce4	Resolusi internal potongan: lebih besar memberi tepi lebih presisi dan lebih lama (2304x2304 hanya dengan 'General Use (Dynamic)').
+dde61d67	Ketatnya filter keamanan penyedia: nilai lebih kecil memblokir lebih banyak konten; nilai lebih besar meloloskan lebih banyak.
+386d4330	Ketatnya filter keamanan: 1 memblokir lebih banyak konten dan 6 meloloskan lebih banyak.
+e4540846	Jika aktif, gambar diberi tanda "AI generated" di pojok kanan bawah.
+1f053572	Jika aktif, hanya audio terjemahan yang dihasilkan, tanpa membuat ulang gambar video.
+f7a1303d	Jika aktif, memastikan musik hanya instrumental; jika nonaktif, teks yang menentukan ada tidaknya vokal.
+b4ccd893	Jika aktif, membuat audio baru untuk video yang diedit; jika nonaktif, trek audio video asli dipertahankan.
+e298620d	Jika aktif, membuat audio baru untuk video yang diedit; jika nonaktif, audio video asli dipertahankan.
+659e1ca5	Jika aktif, membuat audio untuk bagian baru; audio asli tetap dipertahankan.
+063c658b	Jika aktif, suara video referensi dipertahankan alih-alih membuat audio baru. Memerlukan setidaknya satu video referensi.
+077e71d4	Jika aktif, suara video asli dipertahankan alih-alih membuat audio baru yang disinkronkan.
+82858806	Jika aktif, meningkatkan pembacaan angka dalam teks bahasa Inggris.
+4da188bd	Jika aktif, efek dibuat agar dapat diulang tanpa potongan yang terdengar di akhir, berguna untuk suasana dan latar yang berkelanjutan.
+405c74d8	Jika aktif, model mencari di web untuk memakai informasi terkini saat membuat (dikenai biaya tambahan).
+005bffa3	Jika aktif, model mencari gambar di web sebagai referensi visual (dikenai biaya tambahan).
+3044298b	Jika aktif, model membuat suara yang disinkronkan dengan video (dialog, suasana, musik); jika nonaktif, video tanpa suara.
+ff9a7525	Jika aktif, model membuat suara yang disinkronkan dengan video; jika nonaktif, video tanpa suara.
+29e79d01	Jika aktif, model membuat suara yang disinkronkan; jika nonaktif, video tanpa suara dan biayanya setengah.
+e1cd4711	Jika aktif, model mencoba memprediksi bagian yang memuat suara yang diminta, membantu pada rekaman panjang dengan jeda hening.
+d15a5478	Jika aktif, layanan menulis ulang dan memperkaya teks Anda sebelum membuat, membantu untuk permintaan singkat.
+10c9e3cc	Jika aktif, layanan menulis ulang dan memperkaya teks Anda sebelum membuat, membantu untuk permintaan singkat; jika nonaktif, teks dipakai persis seperti yang Anda tulis.
+d758d073	Jika aktif, layanan menulis ulang dan memperkaya teks Anda sebelum membuat; sedikit lebih lama.
+26d40074	Jika aktif, video diberi tanda "AI Generated" di pojok kanan bawah.
+4057fa7e	Jika aktif, video diberi tanda "AI generated" di pojok kanan bawah.
+48cdb1ac	Jika aktif, video memiliki suara (dialog dan efek); jika nonaktif, tanpa suara.
+c06175ec	Jika aktif, audio diberi pengenal suara untuk konten buatan AI.
+bccacdd8	Jika aktif, trek musik dihapus dari hasil dan hanya dialog yang tersisa.
+57bc90d7	Jika aktif, mencoba menjaga kamera tetap diam (tanpa jaminan).
+c421b12b	Jika aktif, memakai mode di luar jam sibuk: biayanya lebih sedikit kredit, tetapi pembuatan bisa memakan waktu hingga 48 jam dan hanya berlaku dengan audio NONAKTIF.
+a21e45a7	Tanpa gambar masukan, isi width dan height (pasangan yang diterima: 1280x720, 720x1280, 940x940, 1460x624, 1920x1080, 1080x1920, 1440x1440, 2200x940, 3840x2160, 2160x3840, 2880x2880, 4396x1884).
+3660bb29	Memisahkan transkripsi per orang, dengan menandai siapa yang berbicara di tiap bagian.
+f697effd	Hanya untuk perhitungan biaya (tidak dikirim): berapa detik audio yang Anda harapkan. Penyedia menagih sesuai durasi sebenarnya dari hasil.
+94478c06	Ukuran gambar yang dibuat. Ukuran lebih besar biasanya lebih mahal.
+38de088e	Ukuran gambar. Saat membuat, pilih 1K sampai 8K; pada peningkatan resolusi (settings.task = upscale) wajib diisi dan hanya menerima 2K, 4K, atau 8K. Lebih besar lebih mahal.
+702245ed	Ukuran gambar: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP; "auto" memilih berdasarkan prompt. Resolusi lebih tinggi lebih mahal. Dengan gambar referensi, gambar pertama menentukan rasio aspek.
+8904a84c	Ukuran gambar: 1K, 1.5K, 2K, atau 3K (3K menghasilkan sekitar 8 megapiksel). Ukuran lebih besar membuat gambar lebih tajam dan lebih mahal.
+83bb6216	Ukuran gambar: 1K, 1.5K, 2K, atau 3K. Pada 3K harus memilih rasio aspek tetap (bukan 'auto').
+0f07d0dc	Ukuran gambar: persegi, vertikal (portrait), atau horizontal (landscape). 'auto' mengikuti gambar masukan atau dipilih oleh model.
+a8d80cce	Ukuran hasil.
+30b85868	Ukuran video dalam piksel (lebar*tinggi). Nilai hingga 1280*720 dan yang setara termasuk tingkat 720P; yang lebih besar termasuk tingkat 1080P dan lebih mahal.
+b1953283	Ukuran dan ketajaman gambar. Resolusi lebih tinggi lebih mahal dan lebih lama.
+43b81c62	Ukuran dan ketajaman. 4K biayanya dua kali lipat.
+bbd0344f	Ukuran dan kualitas hasil. Resolusi lebih tinggi membuat gambar lebih tajam dan biasanya lebih mahal.
+d10f7545	Ukuran dan kualitas hasil. Resolusi lebih tinggi membuat gambar atau video lebih tajam dan biasanya lebih mahal.
+5aa5641e	Ukuran dan kualitas video. Resolusi lebih tinggi lebih tajam dan lebih mahal. Dengan media masukan, mengikuti rasio aspeknya. Tidak dapat dipakai bersama lebar/tinggi.
+f9a9347f	Ukuran dan kualitas video. Resolusi lebih tinggi lebih tajam dan lebih mahal. Tidak dapat dipakai bersama lebar/tinggi.
+79c8d337	Ukuran akhir gambar: tingkat lebih tinggi memberi lebih banyak detail, lebih lama, dan lebih mahal.
+39cfaaca	Ukuran akhir gambar: tingkat lebih tinggi memberi lebih banyak detail, lebih lama, dan lebih mahal. 8k adalah maksimum.
+5d0a7bd8	Panjang maksimum jawaban, dalam token (setiap token sekitar tiga perempat kata). Jawaban lebih panjang lebih mahal.
+6f66b2e8	Laju sampel audio: nilai lebih besar memberi suara lebih akurat dan file lebih besar.
+290adaa5	Laju sampel dalam Hz. Jika kosong memakai 44100 (48000 pada OGG Opus, yang hanya menerima 48000).
+63b76df4	Teks yang akan diucapkan dan petunjuk penampilan: siapa yang berbicara, bahasa, emosi, tempo, musik, dan efek.
+d209ff97	Teks yang akan diucapkan (hingga 10.000 karakter). Menerima penanda emosi seperti [laughs], [whispers], [sighs], [excitedly], yang juga dihitung dalam batas.
+b2c5ed2f	Teks yang akan diucapkan (hingga 10.000 karakter). Gunakan <#x#> di antara kata untuk menyisipkan jeda 0,01 sampai 99,99 detik.
+60781fb3	Teks yang akan diucapkan (hingga 15.000 karakter). Menerima [laugh], [pause], [sigh] dan bagian seperti <whisper>bisikan</whisper> atau <slow>pelan</slow>.
+8eb46026	Teks pendukung berisi nama diri, singkatan, atau topik, agar model menulis ejaan dengan benar. Harus dalam bahasa audio. Jika kosong, tidak ada yang dikirim.
+ef60fb90	Teks yang akan dibacakan atau diubah menjadi suara oleh model.
+febe946f	Teks yang akan diucapkan, hingga 10.000 karakter. Menerima tag ekspresi seperti [whispering] (berbisik) dan [laughing] (tertawa).
+77bf0e68	Teks yang akan diucapkan. Menerima tag emosi dalam tanda kurung siku, seperti [laughs].
+c0eaa25d	Jenis gambar, agar penyempurnaan menyesuaikan diri (potret, ilustrasi, lanskap, render 3D...).
+ae0f2a0a	Jenis panduan teks (lanjutan). Bawaan 'apg' cocok untuk sebagian besar kasus.
+66ccec36	Jenis pekerjaan: "edit" mengubah video sumber, "extend" melanjutkan video setelah akhir, dan "reference" membuat klip baru dari media referensi. Jika kosong, prompt yang menentukan.
+c60c4384	Nada suara dalam semiton, dari -12 (lebih rendah) sampai 12 (lebih tinggi). 0 mempertahankan nada.
+64ff6b2b	Nada suara dalam semiton: 0 normal, negatif lebih rendah dan positif lebih tinggi (-12 sampai 12).
+a7c9c130	Nada dalam semiton (-12 sampai 12); 0 normal, negatif lebih rendah.
+41e7cb8a	Satu gambar adegan (hingga 10 MB, 300 sampai 6000 px per sisi) agar model menyesuaikan audio dengan suasana. Jangan digabung dengan audio referensi.
+e2bb083e	Gunakan resolution (hanya dengan gambar masukan) atau width/height, jangan keduanya.
+178a79ab	Gunakan resolution atau width/height, jangan keduanya.
+c7c7068e	Varian pemotongan: 'Portrait' ideal untuk orang, 'Matting' untuk tepi halus seperti rambut, 'Heavy' lebih akurat, dan 'Light 2K' menangani gambar besar.
+7908801d	Kecepatan bicara (0,5 sampai 2); 1 normal.
+1f703284	Kecepatan bicara (0,5 sampai 2); 1 normal.
+7352acd6	Kecepatan bicara: 1 normal, di bawahnya lebih lambat dan di atasnya lebih cepat (0,5 sampai 2).
+423b4bde	Kecepatan bicara: 1 normal; nilai lebih kecil lebih lambat dan lebih besar lebih cepat (0,75 sampai 1,25).
+c7c77642	Kecepatan bicara: dari -50 (sekitar setengah) sampai 100 (sekitar dua kali lipat). 0 mempertahankan kecepatan.
+3d7a5ded	Kecepatan pembuatan: 'high' lebih cepat, dapat sedikit menurunkan kualitas.
+7fc06cf5	Versi model musik. "clip" lebih cepat dan menghasilkan potongan pendek; "pro" lebih setia pada permintaan. Fungsi tiap opsi muncul di daftar.
+bda268e3	Versi model suara HeyGen. Fungsi tiap opsi muncul di daftar.
+f2a998ce	Volume (0,5 sampai 2); 1 normal.
+f8dd929b	Volume bicara (0,5 sampai 2); 1 normal.
+4a8398c9	Volume bicara: 1 normal; nilai lebih besar membuat suara lebih keras (0,1 sampai 10).
+f3977377	Volume: dari -50 (sekitar setengah) sampai 100 (sekitar dua kali lipat). 0 mempertahankan volume.
+13e18862	Suara narasi. Setiap nama adalah suara berbeda dari xAI.
+b7a17508	Suara yang akan membacakan teks. Ini adalah 20 suara yang disediakan penyedia (Adam, Alice, Brian, Sarah, dan lainnya); nilai yang dikirim adalah ID suara.
+1f98a304	Suara yang dipakai untuk bicara: nama suara siap pakai (bawaan Alicia) atau pengenal suara ElevenLabs mana pun.
+423ee375	Suara yang dipakai: pengenal suara terlatih atau salah satu dari 17 suara sistem (misalnya Wise_Woman, Friendly_Person, Calm_Woman, Deep_Voice_Man).
+0b74bb94	Suara referensi (MP3 atau WAV, 2 sampai 30 s masing-masing, hingga 15 MB masing-masing, total 180 s, hingga 6). Sebutkan sesuai urutan pengiriman. Jangan digabung dengan gambar referensi.
+a3f4e377	Video yang akan diperbesar (MP4 atau MOV, hingga 50 MB).
+63a43a60	Video yang akan diperbesar.
+3cd5c749	Video yang akan diedit (hingga 200 MB, hingga 241 frame, 20 sampai 30 fps tetap, sisi terpanjang hingga 1920 px). Keluaran mempertahankan ukuran, frame rate, durasi, dan audio. Aplikasi mengirim file hingga 50 MB.
+baf82bd4	Video yang akan diedit (3 sampai 30 s; di atas 30 s dipotong).
+81267384	Video yang akan diedit. Video lebih dari 15 s dipotong menjadi 15 s.
+b05359c5	Video yang akan diedit. Video lebih dari 30 s dipotong menjadi 30 s; yang kurang dari 4 s diperpanjang menjadi 4 s.
+7a098316	Video yang akan diperpanjang. Kelanjutan memakai 30 detik terakhir sebagai konteks dan berlanjut dari akhir.
+686dc328	Video yang akan diperpanjang: bagian baru dimulai dari frame terakhir dan ditambahkan ke video asli.
+461be34a	Video yang akan ditingkatkan (hingga 9000 frame).
+d9b77f5a	Video dengan komposisi kasar: elemen yang sudah ditempatkan secara perkiraan (hingga 200 MB, hingga 20 s, 20 sampai 60 fps tetap). Model menyatukannya ke dalam adegan dan keluaran mempertahankan ukuran, frame rate, dan audio. Aplikasi mengirim file hingga 50 MB.
+c89c4a01	Video yang latarnya akan dihapus atau diganti.
+ac277ab2	Video sumber (2 sampai 45 s, hingga 100 MB) untuk diedit atau diperpanjang. Tidak dapat digabung dengan video referensi, lebar/tinggi, atau gambar frame. Aplikasi mengirim file hingga 50 MB.
+888ddc5d	Video sumber. Masukan lebih dari 120 s dipotong menjadi 120 s terakhir sebelum perpanjangan.
+0f2b4389	Video referensi (MP4, MOV, atau WebM, hingga 100 MB dan 10 min) yang dipakai model sebagai konteks untuk gambar.
+072e2373	Video orang yang berbicara dengan wajah terlihat (hingga 100 MB, dari 0,9 s sampai 7200 s). Aplikasi mengirim file hingga 50 MB.
+6229697f	Video opsional yang ditempatkan di belakang subjek (diulang jika lebih pendek). Diutamakan daripada gambar latar. Hanya berlaku dengan format mp4.
+8568dbb8	Video referensi (hingga 10, masing-masing 2 sampai 45 s, hingga 100 MB) untuk gerakan atau tampilan. Aplikasi mengirim file hingga 50 MB.
+43873a1e	Video referensi (hingga 5, total maksimal 30 s) yang memandu gerakan, kamera, dan ritme.
+4a5ddaa9	Video referensi (hingga 5; MP4 atau MOV 1 sampai 15 s, hingga 100 MB masing-masing; total hingga 15 s).
+64ad5f8a	Video referensi (hingga 8, mp4 atau mov, 50 MB dan 20 s masing-masing). Satu video ditambah prompt yang menjelaskan perubahan memungkinkan pengeditan klip. Aplikasi mengirim file hingga 50 MB.
+3377bacb	Video referensi untuk menyalin gerakan, kamera, atau gaya. Hanya pada mode "referensi"; hingga 3, masing-masing hingga 16 MB (total hingga 15 s bersama audio).
+1c13bf93	Video referensi untuk gerakan, kamera, atau karakter yang diikuti. Total hingga 30 detik; video referensi menambah biaya.
+7b9d9750	Video referensi yang gerakan, kamera, atau gayanya disalin model. Durasi video referensi juga ditagih.
+c6d1dbf7	Video referensi yang gerakan, kamera, atau gayanya disalin model.
+b84eb1ca	Audio sendiri (dialog atau musik) yang diikuti video. Jenis dan ukuran yang diterima: belum dikonfirmasi.
+e1ddc24e	Audio yang menggantikan suara video dan memandu gerak bibir (hingga 64 MB, dari 0,9 s sampai 14400 s). Dipakai sebagai inputs.audio di API. Aplikasi mengirim file hingga 15 MB.
+26193a65	Audio referensi (hingga 10, hingga 15 MB masing-masing, total 45 s) untuk suara atau musik. Aplikasi mengirim file hingga 15 MB.
+32d286dc	Audio referensi (hingga 3, masing-masing 5 sampai 30 s) yang memandu suara dan bunyi.
+c5f98b65	Audio referensi (hingga 5; total hingga 15 s).
+6d58bf38	Audio referensi (hingga 8, 20 MB dan 20 s masing-masing) untuk suara atau musik. Aplikasi mengirim file hingga 15 MB.
+ec3e1f92	Audio referensi (suara, musik, atau ritme) yang harus diikuti model pada video.
+be233654	Audio referensi (suara, musik, atau ritme) yang harus diikuti video. Hanya pada mode "referensi"; hingga 3, masing-masing hingga 16 MB.
+122a0025	Audio referensi untuk suara atau gaya (hingga 6, WAV atau MP3, 2 sampai 30 detik dan hingga 15 MB masing-masing; total maksimal 180 detik). Tidak dapat digabung dengan gambar.
+bfd57831	Audio referensi untuk suara, musik, atau gaya bunyi. Total hingga 30 detik.
+65a1897c	Audio referensi opsional (hingga 3, masing-masing 5 sampai 30 s).
+663870f7	Audio referensi opsional (hingga 5, total hingga 15 s).
+5d5a4d18	Audio referensi opsional untuk memandu audio yang dibuat.
+d739f711	Gambar terakhir video (opsional). Tidak dapat digabung dengan gambar referensi.
+29b3db53	Tampilkan model ini di daftar
+b0a3bf55	Sembunyikan model ini dari daftar
+78772827	Sembunyikan atau tampilkan model di daftar
+6db5237a	Tersembunyi

@@ -26,8 +26,11 @@ public sealed partial class FiltroItem(string key, string name, int count, Actio
 /// <summary>Um modelo do catálogo. Aparece uma única vez, com as opções de acesso de cada provedor.</summary>
 public sealed class ModeloLinhaViewModel : ObservableObject
 {
+    private readonly CentralDeIaServico _servico;
+
     public ModeloLinhaViewModel(CloudModel model, IReadOnlyList<AcessoInfo> accesses, CentralDeIaServico servico)
     {
+        _servico = servico;
         Model = model;
         Manufacturer = accesses.Select(a => a.Manufacturer?.Name).FirstOrDefault(n => n is not null) ?? "";
         Accesses = [.. accesses.Select(a => new AcessoViewModel(a, servico))];
@@ -48,11 +51,15 @@ public sealed class ModeloLinhaViewModel : ObservableObject
 
     public string EnabledText => IsEnabled ? "Habilitado" : "Não habilitado";
 
+    /// <summary>O usuário escondeu este modelo das listas de uso.</summary>
+    public bool IsHidden => _servico.IsModelHidden(Model.Id);
+
     public void Refresh()
     {
         foreach (var a in Accesses) a.Refresh();
         OnPropertyChanged(nameof(IsEnabled));
         OnPropertyChanged(nameof(EnabledText));
+        OnPropertyChanged(nameof(IsHidden));
     }
 
     public string ProvidersText => string.Join(", ", Accesses.Select(a => a.Info.ProviderLabel));
@@ -127,7 +134,7 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
         ProviderFilters = [.. servico.Catalog.Providers.Select(p => new FiltroItem(p.Id, CentralDeIaTexto.ProviderLabel(p.Name), all.Where(a => a.Provider.Id == p.Id).Select(a => a.Model.Id).Distinct().Count(), Apply)).OrderBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)];
         CategoryFilters = [.. all.SelectMany(a => a.Model.Categories).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Category(c), all.Where(a => a.Model.Categories.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply)).OrderBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)];
         CapabilityFilters = [.. all.SelectMany(a => a.DeclaredCapabilities).Distinct().Order().Select(c => new FiltroItem(c, CentralDeIaTexto.Capability(c), all.Where(a => a.DeclaredCapabilities.Contains(c)).Select(a => a.Model.Id).Distinct().Count(), Apply)).OrderBy(f => f.Name, StringComparer.CurrentCultureIgnoreCase)];
-        ShowOptions = ["Todos os modelos", "Habilitados", "Não habilitados"];
+        ShowOptions = ["Todos os modelos", "Habilitados", "Não habilitados", "Ocultos"];
         SelectedShow = ShowOptions[1]; // abre em "Habilitados"
         SortOptions = ["Nome", "Preço (menor)", "Preço (maior)"];
         SelectedSort = SortOptions[0];
@@ -229,7 +236,8 @@ public sealed partial class CatalogoViewModel : SecaoCentralDeIaViewModel
             (providers.Count == 0 || r.Accesses.Any(a => providers.Contains(a.Info.Provider.Id)))
             && (categories.Count == 0 || r.Model.Categories.Any(categories.Contains))
             && (capabilities.Count == 0 || r.CapabilityIds.Any(capabilities.Contains))
-            && (SelectedShow == ShowOptions[1] ? r.IsEnabled : SelectedShow != ShowOptions[2] || !r.IsEnabled)
+            && (SelectedShow == ShowOptions[3] ? r.IsHidden : SelectedShow == ShowOptions[0] || !r.IsHidden)
+            && (SelectedShow == ShowOptions[3] || (SelectedShow == ShowOptions[1] ? r.IsEnabled : SelectedShow != ShowOptions[2] || !r.IsEnabled))
             && (text.Length == 0 || Matches(r, text)));
         filtered = SelectedSort switch
         {
@@ -288,6 +296,17 @@ public sealed partial class ModeloDetalheViewModel : ObservableObject
     public IReadOnlyList<AcessoViewModel> OrderedAccesses { get; }
 
     public ModeloLinhaViewModel Row { get; }
+
+    /// <summary>Texto do botão: esconde o modelo das listas de uso ou o mostra de volta.</summary>
+    public string HideButtonText => Row.IsHidden ? Translator.T("Mostrar este modelo nas listas") : Translator.T("Ocultar este modelo das listas");
+
+    [RelayCommand]
+    private async Task ToggleHiddenAsync()
+    {
+        await _servico.SetModelHiddenAsync(Row.Model.Id, !Row.IsHidden);
+        Row.Refresh();
+        OnPropertyChanged(nameof(HideButtonText));
+    }
 
     public string Description => Row.Model.Description ?? "";
 
@@ -440,7 +459,7 @@ public sealed partial class CampoViewModel : ObservableObject
     }
 
     /// <summary>Ajuda do campo (do catálogo); o botão "?" mostra ou esconde o texto.</summary>
-    public string HelpText => Parameter.Help ?? "";
+    public string HelpText => string.IsNullOrWhiteSpace(Parameter.Help) ? "" : Translator.T(Parameter.Help);
 
     public bool HasHelp => !string.IsNullOrWhiteSpace(Parameter.Help);
 
@@ -669,7 +688,7 @@ public sealed partial class FormularioEndpointViewModel : ObservableObject
     /// <summary>Valida pelo esquema do endpoint e marca cada campo com o seu erro.</summary>
     public bool Validate()
     {
-        var errors = CloudEndpointValidator.Validate(_access.Info.Endpoint!, Values);
+        var errors = CloudEndpointValidator.Validate(_access.Info.Endpoint!, Values).Select(e => Translator.T(e)).ToList(); // as regras do catálogo vêm em pt-BR e têm tradução
         foreach (var f in Fields) f.Error = string.Join(" ", errors.Where(e => e.Contains($"'{f.Name}'", StringComparison.Ordinal)));
         Errors = string.Join(Environment.NewLine, errors.Where(e => Fields.All(f => !e.Contains($"'{f.Name}'", StringComparison.Ordinal))));
         return errors.Count == 0;

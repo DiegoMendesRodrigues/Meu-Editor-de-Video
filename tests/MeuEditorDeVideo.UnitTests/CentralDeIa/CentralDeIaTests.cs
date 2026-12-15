@@ -530,6 +530,33 @@ public sealed class CentralDeIaTests
     }
 
     [Fact]
+    public async Task Ocultar_um_modelo_tira_das_listas_de_uso_mas_ele_volta_em_Ocultos_e_pode_ser_reexibido()
+    {
+        var f = new Fixture(cloud: true, providerEnabled: true, key: true);
+        var modelId = f.VideoAlfa.Model.Id;
+        Assert.Contains(f.Service.VisibleAccesses, a => a.Model.Id == modelId);
+
+        await f.Service.SetModelHiddenAsync(modelId, true);
+        Assert.True(f.Service.IsModelHidden(modelId));
+        Assert.DoesNotContain(f.Service.VisibleAccesses, a => a.Model.Id == modelId);
+        Assert.Contains(f.Service.Accesses, a => a.Model.Id == modelId); // o catálogo segue completo
+
+        var catalog = new CentralDeIaViewModel(f.Service, Nav()).Catalog;
+        catalog.SelectedShow = "Todos os modelos";
+        Assert.Contains(catalog.Rows, r => r.Model.Id == modelId && r.IsHidden);
+        catalog.SelectedShow = "Habilitados";
+        Assert.DoesNotContain(catalog.Rows, r => r.Model.Id == modelId);
+        catalog.SelectedShow = "Ocultos";
+        var row = Assert.Single(catalog.Rows, r => r.Model.Id == modelId);
+
+        // reexibir: o mesmo botão do detalhe do modelo
+        catalog.SelectedRow = row;
+        await ((CommunityToolkit.Mvvm.Input.IAsyncRelayCommand)catalog.Detail!.ToggleHiddenCommand).ExecuteAsync(null);
+        Assert.False(f.Service.IsModelHidden(modelId));
+        Assert.Contains(f.Service.VisibleAccesses, a => a.Model.Id == modelId);
+    }
+
+    [Fact]
     public async Task Cancelamento_sem_suporte_do_endpoint_mantem_o_acompanhamento_e_avisa()
     {
         var f = new Fixture(cloud: true, providerEnabled: true, key: true);
@@ -714,7 +741,7 @@ public sealed class CentralDeIaTests
         Assert.Contains(page.Catalog.Rows, r => r.EnabledText == "Não habilitado"); // modelos só de provedores sem chave
 
         // filtro "Exibir:"
-        Assert.Equal(["Todos os modelos", "Habilitados", "Não habilitados"], page.Catalog.ShowOptions);
+        Assert.Equal(["Todos os modelos", "Habilitados", "Não habilitados", "Ocultos"], page.Catalog.ShowOptions);
         var all = page.Catalog.Rows.Count;
         page.Catalog.SelectedShow = "Habilitados";
         Assert.NotEmpty(page.Catalog.Rows);

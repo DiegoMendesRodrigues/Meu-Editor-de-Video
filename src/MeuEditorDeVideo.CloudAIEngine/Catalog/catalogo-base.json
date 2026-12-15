@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 22,
+  "version": 23,
   "updatedAt": "2026-12-15T00:00:00Z",
   "assinatura": null,
   "manufacturers": [
@@ -30594,7 +30594,7 @@
           "unit": "imagem de saída 1K",
           "unitPrice": 0.02,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída conforme o total de pixels (921.600 a 2.601.123,84 px: US$ 0,020). O nível 1K cai nesta faixa.",
+          "conditions": "Preço por imagem de saída conforme o total de pixels (921.600 a 2.601.123,84 px: US$ 0,020). O nível 1K cai nesta faixa.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30604,7 +30604,7 @@
           "unit": "imagem de saída 1.5K",
           "unitPrice": 0.035,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída conforme o total de pixels. NÃO CONFIRMADO: os pixels exatos do nível 1.5K não foram lidos; por cautela usa-se a faixa acima de 2.601.123,84 px (US$ 0,035).",
+          "conditions": "Preço por imagem de saída conforme o total de pixels. NÃO CONFIRMADO: os pixels exatos do nível 1.5K não foram lidos; por cautela usa-se a faixa acima de 2.601.123,84 px (US$ 0,035).",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30614,7 +30614,7 @@
           "unit": "imagem de saída 2K",
           "unitPrice": 0.035,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída conforme o total de pixels (até 4.624.220,16 px: US$ 0,035). O nível 2K (cerca de 4,2 a 4,5 milhões de px) cai nesta faixa.",
+          "conditions": "Preço por imagem de saída conforme o total de pixels (até 4.624.220,16 px: US$ 0,035). O nível 2K (cerca de 4,2 a 4,5 milhões de px) cai nesta faixa.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30624,7 +30624,7 @@
           "unit": "imagem de saída em tamanho exato",
           "unitPrice": 0.079,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída; com largura x altura informadas usa-se o maior valor da tabela (até 8.294.400 px: US$ 0,079).",
+          "conditions": "Preço por imagem de saída; com largura x altura informadas usa-se o maior valor da tabela (até 8.294.400 px: US$ 0,079).",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30634,7 +30634,7 @@
           "unit": "adicional por imagem de entrada",
           "unitPrice": 0.008,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): cobrado por imagem de referência enviada (US$ 0,008).",
+          "conditions": "Cobrado por imagem de referência enviada (US$ 0,008).",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30649,7 +30649,7 @@
           "unit": "imagem de saída 1K",
           "unitPrice": 0.045,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída até 2,61 milhões de px (US$ 0,045); acima disso US$ 0,09.",
+          "conditions": "Preço por imagem de saída até 2,61 milhões de px (US$ 0,045); acima disso US$ 0,09.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30659,7 +30659,7 @@
           "unit": "imagem de saída 1.5K",
           "unitPrice": 0.09,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): NÃO CONFIRMADO: pixels exatos do nível 1.5K; por cautela usa-se a faixa acima de 2,61 milhões de px (US$ 0,09).",
+          "conditions": "NÃO CONFIRMADO: pixels exatos do nível 1.5K; por cautela usa-se a faixa acima de 2,61 milhões de px (US$ 0,09).",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30669,7 +30669,7 @@
           "unit": "imagem de saída 2K",
           "unitPrice": 0.09,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço por imagem de saída acima de 2,61 milhões de px (US$ 0,09); o nível 2K tem cerca de 4,2 milhões de px.",
+          "conditions": "Preço por imagem de saída acima de 2,61 milhões de px (US$ 0,09); o nível 2K tem cerca de 4,2 milhões de px.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30679,7 +30679,7 @@
           "unit": "imagem de saída em tamanho exato",
           "unitPrice": 0.09,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): com largura x altura informadas usa-se o maior valor da tabela (US$ 0,09).",
+          "conditions": "Com largura x altura informadas usa-se o maior valor da tabela (US$ 0,09).",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30689,7 +30689,7 @@
           "unit": "adicional por imagem de entrada (da segunda em diante)",
           "unitPrice": 0.003,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): a primeira imagem de entrada é grátis; as demais custam US$ 0,003 cada.",
+          "conditions": "A primeira imagem de entrada é grátis; as demais custam US$ 0,003 cada.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30704,7 +30704,7 @@
           "unit": "imagem de saída",
           "unitPrice": 0.018,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,018); imagens de entrada são grátis.",
+          "conditions": "Preço fixo por imagem de saída (US$ 0,018); imagens de entrada são grátis.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30719,7 +30719,7 @@
           "unit": "imagem de saída",
           "unitPrice": 0.035,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,035); imagens de entrada são grátis.",
+          "conditions": "Preço fixo por imagem de saída (US$ 0,035); imagens de entrada são grátis.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30734,7 +30734,7 @@
           "unit": "imagem de saída",
           "unitPrice": 0.04,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,04); imagens de entrada são grátis.",
+          "conditions": "Preço fixo por imagem de saída (US$ 0,04); imagens de entrada são grátis.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30749,7 +30749,7 @@
           "unit": "imagem de saída",
           "unitPrice": 0.03,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço fixo por imagem de saída (US$ 0,03); imagens de entrada são grátis.",
+          "conditions": "Preço fixo por imagem de saída (US$ 0,03); imagens de entrada são grátis.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30764,7 +30764,7 @@
           "unit": "minuto de áudio de saída",
           "unitPrice": 0.15,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): preço por minuto de saída (usage.duration_ms): texto para áudio e referência sem vídeo US$ 0,15. O tempo de saída só se conhece depois: a estimativa usa a duração informada.",
+          "conditions": "Preço por minuto de saída (usage.duration_ms): texto para áudio e referência sem vídeo US$ 0,15. O tempo de saída só se conhece depois: a estimativa usa a duração informada.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"
@@ -30774,7 +30774,7 @@
           "unit": "minuto de trilha de saída",
           "unitPrice": 0.05,
           "currency": "USD",
-          "conditions": "ESTIMATIVA (aguardando validação): separação de trilhas: US$ 0,05 por trilha de saída; usage.duration_ms já soma as trilhas, então a estimativa considera até 6 trilhas.",
+          "conditions": "Separação de trilhas: US$ 0,05 por trilha de saída; usage.duration_ms já soma as trilhas, então a estimativa considera até 6 trilhas.",
           "effectiveAt": "2026-12-15T00:00:00Z",
           "sourceUrl": "https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
           "verifiedAt": "2026-12-15T00:00:00Z"

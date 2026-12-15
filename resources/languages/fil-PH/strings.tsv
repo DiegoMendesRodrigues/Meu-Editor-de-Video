@@ -4859,3 +4859,617 @@ a802fbb0	audio na hanggang 10 s
 0194fdef	audio na hanggang 5 s
 ff725c07	Na-import sa library ang "{0}" at {1} pang track mula sa parehong resulta (kategorya "{2}"). Wala pa ang mga ito sa timeline.
 e76284cb	Hindi naka-activate ang modelong ito sa account mo sa provider: i-activate ito sa pahina ng model activation ng console ng provider at subukan muli.
+d4b414b1	Ang "quality" ay nagbibigay ng mas mataas na kalidad at detalye; ang "fast" ay mas mabilis at mas mura.
+2556c2f6	Ang "quality" ay nagbibigay ng mas magandang typography, consistency, at detalye; ang "fast" ay mas mura at mabilis, bagay sa maraming larawan.
+9873ac30	Ang "single" ay gumagawa ng isang tuloy-tuloy na shot; ang "multi" ay gumagawa ng maraming shot (gumagana lang kapag naka-on ang prompt expansion).
+12a79696	Ang "transparent" ay gumagawa ng transparent na background (gumamit ng PNG o WEBP); ang "opaque" ay gumagawa ng solidong background.
+dec4a41f	Pinapataas ng "upscale" ang resolution ng isang reference na larawan (hanggang 4x bawat gilid) nang walang prompt. Kapag walang laman, normal na gagawa o mag-eedit.
+dfb77b97	Ang 'factor' ay minumultiply ang laki sa ibinigay na factor; ang 'target' ay nagpapalaki hanggang sa target na resolution.
+7b53ef7a	Ang recording mula sa iyong computer na paghihiwalayan ng tunog (MP3, WAV, FLAC, OGG, o M4A). Hindi kinumpirma ng provider ang limitasyon sa laki; tumatanggap ang app ng hanggang 10 MB.
+5d3506ff	Hindi maaaring pagsamahin ang larawan ng frame sa mga reference.
+4b75f0de	Hindi maaaring gamitin ang reference na larawan kasama ng mga voice id.
+dc451de5	Hindi maaaring gamitin ang reference na larawan kasama ng mga reference na audio.
+83c09392	Idinaragdag sa video ang watermark ng nilalamang gawa ng AI.
+a8e1d0a1	Taas ng boses sa semitone (-12 hanggang 12); ang 0 ay walang binabago.
+4e38a97a	Taas ng resulta, sa pixel. Sa pagitan ng 512 at 2048, ipapadala ito nang buo; ang ibang laki ay dapat nasa talahanayan ng dimensyon. Dapat ipadala kasama ng lapad at hindi magagamit kasama ng "resolution".
+87825dca	Taas ng resulta, sa pixel. Mga gilid mula 177 hanggang 11.600 px, aspect ratio mula 1:8 hanggang 8:1. Dapat ipadala kasama ng lapad at hindi magagamit kasama ng "resolution".
+4425b68e	Taas ng resulta, sa pixel. Mga multiple ng 32; aspect ratio mula 1:6 hanggang 6:1. Dapat ipadala kasama ng lapad at hindi magagamit kasama ng "resolution".
+e581c1e7	Taas ng resulta, sa pixel. Sundin ang mga limitasyong ipinapakita sa ibaba ng field.
+2fe71986	Taas ng resulta, sa pixel. Gumamit ng isa sa mga tinatanggap na pares (halimbawa 1280x704 sa 720p, 1920x1088 sa 1080p). Dapat ipadala kasama ng lapad at hindi magagamit kasama ng "resolution".
+d73a85c1	Taas ng resulta, sa pixel. Gumamit ng isa sa mga tinatanggap na pares, halimbawa 1920x1080, 1080x1920, 1440x1440, 1280x720. Dapat ipadala kasama ng lapad at hindi magagamit kasama ng "resolution".
+3e7b9ee6	Pinakamataas na taas ng resulta, sa pixel. Gumaganap itong limitasyon: pinapanatili ang aspect ratio, kaya maaaring mas mababa ang output.
+93325370	Audio file (o video) mula sa iyong computer na ita-transcribe bilang teksto. Mga tinatanggap na format: flac, mp3, mp4, m4a, ogg, wav, at webm; pinakamalaking sukat na 25 MB (para sa mas malalaking file, gumamit ng mas compact na format o hatiin ang file).
+f26bcb1e	Audio file na may orihinal na pagsasalita. Pinapanatili ang intonasyon at emosyon nito; boses lang ang nagbabago.
+433936c8	Audio file kung saan ihihiwalay ang boses mula sa ingay at iba pang tunog.
+642b1c3a	Audio o video file mula sa iyong computer na ita-transcribe bilang teksto.
+fc67a89c	Ina-activate ang opsyonal na moderation filter ng provider, na humaharang sa karagdagang kategorya ng nilalaman.
+b1a07007	Naghahanap ng impormasyon sa web para sa larawan: sa "auto" ang modelo ang magpapasya, ang "force" ay laging naghahanap, ang "off" ay hindi naghahanap.
+864a4db8	Mga bagay na HINDI mo gustong makita sa video, halimbawa 'teksto sa screen, blur'.
+e2baf47e	Paano gagawin ang video: sa teksto lang, sa pag-animate ng panimulang larawan, o ginagabayan ng mga reference na larawan, video, at audio. Makikita sa listahan ang ginagawa ng bawat opsyon.
+39911ac2	Paano gagamitin ang mga reference: hinahayaan ng 'auto' ang modelo na magpasya, ang 'reference' ay gumagawa ng bagong video na ginagabayan ng mga reference, ang 'edit' ay nag-eedit ng reference na video, at ang 'extend' ay pinahahaba ito. Gumagana lang kapag may mga reference.
+4cd760db	Compression mula 0 hanggang 100 para sa JPEG o WebP: ang mas mababang halaga ay nagbibigay ng mas maliliit na file na mas mababa ang kalidad.
+6e819e73	Consistency ng paghahatid: ang mababang halaga ay ginagawang mas expressive at iba-iba ang pagsasalita; ang mataas na halaga ay ginagawa itong mas matatag at predictable.
+7b260cd1	Contrast at dami ng detalye (hitsurang HDR).
+ea234350	Container ng file: ang MP4 ay tumutugtog kahit saan; ang MOV ay para sa post-production at maaaring hindi bumukas sa ilang browser at player.
+a630ae8b	Container ng file: ang MP4 ay tumutugtog kahit saan; ang MOV ay para sa post-production at maaaring hindi bumukas sa ilang player.
+61ede389	Gumagawa ng epektong umuulit nang walang naririnig na putol (loop).
+ad6e7ec1	Code ng wika ayon sa ISO 639-1 (halimbawa 'pt', 'en') para piliting gamitin ang wika ng pagsasalita.
+1d1633ad	Mula 0 hanggang 1: kapag mas mataas, mas lumalapit ang pagsasalita sa piniling orihinal na boses.
+f9c06616	Mula 0 hanggang 1: ang mga halagang mas mababa sa 0,5 ay ginagawang mas expressive at iba-iba ang pagsasalita; sa itaas ng 0,5, mas matatag at consistent.
+f559fd26	Tinutukoy kung paano pinapahusay ng provider ang iyong teksto bago gawin ang larawan. Makikita sa listahan ang ginagawa ng bawat opsyon.
+f2b204c4	Tinutukoy ang background ng larawan: pinili ng modelo, solid, o transparent. Makikita sa listahan ang ginagawa ng bawat opsyon.
+d323d905	Tinutukoy kung mag-iisip ang modelo bago sumagot sa kahilingan: palagi, hindi kailanman, o kapag kailangan. Makikita sa listahan ang ginagawa ng bawat opsyon.
+901e9c66	Tinutukoy kung isusulat muli ng modelo ang iyong teksto nang mas detalyado bago gawin ang video. Makikita sa listahan ang ginagawa ng bawat opsyon.
+7196c722	Tinutukoy kung isusulat ng provider nang buo ang mga numero, petsa, at akronim bago bigkasin (halimbawa, ang "12" ay magiging "labindalawa"). Makikita sa listahan ang ginagawa ng bawat opsyon.
+af9466d6	Hinahayaan ang modelo na mangatwiran bago sumagot. Mas magagandang sagot sa mahihirap na gawain, pero mas mabagal at mas mahal.
+d827c62e	Hinahayaan ang modelo na isulat muli at pagyamanin ang iyong teksto bago gumawa; kadalasang pinapaganda ang resulta, pero bahagyang binabago ang isinulat mo.
+77106c49	Hinahayaan ang provider na isulat muli at pagyamanin ang iyong prompt bago gumawa.
+e232a52c	Ilarawan ang aksyon o galaw na gusto mula sa larawan.
+7aa327fd	Ilarawan ang eksena at galaw ng video. Kung may panimulang larawan, ilarawan lang ang dapat gumalaw.
+e43abbb9	Ilarawan ang eksena at galaw. Ang mga linyang isinulat sa prompt ay sinasabi sa video (hindi maaaring i-off ang audio). Mga prompt sa Ingles ang sinusuportahan.
+cdac391e	Ilarawan ang eksena, galaw ng camera, istilo, at mood ng video. Kapag mas tiyak, mas maganda ang resulta.
+5faead4e	Ilarawan ang gustong pag-edit sa larawan: ang babaguhin at ang pananatilihin.
+71f53fd6	Ilarawan ang gustong pag-edit o ang bagong larawang gagawin mula sa mga reference na larawan.
+86d3a264	Ilarawan ang pag-edit o ang bagong larawan mula sa mga ipinadalang larawan: ang babaguhin at ang pananatilihin.
+c1105f9e	Ilarawan ang larawang gusto mong gawin mula sa mga reference: ang pananatilihin at ang babaguhin.
+f7d8f85e	Ilarawan ang larawang gusto mo: paksa, tagpuan, istilo, at ilaw.
+8b0b1a77	Ilarawan ang larawan: paksa, tagpuan, istilo, ilaw, at ang gustong aspect ratio (halimbawa "16:9"). Sa Portuguese o Ingles, hanggang humigit-kumulang 600 salita.
+adb5dccc	Ilarawan ang pagbabagong ipinapakita sa mga na-edit na frame (halimbawa, ang bagong kulay ng bagay) at kung paano ito dapat kumalat sa buong video.
+e88fea9a	Ilarawan ang musika: genre, mood, instrumento, tempo, at kung para saan ito (halimbawa, "kalmadong piano at strings na soundtrack para sa eksena ng pagsikat ng araw"). Hindi bababa sa 10 character.
+5062e734	Ilarawan ang musika: genre, mood, instrumento, tempo, at, kung gusto, ang lyrics. Kapag mas detalyado, mas malapit sa iniisip mo.
+de18fe43	Ilarawan ang mga track na gusto mong ihiwalay, halimbawa "boses, background music, at mga effect". Hanggang 10.000 character.
+0038e5ee	Ilarawan ang eksena, aksyon, camera, at tunog. Ang tekstong nasa loob ng panipi ay sinasabi bilang dialogue. Gamitin ang 'Shot 1 / Shot 2' para sa maraming shot.
+3f718e98	Ilarawan kung paano dapat gumalaw ang larawan (aksyon, camera, kapaligiran).
+e59d5f43	Ilarawan kung paano dapat gumalaw ang larawan: aksyon, camera, at tunog.
+a14f1844	Ilarawan sa natural na wika ang gustong pag-edit (halimbawa, gawing asul ang kulay ng damit).
+6566ba2a	Ilarawan ang genre, mood, instrumento, vocals, at, kung gusto, ang lyrics ng kanta (hanggang 4.100 character).
+d4c47e0d	Ilarawan ang gustong sound effect, halimbawa 'yabag sa graba' o 'malayong kulog'.
+92c7dfad	Ilarawan ang sound effect na gusto mo: ang gumagawa ng tunog, ang kapaligiran, at ang tindi (halimbawa, "mabagal na yabag sa basang graba, sa gabi"). Kapag mas tiyak, mas tapat ang resulta.
+8e036bbf	Ilarawan ang idinagdag na elemento at kung paano ito dapat bumagay sa eksena (ilaw, anino, galaw). Inirerekomenda, kahit hindi ito minamarkahang kinakailangan ng dokumentasyon.
+b0cf2b44	Ilarawan ang istilo ng musika (genre, mood, instrumento). Ang modelo na mismo ang gagawa ng mga style marker at lyrics mula sa tekstong ito.
+de5e441c	Ilarawan ang gustong galaw mula sa larawan.
+63d552d7	Ilarawan ang galaw at eksenang gusto mo mula sa larawan (hanggang 1500 character).
+ae1ceb3d	Ilarawan ang galaw at eksenang gusto mo mula sa larawan.
+6986b01e	Ilarawan ang galaw, aksyon, at camera. Kung maraming larawan, banggitin ang mga ito bilang @image1, @image2.
+9263c18a	Ilarawan ang gusto mong gawin. Kapag mas tiyak (paksa, tagpuan, istilo, ilaw), mas maganda ang resulta.
+fdd60d56	Ilarawan ang gusto mong gawin. Kapag mas tiyak (paksa, tagpuan, istilo, ilaw), mas maganda ang resulta. Banggitin ang mga input media bilang image 1, video 1, audio 1.
+c191b7af	Ilarawan ang gusto mong gawin. Kapag mas tiyak (paksa, tagpuan, istilo, ilaw), mas maganda ang resulta. Kinakailangan, maliban sa pagpapataas ng resolution (upscale).
+3aa0fb97	Ilarawan ang gusto mo sa video. Banggitin ang mga reference media bilang Image 1, Video 1, Audio 1 (binibilang mula 1). Kapag mas tiyak, mas maganda.
+edbb50ae	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta.
+d58dfc68	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Banggitin ang mga reference bilang @Image 1, @Video 1, o @Audio 1 (ayon sa pagkakasunod ng pagpapadala) at sabihin kung para saan ang bawat isa.
+3243749f	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Banggitin ang mga reference bilang @Image1, @Video1, @Audio1 ayon sa pagkakasunod ng pagpapadala.
+09e78af1	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Banggitin ang mga reference ayon sa uri at posisyon, tulad ng Image 1 o Audio 1.
+13923802	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang karugtong: aksyon, camera, ilaw, at mood.
+e9e1f35c	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang karugtong: aksyon, camera, ilaw, at tunog. Ang audio ay ginagawa kasabay ng larawan.
+a542cd5c	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang pag-edit (palitan ang paksa, tagpuan, mood, istilo). Banggitin ang video bilang @Video1, ang mga larawan bilang @Image1, at ang mga audio bilang @Audio1.
+1b22f117	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang pag-edit na ilalapat sa video (palitan ang paksa, tagpuan, istilo...).
+7ba18e54	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang pag-edit na ilalapat sa video.
+3ff13099	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang paksa, aksyon, camera, at tunog.
+2f10d87c	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang paksa, aksyon, galaw ng camera, at visual na istilo.
+cbc30621	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang aksyon, camera, at tunog mula sa larawan.
+c7e77b4a	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Ilarawan ang galaw, ang eksena, at ang soundtrack (ginagawa ang audio kasabay).
+b3c0d1c8	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Sabihin kung ano ang babaguhin sa larawan (halimbawa: palitan ang background ng dalampasigan sa paglubog ng araw).
+e662fe46	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Sabihin kung ano ang babaguhin sa larawan.
+efe76f80	Ilarawan ang gusto mong makuha: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Maaari mong isama ang gustong soundtrack: ang audio ay ginagawa kasabay ng video.
+5387a9a6	Ilarawan ang gusto mong makita: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta.
+3b35cdfd	Ilarawan ang gusto mong makita: paksa, aksyon, tagpuan, istilo, at ilaw. Mas tiyak, mas malamang na maganda ang resulta. Kinakailangan kung walang ipinadalang larawan.
+5e34e35c	Ilarawan ang tunog o musikang gusto mong marinig (kapaligiran, instrumento, mood).
+fbc0fb70	Ilarawan ang tunog na gusto mo (halimbawa, "yabag sa basang graba"). Kapag mas tiyak, mas maganda ang resulta.
+eae4faa7	Ilarawan ang gustong video.
+38b0772f	Ilarawan ang video: paksa, aksyon, camera, at tunog.
+c5a0f376	Ilarawan ang video: eksena, aksyon, camera. Kinakailangan sa single-shot mode (naka-off ang multi_shots). Tumatanggap ng hanggang 2500 character.
+5f58673c	Ilarawan ang video: sino ang lumilitaw, ang aksyon, ang camera, ang tagpuan, at ang tunog.
+25e0d416	Ilarawan ang audio na gagawin. Para sa pagsasalita, isulat nang buo ang lahat ng linya sa loob ng panipi; ang hindi kumpletong tagubilin sa dialogue ay maaaring magpabigo sa kahilingan.
+db6be002	Ilarawan ang audio o isulat ang tekstong bibigkasin, gamit ang boses o istilo ng mga reference. Hanggang 10.000 character.
+51656f02	Ilarawan ang audio o isulat ang tekstong bibigkasin: narration, musika, o sound effect, na may istilo, mood, at instrumento. Hanggang 10.000 character.
+c40f8a49	Ilarawan ang audio. Ang mga linya ay dapat nasa loob ng panipi; tinatanggihan ang mga prompt na musika o sound effect lang. Tumatanggap ng timeline.
+1b1cb3aa	Haba ng musika sa millisecond (3.000 hanggang 600.000, ibig sabihin 3 s hanggang 10 min). Kapag walang laman, ang modelo ang pipili.
+7a39c58e	Haba ng musika sa millisecond (mula 3.000 hanggang 600.000, ibig sabihin 3 s hanggang 10 min). Walang awtomatikong haba.
+9f505380	Haba ng musika sa segundo (mula 5 hanggang 240).
+19aa5e97	Haba ng output sa segundo (2 hanggang 15). Kapag walang laman, susundan ang haba ng ipinadalang video.
+f2deecf3	Haba ng output sa segundo (3 hanggang 30). Kapag walang laman, susundan ang haba ng ipinadalang video.
+a501960c	Haba ng epekto sa segundo (mula 0,5 hanggang 22). Walang laman: ang modelo ang magpapasya mula sa teksto.
+6c8dd8f0	Haba ng epekto sa segundo (mula 0,5 hanggang 30). Kapag walang laman, pipiliin ng modelo ang haba mula sa teksto.
+b3ed0fb2	Haba ng epekto, sa segundo (mula 0,5 hanggang 22). Mas mahal ang mas mahahabang epekto.
+99c64710	Haba ng resulta, sa segundo. Makikita sa ibaba ng field ang tinatanggap na saklaw. Kapag tumatanggap ang modelo ng -1, ito ang pipili ng haba.
+5d7f448d	Haba ng video sa segundo (1 hanggang 15).
+3e6f7dc7	Haba ng video sa segundo (3 hanggang 15). Sa maraming shot, dapat ay kabuuan ng haba ng mga shot.
+59f864ad	Haba ng video sa segundo (mula 0,92 hanggang 15). Maaaring lumampas nang hanggang 0,7 s sa hiniling.
+3aca746a	Haba ng video sa segundo (mula 2 hanggang 15).
+7bde8bdc	Haba ng video sa segundo (mula 2 hanggang 45).
+8debf1e4	Haba ng video sa segundo (mula 3 hanggang 15).
+af8bebd2	Haba ng video sa segundo (mula 6 hanggang 30).
+3270c50f	Haba ng video sa segundo.
+16f65bc1	Haba ng video sa segundo. Hindi available ang 10 s sa 1080P.
+90820239	Haba ng video sa segundo. Kapag -1, ang modelo ang pipili ng haba at ang singil ay ayon sa oras na talagang nabuo.
+f7e38a43	Haba ng video sa segundo: 6, 8 o 10.
+2d7dfc8e	Haba ng video, sa segundo (2 hanggang 45). Kapag walang laman, pipili ang modelo ayon sa paglalarawan. Sa pag-edit, dapat walang laman (awtomatiko).
+ca2bcb12	Haba ng video, sa segundo (5 hanggang 20). Kapag walang laman, pipili ang modelo ayon sa prompt at mga input; kapag itinakda ang haba, malalaman mo ang gastos nang maaga.
+825ecc99	Haba ng video, sa segundo (5 hanggang 30), o "auto" para ang modelo ang magpasya (8 hanggang 30 s). Higit sa 15 s ay nangangailangan ng pagpapahusay na "turbo" o "quality". Tumataas ang gastos kasabay ng haba.
+d85066a5	Haba ng video, sa segundo. Mas mahal ang 10 segundo kaysa sa 5.
+d10fb6ca	Haba ng video, sa segundo. Ang tinatanggap na saklaw ay makikita sa ilalim ng field.
+f45581af	Haba ng audio sa segundo (2 hanggang 10).
+7194865d	Haba sa segundo (1 hanggang 10).
+d93fd4da	Haba sa segundo (1 hanggang 16).
+e4f09b86	Haba sa segundo (2 hanggang 12).
+0382f30a	Haba sa segundo (2 hanggang 15).
+da179ea8	Haba sa segundo (2 hanggang 30). Ang -1 ay hinahayaan ang modelo na pumili (5 segundo bilang default). May input na video, kasama sa singil ang kabuuan ng input at output.
+acd65526	Haba sa segundo (2 hanggang 30). Kung mas mahaba, mas mahal at mas matagal. Kapag may mga reference na video, ang kabuuan ng mga ito at ng output ay dapat hanggang 30 s lang.
+e98a723c	Haba sa segundo (2 hanggang 30). Kung mas mahaba, mas mahal at mas matagal. Ito ang haba ng bagong bahagi; ang huling resulta ay ang orihinal na video kasama ang bahaging ito.
+792195e3	Haba sa segundo (3 hanggang 15).
+1191ead8	Haba sa segundo (3 hanggang 15). Kung mas mahaba, mas mahal at mas matagal.
+feab837c	Haba sa segundo (3 hanggang 16).
+df547897	Haba sa segundo (3 hanggang 30). Kung mas mahaba, mas mahal at mas matagal.
+9ad6ed69	Haba sa segundo (3 hanggang 30). Kung mas mahaba, mas mahal at mas matagal. Ito ang haba ng bagong bahagi.
+5f0c316a	Haba sa segundo (4 hanggang 15). Ang -1 ay hinahayaan ang modelo na pumili.
+4adc01d9	Haba sa segundo (4 hanggang 15). Kung mas mahaba, mas mahal at mas matagal.
+89537e98	Haba sa segundo (4 hanggang 30). Ang -1 ay hinahayaan ang modelo na pumili.
+21f07284	Haba sa segundo (4 hanggang 30). Kung mas mahaba, mas mahal at mas matagal.
+c8f9c614	Haba sa segundo (4 hanggang 30). Kung mas mahaba, mas mahal at mas matagal. Ito ang haba ng bagong bahaging idinaragdag sa video.
+4b479a04	Haba sa segundo (5 hanggang 20). Kung mas mahaba, mas mahal at mas matagal.
+cc1edcad	Haba sa segundo (5 lang).
+fe81a4e7	Hiniling na haba sa segundo (1 hanggang 360); maaaring mag-iba ang aktwal na haba. Pinapataas ang singil at may minimum na 10 s, kahit mas maikli ang lumabas na audio.
+b4069675	Emosyon ng pagsasalita: masaya, malungkot, galit, takot, nasusuklam, nagulat o neutral.
+ea4c6333	Mask lang ang ibibigay sa halip na ang ginupit na larawan.
+c7c21236	Ibinibigay din ang mask ng ginupit.
+229cbb52	Katatagan ng boses (0 hanggang 1): ang mataas na halaga ay mas pantay ang tunog; ang mababa ay mas ekspresibo at nagbabago.
+a4a720c0	Estilo ng modelo: realismo, tuluy-tuloy, zen, nababago, super-realistiko o mga editoryal na larawan.
+526506b4	Estilo ng galaw: ang 'fun' ay mas malikhain at masaya, ang 'normal' ay balanse, at ang 'spicy' ay mas matindi at dinamiko.
+0872b415	Estilo ng galaw: ang 'fun' ay mas malikhain, ang 'normal' ay balanse, at ang 'spicy' ay mas matindi (hindi available sa mga na-upload na larawan).
+8bd84637	Biswal na estilo ng video, tulad ng Japanese animation, 3D, clay, komiks o cyberpunk. Makikita sa listahan ang ginagawa ng bawat opsyon.
+c49e0ab4	Dynamic range: ang SDR ay karaniwang video; ang HDR (10 bit HLG) ay nangangailangan ng 1080p o 4k at may dagdag na singil bawat segundo.
+a01dd3d6	Pagkakatugma sa napiling boses: ang mataas na halaga ay ginagawang mas kahawig ng orihinal na boses ang resulta.
+ed02c352	Safety filter ng provider na humaharang sa mga larawang may nilalamang pang-adulto o hindi angkop. Kapag naka-on, maaaring tanggihan ang pagbuo kung na-block ang resulta; kapag naka-off, hindi ginagawa ng provider ang pagsusuring ito.
+45e31c6c	Safety filter ng provider. Kapag naka-on, maaaring tanggihan ang pagbuo kung na-block ang nilalaman; kapag naka-off, hindi gumagawa ng dagdag na pagsusuri ang provider.
+c80db1e5	Hugis ng larawan: parisukat, patayo (portrait) o pahalang (landscape).
+5b6dd7f5	Format ng output: ipinapakita ng mp4 ang paksa sa napiling background (o puti); ang webm ay nagbibigay ng transparent na video na may alpha channel; ang matte ay nagbibigay ng itim-at-puting video ng mask (puti = paksa).
+1d5211c6	Format ng compression ng video file. Nabubuksan ang H.264 sa halos lahat; ang H.265 ay gumagawa ng mas maliliit na file. Makikita sa listahan ang ginagawa ng bawat opsyon.
+1a8f0953	Format ng file ng larawan: pinapanatili ng PNG ang kalidad at pinapayagan ang transparency; ang JPEG ay gumagawa ng mas maliliit na file.
+b75ce1c1	Format ng file ng larawan: pinapanatili ng PNG ang kalidad at pinapayagan ang transparency; ang JPEG ay gumagawa ng mas maliliit na file; ang WEBP ay magaan at moderno.
+bcdc37bc	Format ng nabuong video file: ang MP4 (H.264) ang pinakatugma; alternatibo ang WEBM at MOV.
+49031b00	Format ng video file: ang MP4 ang pinakatugma; karaniwan ang MOV sa propesyonal na pag-edit.
+ff2bfd63	Format ng audio file (hindi isinama ang opsyong ogg_opus ng API dahil hindi ito kinikilala ng adapter).
+c22a64d8	Format ng nabuong audio file. Angkop ang MP3 sa halos lahat; walang pagkawala ng kalidad ang WAV.
+7716847e	Format ng nabuong audio file. Mas maliit ang MP3 at angkop sa halos lahat; walang pagkawala ng kalidad ang WAV. May ilang format na nangangailangan ng mas mataas na bayad na plano.
+9d46d30c	Format ng nabuong audio file: ang MP3 ay gumagawa ng mas maliliit na file; pinapanatili ng WAV ang kalidad nang walang compression.
+d89e0cab	Format ng audio file: ipinapakita ng pangalan ang codec, sampling rate at bit rate (mas mataas = mas mahusay na kalidad at mas malaking file).
+5643689d	Format ng audio file; hindi dokumentado ang default ng API (iminumungkahi ang mp3). Hindi isinama ang PCM dahil hindi ito file na mapapatugtog.
+e663da7c	Format ng nabuong file (halimbawa PNG o JPEG para sa mga larawan, MP4 para sa mga video).
+02a1b1e2	Format ng nabuong file. Pinapanatili ng PNG ang transparency at kalidad; ang JPG/JPEG ay gumagawa ng mas maliliit na file.
+f4b6f420	Format ng nabuong file. Pinapanatili ng PNG ang transparency at kalidad; ang JPG/JPEG ay gumagawa ng mas maliliit na file. Ang 'auto' ay nagbibigay ng JPEG.
+5cdf99a4	Format ng nabuong file. Pinapanatili ng PNG ang transparency at kalidad; ang JPG/JPEG ay gumagawa ng mas maliliit na file. Gumagamit ang 'auto' ng JPEG, o PNG kapag transparent ang background.
+d8a3ba61	Format ng nabuong file: mas maliit ang JPG at walang transparency; pinapanatili ng PNG ang kalidad at transparency; compact ang WEBP at sumusuporta sa transparency.
+0befda34	Format ng nabuong file: hindi nawawalan ng kalidad ang PNG, gumagawa ng mas maliliit na file ang JPEG, at pinagbabalanse ng WebP ang dalawa.
+1c020e22	Format ng file. Umiiral sa API ang animated GIF ngunit hindi ito isinama sa listahang ito dahil nangangailangan ito ng mga animation field.
+9c13fa7f	Format ng file: lossless na PNG (tumatanggap ng transparent na background) o JPEG, na mas maliit.
+61b789bf	Format ng file: lossless na PNG, mas maliit na JPG, balanseng WebP.
+9587739e	Format ng resultang may transparent na background: lossless na WebP o PNG.
+65e02c07	Format ng resulta: pinapanatili ng PNG o WebP ang transparency.
+b08b7e6e	Format ng nabuong audio: mas maliit ang MP3; walang compression ang WAV.
+b6ab129e	Format ng nabuong audio: WAV (lossless, default), MP3 o OGG Opus.
+0f8c1e8d	Format ng audio: mas maliit ang MP3; hindi nawawalan ng kalidad ang WAV.
+5284a875	Background ng larawan. Ang "auto" ay hinahayaan ang modelo na magpasya; ang "transparent" ay gumagawa ng PNG na may transparent na background (kailangan ang PNG format); ang "opaque" ay gumagawa ng karaniwang background.
+28db7a2f	Background ng larawan: ang "opaque" ang karaniwan; gumagana lang ang "transparent" sa ISANG PNG na reference na larawan na may transparency na at sa PNG format.
+6b04af78	Background ng larawan: ang "transparent" ay gumagawa ng may transparency (gumamit ng PNG, WEBP o SVG), ang "opaque" ay solidong background, ang "auto" ay hinahayaan ang modelo na magpasya.
+5447e67a	Background ng larawan: ang 'auto' ay hinahayaan ang modelo na magpasya, ang 'transparent' ay gumagawa ng transparent na background (kapaki-pakinabang para sa mga ginupit sa ibabaw ng video) at ang 'opaque' ay pumipilit ng solidong background. Hindi umiiral kasabay ng mask.
+7be87b66	Background ng larawan: ang 'auto' ay hinahayaan ang modelo na magpasya, ang 'transparent' ay gumagawa ng transparent na background (kapaki-pakinabang para sa mga ginupit sa ibabaw ng video) at ang 'opaque' ay pumipilit ng solidong background. Gumagana lang sa 1K.
+8c844b33	Background ng larawan: ang 'auto' ay hinahayaan ang modelo na magpasya, ang 'transparent' ay gumagawa ng transparent na background (kapaki-pakinabang para sa mga ginupit sa ibabaw ng video) at ang 'opaque' ay pumipilit ng solidong background. Ang transparent ay umiiral lang sa PNG.
+0bfc18ce	Background ng larawan: ang 'transparent' ay gumagawa ng PNG na may transparent na background (kailangan ang png format); ang 'opaque' ay pumipilit ng solidong background.
+e3ffcd53	Background ng larawan: ang 'transparent' ay gumagawa ng transparent na background (gumamit ng PNG o WebP); ang 'opaque' ay pumipilit ng solidong background.
+90464deb	Background ng larawan: hinahayaan ng awtomatiko ang modelo na magpasya; ang transparent ay nagbibigay ng PNG na may alpha channel (hindi umiiral sa JPEG); ang opaque ay laging pumupuno sa background.
+8e5cff95	Background ng larawan: ang transparent ay nagbibigay ng PNG na may alpha channel; ang opaque ay pumupuno sa background; hinahayaan ng awtomatiko ang modelo na magpasya.
+50b22734	Tinitiyak ang musikang walang vocals.
+7954765c	Gumagawa ng bersyong walang boses, instrumental lang.
+bd646e3f	Gumagawa ng video sa HDR (mas malawak na kulay at liwanag). Karaniwang may dagdag na gastos.
+6ade2285	Bumubuo rin ng audio track ng video.
+57ed6487	Bumubuo rin ng pagsasalita, mga epekto at tunog ng paligid. Kapag naka-on, mas mahal ang video.
+26eeeebe	Bumubuo rin ng tunog ng video (mga epekto at, kung pinapayagan ng modelo, pagsasalita).
+19b1f2cc	Bumubuo rin ng tunog ng video (mga epekto, tunog ng paligid at pagsasalita). Binabawasan ng pag-off nito ang presyo.
+315eaf28	Bumubuo rin ng tunog ng video. Kung hindi tinukoy, umiiral ang default ng xAI (may audio).
+29e5a6e3	Bumubuo rin ng audio ng video (tunog ng paligid at mga boses). Kapag naka-off, tahimik ang video; maaaring mas mahal ang pagbuo ng audio.
+e838d182	Bumubuo rin ng audio ng video (tunog ng paligid, mga boses at musika). Kapag naka-off, tahimik ang video.
+cfc7a163	Bumubuo rin ng audio ng video (tunog ng paligid, mga boses at musika). Kapag naka-off, tahimik ang video. Maaaring mas mahal ang pagbuo ng audio, depende sa provider.
+791ea030	Gumagawa ng tunog na umuulit nang walang kapansin-pansing putol, kapaki-pakinabang para sa mga ambience at background.
+591837b8	Identifier ng target na boses sa ElevenLabs: gagawing muli ang na-upload na recording gamit ang boses na ito. I-click ang "Carregar opções" kapag available na ang listahan, o kopyahin ang id mula sa voice library ng site.
+f1dd55f1	Identifier ng boses sa ElevenLabs. I-click ang "Carregar opções" para pumili sa mga boses ng iyong account at ng karaniwang library, o i-paste ang id na kinopya mula sa site.
+a1bfab8d	Identifier ng boses sa HeyGen (pampublikong boses o clone mula sa iyong account). I-click ang "Carregar opções" para pumili sa mga available na boses, o i-paste ang id.
+6a98fe5f	Identifier ng boses sa HeyGen. I-click ang "Carregar opções" para pumili sa mga boses ng iyong account at mga pampubliko, o i-paste ang id. Kapag walang laman, gagamitin ang default na boses ng avatar.
+7642cb7c	Identifier ng avatar ("look") sa HeyGen. I-click ang "Carregar opções" para pumili sa mga avatar ng iyong account at mga pampubliko, o i-paste ang id na kinopya mula sa panel ng HeyGen.
+6923ad16	Wika ng pagsasalita (code na may 2 titik). Kapag walang laman, natutukoy ng HeyGen ang wika mula sa teksto. Para sa Portuges, gamitin ang "pt".
+b8d7fe22	Wika ng pagsasalita, para sa tamang pagbigkas. Kapag walang laman, awtomatikong natutukoy ang wika; itakda ito sa maiikling teksto o halo-halong wika.
+4c2e71de	Wika ng pagsasalita; ang 'auto' ay natutukoy mula sa teksto. Para sa Portuges gamitin ang pt-BR (Brazil) o pt-PT (Portugal).
+ae57b7d8	Wikang output ng pagsasalin, isinulat ayon sa listahan ng HeyGen (halimbawa, "Spanish (Spain)", "English (United States)" o "Portuguese (Brazil)"). Isang pagsasalin bawat kahilingan.
+118c5a9f	Wikang sinasalita sa orihinal na video, sa parehong format. Kapag walang laman, kusang natutukoy ito ng HeyGen.
+3745a1df	Wikang sinasalita sa audio, sa ISO code: pt (Portuges), en (Ingles), es (Espanyol), fr (Pranses), de (Aleman), it (Italyano), ja (Hapon)… Iwanang walang laman para ang modelo na ang tumukoy.
+af71bc2d	Wikang sinasalita, sa code na may 2 titik: pt (Portuges), en (Ingles), es (Espanyol), fr (Pranses)… Pinapabuti ng pagtukoy dito ang katumpakan at bilis; kapag walang laman, kusang natutukoy ng modelo.
+b1ae25db	Larawang palalakihin (JPEG o PNG, hanggang 10 MB). Maaaring umabot sa 25,3 milyong pixel ang resulta.
+321813bb	Larawang palalakihin (JPEG, PNG o WebP, hanggang 10 MB).
+01b621ff	Larawang palalakihin (PNG o JPEG, hanggang 50 MB, mga gilid na 16 hanggang 16384 px, aspect ratio na 1:8 hanggang 8:1).
+11af1bcd	Larawang palalakihin at pagagandahin.
+51f99420	Larawang palalakihin at ibabalik sa dating ayos.
+fdccaf41	Larawang palalakihin.
+bac05f68	Larawang ie-edit (kailangan, hanggang 50 MB at 8192 px bawat gilid). Pinapanatili ng output ang mga sukat nito. Nagpapadala ang app ng mga file na hanggang 20 MB.
+d9f03e89	Larawang aalisan ng background; transparent ang background ng resulta.
+5cd0fa3d	Larawang aalisan ng background (PNG, JPG o WebP, hanggang 5 MB, 256 hanggang 4096 px bawat gilid, hanggang 16 megapixel).
+95322a5c	Larawang aalisan ng background (PNG, JPG, WebP o SVG; hanggang 20 MB at 16 megapixel; mga gilid na 256 hanggang 4096 px).
+f63461d2	Larawang aalisan ng background.
+8d7fb7ac	Panimulang larawan ng video (JPEG, PNG o WebP, hanggang 10 MB).
+c775b2ca	Panimulang larawan ng video (mula sa iyong computer, hanggang 10 MB, hindi bababa sa 300×300 pixel). Kapag walang laman, ang video ay gagawin mula lang sa teksto.
+ced02564	Panimulang larawan ng video (sa mode lang na "larawan patungong video"; hanggang 5 MB). Doon magsisimula ang video.
+4811cfde	Panimulang larawan ng video: ina-animate ito ng modelo ayon sa teksto ng kahilingan.
+d86d78e8	Panimulang larawan: binabago ito ng modelo ayon sa kahilingan, sa halip na gumawa mula sa wala. Gamitin kasama ang "strength" para itakda kung gaano kalaki ang magbabago sa orihinal na larawan.
+9317f5be	Reference na larawan (isa lang, hanggang 10 MB) na nagbibigay-inspirasyon sa audio. Hindi maaaring isama sa mga audio o id ng boses.
+864e69a9	Hindi maaaring isama ang reference na larawan sa magicPrompt.
+3e3364e3	Larawan ng unang frame (1 larawan) o ng una at huling frame (2 larawan, sa ganoong ayos). Kapag walang laman, ang video ay gagawin mula lang sa teksto.
+6c6fcf5d	Larawan ng unang frame (PNG, JPEG o WEBP).
+de405f0b	Larawan ng unang frame (PNG, JPEG o WEBP; aspect ratio na 1:4 hanggang 4:1; hanggang 10 MB sa app na ito).
+37dc55ee	Larawan ng unang frame (larawan patungong video). Hanggang 20 MB sa app na ito.
+89e36d23	Larawan ng unang frame ng video: dito magsisimula ang video. Hindi puwedeng gamitin kasama ng mga reference sa ibaba.
+ab66adeb	Larawan ng unang frame ng video; pinapanatili ng video ang format nito.
+e33055fb	Larawan ng unang frame: dito magsisimula ang video (ang unang frame lang ang tinatanggap). Hindi puwedeng isama sa mga reference.
+c4cf35d9	Larawan ng unang frame: dito magsisimula ang video.
+00bd326f	Larawan ng unang frame; sinusunod ng aspect ratio ng video ang sa larawan.
+30c72f83	Larawan ng unang frame; tinutukoy nito ang laki ng video.
+97fa338d	Larawan ng huling frame (PNG, JPEG o WEBP).
+51de8006	Larawan ng huling frame (PNG, JPEG o WEBP). Dapat magkahawig ang resolution ng dalawang larawan.
+850f3275	Larawan ng huling frame (opsyonal; puwedeng gamitin nang mag-isa).
+6a84b2d7	Larawan ng huling frame: dito magtatapos ang video.
+49e09b51	Larawan ng huling frame: dito magtatapos ang video. Kailangan din ang unang frame at hindi puwedeng gamitin kasama ng mga reference.
+3a25926b	Larawan ng huling frame; kailangan din ang unang frame.
+c08a1002	Opsyonal na huling larawan (kasama lang ng panimulang larawan): dito magtatapos ang video. Hanggang 5 MB.
+54972b79	Huling larawan: dito magtatapos ang video, na nagsisimula sa unang larawan.
+71229a67	Larawang itinakda bilang huling frame ng video (sinisingil bilang karagdagang larawan).
+41720954	Panimulang larawan ng video (mas mainam na 720p o mas mataas, sa 16:9 o 9:16; ang ibang aspect ratio ay ki-na-crop).
+7bc4b539	Panimulang larawan ng video.
+2c42c76c	Opsyonal na larawan ng nais na huling frame ng bagong bahagi.
+c83976fc	Opsyonal na larawan ng nais na huling frame: ang bagong bahagi ay mula sa dulo ng video hanggang sa larawang ito.
+b610b2e2	Opsyonal na larawan ng huling frame: lilipat ang video mula sa unang frame papunta rito.
+b7a75971	Opsyonal na larawang ilalagay sa likod ng paksa (iuunat para punan ang frame). May bisa lang sa format na mp4.
+1cc2748a	Larawang magiging unang frame ng video (hanggang 10 MB).
+c6357255	Input na larawan na ie-edit (1 hanggang 5).
+7ebc49c1	Mga larawan ng frame: ang isang larawan ay nagiging unang frame; ang dalawa ay nagiging una at huli. Hindi puwedeng isama sa mga reference o sa pinagmulang video.
+5672b252	Mga reference na larawan mula sa iyong computer: ginagamit ng modelo ang nilalaman nila kasama ng teksto ng kahilingan. Kung blangko, ang larawan ay gagawin mula lang sa teksto.
+8921a467	Mga larawang ginagamit bilang frame ng video: ang una ang simula ng video at, kapag tumatanggap ang modelo ng pangalawa, iyon ang wakas. Kung blangko, ang video ay gagawin mula lang sa teksto.
+39fa4d2b	Mga larawang ie-edit o gagamiting reference (1 hanggang 10, hanggang 10 MB bawat isa). Hiwalay na sinisingil ang bawat input na larawan.
+1c0ec8e2	Mga larawang ie-edit o gagamiting reference (hanggang 10).
+838832bf	Mga larawang ie-edit o gagamiting reference (hanggang 14). Ang una ang pangunahing larawan.
+b73d043c	Mga larawang ie-edit o gagamiting reference (hanggang 14). Ang una ang pangunahin.
+33ddbb30	Mga larawang ie-edit o gagamiting reference (hanggang 16).
+15b20917	Mga larawang ie-edit o gagamiting reference.
+4125db97	Mga larawang ie-edit o gagamiting reference. Kapag may mask, ang una ang batayang larawan.
+3b884f62	Mga larawang ie-edit o gagamiting reference. Hindi kumpirmado sa dokumentasyon ang pinakamataas na bilang.
+0dc880d4	Mga larawang ie-edit o gagamiting reference. Hindi kumpirmado ang pinakamataas na bilang.
+2e53222e	Mga input na larawan (hanggang 16) na ie-edit o gagamiting reference.
+a2d8d048	Hindi puwedeng isama ang mga larawan ng frame sa mga reference na larawan.
+2645d45e	Mga reference na larawan (1 hanggang 10, 20 MB bawat isa, pinakamaliit na gilid na 128 px) para mag-edit o gumabay sa resulta. Nagpapadala ang app ng mga file na hanggang 20 MB.
+d2a0657d	Mga reference na larawan (hanggang 10) na babaguhin o pagsasamahin. Kung blangko, gagawa ang modelo mula lang sa teksto. Bawat larawan ay hanggang 30 MB at may aspect ratio na 1:16 hanggang 16:1.
+3ed19280	Mga reference na larawan (hanggang 10).
+5126bbbc	Mga reference na larawan (hanggang 10). Hindi puwedeng isama sa una/huling frame.
+6ad77ffd	Mga reference na larawan (hanggang 10). Kailangan ng kahit isang reference na larawan, video o audio.
+d67577ad	Mga reference na larawan (hanggang 10, hanggang 30 MB bawat isa) na ginagamit ng modelo kasama ng teksto. Kung blangko, ang larawan ay gagawin mula lang sa teksto.
+67e50ea1	Mga reference na larawan (hanggang 10; bawat isa ay hanggang 10 MB sa app na ito). Hindi puwedeng isama sa una/huling frame.
+ccce3cd5	Mga reference na larawan (hanggang 14) na babaguhin o pagsasamahin. Kung blangko, gagawa ang modelo mula lang sa teksto. Bawat larawan ay hanggang 30 MB at may aspect ratio na 1:16 hanggang 16:1.
+9805b4c2	Mga reference na larawan (hanggang 14, 20 MB bawat isa) para mag-edit o gumabay sa resulta. Sa pagpapalaki ng resolution, 1 lang. Nagpapadala ang app ng mga file na hanggang 20 MB.
+8cb5a236	Mga reference na larawan (hanggang 30). Hindi puwedeng isama sa una/huling frame.
+53d416e0	Mga reference na larawan (hanggang 5, 25 MB bawat isa): ang una ang larawang ie-edit at ang iba ay gumagabay sa pag-edit. Nagpapadala ang app ng mga file na hanggang 20 MB.
+e55d99ff	Mga reference na larawan (hanggang 50) para sa mga karakter, bagay o istilo, na tinutukoy sa prompt bilang Image 1, Image 2, atbp.
+adca29ad	Mga reference na larawan (hanggang 8, 20 MB bawat isa) para sa mga karakter, bagay o istilo, na tinutukoy sa prompt bilang image 1, image 2. Nagpapadala ang app ng mga file na hanggang 20 MB.
+97c4fb96	Mga reference na larawan (hanggang 8, hanggang 30 MB bawat isa) na ginagamit ng modelo kasama ng teksto. Kung blangko, ang larawan ay gagawin mula lang sa teksto.
+77af6645	Mga reference na larawan (hanggang 9). Hindi puwedeng isama sa una/huling frame.
+462164d5	Mga reference na larawan (mula 1 hanggang 7; PNG, JPEG o WEBP; minimum na 128 x 128 px; aspect ratio na 1:4 hanggang 4:1; hanggang 10 MB bawat isa sa app na ito).
+8ddd32dd	Mga reference na larawan (mga karakter, bagay, tagpuan o istilo) na dapat sundin ng modelo sa video.
+7d7e724b	Mga reference na larawan (mga karakter, bagay, tagpuan o istilo) na dapat sundin ng modelo sa video. Huwag isama sa una/huling frame.
+a7c33dfd	Mga reference na larawan (mga karakter, bagay, tagpuan o istilo) na dapat sundin ng modelo: mula 1 hanggang 3 (PNG, JPEG o WEBP; minimum na 128 x 128 px; aspect ratio na 1:4 hanggang 4:1; hanggang 10 MB bawat isa sa app na ito).
+61af160b	Mga reference na larawan (mga karakter, bagay, tagpuan o istilo) na dapat sundin ng modelo: mula 1 hanggang 7 (PNG, JPEG o WEBP; minimum na 128 x 128 px; aspect ratio na 1:4 hanggang 4:1; hanggang 10 MB bawat isa sa app na ito).
+04b143c4	Mga reference na larawan (mga karakter, bagay, tagpuan o istilo) na dapat sundin ng video. Sa mode na "referências" lang; hanggang 9, hanggang 5 MB bawat isa.
+1724083f	Hindi puwedeng isama ang mga reference na larawan sa unang frame.
+1f4d5ee4	Hindi puwedeng isama ang mga reference na larawan sa huling frame.
+394701ef	Mga opsyonal na reference na larawan (hanggang 10) na may paksa, bagay o istilong isasama sa pag-edit.
+fe77ae3b	Mga opsyonal na reference na larawan (hanggang 10) para gabayan ang pag-edit.
+19b5ca6d	Mga opsyonal na reference na larawan (hanggang 4; hanggang 3 kung may mask) na gumagabay sa pag-edit.
+37fc94c5	Mga opsyonal na reference na larawan para gabayan ang pag-edit (pagkakakilanlan ng karakter, istilo...).
+d047a500	Mga reference na larawan o ang larawang ie-edit (hanggang 14: hanggang 10 ng mga bagay at 4 ng mga karakter). Kung blangko, ang larawan ay gagawin mula lang sa teksto.
+29229ada	Mga larawan ng mga frame na na-edit na (1 hanggang 10, 15 MB bawat isa), na may parehong aspect ratio ng video (tolerance na 1%). Ipinapalaganap ng modelo ang pagbabago sa natitirang bahagi ng video. Nagpapadala ang app ng mga file na hanggang 20 MB.
+143a7491	Mga pagitang larawan na dapat daanan ng video, sa pagitan ng una at huling frame.
+739d95a6	Mga larawang i-a-animate (hanggang 7, JPEG/PNG/WebP, hanggang 10 MB). Sa resolution na 1080p, 1 larawan lang ang tinatanggap; hindi umiiral ang mode na 'spicy' sa mga ipinadalang larawan.
+0b56f93d	Mga larawang nagpapanatiling pare-pareho ng mga karakter, produkto o tagpuan at gumagabay sa istilo at komposisyon. Kung walang reference, nagiging text-to-video ang kahilingan.
+45db1c2f	Isinasama ang watermark ng provider sa resulta.
+a42a3613	Maglagay ng kahit isang audio, isang voice id o isang reference na larawan.
+cf5730e3	Maglagay ng prompt o kahit isang larawan.
+52510cbd	Maglagay ng teksto o isang input na larawan.
+97151926	Tagubilin sa pag-uugali ng text model: ang papel nito, ang tono at ang mga tuntuning susundin. Para sa buong sagot.
+c8144495	Tagubilin sa pag-edit: ilarawan kung ano ang babaguhin sa mga ipinadalang larawan at kung ano ang pananatilihin.
+56f932ca	Opsyonal na system instruction na tumutukoy sa istilo o 'persona' ng resulta, halimbawa 'fotografia realista, cores frias'.
+efc65c5d	Pangkalahatang tagubilin sa istilo na ilalapat sa buong pagbuo, bago ang prompt.
+3d618a8d	Lakas ng pagsunod ng musika sa teksto (0 hanggang 200).
+4dd762d1	Lapad ng resulta, sa pixel. Sa pagitan ng 512 at 2048, lalabas ito ayon sa ipinadala; ang ibang laki ay dapat nasa talaan ng mga dimensyon. Dapat ipadala kasama ng taas at hindi puwedeng gamitin kasama ng "resolution".
+af46165e	Lapad ng resulta, sa pixel. Mga gilid na 177 hanggang 11,600 px, aspect ratio na 1:8 hanggang 8:1. Dapat ipadala kasama ng taas at hindi puwedeng gamitin kasama ng "resolution".
+3819b8c5	Lapad ng resulta, sa pixel. Mga multiple ng 32; aspect ratio na 1:6 hanggang 6:1. Dapat ipadala kasama ng taas at hindi puwedeng gamitin kasama ng "resolution".
+3ca8a308	Lapad ng resulta, sa pixel. Sundin ang mga limitasyong ipinapakita sa ibaba ng field.
+c74d0800	Lapad ng resulta, sa pixel. Gumamit ng isa sa mga tinatanggap na pares (halimbawa 1280x704 sa 720p, 1920x1088 sa 1080p). Dapat ipadala kasama ng taas at hindi puwedeng gamitin kasama ng "resolution".
+3eb5b1b0	Lapad ng resulta, sa pixel. Gumamit ng isa sa mga tinatanggap na pares, halimbawa 1920x1080, 1080x1920, 1440x1440, 1280x720. Dapat ipadala kasama ng taas at hindi puwedeng gamitin kasama ng "resolution".
+c00cdf55	Dapat magkasamang ipadala ang lapad at taas (mga tinatanggap na pares: 832x480, 480x832, 624x624, 1280x720, 720x1280, 960x960, 1920x1080, 1080x1920, 1440x1440, at iba pa).
+f0977f29	Dapat magkasamang ipadala ang lapad at taas.
+388e583a	Pinakamataas na lapad ng resulta, sa pixel. Gumagana itong limitasyon: pinananatili ang aspect ratio ng video, kaya puwedeng mas makitid ang output.
+b813b707	Pagbasa ng mga numero at daglat: 'auto' ang magpapasya; 'on' ay laging binabaybay nang buo; 'off' ay binabasa ayon sa pagkakasulat.
+53152c9a	Binubuksan ang safety filter ng provider. Puwede nitong harangin ang mga resultang itinuturing na hindi angkop.
+378dadce	Kapag naka-on, gagawin ang video sa maraming shot (bawat isa ay may sariling teksto at haba); kapag naka-off, iisang prompt ang gagamitin.
+e798a09c	Nililinis ang ingay sa background ng input na audio bago palitan ang boses.
+b8c2764a	JSON na listahan ng mga sound effect at kung kailan tumutugtog ang bawat isa, halimbawa [{"from":0,"to":3,"prompt":"Pássaros ao amanhecer"},{"from":2.5,"to":6,"prompt":"Um trem passando ao longe"}]. Ang 'from' at 'to' ay mga segundo sa loob ng haba; puwedeng magsapawan ang mga effect; bawat paglalarawan ay hanggang 1500 character.
+4aa600cd	Minamarkahan sa transcript ang mga tunog na hindi pananalita, tulad ng tawanan at palakpakan.
+c0680466	Pinapalinaw ang pananalita bago isalin, at binabawasan ang ingay sa background.
+ffc1521b	Pinapalinaw ang pananalita ng audio bago i-sync, at binabawasan ang ingay sa background.
+df89b2ea	Mode ng pagbuo: ang quality ang nagbibigay ng pinakamahusay na resulta; ang fast ay mas mura at mabilis, mabuti para sa mga draft.
+f243b818	Draft mode: mas mabilis at mas murang bumuo, mas mababa ang kalidad. Mabuti para subukan ang prompt.
+eae5cd04	Draft mode: gumagawa ng murang preview, sa 480p lang, para aprubahan bago buuin ang pinal na bersyon.
+4e44c9e8	Processing engine ng Magnific. Hinahayaan ng "automatic" ang provider na pumili; binabago ng iba ang istilo ng pagpapaganda.
+40d3c333	Galaw ng camera sa video (halimbawa, nakatigil, paglapit, pag-ikot).
+dcf20248	Multiplier ng laki (mula 1 hanggang 10), ginagamit sa mode na 'factor'. Hal.: dinodoble ng 2 ang lapad at taas.
+f9ebafef	PNG mask na kasinglaki ng batayang larawan: tinutukoy ang rehiyong babaguhin.
+6247cc68	PNG mask na kasinglaki ng unang larawan: puti ang bahaging puwedeng i-edit at itim ang pinananatili. Kailangan ng input na larawan at aspect ratio na 'auto'.
+47aa8678	Opsyonal na PNG mask ng unang larawan: puti ang ie-edit at itim ang pinananatili. Huwag gamitin kasama ng larawan ng mga marka.
+ced9c9b9	PNG mask para sa lokal na pag-edit: puti ang bahaging ie-edit at itim ang pinapanatili; kaparehong dimensyon ng unang reference. Hindi puwede sa 4K/8K.
+ee94ab38	Mask sa pag-edit: puti ang bahaging babaguhin at itim ang pinapanatili. Para sa unang reference na larawan at dapat may parehong aspect ratio (tolerance na 3%).
+66fe08b4	Opsyonal na mask na may parehong dimensyon ng larawan: puti ang bahaging ie-edit at itim ang pinapanatili.
+1544dc6e	Opsyonal na mask ng unang larawan: ang mga puting bahagi ay ginagawang muli at ang mga itim ay pinananatili. Dapat may parehong aspect ratio ng unang larawan at hindi puwedeng gamitin kasama ng aspect ratio.
+56ae99af	Opsyonal na mask: minamarkahan ng puti ang mga rehiyong ie-edit at ng itim ang mga mananatiling ganoon.
+84bd0603	Paraan ng pagbuo: mas mabilis ang 'euler'; ang 'heun' ay puwedeng magbigay ng mas mataas na kalidad at mas matagal.
+26b9f460	Talas ng resulta: ang mababang halaga ay nagbibigay ng mas malambot at natural na itsura; 5 ang pinakamataas.
+b7b4469d	Pangalan ng boses (default na 'Rachel'). Mga halimbawa: Aria, Roger, Sarah, Laura, Charlie, George, Callum, River, Liam, Charlotte, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily, Bill.
+f3aefa2f	Antas ng detalye ng mga oras sa transcript: wala, bawat salita o bawat character.
+4ca2bf84	Antas ng malikhaing detalye. Ang mataas na halaga ay nagdaragdag ng mas maraming texture.
+45dd7a5b	Antas ng kalidad ng resulta. Kadalasang mas mahal at mas matagal ang mas mataas na kalidad.
+c8ac43e6	Antas ng resolution na sinisingil: pareho ang halaga ng 1k at 1.5k; doble ang halaga ng 2k.
+b6156d40	Antas ng resolution: pareho ang halaga ng 1k at 1.5k; ang 3k ang pinakamalaki (humigit-kumulang 8.3 megapixel) at pinakamahal.
+6498e1e7	Antas ng resolution; ang aspect ratio ay galing sa kahilingan (isulat sa prompt). Ang mas mataas na halaga ay nagbibigay ng mas maraming detalye, mas matagal at puwedeng mas mahal.
+1063ef75	Bilang ng mga hakbang sa pagbuo: ang mas maraming hakbang ay puwedeng magbigay ng mas maraming detalye, pero mas matagal.
+afb4c81a	Numerong nagtatakda ng random na pagbuo: kung pareho ang kahilingan at pareho ang numero, malamang na umulit ang resulta.
+43ec06c7	Numerong nagtatakda ng random na pagbuo: kung pareho ang teksto, pareho ang boses at pareho ang numero, malamang na umulit ang resulta.
+5f2953d5	Numerong nagpapakandado sa random na pagpili ng modelo: ang parehong halaga sa parehong kahilingan ay karaniwang nagbibigay ng parehong resulta, ngunit walang garantiyang magkapareho. Kapag walang laman, random ang resulta.
+e8f1492c	Numerong nagpapakandado sa random na pagpili ng modelo: ang parehong halaga sa parehong kahilingan ay karaniwang nagbibigay ng parehong resulta. Kapag walang laman (o -1, kung tinatanggap), random ang resulta.
+f5cfe665	Numerong nagpapakandado sa random na pagpili ng modelo: ang parehong halaga sa parehong kahilingan ay karaniwang nagbibigay ng parehong resulta. Kapag walang laman, random ang resulta.
+ee545231	Numerong nagpapakandado sa random na pagpili ng modelo: ang parehong halaga sa parehong kahilingan ay karaniwang nagbibigay ng parehong resulta. Kapag walang laman o -1, random ang resulta.
+cb8c520b	Numerong nagpapakandado sa random na pagpili ng modelo: ang parehong halaga sa parehong kahilingan ay karaniwang nagbibigay ng parehong resulta. Kapag walang laman, random ang resulta.
+5b090b79	Numerong nagpapakandado sa random na pagpili ng resulta: ang parehong kahilingan na may parehong seed ay karaniwang nagbibigay ng parehong resulta. Iwanang walang laman para magkaiba sa bawat pagkakataon.
+5a269008	Numerong nagpapakandado sa random na pagpili: ang parehong halaga ay karaniwang nagbibigay ng magkakahawig na resulta (walang garantiya ng magkaparehong output). Kapag walang laman, -1 o 0, random ang pagpili.
+c402b6aa	Isinusulat muli ng modelo ang iyong teksto bago mag-generate: ang standard ay buong pagsulat muli at mas sinusunod ang mahahabang kahilingan; ang fast ay magaan na pagsulat muli, mas mabilis mag-generate at mas kaunti ang pagsunod sa masalimuot na kahilingan.
+5a7354c8	Gaano kalaki ang maaaring magbago sa input na larawan: 0 ay pinapanatili ang orihinal, 1 ay halos hindi pinapansin ang orihinal.
+55a66a4a	Gaano sinusunod ng modelo ang prompt: ang mataas na halaga ay mahigpit na sumusunod sa teksto; ang mababang halaga ay nagbibigay ng mas malayang pagkamalikhain.
+f34c2944	Gaano karaming bagong detalye ang maaaring idagdag ng modelo. Ang mataas na halaga ay mas binabago ang larawan.
+54361b41	Gaano katapat ang resulta sa orihinal na larawan.
+130fe03b	Gaano kalaki ang maaaring magbago sa video: ang mas mababang halaga ay mas pinapanatili ang orihinal; ang 1 ang default at ang halagang hanggang 1,5 ay mas malakas na naglalapat ng pag-edit.
+8b6c5a36	Ang HINDI dapat lumabas sa video (hanggang 500 character).
+17b6ef83	Ang HINDI dapat lumabas sa video (halimbawa: teksto, watermark, malabong larawan). Opsyonal.
+64e077d3	Ang ihihiwalay mula sa recording, sa isang pangungusap (halimbawa, "ang boses ng babae" o "ang tunog ng gitara"). Ihihiwalay ng modelo ang tunog na iyon mula sa iba.
+31813137	Ang dapat iwasan ng modelo sa resulta, halimbawa: malabo, teksto sa larawan, watermark, baluktot na mga kamay.
+326dda31	Ang HINDI mo gustong makita sa video (halimbawa, "malabo, baluktot, teksto sa screen").
+2045c534	Ang tekstong sasabihin ng avatar (hanggang 5,000 character).
+a45b514e	Ang tekstong sasabihin (1 hanggang 10,000 character), sa payak na teksto. Habang mas natural ang bantas, mas natural ang pananalita.
+edb9228d	Ang video mula sa iyong computer na ia-adjust ang mga labi sa bagong pananalita (MP4 o WebM, hanggang 50 MB). Ipinapadala ang file sa HeyGen account mo pagkatapos lang ng iyong pahintulot.
+878f9437	Ang video mula sa iyong computer na isasalin at i-dub (MP4 o WebM, hanggang 50 MB). Ipinapadala ang file sa HeyGen account mo pagkatapos lang ng iyong pahintulot.
+bca50253	Ang audio na ihihiwalay (WAV o MP3, 2 hanggang 360 segundo, hanggang 90 MB). Ang resulta ay may hanggang 6 na track: ang una ang magiging resulta ng gawain at ang iba ay mananatili sa parehong folder.
+a8755a5e	Ang audio mula sa iyong computer na "sasabihin" ng tao sa video (MP3 o WAV, hanggang 50 MB).
+a0d2ab2b	Kung saan mag-e-edit: hahanapin ng modelo ang rehiyon sa "auto", ituturing ng "none" ang buong larawan. (Tumatanggap din ang API ng kahon na [x1,y1,x2,y2], hindi pa kumpirmado.)
+3985ee56	Opsyonal: ilarawan ang larawan para gabayan ang mga idinagdag na detalye.
+e6f8dee0	Opsyonal: mga voice id ng provider (speaker://ID), pinaghihiwalay ng espasyo o kuwit. Kasama ang mga ito sa bilang ng mga reference audio (pinakamarami 6 sa kabuuan). Hindi maaaring pagsamahin sa larawan.
+60c36805	Opsyonal: eksaktong laki sa pixel, sa format na lapad x taas (halimbawa 2048x2048). Kapag nilagyan, ito ang masusunod sa halip na ang antas sa itaas. May mga limitasyon bawat modelo ang kabuuang pixel at ang aspect ratio.
+3ea82e20	Opsyonal na transparent na PNG na may mga bilog, arrow o anotasyon sa ibabaw ng unang larawan, na nagpapakita kung saan at paano mag-e-edit. Huwag gamitin kasama ng mask.
+7966ad1f	Mga hakbang ng pag-generate (3 hanggang 60): ang mas maraming hakbang ay maaaring magpaganda ng kalidad at mas matagal.
+d0921a74	Mga hakbang ng pagpino ng larawan: ang mas maraming hakbang ay karaniwang mas mataas ang kalidad, ngunit mas matagal at maaaring mas mahal.
+7f4601ce	Pinapayagan ang modelong maghanap ng mga larawan sa web bilang batayan. May dagdag na US$ 0,014 kada gamit.
+2e174e0f	Pinapayagan ang modelong sumangguni sa internet para makasagot. Maaaring tumaas ang gastos.
+5f772d2e	Pinapayagan ang modelong sumangguni sa live na web para maging tapat sa mga katotohanan. May dagdag na US$ 0,014 kada gamit.
+ad924c59	Pinapayagan ang modelong sumangguni sa kasalukuyang impormasyon sa web para maging tama ang mga katotohanan at reference.
+ea7039b7	Pinapayagan ang modelong sumangguni sa internet para buuin ang video. Para lang sa text-to-video, na walang input na larawan o video.
+1e665ba3	Pinapayagan ang modelong hatiin ang video sa ilang cut (shot) sa halip na iisang tuloy-tuloy na kuha.
+ab08aee8	Unang larawan ng video (opsyonal). Hindi maaaring pagsamahin sa mga reference na larawan.
+500d4af6	Aspect ratio (lapad:taas) ng larawan.
+52c25f59	Aspect ratio (lapad:taas) ng resulta, halimbawa 16:9 para sa malapad at 9:16 para sa patayo.
+fefe62b3	Aspect ratio (lapad:taas) ng resulta, halimbawa 16:9 para sa malapad at 9:16 para sa patayo. Awtomatiko ay sumusunod sa mga reference.
+7c653c47	Aspect ratio (lapad:taas) ng resulta, halimbawa 16:9 para sa malapad at 9:16 para sa patayo. Kapag walang laman, sumusunod sa aspect ratio ng ipinadalang larawan.
+52521a0a	Aspect ratio (lapad:taas) ng resulta, halimbawa 16:9 para sa malapad at 9:16 para sa patayo. Kapag walang laman, sumusunod sa aspect ratio ng ipinadalang larawan; huwag gamitin kasama ng mask.
+28c1b4ad	Aspect ratio (lapad:taas) ng resulta, halimbawa 16:9 para sa malapad at 9:16 para sa patayo. Kapag walang laman, sumusunod sa ipinadalang video.
+407eac72	Aspect ratio (lapad:taas) ng video.
+33c8a32a	Aspect ratio (lapad:taas) ng video. Hinahayaan ng "adaptive" ang modelong pumili ayon sa kahilingan at sa mga ipinadalang larawan.
+03b35f71	Aspect ratio (lapad:taas). Hinahayaan ng "adaptive" ang modelong pumili ayon sa kahilingan o panatilihin ang aspect ratio ng larawan sa unang frame.
+1e1f12f3	Aspect ratio ng larawan (lapad:taas): ang 16:9 ay pahalang, ang 9:16 ay patayo (Reels, Shorts), ang 1:1 ay parisukat. Hinahayaan ng 'auto' ang modelong pumili ayon sa teksto.
+48301253	Aspect ratio ng larawan (parisukat, pahalang, patayo...).
+beab7714	Aspect ratio ng larawan o video (lapad:taas): ang 16:9 ay pahalang, ang 9:16 ay patayo (Reels, Shorts), ang 1:1 ay parisukat.
+e6375d6e	Aspect ratio ng resulta (lapad:taas): ang 16:9 ay pahalang, ang 9:16 ay patayo (Reels, Shorts), ang 1:1 ay parisukat. Sa 'auto' (o 'adaptive'), kapag mayroon, sinusunod ng modelo ang input na larawan.
+4595afef	Aspect ratio ng video (pahalang, patayo, parisukat). Kapag may panimulang larawan o reference, sinusunod ng "adaptive" ang larawan.
+9be56866	Aspect ratio ng video (pahalang, patayo, parisukat...).
+0502c54c	Aspect ratio ng video (lapad:taas).
+7713e337	Aspect ratio ng video (lapad:taas): 16:9 pahalang, 9:16 patayo, 1:1 parisukat.
+4520e90c	Aspect ratio ng video. Sinusunod ng 'auto' ang larawan.
+80f00e3b	Aspect ratio ng video: 16:9 pahalang o 9:16 patayo (Reels, Shorts).
+c18ca81f	Aspect ratio ng video: pahalang (16:9), patayo para sa telepono (9:16) o parisukat (1:1). Kapag may panimulang larawan, sinusunod ng aspect ratio ang larawan.
+42a04002	Aspect ratio ng video; pumipili nang mag-isa ang 'adaptive' (at sinusunod ang input na media, kung mayroon).
+9ab37a65	Ang panimula o pangwakas na frame ay hindi maaaring isama sa mga reference na file.
+cfb2730d	Ang mga panimula o pangwakas na frame ay hindi maaaring isama sa mga reference na larawan o video.
+e8fb2f5b	Mga frame bawat segundo ng output (15 hanggang 240). Kapag walang laman, pinapanatili ang sa orihinal na video; ang ibang halaga ay nag-i-interpolate ng mga frame at medyo mas mahal.
+fc399843	Mga frame bawat segundo ng video (24, 25, 48 o 50): ang 24 at 25 ay pamantayan ng sine; ang 48 at 50 ay mas makinis na galaw. Hindi nagbabago ang presyo.
+682233d8	Mga frame bawat segundo ng video. Ang 24 ay pamantayan ng sine; ang mas mataas na halaga ay mas makinis na galaw at maaaring mas mahal.
+519072a1	Kalidad ng pag-edit: ang "very_low" ang pinakamura, ang "high" ang pinakadetalyado at mas mahal nang malaki.
+153fd95e	Kalidad ng larawan: ang "very_low" ang pinakamura (hanggang 4 MP), ang "high" ang pinakadetalyado at pinakamahal.
+9e93805e	Kalidad ng rendering: ang low ay mabilis at mura, ang medium ay balanse, ang high ay mas detalyado at mas mahal nang malaki.
+ccd3c9be	Kalidad ng rendering: ang mas matataas na antas ay nagdaragdag ng detalye at mas mahal (ang max ang pinakamahal).
+a196e06d	Kalidad ng sync: ang "speed" ay mas mabilis at mas mura; ang "precision" ay mas sinusundan ang mga labi, na mas matagal at mas mahal. Makikita sa listahan ang ginagawa ng bawat opsyon.
+1fb037bd	Kalidad ng pagsasalin at pag-dub: ang "speed" ay mas mabilis at mas mura; ang "precision" ay mas tapat, na mas matagal at mas mahal. Makikita sa listahan ang ginagawa ng bawat opsyon.
+d16ecf5d	Kalidad ng MP3 sa format na codec_sampling-rate_bitrate: ang mas malalaking numero ay mas magandang tunog at mas malalaking file.
+6518ae33	Kalidad ng resulta. Ang 'low' ay mas mabilis at mas mura; ang 'high' ay mas detalyado at mas mahal.
+13acf904	Kalidad ng video. Mas mahal ang 1080p at 4K (tatlong beses ang presyo ng 4K).
+326f734f	Kalidad ng video. Ang 480P ay mas mura at ang 1080P ang pinakamalinaw at pinakamahal.
+1d463740	Kalidad ng video. Mas mahal kada segundo ang mas matataas na resolusyon.
+98611148	Kalidad: nag-ge-generate ang 'std' sa 720p, ang 'pro' sa 1080p at ang '4K' sa 2160p (mas mabagal at mas mahal).
+96212765	Ilang larawan ang ima-generate nang sabay (1 hanggang 10). Sinisingil ang bawat isa.
+1d61660c	Ilang larawan ang ima-generate nang sabay (1 hanggang 4).
+a45a6338	Ilang larawan ang ima-generate nang sabay (1 hanggang 4). Sinisingil ang bawat larawan.
+3fb1257c	Ilang larawan ang ima-generate nang sabay. Sinisingil ang bawat larawan.
+dde6e1b4	Ilang tao ang nagsasalita sa audio. Nakakatulong sa paghihiwalay ng mga boses; kapag walang laman, ang modelo na ang tatantya.
+59518c8b	Ilang pagsubok ang gagawin ng modelo bago piliin ang pinakamahusay na paghihiwalay (1 hanggang 8): ang mas mataas na halaga ay nagpapaganda ng resulta at mas matagal.
+e85fdb14	Ilang beses palalakihin ang larawan. Mas mahal ang mas malalaking pagpapalaki.
+34d90c0e	Ilang beses palalakihin ang resolusyon: ang 1 ay nagpapaganda lang ng kalidad, ang 2 ay doble at ang 4 ay apat na beses (mas mahal at mas mabagal).
+33067a6a	Ilang beses palalakihin ang lapad at taas: ang 1 ay nagpapaganda ng kalidad nang hindi dinadagdagan ang laki, ang 2 ay doble at ang 4 ay apat na beses (mas mahal at mas mabagal).
+448b7ad4	Dami ng data bawat segundo ng video: ang mataas ay mas magandang kalidad ng larawan at mas malaking file. Makikita sa listahan ang ginagawa ng bawat opsyon.
+e039684c	Dami ng ingay na ginamit sa pag-generate (0 hanggang 1): ang mas mababang halaga ay mas tapat ang larawan; ang mas mataas ay mas maraming imbentong detalye.
+4374fae9	Dami ng pinong texture bawat lugar. Ang mataas na halaga ay gumagawa ng mas maraming pattern.
+9e28d45a	Gaano kalaki ang pagsulat muli ng HeyGen sa iyong teksto para pagandahin ang resulta. Makikita sa listahan ang ginagawa ng bawat opsyon.
+422da698	Gaano karaming galaw ang ibibigay ng modelo sa mga elemento ng eksena; hinahayaan ng 'auto' ang modelong magpasya.
+059ba8c6	Gaano "nag-iisip" ang modelo bago mag-generate: ang mas maraming pangangatwiran ay nagpapabuti sa masalimuot na prompt, ngunit mas matagal at maaaring mas mahal.
+77134017	Gaano "nag-iisip" ang modelo bago mag-generate: ang mas maraming pangangatwiran ay karaniwang mas sumusunod sa masalimuot na kahilingan, ngunit mas matagal at mas mahal. Makikita sa listahan ang ginagawa ng bawat opsyon.
+fdeffecb	Gaano 'nag-iisip' ang modelo bago gumuhit. Ang mas matataas na antas ay nagpapabuti sa masalimuot na komposisyon, ngunit mas matagal at mas mahal.
+373a4ea6	Gaano sinusunod ng modelo ang teksto: ang mataas na halaga ay mahigpit na sumusunod sa prompt; ang mababa ay mas malaya.
+44edc3be	Gaano nagpaplano ang modelo bago gumuhit: ang mas mataas ay nagpapabuti sa layout ng mga detalyadong kahilingan at medyo mas matagal, nang hindi binabago ang presyo.
+8b8ac4a2	Gaano nangangatwiran ang modelo bago sumagot. Ang mas malaking pagsisikap ay karaniwang nagpapabuti sa mahihirap na sagot, ngunit mas mahal at mas matagal.
+4770f609	Gaano kaliteral na sinusunod ng modelo ang teksto (0 hanggang 1). Ang mataas na halaga ay mas tapat at mas kaunti ang pagkakaiba-iba ng resulta.
+d0d1ff2e	Gaano kaliteral na sinusunod ng modelo ang teksto: ang mataas na halaga ay mas sumusunod sa kahilingan, na mas kaunti ang pagkakaiba; ang mababa ay mas malaya at mas iba-iba.
+ebe046ae	Gaano sinusunod ng modelo ang teksto: ang mataas na halaga ay mas sumusunod sa kahilingan, na mas kaunti ang pagkamalikhain; ang mababa ay mas malaya.
+8983eb56	Gaano sinusunod ng resulta ang teksto (0 hanggang 1): ang mataas na halaga ay mas kaunti ang pagkakaiba; ang mababa ay mas malaya.
+0f5f4af2	Awtomatikong isinusulat muli ang mga prompt na tatanggihan ng patakaran sa nilalaman.
+8152c3de	Awtomatikong pagsulat muli ng prompt: ang "on" ay laging pinapaganda ang teksto, ang "auto" ay nagpapasya ayon sa nilalaman, ang "off" ay ginagamit ang teksto nang eksakto sa pagkakasulat. Hindi umaandar kasama ng reference na larawan.
+d34f53f4	Pagsulat muli ng iyong teksto ng provider: hindi nagbabago ang 'disabled'; mabilis ang 'balanced' (mga 1 s); ang 'quality' ay inaabot ng hanggang 30 s at mas pinayayaman.
+c7a8c0c0	Pinipino ang mga kulay sa gilid ng bagay para maiwasan ang halo mula sa dating background.
+15a301fb	Rehiyon ng Alibaba Cloud kung saan tatakbo ang modelo. Pinaghihiwalay ng Alibaba ang mga resource ayon sa rehiyon: ang API key, ang Workspace at ang address ay dapat galing sa PAREHONG rehiyon. Maaari lang pumili ng rehiyong na-configure mo na sa Mga Provider › Alibaba Cloud Model Studio › Mga Rehiyon. Ipinapaliwanag ng button na "?" ng bawat rehiyon doon ang code nito at ang ginagamit na address.
+45738f02	Target na resolusyon ng pagpapalaki: habang mas mataas, mas maraming detalye at mas mataas ang gastos.
+c85d52cf	Target na resolusyon ng pagpapalaki: habang mas mataas, mas maraming pixel sa output.
+1ca8c566	Target na resolusyon: ang 4k ang pinakamalaki at apat na beses ang presyo ng 1080p; ang 2k ay doble ang presyo.
+8206d6da	Resolusyon ng larawan. Mas mahal ang mas matataas na resolusyon.
+9c83f336	Resolusyon ng larawan: ang mas mataas na halaga ay mas malinaw at mas mahal.
+be355769	Target na resolusyon sa 'target' mode (ang 2160p ay katumbas ng 4K).
+ef3818ac	Resolusyon ng video. Ang 1080p at 2k ay mga 3 beses na mas mahal kaysa 768p at, sa teksto at mga reference, kailangan ng aspect ratio na 16:9 o 9:16.
+5ea11913	Resolusyon ng video. Ang 1080p ay maaaring mas mahal.
+c4f5d752	Resolusyon ng video: ang 1080P ay mas malinaw, mas matagal at mas mahal.
+96f3ecbd	Resolusyon ng video: ang 768p ang native; ang 480p ay mas mabilis at mas mura; ang 540p ay nasa gitna; ang 1080p ang pinakamagandang kalidad at doble ang presyo ng 768p.
+806ce17b	Resolusyon ng video: ang 768p ang native na laki; ang 480p ay mas mabilis at mas mura; ang 540p ay nasa gitna; ang 1080p ang pinakamagandang kalidad, pinakamabagal at pinakamahal.
+f6b23ee0	Resolusyon ng video: ang mas mataas na halaga ay mas malinaw at mas mahal.
+99167a48	Resolusyon ng video: ang mas mataas na halaga ay mas malinaw, mas matagal at mas mahal nang malaki.
+50397f7c	Resolusyon ng video: ang mas mataas na halaga ay mas malinaw, mas matagal at mas mahal nang malaki. Native ang 4k (3840x2160).
+d759eac1	Resolusyon ng video: ang mas mataas na halaga ay mas malinaw, mas matagal at mas mahal.
+39f84ce4	Panloob na resolusyon ng cutout: ang mas mataas ay mas tumpak na mga gilid at mas matagal (ang 2304x2304 ay sa 'General Use (Dynamic)' lang).
+dde61d67	Higpit ng safety filter ng provider: ang mas mababang halaga ay mas maraming nilalamang hinaharang; ang mas mataas ay mas maraming pinapalusot.
+386d4330	Higpit ng safety filter: mas maraming nahaharang na nilalaman ang 1 at mas maraming pinapayagan ang 6.
+e4540846	Kapag naka-on, lalagyan ang larawan ng marka na "AI generated" sa kanang ibabang sulok.
+1f053572	Kapag naka-on, ang isinaling audio lang ang ibibigay, nang hindi ginagawang muli ang larawan ng video.
+f7a1303d	Kapag naka-on, tinitiyak na instrumental lang ang musika; kapag naka-off, ang teksto ang magpapasya kung may vocals.
+b4ccd893	Kapag naka-on, gagawa ng bagong audio para sa na-edit na video; kapag naka-off, pananatilihin ang audio track ng orihinal na video.
+e298620d	Kapag naka-on, gagawa ng bagong audio para sa na-edit na video; kapag naka-off, pananatilihin ang audio ng orihinal na video.
+659e1ca5	Kapag naka-on, gagawa ng audio para sa bagong bahagi; pananatilihin ang orihinal na audio.
+063c658b	Kapag naka-on, pananatilihin ang tunog ng reference video sa halip na gumawa ng bagong audio. Kailangan ng kahit isang reference video.
+077e71d4	Kapag naka-on, pananatilihin ang tunog ng orihinal na video sa halip na gumawa ng bagong naka-sync na audio.
+82858806	Kapag naka-on, mas gagaling ang pagbasa ng mga numero sa mga tekstong Ingles.
+4da188bd	Kapag naka-on, ginagawa ang epekto para umulit nang walang maririnig na putol sa dulo, kapaki-pakinabang sa mga ambience at tuloy-tuloy na background.
+405c74d8	Kapag naka-on, magsasaliksik ang modelo sa web para gumamit ng napapanahong impormasyon sa paggawa (may dagdag na singil).
+005bffa3	Kapag naka-on, maghahanap ang modelo ng mga larawan sa web bilang visual na sanggunian (may dagdag na singil).
+3044298b	Kapag naka-on, gagawa ang modelo ng tunog na naka-sync sa video (pagsasalita, paligid, musika); kapag naka-off, walang tunog ang video.
+ff9a7525	Kapag naka-on, gagawa ang modelo ng tunog na naka-sync sa video; kapag naka-off, walang tunog ang video.
+29e79d01	Kapag naka-on, gagawa ang modelo ng naka-sync na tunog; kapag naka-off, walang tunog ang video at kalahati ang singil.
+e1cd4711	Kapag naka-on, susubukan ng modelong hulaan kung saan lumilitaw ang hiniling na tunog, na nakakatulong sa mahahabang recording na may katahimikan.
+d15a5478	Kapag naka-on, isusulat muli at pagyayamanin ng serbisyo ang iyong teksto bago gumawa, na nakakatulong sa maiikling kahilingan.
+10c9e3cc	Kapag naka-on, isusulat muli at pagyayamanin ng serbisyo ang iyong teksto bago gumawa, na nakakatulong sa maiikling kahilingan; kapag naka-off, gagamitin ang teksto nang eksakto sa pagkakasulat mo.
+d758d073	Kapag naka-on, isusulat muli at pagyayamanin ng serbisyo ang iyong teksto bago gumawa; medyo mas matagal.
+26d40074	Kapag naka-on, lalagyan ang video ng marka na "AI Generated" sa kanang ibabang sulok.
+4057fa7e	Kapag naka-on, lalagyan ang video ng marka na "AI generated" sa kanang ibabang sulok.
+48cdb1ac	Kapag naka-on, may tunog ang video (pagsasalita at mga epekto); kapag naka-off, walang tunog.
+c06175ec	Kapag naka-on, lalagyan ang audio ng sound identifier para sa nilalamang gawa ng AI.
+bccacdd8	Kapag naka-on, aalisin ang music track sa resulta at pagsasalita na lang ang matitira.
+57bc90d7	Kapag naka-on, susubukang panatilihing hindi gumagalaw ang camera (walang garantiya).
+c421b12b	Kapag naka-on, gagamitin ang off-peak mode: mas kaunting credits ang kailangan, pero maaaring umabot ng 48 oras ang paggawa at gumagana lang kapag NAKA-OFF ang audio.
+a21e45a7	Kung walang input na larawan, ilagay ang width at height (mga tinatanggap na pares: 1280x720, 720x1280, 940x940, 1460x624, 1920x1080, 1080x1920, 1440x1440, 2200x940, 3840x2160, 2160x3840, 2880x2880, 4396x1884).
+3660bb29	Hinahati ang transcript ayon sa tao, at tinutukoy kung sino ang nagsasalita sa bawat bahagi.
+f697effd	Para lang sa pagkalkula ng gastos (hindi ipinapadala): ilang segundo ng audio ang inaasahan mong matatanggap. Sinisingil ng provider ang aktwal na haba ng resulta.
+94478c06	Laki ng nagawang larawan. Karaniwang mas mahal ang mas malalaking laki.
+38de088e	Laki ng larawan. Sa paggawa, pumili ng 1K hanggang 8K; sa pagpapalaki ng resolution (settings.task = upscale) ay kailangan ito at 2K, 4K o 8K lang ang tinatanggap. Mas mahal ang mas malaki.
+702245ed	Laki ng larawan: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP; pumipili ang "auto" batay sa prompt. Mas mahal ang mas mataas na resolution. Kapag may reference na larawan, ang una ang tumutukoy sa aspect ratio.
+8904a84c	Laki ng larawan: 1K, 1.5K, 2K o 3K (humigit-kumulang 8 megapixel ang 3K). Mas malinaw ang larawan sa mas malalaking laki at mas mahal ito.
+83bb6216	Laki ng larawan: 1K, 1.5K, 2K o 3K. Sa 3K, kailangang pumili ng nakapirming aspect ratio (hindi 'auto').
+0f07d0dc	Laki ng larawan: parisukat, patayo (portrait) o pahalang (landscape). Sinusunod ng 'auto' ang mga input na larawan o ang modelo ang pipili.
+a8d80cce	Laki ng resulta.
+30b85868	Laki ng video sa pixel (lapad*taas). Ang mga halaga hanggang 1280*720 at katumbas nito ay nasa antas na 720P; ang mas malalaki ay nasa antas na 1080P at mas mahal.
+b1953283	Laki at linaw ng larawan. Mas mahal at mas matagal ang mas mataas na resolution.
+43b81c62	Laki at linaw. Doble ang singil ng 4K.
+bbd0344f	Laki at kalidad ng resulta. Mas malinaw ang larawan sa mas mataas na resolution at karaniwang mas mahal ito.
+d10f7545	Laki at kalidad ng resulta. Mas malinaw ang larawan o video sa mas mataas na resolution at karaniwang mas mahal ito.
+5aa5641e	Laki at kalidad ng video. Mas malinaw at mas mahal ang mas mataas na resolution. Kapag may input media, sinusunod ang aspect ratio nito. Hindi magagamit kasama ng lapad/taas.
+f9a9347f	Laki at kalidad ng video. Mas malinaw at mas mahal ang mas mataas na resolution. Hindi magagamit kasama ng lapad/taas.
+79c8d337	Pinal na laki ng larawan: mas detalyado ang mas matataas na antas, mas matagal at mas mahal.
+39cfaaca	Pinal na laki ng larawan: mas detalyado ang mas matataas na antas, mas matagal at mas mahal. Ang 8k ang pinakamataas.
+5d0a7bd8	Pinakamataas na haba ng sagot, sa tokens (ang bawat token ay humigit-kumulang tatlong-kapat ng isang salita). Mas mahal ang mas mahahabang sagot.
+6f66b2e8	Sampling rate ng audio: mas tapat ang tunog at mas malaki ang file sa mas mataas na halaga.
+290adaa5	Sampling rate sa Hz. Kapag walang laman, 44100 ang gagamitin (48000 sa OGG Opus, na 48000 lang ang tinatanggap).
+63b76df4	Tekstong sasabihin at mga tagubilin sa pagganap: sino ang nagsasalita, wika, damdamin, bilis, musika at mga epekto.
+d209ff97	Tekstong sasabihin (hanggang 10,000 character). Tumatanggap ng mga tag ng damdamin tulad ng [laughs], [whispers], [sighs], [excitedly], na binibilang din sa limitasyon.
+b2c5ed2f	Tekstong sasabihin (hanggang 10,000 character). Gamitin ang <#x#> sa pagitan ng mga salita para maglagay ng paghinto na 0.01 hanggang 99.99 segundo.
+60781fb3	Tekstong sasabihin (hanggang 15,000 character). Tumatanggap ng [laugh], [pause], [sigh] at mga bahaging tulad ng <whisper>bulong</whisper> o <slow>mabagal</slow>.
+8eb46026	Pantulong na teksto na may mga pangngalang pantangi, akronim o paksa, para tama ang baybay ng modelo. Dapat nasa wika ng audio. Kapag walang laman, walang ipapadala.
+ef60fb90	Tekstong babasahin ng modelo o gagawing boses.
+febe946f	Tekstong sasabihin, hanggang 10,000 character. Tumatanggap ng mga tag ng ekspresyon tulad ng [whispering] (bumubulong) at [laughing] (tumatawa).
+77bf0e68	Tekstong sasabihin. Tumatanggap ng mga tag ng damdamin sa loob ng square bracket, tulad ng [laughs].
+c0eaa25d	Uri ng larawan, para umangkop dito ang pagpapahusay (mga portrait, ilustrasyon, tanawin, 3D render...).
+ae0f2a0a	Uri ng gabay ng teksto (advanced). Angkop sa karamihan ng kaso ang default na 'apg'.
+66ccec36	Uri ng gawain: binabago ng "edit" ang pinagmulang video, ipinagpapatuloy ng "extend" ang video lampas sa dulo at gumagawa ang "reference" ng bagong clip mula sa mga reference media. Kapag walang laman, ang prompt ang magpapasya.
+c60c4384	Tono ng boses sa semitone, mula -12 (mas mababa) hanggang 12 (mas mataas). Pinananatili ng 0 ang tono.
+64ff6b2b	Tono ng boses sa semitone: 0 ang normal, mas mababa ang negatibo at mas mataas ang positibo (-12 hanggang 12).
+a7c9c130	Tono sa semitone (-12 hanggang 12); 0 ang normal, mas mababa ang negatibo.
+41e7cb8a	Isang larawan ng eksena (hanggang 10 MB, 300 hanggang 6000 px bawat gilid) para maiangkop ng modelo ang audio sa paligid. Huwag pagsamahin sa mga reference na audio.
+e2bb083e	Gamitin ang resolution (kapag may input na larawan lang) o width/height, hindi ang dalawa.
+178a79ab	Gamitin ang resolution o width/height, hindi ang dalawa.
+c7c7068e	Variant ng pagkaltas: ang 'Portrait' ay mainam sa mga tao, ang 'Matting' sa manipis na gilid tulad ng buhok, ang 'Heavy' ay mas tumpak at ang 'Light 2K' ay kayang humawak ng malalaking larawan.
+7908801d	Bilis ng pagsasalita (0.5 hanggang 2); 1 ang normal.
+1f703284	Bilis ng pagsasalita (0.5 hanggang 2); 1 ang normal.
+7352acd6	Bilis ng pagsasalita: 1 ang normal, mas mabagal kapag mas mababa at mas mabilis kapag mas mataas (0.5 hanggang 2).
+423b4bde	Bilis ng pagsasalita: 1 ang normal; mas mabagal ang mas maliliit na halaga at mas mabilis ang mas malalaki (0.75 hanggang 1.25).
+c7c77642	Bilis ng pagsasalita: mula -50 (humigit-kumulang kalahati) hanggang 100 (humigit-kumulang doble). Pinananatili ng 0 ang bilis.
+3d7a5ded	Bilis ng paggawa: mas mabilis ang 'high', pero maaaring bahagyang bumaba ang kalidad.
+7fc06cf5	Bersyon ng modelo ng musika. Mas mabilis ang "clip" at gumagawa ng maiikling bahagi; mas tapat sa hiling ang "pro". Nasa listahan kung ano ang ginagawa ng bawat opsyon.
+bda268e3	Bersyon ng modelo ng boses ng HeyGen. Nasa listahan kung ano ang ginagawa ng bawat opsyon.
+f2a998ce	Lakas ng tunog (0.5 hanggang 2); 1 ang normal.
+f8dd929b	Lakas ng tunog ng pagsasalita (0.5 hanggang 2); 1 ang normal.
+4a8398c9	Lakas ng tunog ng pagsasalita: 1 ang normal; mas malakas ang boses sa mas mataas na halaga (0.1 hanggang 10).
+f3977377	Lakas ng tunog: mula -50 (humigit-kumulang kalahati) hanggang 100 (humigit-kumulang doble). Pinananatili ng 0 ang lakas ng tunog.
+13e18862	Boses ng tagapagsalaysay. Bawat pangalan ay ibang boses mula sa xAI.
+b7a17508	Boses na babasa ng teksto. Ito ang 20 boses na inaalok ng provider (Adam, Alice, Brian, Sarah, at iba pa); ang ipinapadalang halaga ay ang ID ng boses.
+1f98a304	Boses na gagamitin sa pagsasalita: pangalan ng handang boses (default na Alicia) o ang identifier ng anumang boses ng ElevenLabs.
+423ee375	Boses na gagamitin: identifier ng sinanay na boses o isa sa 17 boses ng sistema (halimbawa Wise_Woman, Friendly_Person, Calm_Woman, Deep_Voice_Man).
+0b74bb94	Mga reference na boses (MP3 o WAV, 2 hanggang 30 s bawat isa, hanggang 15 MB bawat isa, 180 s sa kabuuan, hanggang 6). Banggitin ang mga ito ayon sa pagkakasunod ng pagpapadala. Huwag pagsamahin sa reference na larawan.
+a3f4e377	Video na palalakihin (MP4 o MOV, hanggang 50 MB).
+63a43a60	Video na palalakihin.
+3cd5c749	Video na ie-edit (hanggang 200 MB, hanggang 241 frame, pirming 20 hanggang 30 fps, pinakamahabang gilid hanggang 1920 px). Pinananatili ng output ang laki, frame rate, haba at audio. Nagpapadala ang app ng mga file na hanggang 50 MB.
+baf82bd4	Video na ie-edit (3 hanggang 30 s; pinuputol ang lampas 30 s).
+81267384	Video na ie-edit. Pinuputol sa 15 s ang mga video na lampas 15 s.
+b05359c5	Video na ie-edit. Pinuputol sa 30 s ang mga video na lampas 30 s; pinahahaba hanggang 4 s ang mga mas maikli sa 4 s.
+7a098316	Video na patatagalin. Ginagamit ng karugtong ang huling 30 segundo bilang konteksto at nagpapatuloy mula sa dulo.
+686dc328	Video na patatagalin: nagsisimula ang bagong bahagi sa huling frame at idinudugtong sa orihinal.
+461be34a	Video na pagagandahin (hanggang 9000 frame).
+d9b77f5a	Video na may magaspang na komposisyon: ang elementong nailagay na nang halos tama (hanggang 200 MB, hanggang 20 s, pirming 20 hanggang 60 fps). Isinasama ito ng modelo sa eksena at pinananatili ng output ang laki, frame rate at audio. Nagpapadala ang app ng mga file na hanggang 50 MB.
+c89c4a01	Video na aalisan o papalitan ng background.
+ac277ab2	Pinagmulang video (2 hanggang 45 s, hanggang 100 MB) para i-edit o patagalin. Hindi maaaring pagsamahin sa mga reference video, lapad/taas o mga larawan ng frame. Nagpapadala ang app ng mga file na hanggang 50 MB.
+888ddc5d	Pinagmulang video. Pinuputol sa huling 120 s bago ang extension ang mga input na lampas 120 s.
+0f2b4389	Reference video (MP4, MOV o WebM, hanggang 100 MB at 10 min) na ginagamit ng modelo bilang konteksto ng larawan.
+072e2373	Video ng taong nagsasalita na kita ang mukha (hanggang 100 MB, mula 0.9 s hanggang 7200 s). Nagpapadala ang app ng mga file na hanggang 50 MB.
+6229697f	Opsyonal na video na ilalagay sa likod ng paksa (uulit kung mas maikli). Mas may prayoridad ito kaysa sa background na larawan. Gumagana lang sa format na mp4.
+8568dbb8	Mga reference video (hanggang 10, bawat isa ay 2 hanggang 45 s, hanggang 100 MB) para sa galaw o hitsura. Nagpapadala ang app ng mga file na hanggang 50 MB.
+43873a1e	Mga reference video (hanggang 5, hanggang 30 s sa kabuuan) na gumagabay sa galaw, camera at ritmo.
+4a5ddaa9	Mga reference video (hanggang 5; MP4 o MOV na 1 hanggang 15 s, hanggang 100 MB bawat isa; hanggang 15 s sa kabuuan).
+64ad5f8a	Mga reference video (hanggang 8, mp4 o mov, 50 MB at 20 s bawat isa). Ang isang video at isang prompt na naglalarawan ng pagbabago ay nagbibigay-daan sa pag-edit ng clip. Nagpapadala ang app ng mga file na hanggang 50 MB.
+3377bacb	Mga reference video para kopyahin ang galaw, camera o istilo. Sa mode na "mga reference" lang; hanggang 3, hanggang 16 MB bawat isa (hanggang 15 s sa kabuuan kasama ang mga audio).
+1c13bf93	Mga reference video para sa galaw, camera o karakter na susundan. Hanggang 30 segundo sa kabuuan; nagpapataas ng gastos ang reference video.
+7b9d9750	Mga reference video na kokopyahin ng modelo ang galaw, camera o istilo. Sinisingil din ang haba ng mga reference video.
+c6d1dbf7	Mga reference video na kokopyahin ng modelo ang galaw, camera o istilo.
+b84eb1ca	Sariling audio (pagsasalita o musika) na susundan ng video. Mga tinatanggap na uri at laki: hindi pa kumpirmado.
+e1ddc24e	Audio na pumapalit sa tunog ng video at gumagabay sa labi (hanggang 64 MB, mula 0.9 s hanggang 14400 s). Ginagamit bilang inputs.audio sa API. Nagpapadala ang app ng mga file na hanggang 15 MB.
+26193a65	Mga reference na audio (hanggang 10, hanggang 15 MB bawat isa, 45 s sa kabuuan) para sa boses o musika. Nagpapadala ang app ng mga file na hanggang 15 MB.
+32d286dc	Mga reference na audio (hanggang 3, 5 hanggang 30 s bawat isa) na gumagabay sa boses at tunog.
+c5f98b65	Mga reference na audio (hanggang 5; hanggang 15 s sa kabuuan).
+6d58bf38	Mga reference na audio (hanggang 8, 20 MB at 20 s bawat isa) para sa boses o musika. Nagpapadala ang app ng mga file na hanggang 15 MB.
+ec3e1f92	Mga reference na audio (boses, musika o ritmo) na dapat sundan ng modelo sa video.
+be233654	Mga reference na audio (boses, musika o ritmo) na dapat sundan ng video. Sa mode na "mga reference" lang; hanggang 3, hanggang 16 MB bawat isa.
+122a0025	Mga reference na audio para sa boses o istilo (hanggang 6, WAV o MP3, 2 hanggang 30 segundo at hanggang 15 MB bawat isa; hanggang 180 segundo sa kabuuan). Hindi maaaring pagsamahin sa larawan.
+bfd57831	Mga reference na audio para sa boses, musika o istilo ng tunog. Hanggang 30 segundo sa kabuuan.
+65a1897c	Mga opsyonal na reference na audio (hanggang 3, 5 hanggang 30 s bawat isa).
+663870f7	Mga opsyonal na reference na audio (hanggang 5, hanggang 15 s sa kabuuan).
+5d5a4d18	Mga opsyonal na reference na audio para gabayan ang nagawang audio.
+d739f711	Huling larawan ng video (opsyonal). Hindi maaaring pagsamahin sa mga reference na larawan.
+29b3db53	Ipakita ang modelong ito sa mga listahan
+b0a3bf55	Itago ang modelong ito sa mga listahan
+78772827	Itago o ipakita ang modelo sa mga listahan
+6db5237a	Nakatago

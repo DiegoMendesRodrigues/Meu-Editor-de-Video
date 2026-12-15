@@ -4859,3 +4859,617 @@ a802fbb0	audio tot 10 s
 0194fdef	audio tot 5 s
 ff725c07	"{0}" en {1} extra spoor/sporen van hetzelfde resultaat zijn geïmporteerd in de bibliotheek (categorie "{2}"). Ze staan nog niet op de tijdlijn.
 e76284cb	Dit model is niet geactiveerd op uw account bij de aanbieder: activeer het op de pagina voor modelactivatie in de console van de aanbieder en probeer het opnieuw.
+d4b414b1	"quality" geeft meer kwaliteit en detail; "fast" is sneller en goedkoper.
+2556c2f6	"quality" geeft betere typografie, consistentie en detail; "fast" is goedkoper en sneller, handig voor veel afbeeldingen.
+9873ac30	"single" genereert één doorlopende shot; "multi" genereert meerdere shots (werkt alleen met prompt-uitbreiding ingeschakeld).
+12a79696	"transparent" genereert met transparante achtergrond (gebruik PNG of WEBP); "opaque" genereert een effen achtergrond.
+dec4a41f	"upscale" vergroot de resolutie van een referentieafbeelding (tot 4x per zijde) zonder prompt. Leeg: genereert of bewerkt normaal.
+dfb77b97	'factor' vermenigvuldigt de grootte met de opgegeven factor; 'target' vergroot tot een doelresolutie.
+7b53ef7a	De opname van je computer waaruit het geluid wordt gescheiden (MP3, WAV, FLAC, OGG of M4A). De groottelimiet is niet bevestigd door de aanbieder; de app accepteert tot 10 MB.
+5d3506ff	De frameafbeelding kan niet worden gecombineerd met referenties.
+4b75f0de	De referentieafbeelding kan niet samen met stem-id's worden gebruikt.
+dc451de5	De referentieafbeelding kan niet samen met referentie-audio worden gebruikt.
+83c09392	Voegt het watermerk voor door AI gegenereerde inhoud toe aan de video.
+a8e1d0a1	Toonhoogte van de stem in halve tonen (-12 tot 12); 0 verandert niets.
+4e38a97a	Hoogte van het resultaat, in pixels. Tussen 512 en 2048 komt het uit zoals verzonden; andere formaten moeten in de afmetingentabel staan. Moet samen met de breedte worden verzonden en kan niet met "resolution" worden gebruikt.
+87825dca	Hoogte van het resultaat, in pixels. Zijden van 177 tot 11.600 px, beeldverhouding van 1:8 tot 8:1. Moet samen met de breedte worden verzonden en kan niet met "resolution" worden gebruikt.
+4425b68e	Hoogte van het resultaat, in pixels. Veelvouden van 32; beeldverhouding van 1:6 tot 6:1. Moet samen met de breedte worden verzonden en kan niet met "resolution" worden gebruikt.
+e581c1e7	Hoogte van het resultaat, in pixels. Houd je aan de limieten die onder het veld staan.
+2fe71986	Hoogte van het resultaat, in pixels. Gebruik een van de geaccepteerde paren (bijvoorbeeld 1280x704 bij 720p, 1920x1088 bij 1080p). Moet samen met de breedte worden verzonden en kan niet met "resolution" worden gebruikt.
+d73a85c1	Hoogte van het resultaat, in pixels. Gebruik een van de geaccepteerde paren, bijvoorbeeld 1920x1080, 1080x1920, 1440x1440, 1280x720. Moet samen met de breedte worden verzonden en kan niet met "resolution" worden gebruikt.
+3e7b9ee6	Maximale hoogte van het resultaat, in pixels. Werkt als een limiet: de beeldverhouding blijft behouden, dus de uitvoer kan lager uitvallen.
+93325370	Audiobestand (of videobestand) van je computer dat naar tekst wordt omgezet. Geaccepteerde formaten: flac, mp3, mp4, m4a, ogg, wav en webm; maximale grootte 25 MB (gebruik voor grotere bestanden een compacter formaat of splits het bestand).
+f26bcb1e	Audiobestand met de originele spraak. Intonatie en emotie blijven behouden; alleen de stem verandert.
+433936c8	Audiobestand waaruit de stem wordt gescheiden van ruis en andere geluiden.
+642b1c3a	Audio- of videobestand van je computer dat naar tekst wordt omgezet.
+fc67a89c	Schakelt het optionele moderatiefilter van de aanbieder in, dat extra inhoudscategorieën blokkeert.
+b1a07007	Zoekt informatie op het web voor de afbeelding: "auto" laat het model beslissen, "force" zoekt altijd, "off" zoekt niet.
+864a4db8	Dingen die je NIET in de video wilt zien, bijvoorbeeld 'tekst op het scherm, onscherpte'.
+e2baf47e	Hoe de video wordt gemaakt: alleen op basis van tekst, door een startafbeelding te animeren, of gestuurd door referentieafbeeldingen, -video's en -audio. Wat elke optie doet, staat in de lijst.
+39911ac2	Hoe de referenties worden gebruikt: 'auto' laat het model beslissen, 'reference' maakt een nieuwe video gestuurd door de referenties, 'edit' bewerkt de referentievideo en 'extend' verlengt die. Geldt alleen als er referenties zijn.
+4cd760db	Compressie van 0 tot 100 voor JPEG of WebP: lagere waarden geven kleinere bestanden met minder kwaliteit.
+6e819e73	Consistentie van de voordracht: lage waarden maken de spraak expressiever en gevarieerder; hoge waarden maken hem stabieler en voorspelbaarder.
+7b260cd1	Contrast en rijkdom aan details (HDR-look).
+ea234350	Bestandscontainer: MP4 speelt overal af; MOV is bedoeld voor postproductie en opent mogelijk niet in sommige browsers en spelers.
+a630ae8b	Bestandscontainer: MP4 speelt overal af; MOV is bedoeld voor postproductie en opent mogelijk niet in sommige spelers.
+61ede389	Maakt een effect dat zich herhaalt zonder hoorbare overgang (loop).
+ad6e7ec1	ISO 639-1-taalcode (bijvoorbeeld 'pt', 'en') om de taal van de spraak af te dwingen.
+1d1633ad	Van 0 tot 1: hoe hoger, hoe dichter de spraak bij de gekozen originele stem komt.
+f9c06616	Van 0 tot 1: waarden onder 0,5 maken de spraak expressiever en gevarieerder; boven 0,5 maken hem stabieler en consistenter.
+f559fd26	Bepaalt hoe de aanbieder je tekst verbetert voordat de afbeelding wordt gegenereerd. Wat elke optie doet, staat in de lijst.
+f2b204c4	Bepaalt de achtergrond van de afbeelding: door het model gekozen, effen of transparant. Wat elke optie doet, staat in de lijst.
+d323d905	Bepaalt of het model nadenkt voordat het op het verzoek antwoordt: altijd, nooit of wanneer nodig. Wat elke optie doet, staat in de lijst.
+901e9c66	Bepaalt of het model je tekst met meer details herschrijft voordat de video wordt gegenereerd. Wat elke optie doet, staat in de lijst.
+7196c722	Bepaalt of de aanbieder getallen, datums en afkortingen voluit schrijft voordat ze worden uitgesproken (bijvoorbeeld "12" wordt "twaalf"). Wat elke optie doet, staat in de lijst.
+af9466d6	Laat het model redeneren voordat het antwoordt. Betere antwoorden bij moeilijke taken, maar trager en duurder.
+d827c62e	Laat het model je tekst herschrijven en verrijken voordat het genereert; verbetert meestal het resultaat, maar wijzigt wat je schreef enigszins.
+77106c49	Laat de aanbieder je prompt herschrijven en verrijken voordat er wordt gegenereerd.
+e232a52c	Beschrijf de gewenste actie of beweging op basis van de afbeelding.
+7aa327fd	Beschrijf de scène en de beweging van de video. Beschrijf bij een startafbeelding alleen wat zich moet bewegen.
+e43abbb9	Beschrijf de scène en de beweging. Dialoog die in de prompt is geschreven, wordt in de video uitgesproken (de audio kan niet worden uitgeschakeld). Prompts in het Engels worden ondersteund.
+cdac391e	Beschrijf de scène, de camerabeweging, de stijl en de sfeer van de video. Hoe specifieker, hoe beter het resultaat.
+5faead4e	Beschrijf de gewenste bewerking van de afbeelding: wat er verandert en wat blijft.
+71f53fd6	Beschrijf de gewenste bewerking of de nieuwe afbeelding die op basis van de referentieafbeeldingen moet worden gemaakt.
+86d3a264	Beschrijf de bewerking of de nieuwe afbeelding op basis van de verzonden afbeeldingen: wat er verandert en wat blijft.
+c1105f9e	Beschrijf de afbeelding die je op basis van de referenties wilt genereren: wat blijft en wat verandert.
+f7d8f85e	Beschrijf de afbeelding die je wilt: onderwerp, omgeving, stijl en belichting.
+8b0b1a77	Beschrijf de afbeelding: onderwerp, omgeving, stijl, licht en de gewenste beeldverhouding (bijvoorbeeld "16:9"). In het Portugees of Engels, tot ongeveer 600 woorden.
+adb5dccc	Beschrijf de verandering die in de bewerkte frames te zien is (bijvoorbeeld de nieuwe kleur van het object) en hoe die zich door de video moet verspreiden.
+e88fea9a	Beschrijf de muziek: genre, sfeer, instrumenten, tempo en waarvoor ze dient (bijvoorbeeld "rustige pianoklanken en strijkers voor een zonsopgangscène"). Minimaal 10 tekens.
+5062e734	Beschrijf de muziek: genre, sfeer, instrumenten, tempo en, als je wilt, de songtekst. Hoe meer details, hoe dichter bij wat je je voorstelt.
+de18fe43	Beschrijf de sporen die je wilt scheiden, bijvoorbeeld "stem, achtergrondmuziek en effecten". Tot 10.000 tekens.
+0038e5ee	Beschrijf scène, actie, camera en geluid. Tekst tussen aanhalingstekens wordt als dialoog uitgesproken. Gebruik 'Shot 1 / Shot 2' voor meerdere shots.
+3f718e98	Beschrijf hoe de afbeelding beweging moet krijgen (actie, camera, omgeving).
+e59d5f43	Beschrijf hoe de afbeelding beweging moet krijgen: actie, camera en geluid.
+a14f1844	Beschrijf in gewone taal de gewenste bewerking (bijvoorbeeld de kleur van het overhemd veranderen in blauw).
+6566ba2a	Beschrijf genre, sfeer, instrumenten, zang en, als je wilt, de songtekst (tot 4.100 tekens).
+d4c47e0d	Beschrijf het gewenste geluidseffect, bijvoorbeeld 'voetstappen op grind' of 'verre donder'.
+92c7dfad	Beschrijf het geluidseffect dat je wilt: wat het geluid maakt, de omgeving en de intensiteit (bijvoorbeeld "langzame voetstappen op nat grind, 's nachts"). Hoe specifieker, hoe getrouwer het resultaat.
+8e036bbf	Beschrijf het toegevoegde element en hoe het in de scène moet passen (licht, schaduw, beweging). Aanbevolen, hoewel de documentatie het niet als verplicht aanmerkt.
+b0cf2b44	Beschrijf de stijl van de muziek (genre, sfeer, instrumenten). Het model genereert zelf de stijlmarkeringen en de songtekst op basis van deze tekst.
+de5e441c	Beschrijf de gewenste beweging op basis van de afbeelding.
+63d552d7	Beschrijf de beweging en de scène die je wilt op basis van de afbeelding (tot 1500 tekens).
+ae1ceb3d	Beschrijf de beweging en de scène die je wilt op basis van de afbeelding.
+6986b01e	Beschrijf de beweging, de actie en de camera. Verwijs bij meerdere afbeeldingen naar ze als @image1, @image2.
+9263c18a	Beschrijf wat je wilt genereren. Hoe specifieker (onderwerp, omgeving, stijl, belichting), hoe beter het resultaat meestal is.
+fdd60d56	Beschrijf wat je wilt genereren. Hoe specifieker (onderwerp, omgeving, stijl, belichting), hoe beter het resultaat meestal is. Verwijs naar de invoermedia als image 1, video 1, audio 1.
+c191b7af	Beschrijf wat je wilt genereren. Hoe specifieker (onderwerp, omgeving, stijl, belichting), hoe beter het resultaat meestal is. Verplicht, behalve bij het vergroten van de resolutie (upscale).
+3aa0fb97	Beschrijf wat je in de video wilt. Verwijs naar de referentiemedia als Image 1, Video 1, Audio 1 (genummerd vanaf 1). Hoe specifieker, hoe beter.
+edbb50ae	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is.
+d58dfc68	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Verwijs naar de referenties als @Image 1, @Video 1 of @Audio 1 (in de volgorde van verzending) en geef aan waar elk voor dient.
+3243749f	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Verwijs naar de referenties als @Image1, @Video1, @Audio1 in de volgorde van verzending.
+09e78af1	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Verwijs naar de referenties op type en positie, zoals Image 1 of Audio 1.
+13923802	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf het vervolg: actie, camera, licht en sfeer.
+e9e1f35c	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf het vervolg: actie, camera, licht en geluid. De audio wordt samen met het beeld gegenereerd.
+a542cd5c	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf de bewerking (onderwerp, omgeving, sfeer, stijl wijzigen). Verwijs naar de video als @Video1, afbeeldingen als @Image1 en audio als @Audio1.
+1b22f117	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf de bewerking die op de video moet worden toegepast (onderwerp, omgeving, stijl wijzigen...).
+7ba18e54	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf de bewerking die op de video moet worden toegepast.
+3ff13099	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf onderwerp, actie, camera en geluid.
+2f10d87c	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf onderwerp, actie, camerabeweging en visuele stijl.
+cbc30621	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf actie, camera en geluid op basis van de afbeelding.
+c7e77b4a	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Beschrijf de beweging, de scène en de soundtrack (de audio wordt samen gegenereerd).
+b3c0d1c8	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Geef aan wat er in de afbeelding moet veranderen (bijvoorbeeld: vervang de achtergrond door een strand bij zonsondergang).
+e662fe46	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Geef aan wat er in de afbeelding moet veranderen.
+efe76f80	Beschrijf wat je wilt krijgen: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Je kunt de gewenste soundtrack toevoegen: de audio wordt samen met de video gegenereerd.
+5387a9a6	Beschrijf wat je wilt zien: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is.
+3b35cdfd	Beschrijf wat je wilt zien: onderwerp, actie, omgeving, stijl en belichting. Hoe specifieker, hoe beter het resultaat meestal is. Verplicht als er geen afbeelding wordt verzonden.
+5e34e35c	Beschrijf het geluid of de muziek die je wilt horen (omgeving, instrumenten, sfeer).
+fbc0fb70	Beschrijf het geluid dat je wilt (bijvoorbeeld "voetstappen op nat grind"). Hoe specifieker, hoe beter het resultaat.
+eae4faa7	Beschrijf de gewenste video.
+38b0772f	Beschrijf de video: onderwerp, actie, camera en geluid.
+c5a0f376	Beschrijf de video: scène, actie, camera. Verplicht in de modus met één shot (multi_shots uitgeschakeld). Accepteert tot 2500 tekens.
+5f58673c	Beschrijf de video: wie er te zien is, de actie, de camera, de omgeving en het geluid.
+25e0d416	Beschrijf de te genereren audio. Schrijf voor spraak alle zinnen volledig tussen aanhalingstekens; onvolledige dialoogaanwijzingen kunnen ervoor zorgen dat het verzoek mislukt.
+db6be002	Beschrijf de audio of schrijf de uit te spreken tekst, met de stem of stijl van de referenties. Tot 10.000 tekens.
+51656f02	Beschrijf de audio of schrijf de uit te spreken tekst: verhaal, muziek of geluidseffecten, met stijl, sfeer en instrumenten. Tot 10.000 tekens.
+c40f8a49	Beschrijf de audio. Dialoog moet tussen aanhalingstekens staan; prompts met alleen muziek of geluidseffecten worden geweigerd. Accepteert een tijdlijn.
+1b1cb3aa	Duur van de muziek in milliseconden (3.000 tot 600.000, dus van 3 s tot 10 min). Leeg: het model kiest.
+7a39c58e	Duur van de muziek in milliseconden (van 3.000 tot 600.000, dus 3 s tot 10 min). Er is geen automatische duur.
+9f505380	Duur van de muziek in seconden (van 5 tot 240).
+19aa5e97	Duur van de uitvoer in seconden (2 tot 15). Leeg: volgt de duur van de verzonden video.
+f2deecf3	Duur van de uitvoer in seconden (3 tot 30). Leeg: volgt de duur van de verzonden video.
+a501960c	Duur van het effect in seconden (van 0,5 tot 22). Leeg: het model bepaalt dit op basis van de tekst.
+6c8dd8f0	Duur van het effect in seconden (van 0,5 tot 30). Leeg: het model kiest de duur op basis van de tekst.
+b3ed0fb2	Duur van het effect, in seconden (van 0,5 tot 22). Langere effecten kosten meer.
+99c64710	Duur van het resultaat, in seconden. Het geaccepteerde bereik staat onder het veld. Als het model -1 accepteert, kiest het zelf de duur.
+5d7f448d	Duur van de video in seconden (1 tot 15).
+3e6f7dc7	Duur van de video in seconden (3 tot 15). Bij meerdere shots moet dit de som van de duur van de shots zijn.
+59f864ad	Duur van de video in seconden (van 0,92 tot 15). Kan tot 0,7 s langer zijn dan gevraagd.
+3aca746a	Duur van de video in seconden (van 2 tot 15).
+7bde8bdc	Duur van de video in seconden (van 2 tot 45).
+8debf1e4	Duur van de video in seconden (van 3 tot 15).
+af8bebd2	Duur van de video in seconden (van 6 tot 30).
+3270c50f	Duur van de video in seconden.
+16f65bc1	Duur van de video in seconden. 10 s is niet beschikbaar bij 1080P.
+90820239	Duur van de video in seconden. Met -1 kiest het model de duur en volgt de facturering de daadwerkelijk gegenereerde tijd.
+f7e38a43	Duur van de video in seconden: 6, 8 of 10.
+2d7dfc8e	Duur van de video, in seconden (2 tot 45). Leeg: het model kiest op basis van de beschrijving. Bij bewerken moet dit leeg blijven (automatisch).
+ca2bcb12	Duur van de video, in seconden (5 tot 20). Leeg: het model kiest op basis van de prompt en de invoer; als je de duur instelt, ken je vooraf de kosten.
+825ecc99	Duur van de video, in seconden (5 tot 30), of "auto" zodat het model beslist (8 tot 30 s). Boven 15 s is de verbetering "turbo" of "quality" nodig. De kosten stijgen met de duur.
+d85066a5	Duur van de video, in seconden. 10 seconden kosten meer dan 5.
+d10fb6ca	Duur van de video, in seconden. Het toegestane bereik staat onder het veld.
+f45581af	Duur van de audio in seconden (2 tot 10).
+7194865d	Duur in seconden (1 tot 10).
+d93fd4da	Duur in seconden (1 tot 16).
+e4f09b86	Duur in seconden (2 tot 12).
+0382f30a	Duur in seconden (2 tot 15).
+da179ea8	Duur in seconden (2 tot 30). -1 laat het model kiezen (standaard 5 seconden). Bij invoervideo telt de som van invoer en uitvoer mee voor de facturering.
+acd65526	Duur in seconden (2 tot 30). Hoe langer, hoe duurder en trager. Bij referentievideo's moet de som ervan plus de uitvoer binnen 30 s blijven.
+e98a723c	Duur in seconden (2 tot 30). Hoe langer, hoe duurder en trager. Dit is de lengte van het nieuwe fragment; het eindresultaat is de originele video plus dit fragment.
+792195e3	Duur in seconden (3 tot 15).
+1191ead8	Duur in seconden (3 tot 15). Hoe langer, hoe duurder en trager.
+feab837c	Duur in seconden (3 tot 16).
+df547897	Duur in seconden (3 tot 30). Hoe langer, hoe duurder en trager.
+9ad6ed69	Duur in seconden (3 tot 30). Hoe langer, hoe duurder en trager. Dit is de lengte van het nieuwe fragment.
+5f0c316a	Duur in seconden (4 tot 15). -1 laat het model kiezen.
+4adc01d9	Duur in seconden (4 tot 15). Hoe langer, hoe duurder en trager.
+89537e98	Duur in seconden (4 tot 30). -1 laat het model kiezen.
+21f07284	Duur in seconden (4 tot 30). Hoe langer, hoe duurder en trager.
+c8f9c614	Duur in seconden (4 tot 30). Hoe langer, hoe duurder en trager. Dit is de lengte van het nieuwe fragment dat aan de video wordt toegevoegd.
+4b479a04	Duur in seconden (5 tot 20). Hoe langer, hoe duurder en trager.
+cc1edcad	Duur in seconden (alleen 5).
+fe81a4e7	Gevraagde duur in seconden (1 tot 360); de werkelijke duur kan afwijken. De facturering rondt naar boven af met een minimum van 10 s, ook als de audio korter uitvalt.
+b4069675	Emotie van de spraak: blij, verdrietig, boos, bang, walgend, verrast of neutraal.
+ea4c6333	Levert alleen het masker in plaats van de uitgesneden afbeelding.
+c7c21236	Levert ook het masker van de uitsnede.
+229cbb52	Stabiliteit van de stem (0 tot 1): hoge waarden klinken regelmatiger; lage waarden expressiever en wisselender.
+a4a720c0	Stijl van het model: realisme, vloeiend, zen, flexibel, superrealistisch of redactionele portretten.
+526506b4	Bewegingsstijl: 'fun' is creatiever en speelser, 'normal' is gebalanceerd en 'spicy' is intenser en dynamischer.
+0872b415	Bewegingsstijl: 'fun' is creatiever, 'normal' is gebalanceerd en 'spicy' is intenser (niet beschikbaar bij geüploade afbeeldingen).
+8bd84637	Visuele stijl van de video, zoals Japanse animatie, 3D, klei, strip of cyberpunk. Wat elke optie doet, staat in de lijst.
+c49e0ab4	Dynamisch bereik: SDR is gewone video; HDR (10-bit HLG) vereist 1080p of 4k en kent een extra tarief per seconde.
+a01dd3d6	Trouw aan de gekozen stem: bij hoge waarden klinkt het resultaat meer als de originele stem.
+ed02c352	Veiligheidsfilter van de aanbieder, dat afbeeldingen met volwassen of ongepaste inhoud blokkeert. Ingeschakeld kan de generatie worden geweigerd als het resultaat wordt geblokkeerd; uitgeschakeld voert de aanbieder deze controle niet uit.
+45e31c6c	Veiligheidsfilter van de aanbieder. Ingeschakeld kan de generatie worden geweigerd als de inhoud wordt geblokkeerd; uitgeschakeld voert de aanbieder geen extra controle uit.
+c80db1e5	Beeldformaat: vierkant, staand (portrait) of liggend (landscape).
+5b6dd7f5	Uitvoerformaat: mp4 toont het onderwerp op de gekozen achtergrond (of wit); webm geeft een transparante video met alfakanaal; matte geeft een zwart-witvideo van het masker (wit = onderwerp).
+1d5211c6	Compressieformaat van het videobestand. H.264 opent bijna overal; H.265 maakt kleinere bestanden. Wat elke optie doet, staat in de lijst.
+1a8f0953	Bestandsformaat van de afbeelding: PNG behoudt de kwaliteit en staat transparantie toe; JPEG maakt kleinere bestanden.
+b75ce1c1	Bestandsformaat van de afbeelding: PNG behoudt de kwaliteit en staat transparantie toe; JPEG maakt kleinere bestanden; WEBP is licht en modern.
+bcdc37bc	Bestandsformaat van de gegenereerde video: MP4 (H.264) is het meest compatibel; WEBM en MOV zijn alternatieven.
+49031b00	Bestandsformaat van de video: MP4 is het meest compatibel; MOV is gebruikelijk in professionele montage.
+ff2bfd63	Bestandsformaat van de audio (de optie ogg_opus van de API ontbreekt omdat de adapter die niet herkent).
+c22a64d8	Bestandsformaat van de gegenereerde audio. MP3 is geschikt voor bijna alles; WAV kent geen kwaliteitsverlies.
+7716847e	Bestandsformaat van de gegenereerde audio. MP3 is kleiner en geschikt voor bijna alles; WAV kent geen kwaliteitsverlies. Sommige formaten vereisen een hoger betaald abonnement.
+9d46d30c	Bestandsformaat van de gegenereerde audio: MP3 maakt kleinere bestanden; WAV behoudt de kwaliteit zonder compressie.
+d89e0cab	Bestandsformaat van de audio: de naam geeft codec, samplefrequentie en bitrate aan (hoger = betere kwaliteit en groter bestand).
+5643689d	Bestandsformaat van de audio; de standaardwaarde van de API is niet gedocumenteerd (mp3 aanbevolen). PCM ontbreekt omdat het geen afspeelbaar bestand is.
+e663da7c	Bestandsformaat van het gegenereerde bestand (bijvoorbeeld PNG of JPEG voor afbeeldingen, MP4 voor video's).
+02a1b1e2	Bestandsformaat van het gegenereerde bestand. PNG behoudt transparantie en kwaliteit; JPG/JPEG maakt kleinere bestanden.
+f4b6f420	Bestandsformaat van het gegenereerde bestand. PNG behoudt transparantie en kwaliteit; JPG/JPEG maakt kleinere bestanden. 'auto' geeft JPEG.
+5cdf99a4	Bestandsformaat van het gegenereerde bestand. PNG behoudt transparantie en kwaliteit; JPG/JPEG maakt kleinere bestanden. 'auto' gebruikt JPEG, of PNG als de achtergrond transparant is.
+d8a3ba61	Bestandsformaat van het gegenereerde bestand: JPG is kleiner en heeft geen transparantie; PNG behoudt kwaliteit en transparantie; WEBP is compact en ondersteunt transparantie.
+0befda34	Bestandsformaat van het gegenereerde bestand: PNG verliest geen kwaliteit, JPEG maakt kleinere bestanden en WebP zit daar tussenin.
+1c020e22	Bestandsformaat. De geanimeerde GIF bestaat in de API maar staat niet in deze lijst omdat de animatievelden nodig zijn.
+9c13fa7f	Bestandsformaat: verliesvrije PNG (ondersteunt transparante achtergrond) of JPEG, kleiner.
+61b789bf	Bestandsformaat: verliesvrije PNG, kleinere JPG, gebalanceerde WebP.
+9587739e	Formaat van het resultaat met transparante achtergrond: verliesvrije WebP of PNG.
+65e02c07	Formaat van het resultaat: PNG of WebP bewaren de transparantie.
+b08b7e6e	Formaat van de gegenereerde audio: MP3 is kleiner; WAV is ongecomprimeerd.
+b6ab129e	Formaat van de gegenereerde audio: WAV (verliesvrij, standaard), MP3 of OGG Opus.
+0f8c1e8d	Formaat van de audio: MP3 is kleiner; WAV verliest geen kwaliteit.
+5284a875	Achtergrond van de afbeelding. "auto" laat het model beslissen; "transparent" maakt PNG met transparante achtergrond (vereist het PNG-formaat); "opaque" maakt een gewone achtergrond.
+28db7a2f	Achtergrond van de afbeelding: "opaque" is de gewone; "transparent" werkt alleen met ÉÉN PNG-referentieafbeelding die al transparantie heeft en met het PNG-formaat.
+6b04af78	Achtergrond van de afbeelding: "transparent" maakt met transparantie (gebruik PNG, WEBP of SVG), "opaque" een effen achtergrond, "auto" laat het model beslissen.
+5447e67a	Achtergrond van de afbeelding: 'auto' laat het model beslissen, 'transparent' maakt een transparante achtergrond (handig voor uitsneden over de video) en 'opaque' dwingt een effen achtergrond af. Geldt niet samen met een masker.
+7be87b66	Achtergrond van de afbeelding: 'auto' laat het model beslissen, 'transparent' maakt een transparante achtergrond (handig voor uitsneden over de video) en 'opaque' dwingt een effen achtergrond af. Werkt alleen in 1K.
+8c844b33	Achtergrond van de afbeelding: 'auto' laat het model beslissen, 'transparent' maakt een transparante achtergrond (handig voor uitsneden over de video) en 'opaque' dwingt een effen achtergrond af. Transparant geldt alleen met PNG.
+0bfc18ce	Achtergrond van de afbeelding: 'transparent' maakt PNG met transparante achtergrond (vereist formaat png); 'opaque' dwingt een effen achtergrond af.
+e3ffcd53	Achtergrond van de afbeelding: 'transparent' maakt een transparante achtergrond (gebruik PNG of WebP); 'opaque' dwingt een effen achtergrond af.
+90464deb	Achtergrond van de afbeelding: automatisch laat het model beslissen; transparant geeft PNG met alfakanaal (geldt niet voor JPEG); ondoorzichtig vult de achtergrond altijd.
+8e5cff95	Achtergrond van de afbeelding: transparant geeft PNG met alfakanaal; ondoorzichtig vult de achtergrond; automatisch laat het model beslissen.
+50b22734	Garandeert muziek zonder zang.
+7954765c	Maakt de versie zonder zang, alleen instrumentaal.
+bd646e3f	Maakt de video in HDR (bredere kleuren en helderheid). Brengt meestal extra kosten met zich mee.
+6ade2285	Genereert ook het geluidsspoor van de video.
+57ed6487	Genereert ook spraak, effecten en omgevingsgeluid. Ingeschakeld kost de video meer.
+26eeeebe	Genereert ook het geluid van de video (effecten en, als het model dat toestaat, spraak).
+19b1f2cc	Genereert ook het geluid van de video (effecten, omgevingsgeluid en spraak). Uitschakelen verlaagt de prijs.
+315eaf28	Genereert ook het geluid van de video. Zonder opgave geldt de standaard van xAI (met audio).
+29e5a6e3	Genereert ook de audio van de video (omgevingsgeluid en stemmen). Uitgeschakeld is de video stil; audio genereren kan extra kosten.
+e838d182	Genereert ook de audio van de video (omgevingsgeluid, stemmen en muziek). Uitgeschakeld is de video stil.
+cfc7a163	Genereert ook de audio van de video (omgevingsgeluid, stemmen en muziek). Uitgeschakeld is de video stil. Audio genereren kan extra kosten, afhankelijk van de aanbieder.
+791ea030	Genereert een geluid dat zich herhaalt zonder merkbare overgang, handig voor sfeergeluid en achtergronden.
+591837b8	Identificatie van de doelstem bij ElevenLabs: de verzonden opname wordt met die stem opnieuw gemaakt. Klik op "Carregar opções" zodra de lijst beschikbaar is, of kopieer de id uit de stembibliotheek van de site.
+f1dd55f1	Identificatie van de stem bij ElevenLabs. Klik op "Carregar opções" om te kiezen uit de stemmen van je account en de standaardbibliotheek, of plak de id die je van de site hebt gekopieerd.
+a1bfab8d	Identificatie van de stem bij HeyGen (een openbare stem of een kloon van je account). Klik op "Carregar opções" om te kiezen uit de beschikbare stemmen, of plak de id.
+6a98fe5f	Identificatie van de stem bij HeyGen. Klik op "Carregar opções" om te kiezen uit de stemmen van je account en de openbare, of plak de id. Leeg: de standaardstem van de avatar.
+7642cb7c	Identificatie van de avatar ("look") bij HeyGen. Klik op "Carregar opções" om te kiezen uit de avatars van je account en de openbare, of plak de id die je uit het HeyGen-dashboard hebt gekopieerd.
+6923ad16	Taal van de spraak (code van 2 letters). Leeg: HeyGen herkent de taal aan de tekst. Gebruik "pt" voor Portugees.
+b8d7fe22	Taal van de spraak, voor een correcte uitspraak. Leeg: de taal wordt automatisch herkend; stel in bij korte teksten of gemengde talen.
+4c2e71de	Taal van de spraak; 'auto' herkent aan de tekst. Gebruik voor Portugees pt-BR (Brazilië) of pt-PT (Portugal).
+ae57b7d8	Uitvoertaal van de vertaling, geschreven zoals HeyGen die weergeeft (bijvoorbeeld "Spanish (Spain)", "English (United States)" of "Portuguese (Brazil)"). Eén vertaling per verzoek.
+118c5a9f	Gesproken taal in de originele video, in hetzelfde formaat. Leeg: HeyGen herkent die zelf.
+3745a1df	Gesproken taal in de audio, als ISO-code: pt (Portugees), en (Engels), es (Spaans), fr (Frans), de (Duits), it (Italiaans), ja (Japans)… Laat leeg zodat het model het zelf bepaalt.
+af71bc2d	Gesproken taal, als code van 2 letters: pt (Portugees), en (Engels), es (Spaans), fr (Frans)… Opgeven verbetert nauwkeurigheid en snelheid; leeg: het model herkent het zelf.
+b1ae25db	Afbeelding om te vergroten (JPEG of PNG, tot 10 MB). Het resultaat kan oplopen tot 25,3 miljoen pixels.
+321813bb	Afbeelding om te vergroten (JPEG, PNG of WebP, tot 10 MB).
+01b621ff	Afbeelding om te vergroten (PNG of JPEG, tot 50 MB, zijden van 16 tot 16384 px, beeldverhouding tussen 1:8 en 8:1).
+11af1bcd	Afbeelding om te vergroten en te verbeteren.
+51f99420	Afbeelding om te vergroten en te herstellen.
+fdccaf41	Afbeelding om te vergroten.
+bac05f68	Te bewerken afbeelding (verplicht, tot 50 MB en 8192 px per zijde). De uitvoer behoudt de afmetingen ervan. De toepassing verstuurt bestanden tot 20 MB.
+d9f03e89	Afbeelding waarvan de achtergrond wordt verwijderd; het resultaat heeft een transparante achtergrond.
+5cd0fa3d	Afbeelding waarvan de achtergrond wordt verwijderd (PNG, JPG of WebP, tot 5 MB, 256 tot 4096 px per zijde, tot 16 megapixels).
+95322a5c	Afbeelding waarvan de achtergrond wordt verwijderd (PNG, JPG, WebP of SVG; tot 20 MB en 16 megapixels; zijden tussen 256 en 4096 px).
+f63461d2	Afbeelding waarvan de achtergrond wordt verwijderd.
+8d7fb7ac	Beginafbeelding van de video (JPEG, PNG of WebP, tot 10 MB).
+c775b2ca	Beginafbeelding van de video (van je computer, tot 10 MB, minstens 300×300 pixels). Leeg: de video wordt alleen uit tekst gemaakt.
+ced02564	Beginafbeelding van de video (alleen in de modus "afbeelding naar video"; tot 5 MB). De video begint ermee.
+4811cfde	Beginafbeelding van de video: het model animeert die volgens de tekst van het verzoek.
+d86d78e8	Beginafbeelding: het model transformeert die volgens het verzoek, in plaats van helemaal opnieuw te maken. Gebruik samen met "strength" om te bepalen hoeveel de originele afbeelding mag veranderen.
+9317f5be	Referentieafbeelding (slechts één, tot 10 MB) die de audio inspireert. Kan niet worden gecombineerd met audio of stem-id's.
+864e69a9	Referentieafbeelding kan niet worden gecombineerd met magicPrompt.
+3e3364e3	Afbeelding van het eerste frame (1 afbeelding) of van het eerste en laatste frame (2 afbeeldingen, in die volgorde). Leeg: de video wordt alleen uit tekst gemaakt.
+6c6fcf5d	Afbeelding van het eerste frame (PNG, JPEG of WEBP).
+de405f0b	Afbeelding van het eerste frame (PNG, JPEG of WEBP; beeldverhouding tussen 1:4 en 4:1; tot 10 MB in deze toepassing).
+37dc55ee	Afbeelding van het eerste frame (afbeelding naar video). Tot 20 MB in deze applicatie.
+89e36d23	Afbeelding van het eerste frame van de video: de video begint ermee. Kan niet samen met de onderstaande referenties worden gebruikt.
+ab66adeb	Afbeelding van het eerste frame van de video; de video behoudt de verhouding ervan.
+e33055fb	Afbeelding van het eerste frame: de video begint ermee (alleen het eerste frame wordt geaccepteerd). Kan niet worden gecombineerd met referenties.
+c4cf35d9	Afbeelding van het eerste frame: de video begint ermee.
+00bd326f	Afbeelding van het eerste frame; de beeldverhouding van de video volgt die van de afbeelding.
+30c72f83	Afbeelding van het eerste frame; bepaalt de afmetingen van de video.
+97fa338d	Afbeelding van het laatste frame (PNG, JPEG of WEBP).
+51de8006	Afbeelding van het laatste frame (PNG, JPEG of WEBP). De twee afbeeldingen moeten een vergelijkbare resolutie hebben.
+850f3275	Afbeelding van het laatste frame (optioneel; kan alleen worden gebruikt).
+6a84b2d7	Afbeelding van het laatste frame: de video eindigt ermee.
+49e09b51	Afbeelding van het laatste frame: de video eindigt ermee. Vereist ook het eerste frame en kan niet worden gebruikt met de referenties.
+3a25926b	Afbeelding van het laatste frame; vereist ook het eerste frame.
+c08a1002	Optionele eindafbeelding (alleen met een beginafbeelding): de video eindigt ermee. Tot 5 MB.
+54972b79	Eindafbeelding: de video eindigt ermee, vertrekkend vanaf de beginafbeelding.
+71229a67	Afbeelding die als laatste frame van de video wordt vastgezet (in rekening gebracht als extra afbeelding).
+41720954	Beginafbeelding van de video (bij voorkeur 720p of hoger, in 16:9 of 9:16; andere beeldverhoudingen worden bijgesneden).
+7bc4b539	Beginafbeelding van de video.
+2c42c76c	Optionele afbeelding van het gewenste laatste frame van het nieuwe fragment.
+c83976fc	Optionele afbeelding van het gewenste laatste frame: het nieuwe fragment loopt van het einde van de video tot deze afbeelding.
+b610b2e2	Optionele afbeelding van het laatste frame: de video gaat van het eerste frame over naar deze afbeelding.
+b7a75971	Optionele afbeelding om achter het onderwerp te plaatsen (uitgerekt om het frame te vullen). Alleen geldig met het formaat mp4.
+1cc2748a	Afbeelding die het eerste frame van de video wordt (tot 10 MB).
+c6357255	Invoerafbeelding(en) om te bewerken (1 tot 5).
+7ebc49c1	Frameafbeelding(en): één afbeelding wordt het eerste frame; twee worden het eerste en het laatste. Kan niet worden gecombineerd met referenties of met een bronvideo.
+5672b252	Referentieafbeelding(en) van je computer: het model gebruikt de inhoud ervan samen met de tekst van het verzoek. Leeg: de afbeelding wordt alleen op basis van de tekst gemaakt.
+8921a467	Afbeelding(en) die als frame van de video worden gebruikt: de eerste is het begin van de video en, als het model een tweede accepteert, is die het einde. Leeg: de video wordt alleen op basis van de tekst gemaakt.
+39fa4d2b	Afbeeldingen om te bewerken of als referentie te gebruiken (1 tot 10, tot 10 MB per stuk). Elke invoerafbeelding wordt apart in rekening gebracht.
+1c0ec8e2	Afbeeldingen om te bewerken of als referentie te gebruiken (tot 10).
+838832bf	Afbeeldingen om te bewerken of als referentie te gebruiken (tot 14). De eerste is de hoofdafbeelding.
+b73d043c	Afbeeldingen om te bewerken of als referentie te gebruiken (tot 14). De eerste is de belangrijkste.
+33ddbb30	Afbeeldingen om te bewerken of als referentie te gebruiken (tot 16).
+15b20917	Afbeeldingen om te bewerken of als referentie te gebruiken.
+4125db97	Afbeeldingen om te bewerken of als referentie te gebruiken. Met een masker is de eerste de basisafbeelding.
+3b884f62	Afbeeldingen om te bewerken of als referentie te gebruiken. Maximaal aantal items niet bevestigd in de documentatie.
+0dc880d4	Afbeeldingen om te bewerken of als referentie te gebruiken. Maximaal aantal items niet bevestigd.
+2e53222e	Invoerafbeeldingen (tot 16) om te bewerken of als referentie te gebruiken.
+a2d8d048	Frameafbeeldingen kunnen niet worden gecombineerd met referentieafbeeldingen.
+2645d45e	Referentieafbeeldingen (1 tot 10, 20 MB per stuk, minimale zijde van 128 px) om het resultaat te bewerken of te sturen. De applicatie verstuurt bestanden tot 20 MB.
+d2a0657d	Referentieafbeeldingen (tot 10) om te transformeren of te combineren. Leeg: het model maakt alleen op basis van de tekst. Elke afbeelding is tot 30 MB en heeft een beeldverhouding tussen 1:16 en 16:1.
+3ed19280	Referentieafbeeldingen (tot 10).
+5126bbbc	Referentieafbeeldingen (tot 10). Kunnen niet worden gecombineerd met eerste/laatste frame.
+6ad77ffd	Referentieafbeeldingen (tot 10). Er is minstens één referentieafbeelding, video of audio nodig.
+d67577ad	Referentieafbeeldingen (tot 10, tot 30 MB per stuk) die het model samen met de tekst gebruikt. Leeg: de afbeelding wordt alleen op basis van de tekst gemaakt.
+67e50ea1	Referentieafbeeldingen (tot 10; elk tot 10 MB in deze applicatie). Kunnen niet worden gecombineerd met eerste/laatste frame.
+ccce3cd5	Referentieafbeeldingen (tot 14) om te transformeren of te combineren. Leeg: het model maakt alleen op basis van de tekst. Elke afbeelding is tot 30 MB en heeft een beeldverhouding tussen 1:16 en 16:1.
+9805b4c2	Referentieafbeeldingen (tot 14, 20 MB per stuk) om het resultaat te bewerken of te sturen. Bij vergroting van de resolutie slechts 1. De applicatie verstuurt bestanden tot 20 MB.
+8cb5a236	Referentieafbeeldingen (tot 30). Kunnen niet worden gecombineerd met eerste/laatste frame.
+53d416e0	Referentieafbeeldingen (tot 5, 25 MB per stuk): de eerste is de te bewerken afbeelding en de overige sturen de bewerking. De applicatie verstuurt bestanden tot 20 MB.
+e55d99ff	Referentieafbeeldingen (tot 50) voor personages, objecten of stijl, in de prompt aangeduid als Image 1, Image 2 enz.
+adca29ad	Referentieafbeeldingen (tot 8, 20 MB per stuk) voor personages, objecten of stijl, in de prompt aangeduid als image 1, image 2. De applicatie verstuurt bestanden tot 20 MB.
+97c4fb96	Referentieafbeeldingen (tot 8, tot 30 MB per stuk) die het model samen met de tekst gebruikt. Leeg: de afbeelding wordt alleen op basis van de tekst gemaakt.
+77af6645	Referentieafbeeldingen (tot 9). Kunnen niet worden gecombineerd met eerste/laatste frame.
+462164d5	Referentieafbeeldingen (van 1 tot 7; PNG, JPEG of WEBP; minimaal 128 x 128 px; beeldverhouding tussen 1:4 en 4:1; tot 10 MB per stuk in deze applicatie).
+8ddd32dd	Referentieafbeeldingen (personages, objecten, decor of stijl) die het model in de video moet volgen.
+7d7e724b	Referentieafbeeldingen (personages, objecten, decor of stijl) die het model in de video moet volgen. Niet combineren met eerste/laatste frame.
+a7c33dfd	Referentieafbeeldingen (personages, objecten, decor of stijl) die het model moet volgen: van 1 tot 3 (PNG, JPEG of WEBP; minimaal 128 x 128 px; beeldverhouding tussen 1:4 en 4:1; tot 10 MB per stuk in deze applicatie).
+61af160b	Referentieafbeeldingen (personages, objecten, decor of stijl) die het model moet volgen: van 1 tot 7 (PNG, JPEG of WEBP; minimaal 128 x 128 px; beeldverhouding tussen 1:4 en 4:1; tot 10 MB per stuk in deze applicatie).
+04b143c4	Referentieafbeeldingen (personages, objecten, decor of stijl) die de video moet volgen. Alleen in de modus "referenties"; tot 9, van maximaal 5 MB per stuk.
+1724083f	Referentieafbeeldingen kunnen niet worden gecombineerd met het eerste frame.
+1f4d5ee4	Referentieafbeeldingen kunnen niet worden gecombineerd met het laatste frame.
+394701ef	Optionele referentieafbeeldingen (tot 10) met een onderwerp, object of stijl om in de bewerking te verwerken.
+fe77ae3b	Optionele referentieafbeeldingen (tot 10) om de bewerking te sturen.
+19b5ca6d	Optionele referentieafbeeldingen (tot 4; tot 3 als er een masker is) die de bewerking sturen.
+37fc94c5	Optionele referentieafbeeldingen om de bewerking te sturen (identiteit van een personage, stijl...).
+d047a500	Referentieafbeeldingen of de te bewerken afbeelding (tot 14: tot 10 van objecten en 4 van personages). Leeg: de afbeelding wordt alleen op basis van de tekst gemaakt.
+29229ada	Afbeeldingen van de reeds bewerkte frames (1 tot 10, 15 MB per stuk), met dezelfde beeldverhouding als de video (tolerantie van 1%). Het model past de wijziging toe op de rest van de video. De applicatie verstuurt bestanden tot 20 MB.
+143a7491	Tussenliggende afbeeldingen waar de video doorheen moet gaan, tussen de eerste en de laatste.
+739d95a6	Afbeeldingen om te animeren (tot 7, JPEG/PNG/WebP, tot 10 MB). Bij resolutie 1080p wordt slechts 1 afbeelding geaccepteerd; de modus 'spicy' is niet geldig met geüploade afbeeldingen.
+0b56f93d	Afbeeldingen die personages, producten of decors consistent houden en stijl en compositie sturen. Zonder referentie wordt het verzoek tekst naar video.
+45db1c2f	Neemt het watermerk van de aanbieder op in het resultaat.
+a42a3613	Geef minstens één audio, een stem-id of een referentieafbeelding op.
+cf5730e3	Geef een prompt of minstens één afbeelding op.
+52510cbd	Geef een tekst of een invoerafbeelding op.
+97151926	Gedragsinstructie voor het tekstmodel: zijn rol, toon en de te volgen regels. Geldt voor het hele antwoord.
+c8144495	Bewerkingsinstructie: beschrijf wat er in de verzonden afbeelding(en) moet veranderen en wat behouden moet blijven.
+56f932ca	Optionele systeeminstructie die de stijl of de 'persona' van het resultaat bepaalt, bijvoorbeeld 'realistische fotografie, koele kleuren'.
+efc65c5d	Algemene stijlinstructie voor de hele generatie, vóór de prompt.
+3d618a8d	Mate waarin de muziek de tekst volgt (0 tot 200).
+4dd762d1	Breedte van het resultaat, in pixels. Tussen 512 en 2048 wordt het verwerkt zoals verzonden; andere afmetingen moeten in de afmetingentabel staan. Moet samen met de hoogte worden verzonden en kan niet met "resolution" worden gebruikt.
+af46165e	Breedte van het resultaat, in pixels. Zijden van 177 tot 11.600 px, beeldverhouding van 1:8 tot 8:1. Moet samen met de hoogte worden verzonden en kan niet met "resolution" worden gebruikt.
+3819b8c5	Breedte van het resultaat, in pixels. Veelvouden van 32; beeldverhouding van 1:6 tot 6:1. Moet samen met de hoogte worden verzonden en kan niet met "resolution" worden gebruikt.
+3ca8a308	Breedte van het resultaat, in pixels. Houd rekening met de limieten onder het veld.
+c74d0800	Breedte van het resultaat, in pixels. Gebruik een van de geaccepteerde paren (bijvoorbeeld 1280x704 in 720p, 1920x1088 in 1080p). Moet samen met de hoogte worden verzonden en kan niet met "resolution" worden gebruikt.
+3eb5b1b0	Breedte van het resultaat, in pixels. Gebruik een van de geaccepteerde paren, bijvoorbeeld 1920x1080, 1080x1920, 1440x1440, 1280x720. Moet samen met de hoogte worden verzonden en kan niet met "resolution" worden gebruikt.
+c00cdf55	Breedte en hoogte moeten samen worden verzonden (geaccepteerde paren: 832x480, 480x832, 624x624, 1280x720, 720x1280, 960x960, 1920x1080, 1080x1920, 1440x1440, onder andere).
+f0977f29	Breedte en hoogte moeten samen worden verzonden.
+388e583a	Maximale breedte van het resultaat, in pixels. Werkt als een limiet: de beeldverhouding van de video blijft behouden, dus de uitvoer kan smaller uitvallen.
+b813b707	Uitspraak van getallen en afkortingen: 'auto' beslist zelf; 'on' spelt altijd voluit; 'off' leest het zoals het geschreven staat.
+53152c9a	Schakelt het veiligheidsfilter van de aanbieder in. Het kan resultaten blokkeren die als ongepast worden beschouwd.
+378dadce	Ingeschakeld wordt de video in meerdere shots gemaakt (elk met eigen tekst en duur); uitgeschakeld wordt één enkele prompt gebruikt.
+e798a09c	Verwijdert de achtergrondruis uit de invoeraudio voordat de stem wordt vervangen.
+b8c2764a	Lijst in JSON van de geluidseffecten en wanneer elk wordt afgespeeld, bijvoorbeeld [{"from":0,"to":3,"prompt":"Vogels bij zonsopgang"},{"from":2.5,"to":6,"prompt":"Een trein die in de verte voorbijrijdt"}]. 'from' en 'to' zijn seconden binnen de duur; effecten mogen elkaar overlappen; elke beschrijving mag tot 1500 tekens bevatten.
+4aa600cd	Markeert in het transcript geluiden die geen spraak zijn, zoals gelach en applaus.
+c0680466	Verbetert de verstaanbaarheid van de spraak vóór het vertalen en vermindert achtergrondruis.
+ffc1521b	Verbetert de verstaanbaarheid van de spraak in de audio vóór het synchroniseren en vermindert achtergrondruis.
+df89b2ea	Generatiemodus: quality geeft het beste resultaat; fast is goedkoper en sneller, goed voor concepten.
+f243b818	Conceptmodus: genereert sneller en goedkoper, met lagere kwaliteit. Goed om de prompt te testen.
+eae5cd04	Conceptmodus: genereert een goedkoop voorbeeld, alleen in 480p, om goed te keuren voordat de eindversie wordt gegenereerd.
+4e44c9e8	Verwerkingsengine van Magnific. "automatic" laat de aanbieder kiezen; de overige wijzigen de stijl van de verfijning.
+40d3c333	Camerabeweging van de video (bijvoorbeeld stilstaand, inzoomen, draaien).
+dcf20248	Vermenigvuldigingsfactor van de grootte (van 1 tot 10), gebruikt in de modus 'factor'. Bijv.: 2 verdubbelt breedte en hoogte.
+f9ebafef	PNG-masker met dezelfde afmetingen als de basisafbeelding: bepaalt het te wijzigen gebied.
+6247cc68	PNG-masker met dezelfde afmetingen als de eerste afbeelding: wit is het bewerkbare gebied en zwart blijft behouden. Vereist een invoerafbeelding en beeldverhouding 'auto'.
+47aa8678	Optioneel PNG-masker van de eerste afbeelding: wit wordt bewerkt en zwart blijft behouden. Niet gebruiken samen met de afbeelding met markeringen.
+ced9c9b9	PNG-masker voor lokale bewerking: wit is het te bewerken gebied en zwart blijft behouden; dezelfde afmetingen als de eerste referentie. Niet geldig in 4K/8K.
+ee94ab38	Bewerkingsmasker: wit is het te wijzigen gebied en zwart blijft behouden. Geldt voor de eerste referentieafbeelding en moet dezelfde beeldverhouding hebben (tolerantie van 3%).
+66fe08b4	Optioneel masker met dezelfde afmetingen als de afbeelding: wit is het te bewerken gebied en zwart blijft behouden.
+1544dc6e	Optioneel masker van de eerste afbeelding: witte gebieden worden opnieuw gemaakt en zwarte gebieden blijven behouden. Moet dezelfde beeldverhouding hebben als de eerste afbeelding en kan niet samen met de beeldverhouding worden gebruikt.
+56ae99af	Optioneel masker: wit markeert de te bewerken gebieden en zwart de gebieden die blijven zoals ze zijn.
+84bd0603	Generatiemethode: 'euler' is sneller; 'heun' kan meer kwaliteit geven en duurt langer.
+26b9f460	Scherpte van het resultaat: lage waarden geven een zachter en natuurlijker uiterlijk; 5 is het maximum.
+b7b4469d	Naam van de stem (standaard 'Rachel'). Voorbeelden: Aria, Roger, Sarah, Laura, Charlie, George, Callum, River, Liam, Charlotte, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily, Bill.
+f3aefa2f	Detailniveau van de tijden in het transcript: geen, per woord of per teken.
+4ca2bf84	Niveau van creatieve details. Hoge waarden voegen meer textuur toe.
+45dd7a5b	Kwaliteitsniveau van het resultaat. Een hogere kwaliteit kost meestal meer en duurt langer.
+c8ac43e6	In rekening gebracht resolutieniveau: 1k en 1.5k kosten evenveel; 2k kost het dubbele.
+b6156d40	Resolutieniveau: 1k en 1.5k kosten evenveel; 3k is het hoogste (ongeveer 8,3 megapixels) en het duurst.
+6498e1e7	Resolutieniveau; de beeldverhouding komt uit het verzoek (schrijf die in de prompt). Hogere waarden geven meer detail, duren langer en kunnen meer kosten.
+1063ef75	Aantal generatiestappen: meer stappen kunnen meer detail geven, maar duren langer.
+afb4c81a	Getal dat de willekeurige startwaarde van de generatie vastlegt: met hetzelfde verzoek en hetzelfde getal heeft het resultaat de neiging zich te herhalen.
+43ec06c7	Getal dat de willekeurige startwaarde van de generatie vastlegt: met dezelfde tekst, dezelfde stem en hetzelfde getal heeft het resultaat de neiging zich te herhalen.
+5f2953d5	Getal dat de willekeurige keuze van het model vastzet: dezelfde waarde met hetzelfde verzoek herhaalt het resultaat meestal, zonder garantie dat het identiek is. Leeg betekent een willekeurig resultaat.
+e8f1492c	Getal dat de willekeurige keuze van het model vastzet: dezelfde waarde met hetzelfde verzoek herhaalt het resultaat meestal. Leeg (of -1, indien toegestaan) betekent een willekeurig resultaat.
+f5cfe665	Getal dat de willekeurige keuze van het model vastzet: dezelfde waarde met hetzelfde verzoek herhaalt het resultaat meestal. Leeg betekent een willekeurig resultaat.
+ee545231	Getal dat de willekeurige keuze van het model vastzet: dezelfde waarde met hetzelfde verzoek herhaalt het resultaat meestal. Leeg of -1 betekent een willekeurig resultaat.
+cb8c520b	Getal dat de willekeurige keuze van het model vastzet: dezelfde waarde met hetzelfde verzoek herhaalt het resultaat meestal. Leeg betekent een willekeurig resultaat.
+5b090b79	Getal dat de willekeurige keuze van het resultaat vastzet: hetzelfde verzoek met dezelfde seed levert meestal hetzelfde resultaat op. Laat leeg om elke keer te variëren.
+5a269008	Getal dat de willekeurige keuze vastzet: dezelfde waarde geeft meestal vergelijkbare resultaten (er is geen garantie voor identieke uitvoer). Leeg, -1 of 0 kiest willekeurig.
+c402b6aa	Het model herschrijft je tekst voordat het genereert: standard herschrijft volledig en volgt lange verzoeken beter; fast herschrijft licht, genereert veel sneller en volgt complexe verzoeken minder goed.
+5a7354c8	Hoeveel de invoerafbeelding mag veranderen: 0 behoudt het origineel, 1 negeert het origineel bijna.
+55a66a4a	Hoe strikt het model de prompt volgt: hoge waarden volgen de tekst letterlijk; lage waarden geven meer creatieve vrijheid.
+f34c2944	Hoeveel nieuwe details het model mag verzinnen. Hoge waarden veranderen de afbeelding meer.
+54361b41	Hoe trouw het resultaat aan de originele afbeelding blijft.
+130fe03b	Hoeveel de video mag veranderen: lagere waarden behouden meer van het origineel; 1 is de standaardwaarde en waarden tot 1,5 passen de bewerking sterker toe.
+8b6c5a36	Wat NIET in de video mag voorkomen (maximaal 500 tekens).
+17b6ef83	Wat NIET in de video mag voorkomen (bijvoorbeeld: tekst, watermerk, onscherp beeld). Optioneel.
+64e077d3	Wat uit de opname geïsoleerd moet worden, in één zin (bijvoorbeeld "de stem van de vrouw" of "het geluid van de gitaar"). Het model scheidt alleen dat geluid van de rest.
+31813137	Wat het model in het resultaat moet vermijden, bijvoorbeeld: onscherp, tekst in de afbeelding, watermerk, misvormde handen.
+326dda31	Wat je NIET in de video wilt zien (bijvoorbeeld "onscherp, vervormd, tekst op het scherm").
+2045c534	De tekst die de avatar gaat uitspreken (maximaal 5.000 tekens).
+a45b514e	De tekst die wordt uitgesproken (van 1 tot 10.000 tekens), als platte tekst. Hoe natuurlijker de interpunctie, hoe natuurlijker de spraak.
+edb9228d	De video van je computer waarvan de lippen worden aangepast aan de nieuwe spraak (MP4 of WebM, tot 50 MB). Het bestand wordt pas na jouw toestemming naar het HeyGen-account verzonden.
+878f9437	De video van je computer die wordt vertaald en nagesynchroniseerd (MP4 of WebM, tot 50 MB). Het bestand wordt pas na jouw toestemming naar het HeyGen-account verzonden.
+bca50253	De audio die gescheiden moet worden (WAV of MP3, van 2 tot 360 seconden, tot 90 MB). Het resultaat bevat maximaal 6 sporen: het eerste wordt het resultaat van de taak en de overige blijven in dezelfde map.
+a8755a5e	De audio van je computer die de persoon in de video gaat "zeggen" (MP3 of WAV, tot 50 MB).
+a0d2ab2b	Waar bewerken: "auto" het model vindt het gebied, "none" behandelt de hele afbeelding. (De API accepteert ook een kader [x1,y1,x2,y2], niet bevestigd.)
+3985ee56	Optioneel: beschrijf de afbeelding om de toegevoegde details te sturen.
+e6f8dee0	Optioneel: stem-id's van de provider (speaker://ID), gescheiden door spatie of komma. Ze tellen mee met de referentie-audio (maximaal 6 in totaal). Kunnen niet met een afbeelding worden gecombineerd.
+60c36805	Optioneel: exacte grootte in pixels, in het formaat breedte x hoogte (bijvoorbeeld 2048x2048). Indien ingevuld, geldt dit in plaats van het niveau hierboven. Het totale aantal pixels en de verhouding hebben limieten per model.
+3ea82e20	Optionele transparante PNG met cirkels, pijlen of aantekeningen op de eerste afbeelding, die laat zien waar en hoe bewerkt moet worden. Niet gebruiken samen met het masker.
+7966ad1f	Generatiestappen (3 tot 60): meer stappen kunnen de kwaliteit verbeteren en duren langer.
+d0921a74	Verfijningsstappen van de afbeelding: meer stappen geven meestal meer kwaliteit, maar duren langer en kunnen meer kosten.
+7f4601ce	Laat het model afbeeldingen op het web zoeken als basis. Kost US$ 0,014 extra per gebruik.
+2e174e0f	Laat het model het internet raadplegen om te antwoorden. Kan de kosten verhogen.
+5f772d2e	Laat het model het web live raadplegen om feitelijk correct te zijn. Kost US$ 0,014 extra per gebruik.
+ad924c59	Laat het model actuele informatie van het web raadplegen om feiten en verwijzingen goed te krijgen.
+ea7039b7	Laat het model het internet raadplegen om de video samen te stellen. Geldt alleen voor tekst naar video, zonder invoerafbeeldingen of -video's.
+1e665ba3	Laat het model de video in meerdere shots (opnamen) verdelen in plaats van één doorlopende opname.
+ab08aee8	Eerste afbeelding van de video (optioneel). Kan niet worden gecombineerd met referentieafbeeldingen.
+500d4af6	Beeldverhouding (breedte:hoogte) van de afbeelding.
+52c25f59	Beeldverhouding (breedte:hoogte) van het resultaat, bijvoorbeeld 16:9 voor breedbeeld en 9:16 voor staand.
+fefe62b3	Beeldverhouding (breedte:hoogte) van het resultaat, bijvoorbeeld 16:9 voor breedbeeld en 9:16 voor staand. Automatisch volgt de referenties.
+7c653c47	Beeldverhouding (breedte:hoogte) van het resultaat, bijvoorbeeld 16:9 voor breedbeeld en 9:16 voor staand. Leeg volgt de beeldverhouding van de verzonden afbeelding.
+52521a0a	Beeldverhouding (breedte:hoogte) van het resultaat, bijvoorbeeld 16:9 voor breedbeeld en 9:16 voor staand. Leeg volgt de beeldverhouding van de verzonden afbeelding; niet gebruiken samen met het masker.
+28c1b4ad	Beeldverhouding (breedte:hoogte) van het resultaat, bijvoorbeeld 16:9 voor breedbeeld en 9:16 voor staand. Leeg volgt de verzonden video.
+407eac72	Beeldverhouding (breedte:hoogte) van de video.
+33c8a32a	Beeldverhouding (breedte:hoogte) van de video. "adaptive" laat het model kiezen op basis van het verzoek en de verzonden afbeeldingen.
+03b35f71	Beeldverhouding (breedte:hoogte). "adaptive" laat het model kiezen op basis van het verzoek of behoudt de beeldverhouding van de afbeelding van het eerste frame.
+1e1f12f3	Beeldverhouding van de afbeelding (breedte:hoogte): 16:9 is liggend, 9:16 is staand (Reels, Shorts), 1:1 is vierkant. 'auto' laat het model kiezen op basis van de tekst.
+48301253	Beeldverhouding van de afbeelding (vierkant, liggend, staand...).
+beab7714	Beeldverhouding van de afbeelding of video (breedte:hoogte): 16:9 is liggend, 9:16 is staand (Reels, Shorts), 1:1 is vierkant.
+e6375d6e	Beeldverhouding van het resultaat (breedte:hoogte): 16:9 is liggend, 9:16 is staand (Reels, Shorts), 1:1 is vierkant. Bij 'auto' (of 'adaptive') volgt het model de invoerafbeelding, als die er is.
+4595afef	Beeldverhouding van de video (liggend, staand, vierkant). Met een startafbeelding of referenties volgt "adaptive" de afbeelding.
+9be56866	Beeldverhouding van de video (liggend, staand, vierkant...).
+0502c54c	Beeldverhouding van de video (breedte:hoogte).
+7713e337	Beeldverhouding van de video (breedte:hoogte): 16:9 liggend, 9:16 staand, 1:1 vierkant.
+4520e90c	Beeldverhouding van de video. 'auto' volgt de afbeelding.
+80f00e3b	Beeldverhouding van de video: 16:9 liggend of 9:16 staand (Reels, Shorts).
+c18ca81f	Beeldverhouding van de video: liggend (16:9), staand voor telefoon (9:16) of vierkant (1:1). Met een startafbeelding volgt de beeldverhouding de afbeelding.
+42a04002	Beeldverhouding van de video; 'adaptive' kiest zelf (en volgt de invoermedia, indien aanwezig).
+9ab37a65	Een begin- of eindframe is niet te combineren met referentiebestanden.
+cfb2730d	Begin- of eindframes zijn niet te combineren met referentieafbeeldingen of -video's.
+e8fb2f5b	Frames per seconde van de uitvoer (15 tot 240). Leeg behoudt die van de originele video; een andere waarde interpoleert frames en kost iets meer.
+fc399843	Frames per seconde van de video (24, 25, 48 of 50): 24 en 25 zijn de bioscoopstandaard; 48 en 50 geven vloeiender beweging. Verandert de prijs niet.
+682233d8	Frames per seconde van de video. 24 is de bioscoopstandaard; hogere waarden maken de beweging vloeiender en kunnen meer kosten.
+519072a1	Kwaliteit van de bewerking: "very_low" is de goedkoopste, "high" is de meest gedetailleerde en veel duurder.
+153fd95e	Kwaliteit van de afbeelding: "very_low" is de goedkoopste (tot 4 MP), "high" is de meest gedetailleerde en de duurste.
+9e93805e	Kwaliteit van de rendering: low is snel en goedkoop, medium is een balans, high geeft meer detail en kost veel meer.
+ccd3c9be	Kwaliteit van de rendering: hogere niveaus voegen detail toe en kosten meer (max is het duurst).
+a196e06d	Kwaliteit van de synchronisatie: "speed" is sneller en goedkoper; "precision" volgt de lippen beter, met meer wachttijd en kosten. Wat elke optie doet, staat in de lijst.
+1fb037bd	Kwaliteit van vertaling en nasynchronisatie: "speed" is sneller en goedkoper; "precision" is nauwkeuriger, met meer wachttijd en kosten. Wat elke optie doet, staat in de lijst.
+d16ecf5d	Kwaliteit van de MP3 in het formaat codec_samplefrequentie_bitrate: hogere getallen geven beter geluid en grotere bestanden.
+6518ae33	Kwaliteit van het resultaat. 'low' is sneller en goedkoper; 'high' is gedetailleerder en kost meer.
+13acf904	Kwaliteit van de video. 1080p en 4K kosten meer (4K kost het drievoudige).
+326f734f	Kwaliteit van de video. 480P is goedkoper en 1080P is het scherpst en duurst.
+1d463740	Kwaliteit van de video. Hogere resoluties kosten meer per seconde.
+98611148	Kwaliteit: 'std' genereert in 720p, 'pro' in 1080p en '4K' in 2160p (trager en duurder).
+96212765	Hoeveel afbeeldingen tegelijk worden gegenereerd (van 1 tot 10). Elke afbeelding wordt in rekening gebracht.
+1d61660c	Hoeveel afbeeldingen tegelijk worden gegenereerd (van 1 tot 4).
+a45a6338	Hoeveel afbeeldingen tegelijk worden gegenereerd (van 1 tot 4). Elke afbeelding wordt in rekening gebracht.
+3fb1257c	Hoeveel afbeeldingen tegelijk worden gegenereerd. Elke afbeelding wordt in rekening gebracht.
+dde6e1b4	Hoeveel mensen er in de audio spreken. Helpt de stemmen te scheiden; leeg schat het model het zelf in.
+59518c8b	Hoeveel pogingen het model doet voordat het de beste scheiding kiest (van 1 tot 8): hogere waarden verbeteren het resultaat en duren langer.
+e85fdb14	Hoeveel keer de afbeelding wordt vergroot. Grotere vergrotingen kosten meer.
+34d90c0e	Hoeveel keer de resolutie wordt vergroot: 1 verbetert alleen de kwaliteit, 2 verdubbelt en 4 vervierdubbelt (duurder en trager).
+33067a6a	Hoeveel keer breedte en hoogte worden vergroot: 1 verbetert de kwaliteit zonder de grootte te vergroten, 2 verdubbelt en 4 vervierdubbelt (duurder en trager).
+448b7ad4	Hoeveelheid gegevens per seconde van de video: hoog geeft meer beeldkwaliteit en een groter bestand. Wat elke optie doet, staat in de lijst.
+e039684c	Hoeveelheid ruis bij het genereren (0 tot 1): lagere waarden houden de afbeelding trouwer; hogere verzinnen meer detail.
+4374fae9	Hoeveelheid fijne textuur per oppervlak. Hoge waarden genereren meer patronen.
+9e28d45a	Hoeveel HeyGen je tekst herschrijft om het resultaat te verbeteren. Wat elke optie doet, staat in de lijst.
+422da698	Hoeveel beweging het model aan de elementen van de scène geeft; 'auto' laat het model beslissen.
+059ba8c6	Hoeveel het model "nadenkt" voordat het genereert: meer redeneren verbetert complexe prompts, maar duurt langer en kan meer kosten.
+77134017	Hoeveel het model "nadenkt" voordat het genereert: meer redeneren volgt complexe verzoeken meestal beter, maar duurt langer en kost meer. Wat elke optie doet, staat in de lijst.
+fdeffecb	Hoeveel het model 'nadenkt' voordat het tekent. Hogere niveaus verbeteren complexe composities, maar duren langer en kosten meer.
+373a4ea6	Hoe strikt het model de tekst volgt: hoge waarden volgen de prompt letterlijk; lage geven meer vrijheid.
+44edc3be	Hoeveel het model plant voordat het tekent: hoger verbetert de indeling bij gedetailleerde verzoeken en duurt iets langer, zonder de prijs te veranderen.
+8b8ac4a2	Hoeveel het model redeneert voordat het antwoordt. Meer inspanning verbetert moeilijke antwoorden meestal, maar kost meer en duurt langer.
+4770f609	Hoe letterlijk het model de tekst volgt (0 tot 1). Hoge waarden geven trouwere en minder gevarieerde resultaten.
+d0d1ff2e	Hoe letterlijk het model de tekst volgt: hoge waarden volgen het verzoek beter, met minder variatie; lage waarden geven meer vrijheid en variatie.
+ebe046ae	Hoe sterk het model de tekst volgt: hoge waarden volgen het verzoek beter, met minder creativiteit; lage waarden geven meer vrijheid.
+8983eb56	Hoe sterk het resultaat de tekst volgt (0 tot 1): hoge waarden variëren minder; lage geven meer vrijheid.
+0f5f4af2	Herschrijft automatisch prompts die het inhoudsbeleid zou weigeren.
+8152c3de	Automatisch herschrijven van de prompt: "on" verbetert de tekst altijd, "auto" beslist op basis van de inhoud, "off" gebruikt de tekst precies zoals geschreven. Geldt niet met een referentieafbeelding.
+d34f53f4	Herschrijven van je tekst door de provider: 'disabled' verandert niets; 'balanced' is snel (circa 1 s); 'quality' duurt tot 30 s en verrijkt meer.
+c7a8c0c0	Verfijnt de kleuren van de randen van het object om halo's van de oude achtergrond te voorkomen.
+15a301fb	Alibaba Cloud-regio waarin het model wordt uitgevoerd. Alibaba scheidt de resources per regio: de API-sleutel, de Workspace en het adres moeten uit DEZELFDE regio komen. Je kunt alleen een regio kiezen die je al hebt ingesteld onder Providers › Alibaba Cloud Model Studio › Regio's. De knop "?" van elke regio daar legt de code en het gebruikte adres uit.
+45738f02	Doelresolutie van de vergroting: hoe hoger, hoe meer detail en hoe hoger de kosten.
+c85d52cf	Doelresolutie van de vergroting: hoe hoger, hoe meer pixels in de uitvoer.
+1ca8c566	Doelresolutie: 4k is de hoogste en kost vier keer zoveel als 1080p; 2k kost het dubbele.
+8206d6da	Resolutie van de afbeelding. Hogere resoluties kosten meer.
+9c83f336	Resolutie van de afbeelding: hogere waarden geven meer scherpte en kosten meer.
+be355769	Doelresolutie in de modus 'target' (2160p komt overeen met 4K).
+ef3818ac	Resolutie van de video. 1080p en 2k kosten ongeveer 3 keer zoveel als 768p en vereisen bij tekst en referenties de beeldverhouding 16:9 of 9:16.
+5ea11913	Resolutie van de video. 1080p kan meer kosten.
+c4f5d752	Resolutie van de video: 1080P is scherper, duurt langer en kost meer.
+96f3ecbd	Resolutie van de video: 768p is de native; 480p is sneller en goedkoper; 540p zit ertussenin; 1080p is de beste kwaliteit en kost het dubbele van 768p.
+806ce17b	Resolutie van de video: 768p is de native grootte; 480p is sneller en goedkoper; 540p zit ertussenin; 1080p is de beste kwaliteit, langzamer en het duurst.
+f6b23ee0	Resolutie van de video: hogere waarden geven meer scherpte en kosten meer.
+99167a48	Resolutie van de video: hogere waarden geven meer scherpte, duren langer en kosten veel meer.
+50397f7c	Resolutie van de video: hogere waarden geven meer scherpte, duren langer en kosten veel meer. 4k is native (3840x2160).
+d759eac1	Resolutie van de video: hogere waarden geven meer scherpte, duren langer en kosten meer.
+39f84ce4	Interne resolutie van de uitsnede: hoger geeft nauwkeurigere randen en duurt langer (2304x2304 alleen met 'General Use (Dynamic)').
+dde61d67	Strengheid van het veiligheidsfilter van de provider: lagere waarden blokkeren meer inhoud; hogere waarden laten meer door.
+386d4330	Strengheid van het veiligheidsfilter: 1 blokkeert meer inhoud en 6 laat meer door.
+e4540846	Indien ingeschakeld krijgt de afbeelding het label "AI generated" rechtsonder.
+1f053572	Indien ingeschakeld levert het alleen de vertaalde audio, zonder het beeld van de video opnieuw te maken.
+f7a1303d	Indien ingeschakeld is de muziek gegarandeerd instrumentaal; uitgeschakeld bepaalt de tekst of er zang is.
+b4ccd893	Indien ingeschakeld wordt nieuwe audio gegenereerd voor de bewerkte video; uitgeschakeld blijft het audiospoor van de originele video behouden.
+e298620d	Indien ingeschakeld wordt nieuwe audio gegenereerd voor de bewerkte video; uitgeschakeld blijft de audio van de originele video behouden.
+659e1ca5	Indien ingeschakeld wordt audio gegenereerd voor het nieuwe fragment; de originele audio blijft behouden.
+063c658b	Indien ingeschakeld blijft het geluid van de referentievideo behouden in plaats van nieuwe audio te genereren. Vereist minstens één referentievideo.
+077e71d4	Indien ingeschakeld blijft het geluid van de originele video behouden in plaats van nieuwe gesynchroniseerde audio te genereren.
+82858806	Indien ingeschakeld worden getallen in Engelse teksten beter uitgesproken.
+4da188bd	Indien ingeschakeld wordt het effect gemaakt om zonder hoorbare overgang aan het einde te herhalen, handig voor doorlopende omgevingsgeluiden en achtergronden.
+405c74d8	Indien ingeschakeld raadpleegt het model het web om actuele informatie bij het genereren te gebruiken (er geldt een toeslag).
+005bffa3	Indien ingeschakeld raadpleegt het model afbeeldingen op het web als visuele referentie (er geldt een toeslag).
+3044298b	Indien ingeschakeld genereert het model geluid dat synchroon loopt met de video (spraak, omgeving, muziek); uitgeschakeld is de video stil.
+ff9a7525	Indien ingeschakeld genereert het model geluid dat synchroon loopt met de video; uitgeschakeld is de video stil.
+29e79d01	Indien ingeschakeld genereert het model synchroon geluid; uitgeschakeld is de video stil en kost hij de helft.
+e1cd4711	Indien ingeschakeld probeert het model de fragmenten te voorspellen waarin het gevraagde geluid voorkomt, wat helpt bij lange opnamen met stiltes.
+d15a5478	Indien ingeschakeld herschrijft en verrijkt de dienst je tekst vóór het genereren, wat helpt bij korte opdrachten.
+10c9e3cc	Indien ingeschakeld herschrijft en verrijkt de dienst je tekst vóór het genereren, wat helpt bij korte opdrachten; uitgeschakeld wordt de tekst precies gebruikt zoals je hem hebt geschreven.
+d758d073	Indien ingeschakeld herschrijft en verrijkt de dienst je tekst vóór het genereren; het duurt iets langer.
+26d40074	Indien ingeschakeld krijgt de video het label "AI Generated" rechtsonder.
+4057fa7e	Indien ingeschakeld krijgt de video het label "AI generated" rechtsonder.
+48cdb1ac	Indien ingeschakeld heeft de video geluid (spraak en effecten); uitgeschakeld is hij stil.
+c06175ec	Indien ingeschakeld krijgt de audio een hoorbare identificatie als door AI gegenereerde inhoud.
+bccacdd8	Indien ingeschakeld wordt het muziekspoor uit het resultaat verwijderd en blijft alleen de spraak over.
+57bc90d7	Indien ingeschakeld wordt geprobeerd de camera stil te houden (zonder garantie).
+c421b12b	Indien ingeschakeld wordt de daluurmodus gebruikt: kost minder credits, maar het genereren kan tot 48 uur duren en werkt alleen met de audio UITGESCHAKELD.
+a21e45a7	Zonder invoerafbeelding geef je width en height op (toegestane paren: 1280x720, 720x1280, 940x940, 1460x624, 1920x1080, 1080x1920, 1440x1440, 2200x940, 3840x2160, 2160x3840, 2880x2880, 4396x1884).
+3660bb29	Splitst de transcriptie per persoon en geeft aan wie elk fragment spreekt.
+f697effd	Alleen voor de kostenberekening (wordt niet verzonden): hoeveel seconden audio je verwacht te ontvangen. De aanbieder rekent af op de werkelijke duur van het resultaat.
+94478c06	Formaat van de gegenereerde afbeelding. Grotere formaten kosten doorgaans meer.
+38de088e	Formaat van de afbeelding. Kies bij genereren 1K tot 8K; bij het vergroten van de resolutie (settings.task = upscale) is het verplicht en worden alleen 2K, 4K of 8K geaccepteerd. Groter kost meer.
+702245ed	Formaat van de afbeelding: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP; "auto" kiest op basis van de prompt. Hogere resolutie kost meer. Met een referentieafbeelding bepaalt de eerste de beeldverhouding.
+8904a84c	Formaat van de afbeelding: 1K, 1.5K, 2K of 3K (3K levert ongeveer 8 megapixels op). Grotere formaten maken de afbeelding scherper en kosten meer.
+83bb6216	Formaat van de afbeelding: 1K, 1.5K, 2K of 3K. Bij 3K moet je een vaste beeldverhouding kiezen (niet 'auto').
+0f07d0dc	Formaat van de afbeelding: vierkant, staand (portrait) of liggend (landscape). 'auto' volgt de invoerafbeeldingen of het model kiest.
+a8d80cce	Formaat van het resultaat.
+30b85868	Formaat van de video in pixels (breedte*hoogte). Waarden tot 1280*720 en gelijkwaardige vallen in de 720P-klasse; grotere vallen in de 1080P-klasse en kosten meer.
+b1953283	Formaat en scherpte van de afbeelding. Hogere resoluties kosten meer en duren langer.
+43b81c62	Formaat en scherpte. 4K kost het dubbele.
+bbd0344f	Formaat en kwaliteit van het resultaat. Hogere resoluties maken de afbeelding scherper en kosten doorgaans meer.
+d10f7545	Formaat en kwaliteit van het resultaat. Hogere resoluties maken de afbeelding of video scherper en kosten doorgaans meer.
+5aa5641e	Formaat en kwaliteit van de video. Hogere resoluties zijn scherper en kosten meer. Met invoermedia volgt het de beeldverhouding daarvan. Kan niet samen met breedte/hoogte worden gebruikt.
+f9a9347f	Formaat en kwaliteit van de video. Hogere resoluties zijn scherper en kosten meer. Kan niet samen met breedte/hoogte worden gebruikt.
+79c8d337	Eindformaat van de afbeelding: hogere niveaus geven meer detail, duren langer en kosten meer.
+39cfaaca	Eindformaat van de afbeelding: hogere niveaus geven meer detail, duren langer en kosten meer. 8k is het maximum.
+5d0a7bd8	Maximale lengte van het antwoord, in tokens (elke token is ongeveer driekwart woord). Langere antwoorden kosten meer.
+6f66b2e8	Samplefrequentie van de audio: hogere waarden geven natuurgetrouwer geluid en grotere bestanden.
+290adaa5	Samplefrequentie in Hz. Leeg gebruikt 44100 (48000 bij OGG Opus, dat alleen 48000 accepteert).
+63b76df4	Uit te spreken tekst en regie-instructies: wie spreekt, taal, emotie, tempo, muziek en effecten.
+d209ff97	Uit te spreken tekst (tot 10.000 tekens). Accepteert emotiemarkeringen zoals [laughs], [whispers], [sighs], [excitedly], die ook meetellen voor de limiet.
+b2c5ed2f	Uit te spreken tekst (tot 10.000 tekens). Gebruik <#x#> tussen woorden om een pauze van 0,01 tot 99,99 seconden in te voegen.
+60781fb3	Uit te spreken tekst (tot 15.000 tekens). Accepteert [laugh], [pause], [sigh] en fragmenten zoals <whisper>gefluister</whisper> of <slow>langzaam</slow>.
+8eb46026	Ondersteunende tekst met eigennamen, afkortingen of het onderwerp, zodat het model de spelling goed krijgt. Moet in de taal van de audio zijn. Leeg wordt er niets verzonden.
+ef60fb90	Tekst die het model voorleest of omzet in spraak.
+febe946f	Uit te spreken tekst, tot 10.000 tekens. Accepteert uitdrukkingstags zoals [whispering] (fluisterend) en [laughing] (lachend).
+77bf0e68	Uit te spreken tekst. Accepteert emotietags tussen vierkante haken, zoals [laughs].
+c0eaa25d	Type afbeelding, zodat de verfijning zich eraan aanpast (portretten, illustraties, landschappen, 3D-renders...).
+ae0f2a0a	Type tekststuring (geavanceerd). De standaardwaarde 'apg' voldoet in de meeste gevallen.
+66ccec36	Type taak: "edit" wijzigt de bronvideo, "extend" zet de video voort voorbij het einde en "reference" maakt een nieuwe clip op basis van de referentiemedia. Leeg beslist de prompt.
+c60c4384	Toonhoogte van de stem in halve tonen, van -12 (lager) tot 12 (hoger). 0 behoudt de toonhoogte.
+64ff6b2b	Toonhoogte van de stem in halve tonen: 0 is normaal, negatief maakt lager en positief hoger (-12 tot 12).
+a7c9c130	Toonhoogte in halve tonen (-12 tot 12); 0 is normaal, negatief is lager.
+41e7cb8a	Een afbeelding van de scène (tot 10 MB, 300 tot 6000 px per zijde) zodat het model de audio daarop afstemt. Niet combineren met referentie-audio.
+e2bb083e	Gebruik resolution (alleen met invoerafbeelding) of width/height, niet allebei.
+178a79ab	Gebruik resolution of width/height, niet allebei.
+c7c7068e	Variant van de uitsnede: 'Portrait' is ideaal voor personen, 'Matting' voor fijne randen zoals haar, 'Heavy' is nauwkeuriger en 'Light 2K' verwerkt grote afbeeldingen.
+7908801d	Spreeksnelheid (0,5 tot 2); 1 is normaal.
+1f703284	Spreeksnelheid (0,5 tot 2); 1 is de normale snelheid.
+7352acd6	Spreeksnelheid: 1 is normaal, lager is langzamer en hoger is sneller (0,5 tot 2).
+423b4bde	Spreeksnelheid: 1 is normaal; lagere waarden spreken langzamer en hogere sneller (0,75 tot 1,25).
+c7c77642	Spreeksnelheid: van -50 (ongeveer de helft) tot 100 (ongeveer het dubbele). 0 behoudt de snelheid.
+3d7a5ded	Generatiesnelheid: 'high' is sneller, maar kan de kwaliteit iets verlagen.
+7fc06cf5	Versie van het muziekmodel. "clip" is sneller en genereert korte fragmenten; "pro" volgt de opdracht nauwkeuriger. Wat elke optie doet, staat in de lijst.
+bda268e3	Versie van het stemmodel van HeyGen. Wat elke optie doet, staat in de lijst.
+f2a998ce	Volume (0,5 tot 2); 1 is normaal.
+f8dd929b	Volume van de spraak (0,5 tot 2); 1 is het normale volume.
+4a8398c9	Volume van de spraak: 1 is normaal; hogere waarden maken de stem luider (0,1 tot 10).
+f3977377	Volume: van -50 (ongeveer de helft) tot 100 (ongeveer het dubbele). 0 behoudt het volume.
+13e18862	Stem van de verteller. Elke naam is een andere stem van xAI.
+b7a17508	Stem die de tekst voorleest. Het zijn de 20 stemmen van de aanbieder (onder andere Adam, Alice, Brian, Sarah); de verzonden waarde is de stem-ID.
+1f98a304	Stem voor de spraak: de naam van een kant-en-klare stem (standaard Alicia) of de identificatie van een willekeurige ElevenLabs-stem.
+423ee375	Gebruikte stem: een identificatie van een getrainde stem of een van de 17 systeemstemmen (bijvoorbeeld Wise_Woman, Friendly_Person, Calm_Woman, Deep_Voice_Man).
+0b74bb94	Referentiestemmen (MP3 of WAV, 2 tot 30 s per stuk, tot 15 MB per stuk, 180 s in totaal, maximaal 6). Noem ze in de volgorde van verzending. Niet combineren met een referentieafbeelding.
+a3f4e377	Video om te vergroten (MP4 of MOV, tot 50 MB).
+63a43a60	Video om te vergroten.
+3cd5c749	Video om te bewerken (tot 200 MB, tot 241 frames, constant 20 tot 30 fps, langste zijde tot 1920 px). De uitvoer behoudt formaat, framerate, duur en audio. De app verzendt bestanden tot 50 MB.
+baf82bd4	Video om te bewerken (van 3 tot 30 s; langer dan 30 s wordt ingekort).
+81267384	Video om te bewerken. Video's langer dan 15 s worden ingekort tot 15 s.
+b05359c5	Video om te bewerken. Video's langer dan 30 s worden ingekort tot 30 s; korter dan 4 s worden verlengd tot 4 s.
+7a098316	Video om te verlengen. De voortzetting gebruikt de laatste 30 seconden als context en gaat verder vanaf het einde.
+686dc328	Video om te verlengen: het nieuwe fragment begint bij het laatste frame en wordt aan het origineel toegevoegd.
+461be34a	Video om te verbeteren (tot 9000 frames).
+d9b77f5a	Video met de ruwe compositie: het element dat al bij benadering is geplaatst (tot 200 MB, tot 20 s, constant 20 tot 60 fps). Het model integreert het in de scène en de uitvoer behoudt formaat, framerate en audio. De app verzendt bestanden tot 50 MB.
+c89c4a01	Video waarvan de achtergrond wordt verwijderd of vervangen.
+ac277ab2	Bronvideo (2 tot 45 s, tot 100 MB) om te bewerken of te verlengen. Kan niet worden gecombineerd met referentievideo's, breedte/hoogte of frameafbeeldingen. De app verzendt bestanden tot 50 MB.
+888ddc5d	Bronvideo. Invoer langer dan 120 s wordt vóór de verlenging ingekort tot de laatste 120 s.
+0f2b4389	Referentievideo (MP4, MOV of WebM, tot 100 MB en 10 min) die het model als context voor de afbeelding gebruikt.
+072e2373	Video van een pratend persoon met zichtbaar gezicht (tot 100 MB, van 0,9 s tot 7200 s). De app verzendt bestanden tot 50 MB.
+6229697f	Optionele video die achter het onderwerp wordt geplaatst (herhaalt zich als hij korter is). Heeft voorrang op de achtergrondafbeelding. Werkt alleen met het formaat mp4.
+8568dbb8	Referentievideo's (maximaal 10, elk 2 tot 45 s, tot 100 MB) voor beweging of uiterlijk. De app verzendt bestanden tot 50 MB.
+43873a1e	Referentievideo's (maximaal 5, in totaal hoogstens 30 s) die beweging, camera en ritme sturen.
+4a5ddaa9	Referentievideo's (maximaal 5; MP4 of MOV van 1 tot 15 s, tot 100 MB per stuk; samen tot 15 s).
+64ad5f8a	Referentievideo's (maximaal 8, mp4 of mov, 50 MB en 20 s per stuk). Een video plus een prompt die de wijziging beschrijft, maakt het bewerken van de clip mogelijk. De app verzendt bestanden tot 50 MB.
+3377bacb	Referentievideo's om beweging, camera of stijl te kopiëren. Alleen in de modus "referenties"; maximaal 3, elk tot 16 MB (samen met de audio tot 15 s).
+1c13bf93	Referentievideo's voor beweging, camera of een personage om te volgen. Samen tot 30 seconden; een referentievideo verhoogt de kosten.
+7b9d9750	Referentievideo's waarvan het model beweging, camera of stijl kopieert. De duur van de referentievideo's wordt ook in rekening gebracht.
+c6d1dbf7	Referentievideo's waarvan het model de beweging, de camera of de stijl kopieert.
+b84eb1ca	Eigen audio (spraak of muziek) die de video moet volgen. Geaccepteerde typen en formaat: niet bevestigd.
+e1ddc24e	Audio die het geluid van de video vervangt en de lippen aanstuurt (tot 64 MB, van 0,9 s tot 14400 s). Wordt in de API als inputs.audio gebruikt. De app verzendt bestanden tot 15 MB.
+26193a65	Referentie-audio (maximaal 10, tot 15 MB per stuk, 45 s in totaal) voor stem of muziek. De app verzendt bestanden tot 15 MB.
+32d286dc	Referentie-audio (maximaal 3, elk 5 tot 30 s) die stem en geluid sturen.
+c5f98b65	Referentie-audio (maximaal 5; samen tot 15 s).
+6d58bf38	Referentie-audio (maximaal 8, 20 MB en 20 s per stuk) voor stem of muziek. De app verzendt bestanden tot 15 MB.
+ec3e1f92	Referentie-audio (stem, muziek of ritme) die het model in de video moet volgen.
+be233654	Referentie-audio (stem, muziek of ritme) die de video moet volgen. Alleen in de modus "referenties"; maximaal 3, elk tot 16 MB.
+122a0025	Referentie-audio voor stem of stijl (maximaal 6, WAV of MP3, van 2 tot 30 seconden en tot 15 MB per stuk; in totaal hoogstens 180 seconden). Kan niet worden gecombineerd met een afbeelding.
+bfd57831	Referentie-audio voor stem, muziek of geluidsstijl. Samen tot 30 seconden.
+65a1897c	Optionele referentie-audio (maximaal 3, elk 5 tot 30 s).
+663870f7	Optionele referentie-audio (maximaal 5, samen tot 15 s).
+5d5a4d18	Optionele referentie-audio om de gegenereerde audio te sturen.
+d739f711	Laatste afbeelding van de video (optioneel). Kan niet worden gecombineerd met referentieafbeeldingen.
+29b3db53	Dit model in de lijsten tonen
+b0a3bf55	Dit model uit de lijsten verbergen
+78772827	Model in de lijsten verbergen of tonen
+6db5237a	Verborgen

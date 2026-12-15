@@ -354,6 +354,14 @@ def main():
         keys.update([m['name'], m['source'], m['purpose'], *m['features']])
     # Central de IA: as unidades de cobrança do catálogo de nuvem (texto livre em português) são traduzidas na tela de preços.
     nuvem = json.load(open(os.path.join(ROOT, 'src', 'MeuEditorDeVideo.CloudAIEngine', 'Catalog', 'catalogo-base.json'), encoding='utf-8-sig'))
+    # Ajuda dos parâmetros e mensagens das regras de cada endpoint (texto em português no catálogo; mostrados traduzidos).
+    for ep in nuvem['endpoints']:
+        for par in ep['parameters']:
+            if par.get('help'):
+                keys.add(par['help'])
+        for regra in ep.get('constraints') or []:
+            if isinstance(regra, dict) and isinstance(regra.get('message'), str):
+                keys.add(regra['message'])
     for perfil in nuvem['pricingProfiles']:
         for metrica in perfil['metrics']:
             keys.add(metrica['unit'])

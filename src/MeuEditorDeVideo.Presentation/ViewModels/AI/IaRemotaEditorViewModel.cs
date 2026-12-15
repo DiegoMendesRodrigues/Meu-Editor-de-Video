@@ -190,7 +190,7 @@ public sealed partial class IaRemotaEditorViewModel : ObservableObject, IDisposa
         {
             var keepModel = SelectedModel?.ModelId ?? _restore?.ModelId;
             var keepAccess = SelectedAccess?.Info.Access.Id ?? _restore?.AccessId;
-            var groups = _servico.Accesses
+            var groups = _servico.VisibleAccesses
                 .Select(a => new AcessoViewModel(a, _servico))
                 .Where(a => a.CanUse && a.Info.Endpoint is not null)
                 .GroupBy(a => a.Info.Model.Id)

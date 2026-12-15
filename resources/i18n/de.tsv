@@ -4552,3 +4552,617 @@ a802fbb0	Audio bis 10 s
 0194fdef	Audio bis 5 s
 ff725c07	„{0}“ und {1} weitere Spur(en) desselben Ergebnisses wurden in die Bibliothek importiert (Kategorie „{2}“). Sie sind noch nicht auf der Zeitleiste.
 e76284cb	Dieses Modell ist in Ihrem Konto beim Anbieter nicht aktiviert: Aktivieren Sie es auf der Seite zur Modellaktivierung in der Konsole des Anbieters und versuchen Sie es erneut.
+d4b414b1	"quality" liefert mehr Qualität und Detail; "fast" ist schneller und günstiger.
+2556c2f6	"quality" liefert bessere Typografie, Konsistenz und Detailtreue; "fast" ist günstiger und schneller, gut für viele Bilder.
+9873ac30	"single" erzeugt eine durchgehende Einstellung; "multi" erzeugt mehrere Einstellungen (nur bei aktivierter Prompt-Erweiterung gültig).
+12a79696	"transparent" erzeugt mit transparentem Hintergrund (PNG oder WEBP verwenden); "opaque" erzeugt einen einfarbigen Hintergrund.
+dec4a41f	"upscale" erhöht die Auflösung eines Referenzbilds (bis zu 4x pro Seite) ohne Prompt. Bleibt das Feld leer, wird wie gewohnt erzeugt oder bearbeitet.
+dfb77b97	'factor' multipliziert die Größe mit dem angegebenen Faktor; 'target' vergrößert bis zu einer Zielauflösung.
+7b53ef7a	Die Aufnahme von Ihrem Computer, aus der der Ton getrennt wird (MP3, WAV, FLAC, OGG oder M4A). Das Größenlimit wurde vom Anbieter nicht bestätigt; die App akzeptiert bis zu 10 MB.
+5d3506ff	Das Frame-Bild kann nicht mit Referenzen kombiniert werden.
+4b75f0de	Das Referenzbild kann nicht zusammen mit Stimm-IDs verwendet werden.
+dc451de5	Das Referenzbild kann nicht zusammen mit Referenz-Audios verwendet werden.
+83c09392	Fügt dem Video das Wasserzeichen für KI-generierte Inhalte hinzu.
+a8e1d0a1	Tonhöhe der Stimme in Halbtönen (-12 bis 12); 0 ändert nichts.
+4e38a97a	Höhe des Ergebnisses in Pixeln. Zwischen 512 und 2048 wird sie unverändert gesendet; andere Größen müssen in der Maßtabelle stehen. Muss zusammen mit der Breite gesendet werden und kann nicht mit "resolution" verwendet werden.
+87825dca	Höhe des Ergebnisses in Pixeln. Seiten von 177 bis 11.600 px, Seitenverhältnis von 1:8 bis 8:1. Muss zusammen mit der Breite gesendet werden und kann nicht mit "resolution" verwendet werden.
+4425b68e	Höhe des Ergebnisses in Pixeln. Vielfache von 32; Seitenverhältnis von 1:6 bis 6:1. Muss zusammen mit der Breite gesendet werden und kann nicht mit "resolution" verwendet werden.
+e581c1e7	Höhe des Ergebnisses in Pixeln. Beachten Sie die unter dem Feld angezeigten Grenzen.
+2fe71986	Höhe des Ergebnisses in Pixeln. Verwenden Sie eines der akzeptierten Paare (zum Beispiel 1280x704 bei 720p, 1920x1088 bei 1080p). Muss zusammen mit der Breite gesendet werden und kann nicht mit "resolution" verwendet werden.
+d73a85c1	Höhe des Ergebnisses in Pixeln. Verwenden Sie eines der akzeptierten Paare, zum Beispiel 1920x1080, 1080x1920, 1440x1440, 1280x720. Muss zusammen mit der Breite gesendet werden und kann nicht mit "resolution" verwendet werden.
+3e7b9ee6	Maximale Höhe des Ergebnisses in Pixeln. Sie wirkt als Grenze: Das Seitenverhältnis bleibt erhalten, die Ausgabe kann daher niedriger ausfallen.
+93325370	Audiodatei (oder Videodatei) von Ihrem Computer, die in Text transkribiert wird. Akzeptierte Formate: flac, mp3, mp4, m4a, ogg, wav und webm; maximale Größe 25 MB (bei größeren Dateien ein kompakteres Format verwenden oder die Datei aufteilen).
+f26bcb1e	Audiodatei mit der Originalsprache. Betonung und Emotion bleiben erhalten; nur die Stimme ändert sich.
+433936c8	Audiodatei, aus der die Stimme von Rauschen und anderen Geräuschen getrennt wird.
+642b1c3a	Audio- oder Videodatei von Ihrem Computer, die in Text transkribiert wird.
+fc67a89c	Aktiviert den optionalen Moderationsfilter des Anbieters, der zusätzliche Inhaltskategorien blockiert.
+b1a07007	Sucht im Web nach Informationen für das Bild: bei "auto" entscheidet das Modell, "force" sucht immer, "off" sucht nicht.
+864a4db8	Dinge, die Sie NICHT im Video sehen möchten, zum Beispiel 'Text auf dem Bildschirm, Unschärfe'.
+e2baf47e	Wie das Video erstellt wird: nur aus Text, durch Animation eines Startbilds oder geleitet von Referenzbildern, -videos und -audios. Was jede Option bewirkt, steht in der Liste.
+39911ac2	Wie die Referenzen verwendet werden: 'auto' überlässt dem Modell die Entscheidung, 'reference' erstellt ein neues Video, geleitet von den Referenzen, 'edit' bearbeitet das Referenzvideo und 'extend' verlängert es. Gilt nur, wenn Referenzen vorhanden sind.
+4cd760db	Komprimierung von 0 bis 100 für JPEG oder WebP: Kleinere Werte erzeugen kleinere Dateien mit geringerer Qualität.
+6e819e73	Gleichmäßigkeit des Vortrags: Niedrige Werte machen die Sprache ausdrucksvoller und abwechslungsreicher; hohe Werte machen sie stabiler und vorhersehbarer.
+7b260cd1	Kontrast und Detailreichtum (HDR-Look).
+ea234350	Dateicontainer: MP4 lässt sich überall abspielen; MOV ist für die Postproduktion gedacht und lässt sich in manchen Browsern und Playern eventuell nicht öffnen.
+a630ae8b	Dateicontainer: MP4 lässt sich überall abspielen; MOV ist für die Postproduktion gedacht und lässt sich in manchen Playern eventuell nicht öffnen.
+61ede389	Erzeugt einen Effekt, der sich ohne hörbare Übergänge wiederholt (Loop).
+ad6e7ec1	Sprachcode nach ISO 639-1 (zum Beispiel 'pt', 'en'), um die Sprache der Rede festzulegen.
+1d1633ad	Von 0 bis 1: Je höher der Wert, desto näher kommt die Sprache der gewählten Originalstimme.
+f9c06616	Von 0 bis 1: Werte unter 0,5 machen die Sprache ausdrucksvoller und abwechslungsreicher; über 0,5 stabiler und konsistenter.
+f559fd26	Legt fest, wie der Anbieter Ihren Text vor der Bildgenerierung verbessert. Was jede Option bewirkt, steht in der Liste.
+f2b204c4	Legt den Bildhintergrund fest: vom Modell gewählt, einfarbig oder transparent. Was jede Option bewirkt, steht in der Liste.
+d323d905	Legt fest, ob das Modell vor der Antwort auf die Anfrage nachdenkt: immer, nie oder bei Bedarf. Was jede Option bewirkt, steht in der Liste.
+901e9c66	Legt fest, ob das Modell Ihren Text vor der Videogenerierung mit mehr Details umschreibt. Was jede Option bewirkt, steht in der Liste.
+7196c722	Legt fest, ob der Anbieter Zahlen, Datumsangaben und Abkürzungen vor dem Sprechen ausschreibt (zum Beispiel wird "12" zu "zwölf"). Was jede Option bewirkt, steht in der Liste.
+af9466d6	Lässt das Modell vor der Antwort überlegen. Bessere Antworten bei schwierigen Aufgaben, aber langsamer und teurer.
+d827c62e	Lässt das Modell Ihren Text vor der Generierung umschreiben und anreichern; verbessert das Ergebnis meist, verändert aber etwas, was Sie geschrieben haben.
+77106c49	Lässt den Anbieter Ihren Prompt vor der Generierung umschreiben und anreichern.
+e232a52c	Beschreiben Sie die gewünschte Handlung oder Bewegung ausgehend vom Bild.
+7aa327fd	Beschreiben Sie die Szene und die Bewegung des Videos. Beschreiben Sie bei einem Startbild nur, was sich bewegen soll.
+e43abbb9	Beschreiben Sie die Szene und die Bewegung. Im Prompt geschriebene Dialoge werden im Video gesprochen (der Ton kann nicht ausgeschaltet werden). Prompts auf Englisch werden unterstützt.
+cdac391e	Beschreiben Sie die Szene, die Kamerabewegung, den Stil und die Stimmung des Videos. Je genauer, desto besser das Ergebnis.
+5faead4e	Beschreiben Sie die gewünschte Bearbeitung des Bilds: was geändert und was beibehalten werden soll.
+71f53fd6	Beschreiben Sie die gewünschte Bearbeitung oder das neue Bild, das aus den Referenzbildern erstellt werden soll.
+86d3a264	Beschreiben Sie die Bearbeitung oder das neue Bild anhand der gesendeten Bilder: was geändert und was beibehalten werden soll.
+c1105f9e	Beschreiben Sie das Bild, das Sie aus den Referenzen erzeugen möchten: was beibehalten und was geändert werden soll.
+f7d8f85e	Beschreiben Sie das gewünschte Bild: Motiv, Umgebung, Stil und Beleuchtung.
+8b0b1a77	Beschreiben Sie das Bild: Motiv, Umgebung, Stil, Licht und das gewünschte Seitenverhältnis (zum Beispiel "16:9"). Auf Portugiesisch oder Englisch, bis zu etwa 600 Wörter.
+adb5dccc	Beschreiben Sie die Änderung, die in den bearbeiteten Frames gezeigt wird (zum Beispiel die neue Farbe des Objekts), und wie sie sich über das Video ausbreiten soll.
+e88fea9a	Beschreiben Sie die Musik: Genre, Stimmung, Instrumente, Tempo und wofür sie gedacht ist (zum Beispiel "ruhiger Soundtrack aus Klavier und Streichern für eine Sonnenaufgangsszene"). Mindestens 10 Zeichen.
+5062e734	Beschreiben Sie die Musik: Genre, Stimmung, Instrumente, Tempo und, falls gewünscht, den Text. Je mehr Details, desto näher an Ihrer Vorstellung.
+de18fe43	Beschreiben Sie die Spuren, die Sie trennen möchten, zum Beispiel "Stimme, Hintergrundmusik und Effekte". Bis zu 10.000 Zeichen.
+0038e5ee	Beschreiben Sie Szene, Handlung, Kamera und Ton. Text in Anführungszeichen wird als Dialog gesprochen. Verwenden Sie 'Shot 1 / Shot 2' für mehrere Einstellungen.
+3f718e98	Beschreiben Sie, wie das Bild in Bewegung kommen soll (Handlung, Kamera, Umgebung).
+e59d5f43	Beschreiben Sie, wie das Bild in Bewegung kommen soll: Handlung, Kamera und Ton.
+a14f1844	Beschreiben Sie die gewünschte Bearbeitung in natürlicher Sprache (zum Beispiel die Farbe des Hemds in Blau ändern).
+6566ba2a	Beschreiben Sie Genre, Stimmung, Instrumente, Gesang und, falls gewünscht, den Liedtext (bis zu 4.100 Zeichen).
+d4c47e0d	Beschreiben Sie den gewünschten Soundeffekt, zum Beispiel 'Schritte auf Kies' oder 'fernes Donnern'.
+92c7dfad	Beschreiben Sie den gewünschten Soundeffekt: was das Geräusch erzeugt, die Umgebung und die Intensität (zum Beispiel "langsame Schritte auf nassem Kies, nachts"). Je genauer, desto getreuer das Ergebnis.
+8e036bbf	Beschreiben Sie das hinzugefügte Element und wie es sich in die Szene einfügen soll (Licht, Schatten, Bewegung). Empfohlen, auch wenn die Dokumentation es nicht als erforderlich kennzeichnet.
+b0cf2b44	Beschreiben Sie den Stil der Musik (Genre, Stimmung, Instrumente). Das Modell erzeugt die Stil-Tags und den Text anhand dieses Textes selbst.
+de5e441c	Beschreiben Sie die gewünschte Bewegung ausgehend vom Bild.
+63d552d7	Beschreiben Sie die Bewegung und die Szene, die Sie ausgehend vom Bild möchten (bis zu 1500 Zeichen).
+ae1ceb3d	Beschreiben Sie die Bewegung und die Szene, die Sie ausgehend vom Bild möchten.
+6986b01e	Beschreiben Sie Bewegung, Handlung und Kamera. Bei mehreren Bildern verweisen Sie darauf als @image1, @image2.
+9263c18a	Beschreiben Sie, was Sie erzeugen möchten. Je genauer (Motiv, Umgebung, Stil, Beleuchtung), desto besser wird das Ergebnis in der Regel.
+fdd60d56	Beschreiben Sie, was Sie erzeugen möchten. Je genauer (Motiv, Umgebung, Stil, Beleuchtung), desto besser wird das Ergebnis in der Regel. Verweisen Sie auf die Eingabemedien als image 1, video 1, audio 1.
+c191b7af	Beschreiben Sie, was Sie erzeugen möchten. Je genauer (Motiv, Umgebung, Stil, Beleuchtung), desto besser wird das Ergebnis in der Regel. Erforderlich, außer bei der Auflösungserhöhung (upscale).
+3aa0fb97	Beschreiben Sie, was Sie im Video möchten. Verweisen Sie auf die Referenzmedien als Image 1, Video 1, Audio 1 (ab 1 nummeriert). Je genauer, desto besser.
+edbb50ae	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel.
+d58dfc68	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Verweisen Sie auf die Referenzen als @Image 1, @Video 1 oder @Audio 1 (in der Reihenfolge des Sendens) und geben Sie an, wofür jede dient.
+3243749f	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Verweisen Sie auf die Referenzen als @Image1, @Video1, @Audio1 in der Reihenfolge des Sendens.
+09e78af1	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Verweisen Sie auf die Referenzen nach Typ und Position, etwa Image 1 oder Audio 1.
+13923802	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie die Fortsetzung: Handlung, Kamera, Licht und Stimmung.
+e9e1f35c	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie die Fortsetzung: Handlung, Kamera, Licht und Ton. Der Ton wird zusammen mit dem Bild erzeugt.
+a542cd5c	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie die Bearbeitung (Motiv, Umgebung, Stimmung, Stil ändern). Verweisen Sie auf das Video als @Video1, auf Bilder als @Image1 und auf Audios als @Audio1.
+1b22f117	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie die Bearbeitung, die auf das Video angewendet werden soll (Motiv, Umgebung, Stil ändern ...).
+7ba18e54	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie die Bearbeitung, die auf das Video angewendet werden soll.
+3ff13099	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie Motiv, Handlung, Kamera und Ton.
+2f10d87c	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie Motiv, Handlung, Kamerabewegung und visuellen Stil.
+cbc30621	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie Handlung, Kamera und Ton ausgehend vom Bild.
+c7e77b4a	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Beschreiben Sie die Bewegung, die Szene und den Soundtrack (der Ton wird zusammen erzeugt).
+b3c0d1c8	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Geben Sie an, was im Bild geändert werden soll (zum Beispiel: den Hintergrund durch einen Strand bei Sonnenuntergang ersetzen).
+e662fe46	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Geben Sie an, was im Bild geändert werden soll.
+efe76f80	Beschreiben Sie, was Sie erhalten möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Kann den gewünschten Soundtrack enthalten: Der Ton wird zusammen mit dem Video erzeugt.
+5387a9a6	Beschreiben Sie, was Sie sehen möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel.
+3b35cdfd	Beschreiben Sie, was Sie sehen möchten: Motiv, Handlung, Umgebung, Stil und Beleuchtung. Je genauer, desto besser wird das Ergebnis in der Regel. Erforderlich, wenn kein Bild gesendet wird.
+5e34e35c	Beschreiben Sie den Klang oder die Musik, die Sie hören möchten (Umgebung, Instrumente, Stimmung).
+fbc0fb70	Beschreiben Sie das gewünschte Geräusch (zum Beispiel "Schritte auf nassem Kies"). Je genauer, desto besser das Ergebnis.
+eae4faa7	Beschreiben Sie das gewünschte Video.
+38b0772f	Beschreiben Sie das Video: Motiv, Handlung, Kamera und Ton.
+c5a0f376	Beschreiben Sie das Video: Szene, Handlung, Kamera. Erforderlich im Einzeleinstellungsmodus (multi_shots deaktiviert). Akzeptiert bis zu 2500 Zeichen.
+5f58673c	Beschreiben Sie das Video: wer zu sehen ist, die Handlung, die Kamera, die Umgebung und den Ton.
+25e0d416	Beschreiben Sie das zu erzeugende Audio. Schreiben Sie bei Sprache alle Dialogzeilen vollständig in Anführungszeichen; unvollständige Dialoganweisungen können dazu führen, dass die Anfrage fehlschlägt.
+db6be002	Beschreiben Sie das Audio oder schreiben Sie den zu sprechenden Text, mit der Stimme oder dem Stil der Referenzen. Bis zu 10.000 Zeichen.
+51656f02	Beschreiben Sie das Audio oder schreiben Sie den zu sprechenden Text: Erzählung, Musik oder Soundeffekte, mit Stil, Stimmung und Instrumenten. Bis zu 10.000 Zeichen.
+c40f8a49	Beschreiben Sie das Audio. Dialogzeilen müssen in Anführungszeichen stehen; Prompts nur mit Musik oder Soundeffekten werden abgelehnt. Akzeptiert eine Zeitleiste.
+1b1cb3aa	Dauer der Musik in Millisekunden (3.000 bis 600.000, also 3 s bis 10 min). Bleibt das Feld leer, wählt das Modell.
+7a39c58e	Dauer der Musik in Millisekunden (von 3.000 bis 600.000, also 3 s bis 10 min). Es gibt keine automatische Dauer.
+9f505380	Dauer der Musik in Sekunden (von 5 bis 240).
+19aa5e97	Dauer der Ausgabe in Sekunden (2 bis 15). Bleibt das Feld leer, folgt sie der Dauer des gesendeten Videos.
+f2deecf3	Dauer der Ausgabe in Sekunden (3 bis 30). Bleibt das Feld leer, folgt sie der Dauer des gesendeten Videos.
+a501960c	Dauer des Effekts in Sekunden (von 0,5 bis 22). Leer: Das Modell entscheidet anhand des Textes.
+6c8dd8f0	Dauer des Effekts in Sekunden (von 0,5 bis 30). Bleibt das Feld leer, wählt das Modell die Dauer anhand des Textes.
+b3ed0fb2	Dauer des Effekts in Sekunden (von 0,5 bis 22). Längere Effekte kosten mehr.
+99c64710	Dauer des Ergebnisses in Sekunden. Der akzeptierte Bereich steht unter dem Feld. Akzeptiert das Modell -1, wählt es die Dauer selbst.
+5d7f448d	Dauer des Videos in Sekunden (1 bis 15).
+3e6f7dc7	Dauer des Videos in Sekunden (3 bis 15). Bei mehreren Einstellungen muss sie der Summe der Einstellungsdauern entsprechen.
+59f864ad	Dauer des Videos in Sekunden (von 0,92 bis 15). Kann die Anfrage um bis zu 0,7 s überschreiten.
+3aca746a	Dauer des Videos in Sekunden (von 2 bis 15).
+7bde8bdc	Dauer des Videos in Sekunden (von 2 bis 45).
+8debf1e4	Dauer des Videos in Sekunden (von 3 bis 15).
+af8bebd2	Dauer des Videos in Sekunden (von 6 bis 30).
+3270c50f	Dauer des Videos in Sekunden.
+16f65bc1	Dauer des Videos in Sekunden. 10 s sind bei 1080P nicht verfügbar.
+90820239	Videodauer in Sekunden. Bei -1 wählt das Modell die Dauer, und die Abrechnung folgt der tatsächlich erzeugten Zeit.
+f7e38a43	Videodauer in Sekunden: 6, 8 oder 10.
+2d7dfc8e	Videodauer in Sekunden (2 bis 45). Leer wählt das Modell anhand der Beschreibung. Beim Bearbeiten muss das Feld leer bleiben (automatisch).
+ca2bcb12	Videodauer in Sekunden (5 bis 20). Leer wählt das Modell anhand von Prompt und Eingaben; wenn Sie die Dauer festlegen, kennen Sie die Kosten vorher.
+825ecc99	Videodauer in Sekunden (5 bis 30) oder "auto", damit das Modell entscheidet (8 bis 30 s). Über 15 s ist die Verbesserung "turbo" oder "quality" erforderlich. Die Kosten steigen mit der Dauer.
+d85066a5	Videodauer in Sekunden. 10 Sekunden kosten mehr als 5.
+d10fb6ca	Videodauer in Sekunden. Der zulässige Bereich steht unter dem Feld.
+f45581af	Audiodauer in Sekunden (2 bis 10).
+7194865d	Dauer in Sekunden (1 bis 10).
+d93fd4da	Dauer in Sekunden (1 bis 16).
+e4f09b86	Dauer in Sekunden (2 bis 12).
+0382f30a	Dauer in Sekunden (2 bis 15).
+da179ea8	Dauer in Sekunden (2 bis 30). -1 lässt das Modell wählen (standardmäßig 5 Sekunden). Bei einem Eingabevideo zählt die Summe aus Eingabe und Ausgabe für die Abrechnung.
+acd65526	Dauer in Sekunden (2 bis 30). Je länger, desto teurer und langsamer. Bei Referenzvideos darf die Summe aus ihnen und der Ausgabe höchstens 30 s betragen.
+e98a723c	Dauer in Sekunden (2 bis 30). Je länger, desto teurer und langsamer. Das ist die Länge des neuen Abschnitts; das Endergebnis ist das Originalvideo plus dieser Abschnitt.
+792195e3	Dauer in Sekunden (3 bis 15).
+1191ead8	Dauer in Sekunden (3 bis 15). Je länger, desto teurer und langsamer.
+feab837c	Dauer in Sekunden (3 bis 16).
+df547897	Dauer in Sekunden (3 bis 30). Je länger, desto teurer und langsamer.
+9ad6ed69	Dauer in Sekunden (3 bis 30). Je länger, desto teurer und langsamer. Das ist die Länge des neuen Abschnitts.
+5f0c316a	Dauer in Sekunden (4 bis 15). -1 lässt das Modell wählen.
+4adc01d9	Dauer in Sekunden (4 bis 15). Je länger, desto teurer und langsamer.
+89537e98	Dauer in Sekunden (4 bis 30). -1 lässt das Modell wählen.
+21f07284	Dauer in Sekunden (4 bis 30). Je länger, desto teurer und langsamer.
+c8f9c614	Dauer in Sekunden (4 bis 30). Je länger, desto teurer und langsamer. Das ist die Länge des neuen, dem Video hinzugefügten Abschnitts.
+4b479a04	Dauer in Sekunden (5 bis 20). Je länger, desto teurer und langsamer.
+cc1edcad	Dauer in Sekunden (nur 5).
+fe81a4e7	Angeforderte Dauer in Sekunden (1 bis 360); die tatsächliche Dauer kann abweichen. Die Abrechnung rundet auf und hat ein Minimum von 10 s, auch wenn das Audio kürzer ausfällt.
+b4069675	Emotion der Sprache: fröhlich, traurig, wütend, ängstlich, angeekelt, überrascht oder neutral.
+ea4c6333	Liefert nur die Maske statt des freigestellten Bildes.
+c7c21236	Liefert zusätzlich die Maske der Freistellung.
+229cbb52	Stabilität der Stimme (0 bis 1): Hohe Werte klingen gleichmäßiger; niedrige ausdrucksvoller und variabler.
+a4a720c0	Stil des Modells: Realismus, fließend, Zen, flexibel, superreal oder redaktionelle Porträts.
+526506b4	Bewegungsstil: 'fun' ist kreativer und verspielter, 'normal' ist ausgewogen und 'spicy' ist intensiver und dynamischer.
+0872b415	Bewegungsstil: 'fun' ist kreativer, 'normal' ist ausgewogen und 'spicy' ist intensiver (nicht verfügbar bei hochgeladenen Bildern).
+8bd84637	Visueller Stil des Videos, etwa japanische Animation, 3D, Knetmasse, Comic oder Cyberpunk. Was jede Option bewirkt, steht in der Liste.
+c49e0ab4	Dynamikumfang: SDR ist das normale Video; HDR (10 Bit HLG) erfordert 1080p oder 4k und kostet pro Sekunde extra.
+a01dd3d6	Treue zur gewählten Stimme: Hohe Werte lassen das Ergebnis der Originalstimme ähnlicher klingen.
+ed02c352	Sicherheitsfilter des Anbieters, der Bilder mit nicht jugendfreien oder unangemessenen Inhalten blockiert. Eingeschaltet kann die Erzeugung abgelehnt werden, wenn das Ergebnis blockiert wird; ausgeschaltet führt der Anbieter diese Prüfung nicht durch.
+45e31c6c	Sicherheitsfilter des Anbieters. Eingeschaltet kann die Erzeugung abgelehnt werden, wenn der Inhalt blockiert wird; ausgeschaltet führt der Anbieter keine zusätzliche Prüfung durch.
+c80db1e5	Bildformat: quadratisch, hochkant (portrait) oder querformatig (landscape).
+5b6dd7f5	Ausgabeformat: mp4 zeigt das Motiv auf dem gewählten Hintergrund (oder Weiß); webm liefert ein transparentes Video mit Alphakanal; matte liefert ein Schwarz-Weiß-Video der Maske (Weiß = Motiv).
+1d5211c6	Kompressionsformat der Videodatei. H.264 lässt sich fast überall öffnen; H.265 erzeugt kleinere Dateien. Was jede Option bewirkt, steht in der Liste.
+1a8f0953	Dateiformat des Bildes: PNG behält die Qualität und erlaubt Transparenz; JPEG erzeugt kleinere Dateien.
+b75ce1c1	Dateiformat des Bildes: PNG behält die Qualität und erlaubt Transparenz; JPEG erzeugt kleinere Dateien; WEBP ist leicht und modern.
+bcdc37bc	Format der erzeugten Videodatei: MP4 (H.264) ist am kompatibelsten; WEBM und MOV sind Alternativen.
+49031b00	Format der Videodatei: MP4 ist am kompatibelsten; MOV ist im professionellen Schnitt verbreitet.
+ff2bfd63	Format der Audiodatei (die API-Option ogg_opus ist ausgenommen, da der Adapter sie nicht erkennt).
+c22a64d8	Format der erzeugten Audiodatei. MP3 eignet sich für fast alles; WAV hat keinen Qualitätsverlust.
+7716847e	Format der erzeugten Audiodatei. MP3 ist kleiner und eignet sich für fast alles; WAV hat keinen Qualitätsverlust. Einige Formate erfordern einen höheren kostenpflichtigen Tarif.
+9d46d30c	Format der erzeugten Audiodatei: MP3 erzeugt kleinere Dateien; WAV behält die Qualität ohne Kompression.
+d89e0cab	Format der Audiodatei: Der Name gibt Codec, Abtastrate und Bitrate an (höher = bessere Qualität und größere Datei).
+5643689d	Format der Audiodatei; der Standardwert der API ist nicht dokumentiert (mp3 empfohlen). PCM ist ausgenommen, da es keine abspielbare Datei ist.
+e663da7c	Format der erzeugten Datei (zum Beispiel PNG oder JPEG für Bilder, MP4 für Videos).
+02a1b1e2	Format der erzeugten Datei. PNG bewahrt Transparenz und Qualität; JPG/JPEG erzeugt kleinere Dateien.
+f4b6f420	Format der erzeugten Datei. PNG bewahrt Transparenz und Qualität; JPG/JPEG erzeugt kleinere Dateien. 'auto' liefert JPEG.
+5cdf99a4	Format der erzeugten Datei. PNG bewahrt Transparenz und Qualität; JPG/JPEG erzeugt kleinere Dateien. 'auto' verwendet JPEG oder PNG, wenn der Hintergrund transparent ist.
+d8a3ba61	Format der erzeugten Datei: JPG ist kleiner und ohne Transparenz; PNG bewahrt Qualität und Transparenz; WEBP ist kompakt und unterstützt Transparenz.
+0befda34	Format der erzeugten Datei: PNG verliert keine Qualität, JPEG erzeugt kleinere Dateien und WebP bietet einen Mittelweg.
+1c020e22	Dateiformat. Das animierte GIF gibt es in der API, es fehlt aber in dieser Liste, da es die Animationsfelder erfordert.
+9c13fa7f	Dateiformat: verlustfreies PNG (unterstützt transparenten Hintergrund) oder das kleinere JPEG.
+61b789bf	Dateiformat: verlustfreies PNG, kleineres JPG, ausgewogenes WebP.
+9587739e	Ergebnisformat mit transparentem Hintergrund: verlustfreies WebP oder PNG.
+65e02c07	Ergebnisformat: PNG oder WebP bewahren die Transparenz.
+b08b7e6e	Format des erzeugten Audios: MP3 ist kleiner; WAV ist unkomprimiert.
+b6ab129e	Format des erzeugten Audios: WAV (verlustfrei, Standard), MP3 oder OGG Opus.
+0f8c1e8d	Audioformat: MP3 ist kleiner; WAV verliert keine Qualität.
+5284a875	Bildhintergrund. "auto" lässt das Modell entscheiden; "transparent" erzeugt ein PNG mit transparentem Hintergrund (erfordert das PNG-Format); "opaque" erzeugt einen normalen Hintergrund.
+28db7a2f	Bildhintergrund: "opaque" ist der normale; "transparent" funktioniert nur mit EINEM PNG-Referenzbild, das bereits Transparenz hat, und mit dem PNG-Format.
+6b04af78	Bildhintergrund: "transparent" erzeugt mit Transparenz (PNG, WEBP oder SVG verwenden), "opaque" einen einfarbigen Hintergrund, "auto" lässt das Modell entscheiden.
+5447e67a	Bildhintergrund: 'auto' lässt das Modell entscheiden, 'transparent' erzeugt mit transparentem Hintergrund (nützlich für Freisteller über dem Video) und 'opaque' erzwingt einen einfarbigen Hintergrund. Gilt nicht zusammen mit einer Maske.
+7be87b66	Bildhintergrund: 'auto' lässt das Modell entscheiden, 'transparent' erzeugt mit transparentem Hintergrund (nützlich für Freisteller über dem Video) und 'opaque' erzwingt einen einfarbigen Hintergrund. Funktioniert nur in 1K.
+8c844b33	Bildhintergrund: 'auto' lässt das Modell entscheiden, 'transparent' erzeugt mit transparentem Hintergrund (nützlich für Freisteller über dem Video) und 'opaque' erzwingt einen einfarbigen Hintergrund. Transparent gilt nur mit PNG.
+0bfc18ce	Bildhintergrund: 'transparent' erzeugt ein PNG mit transparentem Hintergrund (erfordert das Format png); 'opaque' erzwingt einen einfarbigen Hintergrund.
+e3ffcd53	Bildhintergrund: 'transparent' erzeugt einen transparenten Hintergrund (PNG oder WebP verwenden); 'opaque' erzwingt einen einfarbigen Hintergrund.
+90464deb	Bildhintergrund: automatisch lässt das Modell entscheiden; transparent liefert ein PNG mit Alphakanal (gilt nicht mit JPEG); deckend füllt den Hintergrund immer.
+8e5cff95	Bildhintergrund: transparent liefert ein PNG mit Alphakanal; deckend füllt den Hintergrund; automatisch lässt das Modell entscheiden.
+50b22734	Stellt Musik ohne Gesang sicher.
+7954765c	Erzeugt die Version ohne Stimme, nur instrumental.
+bd646e3f	Erzeugt das Video in HDR (größerer Farb- und Helligkeitsumfang). Verursacht meist zusätzliche Kosten.
+6ade2285	Erzeugt auch die Tonspur des Videos.
+57ed6487	Erzeugt auch Sprache, Effekte und Umgebungsgeräusche. Eingeschaltet kostet das Video mehr.
+26eeeebe	Erzeugt auch den Ton des Videos (Effekte und, wenn das Modell es erlaubt, Sprache).
+19b1f2cc	Erzeugt auch den Ton des Videos (Effekte, Umgebungsgeräusche und Sprache). Ausschalten senkt den Preis.
+315eaf28	Erzeugt auch den Ton des Videos. Ohne Angabe gilt der Standard von xAI (mit Audio).
+29e5a6e3	Erzeugt auch das Audio des Videos (Umgebungsgeräusche und Stimmen). Ausgeschaltet ist das Video stumm; die Audioerzeugung kann mehr kosten.
+e838d182	Erzeugt auch das Audio des Videos (Umgebungsgeräusche, Stimmen und Musik). Ausgeschaltet ist das Video stumm.
+cfc7a163	Erzeugt auch das Audio des Videos (Umgebungsgeräusche, Stimmen und Musik). Ausgeschaltet ist das Video stumm. Die Audioerzeugung kann je nach Anbieter mehr kosten.
+791ea030	Erzeugt einen Ton, der sich ohne wahrnehmbaren Übergang wiederholt, nützlich für Atmosphären und Hintergründe.
+591837b8	Kennung der Zielstimme bei ElevenLabs: Die hochgeladene Aufnahme wird mit dieser Stimme neu erstellt. Klicken Sie auf "Carregar opções", wenn die Liste verfügbar ist, oder kopieren Sie die ID aus der Stimmenbibliothek der Website.
+f1dd55f1	Kennung der Stimme bei ElevenLabs. Klicken Sie auf "Carregar opções", um zwischen den Stimmen Ihres Kontos und der Standardbibliothek zu wählen, oder fügen Sie die von der Website kopierte ID ein.
+a1bfab8d	Kennung der Stimme bei HeyGen (eine öffentliche Stimme oder ein Klon aus Ihrem Konto). Klicken Sie auf "Carregar opções", um zwischen den verfügbaren Stimmen zu wählen, oder fügen Sie die ID ein.
+6a98fe5f	Kennung der Stimme bei HeyGen. Klicken Sie auf "Carregar opções", um zwischen den Stimmen Ihres Kontos und den öffentlichen zu wählen, oder fügen Sie die ID ein. Leer wird die Standardstimme des Avatars verwendet.
+7642cb7c	Kennung des Avatars ("look") bei HeyGen. Klicken Sie auf "Carregar opções", um zwischen den Avataren Ihres Kontos und den öffentlichen zu wählen, oder fügen Sie die aus dem HeyGen-Dashboard kopierte ID ein.
+6923ad16	Sprache der Sprachausgabe (2-Buchstaben-Code). Leer erkennt HeyGen die Sprache anhand des Textes. Für Portugiesisch verwenden Sie "pt".
+b8d7fe22	Sprache der Sprachausgabe, für korrekte Aussprache. Leer wird die Sprache automatisch erkannt; legen Sie sie bei kurzen Texten oder gemischten Sprachen fest.
+4c2e71de	Sprache der Sprachausgabe; 'auto' erkennt sie anhand des Textes. Für Portugiesisch verwenden Sie pt-BR (Brasilien) oder pt-PT (Portugal).
+ae57b7d8	Ausgabesprache der Übersetzung, geschrieben so, wie HeyGen sie auflistet (zum Beispiel "Spanish (Spain)", "English (United States)" oder "Portuguese (Brazil)"). Eine Übersetzung pro Anfrage.
+118c5a9f	Im Originalvideo gesprochene Sprache, im selben Format. Leer erkennt HeyGen sie selbst.
+3745a1df	Im Audio gesprochene Sprache, als ISO-Code: pt (Portugiesisch), en (Englisch), es (Spanisch), fr (Französisch), de (Deutsch), it (Italienisch), ja (Japanisch)… Leer lassen, damit das Modell sie selbst erkennt.
+af71bc2d	Gesprochene Sprache, als 2-Buchstaben-Code: pt (Portugiesisch), en (Englisch), es (Spanisch), fr (Französisch)… Die Angabe verbessert Genauigkeit und Geschwindigkeit; leer erkennt das Modell sie selbst.
+b1ae25db	Zu vergrößerndes Bild (JPEG oder PNG, bis 10 MB). Das Ergebnis kann bis zu 25,3 Millionen Pixel erreichen.
+321813bb	Zu vergrößerndes Bild (JPEG, PNG oder WebP, bis 10 MB).
+01b621ff	Zu vergrößerndes Bild (PNG oder JPEG, bis 50 MB, Seiten von 16 bis 16384 px, Seitenverhältnis zwischen 1:8 und 8:1).
+11af1bcd	Zu vergrößerndes und zu verbesserndes Bild.
+51f99420	Zu vergrößerndes und wiederherzustellendes Bild.
+fdccaf41	Zu vergrößerndes Bild.
+bac05f68	Zu bearbeitendes Bild (erforderlich, bis 50 MB und 8192 px pro Seite). Die Ausgabe behält seine Abmessungen. Die Anwendung sendet Dateien bis 20 MB.
+d9f03e89	Bild, dessen Hintergrund entfernt wird; das Ergebnis hat einen transparenten Hintergrund.
+5cd0fa3d	Bild, dessen Hintergrund entfernt werden soll (PNG, JPG oder WebP, bis 5 MB, 256 bis 4096 px pro Seite, bis 16 Megapixel).
+95322a5c	Bild, dessen Hintergrund entfernt werden soll (PNG, JPG, WebP oder SVG; bis 20 MB und 16 Megapixel; Seiten zwischen 256 und 4096 px).
+f63461d2	Bild, dessen Hintergrund entfernt werden soll.
+8d7fb7ac	Startbild des Videos (JPEG, PNG oder WebP, bis 10 MB).
+c775b2ca	Startbild des Videos (von Ihrem Computer, bis 10 MB, mindestens 300×300 Pixel). Leer wird das Video nur aus dem Text erstellt.
+ced02564	Startbild des Videos (nur im Modus "Bild zu Video"; bis 5 MB). Das Video beginnt mit ihm.
+4811cfde	Startbild des Videos: Das Modell animiert es gemäß dem Anfragetext.
+d86d78e8	Startbild: Das Modell verwandelt es gemäß der Anfrage, statt von Grund auf zu erstellen. Zusammen mit "strength" verwenden, um festzulegen, wie stark sich das Originalbild ändern soll.
+9317f5be	Referenzbild (nur eines, bis 10 MB), das das Audio inspiriert. Kann nicht mit Audios oder Stimmen-IDs kombiniert werden.
+864e69a9	Das Referenzbild kann nicht mit magicPrompt kombiniert werden.
+3e3364e3	Bild des ersten Frames (1 Bild) oder des ersten und letzten Frames (2 Bilder, in dieser Reihenfolge). Leer wird das Video nur aus dem Text erstellt.
+6c6fcf5d	Bild des ersten Frames (PNG, JPEG oder WEBP).
+de405f0b	Bild des ersten Frames (PNG, JPEG oder WEBP; Seitenverhältnis zwischen 1:4 und 4:1; bis 10 MB in dieser Anwendung).
+37dc55ee	Bild des ersten Frames (Bild zu Video). Bis zu 20 MB in dieser App.
+89e36d23	Bild des ersten Frames des Videos: Das Video beginnt damit. Kann nicht zusammen mit den Referenzen unten verwendet werden.
+ab66adeb	Bild des ersten Frames des Videos; das Video übernimmt sein Format.
+e33055fb	Bild des ersten Frames: Das Video beginnt damit (nur der erste Frame wird akzeptiert). Kann nicht mit Referenzen kombiniert werden.
+c4cf35d9	Bild des ersten Frames: Das Video beginnt damit.
+00bd326f	Bild des ersten Frames; das Seitenverhältnis des Videos folgt seinem.
+30c72f83	Bild des ersten Frames; legt die Größe des Videos fest.
+97fa338d	Bild des letzten Frames (PNG, JPEG oder WEBP).
+51de8006	Bild des letzten Frames (PNG, JPEG oder WEBP). Beide Bilder sollten eine ähnliche Auflösung haben.
+850f3275	Bild des letzten Frames (optional; kann allein verwendet werden).
+6a84b2d7	Bild des letzten Frames: Das Video endet damit.
+49e09b51	Bild des letzten Frames: Das Video endet damit. Erfordert auch den ersten Frame und kann nicht mit den Referenzen verwendet werden.
+3a25926b	Bild des letzten Frames; erfordert auch den ersten Frame.
+c08a1002	Optionales Endbild (nur mit Startbild): Das Video endet damit. Bis zu 5 MB.
+54972b79	Endbild: Das Video endet damit, ausgehend vom Anfangsbild.
+71229a67	Bild, das als letzter Frame des Videos festgelegt wird (wird als zusätzliches Bild berechnet).
+41720954	Anfangsbild des Videos (vorzugsweise 720p oder größer, in 16:9 oder 9:16; andere Seitenverhältnisse werden beschnitten).
+7bc4b539	Anfangsbild des Videos.
+2c42c76c	Optionales Bild des gewünschten letzten Frames des neuen Abschnitts.
+c83976fc	Optionales Bild des gewünschten letzten Frames: Der neue Abschnitt reicht vom Ende des Videos bis zu diesem Bild.
+b610b2e2	Optionales Bild des letzten Frames: Das Video geht vom ersten Frame in dieses Bild über.
+b7a75971	Optionales Bild, das hinter das Motiv gesetzt wird (gestreckt, um den Bildausschnitt zu füllen). Gilt nur mit dem Format mp4.
+1cc2748a	Bild, das der erste Frame des Videos wird (bis zu 10 MB).
+c6357255	Eingabebild(er) zum Bearbeiten (1 bis 5).
+7ebc49c1	Frame-Bild(er): Ein Bild wird zum ersten Frame; zwei werden zum ersten und letzten. Kann nicht mit Referenzen oder mit einem Quellvideo kombiniert werden.
+5672b252	Referenzbild(er) von Ihrem Computer: Das Modell verwendet ihren Inhalt zusammen mit dem Text der Anfrage. Leer wird das Bild nur aus dem Text erstellt.
+8921a467	Bild(er), die als Frames des Videos verwendet werden: Das erste ist der Anfang des Videos und, wenn das Modell ein zweites akzeptiert, das Ende. Leer wird das Video nur aus dem Text erstellt.
+39fa4d2b	Bilder zum Bearbeiten oder als Referenz (1 bis 10, bis zu 10 MB pro Bild). Jedes Eingabebild wird separat berechnet.
+1c0ec8e2	Bilder zum Bearbeiten oder als Referenz (bis zu 10).
+838832bf	Bilder zum Bearbeiten oder als Referenz (bis zu 14). Das erste ist das Hauptbild.
+b73d043c	Bilder zum Bearbeiten oder als Referenz (bis zu 14). Das erste ist das Hauptbild.
+33ddbb30	Bilder zum Bearbeiten oder als Referenz (bis zu 16).
+15b20917	Bilder zum Bearbeiten oder als Referenz.
+4125db97	Bilder zum Bearbeiten oder als Referenz. Mit Maske ist das erste das Basisbild.
+3b884f62	Bilder zum Bearbeiten oder als Referenz. Maximale Anzahl in der Dokumentation nicht bestätigt.
+0dc880d4	Bilder zum Bearbeiten oder als Referenz. Maximale Anzahl nicht bestätigt.
+2e53222e	Eingabebilder (bis zu 16) zum Bearbeiten oder als Referenz.
+a2d8d048	Frame-Bilder können nicht mit Referenzbildern kombiniert werden.
+2645d45e	Referenzbilder (1 bis 10, 20 MB pro Bild, Mindestseitenlänge 128 px) zum Bearbeiten oder zur Steuerung des Ergebnisses. Die App sendet Dateien bis zu 20 MB.
+d2a0657d	Referenzbilder (bis zu 10) zum Umwandeln oder Kombinieren. Leer erstellt das Modell nur aus dem Text. Jedes Bild ist bis zu 30 MB groß und hat ein Seitenverhältnis zwischen 1:16 und 16:1.
+3ed19280	Referenzbilder (bis zu 10).
+5126bbbc	Referenzbilder (bis zu 10). Können nicht mit erstem/letztem Frame kombiniert werden.
+6ad77ffd	Referenzbilder (bis zu 10). Mindestens ein Referenzbild, -video oder -audio ist erforderlich.
+d67577ad	Referenzbilder (bis zu 10, bis zu 30 MB pro Bild), die das Modell zusammen mit dem Text verwendet. Leer wird das Bild nur aus dem Text erstellt.
+67e50ea1	Referenzbilder (bis zu 10; jedes bis zu 10 MB in dieser App). Können nicht mit erstem/letztem Frame kombiniert werden.
+ccce3cd5	Referenzbilder (bis zu 14) zum Umwandeln oder Kombinieren. Leer erstellt das Modell nur aus dem Text. Jedes Bild ist bis zu 30 MB groß und hat ein Seitenverhältnis zwischen 1:16 und 16:1.
+9805b4c2	Referenzbilder (bis zu 14, 20 MB pro Bild) zum Bearbeiten oder zur Steuerung des Ergebnisses. Bei der Hochskalierung nur 1. Die App sendet Dateien bis zu 20 MB.
+8cb5a236	Referenzbilder (bis zu 30). Können nicht mit erstem/letztem Frame kombiniert werden.
+53d416e0	Referenzbilder (bis zu 5, 25 MB pro Bild): Das erste ist das zu bearbeitende Bild, die anderen steuern die Bearbeitung. Die App sendet Dateien bis zu 20 MB.
+e55d99ff	Referenzbilder (bis zu 50) für Figuren, Objekte oder Stil, im Prompt als Image 1, Image 2 usw. genannt.
+adca29ad	Referenzbilder (bis zu 8, 20 MB pro Bild) für Figuren, Objekte oder Stil, im Prompt als image 1, image 2 genannt. Die App sendet Dateien bis zu 20 MB.
+97c4fb96	Referenzbilder (bis zu 8, bis zu 30 MB pro Bild), die das Modell zusammen mit dem Text verwendet. Leer wird das Bild nur aus dem Text erstellt.
+77af6645	Referenzbilder (bis zu 9). Können nicht mit erstem/letztem Frame kombiniert werden.
+462164d5	Referenzbilder (1 bis 7; PNG, JPEG oder WEBP; mindestens 128 x 128 px; Seitenverhältnis zwischen 1:4 und 4:1; bis zu 10 MB pro Bild in dieser App).
+8ddd32dd	Referenzbilder (Figuren, Objekte, Szenerie oder Stil), denen das Modell im Video folgen soll.
+7d7e724b	Referenzbilder (Figuren, Objekte, Szenerie oder Stil), denen das Modell im Video folgen soll. Nicht mit erstem/letztem Frame kombinieren.
+a7c33dfd	Referenzbilder (Figuren, Objekte, Szenerie oder Stil), denen das Modell folgen soll: 1 bis 3 (PNG, JPEG oder WEBP; mindestens 128 x 128 px; Seitenverhältnis zwischen 1:4 und 4:1; bis zu 10 MB pro Bild in dieser App).
+61af160b	Referenzbilder (Figuren, Objekte, Szenerie oder Stil), denen das Modell folgen soll: 1 bis 7 (PNG, JPEG oder WEBP; mindestens 128 x 128 px; Seitenverhältnis zwischen 1:4 und 4:1; bis zu 10 MB pro Bild in dieser App).
+04b143c4	Referenzbilder (Figuren, Objekte, Szenerie oder Stil), denen das Video folgen soll. Nur im Modus "Referenzen"; bis zu 9, je bis zu 5 MB.
+1724083f	Referenzbilder können nicht mit dem ersten Frame kombiniert werden.
+1f4d5ee4	Referenzbilder können nicht mit dem letzten Frame kombiniert werden.
+394701ef	Optionale Referenzbilder (bis zu 10) mit einem Motiv, Objekt oder Stil, das in die Bearbeitung einfließen soll.
+fe77ae3b	Optionale Referenzbilder (bis zu 10) zur Steuerung der Bearbeitung.
+19b5ca6d	Optionale Referenzbilder (bis zu 4; bis zu 3, wenn es eine Maske gibt), die die Bearbeitung steuern.
+37fc94c5	Optionale Referenzbilder zur Steuerung der Bearbeitung (Identität einer Figur, Stil...).
+d047a500	Referenzbilder oder das zu bearbeitende Bild (bis zu 14: bis zu 10 von Objekten und 4 von Figuren). Leer wird das Bild nur aus dem Text erstellt.
+29229ada	Bilder der bereits bearbeiteten Frames (1 bis 10, 15 MB pro Bild) mit demselben Seitenverhältnis wie das Video (1 % Toleranz). Das Modell überträgt die Änderung auf den Rest des Videos. Die App sendet Dateien bis zu 20 MB.
+143a7491	Zwischenbilder, durch die das Video laufen soll, zwischen dem ersten und dem letzten.
+739d95a6	Bilder zum Animieren (bis zu 7, JPEG/PNG/WebP, bis zu 10 MB). Bei 1080p-Auflösung wird nur 1 Bild akzeptiert; der Modus 'spicy' gilt nicht mit hochgeladenen Bildern.
+0b56f93d	Bilder, die Figuren, Produkte oder Szenerien konsistent halten und Stil und Komposition steuern. Ohne jede Referenz wird die Anfrage zu Text zu Video.
+45db1c2f	Fügt dem Ergebnis das Wasserzeichen des Anbieters hinzu.
+a42a3613	Geben Sie mindestens ein Audio, eine Stimmen-ID oder ein Referenzbild an.
+cf5730e3	Geben Sie einen Prompt oder mindestens ein Bild an.
+52510cbd	Geben Sie einen Text oder ein Eingabebild an.
+97151926	Verhaltensanweisung für das Textmodell: seine Rolle, der Ton und die zu befolgenden Regeln. Gilt für die gesamte Antwort.
+c8144495	Bearbeitungsanweisung: Beschreiben Sie, was am gesendeten Bild bzw. an den gesendeten Bildern geändert und was beibehalten werden soll.
+56f932ca	Optionale Systemanweisung, die den Stil oder die 'Persona' des Ergebnisses festlegt, zum Beispiel 'realistische Fotografie, kühle Farben'.
+efc65c5d	Allgemeine Stilanweisung, die auf die gesamte Generierung vor dem Prompt angewendet wird.
+3d618a8d	Wie stark die Musik dem Text folgt (0 bis 200).
+4dd762d1	Breite des Ergebnisses in Pixeln. Zwischen 512 und 2048 wird sie wie gesendet ausgegeben; andere Größen müssen in der Maßtabelle stehen. Muss zusammen mit der Höhe gesendet werden und kann nicht mit "resolution" verwendet werden.
+af46165e	Breite des Ergebnisses in Pixeln. Seiten von 177 bis 11.600 px, Seitenverhältnis von 1:8 bis 8:1. Muss zusammen mit der Höhe gesendet werden und kann nicht mit "resolution" verwendet werden.
+3819b8c5	Breite des Ergebnisses in Pixeln. Vielfache von 32; Seitenverhältnis von 1:6 bis 6:1. Muss zusammen mit der Höhe gesendet werden und kann nicht mit "resolution" verwendet werden.
+3ca8a308	Breite des Ergebnisses in Pixeln. Beachten Sie die unter dem Feld angezeigten Grenzen.
+c74d0800	Breite des Ergebnisses in Pixeln. Verwenden Sie eines der akzeptierten Paare (zum Beispiel 1280x704 bei 720p, 1920x1088 bei 1080p). Muss zusammen mit der Höhe gesendet werden und kann nicht mit "resolution" verwendet werden.
+3eb5b1b0	Breite des Ergebnisses in Pixeln. Verwenden Sie eines der akzeptierten Paare, zum Beispiel 1920x1080, 1080x1920, 1440x1440, 1280x720. Muss zusammen mit der Höhe gesendet werden und kann nicht mit "resolution" verwendet werden.
+c00cdf55	Breite und Höhe müssen zusammen gesendet werden (akzeptierte Paare: 832x480, 480x832, 624x624, 1280x720, 720x1280, 960x960, 1920x1080, 1080x1920, 1440x1440, unter anderem).
+f0977f29	Breite und Höhe müssen zusammen gesendet werden.
+388e583a	Maximale Breite des Ergebnisses in Pixeln. Sie wirkt als Grenze: Das Seitenverhältnis des Videos bleibt erhalten, die Ausgabe kann also schmaler ausfallen.
+b813b707	Lesen von Zahlen und Abkürzungen: 'auto' entscheidet selbst; 'on' buchstabiert sie immer aus; 'off' liest sie, wie sie geschrieben sind.
+53152c9a	Schaltet den Sicherheitsfilter des Anbieters ein. Er kann Ergebnisse blockieren, die als unangemessen gelten.
+378dadce	Eingeschaltet wird das Video in mehreren Einstellungen erstellt (jede mit eigenem Text und eigener Dauer); ausgeschaltet wird ein einziger Prompt verwendet.
+e798a09c	Entfernt Hintergrundgeräusche aus dem Eingabeaudio, bevor die Stimme gewechselt wird.
+b8c2764a	JSON-Liste der Soundeffekte und wann jeder abgespielt wird, zum Beispiel [{"from":0,"to":3,"prompt":"Vögel im Morgengrauen"},{"from":2.5,"to":6,"prompt":"Ein Zug, der in der Ferne vorbeifährt"}]. 'from' und 'to' sind Sekunden innerhalb der Dauer; Effekte können sich überlappen; jede Beschreibung hat bis zu 1500 Zeichen.
+4aa600cd	Markiert in der Transkription Geräusche, die keine Sprache sind, wie Lachen und Applaus.
+c0680466	Verbessert die Sprachverständlichkeit vor der Übersetzung und reduziert Hintergrundgeräusche.
+ffc1521b	Verbessert die Sprachverständlichkeit des Audios vor der Synchronisierung und reduziert Hintergrundgeräusche.
+df89b2ea	Generierungsmodus: quality liefert das beste Ergebnis; fast ist günstiger und schneller, gut für Entwürfe.
+f243b818	Entwurfsmodus: generiert schneller und günstiger, mit geringerer Qualität. Gut zum Testen des Prompts.
+eae5cd04	Entwurfsmodus: erzeugt eine günstige Vorschau, nur in 480p, die Sie vor der endgültigen Version freigeben können.
+4e44c9e8	Verarbeitungs-Engine von Magnific. "automatic" überlässt die Wahl dem Anbieter; die anderen ändern den Stil der Verfeinerung.
+40d3c333	Kamerabewegung des Videos (zum Beispiel statisch, Heranzoomen, Schwenk).
+dcf20248	Größenmultiplikator (von 1 bis 10), im Modus 'factor' verwendet. Z. B.: 2 verdoppelt Breite und Höhe.
+f9ebafef	PNG-Maske in derselben Größe wie das Basisbild: legt den zu ändernden Bereich fest.
+6247cc68	PNG-Maske in derselben Größe wie das erste Bild: Weiß ist der bearbeitbare Bereich, Schwarz bleibt erhalten. Erfordert ein Eingabebild und das Seitenverhältnis 'auto'.
+47aa8678	Optionale PNG-Maske des ersten Bildes: Weiß wird bearbeitet, Schwarz bleibt erhalten. Nicht zusammen mit dem Markierungsbild verwenden.
+ced9c9b9	PNG-Maske für lokale Bearbeitung: Weiß ist der zu bearbeitende Bereich, Schwarz bleibt erhalten; gleiche Abmessungen wie die erste Referenz. Gilt nicht in 4K/8K.
+ee94ab38	Bearbeitungsmaske: Weiß ist der zu ändernde Bereich, Schwarz bleibt erhalten. Gilt für das erste Referenzbild und muss dasselbe Seitenverhältnis haben (3 % Toleranz).
+66fe08b4	Optionale Maske mit denselben Abmessungen wie das Bild: Weiß ist der zu bearbeitende Bereich, Schwarz bleibt erhalten.
+1544dc6e	Optionale Maske des ersten Bildes: Weiße Bereiche werden neu erstellt, schwarze Bereiche bleiben erhalten. Sie muss dasselbe Seitenverhältnis wie das erste Bild haben und kann nicht zusammen mit dem Seitenverhältnis verwendet werden.
+56ae99af	Optionale Maske: Weiß markiert die zu bearbeitenden Bereiche, Schwarz die, die unverändert bleiben.
+84bd0603	Generierungsmethode: 'euler' ist schneller; 'heun' kann höhere Qualität liefern und dauert länger.
+26b9f460	Schärfe des Ergebnisses: Niedrige Werte ergeben ein weicheres, natürlicheres Aussehen; 5 ist das Maximum.
+b7b4469d	Name der Stimme (Standard 'Rachel'). Beispiele: Aria, Roger, Sarah, Laura, Charlie, George, Callum, River, Liam, Charlotte, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily, Bill.
+f3aefa2f	Detailgrad der Zeitangaben in der Transkription: keine, pro Wort oder pro Zeichen.
+4ca2bf84	Grad der kreativen Details. Hohe Werte fügen mehr Textur hinzu.
+45dd7a5b	Qualitätsstufe des Ergebnisses. Höhere Qualität kostet meist mehr und dauert länger.
+c8ac43e6	Berechnete Auflösungsstufe: 1k und 1.5k kosten gleich viel; 2k kostet das Doppelte.
+b6156d40	Auflösungsstufe: 1k und 1.5k kosten gleich viel; 3k ist die größte (etwa 8,3 Megapixel) und die teuerste.
+6498e1e7	Auflösungsstufe; das Seitenverhältnis stammt aus der Anfrage (im Prompt angeben). Höhere Werte liefern mehr Details, dauern länger und können mehr kosten.
+1063ef75	Anzahl der Generierungsschritte: Mehr Schritte können mehr Details liefern, dauern aber länger.
+afb4c81a	Zahl, die den Zufall der Generierung festlegt: Bei gleicher Anfrage und gleicher Zahl wiederholt sich das Ergebnis tendenziell.
+43ec06c7	Zahl, die den Zufall der Generierung festlegt: Bei gleichem Text, gleicher Stimme und gleicher Zahl wiederholt sich das Ergebnis tendenziell.
+5f2953d5	Zahl, die die Zufallsauswahl des Modells festlegt: Derselbe Wert mit derselben Anfrage wiederholt das Ergebnis tendenziell, ohne Garantie auf Identität. Leer ist das Ergebnis zufällig.
+e8f1492c	Zahl, die die Zufallsauswahl des Modells festlegt: Derselbe Wert mit derselben Anfrage wiederholt das Ergebnis tendenziell. Leer (oder -1, sofern akzeptiert) ist das Ergebnis zufällig.
+f5cfe665	Zahl, die die Zufallsauswahl des Modells festlegt: Derselbe Wert mit derselben Anfrage wiederholt das Ergebnis tendenziell. Leer ist das Ergebnis zufällig.
+ee545231	Zahl, die die Zufallsauswahl des Modells festlegt: Derselbe Wert mit derselben Anfrage wiederholt das Ergebnis tendenziell. Leer oder -1 ist das Ergebnis zufällig.
+cb8c520b	Zahl, die die Zufallsauswahl des Modells festlegt: Derselbe Wert mit derselben Anfrage wiederholt das Ergebnis tendenziell. Leer ist das Ergebnis zufällig.
+5b090b79	Zahl, die die Zufallsauswahl des Ergebnisses festlegt: Dieselbe Anfrage mit demselben Seed erzeugt tendenziell dasselbe Ergebnis. Leer lassen, damit es jedes Mal variiert.
+5a269008	Zahl, die die Zufallsauswahl festlegt: Derselbe Wert liefert tendenziell ähnliche Ergebnisse (identische Ausgabe nicht garantiert). Leer, -1 oder 0 wählt zufällig.
+c402b6aa	Das Modell schreibt Ihren Text vor dem Erzeugen um: standard schreibt vollständig um und folgt langen Anfragen besser; fast schreibt leicht um, erzeugt deutlich schneller und folgt komplexen Anfragen weniger genau.
+5a7354c8	Wie stark sich das Eingabebild ändern darf: 0 behält das Original bei, 1 ignoriert das Original fast.
+55a66a4a	Wie genau das Modell dem Prompt folgt: Hohe Werte folgen dem Text strikt; niedrige Werte lassen mehr kreative Freiheit.
+f34c2944	Wie viele neue Details das Modell erfinden darf. Hohe Werte verändern das Bild stärker.
+54361b41	Wie treu das Ergebnis dem Originalbild bleibt.
+130fe03b	Wie stark sich das Video ändern darf: Kleinere Werte bewahren mehr vom Original; 1 ist der Standard und Werte bis 1,5 wenden die Bearbeitung stärker an.
+8b6c5a36	Was NICHT im Video erscheinen soll (bis zu 500 Zeichen).
+17b6ef83	Was NICHT im Video erscheinen soll (zum Beispiel: Text, Wasserzeichen, unscharfes Bild). Optional.
+64e077d3	Was aus der Aufnahme isoliert werden soll, in einem Satz (zum Beispiel "die Stimme der Frau" oder "der Klang der Gitarre"). Das Modell trennt nur dieses Geräusch vom Rest.
+31813137	Was das Modell im Ergebnis vermeiden soll, zum Beispiel: unscharf, Text im Bild, Wasserzeichen, deformierte Hände.
+326dda31	Was Sie im Video NICHT sehen möchten (zum Beispiel "unscharf, verzerrt, Text auf dem Bildschirm").
+2045c534	Der Text, den der Avatar sprechen soll (bis zu 5.000 Zeichen).
+a45b514e	Der zu sprechende Text (1 bis 10.000 Zeichen) als einfacher Text. Je natürlicher die Zeichensetzung, desto natürlicher die Sprache.
+edb9228d	Das Video von Ihrem Computer, dessen Lippen an die neue Sprache angepasst werden (MP4 oder WebM, bis 50 MB). Die Datei wird erst nach Ihrer Zustimmung an das HeyGen-Konto gesendet.
+878f9437	Das Video von Ihrem Computer, das übersetzt und synchronisiert werden soll (MP4 oder WebM, bis 50 MB). Die Datei wird erst nach Ihrer Zustimmung an das HeyGen-Konto gesendet.
+bca50253	Das zu trennende Audio (WAV oder MP3, 2 bis 360 Sekunden, bis 90 MB). Das Ergebnis enthält bis zu 6 Spuren: Die erste wird zum Ergebnis der Aufgabe, die übrigen bleiben im selben Ordner.
+a8755a5e	Das Audio von Ihrem Computer, das die Person im Video "sprechen" soll (MP3 oder WAV, bis 50 MB).
+a0d2ab2b	Wo bearbeitet wird: "auto" lässt das Modell den Bereich finden, "none" berücksichtigt das ganze Bild. (Die API akzeptiert auch ein Feld [x1,y1,x2,y2], nicht bestätigt.)
+3985ee56	Optional: Beschreiben Sie das Bild, um die hinzugefügten Details zu steuern.
+e6f8dee0	Optional: Stimm-IDs des Anbieters (speaker://ID), getrennt durch Leerzeichen oder Komma. Sie zählen zusammen mit den Referenz-Audios (maximal 6 insgesamt). Sie können nicht mit einem Bild kombiniert werden.
+60c36805	Optional: genaue Größe in Pixeln im Format Breite x Höhe (zum Beispiel 2048x2048). Wenn ausgefüllt, gilt sie anstelle der obigen Stufe. Die Gesamtpixelzahl und das Seitenverhältnis haben Grenzen je Modell.
+3ea82e20	Optionales transparentes PNG mit Kreisen, Pfeilen oder Anmerkungen über dem ersten Bild, das zeigt, wo und wie bearbeitet werden soll. Nicht zusammen mit der Maske verwenden.
+7966ad1f	Generierungsschritte (3 bis 60): Mehr Schritte können die Qualität verbessern und dauern länger.
+d0921a74	Verfeinerungsschritte des Bildes: Mehr Schritte ergeben tendenziell mehr Qualität, dauern aber länger und können mehr kosten.
+7f4601ce	Erlaubt dem Modell, im Web nach Bildern als Grundlage zu suchen. Kostet 0,014 US$ mehr pro Nutzung.
+2e174e0f	Erlaubt dem Modell, zum Antworten das Internet abzufragen. Kann die Kosten erhöhen.
+5f772d2e	Erlaubt dem Modell, das Live-Web abzufragen, um faktentreu zu bleiben. Kostet 0,014 US$ mehr pro Nutzung.
+ad924c59	Erlaubt dem Modell, aktuelle Informationen aus dem Web abzufragen, um Fakten und Referenzen richtig zu treffen.
+ea7039b7	Erlaubt dem Modell, das Internet abzufragen, um das Video zusammenzustellen. Gilt nur für Text-zu-Video, ohne Eingabebilder oder -videos.
+1e665ba3	Erlaubt dem Modell, das Video in mehrere Schnitte (Einstellungen) aufzuteilen, statt in eine einzige durchgehende Aufnahme.
+ab08aee8	Erstes Bild des Videos (optional). Kann nicht mit Referenzbildern kombiniert werden.
+500d4af6	Seitenverhältnis (Breite:Höhe) des Bildes.
+52c25f59	Seitenverhältnis (Breite:Höhe) des Ergebnisses, zum Beispiel 16:9 für Breitbild und 9:16 für Hochformat.
+fefe62b3	Seitenverhältnis (Breite:Höhe) des Ergebnisses, zum Beispiel 16:9 für Breitbild und 9:16 für Hochformat. Automatisch folgt den Referenzen.
+7c653c47	Seitenverhältnis (Breite:Höhe) des Ergebnisses, zum Beispiel 16:9 für Breitbild und 9:16 für Hochformat. Leer folgt dem Seitenverhältnis des gesendeten Bildes.
+52521a0a	Seitenverhältnis (Breite:Höhe) des Ergebnisses, zum Beispiel 16:9 für Breitbild und 9:16 für Hochformat. Leer folgt dem Seitenverhältnis des gesendeten Bildes; nicht zusammen mit der Maske verwenden.
+28c1b4ad	Seitenverhältnis (Breite:Höhe) des Ergebnisses, zum Beispiel 16:9 für Breitbild und 9:16 für Hochformat. Leer folgt dem gesendeten Video.
+407eac72	Seitenverhältnis (Breite:Höhe) des Videos.
+33c8a32a	Seitenverhältnis (Breite:Höhe) des Videos. "adaptive" lässt das Modell nach Anfrage und gesendeten Bildern wählen.
+03b35f71	Seitenverhältnis (Breite:Höhe). "adaptive" lässt das Modell nach der Anfrage wählen oder behält das Seitenverhältnis des Bildes des ersten Frames bei.
+1e1f12f3	Seitenverhältnis des Bildes (Breite:Höhe): 16:9 ist Querformat, 9:16 ist Hochformat (Reels, Shorts), 1:1 ist quadratisch. 'auto' lässt das Modell anhand des Textes wählen.
+48301253	Seitenverhältnis des Bildes (quadratisch, Querformat, Hochformat...).
+beab7714	Seitenverhältnis des Bildes oder Videos (Breite:Höhe): 16:9 ist Querformat, 9:16 ist Hochformat (Reels, Shorts), 1:1 ist quadratisch.
+e6375d6e	Seitenverhältnis des Ergebnisses (Breite:Höhe): 16:9 ist Querformat, 9:16 ist Hochformat (Reels, Shorts), 1:1 ist quadratisch. Bei 'auto' (oder 'adaptive') folgt das Modell, sofern vorhanden, dem Eingabebild.
+4595afef	Seitenverhältnis des Videos (Querformat, Hochformat, quadratisch). Mit Startbild oder Referenzen folgt "adaptive" dem Bild.
+9be56866	Seitenverhältnis des Videos (Querformat, Hochformat, quadratisch...).
+0502c54c	Seitenverhältnis des Videos (Breite:Höhe).
+7713e337	Seitenverhältnis des Videos (Breite:Höhe): 16:9 Querformat, 9:16 Hochformat, 1:1 quadratisch.
+4520e90c	Seitenverhältnis des Videos. 'auto' folgt dem Bild.
+80f00e3b	Seitenverhältnis des Videos: 16:9 Querformat oder 9:16 Hochformat (Reels, Shorts).
+c18ca81f	Seitenverhältnis des Videos: Querformat (16:9), Smartphone-Hochformat (9:16) oder quadratisch (1:1). Mit Startbild folgt das Seitenverhältnis dem Bild.
+42a04002	Seitenverhältnis des Videos; 'adaptive' wählt selbst (und folgt dem Eingabemedium, falls vorhanden).
+9ab37a65	Ein Start- oder Endframe lässt sich nicht mit Referenzdateien kombinieren.
+cfb2730d	Start- oder Endframes lassen sich nicht mit Referenzbildern oder -videos kombinieren.
+e8fb2f5b	Bilder pro Sekunde der Ausgabe (15 bis 240). Leer behält die des Originalvideos bei; ein anderer Wert interpoliert Bilder und kostet etwas mehr.
+fc399843	Bilder pro Sekunde des Videos (24, 25, 48 oder 50): 24 und 25 sind der Kinostandard; 48 und 50 ergeben flüssigere Bewegung. Ändert den Preis nicht.
+682233d8	Bilder pro Sekunde des Videos. 24 ist der Kinostandard; höhere Werte machen die Bewegung flüssiger und können mehr kosten.
+519072a1	Qualität der Bearbeitung: "very_low" ist die günstigste, "high" ist die detailreichste und deutlich teurer.
+153fd95e	Bildqualität: "very_low" ist die günstigste (bis 4 MP), "high" ist die detailreichste und die teuerste.
+9e93805e	Rendering-Qualität: low ist schnell und günstig, medium gleicht aus, high liefert mehr Details und kostet deutlich mehr.
+ccd3c9be	Rendering-Qualität: Höhere Stufen fügen Details hinzu und kosten mehr (max ist am teuersten).
+a196e06d	Synchronisationsqualität: "speed" ist schneller und günstiger; "precision" verfolgt die Lippen besser, mit mehr Wartezeit und Kosten. Was jede Option bewirkt, steht in der Liste.
+1fb037bd	Qualität von Übersetzung und Synchronisation: "speed" ist schneller und günstiger; "precision" ist originalgetreuer, mit mehr Wartezeit und Kosten. Was jede Option bewirkt, steht in der Liste.
+d16ecf5d	MP3-Qualität im Format codec_abtastrate_bitrate: Größere Zahlen ergeben besseren Klang und größere Dateien.
+6518ae33	Qualität des Ergebnisses. 'low' ist schneller und günstiger; 'high' ist detailreicher und kostet mehr.
+13acf904	Videoqualität. 1080p und 4K kosten mehr (4K kostet das Dreifache).
+326f734f	Videoqualität. 480P ist günstiger und 1080P ist am schärfsten und teuersten.
+1d463740	Videoqualität. Höhere Auflösungen kosten mehr pro Sekunde.
+98611148	Qualität: 'std' erzeugt in 720p, 'pro' in 1080p und '4K' in 2160p (langsamer und teurer).
+96212765	Wie viele Bilder auf einmal erzeugt werden (1 bis 10). Jedes wird berechnet.
+1d61660c	Wie viele Bilder auf einmal erzeugt werden (1 bis 4).
+a45a6338	Wie viele Bilder auf einmal erzeugt werden (1 bis 4). Jedes Bild wird berechnet.
+3fb1257c	Wie viele Bilder auf einmal erzeugt werden. Jedes Bild wird berechnet.
+dde6e1b4	Wie viele Personen im Audio sprechen. Hilft beim Trennen der Stimmen; leer schätzt das Modell selbst.
+59518c8b	Wie viele Versuche das Modell unternimmt, bevor es die beste Trennung wählt (1 bis 8): Größere Werte verbessern das Ergebnis und dauern länger.
+e85fdb14	Wie oft das Bild vergrößert wird. Größere Vergrößerungen kosten mehr.
+34d90c0e	Wie oft die Auflösung vergrößert wird: 1 verbessert nur die Qualität, 2 verdoppelt und 4 vervierfacht (teurer und langsamer).
+33067a6a	Wie oft Breite und Höhe vergrößert werden: 1 verbessert die Qualität ohne die Größe zu erhöhen, 2 verdoppelt und 4 vervierfacht (teurer und langsamer).
+448b7ad4	Datenmenge pro Sekunde Video: Hoch ergibt mehr Bildqualität und eine größere Datei. Was jede Option bewirkt, steht in der Liste.
+e039684c	Menge an Rauschen bei der Erzeugung (0 bis 1): Kleinere Werte halten das Bild treuer; größere erfinden mehr Details.
+4374fae9	Menge feiner Textur pro Fläche. Hohe Werte erzeugen mehr Muster.
+9e28d45a	Wie stark HeyGen Ihren Text umschreibt, um das Ergebnis zu verbessern. Was jede Option bewirkt, steht in der Liste.
+422da698	Wie viel Bewegung das Modell den Elementen der Szene geben soll; 'auto' lässt das Modell entscheiden.
+059ba8c6	Wie viel das Modell vor dem Erzeugen "nachdenkt": Mehr Überlegung verbessert komplexe Prompts, dauert aber länger und kann mehr kosten.
+77134017	Wie viel das Modell vor dem Erzeugen "nachdenkt": Mehr Überlegung folgt komplexen Anfragen tendenziell besser, dauert aber länger und kostet mehr. Was jede Option bewirkt, steht in der Liste.
+fdeffecb	Wie viel das Modell vor dem Zeichnen 'nachdenkt'. Höhere Stufen verbessern komplexe Kompositionen, dauern aber länger und kosten mehr.
+373a4ea6	Wie genau das Modell dem Text folgt: Hohe Werte folgen dem Prompt strikt; niedrige lassen mehr Freiheit.
+44edc3be	Wie viel das Modell vor dem Zeichnen plant: Höher verbessert das Layout detaillierter Anfragen und dauert etwas länger, ohne den Preis zu ändern.
+8b8ac4a2	Wie viel das Modell vor dem Antworten überlegt. Mehr Aufwand verbessert tendenziell schwierige Antworten, kostet aber mehr und dauert länger.
+4770f609	Wie wörtlich das Modell dem Text folgt (0 bis 1). Hohe Werte ergeben treuere und weniger abwechslungsreiche Ergebnisse.
+d0d1ff2e	Wie wörtlich das Modell dem Text folgt: Hohe Werte folgen der Anfrage besser, mit weniger Variation; niedrige Werte lassen mehr Freiheit und Vielfalt.
+ebe046ae	Wie genau das Modell dem Text folgt: Hohe Werte folgen der Anfrage besser, mit weniger Kreativität; niedrige Werte lassen mehr Freiheit.
+8983eb56	Wie genau das Ergebnis dem Text folgt (0 bis 1): Hohe Werte variieren weniger; niedrige lassen mehr Freiheit.
+0f5f4af2	Schreibt Prompts, die die Inhaltsrichtlinie ablehnen würde, automatisch um.
+8152c3de	Automatisches Umschreiben des Prompts: "on" verbessert den Text immer, "auto" entscheidet nach Inhalt, "off" verwendet den Text genau wie geschrieben. Gilt nicht mit Referenzbild.
+d34f53f4	Umschreiben Ihres Textes durch den Anbieter: 'disabled' ändert nichts; 'balanced' ist schnell (etwa 1 s); 'quality' braucht bis zu 30 s und bereichert mehr.
+c7a8c0c0	Verfeinert die Farben der Objektkanten, um Halos des alten Hintergrunds zu vermeiden.
+15a301fb	Alibaba-Cloud-Region, in der das Modell ausgeführt wird. Alibaba trennt Ressourcen nach Region: API-Schlüssel, Workspace und Adresse müssen aus DERSELBEN Region stammen. Es kann nur eine Region gewählt werden, die Sie bereits unter Anbieter › Alibaba Cloud Model Studio › Regionen eingerichtet haben. Die Schaltfläche "?" jeder Region dort erklärt ihren Code und die verwendete Adresse.
+45738f02	Zielauflösung der Hochskalierung: Je höher, desto mehr Details und desto höher die Kosten.
+c85d52cf	Zielauflösung der Hochskalierung: Je höher, desto mehr Pixel in der Ausgabe.
+1ca8c566	Zielauflösung: 4k ist die größte und kostet viermal so viel wie 1080p; 2k kostet das Doppelte.
+8206d6da	Bildauflösung. Höhere Auflösungen kosten mehr.
+9c83f336	Bildauflösung: Größere Werte ergeben mehr Schärfe und kosten mehr.
+be355769	Zielauflösung im Modus 'target' (2160p entspricht 4K).
+ef3818ac	Videoauflösung. 1080p und 2k kosten etwa das Dreifache von 768p und verlangen bei Text und Referenzen das Seitenverhältnis 16:9 oder 9:16.
+5ea11913	Videoauflösung. 1080p kann mehr kosten.
+c4f5d752	Videoauflösung: 1080P ist schärfer, dauert länger und kostet mehr.
+96f3ecbd	Videoauflösung: 768p ist nativ; 480p ist schneller und günstiger; 540p liegt dazwischen; 1080p ist die beste Qualität und kostet das Doppelte von 768p.
+806ce17b	Videoauflösung: 768p ist die native Größe; 480p ist schneller und günstiger; 540p liegt dazwischen; 1080p ist die beste Qualität, langsamer und am teuersten.
+f6b23ee0	Videoauflösung: Größere Werte ergeben mehr Schärfe und kosten mehr.
+99167a48	Videoauflösung: Größere Werte ergeben mehr Schärfe, dauern länger und kosten deutlich mehr.
+50397f7c	Videoauflösung: Größere Werte ergeben mehr Schärfe, dauern länger und kosten deutlich mehr. 4k ist nativ (3840x2160).
+d759eac1	Videoauflösung: Größere Werte ergeben mehr Schärfe, dauern länger und kosten mehr.
+39f84ce4	Interne Auflösung des Ausschnitts: Größer ergibt präzisere Kanten und dauert länger (2304x2304 nur mit 'General Use (Dynamic)').
+dde61d67	Strenge des Sicherheitsfilters des Anbieters: Kleinere Werte blockieren mehr Inhalt; größere Werte lassen mehr durch.
+386d4330	Strenge des Sicherheitsfilters: 1 blockiert mehr Inhalte, 6 lässt mehr durch.
+e4540846	Wenn aktiviert, erhält das Bild die Kennzeichnung "AI generated" in der unteren rechten Ecke.
+1f053572	Wenn aktiviert, wird nur das übersetzte Audio geliefert, ohne das Videobild neu zu erzeugen.
+f7a1303d	Wenn aktiviert, wird rein instrumentale Musik garantiert; wenn deaktiviert, entscheidet der Text, ob es Gesang gibt.
+b4ccd893	Wenn aktiviert, wird neues Audio für das bearbeitete Video erzeugt; wenn deaktiviert, bleibt die Tonspur des Originalvideos erhalten.
+e298620d	Wenn aktiviert, wird neues Audio für das bearbeitete Video erzeugt; wenn deaktiviert, bleibt das Audio des Originalvideos erhalten.
+659e1ca5	Wenn aktiviert, wird Audio für den neuen Abschnitt erzeugt; das Originalaudio bleibt erhalten.
+063c658b	Wenn aktiviert, bleibt der Ton des Referenzvideos erhalten, statt neues Audio zu erzeugen. Erfordert mindestens ein Referenzvideo.
+077e71d4	Wenn aktiviert, bleibt der Ton des Originalvideos erhalten, statt neues synchronisiertes Audio zu erzeugen.
+82858806	Wenn aktiviert, wird das Vorlesen von Zahlen in englischen Texten verbessert.
+4da188bd	Wenn aktiviert, wird der Effekt so erzeugt, dass er sich ohne hörbaren Schnitt am Ende wiederholt, nützlich für durchgehende Ambiente- und Hintergrundgeräusche.
+405c74d8	Wenn aktiviert, durchsucht das Modell das Web, um aktuelle Informationen bei der Erzeugung zu nutzen (es fällt ein Aufpreis an).
+005bffa3	Wenn aktiviert, sucht das Modell im Web nach Bildern als visuelle Referenz (es fällt ein Aufpreis an).
+3044298b	Wenn aktiviert, erzeugt das Modell zum Video synchronisierten Ton (Sprache, Ambiente, Musik); wenn deaktiviert, ist das Video stumm.
+ff9a7525	Wenn aktiviert, erzeugt das Modell zum Video synchronisierten Ton; wenn deaktiviert, ist das Video stumm.
+29e79d01	Wenn aktiviert, erzeugt das Modell synchronisierten Ton; wenn deaktiviert, ist das Video stumm und kostet die Hälfte.
+e1cd4711	Wenn aktiviert, versucht das Modell vorherzusagen, in welchen Abschnitten der gewünschte Ton vorkommt, was bei langen Aufnahmen mit Stille hilft.
+d15a5478	Wenn aktiviert, formuliert der Dienst Ihren Text vor der Erzeugung um und reichert ihn an, was bei kurzen Anfragen hilft.
+10c9e3cc	Wenn aktiviert, formuliert der Dienst Ihren Text vor der Erzeugung um und reichert ihn an, was bei kurzen Anfragen hilft; wenn deaktiviert, wird der Text genau so verwendet, wie Sie ihn geschrieben haben.
+d758d073	Wenn aktiviert, formuliert der Dienst Ihren Text vor der Erzeugung um und reichert ihn an; das dauert etwas länger.
+26d40074	Wenn aktiviert, erhält das Video die Kennzeichnung "AI Generated" in der unteren rechten Ecke.
+4057fa7e	Wenn aktiviert, erhält das Video die Kennzeichnung "AI generated" in der unteren rechten Ecke.
+48cdb1ac	Wenn aktiviert, wird das Video mit Ton (Sprache und Effekte) ausgegeben; wenn deaktiviert, ist es stumm.
+c06175ec	Wenn aktiviert, erhält das Audio eine hörbare Kennung für KI-generierte Inhalte.
+bccacdd8	Wenn aktiviert, wird die Musikspur aus dem Ergebnis entfernt und nur die Sprache bleibt.
+57bc90d7	Wenn aktiviert, wird versucht, die Kamera ruhig zu halten (ohne Garantie).
+c421b12b	Wenn aktiviert, wird der Modus außerhalb der Stoßzeiten verwendet: Er kostet weniger Credits, aber die Erzeugung kann bis zu 48 Stunden dauern und gilt nur bei DEAKTIVIERTEM Audio.
+a21e45a7	Ohne Eingabebild geben Sie width und height an (akzeptierte Paare: 1280x720, 720x1280, 940x940, 1460x624, 1920x1080, 1080x1920, 1440x1440, 2200x940, 3840x2160, 2160x3840, 2880x2880, 4396x1884).
+3660bb29	Trennt das Transkript nach Person und kennzeichnet, wer welchen Abschnitt spricht.
+f697effd	Nur für die Kostenberechnung (wird nicht gesendet): wie viele Sekunden Audio Sie erwarten. Der Anbieter berechnet nach der tatsächlichen Dauer des Ergebnisses.
+94478c06	Größe des erzeugten Bildes. Größere Formate kosten in der Regel mehr.
+38de088e	Bildgröße. Bei der Erzeugung wählen Sie 1K bis 8K; bei der Hochskalierung (settings.task = upscale) ist sie erforderlich und akzeptiert nur 2K, 4K oder 8K. Größer kostet mehr.
+702245ed	Bildgröße: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP; "auto" wählt anhand des Prompts. Höhere Auflösung kostet mehr. Mit Referenzbild bestimmt das erste das Seitenverhältnis.
+8904a84c	Bildgröße: 1K, 1.5K, 2K oder 3K (3K erzeugt etwa 8 Megapixel). Größere Formate machen das Bild schärfer und kosten mehr.
+83bb6216	Bildgröße: 1K, 1.5K, 2K oder 3K. Bei 3K muss ein festes Seitenverhältnis gewählt werden (nicht 'auto').
+0f07d0dc	Bildgröße: quadratisch, hochkant (portrait) oder quer (landscape). 'auto' folgt den Eingabebildern oder das Modell wählt.
+a8d80cce	Größe des Ergebnisses.
+30b85868	Videogröße in Pixeln (Breite*Höhe). Werte bis 1280*720 und gleichwertige gehören zur Stufe 720P; größere gehören zur Stufe 1080P und kosten mehr.
+b1953283	Größe und Schärfe des Bildes. Höhere Auflösungen kosten mehr und dauern länger.
+43b81c62	Größe und Schärfe. 4K kostet das Doppelte.
+bbd0344f	Größe und Qualität des Ergebnisses. Höhere Auflösungen machen das Bild schärfer und kosten in der Regel mehr.
+d10f7545	Größe und Qualität des Ergebnisses. Höhere Auflösungen machen Bild oder Video schärfer und kosten in der Regel mehr.
+5aa5641e	Größe und Qualität des Videos. Höhere Auflösungen sind schärfer und kosten mehr. Mit Eingabemedien folgt sie deren Seitenverhältnis. Kann nicht zusammen mit Breite/Höhe verwendet werden.
+f9a9347f	Größe und Qualität des Videos. Höhere Auflösungen sind schärfer und kosten mehr. Kann nicht zusammen mit Breite/Höhe verwendet werden.
+79c8d337	Endgröße des Bildes: Höhere Stufen liefern mehr Details, dauern länger und kosten mehr.
+39cfaaca	Endgröße des Bildes: Höhere Stufen liefern mehr Details, dauern länger und kosten mehr. 8k ist das Maximum.
+5d0a7bd8	Maximale Länge der Antwort in Tokens (ein Token entspricht etwa drei Vierteln eines Wortes). Längere Antworten kosten mehr.
+6f66b2e8	Abtastrate des Audios: Höhere Werte ergeben einen originalgetreueren Klang und größere Dateien.
+290adaa5	Abtastrate in Hz. Leer wird 44100 verwendet (48000 bei OGG Opus, das nur 48000 akzeptiert).
+63b76df4	Zu sprechender Text und Vortragsanweisungen: wer spricht, Sprache, Emotion, Tempo, Musik und Effekte.
+d209ff97	Zu sprechender Text (bis zu 10.000 Zeichen). Akzeptiert Emotionsmarkierungen wie [laughs], [whispers], [sighs], [excitedly], die ebenfalls auf das Limit angerechnet werden.
+b2c5ed2f	Zu sprechender Text (bis zu 10.000 Zeichen). Verwenden Sie <#x#> zwischen Wörtern, um eine Pause von 0,01 bis 99,99 Sekunden einzufügen.
+60781fb3	Zu sprechender Text (bis zu 15.000 Zeichen). Akzeptiert [laugh], [pause], [sigh] und Abschnitte wie <whisper>Flüstern</whisper> oder <slow>langsam</slow>.
+8eb46026	Hilfstext mit Eigennamen, Abkürzungen oder dem Thema, damit das Modell die Schreibweise richtig trifft. Muss in der Sprache des Audios sein. Leer wird nichts gesendet.
+ef60fb90	Text, den das Modell vorlesen oder in Sprache umwandeln soll.
+febe946f	Zu sprechender Text, bis zu 10.000 Zeichen. Akzeptiert Ausdrucksmarkierungen wie [whispering] (flüsternd) und [laughing] (lachend).
+77bf0e68	Zu sprechender Text. Akzeptiert Emotionsmarkierungen in eckigen Klammern, wie [laughs].
+c0eaa25d	Bildtyp, damit sich die Verfeinerung daran anpasst (Porträts, Illustrationen, Landschaften, 3D-Renderings ...).
+ae0f2a0a	Art der Textführung (erweitert). Der Standardwert 'apg' genügt in den meisten Fällen.
+66ccec36	Aufgabentyp: "edit" ändert das Quellvideo, "extend" setzt das Video über sein Ende hinaus fort und "reference" erstellt einen neuen Clip aus den Referenzmedien. Leer entscheidet der Prompt.
+c60c4384	Tonhöhe der Stimme in Halbtönen, von -12 (tiefer) bis 12 (höher). 0 behält die Tonhöhe bei.
+64ff6b2b	Tonhöhe der Stimme in Halbtönen: 0 ist normal, negativ macht sie tiefer und positiv höher (-12 bis 12).
+a7c9c130	Tonhöhe in Halbtönen (-12 bis 12); 0 ist normal, negativ ist tiefer.
+41e7cb8a	Ein Szenenbild (bis 10 MB, 300 bis 6000 px pro Seite), damit das Modell das Audio passend zur Umgebung gestaltet. Nicht mit Referenz-Audios kombinieren.
+e2bb083e	Verwenden Sie resolution (nur mit Eingabebild) oder width/height, nicht beides.
+178a79ab	Verwenden Sie resolution oder width/height, nicht beides.
+c7c7068e	Variante des Freistellens: 'Portrait' ist ideal für Personen, 'Matting' für feine Kanten wie Haare, 'Heavy' ist präziser und 'Light 2K' verarbeitet große Bilder.
+7908801d	Sprechgeschwindigkeit (0,5 bis 2); 1 ist normal.
+1f703284	Sprechgeschwindigkeit (0,5 bis 2); 1 ist normal.
+7352acd6	Sprechgeschwindigkeit: 1 ist normal, darunter langsamer und darüber schneller (0,5 bis 2).
+423b4bde	Sprechgeschwindigkeit: 1 ist normal; kleinere Werte sprechen langsamer, größere schneller (von 0,75 bis 1,25).
+c7c77642	Sprechgeschwindigkeit: von -50 (etwa die Hälfte) bis 100 (etwa das Doppelte). 0 behält die Geschwindigkeit bei.
+3d7a5ded	Erzeugungsgeschwindigkeit: 'high' ist schneller und kann die Qualität etwas verringern.
+7fc06cf5	Version des Musikmodells. "clip" ist schneller und erzeugt kurze Abschnitte; "pro" folgt der Anfrage genauer. Was jede Option bewirkt, steht in der Liste.
+bda268e3	Version des HeyGen-Stimmenmodells. Was jede Option bewirkt, steht in der Liste.
+f2a998ce	Lautstärke (0,5 bis 2); 1 ist normal.
+f8dd929b	Lautstärke der Sprache (0,5 bis 2); 1 ist normal.
+4a8398c9	Lautstärke der Sprache: 1 ist normal; größere Werte machen die Stimme lauter (0,1 bis 10).
+f3977377	Lautstärke: von -50 (etwa die Hälfte) bis 100 (etwa das Doppelte). 0 behält die Lautstärke bei.
+13e18862	Stimme der Erzählung. Jeder Name ist eine andere Stimme von xAI.
+b7a17508	Stimme, die den Text vorlesen wird. Es sind die 20 vom Anbieter angebotenen Stimmen (Adam, Alice, Brian, Sarah und weitere); der gesendete Wert ist die ID der Stimme.
+1f98a304	Für die Sprache verwendete Stimme: der Name einer fertigen Stimme (Standard Alicia) oder die Kennung einer beliebigen ElevenLabs-Stimme.
+423ee375	Verwendete Stimme: die Kennung einer trainierten Stimme oder eine der 17 Systemstimmen (zum Beispiel Wise_Woman, Friendly_Person, Calm_Woman, Deep_Voice_Man).
+0b74bb94	Referenzstimmen (MP3 oder WAV, je 2 bis 30 s, bis zu 15 MB je Datei, insgesamt 180 s, bis zu 6). Nennen Sie sie in der Reihenfolge des Hochladens. Nicht mit Referenzbild kombinieren.
+a3f4e377	Video zum Hochskalieren (MP4 oder MOV, bis 50 MB).
+63a43a60	Video zum Hochskalieren.
+3cd5c749	Zu bearbeitendes Video (bis 200 MB, bis 241 Bilder, konstant 20 bis 30 fps, längste Seite bis 1920 px). Die Ausgabe behält Größe, Bildrate, Dauer und Audio bei. Die Anwendung sendet Dateien bis 50 MB.
+baf82bd4	Zu bearbeitendes Video (3 bis 30 s; was über 30 s liegt, wird abgeschnitten).
+81267384	Zu bearbeitendes Video. Videos über 15 s werden auf 15 s gekürzt.
+b05359c5	Zu bearbeitendes Video. Videos über 30 s werden auf 30 s gekürzt; Videos unter 4 s werden auf 4 s verlängert.
+7a098316	Zu verlängerndes Video. Die Fortsetzung nutzt die letzten 30 Sekunden als Kontext und setzt am Ende an.
+686dc328	Zu verlängerndes Video: Der neue Abschnitt beginnt beim letzten Bild und wird an das Original angehängt.
+461be34a	Zu verbesserndes Video (bis 9000 Bilder).
+d9b77f5a	Video mit der groben Komposition: das bereits ungefähr platzierte Element (bis 200 MB, bis 20 s, konstant 20 bis 60 fps). Das Modell fügt es in die Szene ein und die Ausgabe behält Größe, Bildrate und Audio bei. Die Anwendung sendet Dateien bis 50 MB.
+c89c4a01	Video, dessen Hintergrund entfernt oder ersetzt wird.
+ac277ab2	Quellvideo (2 bis 45 s, bis 100 MB) zum Bearbeiten oder Verlängern. Kann nicht mit Referenzvideos, Breite/Höhe oder Einzelbildern kombiniert werden. Die Anwendung sendet Dateien bis 50 MB.
+888ddc5d	Quellvideo. Eingaben über 120 s werden vor der Verlängerung auf die letzten 120 s gekürzt.
+0f2b4389	Referenzvideo (MP4, MOV oder WebM, bis 100 MB und 10 min), das das Modell als Kontext für das Bild verwendet.
+072e2373	Video einer sprechenden Person mit sichtbarem Gesicht (bis 100 MB, von 0,9 s bis 7200 s). Die Anwendung sendet Dateien bis 50 MB.
+6229697f	Optionales Video, das hinter das Motiv gelegt wird (wird wiederholt, wenn es kürzer ist). Hat Vorrang vor dem Hintergrundbild. Gilt nur mit dem Format mp4.
+8568dbb8	Referenzvideos (bis zu 10, je 2 bis 45 s, bis 100 MB) für Bewegung oder Aussehen. Die Anwendung sendet Dateien bis 50 MB.
+43873a1e	Referenzvideos (bis zu 5, höchstens 30 s insgesamt), die Bewegung, Kamera und Rhythmus steuern.
+4a5ddaa9	Referenzvideos (bis zu 5; MP4 oder MOV von 1 bis 15 s, bis 100 MB je Datei; Summe bis 15 s).
+64ad5f8a	Referenzvideos (bis zu 8, mp4 oder mov, je 50 MB und 20 s). Ein Video plus ein Prompt, der die Änderung beschreibt, ermöglicht das Bearbeiten des Clips. Die Anwendung sendet Dateien bis 50 MB.
+3377bacb	Referenzvideos, um Bewegung, Kamera oder Stil zu kopieren. Nur im Modus "Referenzen"; bis zu 3, je bis 16 MB (zusammen mit den Audios bis 15 s).
+1c13bf93	Referenzvideos für Bewegung, Kamera oder Figur, denen gefolgt werden soll. Summe bis 30 Sekunden; ein Referenzvideo erhöht die Kosten.
+7b9d9750	Referenzvideos, damit das Modell Bewegung, Kamera oder Stil kopiert. Die Dauer der Referenzvideos wird ebenfalls berechnet.
+c6d1dbf7	Referenzvideos, damit das Modell die Bewegung, die Kamera oder den Stil kopiert.
+b84eb1ca	Eigenes Audio (Sprache oder Musik), dem das Video folgen soll. Akzeptierte Typen und Größe: nicht bestätigt.
+e1ddc24e	Audio, das den Ton des Videos ersetzt und die Lippen steuert (bis 64 MB, von 0,9 s bis 14400 s). In der API als inputs.audio verwendet. Die Anwendung sendet Dateien bis 15 MB.
+26193a65	Referenz-Audios (bis zu 10, je bis 15 MB, insgesamt 45 s) für Stimme oder Musik. Die Anwendung sendet Dateien bis 15 MB.
+32d286dc	Referenz-Audios (bis zu 3, je 5 bis 30 s), die Stimme und Ton steuern.
+c5f98b65	Referenz-Audios (bis zu 5; Summe bis 15 s).
+6d58bf38	Referenz-Audios (bis zu 8, je 20 MB und 20 s) für Stimme oder Musik. Die Anwendung sendet Dateien bis 15 MB.
+ec3e1f92	Referenz-Audios (Stimme, Musik oder Rhythmus), denen das Modell im Video folgen soll.
+be233654	Referenz-Audios (Stimme, Musik oder Rhythmus), denen das Video folgen soll. Nur im Modus "Referenzen"; bis zu 3, je bis 16 MB.
+122a0025	Referenz-Audios für Stimme oder Stil (bis zu 6, WAV oder MP3, je 2 bis 30 Sekunden und bis 15 MB; höchstens 180 Sekunden insgesamt). Können nicht mit einem Bild kombiniert werden.
+bfd57831	Referenz-Audios für Stimme, Musik oder Klangstil. Summe bis 30 Sekunden.
+65a1897c	Optionale Referenz-Audios (bis zu 3, je 5 bis 30 s).
+663870f7	Optionale Referenz-Audios (bis zu 5, Summe bis 15 s).
+5d5a4d18	Optionale Referenz-Audios zur Steuerung des erzeugten Audios.
+d739f711	Letztes Bild des Videos (optional). Kann nicht mit Referenzbildern kombiniert werden.
+29b3db53	Dieses Modell in den Listen anzeigen
+b0a3bf55	Dieses Modell in den Listen ausblenden
+78772827	Modell in den Listen aus- oder einblenden
+6db5237a	Ausgeblendet

@@ -4859,3 +4859,617 @@ a802fbb0	lyd på op til 10 s
 0194fdef	lyd på op til 5 s
 ff725c07	"{0}" og {1} spor mere fra samme resultat blev importeret til biblioteket (kategori "{2}"). De er ikke på tidslinjen endnu.
 e76284cb	Denne model er ikke aktiveret på din konto hos udbyderen: aktivér den på siden til modelaktivering i udbyderens konsol, og prøv igen.
+d4b414b1	"quality" giver mere kvalitet og detaljer; "fast" er hurtigere og billigere.
+2556c2f6	"quality" giver bedre typografi, konsistens og detaljer; "fast" er billigere og hurtigere, godt til mange billeder.
+9873ac30	"single" genererer én sammenhængende optagelse; "multi" genererer flere optagelser (gælder kun, når promptudvidelse er slået til).
+12a79696	"transparent" genererer med gennemsigtig baggrund (brug PNG eller WEBP); "opaque" genererer en ensfarvet baggrund.
+dec4a41f	"upscale" øger opløsningen af et referencebillede (op til 4x pr. side) uden prompt. Hvis feltet er tomt, genereres eller redigeres der som normalt.
+dfb77b97	'factor' ganger størrelsen med den angivne faktor; 'target' forstørrer op til en målopløsning.
+7b53ef7a	Optagelsen fra din computer, som lyden skal adskilles fra (MP3, WAV, FLAC, OGG eller M4A). Udbyderen har ikke bekræftet størrelsesgrænsen; programmet accepterer op til 10 MB.
+5d3506ff	Billedet til billedrammen kan ikke kombineres med referencer.
+4b75f0de	Referencebilledet kan ikke bruges sammen med stemme-id'er.
+dc451de5	Referencebilledet kan ikke bruges sammen med referencelyd.
+83c09392	Tilføjer vandmærket for AI-genereret indhold til videoen.
+a8e1d0a1	Stemmens tonehøjde i halvtoner (-12 til 12); 0 ændrer ikke noget.
+4e38a97a	Resultatets højde i pixel. Mellem 512 og 2048 sendes den uændret; andre størrelser skal findes i dimensionstabellen. Skal sendes sammen med bredden og kan ikke bruges sammen med "resolution".
+87825dca	Resultatets højde i pixel. Sider fra 177 til 11.600 px, billedformat fra 1:8 til 8:1. Skal sendes sammen med bredden og kan ikke bruges sammen med "resolution".
+4425b68e	Resultatets højde i pixel. Multipla af 32; billedformat fra 1:6 til 6:1. Skal sendes sammen med bredden og kan ikke bruges sammen med "resolution".
+e581c1e7	Resultatets højde i pixel. Overhold grænserne, der vises under feltet.
+2fe71986	Resultatets højde i pixel. Brug et af de accepterede par (for eksempel 1280x704 i 720p, 1920x1088 i 1080p). Skal sendes sammen med bredden og kan ikke bruges sammen med "resolution".
+d73a85c1	Resultatets højde i pixel. Brug et af de accepterede par, for eksempel 1920x1080, 1080x1920, 1440x1440, 1280x720. Skal sendes sammen med bredden og kan ikke bruges sammen med "resolution".
+3e7b9ee6	Resultatets maksimale højde i pixel. Fungerer som en grænse: billedformatet bevares, så outputtet kan blive lavere.
+93325370	Lydfil (eller videofil) fra din computer, som skal transskriberes til tekst. Accepterede formater: flac, mp3, mp4, m4a, ogg, wav og webm; maksimal størrelse 25 MB (for større filer skal du bruge et mere kompakt format eller dele filen).
+f26bcb1e	Lydfil med den oprindelige tale. Intonation og følelser bevares; kun stemmen ændres.
+433936c8	Lydfil, hvorfra stemmen skal adskilles fra støj og andre lyde.
+642b1c3a	Lyd- eller videofil fra din computer, som skal transskriberes til tekst.
+fc67a89c	Aktiverer udbyderens valgfrie modereringsfilter, som blokerer yderligere indholdskategorier.
+b1a07007	Søger efter oplysninger på nettet til billedet: "auto" lader modellen bestemme, "force" søger altid, "off" søger ikke.
+864a4db8	Ting, du IKKE vil se i videoen, for eksempel 'tekst på skærmen, sløring'.
+e2baf47e	Sådan oprettes videoen: kun ud fra tekst, ved at animere et startbillede eller styret af reference-billeder, -videoer og -lyde. Hvad hver indstilling gør, vises på listen.
+39911ac2	Sådan bruges referencerne: 'auto' lader modellen bestemme, 'reference' opretter en ny video styret af referencerne, 'edit' redigerer referencevideoen og 'extend' forlænger den. Gælder kun, når der er referencer.
+4cd760db	Komprimering fra 0 til 100 for JPEG eller WebP: lavere værdier giver mindre filer med lavere kvalitet.
+6e819e73	Ensartet levering: lave værdier gør talen mere udtryksfuld og varieret; høje værdier gør den mere stabil og forudsigelig.
+7b260cd1	Kontrast og detaljerigdom (HDR-udseende).
+ea234350	Filcontainer: MP4 afspilles overalt; MOV er beregnet til efterbehandling og åbner muligvis ikke i nogle browsere og afspillere.
+a630ae8b	Filcontainer: MP4 afspilles overalt; MOV er beregnet til efterbehandling og åbner muligvis ikke i nogle afspillere.
+61ede389	Skaber en effekt, der gentages uden hørbare samlinger (loop).
+ad6e7ec1	ISO 639-1-sprogkode (for eksempel 'pt', 'en') for at gennemtvinge talens sprog.
+1d1633ad	Fra 0 til 1: jo højere, desto tættere kommer talen på den valgte originale stemme.
+f9c06616	Fra 0 til 1: værdier under 0,5 gør talen mere udtryksfuld og varieret; over 0,5 gør den mere stabil og konsistent.
+f559fd26	Bestemmer, hvordan udbyderen forbedrer din tekst, før billedet genereres. Hvad hver indstilling gør, vises på listen.
+f2b204c4	Bestemmer billedets baggrund: valgt af modellen, ensfarvet eller transparent. Hvad hver indstilling gør, vises på listen.
+d323d905	Bestemmer, om modellen tænker, før den svarer på anmodningen: altid, aldrig eller når det er nødvendigt. Hvad hver indstilling gør, vises på listen.
+901e9c66	Bestemmer, om modellen omskriver din tekst med flere detaljer, før videoen genereres. Hvad hver indstilling gør, vises på listen.
+7196c722	Bestemmer, om udbyderen skriver tal, datoer og forkortelser ud, før de læses op (for eksempel bliver "12" til "tolv"). Hvad hver indstilling gør, vises på listen.
+af9466d6	Lader modellen ræsonnere, før den svarer. Bedre svar på svære opgaver, men langsommere og dyrere.
+d827c62e	Lader modellen omskrive og uddybe din tekst, før der genereres; forbedrer ofte resultatet, men ændrer lidt på det, du skrev.
+77106c49	Lader udbyderen omskrive og uddybe din prompt, før der genereres.
+e232a52c	Beskriv den ønskede handling eller bevægelse ud fra billedet.
+7aa327fd	Beskriv scenen og videoens bevægelse. Med et startbillede skal du kun beskrive det, der skal bevæge sig.
+e43abbb9	Beskriv scenen og bevægelsen. Replikker skrevet i prompten bliver sagt i videoen (lyden kan ikke slås fra). Prompts på engelsk er de understøttede.
+cdac391e	Beskriv scenen, kamerabevægelsen, stilen og stemningen i videoen. Jo mere specifik, desto bedre bliver resultatet.
+5faead4e	Beskriv den ønskede redigering af billedet: hvad der skal ændres, og hvad der skal bevares.
+71f53fd6	Beskriv den ønskede redigering eller det nye billede, der skal oprettes ud fra referencebillederne.
+86d3a264	Beskriv redigeringen eller det nye billede ud fra de uploadede billeder: hvad der skal ændres, og hvad der skal bevares.
+c1105f9e	Beskriv det billede, du vil generere ud fra referencerne: hvad der skal bevares, og hvad der skal ændres.
+f7d8f85e	Beskriv det billede, du vil have: motiv, omgivelser, stil og belysning.
+8b0b1a77	Beskriv billedet: motiv, omgivelser, stil, lys og det ønskede billedformat (for eksempel "16:9"). På portugisisk eller engelsk, op til cirka 600 ord.
+adb5dccc	Beskriv ændringen vist i de redigerede billeder (for eksempel objektets nye farve), og hvordan den skal brede sig i videoen.
+e88fea9a	Beskriv musikken: genre, stemning, instrumenter, tempo og hvad den skal bruges til (for eksempel "rolig klaver- og strygerbaggrundsmusik til en solopgangsscene"). Minimum 10 tegn.
+5062e734	Beskriv musikken: genre, stemning, instrumenter, tempo og eventuelt sangteksten. Jo flere detaljer, desto tættere på det, du forestiller dig.
+de18fe43	Beskriv de spor, du vil adskille, for eksempel "stemme, baggrundsmusik og effekter". Op til 10.000 tegn.
+0038e5ee	Beskriv scene, handling, kamera og lyd. Tekst i anførselstegn bliver talt som dialog. Brug 'Shot 1 / Shot 2' til flere optagelser.
+3f718e98	Beskriv, hvordan billedet skal få bevægelse (handling, kamera, omgivelser).
+e59d5f43	Beskriv, hvordan billedet skal få bevægelse: handling, kamera og lyd.
+a14f1844	Beskriv den ønskede redigering i naturligt sprog (for eksempel skift skjortens farve til blå).
+6566ba2a	Beskriv genre, stemning, instrumenter, vokal og eventuelt sangteksten (op til 4.100 tegn).
+d4c47e0d	Beskriv den ønskede lydeffekt, for eksempel 'skridt i grus' eller 'fjern torden'.
+92c7dfad	Beskriv den lydeffekt, du vil have: hvad der skaber lyden, omgivelserne og intensiteten (for eksempel "langsomme skridt i vådt grus, om natten"). Jo mere specifik, desto mere troværdigt bliver resultatet.
+8e036bbf	Beskriv det tilføjede element, og hvordan det skal indgå i scenen (lys, skygge, bevægelse). Anbefalet, selvom dokumentationen ikke markerer det som påkrævet.
+b0cf2b44	Beskriv musikkens stil (genre, stemning, instrumenter). Modellen genererer selv stilmarkørerne og sangteksten ud fra denne tekst.
+de5e441c	Beskriv den ønskede bevægelse ud fra billedet.
+63d552d7	Beskriv den bevægelse og scene, du vil have ud fra billedet (op til 1500 tegn).
+ae1ceb3d	Beskriv den bevægelse og scene, du vil have ud fra billedet.
+6986b01e	Beskriv bevægelse, handling og kamera. Med flere billeder skal du omtale dem som @image1, @image2.
+9263c18a	Beskriv, hvad du vil generere. Jo mere specifik (motiv, omgivelser, stil, belysning), desto bedre bliver resultatet normalt.
+fdd60d56	Beskriv, hvad du vil generere. Jo mere specifik (motiv, omgivelser, stil, belysning), desto bedre bliver resultatet normalt. Omtal inputmedierne som image 1, video 1, audio 1.
+c191b7af	Beskriv, hvad du vil generere. Jo mere specifik (motiv, omgivelser, stil, belysning), desto bedre bliver resultatet normalt. Påkrævet, undtagen ved opskalering (upscale).
+3aa0fb97	Beskriv, hvad du vil have i videoen. Omtal referencemedierne som Image 1, Video 1, Audio 1 (nummereret fra 1). Jo mere specifik, desto bedre.
+edbb50ae	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt.
+d58dfc68	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Omtal referencerne som @Image 1, @Video 1 eller @Audio 1 (i den rækkefølge, de er sendt) og angiv, hvad hver af dem skal bruges til.
+3243749f	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Omtal referencerne som @Image1, @Video1, @Audio1 i den rækkefølge, de er sendt.
+09e78af1	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Omtal referencerne efter type og position, som Image 1 eller Audio 1.
+13923802	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv fortsættelsen: handling, kamera, lys og stemning.
+e9e1f35c	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv fortsættelsen: handling, kamera, lys og lyd. Lyden genereres sammen med billedet.
+a542cd5c	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv redigeringen (skift motiv, omgivelser, stemning, stil). Omtal videoen som @Video1, billeder som @Image1 og lyd som @Audio1.
+1b22f117	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv den redigering, der skal anvendes på videoen (skift motiv, omgivelser, stil...).
+7ba18e54	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv den redigering, der skal anvendes på videoen.
+3ff13099	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv motiv, handling, kamera og lyd.
+2f10d87c	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv motiv, handling, kamerabevægelse og visuel stil.
+cbc30621	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv handling, kamera og lyd ud fra billedet.
+c7e77b4a	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Beskriv bevægelsen, scenen og lydsporet (lyden genereres sammen med videoen).
+b3c0d1c8	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Sig, hvad der skal ændres i billedet (for eksempel: skift baggrunden til en strand ved solnedgang).
+e662fe46	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Sig, hvad der skal ændres i billedet.
+efe76f80	Beskriv, hvad du vil have: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Du kan inkludere det ønskede lydspor: lyden genereres sammen med videoen.
+5387a9a6	Beskriv, hvad du vil se: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt.
+3b35cdfd	Beskriv, hvad du vil se: motiv, handling, omgivelser, stil og belysning. Jo mere specifik, desto bedre bliver resultatet normalt. Påkrævet, hvis der ikke sendes noget billede.
+5e34e35c	Beskriv den lyd eller musik, du vil høre (omgivelser, instrumenter, stemning).
+fbc0fb70	Beskriv den lyd, du vil have (for eksempel "skridt i vådt grus"). Jo mere specifik, desto bedre bliver resultatet.
+eae4faa7	Beskriv den ønskede video.
+38b0772f	Beskriv videoen: motiv, handling, kamera og lyd.
+c5a0f376	Beskriv videoen: scene, handling, kamera. Påkrævet i enkeltoptagelsestilstand (multi_shots slået fra). Accepterer op til 2500 tegn.
+5f58673c	Beskriv videoen: hvem der optræder, handlingen, kameraet, omgivelserne og lyden.
+25e0d416	Beskriv den lyd, der skal genereres. Til tale skal du skrive alle replikker fuldt ud i anførselstegn; ufuldstændige dialoginstruktioner kan få anmodningen til at fejle.
+db6be002	Beskriv lyden, eller skriv den tekst, der skal tales, med stemmen eller stilen fra referencerne. Op til 10.000 tegn.
+51656f02	Beskriv lyden, eller skriv den tekst, der skal tales: fortælling, musik eller lydeffekter, med stil, stemning og instrumenter. Op til 10.000 tegn.
+c40f8a49	Beskriv lyden. Replikker skal stå i anførselstegn; prompts med kun musik eller lydeffekter afvises. Accepterer tidslinje.
+1b1cb3aa	Musikkens varighed i millisekunder (3.000 til 600.000, altså fra 3 s til 10 min). Hvis feltet er tomt, vælger modellen.
+7a39c58e	Musikkens varighed i millisekunder (fra 3.000 til 600.000, altså 3 s til 10 min). Der er ingen automatisk varighed.
+9f505380	Musikkens varighed i sekunder (fra 5 til 240).
+19aa5e97	Outputtets varighed i sekunder (2 til 15). Hvis feltet er tomt, følger det den uploadede videos varighed.
+f2deecf3	Outputtets varighed i sekunder (3 til 30). Hvis feltet er tomt, følger det den uploadede videos varighed.
+a501960c	Effektens varighed i sekunder (fra 0,5 til 22). Tomt: modellen bestemmer ud fra teksten.
+6c8dd8f0	Effektens varighed i sekunder (fra 0,5 til 30). Hvis feltet er tomt, vælger modellen varigheden ud fra teksten.
+b3ed0fb2	Effektens varighed i sekunder (fra 0,5 til 22). Længere effekter koster mere.
+99c64710	Resultatets varighed i sekunder. Det accepterede interval vises under feltet. Når modellen accepterer -1, vælger den varigheden.
+5d7f448d	Videoens varighed i sekunder (1 til 15).
+3e6f7dc7	Videoens varighed i sekunder (3 til 15). Ved flere optagelser skal den være summen af optagelsernes varigheder.
+59f864ad	Videoens varighed i sekunder (fra 0,92 til 15). Kan overskride det ønskede med op til 0,7 s.
+3aca746a	Videoens varighed i sekunder (fra 2 til 15).
+7bde8bdc	Videoens varighed i sekunder (fra 2 til 45).
+8debf1e4	Videoens varighed i sekunder (fra 3 til 15).
+af8bebd2	Videoens varighed i sekunder (fra 6 til 30).
+3270c50f	Videoens varighed i sekunder.
+16f65bc1	Videoens varighed i sekunder. 10 s er ikke tilgængelig i 1080P.
+90820239	Videoens varighed i sekunder. Med -1 vælger modellen varigheden, og betalingen følger den tid, der faktisk genereres.
+f7e38a43	Videoens varighed i sekunder: 6, 8 eller 10.
+2d7dfc8e	Videoens varighed i sekunder (2 til 45). Hvis feltet er tomt, vælger modellen ud fra beskrivelsen. Ved redigering skal det være tomt (automatisk).
+ca2bcb12	Videoens varighed i sekunder (5 til 20). Hvis feltet er tomt, vælger modellen ud fra prompten og input; hvis du angiver varigheden, kender du prisen på forhånd.
+825ecc99	Videoens varighed i sekunder (fra 5 til 30), eller "auto", så modellen bestemmer (fra 8 til 30 s). Over 15 s kræver forbedringen "turbo" eller "quality". Prisen stiger med varigheden.
+d85066a5	Videoens varighed i sekunder. 10 sekunder koster mere end 5.
+d10fb6ca	Videoens varighed i sekunder. Det tilladte interval vises under feltet.
+f45581af	Lydens varighed i sekunder (2 til 10).
+7194865d	Varighed i sekunder (1 til 10).
+d93fd4da	Varighed i sekunder (1 til 16).
+e4f09b86	Varighed i sekunder (2 til 12).
+0382f30a	Varighed i sekunder (2 til 15).
+da179ea8	Varighed i sekunder (2 til 30). -1 lader modellen vælge (5 sekunder som standard). Med inputvideo tæller summen af input og output med i betalingen.
+acd65526	Varighed i sekunder (2 til 30). Jo længere, desto dyrere og mere tidskrævende. Med referencevideoer skal summen af dem og outputtet højst være 30 s.
+e98a723c	Varighed i sekunder (2 til 30). Jo længere, desto dyrere og mere tidskrævende. Det er længden af det nye stykke; det endelige resultat er den oprindelige video plus dette stykke.
+792195e3	Varighed i sekunder (3 til 15).
+1191ead8	Varighed i sekunder (3 til 15). Jo længere, desto dyrere og mere tidskrævende.
+feab837c	Varighed i sekunder (3 til 16).
+df547897	Varighed i sekunder (3 til 30). Jo længere, desto dyrere og mere tidskrævende.
+9ad6ed69	Varighed i sekunder (3 til 30). Jo længere, desto dyrere og mere tidskrævende. Det er længden af det nye stykke.
+5f0c316a	Varighed i sekunder (4 til 15). -1 lader modellen vælge.
+4adc01d9	Varighed i sekunder (4 til 15). Jo længere, desto dyrere og mere tidskrævende.
+89537e98	Varighed i sekunder (4 til 30). -1 lader modellen vælge.
+21f07284	Varighed i sekunder (4 til 30). Jo længere, desto dyrere og mere tidskrævende.
+c8f9c614	Varighed i sekunder (4 til 30). Jo længere, desto dyrere og mere tidskrævende. Det er længden af det nye stykke, der føjes til videoen.
+4b479a04	Varighed i sekunder (5 til 20). Jo længere, desto dyrere og mere tidskrævende.
+cc1edcad	Varighed i sekunder (kun 5).
+fe81a4e7	Ønsket varighed i sekunder (1 til 360); den faktiske varighed kan variere. Betalingen rundes op og har et minimum på 10 s, selv hvis lyden bliver kortere.
+b4069675	Talens følelse: glad, trist, vred, bange, væmmet, overrasket eller neutral.
+ea4c6333	Leverer kun masken i stedet for det frilagte billede.
+c7c21236	Leverer også maskeringen af udklippet.
+229cbb52	Stemmens stabilitet (0 til 1): høje værdier lyder mere jævne; lave er mere udtryksfulde og varierende.
+a4a720c0	Modellens stil: realisme, flydende, zen, fleksibel, superrealistisk eller redaktionelle portrætter.
+526506b4	Bevægelsens stil: 'fun' er mere kreativ og legesyg, 'normal' er afbalanceret, og 'spicy' er mere intens og dynamisk.
+0872b415	Bevægelsens stil: 'fun' er mere kreativ, 'normal' er afbalanceret, og 'spicy' er mere intens (ikke tilgængelig med uploadede billeder).
+8bd84637	Videoens visuelle stil, f.eks. japansk animation, 3D, ler, tegneserie eller cyberpunk. Hvad hver indstilling gør, vises på listen.
+c49e0ab4	Dynamisk område: SDR er almindelig video; HDR (10 bit HLG) kræver 1080p eller 4k og har ekstra betaling pr. sekund.
+a01dd3d6	Troskab over for den valgte stemme: høje værdier får resultatet til at ligne den oprindelige stemme mere.
+ed02c352	Udbyderens sikkerhedsfilter, der blokerer billeder med voksent eller upassende indhold. Når det er slået til, kan genereringen blive afvist, hvis resultatet blokeres; når det er slået fra, foretager udbyderen ikke denne kontrol.
+45e31c6c	Udbyderens sikkerhedsfilter. Når det er slået til, kan genereringen blive afvist, hvis indholdet blokeres; når det er slået fra, foretager udbyderen ingen ekstra kontrol.
+c80db1e5	Billedformat: kvadratisk, lodret (portrait) eller vandret (landscape).
+5b6dd7f5	Outputformat: mp4 viser motivet på den valgte baggrund (eller hvid); webm giver gennemsigtig video med alfakanal; matte giver en sort-hvid video af masken (hvid = motiv).
+1d5211c6	Komprimeringsformat for videofilen. H.264 åbner i næsten alt; H.265 giver mindre filer. Hvad hver indstilling gør, vises på listen.
+1a8f0953	Billedfilens format: PNG bevarer kvaliteten og tillader gennemsigtighed; JPEG giver mindre filer.
+b75ce1c1	Billedfilens format: PNG bevarer kvaliteten og tillader gennemsigtighed; JPEG giver mindre filer; WEBP er let og moderne.
+bcdc37bc	Format for den genererede videofil: MP4 (H.264) er mest kompatibel; WEBM og MOV er alternativer.
+49031b00	Videofilens format: MP4 er mest kompatibel; MOV er almindelig i professionel redigering.
+ff2bfd63	Lydfilens format (API'ets ogg_opus-indstilling er udeladt, fordi adapteren ikke genkender den).
+c22a64d8	Format for den genererede lydfil. MP3 passer til næsten alt; WAV har intet kvalitetstab.
+7716847e	Format for den genererede lydfil. MP3 er mindre og passer til næsten alt; WAV har intet kvalitetstab. Nogle formater kræver et større betalt abonnement.
+9d46d30c	Format for den genererede lydfil: MP3 giver mindre filer; WAV bevarer kvaliteten uden komprimering.
+d89e0cab	Lydfilens format: navnet angiver codec, samplingfrekvens og bithastighed (højere = bedre kvalitet og større fil).
+5643689d	Lydfilens format; API'ets standard er ikke dokumenteret (mp3 foreslås). PCM er udeladt, fordi det ikke er en afspilbar fil.
+e663da7c	Den genererede fils format (for eksempel PNG eller JPEG til billeder, MP4 til videoer).
+02a1b1e2	Den genererede fils format. PNG bevarer gennemsigtighed og kvalitet; JPG/JPEG giver mindre filer.
+f4b6f420	Den genererede fils format. PNG bevarer gennemsigtighed og kvalitet; JPG/JPEG giver mindre filer. 'auto' giver JPEG.
+5cdf99a4	Den genererede fils format. PNG bevarer gennemsigtighed og kvalitet; JPG/JPEG giver mindre filer. 'auto' bruger JPEG, eller PNG når baggrunden er gennemsigtig.
+d8a3ba61	Den genererede fils format: JPG er mindre og har ikke gennemsigtighed; PNG bevarer kvalitet og gennemsigtighed; WEBP er kompakt og understøtter gennemsigtighed.
+0befda34	Den genererede fils format: PNG mister ikke kvalitet, JPEG giver mindre filer, og WebP er en balance mellem de to.
+1c020e22	Filformat. Det animerede GIF findes i API'et, men er udeladt fra denne liste, fordi det kræver animationsfelter.
+9c13fa7f	Filformat: PNG uden tab (understøtter gennemsigtig baggrund) eller JPEG, som er mindre.
+61b789bf	Filformat: PNG uden tab, JPG mindre, WebP en balance.
+9587739e	Resultatets format med gennemsigtig baggrund: WebP uden tab eller PNG.
+65e02c07	Resultatets format: PNG eller WebP bevarer gennemsigtigheden.
+b08b7e6e	Format for den genererede lyd: MP3 er mindre; WAV er ukomprimeret.
+b6ab129e	Format for den genererede lyd: WAV (uden tab, standard), MP3 eller OGG Opus.
+0f8c1e8d	Lydformat: MP3 er mindre; WAV mister ikke kvalitet.
+5284a875	Billedets baggrund. "auto" lader modellen bestemme; "transparent" giver en PNG med gennemsigtig baggrund (kræver PNG-format); "opaque" giver en almindelig baggrund.
+28db7a2f	Billedets baggrund: "opaque" er den almindelige; "transparent" virker kun med ÉT PNG-referencebillede, der allerede har gennemsigtighed, og med PNG-format.
+6b04af78	Billedets baggrund: "transparent" giver gennemsigtighed (brug PNG, WEBP eller SVG), "opaque" en ensfarvet baggrund, "auto" lader modellen bestemme.
+5447e67a	Billedets baggrund: 'auto' lader modellen bestemme, 'transparent' giver gennemsigtig baggrund (nyttigt til udklip over videoen), og 'opaque' gennemtvinger en ensfarvet baggrund. Gælder ikke sammen med maske.
+7be87b66	Billedets baggrund: 'auto' lader modellen bestemme, 'transparent' giver gennemsigtig baggrund (nyttigt til udklip over videoen), og 'opaque' gennemtvinger en ensfarvet baggrund. Virker kun i 1K.
+8c844b33	Billedets baggrund: 'auto' lader modellen bestemme, 'transparent' giver gennemsigtig baggrund (nyttigt til udklip over videoen), og 'opaque' gennemtvinger en ensfarvet baggrund. Gennemsigtig gælder kun med PNG.
+0bfc18ce	Billedets baggrund: 'transparent' giver en PNG med gennemsigtig baggrund (kræver formatet png); 'opaque' gennemtvinger en ensfarvet baggrund.
+e3ffcd53	Billedets baggrund: 'transparent' giver gennemsigtig baggrund (brug PNG eller WebP); 'opaque' gennemtvinger en ensfarvet baggrund.
+90464deb	Billedets baggrund: automatisk lader modellen bestemme; gennemsigtig giver en PNG med alfakanal (gælder ikke med JPEG); uigennemsigtig udfylder altid baggrunden.
+8e5cff95	Billedets baggrund: gennemsigtig giver en PNG med alfakanal; uigennemsigtig udfylder baggrunden; automatisk lader modellen bestemme.
+50b22734	Sikrer musik uden vokal.
+7954765c	Genererer versionen uden stemme, kun instrumental.
+bd646e3f	Genererer videoen i HDR (bredere farver og lysstyrke). Koster som regel ekstra.
+6ade2285	Genererer også videoens lydspor.
+57ed6487	Genererer også tale, effekter og omgivelseslyde. Når det er slået til, koster videoen mere.
+26eeeebe	Genererer også videoens lyd (effekter og, når modellen tillader det, tale).
+19b1f2cc	Genererer også videoens lyd (effekter, omgivelseslyde og tale). Hvis du slår det fra, bliver prisen lavere.
+315eaf28	Genererer også videoens lyd. Hvis det ikke er angivet, gælder xAI's standard (med lyd).
+29e5a6e3	Genererer også videoens lyd (omgivelseslyd og stemmer). Når det er slået fra, bliver videoen lydløs; lydgenerering kan koste mere.
+e838d182	Genererer også videoens lyd (omgivelseslyd, stemmer og musik). Når det er slået fra, bliver videoen lydløs.
+cfc7a163	Genererer også videoens lyd (omgivelseslyd, stemmer og musik). Når det er slået fra, bliver videoen lydløs. Lydgenerering kan koste mere, afhængigt af udbyderen.
+791ea030	Genererer en lyd, der gentages uden et mærkbart sammenspring, nyttig til omgivelser og baggrunde.
+591837b8	Id for målstemmen hos ElevenLabs: den uploadede optagelse bliver lavet om med denne stemme. Klik på "Carregar opções", når listen er tilgængelig, eller kopiér id'et fra stemmebiblioteket på webstedet.
+f1dd55f1	Id for stemmen hos ElevenLabs. Klik på "Carregar opções" for at vælge blandt stemmerne på din konto og i standardbiblioteket, eller indsæt id'et kopieret fra webstedet.
+a1bfab8d	Id for stemmen hos HeyGen (en offentlig stemme eller en klon fra din konto). Klik på "Carregar opções" for at vælge blandt de tilgængelige stemmer, eller indsæt id'et.
+6a98fe5f	Id for stemmen hos HeyGen. Klik på "Carregar opções" for at vælge blandt stemmerne på din konto og de offentlige, eller indsæt id'et. Hvis feltet er tomt, bruges avatarens standardstemme.
+7642cb7c	Id for avataren ("look") hos HeyGen. Klik på "Carregar opções" for at vælge blandt avatarerne på din konto og de offentlige, eller indsæt id'et kopieret fra HeyGen-panelet.
+6923ad16	Talens sprog (kode på 2 bogstaver). Hvis feltet er tomt, registrerer HeyGen sproget ud fra teksten. For portugisisk brug "pt".
+b8d7fe22	Talens sprog, for korrekt udtale. Hvis feltet er tomt, registreres sproget automatisk; angiv det ved korte tekster eller blandede sprog.
+4c2e71de	Talens sprog; 'auto' registrerer ud fra teksten. For portugisisk brug pt-BR (Brasilien) eller pt-PT (Portugal).
+ae57b7d8	Oversættelsens outputsprog, skrevet som HeyGen angiver det (for eksempel "Spanish (Spain)", "English (United States)" eller "Portuguese (Brazil)"). Én oversættelse pr. anmodning.
+118c5a9f	Sproget i den oprindelige video, i samme format. Hvis feltet er tomt, registrerer HeyGen det selv.
+3745a1df	Sproget i lyden, som ISO-kode: pt (portugisisk), en (engelsk), es (spansk), fr (fransk), de (tysk), it (italiensk), ja (japansk)… Lad feltet være tomt, så modellen selv finder ud af det.
+af71bc2d	Det talte sprog, som kode på 2 bogstaver: pt (portugisisk), en (engelsk), es (spansk), fr (fransk)… Angivelse forbedrer nøjagtighed og hastighed; hvis feltet er tomt, registrerer modellen sproget selv.
+b1ae25db	Billede, der skal opskaleres (JPEG eller PNG, op til 10 MB). Resultatet kan nå op på 25,3 millioner pixel.
+321813bb	Billede, der skal opskaleres (JPEG, PNG eller WebP, op til 10 MB).
+01b621ff	Billede, der skal opskaleres (PNG eller JPEG, op til 50 MB, sider fra 16 til 16384 px, billedformat mellem 1:8 og 8:1).
+11af1bcd	Billede, der skal opskaleres og forbedres.
+51f99420	Billede, der skal opskaleres og restaureres.
+fdccaf41	Billede, der skal opskaleres.
+bac05f68	Billede, der skal redigeres (påkrævet, op til 50 MB og 8192 px pr. side). Outputtet beholder dets dimensioner. Programmet sender filer på op til 20 MB.
+d9f03e89	Billede, hvor baggrunden skal fjernes; resultatet får gennemsigtig baggrund.
+5cd0fa3d	Billede, hvor baggrunden skal fjernes (PNG, JPG eller WebP, op til 5 MB, 256 til 4096 px pr. side, op til 16 megapixel).
+95322a5c	Billede, hvor baggrunden skal fjernes (PNG, JPG, WebP eller SVG; op til 20 MB og 16 megapixel; sider mellem 256 og 4096 px).
+f63461d2	Billede, hvor baggrunden skal fjernes.
+8d7fb7ac	Videoens startbillede (JPEG, PNG eller WebP, op til 10 MB).
+c775b2ca	Videoens startbillede (fra din computer, op til 10 MB, mindst 300×300 pixel). Hvis feltet er tomt, oprettes videoen kun ud fra teksten.
+ced02564	Videoens startbillede (kun i tilstanden "billede til video"; op til 5 MB). Videoen starter med det.
+4811cfde	Videoens startbillede: modellen animerer det i overensstemmelse med anmodningens tekst.
+d86d78e8	Startbillede: modellen forvandler det i overensstemmelse med anmodningen i stedet for at skabe fra bunden. Brug det sammen med "strength" til at bestemme, hvor meget det oprindelige billede skal ændres.
+9317f5be	Referencebillede (kun ét, op til 10 MB), der inspirerer lyden. Kan ikke kombineres med lyde eller stemme-id'er.
+864e69a9	Referencebillede kan ikke kombineres med magicPrompt.
+3e3364e3	Billede af første frame (1 billede) eller første og sidste frame (2 billeder, i den rækkefølge). Hvis feltet er tomt, oprettes videoen kun ud fra teksten.
+6c6fcf5d	Billede af første frame (PNG, JPEG eller WEBP).
+de405f0b	Billede af første frame (PNG, JPEG eller WEBP; billedformat mellem 1:4 og 4:1; op til 10 MB i dette program).
+37dc55ee	Billede af første billedramme (billede til video). Op til 20 MB i dette program.
+89e36d23	Billede af videoens første billedramme: videoen starter med det. Kan ikke bruges sammen med referencerne nedenfor.
+ab66adeb	Billede af videoens første billedramme; videoen beholder dets format.
+e33055fb	Billede af første billedramme: videoen starter med det (kun den første billedramme accepteres). Kan ikke kombineres med referencer.
+c4cf35d9	Billede af første billedramme: videoen starter med det.
+00bd326f	Billede af første billedramme; videoens billedformat følger dets.
+30c72f83	Billede af første billedramme; bestemmer videoens størrelse.
+97fa338d	Billede af sidste billedramme (PNG, JPEG eller WEBP).
+51de8006	Billede af sidste billedramme (PNG, JPEG eller WEBP). De to billeder skal have nogenlunde samme opløsning.
+850f3275	Billede af sidste billedramme (valgfrit; kan bruges alene).
+6a84b2d7	Billede af sidste billedramme: videoen slutter med det.
+49e09b51	Billede af sidste billedramme: videoen slutter med det. Kræver også den første billedramme og kan ikke bruges sammen med referencerne.
+3a25926b	Billede af sidste billedramme; kræver også den første billedramme.
+c08a1002	Valgfrit slutbillede (kun sammen med et startbillede): videoen slutter med det. Op til 5 MB.
+54972b79	Slutbillede: videoen slutter med det og starter fra startbilledet.
+71229a67	Billede fastlåst som videoens sidste billedramme (afregnes som et ekstra billede).
+41720954	Videoens startbillede (helst 720p eller større, i 16:9 eller 9:16; andre billedformater beskæres).
+7bc4b539	Videoens startbillede.
+2c42c76c	Valgfrit billede af den ønskede sidste billedramme i det nye stykke.
+c83976fc	Valgfrit billede af den ønskede sidste billedramme: det nye stykke går fra videoens slutning til dette billede.
+b610b2e2	Valgfrit billede af sidste billedramme: videoen går over fra den første billedramme til det.
+b7a75971	Valgfrit billede til placering bag motivet (strækkes, så det fylder billedet). Gælder kun med formatet mp4.
+1cc2748a	Billede, der bliver videoens første billedramme (op til 10 MB).
+c6357255	Inputbillede(r), der skal redigeres (1 til 5).
+7ebc49c1	Billedrammebillede(r): ét billede bliver første billedramme; to bliver første og sidste. Kan ikke kombineres med referencer eller kildevideo.
+5672b252	Referencebillede(r) fra din computer: modellen bruger deres indhold sammen med teksten i anmodningen. Hvis tomt, laves billedet kun ud fra teksten.
+8921a467	Billede(r) brugt som videoens billedramme: det første er videoens start, og når modellen accepterer et andet, er det slutningen. Hvis tomt, laves videoen kun ud fra teksten.
+39fa4d2b	Billeder, der skal redigeres eller bruges som reference (1 til 10, op til 10 MB hver). Hvert inputbillede afregnes separat.
+1c0ec8e2	Billeder, der skal redigeres eller bruges som reference (op til 10).
+838832bf	Billeder, der skal redigeres eller bruges som reference (op til 14). Det første er hovedbilledet.
+b73d043c	Billeder, der skal redigeres eller bruges som reference (op til 14). Det første er det primære.
+33ddbb30	Billeder, der skal redigeres eller bruges som reference (op til 16).
+15b20917	Billeder, der skal redigeres eller bruges som reference.
+4125db97	Billeder, der skal redigeres eller bruges som reference. Med maske er det første basisbilledet.
+3b884f62	Billeder, der skal redigeres eller bruges som reference. Maksimalt antal er ikke bekræftet i dokumentationen.
+0dc880d4	Billeder, der skal redigeres eller bruges som reference. Maksimalt antal er ikke bekræftet.
+2e53222e	Inputbilleder (op til 16), der skal redigeres eller bruges som reference.
+a2d8d048	Billedrammebilleder kan ikke kombineres med referencebilleder.
+2645d45e	Referencebilleder (1 til 10, 20 MB hver, mindste side 128 px) til redigering eller til at styre resultatet. Programmet sender filer på op til 20 MB.
+d2a0657d	Referencebilleder (op til 10), der skal omdannes eller kombineres. Hvis tomt, skaber modellen kun ud fra teksten. Hvert billede er op til 30 MB med billedformat mellem 1:16 og 16:1.
+3ed19280	Referencebilleder (op til 10).
+5126bbbc	Referencebilleder (op til 10). Kan ikke kombineres med første/sidste billedramme.
+6ad77ffd	Referencebilleder (op til 10). Der kræves mindst ét referencebillede, én referencevideo eller én referencelyd.
+d67577ad	Referencebilleder (op til 10, op til 30 MB hver), som modellen bruger sammen med teksten. Hvis tomt, laves billedet kun ud fra teksten.
+67e50ea1	Referencebilleder (op til 10; hver op til 10 MB i dette program). Kan ikke kombineres med første/sidste billedramme.
+ccce3cd5	Referencebilleder (op til 14), der skal omdannes eller kombineres. Hvis tomt, skaber modellen kun ud fra teksten. Hvert billede er op til 30 MB med billedformat mellem 1:16 og 16:1.
+9805b4c2	Referencebilleder (op til 14, 20 MB hver) til redigering eller til at styre resultatet. Ved opskalering kun 1. Programmet sender filer på op til 20 MB.
+8cb5a236	Referencebilleder (op til 30). Kan ikke kombineres med første/sidste billedramme.
+53d416e0	Referencebilleder (op til 5, 25 MB hver): det første er billedet, der skal redigeres, og de øvrige styrer redigeringen. Programmet sender filer på op til 20 MB.
+e55d99ff	Referencebilleder (op til 50) til personer, objekter eller stil, nævnt i prompten som Image 1, Image 2 osv.
+adca29ad	Referencebilleder (op til 8, 20 MB hver) til personer, objekter eller stil, nævnt i prompten som image 1, image 2. Programmet sender filer på op til 20 MB.
+97c4fb96	Referencebilleder (op til 8, op til 30 MB hver), som modellen bruger sammen med teksten. Hvis tomt, laves billedet kun ud fra teksten.
+77af6645	Referencebilleder (op til 9). Kan ikke kombineres med første/sidste billedramme.
+462164d5	Referencebilleder (fra 1 til 7; PNG, JPEG eller WEBP; mindst 128 x 128 px; billedformat mellem 1:4 og 4:1; op til 10 MB hver i dette program).
+8ddd32dd	Referencebilleder (personer, objekter, scene eller stil), som modellen skal følge i videoen.
+7d7e724b	Referencebilleder (personer, objekter, scene eller stil), som modellen skal følge i videoen. Må ikke kombineres med første/sidste billedramme.
+a7c33dfd	Referencebilleder (personer, objekter, scene eller stil), som modellen skal følge: fra 1 til 3 (PNG, JPEG eller WEBP; mindst 128 x 128 px; billedformat mellem 1:4 og 4:1; op til 10 MB hver i dette program).
+61af160b	Referencebilleder (personer, objekter, scene eller stil), som modellen skal følge: fra 1 til 7 (PNG, JPEG eller WEBP; mindst 128 x 128 px; billedformat mellem 1:4 og 4:1; op til 10 MB hver i dette program).
+04b143c4	Referencebilleder (personer, objekter, scene eller stil), som videoen skal følge. Kun i tilstanden "referências"; op til 9, op til 5 MB hver.
+1724083f	Referencebilleder kan ikke kombineres med den første billedramme.
+1f4d5ee4	Referencebilleder kan ikke kombineres med den sidste billedramme.
+394701ef	Valgfrie referencebilleder (op til 10) med et motiv, objekt eller en stil, der skal bruges i redigeringen.
+fe77ae3b	Valgfrie referencebilleder (op til 10) til at styre redigeringen.
+19b5ca6d	Valgfrie referencebilleder (op til 4; op til 3, hvis der er maske), der styrer redigeringen.
+37fc94c5	Valgfrie referencebilleder til at styre redigeringen (en persons identitet, stil...).
+d047a500	Referencebilleder eller billedet, der skal redigeres (op til 14: op til 10 af objekter og 4 af personer). Hvis tomt, laves billedet kun ud fra teksten.
+29229ada	Billeder af de allerede redigerede billedrammer (1 til 10, 15 MB hver) med samme billedformat som videoen (tolerance på 1 %). Modellen udbreder ændringen til resten af videoen. Programmet sender filer på op til 20 MB.
+143a7491	Mellemliggende billeder, som videoen skal passere, mellem den første og den sidste billedramme.
+739d95a6	Billeder, der skal animeres (op til 7, JPEG/PNG/WebP, op til 10 MB). Med opløsningen 1080p accepteres kun 1 billede; tilstanden 'spicy' gælder ikke med uploadede billeder.
+0b56f93d	Billeder, der holder personer, produkter eller scener ensartede og styrer stil og komposition. Uden nogen reference bliver anmodningen til tekst til video.
+45db1c2f	Tilføjer udbyderens vandmærke til resultatet.
+a42a3613	Angiv mindst én lyd, ét stemme-id eller ét referencebillede.
+cf5730e3	Angiv en prompt eller mindst ét billede.
+52510cbd	Angiv en tekst eller et inputbillede.
+97151926	Adfærdsinstruktion til tekstmodellen: dens rolle, tone og de regler, den skal følge. Gælder for hele svaret.
+c8144495	Redigeringsinstruktion: beskriv, hvad der skal ændres i de uploadede billeder, og hvad der skal bevares.
+56f932ca	Valgfri systeminstruktion, der bestemmer resultatets stil eller 'persona', for eksempel 'fotografia realista, cores frias'.
+efc65c5d	Generel stilinstruktion, der anvendes på hele genereringen, før prompten.
+3d618a8d	Hvor stærkt musikken følger teksten (0 til 200).
+4dd762d1	Resultatets bredde i pixel. Mellem 512 og 2048 returneres som sendt; andre størrelser skal stå i dimensionstabellen. Skal sendes sammen med højden og kan ikke bruges med "resolution".
+af46165e	Resultatets bredde i pixel. Sider fra 177 til 11.600 px, billedformat fra 1:8 til 8:1. Skal sendes sammen med højden og kan ikke bruges med "resolution".
+3819b8c5	Resultatets bredde i pixel. Multipla af 32; billedformat fra 1:6 til 6:1. Skal sendes sammen med højden og kan ikke bruges med "resolution".
+3ca8a308	Resultatets bredde i pixel. Overhold grænserne vist under feltet.
+c74d0800	Resultatets bredde i pixel. Brug et af de accepterede par (for eksempel 1280x704 i 720p, 1920x1088 i 1080p). Skal sendes sammen med højden og kan ikke bruges med "resolution".
+3eb5b1b0	Resultatets bredde i pixel. Brug et af de accepterede par, for eksempel 1920x1080, 1080x1920, 1440x1440, 1280x720. Skal sendes sammen med højden og kan ikke bruges med "resolution".
+c00cdf55	Bredde og højde skal sendes sammen (accepterede par: 832x480, 480x832, 624x624, 1280x720, 720x1280, 960x960, 1920x1080, 1080x1920, 1440x1440, blandt andre).
+f0977f29	Bredde og højde skal sendes sammen.
+388e583a	Resultatets maksimale bredde i pixel. Fungerer som en grænse: videoens billedformat bevares, så outputtet kan blive smallere.
+b813b707	Oplæsning af tal og forkortelser: 'auto' beslutter selv; 'on' staver altid ud; 'off' læser, som det står skrevet.
+53152c9a	Slår udbyderens sikkerhedsfilter til. Det kan blokere resultater, der anses for upassende.
+378dadce	Slået til laves videoen i flere optagelser (hver med egen tekst og varighed); slået fra bruges én enkelt prompt.
+e798a09c	Fjerner baggrundsstøj fra inputlyden, før stemmen skiftes.
+b8c2764a	JSON-liste over lydeffekterne og hvornår hver af dem afspilles, for eksempel [{"from":0,"to":3,"prompt":"Pássaros ao amanhecer"},{"from":2.5,"to":6,"prompt":"Um trem passando ao longe"}]. 'from' og 'to' er sekunder inden for varigheden; effekterne kan overlappe; hver beskrivelse er op til 1500 tegn.
+4aa600cd	Markerer i transskriptionen lyde, der ikke er tale, som latter og klapsalver.
+c0680466	Gør talen tydeligere, før den oversættes, og dæmper baggrundsstøj.
+ffc1521b	Gør lydens tale tydeligere, før den synkroniseres, og dæmper baggrundsstøj.
+df89b2ea	Genereringstilstand: quality giver det bedste resultat; fast er billigere og hurtigere, godt til udkast.
+f243b818	Udkasttilstand: genererer hurtigere og billigere, med lavere kvalitet. God til at teste prompten.
+eae5cd04	Udkasttilstand: genererer et billigt eksempel, kun i 480p, som kan godkendes, før den endelige version genereres.
+4e44c9e8	Magnifics behandlingsmotor. "automatic" lader udbyderen vælge; de øvrige ændrer forfiningens stil.
+40d3c333	Videoens kamerabevægelse (for eksempel stillestående, zoom ind, panorering).
+dcf20248	Størrelsesmultiplikator (fra 1 til 10), bruges i tilstanden 'factor'. F.eks. fordobler 2 bredde og højde.
+f9ebafef	PNG-maske i samme størrelse som basisbilledet: bestemmer området, der skal ændres.
+6247cc68	PNG-maske i samme størrelse som det første billede: hvidt er området, der kan redigeres, og sort bevares. Kræver inputbillede og billedformatet 'auto'.
+47aa8678	Valgfri PNG-maske af det første billede: hvidt redigeres, og sort bevares. Må ikke bruges sammen med markeringsbilledet.
+ced9c9b9	PNG-maske til lokal redigering: hvidt er området, der skal redigeres, og sort bevares; samme dimensioner som den første reference. Gælder ikke i 4K/8K.
+ee94ab38	Redigeringsmaske: hvidt er området, der skal ændres, og sort bevares. Gælder for det første referencebillede og skal have samme billedformat (tolerance på 3 %).
+66fe08b4	Valgfri maske med samme dimensioner som billedet: hvidt er området, der skal redigeres, og sort bevares.
+1544dc6e	Valgfri maske af det første billede: hvide områder laves om, og sorte områder bevares. Skal have samme billedformat som det første billede og kan ikke bruges sammen med billedformatet.
+56ae99af	Valgfri maske: hvidt markerer områderne, der skal redigeres, og sort dem, der forbliver, som de er.
+84bd0603	Genereringsmetode: 'euler' er hurtigere; 'heun' kan give højere kvalitet og tager længere tid.
+26b9f460	Resultatets skarphed: lave værdier giver et blødere og mere naturligt udseende; 5 er maksimum.
+b7b4469d	Stemmens navn (standard 'Rachel'). Eksempler: Aria, Roger, Sarah, Laura, Charlie, George, Callum, River, Liam, Charlotte, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily, Bill.
+f3aefa2f	Detaljeringsgrad for tidsangivelser i transskriptionen: ingen, pr. ord eller pr. tegn.
+4ca2bf84	Niveau af kreative detaljer. Høje værdier tilføjer mere tekstur.
+45dd7a5b	Resultatets kvalitetsniveau. Højere kvalitet koster som regel mere og tager længere tid.
+c8ac43e6	Afregnet opløsningsniveau: 1k og 1.5k koster det samme; 2k koster det dobbelte.
+b6156d40	Opløsningsniveau: 1k og 1.5k koster det samme; 3k er det største (cirka 8,3 megapixel) og det dyreste.
+6498e1e7	Opløsningsniveau; billedformatet kommer fra anmodningen (skriv det i prompten). Højere værdier giver flere detaljer, tager længere tid og kan koste mere.
+1063ef75	Antal genereringstrin: flere trin kan give flere detaljer, men tager længere tid.
+afb4c81a	Tal, der fastlåser genereringens tilfældighed: med samme anmodning og samme tal har resultatet tendens til at gentage sig.
+43ec06c7	Tal, der fastlåser genereringens tilfældighed: med samme tekst, samme stemme og samme tal har resultatet tendens til at gentage sig.
+5f2953d5	Tal, der låser modellens tilfældige valg: samme værdi med samme anmodning giver som regel samme resultat, uden garanti for et identisk resultat. Tomt giver et tilfældigt resultat.
+e8f1492c	Tal, der låser modellens tilfældige valg: samme værdi med samme anmodning giver som regel samme resultat. Tomt (eller -1, hvis det accepteres) giver et tilfældigt resultat.
+f5cfe665	Tal, der låser modellens tilfældige valg: samme værdi med samme anmodning giver som regel samme resultat. Tomt giver et tilfældigt resultat.
+ee545231	Tal, der låser modellens tilfældige valg: samme værdi med samme anmodning giver som regel samme resultat. Tomt eller -1 giver et tilfældigt resultat.
+cb8c520b	Tal, der låser modellens tilfældige valg: samme værdi med samme anmodning giver som regel samme resultat. Tomt giver et tilfældigt resultat.
+5b090b79	Tal, der låser resultatets tilfældige valg: samme anmodning med samme seed giver som regel samme resultat. Lad feltet stå tomt for at få variation hver gang.
+5a269008	Tal, der låser det tilfældige valg: samme værdi giver som regel lignende resultater (ingen garanti for identisk output). Tomt, -1 eller 0 vælger tilfældigt.
+c402b6aa	Modellen omskriver din tekst, før den genererer: standard laver en fuld omskrivning og følger lange anmodninger bedre; fast laver en let omskrivning, genererer meget hurtigere og følger komplekse anmodninger dårligere.
+5a7354c8	Hvor meget inputbilledet må ændre sig: 0 bevarer originalen, 1 ignorerer næsten originalen.
+55a66a4a	Hvor meget modellen følger prompten: høje værdier følger teksten nøje; lave værdier giver mere kreativ frihed.
+f34c2944	Hvor mange nye detaljer modellen må opfinde. Høje værdier ændrer billedet mere.
+54361b41	Hvor tro resultatet forbliver over for det originale billede.
+130fe03b	Hvor meget videoen må ændre sig: lavere værdier bevarer mere af originalen; 1 er standard, og værdier op til 1,5 anvender redigeringen kraftigere.
+8b6c5a36	Hvad der IKKE må vises i videoen (op til 500 tegn).
+17b6ef83	Hvad der IKKE må vises i videoen (f.eks. tekst, vandmærke, sløret billede). Valgfrit.
+64e077d3	Hvad der skal isoleres fra optagelsen, i én sætning (f.eks. "kvindens stemme" eller "lyden af guitaren"). Modellen adskiller kun den lyd fra resten.
+31813137	Hvad modellen skal undgå i resultatet, f.eks.: sløret, tekst i billedet, vandmærke, deforme hænder.
+326dda31	Hvad du IKKE vil se i videoen (f.eks. "sløret, forvrænget, tekst på skærmen").
+2045c534	Teksten, som avataren skal sige (op til 5.000 tegn).
+a45b514e	Teksten, der skal tales (1 til 10.000 tegn), som ren tekst. Jo mere naturlig tegnsætning, jo mere naturlig tale.
+edb9228d	Videoen fra din computer, hvis læber skal tilpasses den nye tale (MP4 eller WebM, op til 50 MB). Filen sendes først til din HeyGen-konto efter dit samtykke.
+878f9437	Videoen fra din computer, der skal oversættes og dubbes (MP4 eller WebM, op til 50 MB). Filen sendes først til din HeyGen-konto efter dit samtykke.
+bca50253	Lyden, der skal adskilles (WAV eller MP3, 2 til 360 sekunder, op til 90 MB). Resultatet har op til 6 spor: det første bliver opgavens resultat, og de øvrige havner i samme mappe.
+a8755a5e	Lyden fra din computer, som personen i videoen skal "sige" (MP3 eller WAV, op til 50 MB).
+a0d2ab2b	Hvor der skal redigeres: "auto" lader modellen finde området, "none" bruger hele billedet. (API'et accepterer også en boks [x1,y1,x2,y2], ikke bekræftet.)
+3985ee56	Valgfrit: beskriv billedet for at styre de tilføjede detaljer.
+e6f8dee0	Valgfrit: udbyderens stemme-id'er (speaker://ID), adskilt af mellemrum eller komma. De tæller sammen med referencelydene (højst 6 i alt). Kan ikke kombineres med billede.
+60c36805	Valgfrit: nøjagtig størrelse i pixel, i formatet bredde x højde (f.eks. 2048x2048). Hvis udfyldt, gælder den i stedet for niveauet ovenfor. Samlet antal pixel og billedformat har grænser pr. model.
+3ea82e20	Valgfri gennemsigtig PNG med cirkler, pile eller noter oven på det første billede, der viser, hvor og hvordan der skal redigeres. Brug den ikke sammen med masken.
+7966ad1f	Genereringstrin (3 til 60): flere trin kan give bedre kvalitet og tager længere tid.
+d0921a74	Trin til forfinelse af billedet: flere trin giver som regel bedre kvalitet, men tager længere tid og kan koste mere.
+7f4601ce	Lader modellen søge billeder på nettet som grundlag. Koster 0,014 USD ekstra pr. brug.
+2e174e0f	Lader modellen slå op på internettet for at svare. Kan øge prisen.
+5f772d2e	Lader modellen slå op på nettet live for at holde sig tro mod fakta. Koster 0,014 USD ekstra pr. brug.
+ad924c59	Lader modellen slå aktuelle oplysninger op på nettet for at ramme fakta og referencer.
+ea7039b7	Lader modellen slå op på internettet for at lave videoen. Gælder kun for tekst til video, uden input af billeder eller videoer.
+1e665ba3	Lader modellen dele videoen op i flere klip (optagelser) i stedet for ét sammenhængende optag.
+ab08aee8	Videoens første billede (valgfrit). Kan ikke kombineres med referencebilleder.
+500d4af6	Billedets format (bredde:højde).
+52c25f59	Resultatets format (bredde:højde), f.eks. 16:9 til bredformat og 9:16 til lodret.
+fefe62b3	Resultatets format (bredde:højde), f.eks. 16:9 til bredformat og 9:16 til lodret. Automatisk følger referencerne.
+7c653c47	Resultatets format (bredde:højde), f.eks. 16:9 til bredformat og 9:16 til lodret. Tomt følger formatet på det uploadede billede.
+52521a0a	Resultatets format (bredde:højde), f.eks. 16:9 til bredformat og 9:16 til lodret. Tomt følger formatet på det uploadede billede; brug det ikke sammen med masken.
+28c1b4ad	Resultatets format (bredde:højde), f.eks. 16:9 til bredformat og 9:16 til lodret. Tomt følger den uploadede video.
+407eac72	Videoens format (bredde:højde).
+33c8a32a	Videoens format (bredde:højde). "adaptive" lader modellen vælge ud fra anmodningen og de uploadede billeder.
+03b35f71	Format (bredde:højde). "adaptive" lader modellen vælge ud fra anmodningen eller bevarer formatet på billedet i det første billede.
+1e1f12f3	Billedets format (bredde:højde): 16:9 er vandret, 9:16 er lodret (Reels, Shorts), 1:1 er kvadratisk. 'auto' lader modellen vælge ud fra teksten.
+48301253	Billedets format (kvadratisk, vandret, lodret...).
+beab7714	Billedets eller videoens format (bredde:højde): 16:9 er vandret, 9:16 er lodret (Reels, Shorts), 1:1 er kvadratisk.
+e6375d6e	Resultatets format (bredde:højde): 16:9 er vandret, 9:16 er lodret (Reels, Shorts), 1:1 er kvadratisk. Ved 'auto' (eller 'adaptive') følger modellen inputbilledet, når der er et.
+4595afef	Videoens format (vandret, lodret, kvadratisk). Med startbillede eller referencer følger "adaptive" billedet.
+9be56866	Videoens format (vandret, lodret, kvadratisk...).
+0502c54c	Videoens format (bredde:højde).
+7713e337	Videoens format (bredde:højde): 16:9 vandret, 9:16 lodret, 1:1 kvadratisk.
+4520e90c	Videoens format. 'auto' følger billedet.
+80f00e3b	Videoens format: 16:9 vandret eller 9:16 lodret (Reels, Shorts).
+c18ca81f	Videoens format: vandret (16:9), lodret til mobil (9:16) eller kvadratisk (1:1). Med startbillede følger formatet billedet.
+42a04002	Videoens format; 'adaptive' vælger selv (og følger inputmediet, hvis der er et).
+9ab37a65	Start- eller slutbillede kan ikke kombineres med referencefiler.
+cfb2730d	Start- eller slutbilleder kan ikke kombineres med referencebilleder eller -videoer.
+e8fb2f5b	Billeder pr. sekund i outputtet (15 til 240). Tomt bevarer originalvideoens; en anden værdi interpolerer billeder og koster lidt mere.
+fc399843	Billeder pr. sekund i videoen (24, 25, 48 eller 50): 24 og 25 er biografstandard; 48 og 50 giver mere flydende bevægelse. Ændrer ikke prisen.
+682233d8	Billeder pr. sekund i videoen. 24 er biografstandard; højere værdier giver mere flydende bevægelse og kan koste mere.
+519072a1	Redigeringskvalitet: "very_low" er billigst, "high" er mest detaljeret og langt dyrere.
+153fd95e	Billedkvalitet: "very_low" er billigst (op til 4 MP), "high" er mest detaljeret og dyrest.
+9e93805e	Renderingskvalitet: low er hurtig og billig, medium er en balance, high giver flere detaljer og koster langt mere.
+ccd3c9be	Renderingskvalitet: højere niveauer tilføjer detaljer og koster mere (max er dyrest).
+a196e06d	Synkroniseringskvalitet: "speed" er hurtigere og billigere; "precision" følger læberne bedre, med mere ventetid og højere pris. Hvad hver indstilling gør, vises på listen.
+1fb037bd	Kvalitet af oversættelse og dubbing: "speed" er hurtigere og billigere; "precision" er mere tro mod originalen, med mere ventetid og højere pris. Hvad hver indstilling gør, vises på listen.
+d16ecf5d	MP3-kvalitet i formatet codec_samplingrate_bitrate: større tal giver bedre lyd og større filer.
+6518ae33	Resultatets kvalitet. 'low' er hurtigere og billigere; 'high' er mere detaljeret og koster mere.
+13acf904	Videokvalitet. 1080p og 4K koster mere (4K koster det tredobbelte).
+326f734f	Videokvalitet. 480P er billigere, og 1080P er den skarpeste og dyreste.
+1d463740	Videokvalitet. Højere opløsninger koster mere pr. sekund.
+98611148	Kvalitet: 'std' genererer i 720p, 'pro' i 1080p og '4K' i 2160p (langsommere og dyrere).
+96212765	Hvor mange billeder der genereres på én gang (1 til 10). Hvert billede afregnes.
+1d61660c	Hvor mange billeder der genereres på én gang (1 til 4).
+a45a6338	Hvor mange billeder der genereres på én gang (1 til 4). Hvert billede afregnes.
+3fb1257c	Hvor mange billeder der genereres på én gang. Hvert billede afregnes.
+dde6e1b4	Hvor mange personer der taler i lyden. Hjælper med at adskille stemmerne; tomt lader modellen vurdere det selv.
+59518c8b	Hvor mange forsøg modellen laver, før den vælger den bedste adskillelse (1 til 8): højere værdier forbedrer resultatet og tager længere tid.
+e85fdb14	Hvor mange gange billedet forstørres. Større forstørrelser koster mere.
+34d90c0e	Hvor mange gange opløsningen forstørres: 1 forbedrer kun kvaliteten, 2 fordobler og 4 firedobler (dyrere og langsommere).
+33067a6a	Hvor mange gange bredde og højde forstørres: 1 forbedrer kvaliteten uden at øge størrelsen, 2 fordobler og 4 firedobler (dyrere og langsommere).
+448b7ad4	Datamængde pr. sekund af videoen: høj giver bedre billedkvalitet og en større fil. Hvad hver indstilling gør, vises på listen.
+e039684c	Mængden af støj brugt i genereringen (0 til 1): lavere værdier holder billedet mere tro; højere opfinder flere detaljer.
+4374fae9	Mængden af fin tekstur pr. område. Høje værdier genererer flere mønstre.
+9e28d45a	Hvor meget HeyGen omskriver din tekst for at forbedre resultatet. Hvad hver indstilling gør, vises på listen.
+422da698	Hvor meget bevægelse modellen skal give elementerne i scenen; 'auto' lader modellen bestemme.
+059ba8c6	Hvor meget modellen "tænker" før generering: mere ræsonnement forbedrer komplekse prompts, men tager længere tid og kan koste mere.
+77134017	Hvor meget modellen "tænker" før generering: mere ræsonnement følger som regel komplekse anmodninger bedre, men tager længere tid og koster mere. Hvad hver indstilling gør, vises på listen.
+fdeffecb	Hvor meget modellen 'tænker', før den tegner. Højere niveauer forbedrer komplekse kompositioner, men tager længere tid og koster mere.
+373a4ea6	Hvor meget modellen følger teksten: høje værdier følger prompten nøje; lave giver mere frihed.
+44edc3be	Hvor meget modellen planlægger før tegning: højere forbedrer layoutet ved detaljerede anmodninger og tager lidt længere tid, uden at ændre prisen.
+8b8ac4a2	Hvor meget modellen ræsonnerer, før den svarer. Mere indsats forbedrer som regel svære svar, men koster og tager mere tid.
+4770f609	Hvor bogstaveligt modellen følger teksten (0 til 1). Høje værdier giver mere tro og mindre varierede resultater.
+d0d1ff2e	Hvor bogstaveligt modellen følger teksten: høje værdier følger anmodningen bedre, med mindre variation; lave værdier giver mere frihed og variation.
+ebe046ae	Hvor meget modellen følger teksten: høje værdier følger anmodningen bedre, med mindre kreativitet; lave værdier giver mere frihed.
+8983eb56	Hvor meget resultatet følger teksten (0 til 1): høje værdier varierer mindre; lave giver mere frihed.
+0f5f4af2	Omskriver automatisk prompts, som indholdspolitikken ville afvise.
+8152c3de	Automatisk omskrivning af prompten: "on" forbedrer altid teksten, "auto" beslutter ud fra indholdet, "off" bruger teksten præcis som skrevet. Gælder ikke med referencebillede.
+d34f53f4	Udbyderens omskrivning af din tekst: 'disabled' ændrer ikke; 'balanced' er hurtig (ca. 1 s); 'quality' tager op til 30 s og beriger mere.
+c7a8c0c0	Forfiner farverne i objektets kanter for at undgå glorier fra den gamle baggrund.
+15a301fb	Alibaba Cloud-regionen, hvor modellen køres. Alibaba adskiller ressourcerne efter region: API-nøglen, Workspace og adressen skal høre til SAMME region. Du kan kun vælge en region, du allerede har konfigureret i Udbydere › Alibaba Cloud Model Studio › Regioner. Knappen "?" ved hver region forklarer dens kode og den anvendte adresse.
+45738f02	Målopløsning for forstørrelsen: jo højere, jo flere detaljer og jo højere pris.
+c85d52cf	Målopløsning for forstørrelsen: jo højere, jo flere pixel i outputtet.
+1ca8c566	Målopløsning: 4k er den største og koster fire gange mere end 1080p; 2k koster det dobbelte.
+8206d6da	Billedopløsning. Højere opløsninger koster mere.
+9c83f336	Billedopløsning: højere værdier giver mere skarphed og koster mere.
+be355769	Målopløsning i 'target'-tilstand (2160p svarer til 4K).
+ef3818ac	Videoopløsning. 1080p og 2k koster ca. 3 gange mere end 768p og kræver 16:9 eller 9:16 ved tekst og referencer.
+5ea11913	Videoopløsning. 1080p kan koste mere.
+c4f5d752	Videoopløsning: 1080P er skarpere, tager længere tid og koster mere.
+96f3ecbd	Videoopløsning: 768p er den native; 480p er hurtigere og billigere; 540p er mellemvejen; 1080p er den bedste kvalitet og koster det dobbelte af 768p.
+806ce17b	Videoopløsning: 768p er den native størrelse; 480p er hurtigere og billigere; 540p er mellemvejen; 1080p er den bedste kvalitet, langsommere og dyrest.
+f6b23ee0	Videoopløsning: højere værdier giver mere skarphed og koster mere.
+99167a48	Videoopløsning: højere værdier giver mere skarphed, tager længere tid og koster langt mere.
+50397f7c	Videoopløsning: højere værdier giver mere skarphed, tager længere tid og koster langt mere. 4k er native (3840x2160).
+d759eac1	Videoopløsning: højere værdier giver mere skarphed, tager længere tid og koster mere.
+39f84ce4	Intern opløsning af udklippet: højere giver mere præcise kanter og tager længere tid (2304x2304 kun med 'General Use (Dynamic)').
+dde61d67	Strenghed af udbyderens sikkerhedsfilter: lavere værdier blokerer mere indhold; højere værdier lader mere slippe igennem.
+386d4330	Strenghed på sikkerhedsfilteret: 1 blokerer mere indhold, og 6 lader mere slippe igennem.
+e4540846	Hvis slået til, får billedet mærket "AI generated" i nederste højre hjørne.
+1f053572	Hvis slået til, leveres kun den oversatte lyd, uden at videoens billede laves om.
+f7a1303d	Hvis slået til, sikres ren instrumentalmusik; hvis slået fra, afgør teksten, om der er vokal.
+b4ccd893	Hvis slået til, genereres ny lyd til den redigerede video; hvis slået fra, bevares lydsporet fra den originale video.
+e298620d	Hvis slået til, genereres ny lyd til den redigerede video; hvis slået fra, bevares lyden fra den originale video.
+659e1ca5	Hvis slået til, genereres lyd til den nye del; den originale lyd bevares.
+063c658b	Hvis slået til, bevares lyden fra referencevideoen i stedet for at generere ny lyd. Kræver mindst én referencevideo.
+077e71d4	Hvis slået til, bevares lyden fra den originale video i stedet for at generere ny, synkroniseret lyd.
+82858806	Hvis slået til, forbedres oplæsningen af tal i engelske tekster.
+4da188bd	Hvis slået til, laves effekten, så den kan gentages uden hørbart klip til sidst, nyttigt til omgivelser og kontinuerlige baggrunde.
+405c74d8	Hvis slået til, søger modellen på nettet for at bruge aktuelle oplysninger i genereringen (koster ekstra).
+005bffa3	Hvis slået til, søger modellen efter billeder på nettet som visuel reference (koster ekstra).
+3044298b	Hvis slået til, genererer modellen lyd synkroniseret med videoen (tale, omgivelser, musik); hvis slået fra, bliver videoen lydløs.
+ff9a7525	Hvis slået til, genererer modellen lyd synkroniseret med videoen; hvis slået fra, bliver videoen lydløs.
+29e79d01	Hvis slået til, genererer modellen synkroniseret lyd; hvis slået fra, bliver videoen lydløs og koster det halve.
+e1cd4711	Hvis slået til, forsøger modellen at forudsige, hvor den ønskede lyd optræder, hvilket hjælper ved lange optagelser med stilhed.
+d15a5478	Hvis slået til, omskriver og uddyber tjenesten din tekst, før den genererer, hvilket hjælper ved korte anmodninger.
+10c9e3cc	Hvis slået til, omskriver og uddyber tjenesten din tekst, før den genererer, hvilket hjælper ved korte anmodninger; hvis slået fra, bruges teksten præcis, som du skrev den.
+d758d073	Hvis slået til, omskriver og uddyber tjenesten din tekst, før den genererer; det tager lidt længere tid.
+26d40074	Hvis slået til, får videoen mærket "AI Generated" i nederste højre hjørne.
+4057fa7e	Hvis slået til, får videoen mærket "AI generated" i nederste højre hjørne.
+48cdb1ac	Hvis slået til, får videoen lyd (tale og effekter); hvis slået fra, bliver den lydløs.
+c06175ec	Hvis slået til, får lyden en lydidentifikator for AI-genereret indhold.
+bccacdd8	Hvis slået til, fjernes musiksporet fra resultatet, så kun talen er tilbage.
+57bc90d7	Hvis slået til, forsøges kameraet holdt stille (uden garanti).
+c421b12b	Hvis slået til, bruges off-peak-tilstand: det koster færre kreditter, men genereringen kan tage op til 48 timer og gælder kun med lyden SLÅET FRA.
+a21e45a7	Uden inputbillede skal du angive width og height (accepterede par: 1280x720, 720x1280, 940x940, 1460x624, 1920x1080, 1080x1920, 1440x1440, 2200x940, 3840x2160, 2160x3840, 2880x2880, 4396x1884).
+3660bb29	Opdeler transskriptionen efter person og angiver, hvem der siger hvert afsnit.
+f697effd	Kun til beregning af prisen (sendes ikke): hvor mange sekunders lyd du forventer at få. Udbyderen tager betaling for resultatets faktiske længde.
+94478c06	Størrelsen på det genererede billede. Større størrelser koster som regel mere.
+38de088e	Billedstørrelse. Ved generering vælges 1K til 8K; ved opskalering (settings.task = upscale) er den obligatorisk og accepterer kun 2K, 4K eller 8K. Større koster mere.
+702245ed	Billedstørrelse: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP; "auto" vælger ud fra prompten. Højere opløsning koster mere. Med et referencebillede bestemmer det første billedformatet.
+8904a84c	Billedstørrelse: 1K, 1.5K, 2K eller 3K (3K giver cirka 8 megapixel). Større størrelser gør billedet skarpere og koster mere.
+83bb6216	Billedstørrelse: 1K, 1.5K, 2K eller 3K. Ved 3K skal du vælge et fast billedformat (ikke 'auto').
+0f07d0dc	Billedstørrelse: kvadratisk, lodret (portrait) eller vandret (landscape). 'auto' følger inputbillederne, eller modellen vælger.
+a8d80cce	Resultatets størrelse.
+30b85868	Videoens størrelse i pixel (bredde*højde). Værdier op til 1280*720 og tilsvarende hører til 720P-niveauet; de større hører til 1080P-niveauet og koster mere.
+b1953283	Billedets størrelse og skarphed. Højere opløsninger koster mere og tager længere tid.
+43b81c62	Størrelse og skarphed. 4K koster det dobbelte.
+bbd0344f	Resultatets størrelse og kvalitet. Højere opløsninger gør billedet skarpere og koster som regel mere.
+d10f7545	Resultatets størrelse og kvalitet. Højere opløsninger gør billedet eller videoen skarpere og koster som regel mere.
+5aa5641e	Videoens størrelse og kvalitet. Højere opløsninger bliver skarpere og koster mere. Med inputmedie følges dets billedformat. Kan ikke bruges sammen med bredde/højde.
+f9a9347f	Videoens størrelse og kvalitet. Højere opløsninger bliver skarpere og koster mere. Kan ikke bruges sammen med bredde/højde.
+79c8d337	Billedets endelige størrelse: højere niveauer giver flere detaljer, tager længere tid og koster mere.
+39cfaaca	Billedets endelige størrelse: højere niveauer giver flere detaljer, tager længere tid og koster mere. 8k er maksimum.
+5d0a7bd8	Maksimal længde på svaret, i tokens (et token er cirka tre fjerdedele af et ord). Længere svar koster mere.
+6f66b2e8	Lydens samplingfrekvens: højere værdier giver mere tro lyd og større filer.
+290adaa5	Samplingfrekvens i Hz. Tom bruger 44100 (48000 i OGG Opus, som kun accepterer 48000).
+63b76df4	Tekst der skal tales, og fortolkningsinstruktioner: hvem der taler, sprog, følelse, tempo, musik og effekter.
+d209ff97	Tekst der skal tales (op til 10.000 tegn). Accepterer følelsesmarkeringer som [laughs], [whispers], [sighs], [excitedly], som også tæller med i grænsen.
+b2c5ed2f	Tekst der skal tales (op til 10.000 tegn). Brug <#x#> mellem ord for at indsætte en pause på 0,01 til 99,99 sekunder.
+60781fb3	Tekst der skal tales (op til 15.000 tegn). Accepterer [laugh], [pause], [sigh] og passager som <whisper>hvisken</whisper> eller <slow>langsomt</slow>.
+8eb46026	Støttetekst med egennavne, forkortelser eller emnet, så modellen staver rigtigt. Skal være på lydens sprog. Tom sender ingenting.
+ef60fb90	Tekst som modellen skal læse op eller omdanne til tale.
+febe946f	Tekst der skal tales, op til 10.000 tegn. Accepterer udtryksmærker som [whispering] (hvisker) og [laughing] (griner).
+77bf0e68	Tekst der skal tales. Accepterer følelsesmærker i firkantede parenteser, som [laughs].
+c0eaa25d	Billedtype, så forbedringen kan tilpasse sig den (portrætter, illustrationer, landskaber, 3D-renderinger...).
+ae0f2a0a	Type tekstvejledning (avanceret). Standarden 'apg' passer i de fleste tilfælde.
+66ccec36	Opgavetype: "edit" ændrer kildevideoen, "extend" fortsætter videoen efter slutningen, og "reference" laver et nyt klip ud fra referencemedierne. Tom lader prompten bestemme.
+c60c4384	Stemmens tonehøjde i halvtoner, fra -12 (dybere) til 12 (højere). 0 bevarer tonehøjden.
+64ff6b2b	Stemmens tonehøjde i halvtoner: 0 er normal, negativ gør dybere og positiv højere (-12 til 12).
+a7c9c130	Tonehøjde i halvtoner (-12 til 12); 0 er normal, negativ er dybere.
+41e7cb8a	Et scenebillede (op til 10 MB, 300 til 6000 px pr. side), så modellen kan tilpasse lyden til omgivelserne. Må ikke kombineres med referencelyd.
+e2bb083e	Brug resolution (kun med inputbillede) eller width/height, ikke begge.
+178a79ab	Brug resolution eller width/height, ikke begge.
+c7c7068e	Variant af frilægningen: 'Portrait' er ideel til personer, 'Matting' til fine kanter som hår, 'Heavy' er mere præcis, og 'Light 2K' håndterer store billeder.
+7908801d	Talehastighed (0,5 til 2); 1 er normal.
+1f703284	Talehastighed (0,5 til 2); 1 er normal.
+7352acd6	Talehastighed: 1 er normal, under er langsommere og over er hurtigere (0,5 til 2).
+423b4bde	Talehastighed: 1 er normal; lavere værdier taler langsommere og højere hurtigere (0,75 til 1,25).
+c7c77642	Talehastighed: fra -50 (cirka halvt så hurtigt) til 100 (cirka dobbelt så hurtigt). 0 bevarer hastigheden.
+3d7a5ded	Genereringshastighed: 'high' er hurtigere, men kan sænke kvaliteten lidt.
+7fc06cf5	Version af musikmodellen. "clip" er hurtigere og laver korte stykker; "pro" følger anmodningen mere trofast. Hvad hver indstilling gør, står i listen.
+bda268e3	Version af HeyGens stemmemodel. Hvad hver indstilling gør, står i listen.
+f2a998ce	Lydstyrke (0,5 til 2); 1 er normal.
+f8dd929b	Talens lydstyrke (0,5 til 2); 1 er normal.
+4a8398c9	Talens lydstyrke: 1 er normal; højere værdier gør stemmen højere (0,1 til 10).
+f3977377	Lydstyrke: fra -50 (cirka halvt så højt) til 100 (cirka dobbelt så højt). 0 bevarer lydstyrken.
+13e18862	Fortællerens stemme. Hvert navn er en forskellig stemme fra xAI.
+b7a17508	Stemmen der læser teksten op. Det er de 20 stemmer, udbyderen tilbyder (Adam, Alice, Brian, Sarah og flere); den sendte værdi er stemmens ID.
+1f98a304	Stemme brugt til talen: et navn på en færdig stemme (standard Alicia) eller identifikatoren for en vilkårlig ElevenLabs-stemme.
+423ee375	Stemme der bruges: en identifikator for en trænet stemme eller en af de 17 systemstemmer (for eksempel Wise_Woman, Friendly_Person, Calm_Woman, Deep_Voice_Man).
+0b74bb94	Referencestemmer (MP3 eller WAV, 2 til 30 s hver, op til 15 MB hver, 180 s i alt, op til 6). Henvis til dem i den rækkefølge, de sendes. Må ikke kombineres med referencebillede.
+a3f4e377	Video der skal forstørres (MP4 eller MOV, op til 50 MB).
+63a43a60	Video der skal forstørres.
+3cd5c749	Video der skal redigeres (op til 200 MB, op til 241 billeder, konstant 20 til 30 fps, længste side op til 1920 px). Outputtet bevarer størrelse, billedfrekvens, varighed og lyd. Appen sender filer på op til 50 MB.
+baf82bd4	Video der skal redigeres (3 til 30 s; over 30 s klippes den).
+81267384	Video der skal redigeres. Videoer på over 15 s klippes til 15 s.
+b05359c5	Video der skal redigeres. Videoer på over 30 s klippes til 30 s; videoer under 4 s forlænges til 4 s.
+7a098316	Video der skal forlænges. Fortsættelsen bruger de sidste 30 sekunder som kontekst og fortsætter fra slutningen.
+686dc328	Video der skal forlænges: den nye del starter ved det sidste billede og føjes til originalen.
+461be34a	Video der skal forbedres (op til 9000 billeder).
+d9b77f5a	Video med den rå komposition: elementet er allerede placeret nogenlunde (op til 200 MB, op til 20 s, konstant 20 til 60 fps). Modellen integrerer det i scenen, og outputtet bevarer størrelse, billedfrekvens og lyd. Appen sender filer på op til 50 MB.
+c89c4a01	Video hvis baggrund skal fjernes eller skiftes.
+ac277ab2	Kildevideo (2 til 45 s, op til 100 MB) til redigering eller forlængelse. Kan ikke kombineres med referencevideoer, bredde/højde eller billedrammer. Appen sender filer på op til 50 MB.
+888ddc5d	Kildevideo. Input på over 120 s klippes til de sidste 120 s før forlængelsen.
+0f2b4389	Referencevideo (MP4, MOV eller WebM, op til 100 MB og 10 min), som modellen bruger som kontekst til billedet.
+072e2373	Video af en person der taler med synligt ansigt (op til 100 MB, fra 0,9 s til 7200 s). Appen sender filer på op til 50 MB.
+6229697f	Valgfri video der placeres bag motivet (gentages, hvis den er kortere). Har forrang over baggrundsbilledet. Gælder kun med formatet mp4.
+8568dbb8	Referencevideoer (op til 10, hver på 2 til 45 s, op til 100 MB) til bevægelse eller udseende. Appen sender filer på op til 50 MB.
+43873a1e	Referencevideoer (op til 5, højst 30 s i alt) der styrer bevægelse, kamera og rytme.
+4a5ddaa9	Referencevideoer (op til 5; MP4 eller MOV på 1 til 15 s, op til 100 MB hver; i alt op til 15 s).
+64ad5f8a	Referencevideoer (op til 8, mp4 eller mov, 50 MB og 20 s hver). En video plus en prompt, der beskriver ændringen, gør det muligt at redigere klippet. Appen sender filer på op til 50 MB.
+3377bacb	Referencevideoer til at kopiere bevægelse, kamera eller stil. Kun i tilstanden "referencer"; op til 3, på op til 16 MB hver (i alt op til 15 s sammen med lydene).
+1c13bf93	Referencevideoer for bevægelse, kamera eller en karakter, der skal følges. I alt op til 30 sekunder; referencevideo øger prisen.
+7b9d9750	Referencevideoer som modellen kopierer bevægelse, kamera eller stil fra. Referencevideoernes længde afregnes også.
+c6d1dbf7	Referencevideoer som modellen kopierer bevægelse, kamera eller stil fra.
+b84eb1ca	Egen lyd (tale eller musik) som videoen skal følge. Accepterede typer og størrelse: ikke bekræftet.
+e1ddc24e	Lyd der erstatter videoens lyd og styrer læbebevægelserne (op til 64 MB, fra 0,9 s til 14400 s). Bruges som inputs.audio i API'et. Appen sender filer på op til 15 MB.
+26193a65	Referencelyd (op til 10, op til 15 MB hver, 45 s i alt) til stemme eller musik. Appen sender filer på op til 15 MB.
+32d286dc	Referencelyd (op til 3, på 5 til 30 s hver) der styrer stemme og lyd.
+c5f98b65	Referencelyd (op til 5; i alt op til 15 s).
+6d58bf38	Referencelyd (op til 8, 20 MB og 20 s hver) til stemme eller musik. Appen sender filer på op til 15 MB.
+ec3e1f92	Referencelyd (stemme, musik eller rytme) som modellen skal følge i videoen.
+be233654	Referencelyd (stemme, musik eller rytme) som videoen skal følge. Kun i tilstanden "referencer"; op til 3, på op til 16 MB hver.
+122a0025	Referencelyd til stemme eller stil (op til 6, WAV eller MP3, på 2 til 30 sekunder og op til 15 MB hver; højst 180 sekunder i alt). Kan ikke kombineres med billede.
+bfd57831	Referencelyd til stemme, musik eller lydstil. I alt op til 30 sekunder.
+65a1897c	Valgfri referencelyd (op til 3, på 5 til 30 s hver).
+663870f7	Valgfri referencelyd (op til 5, i alt op til 15 s).
+5d5a4d18	Valgfri referencelyd til at styre den genererede lyd.
+d739f711	Videoens sidste billede (valgfrit). Kan ikke kombineres med referencebilleder.
+29b3db53	Vis denne model på listerne
+b0a3bf55	Skjul denne model fra listerne
+78772827	Skjul eller vis modellen på listerne
+6db5237a	Skjulte

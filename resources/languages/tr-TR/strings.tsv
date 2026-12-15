@@ -4859,3 +4859,617 @@ a802fbb0	en fazla 10 sn ses
 0194fdef	en fazla 5 sn ses
 ff725c07	"{0}" ve aynı sonuçtan {1} parça daha kitaplığa aktarıldı (kategori "{2}"). Henüz zaman çizelgesinde değiller.
 e76284cb	Bu model sağlayıcıdaki hesabınızda etkinleştirilmemiş: sağlayıcının konsolundaki model etkinleştirme sayfasından etkinleştirin ve tekrar deneyin.
+d4b414b1	"quality" daha yüksek kalite ve ayrıntı verir; "fast" daha hızlı ve daha ucuzdur.
+2556c2f6	"quality" daha iyi tipografi, tutarlılık ve ayrıntı verir; "fast" daha ucuz ve hızlıdır, çok sayıda görsel için uygundur.
+9873ac30	"single" tek ve kesintisiz bir plan üretir; "multi" birden fazla plan üretir (yalnızca istem genişletme açıkken geçerlidir).
+12a79696	"transparent" şeffaf arka planla üretir (PNG veya WEBP kullanın); "opaque" düz renkli arka planla üretir.
+dec4a41f	"upscale" bir referans görselin çözünürlüğünü istem olmadan artırır (kenar başına en fazla 4x). Boşsa normal şekilde üretir veya düzenler.
+dfb77b97	'factor' boyutu verilen çarpanla çarpar; 'target' hedef çözünürlüğe kadar büyütür.
+7b53ef7a	Sesin ayrılacağı, bilgisayarınızdaki kayıt (MP3, WAV, FLAC, OGG veya M4A). Boyut sınırı sağlayıcı tarafından doğrulanmadı; uygulama 10 MB'a kadar kabul eder.
+5d3506ff	Kare görseli referanslarla birleştirilemez.
+4b75f0de	Referans görsel, ses kimlikleriyle birlikte kullanılamaz.
+dc451de5	Referans görsel, referans seslerle birlikte kullanılamaz.
+83c09392	Videoya yapay zekâ ile üretilmiş içerik filigranını ekler.
+a8e1d0a1	Sesin perdesi yarım ton cinsinden (-12 ile 12 arası); 0 hiçbir şeyi değiştirmez.
+4e38a97a	Sonucun yüksekliği, piksel cinsinden. 512 ile 2048 arasında olduğu gibi gönderilir; diğer boyutlar boyut tablosunda yer almalıdır. Genişlikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+87825dca	Sonucun yüksekliği, piksel cinsinden. Kenarlar 177 ile 11.600 px arasında, en boy oranı 1:8 ile 8:1 arasında. Genişlikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+4425b68e	Sonucun yüksekliği, piksel cinsinden. 32'nin katları; en boy oranı 1:6 ile 6:1 arasında. Genişlikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+e581c1e7	Sonucun yüksekliği, piksel cinsinden. Alanın altında gösterilen sınırlara uyun.
+2fe71986	Sonucun yüksekliği, piksel cinsinden. Kabul edilen çiftlerden birini kullanın (örneğin 720p'de 1280x704, 1080p'de 1920x1088). Genişlikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+d73a85c1	Sonucun yüksekliği, piksel cinsinden. Kabul edilen çiftlerden birini kullanın, örneğin 1920x1080, 1080x1920, 1440x1440, 1280x720. Genişlikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+3e7b9ee6	Sonucun en büyük yüksekliği, piksel cinsinden. Sınır görevi görür: en boy oranı korunur, bu yüzden çıktı daha kısa olabilir.
+93325370	Bilgisayarınızdaki, metne dökülecek ses (veya video) dosyası. Kabul edilen biçimler: flac, mp3, mp4, m4a, ogg, wav ve webm; en büyük boyut 25 MB (daha büyük dosyalar için daha sıkıştırılmış bir biçim kullanın veya dosyayı bölün).
+f26bcb1e	Orijinal konuşmayı içeren ses dosyası. Tonlaması ve duygusu korunur; yalnızca ses değişir.
+433936c8	Sesin gürültüden ve diğer seslerden ayrılacağı ses dosyası.
+642b1c3a	Bilgisayarınızdaki, metne dökülecek ses veya video dosyası.
+fc67a89c	Sağlayıcının, ek içerik kategorilerini engelleyen isteğe bağlı denetim filtresini etkinleştirir.
+b1a07007	Görsel için web'de bilgi arar: "auto" kararı modele bırakır, "force" her zaman arar, "off" aramaz.
+864a4db8	Videoda GÖRMEK İSTEMEDİĞİNİZ şeyler, örneğin 'ekranda yazı, bulanıklık'.
+e2baf47e	Videonun nasıl oluşturulacağı: yalnızca metinden, bir başlangıç görselini canlandırarak veya referans görseller, videolar ve seslerle yönlendirilerek. Her seçeneğin ne yaptığı listede görünür.
+39911ac2	Referansların nasıl kullanılacağı: 'auto' kararı modele bırakır, 'reference' referanslarla yönlendirilen yeni bir video oluşturur, 'edit' referans videoyu düzenler, 'extend' uzatır. Yalnızca referans olduğunda geçerlidir.
+4cd760db	JPEG veya WebP için 0 ile 100 arasında sıkıştırma: düşük değerler daha küçük ve daha düşük kaliteli dosyalar üretir.
+6e819e73	Anlatımın tutarlılığı: düşük değerler konuşmayı daha etkileyici ve çeşitli yapar; yüksek değerler daha kararlı ve öngörülebilir yapar.
+7b260cd1	Kontrast ve ayrıntı zenginliği (HDR görünümü).
+ea234350	Dosya kapsayıcısı: MP4 her yerde oynatılır; MOV kurgu sonrası işler için tasarlanmıştır ve bazı tarayıcılarda ve oynatıcılarda açılmayabilir.
+a630ae8b	Dosya kapsayıcısı: MP4 her yerde oynatılır; MOV kurgu sonrası işler için tasarlanmıştır ve bazı oynatıcılarda açılmayabilir.
+61ede389	Duyulur bir birleşim olmadan tekrar eden bir efekt (döngü) oluşturur.
+ad6e7ec1	Konuşma dilini zorlamak için ISO 639-1 dil kodu (örneğin 'pt', 'en').
+1d1633ad	0 ile 1 arasında: ne kadar yüksekse konuşma seçilen orijinal sese o kadar yaklaşır.
+f9c06616	0 ile 1 arasında: 0,5'in altındaki değerler konuşmayı daha etkileyici ve çeşitli yapar; 0,5'in üstü daha kararlı ve tutarlı yapar.
+f559fd26	Sağlayıcının görseli oluşturmadan önce metninizi nasıl iyileştireceğini belirler. Her seçeneğin ne yaptığı listede görünür.
+f2b204c4	Görselin arka planını belirler: modelin seçtiği, düz renkli veya şeffaf. Her seçeneğin ne yaptığı listede görünür.
+d323d905	Modelin isteği yanıtlamadan önce düşünüp düşünmeyeceğini belirler: her zaman, hiçbir zaman veya gerektiğinde. Her seçeneğin ne yaptığı listede görünür.
+901e9c66	Modelin videoyu oluşturmadan önce metninizi daha ayrıntılı olarak yeniden yazıp yazmayacağını belirler. Her seçeneğin ne yaptığı listede görünür.
+7196c722	Sağlayıcının sayıları, tarihleri ve kısaltmaları okumadan önce yazıyla açıp açmayacağını belirler (örneğin "12" "on iki" olur). Her seçeneğin ne yaptığı listede görünür.
+af9466d6	Modelin yanıtlamadan önce akıl yürütmesini sağlar. Zor görevlerde daha iyi yanıtlar verir, ancak daha yavaş ve daha pahalıdır.
+d827c62e	Modelin üretmeden önce metninizi yeniden yazıp zenginleştirmesini sağlar; genellikle sonucu iyileştirir, ancak yazdığınızı biraz değiştirir.
+77106c49	Sağlayıcının üretmeden önce isteminizi yeniden yazıp zenginleştirmesini sağlar.
+e232a52c	Görselden istediğiniz eylemi veya hareketi anlatın.
+7aa327fd	Sahneyi ve videonun hareketini anlatın. Başlangıç görseli varsa yalnızca hareket etmesi gerekeni anlatın.
+e43abbb9	Sahneyi ve hareketi anlatın. İstemde yazılan konuşmalar videoda seslendirilir (ses kapatılamaz). Desteklenen istemler İngilizcedir.
+cdac391e	Videonun sahnesini, kamera hareketini, stilini ve havasını anlatın. Ne kadar ayrıntılı olursa sonuç o kadar iyi olur.
+5faead4e	Görselde istediğiniz düzenlemeyi anlatın: neyin değişeceğini ve neyin korunacağını.
+71f53fd6	İstediğiniz düzenlemeyi veya referans görsellerden oluşturulacak yeni görseli anlatın.
+86d3a264	Gönderilen görsellerden yapılacak düzenlemeyi veya yeni görseli anlatın: neyin değişeceğini ve neyin korunacağını.
+c1105f9e	Referanslardan üretmek istediğiniz görseli anlatın: neyin korunacağını ve neyin değişeceğini.
+f7d8f85e	İstediğiniz görseli anlatın: konu, ortam, stil ve aydınlatma.
+8b0b1a77	Görseli anlatın: konu, ortam, stil, ışık ve istediğiniz en boy oranı (örneğin "16:9"). Portekizce veya İngilizce, yaklaşık 600 kelimeye kadar.
+adb5dccc	Düzenlenen karelerde gösterilen değişikliği (örneğin nesnenin yeni rengi) ve bunun videoya nasıl yayılacağını anlatın.
+e88fea9a	Müziği anlatın: tür, hava, enstrümanlar, tempo ve ne için kullanılacağı (örneğin "gün doğumu sahnesi için sakin piyano ve yaylı çalgılar fon müziği"). En az 10 karakter.
+5062e734	Müziği anlatın: tür, hava, enstrümanlar, tempo ve isterseniz söz. Ne kadar ayrıntılı olursa hayalinize o kadar yakın olur.
+de18fe43	Ayırmak istediğiniz kanalları anlatın, örneğin "ses, fon müziği ve efektler". En fazla 10.000 karakter.
+0038e5ee	Sahneyi, eylemi, kamerayı ve sesi anlatın. Tırnak içindeki metin diyalog olarak seslendirilir. Birden fazla plan için 'Shot 1 / Shot 2' kullanın.
+3f718e98	Görselin nasıl hareket kazanacağını anlatın (eylem, kamera, ortam).
+e59d5f43	Görselin nasıl hareket kazanacağını anlatın: eylem, kamera ve ses.
+a14f1844	İstediğiniz düzenlemeyi doğal dille anlatın (örneğin gömleğin rengini maviye çevir).
+6566ba2a	Türü, havayı, enstrümanları, vokalleri ve isterseniz şarkı sözünü anlatın (en fazla 4.100 karakter).
+d4c47e0d	İstediğiniz ses efektini anlatın, örneğin 'çakıl üzerinde ayak sesleri' veya 'uzaktan gök gürültüsü'.
+92c7dfad	İstediğiniz ses efektini anlatın: sesi neyin çıkardığı, ortam ve şiddet (örneğin "geceleyin ıslak çakıl üzerinde yavaş ayak sesleri"). Ne kadar ayrıntılı olursa sonuç o kadar sadık olur.
+8e036bbf	Eklenen öğeyi ve sahneye nasıl uyum sağlayacağını anlatın (ışık, gölge, hareket). Belgeler zorunlu olarak işaretlemese de önerilir.
+b0cf2b44	Müziğin stilini anlatın (tür, hava, enstrümanlar). Model, bu metinden stil işaretlerini ve sözleri kendisi üretir.
+de5e441c	Görselden istediğiniz hareketi anlatın.
+63d552d7	Görselden istediğiniz hareketi ve sahneyi anlatın (en fazla 1500 karakter).
+ae1ceb3d	Görselden istediğiniz hareketi ve sahneyi anlatın.
+6986b01e	Hareketi, eylemi ve kamerayı anlatın. Birden fazla görselde bunları @image1, @image2 olarak belirtin.
+9263c18a	Üretmek istediğinizi anlatın. Ne kadar ayrıntılı olursa (konu, ortam, stil, aydınlatma) sonuç o kadar iyi olma eğilimindedir.
+fdd60d56	Üretmek istediğinizi anlatın. Ne kadar ayrıntılı olursa (konu, ortam, stil, aydınlatma) sonuç o kadar iyi olma eğilimindedir. Girdi medyalarını image 1, video 1, audio 1 olarak belirtin.
+c191b7af	Üretmek istediğinizi anlatın. Ne kadar ayrıntılı olursa (konu, ortam, stil, aydınlatma) sonuç o kadar iyi olma eğilimindedir. Çözünürlük artırma (upscale) dışında zorunludur.
+3aa0fb97	Videoda istediğinizi anlatın. Referans medyaları Image 1, Video 1, Audio 1 olarak belirtin (1'den başlayarak numaralandırılır). Ne kadar ayrıntılı olursa o kadar iyi.
+edbb50ae	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir.
+d58dfc68	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Referansları @Image 1, @Video 1 veya @Audio 1 olarak (gönderim sırasına göre) belirtin ve her birinin ne işe yaradığını söyleyin.
+3243749f	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Referansları gönderim sırasına göre @Image1, @Video1, @Audio1 olarak belirtin.
+09e78af1	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Referansları türüne ve konumuna göre belirtin, örneğin Image 1 veya Audio 1.
+13923802	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Devamını anlatın: eylem, kamera, ışık ve hava.
+e9e1f35c	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Devamını anlatın: eylem, kamera, ışık ve ses. Ses, görüntüyle birlikte üretilir.
+a542cd5c	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Düzenlemeyi anlatın (konuyu, ortamı, havayı, stili değiştirme). Videoyu @Video1, görselleri @Image1 ve sesleri @Audio1 olarak belirtin.
+1b22f117	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Videoya uygulanacak düzenlemeyi anlatın (konuyu, ortamı, stili değiştirme...).
+7ba18e54	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Videoya uygulanacak düzenlemeyi anlatın.
+3ff13099	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Konuyu, eylemi, kamerayı ve sesi anlatın.
+2f10d87c	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Konuyu, eylemi, kamera hareketini ve görsel stili anlatın.
+cbc30621	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Görselden yola çıkarak eylemi, kamerayı ve sesi anlatın.
+c7e77b4a	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Hareketi, sahneyi ve film müziğini anlatın (ses birlikte üretilir).
+b3c0d1c8	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Görselde neyin değişeceğini söyleyin (örneğin: arka planı gün batımında bir plajla değiştir).
+e662fe46	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Görselde neyin değişeceğini söyleyin.
+efe76f80	Ne elde etmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. İstediğiniz film müziğini ekleyebilirsiniz: ses, videoyla birlikte üretilir.
+5387a9a6	Ne görmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir.
+3b35cdfd	Ne görmek istediğinizi anlatın: konu, eylem, ortam, stil ve aydınlatma. Ne kadar ayrıntılı olursa sonuç o kadar iyi olma eğilimindedir. Hiç görsel gönderilmediyse zorunludur.
+5e34e35c	Duymak istediğiniz sesi veya müziği anlatın (ortam, enstrümanlar, hava).
+fbc0fb70	İstediğiniz sesi anlatın (örneğin "ıslak çakıl üzerinde ayak sesleri"). Ne kadar ayrıntılı olursa sonuç o kadar iyi olur.
+eae4faa7	İstediğiniz videoyu anlatın.
+38b0772f	Videoyu anlatın: konu, eylem, kamera ve ses.
+c5a0f376	Videoyu anlatın: sahne, eylem, kamera. Tek plan modunda (multi_shots kapalı) zorunludur. En fazla 2500 karakter kabul eder.
+5f58673c	Videoyu anlatın: kimin göründüğünü, eylemi, kamerayı, ortamı ve sesi.
+25e0d416	Üretilecek sesi anlatın. Konuşma için tüm replikleri tırnak içinde eksiksiz yazın; eksik diyalog talimatları isteğin başarısız olmasına yol açabilir.
+db6be002	Sesi anlatın veya referansların sesiyle ya da stiliyle okunacak metni yazın. En fazla 10.000 karakter.
+51656f02	Sesi anlatın veya okunacak metni yazın: anlatım, müzik veya ses efektleri; stil, hava ve enstrümanlarla. En fazla 10.000 karakter.
+c40f8a49	Sesi anlatın. Konuşmalar tırnak içinde olmalıdır; yalnızca müzik veya ses efekti içeren istemler reddedilir. Zaman çizelgesi kabul eder.
+1b1cb3aa	Müziğin süresi milisaniye cinsinden (3.000 ile 600.000 arası, yani 3 s ile 10 min). Boşsa modeli seçer.
+7a39c58e	Müziğin süresi milisaniye cinsinden (3.000 ile 600.000 arası, yani 3 s ile 10 min). Otomatik süre yoktur.
+9f505380	Müziğin süresi saniye cinsinden (5 ile 240 arası).
+19aa5e97	Çıktının süresi saniye cinsinden (2 ile 15 arası). Boşsa gönderilen videonun süresini izler.
+f2deecf3	Çıktının süresi saniye cinsinden (3 ile 30 arası). Boşsa gönderilen videonun süresini izler.
+a501960c	Efektin süresi saniye cinsinden (0,5 ile 22 arası). Boşsa: model metne göre karar verir.
+6c8dd8f0	Efektin süresi saniye cinsinden (0,5 ile 30 arası). Boşsa model süreyi metne göre seçer.
+b3ed0fb2	Efektin süresi, saniye cinsinden (0,5 ile 22 arası). Daha uzun efektler daha pahalıdır.
+99c64710	Sonucun süresi, saniye cinsinden. Kabul edilen aralık alanın altında görünür. Model -1 kabul ettiğinde süreyi kendisi seçer.
+5d7f448d	Videonun süresi saniye cinsinden (1 ile 15 arası).
+3e6f7dc7	Videonun süresi saniye cinsinden (3 ile 15 arası). Birden fazla planda, planların sürelerinin toplamı olmalıdır.
+59f864ad	Videonun süresi saniye cinsinden (0,92 ile 15 arası). İstenenden en fazla 0,7 s sapabilir.
+3aca746a	Videonun süresi saniye cinsinden (2 ile 15 arası).
+7bde8bdc	Videonun süresi saniye cinsinden (2 ile 45 arası).
+8debf1e4	Videonun süresi saniye cinsinden (3 ile 15 arası).
+af8bebd2	Videonun süresi saniye cinsinden (6 ile 30 arası).
+3270c50f	Videonun süresi saniye cinsinden.
+16f65bc1	Videonun süresi saniye cinsinden. 10 s, 1080P'de kullanılamaz.
+90820239	Videonun saniye cinsinden süresi. -1 ile model süreyi seçer ve ücretlendirme gerçekten üretilen süreye göre yapılır.
+f7e38a43	Videonun saniye cinsinden süresi: 6, 8 veya 10.
+2d7dfc8e	Videonun saniye cinsinden süresi (2 ile 45 arası). Boş bırakılırsa model açıklamaya göre seçer. Düzenlemede boş bırakılmalıdır (otomatik).
+ca2bcb12	Videonun saniye cinsinden süresi (5 ile 20 arası). Boş bırakılırsa model istemi ve girdileri dikkate alarak seçer; süreyi belirlemek maliyeti önceden bilmenizi sağlar.
+825ecc99	Videonun saniye cinsinden süresi (5 ile 30 arası) ya da modelin karar vermesi için "auto" (8 ile 30 s arası). 15 s üzeri "turbo" veya "quality" iyileştirmesini gerektirir. Maliyet süreyle artar.
+d85066a5	Videonun saniye cinsinden süresi. 10 saniye, 5 saniyeden daha pahalıdır.
+d10fb6ca	Videonun saniye cinsinden süresi. Kabul edilen aralık alanın altında görünür.
+f45581af	Sesin saniye cinsinden süresi (2 ile 10 arası).
+7194865d	Saniye cinsinden süre (1 ile 10 arası).
+d93fd4da	Saniye cinsinden süre (1 ile 16 arası).
+e4f09b86	Saniye cinsinden süre (2 ile 12 arası).
+0382f30a	Saniye cinsinden süre (2 ile 15 arası).
+da179ea8	Saniye cinsinden süre (2 ile 30 arası). -1 modelin seçmesini sağlar (varsayılan 5 saniye). Girdi videosu varsa girdi ile çıktının toplamı ücretlendirmeye dahil edilir.
+acd65526	Saniye cinsinden süre (2 ile 30 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır. Referans videolarla birlikte, bunların ve çıktının toplamı en fazla 30 s olmalıdır.
+e98a723c	Saniye cinsinden süre (2 ile 30 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır. Yeni bölümün uzunluğudur; nihai sonuç orijinal video artı bu bölümdür.
+792195e3	Saniye cinsinden süre (3 ile 15 arası).
+1191ead8	Saniye cinsinden süre (3 ile 15 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır.
+feab837c	Saniye cinsinden süre (3 ile 16 arası).
+df547897	Saniye cinsinden süre (3 ile 30 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır.
+9ad6ed69	Saniye cinsinden süre (3 ile 30 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır. Yeni bölümün uzunluğudur.
+5f0c316a	Saniye cinsinden süre (4 ile 15 arası). -1 modelin seçmesini sağlar.
+4adc01d9	Saniye cinsinden süre (4 ile 15 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır.
+89537e98	Saniye cinsinden süre (4 ile 30 arası). -1 modelin seçmesini sağlar.
+21f07284	Saniye cinsinden süre (4 ile 30 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır.
+c8f9c614	Saniye cinsinden süre (4 ile 30 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır. Videoya eklenen yeni bölümün uzunluğudur.
+4b479a04	Saniye cinsinden süre (5 ile 20 arası). Ne kadar uzunsa o kadar pahalı ve yavaştır.
+cc1edcad	Saniye cinsinden süre (yalnızca 5).
+fe81a4e7	Saniye cinsinden istenen süre (1 ile 360 arası); gerçek süre değişebilir. Ücretlendirme yukarı yuvarlanır ve ses daha kısa çıksa bile asgari 10 s'dir.
+b4069675	Konuşmanın duygusu: mutlu, üzgün, kızgın, korkmuş, iğrenmiş, şaşırmış veya nötr.
+ea4c6333	Kırpılmış görüntü yerine yalnızca maskeyi verir.
+c7c21236	Kırpmanın maskesini de verir.
+229cbb52	Sesin kararlılığı (0 ile 1 arası): yüksek değerler daha düzenli, düşük değerler daha etkileyici ve değişken duyulur.
+a4a720c0	Modelin stili: gerçekçilik, akıcı, zen, esnek, süper gerçekçi veya editoryal portreler.
+526506b4	Hareket stili: 'fun' daha yaratıcı ve oyuncudur, 'normal' dengelidir, 'spicy' ise daha yoğun ve dinamiktir.
+0872b415	Hareket stili: 'fun' daha yaratıcıdır, 'normal' dengelidir, 'spicy' daha yoğundur (yüklenen görüntülerle kullanılamaz).
+8bd84637	Videonun görsel stili; örneğin Japon animasyonu, 3D, kil, çizgi roman veya cyberpunk. Her seçeneğin ne yaptığı listede görünür.
+c49e0ab4	Dinamik aralık: SDR sıradan videodur; HDR (10 bit HLG) 1080p veya 4k gerektirir ve saniye başına ek ücreti vardır.
+a01dd3d6	Seçilen sese bağlılık: yüksek değerler sonucun orijinal sese daha çok benzemesini sağlar.
+ed02c352	Sağlayıcının yetişkin veya uygunsuz içerikli görüntüleri engelleyen güvenlik filtresi. Açıkken sonuç engellendiğinde üretim reddedilebilir; kapalıyken sağlayıcı bu denetimi yapmaz.
+45e31c6c	Sağlayıcının güvenlik filtresi. Açıkken içerik engellendiğinde üretim reddedilebilir; kapalıyken sağlayıcı ek denetim yapmaz.
+c80db1e5	Görüntü biçimi: kare, dikey (portrait) veya yatay (landscape).
+5b6dd7f5	Çıktı biçimi: mp4 konuyu seçilen arka plan (veya beyaz) üzerinde gösterir; webm alfa kanallı saydam video verir; matte maskenin siyah beyaz videosunu verir (beyaz = konu).
+1d5211c6	Video dosyasının sıkıştırma biçimi. H.264 hemen her yerde açılır; H.265 daha küçük dosyalar üretir. Her seçeneğin ne yaptığı listede görünür.
+1a8f0953	Görüntü dosyasının biçimi: PNG kaliteyi korur ve saydamlığa izin verir; JPEG daha küçük dosyalar üretir.
+b75ce1c1	Görüntü dosyasının biçimi: PNG kaliteyi korur ve saydamlığa izin verir; JPEG daha küçük dosyalar üretir; WEBP hafif ve moderndir.
+bcdc37bc	Üretilen video dosyasının biçimi: MP4 (H.264) en uyumlu olandır; WEBM ve MOV alternatiflerdir.
+49031b00	Video dosyasının biçimi: MP4 en uyumlu olandır; MOV profesyonel kurguda yaygındır.
+ff2bfd63	Ses dosyasının biçimi (API'nin ogg_opus seçeneği, adaptör tarafından tanınmadığı için dışarıda bırakılmıştır).
+c22a64d8	Üretilen ses dosyasının biçimi. MP3 hemen her iş için uygundur; WAV'da kalite kaybı olmaz.
+7716847e	Üretilen ses dosyasının biçimi. MP3 daha küçüktür ve hemen her iş için uygundur; WAV'da kalite kaybı olmaz. Bazı biçimler daha büyük bir ücretli plan gerektirir.
+9d46d30c	Üretilen ses dosyasının biçimi: MP3 daha küçük dosyalar üretir; WAV kaliteyi sıkıştırmadan korur.
+d89e0cab	Ses dosyasının biçimi: ad codec'i, örnekleme hızını ve bit hızını belirtir (daha yüksek = daha iyi kalite ve daha büyük dosya).
+5643689d	Ses dosyasının biçimi; API'nin varsayılanı belgelenmemiştir (mp3 önerilir). PCM, oynatılabilir bir dosya olmadığı için dışarıda bırakılmıştır.
+e663da7c	Üretilen dosyanın biçimi (örneğin görüntüler için PNG veya JPEG, videolar için MP4).
+02a1b1e2	Üretilen dosyanın biçimi. PNG saydamlığı ve kaliteyi korur; JPG/JPEG daha küçük dosyalar üretir.
+f4b6f420	Üretilen dosyanın biçimi. PNG saydamlığı ve kaliteyi korur; JPG/JPEG daha küçük dosyalar üretir. 'auto' JPEG verir.
+5cdf99a4	Üretilen dosyanın biçimi. PNG saydamlığı ve kaliteyi korur; JPG/JPEG daha küçük dosyalar üretir. 'auto' JPEG kullanır, arka plan saydamsa PNG kullanır.
+d8a3ba61	Üretilen dosyanın biçimi: JPG daha küçüktür ve saydamlığı yoktur; PNG kaliteyi ve saydamlığı korur; WEBP kompakttır ve saydamlığı destekler.
+0befda34	Üretilen dosyanın biçimi: PNG kalite kaybetmez, JPEG daha küçük dosyalar üretir, WebP ikisi arasında denge kurar.
+1c020e22	Dosya biçimi. Animasyonlu GIF API'de vardır ancak animasyon alanları gerektirdiği için bu listede yer almaz.
+9c13fa7f	Dosya biçimi: kayıpsız PNG (saydam arka planı destekler) veya daha küçük olan JPEG.
+61b789bf	Dosya biçimi: kayıpsız PNG, daha küçük JPG, dengeli WebP.
+9587739e	Saydam arka planlı sonucun biçimi: kayıpsız WebP veya PNG.
+65e02c07	Sonucun biçimi: PNG veya WebP saydamlığı korur.
+b08b7e6e	Üretilen sesin biçimi: MP3 daha küçüktür; WAV sıkıştırılmamıştır.
+b6ab129e	Üretilen sesin biçimi: WAV (kayıpsız, varsayılan), MP3 veya OGG Opus.
+0f8c1e8d	Ses biçimi: MP3 daha küçüktür; WAV kalite kaybetmez.
+5284a875	Görüntünün arka planı. "auto" modelin karar vermesini sağlar; "transparent" saydam arka planlı PNG üretir (PNG biçimi gerekir); "opaque" sıradan bir arka plan üretir.
+28db7a2f	Görüntünün arka planı: "opaque" sıradan olandır; "transparent" yalnızca zaten saydamlığı olan TEK bir PNG referans görüntüsüyle ve PNG biçimiyle çalışır.
+6b04af78	Görüntünün arka planı: "transparent" saydam üretir (PNG, WEBP veya SVG kullanın), "opaque" düz arka plan, "auto" modelin karar vermesini sağlar.
+5447e67a	Görüntünün arka planı: 'auto' modelin karar vermesini sağlar, 'transparent' saydam arka planlı üretir (video üzerindeki kırpmalar için yararlıdır) ve 'opaque' düz arka planı zorunlu kılar. Maske ile birlikte geçerli değildir.
+7be87b66	Görüntünün arka planı: 'auto' modelin karar vermesini sağlar, 'transparent' saydam arka planlı üretir (video üzerindeki kırpmalar için yararlıdır) ve 'opaque' düz arka planı zorunlu kılar. Yalnızca 1K'da çalışır.
+8c844b33	Görüntünün arka planı: 'auto' modelin karar vermesini sağlar, 'transparent' saydam arka planlı üretir (video üzerindeki kırpmalar için yararlıdır) ve 'opaque' düz arka planı zorunlu kılar. Saydamlık yalnızca PNG ile geçerlidir.
+0bfc18ce	Görüntünün arka planı: 'transparent' saydam arka planlı PNG üretir (png biçimi gerekir); 'opaque' düz arka planı zorunlu kılar.
+e3ffcd53	Görüntünün arka planı: 'transparent' saydam arka plan üretir (PNG veya WebP kullanın); 'opaque' düz arka planı zorunlu kılar.
+90464deb	Görüntünün arka planı: otomatik modelin karar vermesini sağlar; saydam alfa kanallı PNG verir (JPEG ile geçerli değildir); opak arka planı her zaman doldurur.
+8e5cff95	Görüntünün arka planı: saydam alfa kanallı PNG verir; opak arka planı doldurur; otomatik modelin karar vermesini sağlar.
+50b22734	Vokalsiz bir müzik sağlar.
+7954765c	Sessiz, yalnızca enstrümantal sürümü üretir.
+bd646e3f	Videoyu HDR olarak üretir (daha geniş renkler ve parlaklık). Genellikle ek maliyeti vardır.
+6ade2285	Videonun ses kanalını da üretir.
+57ed6487	Konuşma, efekt ve ortam seslerini de üretir. Açıkken video daha pahalıdır.
+26eeeebe	Videonun sesini de üretir (efektler ve model izin veriyorsa konuşma).
+19b1f2cc	Videonun sesini de üretir (efektler, ortam sesi ve konuşmalar). Kapatmak fiyatı düşürür.
+315eaf28	Videonun sesini de üretir. Belirtilmezse xAI varsayılanı geçerlidir (sesli).
+29e5a6e3	Videonun sesini de üretir (ortam sesi ve insan sesleri). Kapalıyken video sessiz çıkar; ses üretmek daha pahalı olabilir.
+e838d182	Videonun sesini de üretir (ortam sesi, insan sesleri ve müzik). Kapalıyken video sessiz çıkar.
+cfc7a163	Videonun sesini de üretir (ortam sesi, insan sesleri ve müzik). Kapalıyken video sessiz çıkar. Ses üretmek sağlayıcıya göre daha pahalı olabilir.
+791ea030	Fark edilir bir ek yeri olmadan tekrar eden bir ses üretir; ortamlar ve arka planlar için yararlıdır.
+591837b8	ElevenLabs'teki hedef sesin tanımlayıcısı: gönderilen kayıt bu sesle yeniden yapılır. Liste kullanılabilir olduğunda "Carregar opções" düğmesine tıklayın veya kimliği sitedeki ses kitaplığından kopyalayın.
+f1dd55f1	ElevenLabs'teki sesin tanımlayıcısı. Hesabınızdaki ve standart kitaplıktaki sesler arasından seçmek için "Carregar opções" düğmesine tıklayın veya siteden kopyaladığınız kimliği yapıştırın.
+a1bfab8d	HeyGen'deki sesin tanımlayıcısı (herkese açık bir ses veya hesabınızdaki bir klon). Kullanılabilir sesler arasından seçmek için "Carregar opções" düğmesine tıklayın veya kimliği yapıştırın.
+6a98fe5f	HeyGen'deki sesin tanımlayıcısı. Hesabınızdaki ve herkese açık sesler arasından seçmek için "Carregar opções" düğmesine tıklayın veya kimliği yapıştırın. Boşsa avatarın varsayılan sesi kullanılır.
+7642cb7c	HeyGen'deki avatarın ("look") tanımlayıcısı. Hesabınızdaki ve herkese açık avatarlar arasından seçmek için "Carregar opções" düğmesine tıklayın veya HeyGen panelinden kopyaladığınız kimliği yapıştırın.
+6923ad16	Konuşmanın dili (2 harfli kod). Boşsa HeyGen dili metinden algılar. Portekizce için "pt" kullanın.
+b8d7fe22	Doğru telaffuz için konuşmanın dili. Boşsa dil otomatik algılanır; kısa metinlerde veya karışık dillerde belirtin.
+4c2e71de	Konuşmanın dili; 'auto' metinden algılar. Portekizce için pt-BR (Brezilya) veya pt-PT (Portekiz) kullanın.
+ae57b7d8	Çevirinin çıktı dili, HeyGen'in listelediği şekilde yazılır (örneğin "Spanish (Spain)", "English (United States)" veya "Portuguese (Brazil)"). İstek başına bir çeviri.
+118c5a9f	Orijinal videoda konuşulan dil, aynı biçimde. Boşsa HeyGen kendisi algılar.
+3745a1df	Sesde konuşulan dil, ISO kodu olarak: pt (Portekizce), en (İngilizce), es (İspanyolca), fr (Fransızca), de (Almanca), it (İtalyanca), ja (Japonca)… Modelin kendisinin bulması için boş bırakın.
+af71bc2d	Konuşulan dil, 2 harfli kod olarak: pt (Portekizce), en (İngilizce), es (İspanyolca), fr (Fransızca)… Belirtmek doğruluğu ve hızı artırır; boşsa model kendisi algılar.
+b1ae25db	Büyütülecek görüntü (JPEG veya PNG, en fazla 10 MB). Sonuç 25,3 milyon piksele ulaşabilir.
+321813bb	Büyütülecek görüntü (JPEG, PNG veya WebP, en fazla 10 MB).
+01b621ff	Büyütülecek görüntü (PNG veya JPEG, en fazla 50 MB, kenarlar 16 ile 16384 px arası, en boy oranı 1:8 ile 8:1 arası).
+11af1bcd	Büyütülecek ve iyileştirilecek görüntü.
+51f99420	Büyütülecek ve onarılacak görüntü.
+fdccaf41	Büyütülecek görüntü.
+bac05f68	Düzenlenecek görüntü (zorunlu, en fazla 50 MB ve kenar başına 8192 px). Çıktı onun boyutlarını korur. Uygulama en fazla 20 MB'lık dosyalar gönderir.
+d9f03e89	Arka planı kaldırılacak görüntü; sonuç saydam arka planlı çıkar.
+5cd0fa3d	Arka planı kaldırılacak görüntü (PNG, JPG veya WebP, en fazla 5 MB, kenar başına 256 ile 4096 px, en fazla 16 megapiksel).
+95322a5c	Arka planı kaldırılacak görüntü (PNG, JPG, WebP veya SVG; en fazla 20 MB ve 16 megapiksel; kenarlar 256 ile 4096 px arası).
+f63461d2	Arka planı kaldırılacak görüntü.
+8d7fb7ac	Videonun başlangıç görüntüsü (JPEG, PNG veya WebP, en fazla 10 MB).
+c775b2ca	Videonun başlangıç görüntüsü (bilgisayarınızdan, en fazla 10 MB, en az 300×300 piksel). Boşsa video yalnızca metinden oluşturulur.
+ced02564	Videonun başlangıç görüntüsü (yalnızca "görüntüden videoya" modunda; en fazla 5 MB). Video bununla başlar.
+4811cfde	Videonun başlangıç görüntüsü: model onu isteğin metnine göre canlandırır.
+d86d78e8	Başlangıç görüntüsü: model sıfırdan oluşturmak yerine onu isteğe göre dönüştürür. Orijinal görüntünün ne kadar değişeceğini belirlemek için "strength" ile birlikte kullanın.
+9317f5be	Sese ilham veren referans görüntü (yalnızca bir tane, en fazla 10 MB). Seslerle veya ses kimlikleriyle birleştirilemez.
+864e69a9	Referans görüntü magicPrompt ile birleştirilemez.
+3e3364e3	İlk kare görüntüsü (1 görüntü) veya ilk ve son kare görüntüleri (2 görüntü, bu sırayla). Boşsa video yalnızca metinden oluşturulur.
+6c6fcf5d	İlk kare görüntüsü (PNG, JPEG veya WEBP).
+de405f0b	İlk kare görüntüsü (PNG, JPEG veya WEBP; en boy oranı 1:4 ile 4:1 arası; bu uygulamada en fazla 10 MB).
+37dc55ee	İlk kare görseli (görselden videoya). Bu uygulamada en fazla 20 MB.
+89e36d23	Videonun ilk kare görseli: video bu görselle başlar. Aşağıdaki referanslarla birlikte kullanılamaz.
+ab66adeb	Videonun ilk kare görseli; video bu görselin biçimini korur.
+e33055fb	İlk kare görseli: video bu görselle başlar (yalnızca ilk kare kabul edilir). Referanslarla birleştirilemez.
+c4cf35d9	İlk kare görseli: video bu görselle başlar.
+00bd326f	İlk kare görseli; videonun en boy oranı bu görseli izler.
+30c72f83	İlk kare görseli; videonun boyutunu belirler.
+97fa338d	Son kare görseli (PNG, JPEG veya WEBP).
+51de8006	Son kare görseli (PNG, JPEG veya WEBP). İki görselin çözünürlüğü benzer olmalıdır.
+850f3275	Son kare görseli (isteğe bağlı; tek başına kullanılabilir).
+6a84b2d7	Son kare görseli: video bu görselle biter.
+49e09b51	Son kare görseli: video bu görselle biter. İlk kare de gerekir ve referanslarla birlikte kullanılamaz.
+3a25926b	Son kare görseli; ilk kare de gerekir.
+c08a1002	İsteğe bağlı bitiş görseli (yalnızca başlangıç görseliyle): video bu görselle biter. En fazla 5 MB.
+54972b79	Bitiş görseli: video başlangıç görselinden başlayıp bu görselle biter.
+71229a67	Videonun son karesi olarak sabitlenen görsel (ek görsel olarak ücretlendirilir).
+41720954	Videonun başlangıç görseli (tercihen 720p veya daha büyük, 16:9 veya 9:16; diğer oranlar kırpılır).
+7bc4b539	Videonun başlangıç görseli.
+2c42c76c	Yeni bölümün istenen son karesi için isteğe bağlı görsel.
+c83976fc	İstenen son kare için isteğe bağlı görsel: yeni bölüm videonun sonundan bu görsele kadar gider.
+b610b2e2	Son kare için isteğe bağlı görsel: video ilk kareden bu görsele geçiş yapar.
+b7a75971	Konunun arkasına yerleştirilecek isteğe bağlı görsel (kareyi dolduracak şekilde esnetilir). Yalnızca mp4 biçiminde geçerlidir.
+1cc2748a	Videonun ilk karesi olacak görsel (en fazla 10 MB).
+c6357255	Düzenlenecek giriş görseli/görselleri (1 ile 5 arası).
+7ebc49c1	Kare görselleri: bir görsel ilk kare olur; iki görsel ilk ve son kare olur. Referanslarla veya kaynak videoyla birleştirilemez.
+5672b252	Bilgisayarınızdan referans görselleri: model bunların içeriğini istek metniyle birlikte kullanır. Boşsa görsel yalnızca metinden oluşturulur.
+8921a467	Video karesi olarak kullanılan görseller: ilki videonun başlangıcıdır ve model ikinciyi kabul ediyorsa o da sondur. Boşsa video yalnızca metinden oluşturulur.
+39fa4d2b	Düzenlenecek veya referans olarak kullanılacak görseller (1 ile 10 arası, her biri en fazla 10 MB). Her giriş görseli ayrıca ücretlendirilir.
+1c0ec8e2	Düzenlenecek veya referans olarak kullanılacak görseller (en fazla 10).
+838832bf	Düzenlenecek veya referans olarak kullanılacak görseller (en fazla 14). İlki ana görseldir.
+b73d043c	Düzenlenecek veya referans olarak kullanılacak görseller (en fazla 14). İlki ana olandır.
+33ddbb30	Düzenlenecek veya referans olarak kullanılacak görseller (en fazla 16).
+15b20917	Düzenlenecek veya referans olarak kullanılacak görseller.
+4125db97	Düzenlenecek veya referans olarak kullanılacak görseller. Maske varsa ilki temel görseldir.
+3b884f62	Düzenlenecek veya referans olarak kullanılacak görseller. En fazla öğe sayısı belgelerde doğrulanmamıştır.
+0dc880d4	Düzenlenecek veya referans olarak kullanılacak görseller. En fazla öğe sayısı doğrulanmamıştır.
+2e53222e	Düzenlenecek veya referans olarak kullanılacak giriş görselleri (en fazla 16).
+a2d8d048	Kare görselleri referans görsellerle birleştirilemez.
+2645d45e	Referans görselleri (1 ile 10 arası, her biri 20 MB, en küçük kenar 128 px) düzenleme yapmak veya sonuca yön vermek için. Uygulama en fazla 20 MB'lık dosyalar gönderir.
+d2a0657d	Dönüştürülecek veya birleştirilecek referans görselleri (en fazla 10). Boşsa model yalnızca metinden üretir. Her görsel en fazla 30 MB olup en boy oranı 1:16 ile 16:1 arasındadır.
+3ed19280	Referans görselleri (en fazla 10).
+5126bbbc	Referans görselleri (en fazla 10). İlk/son kareyle birleştirilemez.
+6ad77ffd	Referans görselleri (en fazla 10). En az bir referans görseli, videosu veya sesi gerekir.
+d67577ad	Modelin metinle birlikte kullandığı referans görselleri (en fazla 10, her biri en fazla 30 MB). Boşsa görsel yalnızca metinden oluşturulur.
+67e50ea1	Referans görselleri (en fazla 10; bu uygulamada her biri en fazla 10 MB). İlk/son kareyle birleştirilemez.
+ccce3cd5	Dönüştürülecek veya birleştirilecek referans görselleri (en fazla 14). Boşsa model yalnızca metinden üretir. Her görsel en fazla 30 MB olup en boy oranı 1:16 ile 16:1 arasındadır.
+9805b4c2	Referans görselleri (en fazla 14, her biri 20 MB) düzenleme yapmak veya sonuca yön vermek için. Çözünürlük artırmada yalnızca 1. Uygulama en fazla 20 MB'lık dosyalar gönderir.
+8cb5a236	Referans görselleri (en fazla 30). İlk/son kareyle birleştirilemez.
+53d416e0	Referans görselleri (en fazla 5, her biri 25 MB): ilki düzenlenecek görseldir, diğerleri düzenlemeye yön verir. Uygulama en fazla 20 MB'lık dosyalar gönderir.
+e55d99ff	Karakterler, nesneler veya stil için referans görselleri (en fazla 50), istemde Image 1, Image 2 vb. olarak anılır.
+adca29ad	Karakterler, nesneler veya stil için referans görselleri (en fazla 8, her biri 20 MB), istemde image 1, image 2 olarak anılır. Uygulama en fazla 20 MB'lık dosyalar gönderir.
+97c4fb96	Modelin metinle birlikte kullandığı referans görselleri (en fazla 8, her biri en fazla 30 MB). Boşsa görsel yalnızca metinden oluşturulur.
+77af6645	Referans görselleri (en fazla 9). İlk/son kareyle birleştirilemez.
+462164d5	Referans görselleri (1 ile 7 arası; PNG, JPEG veya WEBP; en az 128 x 128 px; en boy oranı 1:4 ile 4:1 arası; bu uygulamada her biri en fazla 10 MB).
+8ddd32dd	Modelin videoda izlemesi gereken referans görselleri (karakterler, nesneler, mekan veya stil).
+7d7e724b	Modelin videoda izlemesi gereken referans görselleri (karakterler, nesneler, mekan veya stil). İlk/son kareyle birleştirmeyin.
+a7c33dfd	Modelin izlemesi gereken referans görselleri (karakterler, nesneler, mekan veya stil): 1 ile 3 arası (PNG, JPEG veya WEBP; en az 128 x 128 px; en boy oranı 1:4 ile 4:1 arası; bu uygulamada her biri en fazla 10 MB).
+61af160b	Modelin izlemesi gereken referans görselleri (karakterler, nesneler, mekan veya stil): 1 ile 7 arası (PNG, JPEG veya WEBP; en az 128 x 128 px; en boy oranı 1:4 ile 4:1 arası; bu uygulamada her biri en fazla 10 MB).
+04b143c4	Videonun izlemesi gereken referans görselleri (karakterler, nesneler, mekan veya stil). Yalnızca "referências" modunda; en fazla 9, her biri en fazla 5 MB.
+1724083f	Referans görselleri ilk kareyle birleştirilemez.
+1f4d5ee4	Referans görselleri son kareyle birleştirilemez.
+394701ef	Düzenlemeye katılacak bir konu, nesne veya stil içeren isteğe bağlı referans görselleri (en fazla 10).
+fe77ae3b	Düzenlemeye yön veren isteğe bağlı referans görselleri (en fazla 10).
+19b5ca6d	Düzenlemeye yön veren isteğe bağlı referans görselleri (en fazla 4; maske varsa en fazla 3).
+37fc94c5	Düzenlemeye yön vermek için isteğe bağlı referans görselleri (bir karakterin kimliği, stil...).
+d047a500	Referans görselleri veya düzenlenecek görsel (en fazla 14: en fazla 10 nesne ve 4 karakter). Boşsa görsel yalnızca metinden oluşturulur.
+29229ada	Önceden düzenlenmiş karelerin görselleri (1 ile 10 arası, her biri 15 MB), videoyla aynı en boy oranında (%1 tolerans). Model değişikliği videonun geri kalanına yayar. Uygulama en fazla 20 MB'lık dosyalar gönderir.
+143a7491	Videonun ilk ve son kare arasında geçmesi gereken ara görseller.
+739d95a6	Canlandırılacak görseller (en fazla 7, JPEG/PNG/WebP, en fazla 10 MB). 1080p çözünürlükte yalnızca 1 görsel kabul edilir; 'spicy' modu yüklenen görsellerle geçerli değildir.
+0b56f93d	Karakterlerin, ürünlerin veya mekanların tutarlı kalmasını sağlayan, stile ve kompozisyona yön veren görseller. Hiç referans yoksa istek metinden videoya dönüşür.
+45db1c2f	Sağlayıcının filigranını sonuca ekler.
+a42a3613	En az bir ses, bir ses kimliği veya bir referans görseli girin.
+cf5730e3	Bir istem veya en az bir görsel girin.
+52510cbd	Bir metin veya bir giriş görseli girin.
+97151926	Metin modeli için davranış talimatı: rolü, tonu ve uyacağı kurallar. Yanıtın tamamı için geçerlidir.
+c8144495	Düzenleme talimatı: gönderilen görsellerde neyin değişeceğini ve neyin korunacağını açıklayın.
+56f932ca	Sonucun stilini veya 'personasını' belirleyen isteğe bağlı sistem talimatı, örneğin 'fotografia realista, cores frias'.
+efc65c5d	İstemden önce, tüm üretime uygulanan genel stil talimatı.
+3d618a8d	Müziğin metni ne kadar yakından izlediği (0 ile 200 arası).
+4dd762d1	Sonucun genişliği, piksel olarak. 512 ile 2048 arasında gönderildiği gibi çıkar; diğer boyutlar boyut tablosunda olmalıdır. Yükseklikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+af46165e	Sonucun genişliği, piksel olarak. 177 ile 11.600 px arası kenarlar, 1:8 ile 8:1 arası oran. Yükseklikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+3819b8c5	Sonucun genişliği, piksel olarak. 32'nin katları; 1:6 ile 6:1 arası oran. Yükseklikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+3ca8a308	Sonucun genişliği, piksel olarak. Alanın altında gösterilen sınırlara uyun.
+c74d0800	Sonucun genişliği, piksel olarak. Kabul edilen çiftlerden birini kullanın (örneğin 720p için 1280x704, 1080p için 1920x1088). Yükseklikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+3eb5b1b0	Sonucun genişliği, piksel olarak. Kabul edilen çiftlerden birini kullanın, örneğin 1920x1080, 1080x1920, 1440x1440, 1280x720. Yükseklikle birlikte gönderilmelidir ve "resolution" ile kullanılamaz.
+c00cdf55	Genişlik ve yükseklik birlikte gönderilmelidir (kabul edilen çiftler: 832x480, 480x832, 624x624, 1280x720, 720x1280, 960x960, 1920x1080, 1080x1920, 1440x1440 ve diğerleri).
+f0977f29	Genişlik ve yükseklik birlikte gönderilmelidir.
+388e583a	Sonucun en büyük genişliği, piksel olarak. Sınır gibi çalışır: videonun oranı korunur, bu yüzden çıktı daha dar olabilir.
+b813b707	Sayıların ve kısaltmaların okunması: 'auto' kendisi karar verir; 'on' her zaman açarak okur; 'off' yazıldığı gibi okur.
+53152c9a	Sağlayıcının güvenlik filtresini açar. Uygunsuz sayılan sonuçları engelleyebilir.
+378dadce	Açıkken video birden çok planla yapılır (her birinin kendi metni ve süresi vardır); kapalıyken tek bir istem kullanılır.
+e798a09c	Sesi değiştirmeden önce giriş sesindeki arka plan gürültüsünü temizler.
+b8c2764a	Ses efektlerinin ve her birinin ne zaman çalacağının JSON listesi, örneğin [{"from":0,"to":3,"prompt":"Pássaros ao amanhecer"},{"from":2.5,"to":6,"prompt":"Um trem passando ao longe"}]. 'from' ve 'to' süre içindeki saniyelerdir; efektler üst üste binebilir; her açıklama en fazla 1500 karakterdir.
+4aa600cd	Dökümde kahkaha ve alkış gibi konuşma olmayan sesleri işaretler.
+c0680466	Çeviriden önce konuşmanın netliğini artırır ve arka plan gürültüsünü azaltır.
+ffc1521b	Senkronizasyondan önce sesteki konuşmanın netliğini artırır ve arka plan gürültüsünü azaltır.
+df89b2ea	Üretim modu: quality en iyi sonucu verir; fast daha ucuz ve hızlıdır, taslaklar için iyidir.
+f243b818	Taslak modu: daha hızlı ve daha ucuz üretir, kalite daha düşüktür. İstemi denemek için iyidir.
+eae5cd04	Taslak modu: son sürümü üretmeden önce onaylamak için yalnızca 480p'de ucuz bir önizleme üretir.
+4e44c9e8	Magnific'in işleme motoru. "automatic" sağlayıcının seçmesine izin verir; diğerleri iyileştirmenin stilini değiştirir.
+40d3c333	Videonun kamera hareketi (örneğin sabit, yaklaşma, dönme).
+dcf20248	Boyut çarpanı (1 ile 10 arası), 'factor' modunda kullanılır. Örn.: 2, genişliği ve yüksekliği ikiye katlar.
+f9ebafef	Temel görselle aynı boyutta PNG maske: değiştirilecek bölgeyi belirler.
+6247cc68	İlk görselle aynı boyutta PNG maske: beyaz düzenlenebilecek alandır, siyah korunur. Giriş görseli ve 'auto' oranı gerekir.
+47aa8678	İlk görselin isteğe bağlı PNG maskesi: beyaz düzenlenir, siyah korunur. İşaret görseliyle birlikte kullanmayın.
+ced9c9b9	Yerel düzenleme için PNG maske: beyaz düzenlenecek alandır, siyah korunur; ilk referansla aynı boyutlar. 4K/8K'da geçerli değildir.
+ee94ab38	Düzenleme maskesi: beyaz değiştirilecek alandır, siyah korunur. İlk referans görseli için geçerlidir ve aynı orana sahip olmalıdır (%3 tolerans).
+66fe08b4	Görselle aynı boyutlara sahip isteğe bağlı maske: beyaz düzenlenecek alandır, siyah korunur.
+1544dc6e	İlk görselin isteğe bağlı maskesi: beyaz alanlar yeniden yapılır, siyah alanlar korunur. İlk görselle aynı orana sahip olmalıdır ve orantıyla birlikte kullanılamaz.
+56ae99af	İsteğe bağlı maske: beyaz düzenlenecek bölgeleri, siyah olduğu gibi kalacak bölgeleri işaretler.
+84bd0603	Üretim yöntemi: 'euler' daha hızlıdır; 'heun' daha yüksek kalite verebilir ve daha uzun sürer.
+26b9f460	Sonucun keskinliği: düşük değerler daha yumuşak ve doğal bir görünüm verir; 5 en yüksek değerdir.
+b7b4469d	Ses adı (varsayılan 'Rachel'). Örnekler: Aria, Roger, Sarah, Laura, Charlie, George, Callum, River, Liam, Charlotte, Alice, Matilda, Will, Jessica, Eric, Chris, Brian, Daniel, Lily, Bill.
+f3aefa2f	Dökümdeki zamanlamaların ayrıntı düzeyi: yok, kelime başına veya karakter başına.
+4ca2bf84	Yaratıcı ayrıntı düzeyi. Yüksek değerler daha fazla doku ekler.
+45dd7a5b	Sonucun kalite düzeyi. Daha yüksek kalite genellikle daha pahalıdır ve daha uzun sürer.
+c8ac43e6	Ücretlendirilen çözünürlük düzeyi: 1k ve 1.5k aynı fiyattır; 2k iki katıdır.
+b6156d40	Çözünürlük düzeyi: 1k ve 1.5k aynı fiyattır; 3k en büyüğüdür (yaklaşık 8,3 megapiksel) ve en pahalıdır.
+6498e1e7	Çözünürlük düzeyi; oran istekten gelir (istemde yazın). Daha yüksek değerler daha fazla ayrıntı verir, daha uzun sürer ve daha pahalı olabilir.
+1063ef75	Üretim adımı sayısı: daha fazla adım daha fazla ayrıntı verebilir ama daha uzun sürer.
+afb4c81a	Üretimin rastgeleliğini sabitleyen sayı: aynı istek ve aynı sayıyla sonuç genellikle tekrarlanır.
+43ec06c7	Üretimin rastgeleliğini sabitleyen sayı: aynı metin, aynı ses ve aynı sayıyla sonuç genellikle tekrarlanır.
+5f2953d5	Modelin rastgele seçimini sabitleyen sayı: aynı istekle aynı değer genellikle aynı sonucu tekrarlar, ancak birebir aynı olacağının garantisi yoktur. Boş bırakılırsa sonuç rastgeledir.
+e8f1492c	Modelin rastgele seçimini sabitleyen sayı: aynı istekle aynı değer genellikle aynı sonucu tekrarlar. Boş bırakılırsa (ya da kabul ediliyorsa -1) sonuç rastgeledir.
+f5cfe665	Modelin rastgele seçimini sabitleyen sayı: aynı istekle aynı değer genellikle aynı sonucu tekrarlar. Boş bırakılırsa sonuç rastgeledir.
+ee545231	Modelin rastgele seçimini sabitleyen sayı: aynı istekle aynı değer genellikle aynı sonucu tekrarlar. Boş veya -1 ise sonuç rastgeledir.
+cb8c520b	Modelin rastgele seçimini sabitleyen sayı: aynı istekle aynı değer genellikle aynı sonucu tekrarlar. Boş bırakılırsa sonuç rastgeledir.
+5b090b79	Sonucun rastgele seçimini sabitleyen sayı: aynı seed ile aynı istek genellikle aynı sonucu üretir. Her seferinde farklı olması için boş bırakın.
+5a269008	Rastgele seçimi sabitleyen sayı: aynı değer genellikle benzer sonuçlar verir (birebir aynı çıktı garantisi yoktur). Boş, -1 veya 0 ise rastgele seçer.
+c402b6aa	Model, üretmeden önce metninizi yeniden yazar: standard tam yeniden yazım yapar ve uzun istekleri daha iyi izler; fast hafif bir yeniden yazım yapar, çok daha hızlı üretir ve karmaşık istekleri daha az izler.
+5a7354c8	Giriş görüntüsünün ne kadar değişebileceği: 0 aslını korur, 1 aslını neredeyse yok sayar.
+55a66a4a	Modelin istem metnine ne kadar uyduğu: yüksek değerler metni harfiyen izler; düşük değerler daha fazla yaratıcı serbestlik verir.
+f34c2944	Modelin ne kadar yeni ayrıntı uydurabileceği. Yüksek değerler görüntüyü daha çok değiştirir.
+54361b41	Sonucun özgün görüntüye ne kadar sadık kaldığı.
+130fe03b	Videonun ne kadar değişebileceği: düşük değerler aslından daha çok korur; 1 varsayılandır ve 1,5'e kadar değerler düzenlemeyi daha güçlü uygular.
+8b6c5a36	Videoda GÖRÜNMEMESİ gerekenler (en fazla 500 karakter).
+17b6ef83	Videoda GÖRÜNMEMESİ gerekenler (örneğin: metin, filigran, bulanık görüntü). İsteğe bağlı.
+64e077d3	Kayıttan ayrılacak şey, tek cümleyle (örneğin "kadının sesi" veya "gitarın sesi"). Model yalnızca bu sesi geri kalanından ayırır.
+31813137	Modelin sonuçta kaçınması gerekenler, örneğin: bulanık, görüntüde metin, filigran, bozuk eller.
+326dda31	Videoda GÖRMEK İSTEMEDİKLERİNİZ (örneğin "bulanık, bozuk, ekranda metin").
+2045c534	Avatarın söyleyeceği metin (en fazla 5.000 karakter).
+a45b514e	Seslendirilecek metin (1 ile 10.000 karakter arası), düz metin olarak. Noktalama ne kadar doğalsa konuşma da o kadar doğal olur.
+edb9228d	Bilgisayarınızdaki, dudakları yeni konuşmaya uyarlanacak video (MP4 veya WebM, en fazla 50 MB). Dosya, HeyGen hesabınıza yalnızca onayınızdan sonra gönderilir.
+878f9437	Bilgisayarınızdaki, çevrilip dublajı yapılacak video (MP4 veya WebM, en fazla 50 MB). Dosya, HeyGen hesabınıza yalnızca onayınızdan sonra gönderilir.
+bca50253	Ayrılacak ses (WAV veya MP3, 2 ile 360 saniye arası, en fazla 90 MB). Sonuç en fazla 6 iz içerir: ilki görevin sonucu olur, diğerleri aynı klasörde kalır.
+a8755a5e	Bilgisayarınızdaki, videodaki kişinin "söyleyeceği" ses (MP3 veya WAV, en fazla 50 MB).
+a0d2ab2b	Nerede düzenleneceği: "auto" modelin bölgeyi bulmasını sağlar, "none" görüntünün tamamını dikkate alır. (API ayrıca [x1,y1,x2,y2] kutusunu da kabul eder, doğrulanmadı.)
+3985ee56	İsteğe bağlı: eklenen ayrıntılara yön vermek için görüntüyü tarif edin.
+e6f8dee0	İsteğe bağlı: sağlayıcının ses kimlikleri (speaker://ID), boşluk veya virgülle ayrılmış. Referans seslerle birlikte sayılır (toplamda en fazla 6). Görüntüyle birleştirilemez.
+60c36805	İsteğe bağlı: piksel cinsinden tam boyut, genişlik x yükseklik biçiminde (örneğin 2048x2048). Doldurulursa yukarıdaki düzeyin yerine geçer. Toplam piksel ve en boy oranının model başına sınırları vardır.
+3ea82e20	İlk görüntünün üzerinde nerede ve nasıl düzenleneceğini gösteren daireler, oklar veya notlar içeren isteğe bağlı şeffaf PNG. Maskeyle birlikte kullanmayın.
+7966ad1f	Üretim adımları (3 ile 60 arası): daha fazla adım kaliteyi artırabilir ve daha uzun sürer.
+d0921a74	Görüntüyü iyileştirme adımları: daha fazla adım genellikle daha yüksek kalite verir, ancak daha uzun sürer ve daha pahalı olabilir.
+7f4601ce	Modelin temel olarak web'de görüntü aramasına izin verir. Kullanım başına 0,014 ABD doları ek maliyeti vardır.
+2e174e0f	Modelin yanıt vermek için internete başvurmasına izin verir. Maliyeti artırabilir.
+5f772d2e	Modelin gerçeklere sadık kalmak için canlı web'e başvurmasına izin verir. Kullanım başına 0,014 ABD doları ek maliyeti vardır.
+ad924c59	Modelin gerçekleri ve referansları doğru yapmak için web'deki güncel bilgilere başvurmasına izin verir.
+ea7039b7	Modelin videoyu oluşturmak için internete başvurmasına izin verir. Yalnızca girdi görüntüsü veya videosu olmayan metinden videoya için geçerlidir.
+1e665ba3	Modelin videoyu tek bir kesintisiz çekim yerine birkaç kesime (plana) bölmesine izin verir.
+ab08aee8	Videonun ilk görüntüsü (isteğe bağlı). Referans görüntülerle birleştirilemez.
+500d4af6	Görüntünün en boy oranı (genişlik:yükseklik).
+52c25f59	Sonucun en boy oranı (genişlik:yükseklik), örneğin geniş ekran için 16:9, dikey için 9:16.
+fefe62b3	Sonucun en boy oranı (genişlik:yükseklik), örneğin geniş ekran için 16:9, dikey için 9:16. Otomatik, referansları izler.
+7c653c47	Sonucun en boy oranı (genişlik:yükseklik), örneğin geniş ekran için 16:9, dikey için 9:16. Boşsa gönderilen görüntünün en boy oranını izler.
+52521a0a	Sonucun en boy oranı (genişlik:yükseklik), örneğin geniş ekran için 16:9, dikey için 9:16. Boşsa gönderilen görüntünün en boy oranını izler; maskeyle birlikte kullanmayın.
+28c1b4ad	Sonucun en boy oranı (genişlik:yükseklik), örneğin geniş ekran için 16:9, dikey için 9:16. Boşsa gönderilen videoyu izler.
+407eac72	Videonun en boy oranı (genişlik:yükseklik).
+33c8a32a	Videonun en boy oranı (genişlik:yükseklik). "adaptive", modelin isteğe ve gönderilen görüntülere göre seçmesini sağlar.
+03b35f71	En boy oranı (genişlik:yükseklik). "adaptive", modelin isteğe göre seçmesini sağlar ya da ilk karedeki görüntünün en boy oranını korur.
+1e1f12f3	Görüntünün en boy oranı (genişlik:yükseklik): 16:9 yatay, 9:16 dikey (Reels, Shorts), 1:1 kare. 'auto' modelin metne göre seçmesini sağlar.
+48301253	Görüntünün en boy oranı (kare, yatay, dikey...).
+beab7714	Görüntünün veya videonun en boy oranı (genişlik:yükseklik): 16:9 yatay, 9:16 dikey (Reels, Shorts), 1:1 kare.
+e6375d6e	Sonucun en boy oranı (genişlik:yükseklik): 16:9 yatay, 9:16 dikey (Reels, Shorts), 1:1 kare. 'auto' (veya 'adaptive') durumunda, varsa model giriş görüntüsünü izler.
+4595afef	Videonun en boy oranı (yatay, dikey, kare). Başlangıç görüntüsü veya referans varsa "adaptive" görüntüyü izler.
+9be56866	Videonun en boy oranı (yatay, dikey, kare...).
+0502c54c	Videonun en boy oranı (genişlik:yükseklik).
+7713e337	Videonun en boy oranı (genişlik:yükseklik): 16:9 yatay, 9:16 dikey, 1:1 kare.
+4520e90c	Videonun en boy oranı. 'auto' görüntüyü izler.
+80f00e3b	Videonun en boy oranı: 16:9 yatay veya 9:16 dikey (Reels, Shorts).
+c18ca81f	Videonun en boy oranı: yatay (16:9), telefon için dikey (9:16) veya kare (1:1). Başlangıç görüntüsü varsa en boy oranı görüntüyü izler.
+42a04002	Videonun en boy oranı; 'adaptive' kendisi seçer (ve varsa girdi medyasını izler).
+9ab37a65	Başlangıç veya bitiş karesi referans dosyalarla birleştirilemez.
+cfb2730d	Başlangıç veya bitiş kareleri referans görüntü ya da videolarla birleştirilemez.
+e8fb2f5b	Çıktının saniyedeki kare sayısı (15 ile 240 arası). Boşsa özgün videonunkini korur; başka bir değer kare ara değerlemesi yapar ve biraz daha pahalıdır.
+fc399843	Videonun saniyedeki kare sayısı (24, 25, 48 veya 50): 24 ve 25 sinema standardıdır; 48 ve 50 daha akıcı hareket verir. Fiyatı değiştirmez.
+682233d8	Videonun saniyedeki kare sayısı. 24 sinema standardıdır; daha yüksek değerler hareketi daha akıcı yapar ve daha pahalı olabilir.
+519072a1	Düzenleme kalitesi: "very_low" en ucuzdur, "high" en ayrıntılıdır ve çok daha pahalıdır.
+153fd95e	Görüntü kalitesi: "very_low" en ucuzdur (4 MP'ye kadar), "high" en ayrıntılı ve en pahalıdır.
+9e93805e	Render kalitesi: low hızlı ve ucuzdur, medium dengelidir, high daha fazla ayrıntı verir ve çok daha pahalıdır.
+ccd3c9be	Render kalitesi: yüksek düzeyler ayrıntı ekler ve daha pahalıdır (max en pahalısıdır).
+a196e06d	Senkronizasyon kalitesi: "speed" daha hızlı ve ucuzdur; "precision" dudakları daha iyi izler, ancak daha uzun bekletir ve daha pahalıdır. Her seçeneğin ne yaptığı listede görünür.
+1fb037bd	Çeviri ve dublaj kalitesi: "speed" daha hızlı ve ucuzdur; "precision" daha sadıktır, ancak daha uzun bekletir ve daha pahalıdır. Her seçeneğin ne yaptığı listede görünür.
+d16ecf5d	codec_örnekleme-hızı_bitrate biçiminde MP3 kalitesi: büyük sayılar daha iyi ses ve daha büyük dosyalar verir.
+6518ae33	Sonucun kalitesi. 'low' daha hızlı ve ucuzdur; 'high' daha ayrıntılıdır ve daha pahalıdır.
+13acf904	Video kalitesi. 1080p ve 4K daha pahalıdır (4K üç katına mal olur).
+326f734f	Video kalitesi. 480P daha ucuzdur, 1080P en net ve en pahalıdır.
+1d463740	Video kalitesi. Yüksek çözünürlükler saniye başına daha pahalıdır.
+98611148	Kalite: 'std' 720p, 'pro' 1080p ve '4K' 2160p üretir (daha yavaş ve daha pahalı).
+96212765	Aynı anda kaç görüntü üretileceği (1 ile 10 arası). Her biri ücretlendirilir.
+1d61660c	Aynı anda kaç görüntü üretileceği (1 ile 4 arası).
+a45a6338	Aynı anda kaç görüntü üretileceği (1 ile 4 arası). Her görüntü ücretlendirilir.
+3fb1257c	Aynı anda kaç görüntü üretileceği. Her görüntü ücretlendirilir.
+dde6e1b4	Seste kaç kişinin konuştuğu. Sesleri ayırmaya yardımcı olur; boşsa model kendisi tahmin eder.
+59518c8b	Modelin en iyi ayrımı seçmeden önce kaç deneme yapacağı (1 ile 8 arası): büyük değerler sonucu iyileştirir ve daha uzun sürer.
+e85fdb14	Görüntünün kaç kat büyütüleceği. Daha büyük büyütmeler daha pahalıdır.
+34d90c0e	Çözünürlüğün kaç kat büyütüleceği: 1 yalnızca kaliteyi artırır, 2 iki katına, 4 dört katına çıkarır (daha pahalı ve daha yavaş).
+33067a6a	Genişlik ve yüksekliğin kaç kat büyütüleceği: 1 boyutu artırmadan kaliteyi artırır, 2 iki katına, 4 dört katına çıkarır (daha pahalı ve daha yavaş).
+448b7ad4	Videonun saniye başına veri miktarı: yüksek olan daha iyi görüntü kalitesi ve daha büyük dosya verir. Her seçeneğin ne yaptığı listede görünür.
+e039684c	Üretimde kullanılan gürültü miktarı (0 ile 1 arası): düşük değerler görüntüyü daha sadık tutar; yüksek değerler daha çok ayrıntı uydurur.
+4374fae9	Alan başına ince doku miktarı. Yüksek değerler daha fazla desen üretir.
+9e28d45a	HeyGen'in sonucu iyileştirmek için metninizi ne kadar yeniden yazdığı. Her seçeneğin ne yaptığı listede görünür.
+422da698	Modelin sahnedeki öğelere ne kadar hareket vereceği; 'auto' kararı modele bırakır.
+059ba8c6	Modelin üretmeden önce ne kadar "düşündüğü": daha fazla akıl yürütme karmaşık istemleri iyileştirir, ancak daha uzun sürer ve daha pahalı olabilir.
+77134017	Modelin üretmeden önce ne kadar "düşündüğü": daha fazla akıl yürütme karmaşık istekleri genellikle daha iyi izler, ancak daha uzun sürer ve daha pahalıdır. Her seçeneğin ne yaptığı listede görünür.
+fdeffecb	Modelin çizmeden önce ne kadar 'düşündüğü'. Yüksek düzeyler karmaşık kompozisyonları iyileştirir, ancak daha uzun sürer ve daha pahalıdır.
+373a4ea6	Modelin metne ne kadar uyduğu: yüksek değerler istemi harfiyen izler; düşük değerler daha fazla serbestlik verir.
+44edc3be	Modelin çizmeden önce ne kadar planlama yaptığı: yüksek değer ayrıntılı isteklerin yerleşimini iyileştirir ve biraz daha uzun sürer, fiyatı değiştirmez.
+8b8ac4a2	Modelin yanıtlamadan önce ne kadar akıl yürüttüğü. Daha fazla çaba zor yanıtları genellikle iyileştirir, ancak daha pahalıdır ve daha uzun sürer.
+4770f609	Modelin metni ne kadar harfi harfine izlediği (0 ile 1 arası). Yüksek değerler daha sadık ve daha az çeşitli sonuçlar verir.
+d0d1ff2e	Modelin metni ne kadar harfi harfine izlediği: yüksek değerler isteği daha iyi izler, daha az çeşitlilikle; düşük değerler daha fazla serbestlik ve çeşitlilik verir.
+ebe046ae	Modelin metni ne kadar izlediği: yüksek değerler isteği daha iyi izler, daha az yaratıcılıkla; düşük değerler daha fazla serbestlik verir.
+8983eb56	Sonucun metni ne kadar izlediği (0 ile 1 arası): yüksek değerler daha az değişir; düşük değerler daha fazla serbestlik verir.
+0f5f4af2	İçerik politikasının reddedeceği istemleri otomatik olarak yeniden yazar.
+8152c3de	İstemin otomatik yeniden yazımı: "on" metni her zaman iyileştirir, "auto" içeriğe göre karar verir, "off" metni tam yazıldığı gibi kullanır. Referans görüntüyle geçerli değildir.
+d34f53f4	Metninizin sağlayıcı tarafından yeniden yazımı: 'disabled' değiştirmez; 'balanced' hızlıdır (yaklaşık 1 s); 'quality' 30 s'ye kadar sürer ve daha çok zenginleştirir.
+c7a8c0c0	Eski arka planın halelerini önlemek için nesnenin kenar renklerini iyileştirir.
+15a301fb	Modelin çalıştırılacağı Alibaba Cloud bölgesi. Alibaba kaynakları bölgeye göre ayırır: API anahtarı, Workspace ve adres AYNI bölgeden olmalıdır. Yalnızca Sağlayıcılar › Alibaba Cloud Model Studio › Bölgeler altında önceden yapılandırdığınız bir bölgeyi seçebilirsiniz. Oradaki her bölgenin "?" düğmesi kodunu ve kullanılan adresi açıklar.
+45738f02	Büyütmenin hedef çözünürlüğü: ne kadar yüksekse o kadar fazla ayrıntı ve o kadar yüksek maliyet.
+c85d52cf	Büyütmenin hedef çözünürlüğü: ne kadar yüksekse çıktıda o kadar fazla piksel.
+1ca8c566	Hedef çözünürlük: 4k en büyüğüdür ve 1080p'den dört kat pahalıdır; 2k iki kat pahalıdır.
+8206d6da	Görüntü çözünürlüğü. Yüksek çözünürlükler daha pahalıdır.
+9c83f336	Görüntü çözünürlüğü: büyük değerler daha net olur ve daha pahalıdır.
+be355769	'target' modunda hedef çözünürlük (2160p, 4K'ya eşdeğerdir).
+ef3818ac	Video çözünürlüğü. 1080p ve 2k, 768p'den yaklaşık 3 kat pahalıdır ve metin ile referanslarda 16:9 veya 9:16 en boy oranı ister.
+5ea11913	Video çözünürlüğü. 1080p daha pahalı olabilir.
+c4f5d752	Video çözünürlüğü: 1080P daha nettir, daha uzun sürer ve daha pahalıdır.
+96f3ecbd	Video çözünürlüğü: 768p yerel olandır; 480p daha hızlı ve ucuzdur; 540p aradadır; 1080p en iyi kalitedir ve 768p'nin iki katına mal olur.
+806ce17b	Video çözünürlüğü: 768p yerel boyuttur; 480p daha hızlı ve ucuzdur; 540p aradadır; 1080p en iyi kalitedir, en yavaş ve en pahalıdır.
+f6b23ee0	Video çözünürlüğü: büyük değerler daha net olur ve daha pahalıdır.
+99167a48	Video çözünürlüğü: büyük değerler daha net olur, daha uzun sürer ve çok daha pahalıdır.
+50397f7c	Video çözünürlüğü: büyük değerler daha net olur, daha uzun sürer ve çok daha pahalıdır. 4k yereldir (3840x2160).
+d759eac1	Video çözünürlüğü: büyük değerler daha net olur, daha uzun sürer ve daha pahalıdır.
+39f84ce4	Kesitin iç çözünürlüğü: büyük olan daha hassas kenarlar verir ve daha uzun sürer (2304x2304 yalnızca 'General Use (Dynamic)' ile).
+dde61d67	Sağlayıcının güvenlik filtresinin sıkılığı: düşük değerler daha fazla içeriği engeller; yüksek değerler daha fazlasının geçmesine izin verir.
+386d4330	Güvenlik filtresinin sıkılığı: 1 daha fazla içeriği engeller, 6 daha fazlasının geçmesine izin verir.
+e4540846	Açıksa, görüntünün sağ alt köşesine "AI generated" işareti eklenir.
+1f053572	Açıksa, videonun görüntüsü yeniden yapılmadan yalnızca çevrilmiş ses verilir.
+f7a1303d	Açıksa, müziğin yalnızca enstrümantal olması sağlanır; kapalıysa vokal olup olmayacağına metin karar verir.
+b4ccd893	Açıksa, düzenlenen video için yeni ses üretilir; kapalıysa orijinal videonun ses kanalı korunur.
+e298620d	Açıksa, düzenlenen video için yeni ses üretilir; kapalıysa orijinal videonun sesi korunur.
+659e1ca5	Açıksa, yeni bölüm için ses üretilir; orijinal ses korunur.
+063c658b	Açıksa, yeni ses üretmek yerine referans videonun sesi korunur. En az bir referans video gerekir.
+077e71d4	Açıksa, yeni ve senkronize ses üretmek yerine orijinal videonun sesi korunur.
+82858806	Açıksa, İngilizce metinlerdeki sayıların okunuşu iyileşir.
+4da188bd	Açıksa, efekt sonunda duyulur bir kesinti olmadan tekrar edecek şekilde oluşturulur; ortam sesleri ve sürekli arka planlar için kullanışlıdır.
+405c74d8	Açıksa, model üretimde güncel bilgileri kullanmak için web'de arama yapar (ek ücret alınır).
+005bffa3	Açıksa, model görsel referans olarak web'de görsel arar (ek ücret alınır).
+3044298b	Açıksa, model videoyla senkronize ses üretir (konuşma, ortam, müzik); kapalıysa video sessiz çıkar.
+ff9a7525	Açıksa, model videoyla senkronize ses üretir; kapalıysa video sessiz çıkar.
+29e79d01	Açıksa, model senkronize ses üretir; kapalıysa video sessiz çıkar ve yarı fiyatına olur.
+e1cd4711	Açıksa, model istenen sesin geçtiği bölümleri tahmin etmeye çalışır; bu, sessizlikler içeren uzun kayıtlarda yardımcı olur.
+d15a5478	Açıksa, hizmet üretmeden önce metninizi yeniden yazar ve zenginleştirir; kısa isteklerde yardımcı olur.
+10c9e3cc	Açıksa, hizmet üretmeden önce metninizi yeniden yazar ve zenginleştirir; kısa isteklerde yardımcı olur; kapalıysa metin tam olarak yazdığınız gibi kullanılır.
+d758d073	Açıksa, hizmet üretmeden önce metninizi yeniden yazar ve zenginleştirir; biraz daha uzun sürer.
+26d40074	Açıksa, videonun sağ alt köşesine "AI Generated" işareti eklenir.
+4057fa7e	Açıksa, videonun sağ alt köşesine "AI generated" işareti eklenir.
+48cdb1ac	Açıksa, video sesli çıkar (konuşma ve efektler); kapalıysa sessiz çıkar.
+c06175ec	Açıksa, sese yapay zekâyla üretilmiş içerik için bir ses tanımlayıcısı eklenir.
+bccacdd8	Açıksa, sonuçtan müzik kanalı kaldırılır ve yalnızca konuşma kalır.
+57bc90d7	Açıksa, kameranın sabit kalması denenir (garanti yoktur).
+c421b12b	Açıksa, yoğun olmayan saat modu kullanılır: daha az kredi harcar, ancak üretim 48 saate kadar sürebilir ve yalnızca ses KAPALIYKEN geçerlidir.
+a21e45a7	Giriş görüntüsü yoksa width ve height girin (kabul edilen çiftler: 1280x720, 720x1280, 940x940, 1460x624, 1920x1080, 1080x1920, 1440x1440, 2200x940, 3840x2160, 2160x3840, 2880x2880, 4396x1884).
+3660bb29	Transkripsiyonu kişiye göre ayırır ve her bölümü kimin konuştuğunu belirtir.
+f697effd	Yalnızca maliyet hesabı için (gönderilmez): kaç saniyelik ses almayı beklediğiniz. Sağlayıcı, sonucun gerçek süresi üzerinden ücret alır.
+94478c06	Üretilen görüntünün boyutu. Daha büyük boyutlar genellikle daha pahalıdır.
+38de088e	Görüntü boyutu. Üretimde 1K ile 8K arasında seçin; çözünürlük artırmada (settings.task = upscale) zorunludur ve yalnızca 2K, 4K veya 8K kabul eder. Büyüdükçe pahalılaşır.
+702245ed	Görüntü boyutu: 1K ≈ 1 MP, 1.5K ≈ 2 MP, 2K ≈ 4 MP, 2.5K ≈ 8 MP, 3.5K ≈ 12 MP, 4K ≈ 16 MP; "auto" istemden seçer. Daha yüksek çözünürlük daha pahalıdır. Referans görüntüyle, ilki en boy oranını belirler.
+8904a84c	Görüntü boyutu: 1K, 1.5K, 2K veya 3K (3K yaklaşık 8 megapiksel üretir). Daha büyük boyutlar görüntüyü daha net yapar ve daha pahalıdır.
+83bb6216	Görüntü boyutu: 1K, 1.5K, 2K veya 3K. 3K'da sabit bir en boy oranı seçmek gerekir ('auto' olmaz).
+0f07d0dc	Görüntü boyutu: kare, dikey (portrait) veya yatay (landscape). 'auto' giriş görüntülerini izler ya da modele bırakılır.
+a8d80cce	Sonucun boyutu.
+30b85868	Videonun piksel cinsinden boyutu (genişlik*yükseklik). 1280*720'ye kadar olan ve eşdeğer değerler 720P kademesindedir; daha büyükleri 1080P kademesindedir ve daha pahalıdır.
+b1953283	Görüntünün boyutu ve netliği. Daha yüksek çözünürlükler daha pahalıdır ve daha uzun sürer.
+43b81c62	Boyut ve netlik. 4K iki katı maliyetlidir.
+bbd0344f	Sonucun boyutu ve kalitesi. Daha yüksek çözünürlükler görüntüyü daha net yapar ve genellikle daha pahalıdır.
+d10f7545	Sonucun boyutu ve kalitesi. Daha yüksek çözünürlükler görüntüyü veya videoyu daha net yapar ve genellikle daha pahalıdır.
+5aa5641e	Videonun boyutu ve kalitesi. Daha yüksek çözünürlükler daha net ve daha pahalıdır. Giriş medyası varsa onun en boy oranı izlenir. Genişlik/yükseklikle birlikte kullanılamaz.
+f9a9347f	Videonun boyutu ve kalitesi. Daha yüksek çözünürlükler daha net ve daha pahalıdır. Genişlik/yükseklikle birlikte kullanılamaz.
+79c8d337	Görüntünün son boyutu: daha yüksek seviyeler daha fazla ayrıntı verir, daha uzun sürer ve daha pahalıdır.
+39cfaaca	Görüntünün son boyutu: daha yüksek seviyeler daha fazla ayrıntı verir, daha uzun sürer ve daha pahalıdır. En yüksek 8k'dır.
+5d0a7bd8	Yanıtın en büyük uzunluğu, token cinsinden (her token yaklaşık bir kelimenin dörtte üçüdür). Daha uzun yanıtlar daha pahalıdır.
+6f66b2e8	Sesin örnekleme hızı: daha yüksek değerler daha sadık ses ve daha büyük dosyalar verir.
+290adaa5	Hz cinsinden örnekleme hızı. Boşsa 44100 kullanılır (yalnızca 48000 kabul eden OGG Opus'ta 48000).
+63b76df4	Söylenecek metin ve yorumlama yönergeleri: kimin konuştuğu, dil, duygu, tempo, müzik ve efektler.
+d209ff97	Söylenecek metin (en fazla 10.000 karakter). [laughs], [whispers], [sighs], [excitedly] gibi duygu işaretlerini kabul eder; bunlar da sınıra dahildir.
+b2c5ed2f	Söylenecek metin (en fazla 10.000 karakter). 0,01 ile 99,99 saniye arasında bir duraklama eklemek için kelimeler arasında <#x#> kullanın.
+60781fb3	Söylenecek metin (en fazla 15.000 karakter). [laugh], [pause], [sigh] ile <whisper>fısıltı</whisper> veya <slow>yavaş</slow> gibi bölümleri kabul eder.
+8eb46026	Modelin yazımı doğru yapması için özel adlar, kısaltmalar veya konuyu içeren destek metni. Sesin dilinde olmalıdır. Boşsa hiçbir şey gönderilmez.
+ef60fb90	Modelin okuyacağı veya sese dönüştüreceği metin.
+febe946f	Söylenecek metin, en fazla 10.000 karakter. [whispering] (fısıldayarak) ve [laughing] (gülerek) gibi ifade etiketlerini kabul eder.
+77bf0e68	Söylenecek metin. [laughs] gibi köşeli parantez içindeki duygu etiketlerini kabul eder.
+c0eaa25d	Görüntü türü; iyileştirmenin ona uyum sağlaması için (portreler, illüstrasyonlar, manzaralar, 3B render'lar...).
+ae0f2a0a	Metinle yönlendirme türü (gelişmiş). Varsayılan 'apg' çoğu durumda uygundur.
+66ccec36	İş türü: "edit" kaynak videoyu değiştirir, "extend" videoyu sonundan sonra devam ettirir ve "reference" referans medyalardan yeni bir klip oluşturur. Boşsa istem karar verir.
+c60c4384	Sesin yarım ton cinsinden perdesi, -12 (daha kalın) ile 12 (daha ince) arasında. 0 perdeyi korur.
+64ff6b2b	Sesin yarım ton cinsinden perdesi: 0 normaldir, negatif daha kalın, pozitif daha ince yapar (-12 ile 12).
+a7c9c130	Yarım ton cinsinden perde (-12 ile 12); 0 normaldir, negatif daha kalındır.
+41e7cb8a	Modelin sesi ortama uydurması için bir sahne görüntüsü (en fazla 10 MB, kenar başına 300 ile 6000 px). Referans seslerle birleştirmeyin.
+e2bb083e	resolution (yalnızca giriş görüntüsüyle) veya width/height kullanın, ikisini birden değil.
+178a79ab	resolution veya width/height kullanın, ikisini birden değil.
+c7c7068e	Kesme varyantı: 'Portrait' insanlar için idealdir, 'Matting' saç gibi ince kenarlar içindir, 'Heavy' daha doğrudur ve 'Light 2K' büyük görüntüleri işler.
+7908801d	Konuşma hızı (0,5 ile 2); 1 normaldir.
+1f703284	Konuşma hızı (0,5 ile 2); 1 normaldir.
+7352acd6	Konuşma hızı: 1 normaldir, altı daha yavaş, üstü daha hızlıdır (0,5 ile 2).
+423b4bde	Konuşma hızı: 1 normaldir; küçük değerler daha yavaş, büyük değerler daha hızlı konuşur (0,75 ile 1,25).
+c7c77642	Konuşma hızı: -50 (yaklaşık yarısı) ile 100 (yaklaşık iki katı) arasında. 0 hızı korur.
+3d7a5ded	Üretim hızı: 'high' daha hızlıdır ve kaliteyi biraz düşürebilir.
+7fc06cf5	Müzik modelinin sürümü. "clip" daha hızlıdır ve kısa parçalar üretir; "pro" isteğe daha sadıktır. Her seçeneğin ne yaptığı listede görünür.
+bda268e3	HeyGen ses modelinin sürümü. Her seçeneğin ne yaptığı listede görünür.
+f2a998ce	Ses düzeyi (0,5 ile 2); 1 normaldir.
+f8dd929b	Konuşmanın ses düzeyi (0,5 ile 2); 1 normaldir.
+4a8398c9	Konuşmanın ses düzeyi: 1 normaldir; büyük değerler sesi daha yüksek yapar (0,1 ile 10).
+f3977377	Ses düzeyi: -50 (yaklaşık yarısı) ile 100 (yaklaşık iki katı) arasında. 0 ses düzeyini korur.
+13e18862	Anlatım sesi. Her ad, xAI'dan farklı bir sestir.
+b7a17508	Metni okuyacak ses. Sağlayıcının sunduğu 20 sestir (Adam, Alice, Brian, Sarah ve diğerleri); gönderilen değer sesin kimliğidir.
+1f98a304	Konuşmada kullanılan ses: hazır bir ses adı (varsayılan Alicia) veya herhangi bir ElevenLabs sesinin tanımlayıcısı.
+423ee375	Kullanılan ses: eğitilmiş bir sesin tanımlayıcısı veya 17 sistem sesinden biri (örneğin Wise_Woman, Friendly_Person, Calm_Woman, Deep_Voice_Man).
+0b74bb94	Referans sesler (MP3 veya WAV, her biri 2 ile 30 s, her biri en fazla 15 MB, toplam 180 s, en fazla 6). Gönderim sırasına göre belirtin. Referans görüntüyle birleştirmeyin.
+a3f4e377	Büyütülecek video (MP4 veya MOV, en fazla 50 MB).
+63a43a60	Büyütülecek video.
+3cd5c749	Düzenlenecek video (en fazla 200 MB, en fazla 241 kare, sabit 20 ile 30 fps, uzun kenar en fazla 1920 px). Çıktı boyutu, kare hızını, süreyi ve sesi korur. Uygulama en fazla 50 MB'lık dosya gönderir.
+baf82bd4	Düzenlenecek video (3 ile 30 s; 30 s üzeri kesilir).
+81267384	Düzenlenecek video. 15 s'den uzun videolar 15 s'ye kesilir.
+b05359c5	Düzenlenecek video. 30 s'den uzun videolar 30 s'ye kesilir; 4 s'den kısa olanlar 4 s'ye uzatılır.
+7a098316	Uzatılacak video. Devam bölümü son 30 saniyeyi bağlam olarak kullanır ve sondan devam eder.
+686dc328	Uzatılacak video: yeni bölüm son kareden başlar ve orijinale eklenir.
+461be34a	İyileştirilecek video (en fazla 9000 kare).
+d9b77f5a	Ham kompozisyonlu video: yaklaşık olarak yerleştirilmiş öğe (en fazla 200 MB, en fazla 20 s, sabit 20 ile 60 fps). Model onu sahneye entegre eder; çıktı boyutu, kare hızını ve sesi korur. Uygulama en fazla 50 MB'lık dosya gönderir.
+c89c4a01	Arka planı kaldırılacak veya değiştirilecek video.
+ac277ab2	Düzenlemek veya uzatmak için kaynak video (2 ile 45 s, en fazla 100 MB). Referans videolarla, genişlik/yükseklikle veya kare görüntüleriyle birleştirilemez. Uygulama en fazla 50 MB'lık dosya gönderir.
+888ddc5d	Kaynak video. 120 s'den uzun girişler, uzatmadan önceki son 120 s'ye kesilir.
+0f2b4389	Modelin görüntü için bağlam olarak kullandığı referans video (MP4, MOV veya WebM, en fazla 100 MB ve 10 dk).
+072e2373	Yüzü görünen, konuşan bir kişinin videosu (en fazla 100 MB, 0,9 s ile 7200 s arası). Uygulama en fazla 50 MB'lık dosya gönderir.
+6229697f	Konunun arkasına yerleştirilecek isteğe bağlı video (daha kısaysa tekrarlanır). Arka plan görüntüsüne göre önceliklidir. Yalnızca mp4 biçimiyle geçerlidir.
+8568dbb8	Hareket veya görünüm için referans videolar (en fazla 10, her biri 2 ile 45 s, en fazla 100 MB). Uygulama en fazla 50 MB'lık dosya gönderir.
+43873a1e	Hareketi, kamerayı ve ritmi yönlendiren referans videolar (en fazla 5, toplam en çok 30 s).
+4a5ddaa9	Referans videolar (en fazla 5; 1 ile 15 s arası MP4 veya MOV, her biri en fazla 100 MB; toplam en fazla 15 s).
+64ad5f8a	Referans videolar (en fazla 8, mp4 veya mov, her biri 50 MB ve 20 s). Bir video ile değişikliği anlatan bir istem, klibi düzenlemeyi sağlar. Uygulama en fazla 50 MB'lık dosya gönderir.
+3377bacb	Hareketi, kamerayı veya stili kopyalamak için referans videolar. Yalnızca "referanslar" modunda; en fazla 3, her biri en fazla 16 MB (seslerle birlikte toplam 15 s).
+1c13bf93	Takip edilecek hareket, kamera veya karakter için referans videolar. Toplam en fazla 30 saniye; referans video maliyeti artırır.
+7b9d9750	Modelin hareketi, kamerayı veya stili kopyalayacağı referans videolar. Referans videoların süresi de ücretlendirilir.
+c6d1dbf7	Modelin hareketi, kamerayı veya stili kopyalayacağı referans videolar.
+b84eb1ca	Videonun izleyeceği kendi sesiniz (konuşma veya müzik). Kabul edilen türler ve boyut: doğrulanmadı.
+e1ddc24e	Videonun sesinin yerini alan ve dudakları yönlendiren ses (en fazla 64 MB, 0,9 s ile 14400 s arası). API'de inputs.audio olarak kullanılır. Uygulama en fazla 15 MB'lık dosya gönderir.
+26193a65	Ses veya müzik için referans sesler (en fazla 10, her biri en fazla 15 MB, toplam 45 s). Uygulama en fazla 15 MB'lık dosya gönderir.
+32d286dc	Ses ve tınıyı yönlendiren referans sesler (en fazla 3, her biri 5 ile 30 s).
+c5f98b65	Referans sesler (en fazla 5; toplam en fazla 15 s).
+6d58bf38	Ses veya müzik için referans sesler (en fazla 8, her biri 20 MB ve 20 s). Uygulama en fazla 15 MB'lık dosya gönderir.
+ec3e1f92	Modelin videoda izlemesi gereken referans sesler (ses, müzik veya ritim).
+be233654	Videonun izlemesi gereken referans sesler (ses, müzik veya ritim). Yalnızca "referanslar" modunda; en fazla 3, her biri en fazla 16 MB.
+122a0025	Ses veya stil için referans sesler (en fazla 6, WAV veya MP3, her biri 2 ile 30 saniye ve en fazla 15 MB; toplam en çok 180 saniye). Görüntüyle birleştirilemez.
+bfd57831	Ses, müzik veya ses stili için referans sesler. Toplam en fazla 30 saniye.
+65a1897c	İsteğe bağlı referans sesler (en fazla 3, her biri 5 ile 30 s).
+663870f7	İsteğe bağlı referans sesler (en fazla 5, toplam en fazla 15 s).
+5d5a4d18	Üretilen sesi yönlendirmek için isteğe bağlı referans sesler.
+d739f711	Videonun son görüntüsü (isteğe bağlı). Referans görüntülerle birleştirilemez.
+29b3db53	Bu modeli listelerde göster
+b0a3bf55	Bu modeli listelerden gizle
+78772827	Modeli listelerde gizle veya göster
+6db5237a	Gizli

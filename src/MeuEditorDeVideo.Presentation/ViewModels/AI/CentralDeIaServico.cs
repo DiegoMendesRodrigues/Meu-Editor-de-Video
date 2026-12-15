@@ -155,6 +155,13 @@ public sealed class CentralDeIaServico
 
     public IReadOnlyList<AcessoInfo> Accesses { get; }
 
+    /// <summary>Acessos dos modelos que o usuário não escondeu: é o que as listas de uso (IA remota, Animar) oferecem.</summary>
+    public IReadOnlyList<AcessoInfo> VisibleAccesses => [.. Accesses.Where(a => !Cloud.IsModelHidden(a.Model.Id))];
+
+    public bool IsModelHidden(string modelId) => Cloud.IsModelHidden(modelId);
+
+    public Task SetModelHiddenAsync(string modelId, bool hidden) => UpdateAsync(c => c.WithModelHidden(modelId, hidden));
+
     public ObservableCollection<AiJobRecord> Jobs { get; } = [];
 
     public ObservableCollection<UsoRegistro> Usage { get; } = [];
@@ -480,7 +487,7 @@ public sealed class CentralDeIaServico
             return new EnvioResposta(EnvioResultado.SemAdaptador, "Este acesso ainda está aguardando validação e não pode ser usado.");
 
         var errors = CloudEndpointValidator.Validate(endpoint, values);
-        if (errors.Count > 0) return new EnvioResposta(EnvioResultado.Invalido, string.Join(Environment.NewLine, errors));
+        if (errors.Count > 0) return new EnvioResposta(EnvioResultado.Invalido, string.Join(Environment.NewLine, errors.Select(e => Translator.T(e))));
         // Provedor regional: a região escolhida precisa ter chave e Workspace (da MESMA região) e o modelo precisa existir nela.
         if (adapter is ICloudRegionalProvider regional)
         {
