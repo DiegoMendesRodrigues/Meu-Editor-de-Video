@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using MeuEditorDeVideo.Core.Media;
 using MeuEditorDeVideo.Domain.Model;
 using MeuEditorDeVideo.Domain.Time;
+using MeuEditorDeVideo.Presentation.Localization;
 
 namespace MeuEditorDeVideo.Presentation.ViewModels.Media;
 
@@ -215,7 +216,7 @@ public sealed partial class MediaItemViewModel : ObservableObject
     private static string? AudioSummary(MediaTechnicalInfo? i)
     {
         if (i is null || i.SampleRate <= 0) return null;
-        var channels = i.Channels switch { 1 => "mono", 2 => "estéreo", 6 => "5.1", 8 => "7.1", var n => $"{n} canais" };
+        var channels = i.Channels switch { 1 => "mono", 2 => Translator.T("estéreo"), 6 => "5.1", 8 => "7.1", var n => Translator.F("{0} canais", n) };
         return $"{(i.SampleRate / 1000.0).ToString("0.#", PtBr)} kHz · {channels}";
     }
 

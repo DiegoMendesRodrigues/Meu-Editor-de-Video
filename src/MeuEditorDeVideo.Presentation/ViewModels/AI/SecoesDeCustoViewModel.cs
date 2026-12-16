@@ -65,8 +65,8 @@ public sealed partial class ComparadorViewModel : SecaoCentralDeIaViewModel
         {
             var ordered = g.OrderBy(a => a.Price!.UnitPrice).ToList();
             var cheapest = ordered[0].Price!.UnitPrice;
-            Groups.Add(new GrupoDePreco($"Por {CentralDeIaTexto.Unit(g.Key.Unit)}",
-                [.. ordered.Select(a => new LinhaDePreco(a.Model.Name, a.ProviderLabel, a.PriceText, a.Price!.UnitPrice == cheapest))]));
+            Groups.Add(new GrupoDePreco(Translator.F("Por {0}", CentralDeIaTexto.Unit(g.Key.Unit)),
+                [.. ordered.Select(a => new LinhaDePreco(Translator.T(a.Model.Name), a.ProviderLabel, a.PriceText, a.Price!.UnitPrice == cheapest))]));
         }
         Empty = Groups.Count == 0 ? "Nenhum acesso validado com preço para esta capacidade." : "";
     }
@@ -87,7 +87,7 @@ public sealed partial class SimuladorViewModel : SecaoCentralDeIaViewModel
 
     public IReadOnlyList<AcessoInfo> Options { get; }
 
-    public string OptionLabel(AcessoInfo a) => $"{a.Model.Name} — {a.ProviderLabel}";
+    public string OptionLabel(AcessoInfo a) => $"{Translator.T(a.Model.Name)} — {a.ProviderLabel}";
 
     [ObservableProperty]
     public partial AcessoInfo? Selected { get; set; }
@@ -126,7 +126,7 @@ public sealed partial class SimuladorViewModel : SecaoCentralDeIaViewModel
             ResultText = "Escolha um acesso para simular.";
             return;
         }
-        UnitText = Selected.Price is null ? "" : CentralDeIaTexto.Unit(Selected.Price.Unit);
+        UnitText = Selected.Price is null ? "" : UnidadeDeCobranca.AfterQuantity(Quantity, Selected.Price.Unit);
         var estimate = CentralDeIaServico.EstimateFor(Selected.Price, Math.Max(0, Quantity) * Math.Max(0, Runs));
         ResultText = estimate.Expected is null
             ? "Preço desconhecido: não é possível estimar."

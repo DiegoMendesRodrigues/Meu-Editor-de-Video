@@ -21,7 +21,6 @@ f8fb0838	 Hz
 15339509	 · luminans
 c1b2f978	 · nuance
 82048c39	 · mætning
-8ceb5546	 · {0:0.#} billeder/s
 3a6b6af4	 · {0} FPS
 74b4d17d	 · {0}×
 7e27ac9a	 — afhængighed
@@ -1187,7 +1186,6 @@ e56d0d19	Optag skærmen
 4ea5eb8d	Bas
 7b69978c	Grunge
 3ea09c4a	SVG-vektorgrafik
-3f3a9f9e	Grafik
 67a83907	SVG-vektorgrafikker
 a8d89df1	SVG-vektorgrafik (*.svg)|*.svg
 c1ecfe00	H.264 (AVC)
@@ -2159,7 +2157,6 @@ f8515210	Forrige billede
 aeff7dfe	Forhåndsvisningsbillede
 b869a1eb	San Francisco-billede
 ad136596	Billede uden dimensioner.
-638d754c	Billede {0:N0} af {1:N0}
 00cd80cc	Billeder pr. sekund
 d18d4ec5	Hvilken del af blokken der står på Y-positionen (fanen Video). Nederst vokser nye linjer opad.
 31213b1e	Hvilken kvalitet skal jeg bruge til eksport?
@@ -3002,7 +2999,6 @@ b11740b5	video
 19608919	wheel.{0}
 ad9a1b65	x264 (software)
 a815399d	x265 (software)
-c6985a35	{0:0.#}% · {1}{2}{3} · forløbet {4}{5}
 ca2e9647	{0:0.0} px/s
 3443f971	{0:0} GB
 4b990779	{0:0} px/s
@@ -3399,7 +3395,7 @@ b99cf319	{0} (rapporteret)
 d75c989a	{0} har en ugyldig sti: brug en sti relativ, startende med '/', uden host, skema eller '..'.
 09d1ee0f	{0} har ugyldig funktionskode '{1}'.
 8994673a	{0} har ugyldig HTTP-metode '{1}'.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: parameteren '{1}' har et minimum, der er større end maksimum.
 676c8468	{0}: parameteren '{1}' er et valg uden muligheder.
@@ -3627,7 +3623,6 @@ c713c032	1 mio. tokens (billede, output)
 9c385a2c	1 mio. tokens (output)
 e4233ccb	1 mio. tokens (output, billede)
 ddd4b990	1 mio. tokens (tekst, input)
-0566fddb	5 sekunders video
 fafeeb7c	tillæg pr. sekund med HDR (1080p)
 3f9b547e	tillæg pr. sekund med HDR (4K)
 396739f3	kredit
@@ -3652,7 +3647,6 @@ b33625f4	million tokens (tekst, cachet input)
 5f2dbe4a	million tokens (tekst, output)
 31ae9381	million tokens (tekst/ræsonnement, input)
 8ea36bfb	million tokens (tekst/ræsonnement, output)
-f9f6af73	sekund video
 13070fad	sekund video 1080p
 574415a2	sekund video 1080p (med lyd)
 aa7c2fea	sekund video 1080p (uden lyd)
@@ -3949,17 +3943,6 @@ df613a88	billede (1k, uden inputbillede)
 546272e0	billede (2k)
 abc8f6db	forstørret billede (2K/4K/8K)
 477bdf1d	påbegyndt minut musik
-4a61ac84	pr. 1.000 tegn
-e3c42ef1	pr. billede
-404bd9bb	pr. billede (1K/2K; 4K koster det dobbelte)
-35808f0d	pr. megapixel
-27564b07	pr. megapixel output
-77af94d6	pr. million tokens outputbillede
-28f34eb2	pr. minut lyd
-0c50e073	pr. sekund video 720p
-3b4c6ab8	pr. sekund video 720p/1080p med lyd
-0c68a101	pr. sekund video 768p
-1762a21a	pr. sekund lyd
 284c246d	sekund video
 42d63002	sekund video (1080p)
 81e9dd87	sekund video (720p)
@@ -4234,7 +4217,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX-eksport SceneWorks/real-esr
 0f17cf7d	 (opskaleret {0}x{1}).mp4
 6af1555a	 (anbefalet)
 727376eb	 Anslået tid på denne computer for det valgte afsnit: {0}.
-163f0a99	 {0}Til anime- eller tegnefilmsvideo bør du vælge APISR. Behandlingen kører på denne computer og kan tage tid; du kan annullere når som helst.
 d33ff793	 · ikke installeret
 b4e5934c	AI'en bruger grafikkortet.
 b07d866d	AI'en bruger processoren (grafikkortet er slået fra i indstillingerne eller utilgængeligt).
@@ -5473,3 +5455,141 @@ d739f711	Videoens sidste billede (valgfrit). Kan ikke kombineres med referencebi
 b0a3bf55	Skjul denne model fra listerne
 78772827	Skjul eller vis modellen på listerne
 6db5237a	Skjulte
+2d6c4914	Undertekster {0}
+b7890d67	Grafik {0}
+9235e079	Tekst {0}
+2f5be061	MODNet (fritlægning af personer)
+3248fb28	ZHKKKe/MODNet (ONNX-eksport Xenova/modnet)
+68920ace	Adskiller personer fra baggrunden for at fjerne eller udskifte den og spore personen. Følger med programmet.
+5d58efdf	Forstørrer og forfiner et billede (2x til 16x) og tilføjer detaljer.
+55ba00a2	Genererer billeder ud fra tekst (op til 4k).
+d3eeae0e	Tekst til tale med lav latenstid, 32 sprog, op til 40.000 tegn pr. anmodning.
+6af082c9	Tekst til tale i realtid (medianlatenstid på ca. 100 ms), over 90 sprog.
+59650ef1	Udtryksfuld tekst til tale i realtid (ca. 165 ms), over 70 sprog.
+d52306d8	Udtryksfuld tekst til tale, over 70 sprog, op til 5.000 tegn pr. anmodning.
+716db72b	ElevenLabs’ mest udtryksfulde tekst til tale, over 90 sprog, op til 100.000 tegn pr. anmodning.
+45fb0006	Hurtig tekst til tale (ca. 135 ms), kun engelsk, op til 30.000 tegn pr. anmodning.
+7b8cc823	Tekst til tale, 29 sprog, op til 10.000 tegn pr. anmodning.
+2342e264	Tale til tekst i batch, over 90 sprog.
+3ec890ba	Tale til tekst i batch, den mest præcise til optaget lyd, over 90 sprog, adskiller op til 32 talere.
+4df87366	Kort video (4 til 15 s) ud fra tekst eller billede, med lyd. Den billigste version af Seedance 2.0.
+4720f4c8	Video af en avatar, der siger den angivne tekst (Avatar IV).
+3d695870	billede (1K/2K; 4K koster det dobbelte)
+1f0e2be9	million billedtokens (output)
+ee59aa9a	sekund video i 720p/1080p med lyd
+345a70ab	sekund lyd
+1c0ec209	Kling Video 2.6 Pro (tekst til video)
+17880a8f	FLUX 3 Max (video)
+2074dfb5	HeyGen Avatarvideo
+c0a80002	HeyGen Voice (indtaling)
+b4d0ae3c	HeyGen Lipsync (læbesynkronisering)
+40fc5774	Vidu Q1 Billede
+eb42f4ea	Vidu Q2 Billede
+ce564646	Vidu Lyd 1.0
+3b3bdb12	 · {0} billeder/s
+9952b1c1	Billede {0} af {1}
+39f3946b	{0}% · {1} · forløbet {2}
+683a4cfc	5 sekunders video
+8e09de3c	kreditter
+855d5d8a	spor på 30 sekunder
+f98432a8	timer lyd
+bf39b0d8	billeder
+d75d3252	billeder (1K/2K/4K/8K)
+c2bca0b1	billeder (1K/2K; 4K koster det dobbelte)
+b0238973	billeder (1k)
+32403c87	billeder (1k, kvalitet low)
+10d588a5	billeder (1k, uden inputbillede)
+477fc2ec	billeder (2k)
+cc4e5b5e	billeder 1.5K
+1932898d	billeder 1024x1024, 4 trin
+93edfb6d	1080p-billeder
+4492cfae	billeder 1K
+3b6dd26e	billeder 2.5K
+42a93520	billeder 2K
+0821e453	billeder 3.5K
+dbc1b271	billeder 4K
+8a577e17	billeder 768x768
+05399efe	billeder 8K
+8bbe4b14	billeder (over 1536x1536 op til 2048x2048)
+58ef7b4c	forstørrede billeder (2K/4K/8K)
+1bae604f	billeder (op til 1536x1536)
+9fe7c3b5	billeder op til 2K, høj kvalitet
+709e2f18	billeder op til 2K, lav kvalitet
+63fc5fb1	billeder op til 2K, meget lav kvalitet
+e322ec7c	billeder op til 2K, middel kvalitet
+eaba4873	outputbilleder
+c253d904	outputbilleder 1.5K
+937bbde9	outputbilleder 1K
+d2b2753d	outputbilleder 2K
+5429cee6	outputbilleder i nøjagtig størrelse
+a04bdeff	megapixel
+2bb37d7d	megapixel
+874d4754	megapixel (1 MP = 1024x1024)
+a3f8c72a	megapixel (rundet op)
+54556afc	megapixel (output)
+8e7694dd	millioner tokens (billede, cachet input)
+18f038f3	millioner tokens (billede, input)
+eb45f040	millioner tokens (billede, output)
+99192388	millioner billedtokens (output)
+38fd21dc	millioner tokens (tekst, cachet input)
+def72002	millioner tokens (tekst, input)
+c92ec8be	millioner tokens (tekst, output)
+039eda4a	millioner tokens (tekst/ræsonnement, input)
+368d8de2	millioner tokens (tekst/ræsonnement, output)
+55269332	minutter output-lydspor
+be864ed7	minutter lyd
+13f91adb	minutter outputlyd
+591830cb	påbegyndte minutter musik
+138f885f	sekund
+324ea98f	sekunder
+a9afff45	sekunder video
+9ff5c559	sekunder video (1080p)
+59704411	sekunder video (720p)
+f35c0442	sekunder video (720p, input + output)
+75630d4a	sekunder video (720p, quality)
+f280c9d8	sekunder video (720p, reference + nyt stykke)
+2239ce17	sekunder video (720p, uden referencevideo)
+4954e59d	sekunder video (768p)
+7eac2940	sekunder video i 1080P
+cc416f7a	sekunder video i 1080P med lyd
+b484d167	sekunder video i 1080P uden lyd
+be39b0a9	sekunder video 1080p
+a8fa2374	sekunder video 1080p (med lyd)
+183c3c44	videosekunder 1080p (kilde på 24 fps)
+0e5823dc	sekunder video 1080p (uden lyd)
+6c628724	sekunder video 1440p
+9093a78e	sekunder video 2160p (4K)
+0bc1b56f	sekunder video 2K
+d82b33a7	sekunder video 2K (1440p)
+4c68a6ec	sekunder video 360p
+f61028b0	sekunder video 360p (med lyd)
+56eb3a7a	sekunder video 360p (uden lyd)
+5a2c081a	sekunder video i 480P
+c518e575	sekunder video 480p
+951dcb3e	sekunder video 4K
+c720cf03	videosekunder 4K (kilde på 24 fps)
+6ab5cd22	sekunder video 4k
+a1c38360	sekunder video i 540p
+3e18f6fd	sekunder video 540p (med lyd)
+e2d2480b	sekunder video 540p (uden lyd)
+aed1aa9e	sekunder video i 720P
+71536b6a	sekunder video i 720P med lyd
+c3a343a6	sekunder video i 720P uden lyd
+d2b4c5a6	sekunder video 720p
+ee4973d1	sekunder video 720p (med lyd)
+30004f12	sekunder video 720p (uden lyd)
+50e2c096	sekunder video i 720p/1080p med lyd
+41db4529	sekunder video 768p
+78a48fcd	sekunder video (genereret, med naturlig lyd)
+17915192	sekunder video (genereret, uden lyd)
+9c706dca	videosekunder, korteste side op til 1080 px
+bbd2d2c1	videosekunder, korteste side op til 1440 px
+0144a8f6	videosekunder, korteste side op til 2176 px
+1e97bfc9	videosekunder, korteste side op til 720 px
+b12e97ac	sekunder lyd
+c6313614	sekunder lyd (fra)
+14855c3c	opgave
+8bf1bd0c	opgaver
+b67c77b3	5 s videoer i 1080p
+f756cdf2	lydklip på op til 10 s
+34a71aea	lydklip på op til 5 s

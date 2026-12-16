@@ -21,7 +21,6 @@ f8fb0838	 Hz
 15339509	 · luminantie
 c1b2f978	 · tint
 82048c39	 · verzadiging
-8ceb5546	 · {0:0.#} beelden/s
 3a6b6af4	 · {0} FPS
 74b4d17d	 · {0}×
 7e27ac9a	 — afhankelijkheid
@@ -1187,7 +1186,6 @@ e56d0d19	Scherm opnemen
 4ea5eb8d	Bassen
 7b69978c	Grunge
 3ea09c4a	SVG-vectorafbeelding
-3f3a9f9e	Graphics
 67a83907	SVG-vectorafbeeldingen
 a8d89df1	SVG-vectorafbeeldingen (*.svg)|*.svg
 c1ecfe00	H.264 (AVC)
@@ -2159,7 +2157,6 @@ f8515210	Vorig frame
 aeff7dfe	Voorbeeldframe
 b869a1eb	San Francisco-frame
 ad136596	Frame zonder afmetingen.
-638d754c	Frame {0:N0} van {1:N0}
 00cd80cc	Frames per seconde
 d18d4ec5	Welk deel van het blok op de Y-positie staat (tabblad Video). Onderaan groeien nieuwe regels omhoog.
 31213b1e	Welke kwaliteit moet ik gebruiken om te exporteren?
@@ -3002,7 +2999,6 @@ b11740b5	video
 19608919	wheel.{0}
 ad9a1b65	x264 (software)
 a815399d	x265 (software)
-c6985a35	{0:0.#}% · {1}{2}{3} · verstreken {4}{5}
 ca2e9647	{0:0.0} px/s
 3443f971	{0:0} GB
 4b990779	{0:0} px/s
@@ -3399,7 +3395,7 @@ b99cf319	{0} (gemeld)
 d75c989a	{0} heeft een ongeldig pad: gebruik een relatief pad dat begint met '/', zonder host, schema of '..'.
 09d1ee0f	{0} heeft een ongeldige capaciteitscode '{1}'.
 8994673a	{0} heeft een ongeldige HTTP-methode '{1}'.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: de parameter '{1}' heeft een minimum dat groter is dan het maximum.
 676c8468	{0}: de parameter '{1}' is een keuze zonder opties.
@@ -3627,7 +3623,6 @@ c713c032	1 mln. tokens (afbeelding, uitvoer)
 9c385a2c	1 mln. tokens (uitvoer)
 e4233ccb	1 mln. tokens (uitvoer, afbeelding)
 ddd4b990	1 mln. tokens (tekst, invoer)
-0566fddb	5 seconden video
 fafeeb7c	toeslag per seconde met HDR (1080p)
 3f9b547e	toeslag per seconde met HDR (4K)
 396739f3	krediet
@@ -3652,7 +3647,6 @@ b33625f4	miljoen tokens (tekst, invoer uit cache)
 5f2dbe4a	miljoen tokens (tekst, uitvoer)
 31ae9381	miljoen tokens (tekst/redenering, invoer)
 8ea36bfb	miljoen tokens (tekst/redenering, uitvoer)
-f9f6af73	seconde video
 13070fad	seconde video 1080p
 574415a2	seconde video 1080p (met audio)
 aa7c2fea	seconde video 1080p (zonder audio)
@@ -3949,17 +3943,6 @@ df613a88	afbeelding (1k, zonder invoerafbeelding)
 546272e0	afbeelding (2k)
 abc8f6db	opgeschaalde afbeelding (2K/4K/8K)
 477bdf1d	begonnen minuut muziek
-4a61ac84	per 1.000 tekens
-e3c42ef1	per afbeelding
-404bd9bb	per afbeelding (1K/2K; 4K kost het dubbele)
-35808f0d	per megapixel
-27564b07	per megapixel uitvoer
-77af94d6	per miljoen tokens uitvoerafbeelding
-28f34eb2	per minuut audio
-0c50e073	per seconde video 720p
-3b4c6ab8	per seconde video 720p/1080p met audio
-0c68a101	per seconde video 768p
-1762a21a	per seconde audio
 284c246d	seconde video
 42d63002	seconde video (1080p)
 81e9dd87	seconde video (720p)
@@ -4234,7 +4217,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX-export SceneWorks/real-esrg
 0f17cf7d	 (opgeschaald {0}x{1}).mp4
 6af1555a	 (aanbevolen)
 727376eb	 Geschatte tijd op deze computer voor het geselecteerde deel: {0}.
-163f0a99	 {0}Kies voor anime- of tekenfilmvideo APISR. De verwerking gebeurt op deze computer en kan even duren; u kunt op elk moment annuleren.
 d33ff793	 · niet geïnstalleerd
 b4e5934c	De AI gebruikt de videokaart.
 b07d866d	De AI gebruikt de processor (de videokaart staat uit in de instellingen of is niet beschikbaar).
@@ -5473,3 +5455,141 @@ d739f711	Laatste afbeelding van de video (optioneel). Kan niet worden gecombinee
 b0a3bf55	Dit model uit de lijsten verbergen
 78772827	Model in de lijsten verbergen of tonen
 6db5237a	Verborgen
+2d6c4914	Ondertitels {0}
+b7890d67	Graphics {0}
+9235e079	Tekst {0}
+2f5be061	MODNet (personen uitsnijden)
+3248fb28	ZHKKKe/MODNet (ONNX-export Xenova/modnet)
+68920ace	Scheidt personen van de achtergrond om die te verwijderen of te vervangen en de persoon te volgen. Meegeleverd met de app.
+5d58efdf	Vergroot en verfijnt een afbeelding (2x tot 16x) en voegt details toe.
+55ba00a2	Genereert afbeeldingen uit tekst (tot 4k).
+d3eeae0e	Tekst naar spraak met lage latentie, 32 talen, tot 40.000 tekens per aanvraag.
+6af082c9	Realtime tekst naar spraak (mediane latentie van circa 100 ms), meer dan 90 talen.
+59650ef1	Expressieve realtime tekst naar spraak (circa 165 ms), meer dan 70 talen.
+d52306d8	Expressieve tekst naar spraak, meer dan 70 talen, tot 5.000 tekens per aanvraag.
+716db72b	De meest expressieve tekst naar spraak van ElevenLabs, meer dan 90 talen, tot 100.000 tekens per aanvraag.
+45fb0006	Snelle tekst naar spraak (circa 135 ms), alleen Engels, tot 30.000 tekens per aanvraag.
+7b8cc823	Tekst naar spraak, 29 talen, tot 10.000 tekens per aanvraag.
+2342e264	Spraak naar tekst in batch, meer dan 90 talen.
+3ec890ba	Spraak naar tekst in batch, het nauwkeurigst voor opgenomen audio, meer dan 90 talen, onderscheidt tot 32 sprekers.
+4df87366	Korte video (4 tot 15 s) uit tekst of een afbeelding, met geluid. De goedkoopste versie van Seedance 2.0.
+4720f4c8	Video van een avatar die de opgegeven tekst uitspreekt (Avatar IV).
+3d695870	afbeelding (1K/2K; 4K kost het dubbele)
+1f0e2be9	miljoen uitvoertokens voor afbeeldingen
+ee59aa9a	seconde video in 720p/1080p met geluid
+345a70ab	seconde audio
+1c0ec209	Kling Video 2.6 Pro (tekst naar video)
+17880a8f	FLUX 3 Max (video)
+2074dfb5	HeyGen Avatarvideo
+c0a80002	HeyGen Voice (voice-over)
+b4d0ae3c	HeyGen Lipsync (lipsynchronisatie)
+40fc5774	Vidu Q1 Afbeelding
+eb42f4ea	Vidu Q2 Afbeelding
+ce564646	Vidu Audio 1.0
+3b3bdb12	 · {0} beelden/s
+9952b1c1	Frame {0} van {1}
+39f3946b	{0}% · {1} · verstreken {2}
+683a4cfc	5 seconden video
+8e09de3c	kredieten
+855d5d8a	fragmenten van 30 seconden
+f98432a8	uur audio
+bf39b0d8	afbeeldingen
+d75d3252	afbeeldingen (1K/2K/4K/8K)
+c2bca0b1	afbeeldingen (1K/2K; 4K kost het dubbele)
+b0238973	afbeeldingen (1k)
+32403c87	afbeeldingen (1k, kwaliteit low)
+10d588a5	afbeeldingen (1k, zonder invoerafbeelding)
+477fc2ec	afbeeldingen (2k)
+cc4e5b5e	afbeeldingen 1.5K
+1932898d	afbeeldingen 1024x1024, 4 stappen
+93edfb6d	afbeeldingen 1080p
+4492cfae	afbeeldingen 1K
+3b6dd26e	afbeeldingen 2.5K
+42a93520	afbeeldingen 2K
+0821e453	afbeeldingen 3.5K
+dbc1b271	afbeeldingen 4K
+8a577e17	afbeeldingen 768x768
+05399efe	afbeeldingen 8K
+8bbe4b14	afbeeldingen (boven 1536x1536 tot 2048x2048)
+58ef7b4c	opgeschaalde afbeeldingen (2K/4K/8K)
+1bae604f	afbeeldingen (tot 1536x1536)
+9fe7c3b5	afbeeldingen tot 2K, hoge kwaliteit
+709e2f18	afbeeldingen tot 2K, lage kwaliteit
+63fc5fb1	afbeeldingen tot 2K, zeer lage kwaliteit
+e322ec7c	afbeeldingen tot 2K, gemiddelde kwaliteit
+eaba4873	uitvoerafbeeldingen
+c253d904	uitvoerafbeeldingen 1.5K
+937bbde9	uitvoerafbeeldingen 1K
+d2b2753d	uitvoerafbeeldingen 2K
+5429cee6	uitvoerafbeeldingen in exacte grootte
+a04bdeff	megapixel
+2bb37d7d	megapixels
+874d4754	megapixels (1 MP = 1024x1024)
+a3f8c72a	megapixels (naar boven afgerond)
+54556afc	megapixels (uitvoer)
+8e7694dd	miljoen tokens (afbeelding, invoer uit cache)
+18f038f3	miljoen tokens (afbeelding, invoer)
+eb45f040	miljoen tokens (afbeelding, uitvoer)
+99192388	miljoen uitvoertokens voor afbeeldingen
+38fd21dc	miljoen tokens (tekst, invoer uit cache)
+def72002	miljoen tokens (tekst, invoer)
+c92ec8be	miljoen tokens (tekst, uitvoer)
+039eda4a	miljoen tokens (tekst/redenering, invoer)
+368d8de2	miljoen tokens (tekst/redenering, uitvoer)
+55269332	minuten uitvoersoundtrack
+be864ed7	minuten audio
+13f91adb	minuten uitvoeraudio
+591830cb	begonnen minuten muziek
+138f885f	seconde
+324ea98f	seconden
+a9afff45	seconden video
+9ff5c559	seconden video (1080p)
+59704411	seconden video (720p)
+f35c0442	seconden video (720p, invoer + uitvoer)
+75630d4a	seconden video (720p, quality)
+f280c9d8	seconden video (720p, referentie + nieuw fragment)
+2239ce17	seconden video (720p, zonder referentievideo)
+4954e59d	seconden video (768p)
+7eac2940	seconden video 1080P
+cc416f7a	seconden video 1080P met audio
+b484d167	seconden video 1080P zonder audio
+be39b0a9	seconden video 1080p
+a8fa2374	seconden video 1080p (met audio)
+183c3c44	videoseconden 1080p (bron op 24 fps)
+0e5823dc	seconden video 1080p (zonder audio)
+6c628724	seconden video 1440p
+9093a78e	seconden video 2160p (4K)
+0bc1b56f	seconden video 2K
+d82b33a7	seconden video 2K (1440p)
+4c68a6ec	seconden video 360p
+f61028b0	seconden video 360p (met audio)
+56eb3a7a	seconden video 360p (zonder audio)
+5a2c081a	seconden video 480P
+c518e575	seconden video 480p
+951dcb3e	seconden video 4K
+c720cf03	videoseconden 4K (bron op 24 fps)
+6ab5cd22	seconden video 4k
+a1c38360	seconden video 540p
+3e18f6fd	seconden video 540p (met audio)
+e2d2480b	seconden video 540p (zonder audio)
+aed1aa9e	seconden video 720P
+71536b6a	seconden video 720P met audio
+c3a343a6	seconden video 720P zonder audio
+d2b4c5a6	seconden video 720p
+ee4973d1	seconden video 720p (met audio)
+30004f12	seconden video 720p (zonder audio)
+50e2c096	seconden video in 720p/1080p met geluid
+41db4529	seconden video 768p
+78a48fcd	seconden video (gegenereerd, met native audio)
+17915192	seconden video (gegenereerd, zonder audio)
+9c706dca	videoseconden, korte zijde tot 1080 px
+bbd2d2c1	videoseconden, korte zijde tot 1440 px
+0144a8f6	videoseconden, korte zijde tot 2176 px
+1e97bfc9	videoseconden, korte zijde tot 720 px
+b12e97ac	seconden audio
+c6313614	seconden audio (vanaf)
+14855c3c	taak
+8bf1bd0c	taken
+b67c77b3	video's van 5 s 1080p
+f756cdf2	audio tot 10 s
+34a71aea	audio tot 5 s

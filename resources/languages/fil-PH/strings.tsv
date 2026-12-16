@@ -21,7 +21,6 @@ f8fb0838	 Hz
 15339509	 · luminance
 c1b2f978	 · hue
 82048c39	 · saturation
-8ceb5546	 · {0:0.#} frames/s
 3a6b6af4	 · {0} FPS
 74b4d17d	 · {0}×
 7e27ac9a	 — dependency
@@ -1187,7 +1186,6 @@ e56d0d19	I-record ang screen
 4ea5eb8d	Bass
 7b69978c	Grunge
 3ea09c4a	SVG vector graphic
-3f3a9f9e	Mga graphic
 67a83907	Mga SVG vector graphic
 a8d89df1	SVG vector graphics (*.svg)|*.svg
 c1ecfe00	H.264 (AVC)
@@ -2159,7 +2157,6 @@ f8515210	Nakaraang frame
 aeff7dfe	Frame ng preview
 b869a1eb	San Francisco Frame
 ad136596	Frame na walang dimensyon.
-638d754c	Frame {0:N0} ng {1:N0}
 00cd80cc	Frames per second
 d18d4ec5	Aling bahagi ng block ang nasa posisyon Y (Video tab). Sa ibaba, lumalaki paitaas ang mga bagong linya.
 31213b1e	Anong kalidad ang gagamitin sa pag-export?
@@ -3002,7 +2999,6 @@ b11740b5	video
 19608919	wheel.{0}
 ad9a1b65	x264 (software)
 a815399d	x265 (software)
-c6985a35	{0:0.#}% · {1}{2}{3} · lumipas {4}{5}
 ca2e9647	{0:0.0} px/s
 3443f971	{0:0} GB
 4b990779	{0:0} px/s
@@ -3399,7 +3395,7 @@ b99cf319	{0} (iniulat)
 d75c989a	May maling path ang {0}: gumamit ng relative path na nagsisimula sa '/', walang host, scheme o '..'.
 09d1ee0f	May maling code ng kakayahan ang {0} '{1}'.
 8994673a	May maling HTTP method ang {0} '{1}'.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: ang parameter na '{1}' ay may minimum na mas malaki sa maximum.
 676c8468	{0}: ang parameter na '{1}' ay pagpipiliang walang opsyon.
@@ -3627,7 +3623,6 @@ c713c032	1M token (larawan, output)
 9c385a2c	1M token (output)
 e4233ccb	1M token (output, larawan)
 ddd4b990	1M token (teksto, input)
-0566fddb	5 segundo ng video
 fafeeb7c	dagdag kada segundo na may HDR (1080p)
 3f9b547e	dagdag kada segundo na may HDR (4K)
 396739f3	kredito
@@ -3652,7 +3647,6 @@ b33625f4	milyong token (teksto, naka-cache na input)
 5f2dbe4a	milyong token (teksto, output)
 31ae9381	milyong token (teksto/pangangatwiran, input)
 8ea36bfb	milyong token (teksto/pangangatwiran, output)
-f9f6af73	segundo ng video
 13070fad	segundo ng video 1080p
 574415a2	segundo ng video 1080p (may audio)
 aa7c2fea	segundo ng video 1080p (walang audio)
@@ -3949,17 +3943,6 @@ df613a88	larawan (1k, walang input na larawan)
 546272e0	larawan (2k)
 abc8f6db	pinalaking larawan (2K/4K/8K)
 477bdf1d	nasimulang minuto ng musika
-4a61ac84	bawat 1,000 character
-e3c42ef1	bawat larawan
-404bd9bb	bawat larawan (1K/2K; doble ang presyo ng 4K)
-35808f0d	bawat megapixel
-27564b07	bawat megapixel ng output
-77af94d6	bawat milyong token ng output na larawan
-28f34eb2	bawat minuto ng audio
-0c50e073	bawat segundo ng 720p na video
-3b4c6ab8	bawat segundo ng 720p/1080p na video na may audio
-0c68a101	bawat segundo ng 768p na video
-1762a21a	bawat segundo ng audio
 284c246d	segundo ng video
 42d63002	segundo ng video (1080p)
 81e9dd87	segundo ng video (720p)
@@ -4234,7 +4217,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX export SceneWorks/real-esrg
 0f17cf7d	 (pinalaki {0}x{1}).mp4
 6af1555a	 (inirerekomenda)
 727376eb	 Tinatayang oras sa computer na ito para sa napiling bahagi: {0}.
-163f0a99	 {0}Para sa anime o cartoon na video, mas mainam ang APISR. Tumatakbo ang pagproseso sa computer na ito at maaaring tumagal; maaari mong kanselahin anumang oras.
 d33ff793	 · hindi naka-install
 b4e5934c	Gagamitin ng AI ang graphics card.
 b07d866d	Gagamitin ng AI ang processor (naka-off ang graphics card sa mga setting o hindi available).
@@ -5473,3 +5455,141 @@ d739f711	Huling larawan ng video (opsyonal). Hindi maaaring pagsamahin sa mga re
 b0a3bf55	Itago ang modelong ito sa mga listahan
 78772827	Itago o ipakita ang modelo sa mga listahan
 6db5237a	Nakatago
+2d6c4914	Mga subtitle {0}
+b7890d67	Graphics {0}
+9235e079	Teksto {0}
+2f5be061	MODNet (pag-cut out ng tao)
+3248fb28	ZHKKKe/MODNet (ONNX export na Xenova/modnet)
+68920ace	Inihihiwalay ang tao sa background para alisin o palitan ito at masundan ang tao. Kasama na sa app.
+5d58efdf	Pinalalaki at pinipino ang larawan (2x hanggang 16x), na may dagdag na detalye.
+55ba00a2	Gumagawa ng larawan mula sa teksto (hanggang 4k).
+d3eeae0e	Text to speech na mababa ang latency, 32 wika, hanggang 40,000 karakter bawat request.
+6af082c9	Real-time na text to speech (median latency na mga 100 ms), 90+ wika.
+59650ef1	Ekspresibong real-time na text to speech (mga 165 ms), 70+ wika.
+d52306d8	Ekspresibong text to speech, 70+ wika, hanggang 5,000 karakter bawat request.
+716db72b	Pinaka-ekspresibong text to speech ng ElevenLabs, 90+ wika, hanggang 100,000 karakter bawat request.
+45fb0006	Mabilis na text to speech (mga 135 ms), Ingles lang, hanggang 30,000 karakter bawat request.
+7b8cc823	Text to speech, 29 wika, hanggang 10,000 karakter bawat request.
+2342e264	Batch na speech to text, 90+ wika.
+3ec890ba	Batch na speech to text, pinakatumpak para sa naka-record na audio, 90+ wika, naghihiwalay ng hanggang 32 tagapagsalita.
+4df87366	Maikling video (4 hanggang 15 s) mula sa teksto o larawan, may audio. Pinakamurang bersyon ng Seedance 2.0.
+4720f4c8	Video ng avatar na binibigkas ang ibinigay na teksto (Avatar IV).
+3d695870	larawan (1K/2K; doble ang presyo ng 4K)
+1f0e2be9	milyong output image token
+ee59aa9a	segundo ng 720p/1080p video na may audio
+345a70ab	segundo ng audio
+1c0ec209	Kling Video 2.6 Pro (text to video)
+17880a8f	FLUX 3 Max (video)
+2074dfb5	HeyGen Avatar Video
+c0a80002	HeyGen Voice (narration)
+b4d0ae3c	HeyGen Lipsync (lip sync)
+40fc5774	Vidu Q1 Image
+eb42f4ea	Vidu Q2 Image
+ce564646	Vidu Audio 1.0
+3b3bdb12	 · {0} frames/s
+9952b1c1	Frame {0} ng {1}
+39f3946b	{0}% · {1} · lumipas {2}
+683a4cfc	5 segundo ng video
+8e09de3c	kredito
+855d5d8a	30-segundong track
+f98432a8	oras ng audio
+bf39b0d8	imahe
+d75d3252	larawan (1K/2K/4K/8K)
+c2bca0b1	larawan (1K/2K; doble ang presyo ng 4K)
+b0238973	larawan (1k)
+32403c87	larawan (1k, kalidad na low)
+10d588a5	larawan (1k, walang input na larawan)
+477fc2ec	larawan (2k)
+cc4e5b5e	larawan 1.5K
+1932898d	larawan 1024x1024, 4 na hakbang
+93edfb6d	1080p na larawan
+4492cfae	larawan 1K
+3b6dd26e	larawan 2.5K
+42a93520	larawan 2K
+0821e453	larawan 3.5K
+dbc1b271	larawan 4K
+8a577e17	larawan 768x768
+05399efe	larawan 8K
+8bbe4b14	larawan (higit sa 1536x1536 hanggang 2048x2048)
+58ef7b4c	pinalaking larawan (2K/4K/8K)
+1bae604f	larawan (hanggang 1536x1536)
+9fe7c3b5	larawan hanggang 2K, mataas na kalidad
+709e2f18	larawan hanggang 2K, mababang kalidad
+63fc5fb1	larawan hanggang 2K, napakababang kalidad
+e322ec7c	larawan hanggang 2K, katamtamang kalidad
+eaba4873	output na larawan
+c253d904	output na larawan 1.5K
+937bbde9	output na larawan 1K
+d2b2753d	output na larawan 2K
+5429cee6	output na larawan sa eksaktong laki
+a04bdeff	megapixel
+2bb37d7d	megapixel
+874d4754	megapixel (1 MP = 1024x1024)
+a3f8c72a	megapixel (ni-round pataas)
+54556afc	megapixel (output)
+8e7694dd	milyong token (larawan, naka-cache na input)
+18f038f3	milyong token (larawan, input)
+eb45f040	milyong token (larawan, output)
+99192388	milyong output image token
+38fd21dc	milyong token (teksto, naka-cache na input)
+def72002	milyong token (teksto, input)
+c92ec8be	milyong token (teksto, output)
+039eda4a	milyong token (teksto/pangangatwiran, input)
+368d8de2	milyong token (teksto/pangangatwiran, output)
+55269332	minuto ng output na soundtrack
+be864ed7	minuto ng audio
+13f91adb	minuto ng output na audio
+591830cb	nasimulang minuto ng musika
+138f885f	segundo
+324ea98f	segundo
+a9afff45	segundo ng video
+9ff5c559	segundo ng video (1080p)
+59704411	segundo ng video (720p)
+f35c0442	segundo ng video (720p, input + output)
+75630d4a	segundo ng video (720p, quality)
+f280c9d8	segundo ng video (720p, reference + bagong bahagi)
+2239ce17	segundo ng video (720p, walang reference na video)
+4954e59d	segundo ng video (768p)
+7eac2940	segundo ng video sa 1080P
+cc416f7a	segundo ng video sa 1080P na may audio
+b484d167	segundo ng video sa 1080P na walang audio
+be39b0a9	segundo ng video 1080p
+a8fa2374	segundo ng video 1080p (may audio)
+183c3c44	segundo ng video 1080p (source na 24 fps)
+0e5823dc	segundo ng video 1080p (walang audio)
+6c628724	segundo ng video 1440p
+9093a78e	segundo ng video 2160p (4K)
+0bc1b56f	segundo ng video 2K
+d82b33a7	segundo ng video 2K (1440p)
+4c68a6ec	segundo ng video 360p
+f61028b0	segundo ng video 360p (may audio)
+56eb3a7a	segundo ng video 360p (walang audio)
+5a2c081a	segundo ng video sa 480P
+c518e575	segundo ng video 480p
+951dcb3e	segundo ng video 4K
+c720cf03	segundo ng video 4K (source na 24 fps)
+6ab5cd22	segundo ng video 4k
+a1c38360	segundo ng video sa 540p
+3e18f6fd	segundo ng video 540p (may audio)
+e2d2480b	segundo ng video 540p (walang audio)
+aed1aa9e	segundo ng video sa 720P
+71536b6a	segundo ng video sa 720P na may audio
+c3a343a6	segundo ng video sa 720P na walang audio
+d2b4c5a6	segundo ng video 720p
+ee4973d1	segundo ng video 720p (may audio)
+30004f12	segundo ng video 720p (walang audio)
+50e2c096	segundo ng 720p/1080p video na may audio
+41db4529	segundo ng video 768p
+78a48fcd	segundo ng video (nabuo, may native na audio)
+17915192	segundo ng video (nabuo, walang audio)
+9c706dca	segundo ng video, maikling gilid hanggang 1080 px
+bbd2d2c1	segundo ng video, maikling gilid hanggang 1440 px
+0144a8f6	segundo ng video, maikling gilid hanggang 2176 px
+1e97bfc9	segundo ng video, maikling gilid hanggang 720 px
+b12e97ac	segundo ng audio
+c6313614	segundo ng audio (simula sa)
+14855c3c	gawain
+8bf1bd0c	gawain
+b67c77b3	5 s na video sa 1080p
+f756cdf2	audio na hanggang 10 s
+34a71aea	audio na hanggang 5 s

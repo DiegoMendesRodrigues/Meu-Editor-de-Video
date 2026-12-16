@@ -97,10 +97,11 @@ public static class TextPresets
     /// <summary>Nome padrão de uma nova trilha do tipo (ex.: "Texto 2", "Legendas 1").</summary>
     public static string NewTrackName(Sequence seq, TrackKind kind)
     {
-        var prefix = kind switch { TrackKind.Subtitle => "Legendas", TrackKind.Image => "Gráficos", _ => "Texto" };
+        // Cada nome por extenso: assim a interface reconhece e traduz "Legendas {0}" (o projeto guarda o nome em português).
+        string Name(int i) => kind switch { TrackKind.Subtitle => $"Legendas {i}", TrackKind.Image => $"Gráficos {i}", _ => $"Texto {i}" };
         var n = seq.Tracks.Count(t => t.Kind == kind) + 1;
-        while (seq.Tracks.Exists(t => t.Name == $"{prefix} {n}")) n++;
-        return $"{prefix} {n}";
+        while (seq.Tracks.Exists(t => t.Name == Name(n))) n++;
+        return Name(n);
     }
 }
 

@@ -527,7 +527,6 @@
 3ee84c6e	Effektspur
 3f2796ef	App-Infrastruktur
 3f37c218	Importfortschritt
-3f3a9f9e	Grafiken
 3f8b3ca7	{0}-Keyframe an dieser Stelle hinzufügen
 3fba8694	Keyframe-Interpolation
 3fee37c3	Horizontales Full-HD-Video für YouTube. Behält die Bildrate des Projekts bei.
@@ -794,7 +793,6 @@
 63257e4f	SHA-256-Hash wird berechnet…
 633366cb	Der Clip ist kein Text.
 635c4024	GPU verwenden
-638d754c	Bild {0:N0} von {1:N0}
 63b910bf	Das Projekt enthält inkonsistente Daten:\n• {0}
 63dc024a	Paket entfernen
 63e2bbaf	Fortfahren
@@ -1115,7 +1113,6 @@
 8bd535e8	Auf {0}:{1} neu ausrichten
 8bf6d35e	LUT wechseln
 8cdd8b73	Ein unerwarteter Fehler ist aufgetreten. Technische Details wurden im Protokoll erfasst.
-8ceb5546	 · {0:0.#} Bilder/s
 8cf2f985	Mitten
 8cf68614	Alle Untertitel verschieben
 8d25baae	Abgeschlossene entfernen
@@ -1567,7 +1564,6 @@ c628bd83	UpdateTrackCommand kann nur Spureigenschaften ändern.
 c62f017a	Sprache wird transkribiert…
 c62ff1b1	Lokale Ausführung der KI-Modelle (CPU/GPU)
 c651f92c	Clip teilen
-c6985a35	{0:0.#} % · {1}{2}{3} · vergangen {4}{5}
 c6b8e501	Unbekannter Prozessor
 c6d3c6e0	Linie
 c6d42e7a	Konnte nicht abgeschlossen werden
@@ -3095,7 +3091,7 @@ b99cf319	{0} (gemeldet)
 d75c989a	{0} hat einen ungültigen Pfad: Verwenden Sie einen relativen Pfad, der mit '/' beginnt, ohne Host, Schema oder '..'.
 09d1ee0f	{0} hat den ungültigen Fähigkeitscode '{1}'.
 8994673a	{0} hat die ungültige HTTP-Methode '{1}'.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: Der Parameter '{1}' hat ein Minimum, das größer als das Maximum ist.
 676c8468	{0}: Der Parameter '{1}' ist eine Auswahl ohne Optionen.
@@ -3321,7 +3317,6 @@ c713c032	1 Mio. Token (Bild, Ausgabe)
 9c385a2c	1 Mio. Token (Ausgabe)
 e4233ccb	1 Mio. Token (Ausgabe, Bild)
 ddd4b990	1 Mio. Token (Text, Eingabe)
-0566fddb	5 Sekunden Video
 fafeeb7c	Aufpreis pro Sekunde mit HDR (1080p)
 3f9b547e	Aufpreis pro Sekunde mit HDR (4K)
 396739f3	Credit
@@ -3346,7 +3341,6 @@ b33625f4	Million Token (Text, Eingabe aus dem Cache)
 5f2dbe4a	Million Token (Text, Ausgabe)
 31ae9381	Million Token (Text/Reasoning, Eingabe)
 8ea36bfb	Million Token (Text/Reasoning, Ausgabe)
-f9f6af73	Sekunde Video
 13070fad	Sekunde Video 1080p
 574415a2	Sekunde Video 1080p (mit Audio)
 aa7c2fea	Sekunde Video 1080p (ohne Audio)
@@ -3643,17 +3637,6 @@ df613a88	Bild (1k, ohne Eingabebild)
 546272e0	Bild (2k)
 abc8f6db	vergrößertes Bild (2K/4K/8K)
 477bdf1d	angefangene Minute Musik
-4a61ac84	pro 1.000 Zeichen
-e3c42ef1	pro Bild
-404bd9bb	pro Bild (1K/2K; 4K kostet das Doppelte)
-35808f0d	pro Megapixel
-27564b07	pro Megapixel der Ausgabe
-77af94d6	pro Million Ausgabe-Bild-Tokens
-28f34eb2	pro Minute Audio
-0c50e073	pro Sekunde 720p-Video
-3b4c6ab8	pro Sekunde 720p/1080p-Video mit Audio
-0c68a101	pro Sekunde 768p-Video
-1762a21a	pro Sekunde Audio
 284c246d	Sekunde Video
 42d63002	Sekunde Video (1080p)
 81e9dd87	Sekunde Video (720p)
@@ -3927,7 +3910,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX-Export SceneWorks/real-esrg
 0f17cf7d	 (hochskaliert {0}x{1}).mp4
 6af1555a	 (empfohlen)
 727376eb	 Geschätzte Zeit auf diesem Computer für den gewählten Abschnitt: {0}.
-163f0a99	 {0}Für Anime- oder Zeichentrickvideos bevorzugen Sie APISR. Die Verarbeitung läuft auf diesem Computer und kann dauern; Sie können jederzeit abbrechen.
 d33ff793	 · nicht installiert
 b4e5934c	Die KI verwendet die Grafikkarte.
 b07d866d	Die KI verwendet den Prozessor (die Grafikkarte ist in den Einstellungen ausgeschaltet oder nicht verfügbar).
@@ -5166,3 +5148,141 @@ d739f711	Letztes Bild des Videos (optional). Kann nicht mit Referenzbildern komb
 b0a3bf55	Dieses Modell in den Listen ausblenden
 78772827	Modell in den Listen aus- oder einblenden
 6db5237a	Ausgeblendet
+2d6c4914	Untertitel {0}
+b7890d67	Grafiken {0}
+9235e079	Text {0}
+2f5be061	MODNet (Personenfreistellung)
+3248fb28	ZHKKKe/MODNet (ONNX-Export Xenova/modnet)
+68920ace	Trennt Personen vom Hintergrund, um ihn zu entfernen oder zu ersetzen und die Person zu verfolgen. In der Anwendung enthalten.
+5d58efdf	Vergrößert und verfeinert ein Bild (2x bis 16x) und fügt Details hinzu.
+55ba00a2	Erzeugt Bilder aus Text (bis 4k).
+d3eeae0e	Sprachsynthese mit geringer Latenz, 32 Sprachen, bis zu 40.000 Zeichen pro Anfrage.
+6af082c9	Sprachsynthese in Echtzeit (mittlere Latenz etwa 100 ms), über 90 Sprachen.
+59650ef1	Ausdrucksstarke Sprachsynthese in Echtzeit (etwa 165 ms), über 70 Sprachen.
+d52306d8	Ausdrucksstarke Sprachsynthese, über 70 Sprachen, bis zu 5.000 Zeichen pro Anfrage.
+716db72b	Die ausdrucksstärkste Sprachsynthese von ElevenLabs, über 90 Sprachen, bis zu 100.000 Zeichen pro Anfrage.
+45fb0006	Schnelle Sprachsynthese (etwa 135 ms), nur Englisch, bis zu 30.000 Zeichen pro Anfrage.
+7b8cc823	Sprachsynthese, 29 Sprachen, bis zu 10.000 Zeichen pro Anfrage.
+2342e264	Spracherkennung im Stapelbetrieb, über 90 Sprachen.
+3ec890ba	Spracherkennung im Stapelbetrieb, am genauesten für aufgezeichnetes Audio, über 90 Sprachen, trennt bis zu 32 Sprecher.
+4df87366	Kurzes Video (4 bis 15 s) aus Text oder Bild, mit Ton. Die günstigste Version von Seedance 2.0.
+4720f4c8	Video eines Avatars, der den angegebenen Text spricht (Avatar IV).
+3d695870	Bild (1K/2K; 4K kostet das Doppelte)
+1f0e2be9	Million Bild-Ausgabetoken
+ee59aa9a	Sekunde Video 720p/1080p mit Ton
+345a70ab	Sekunde Audio
+1c0ec209	Kling Video 2.6 Pro (Text zu Video)
+17880a8f	FLUX 3 Max (Video)
+2074dfb5	HeyGen Avatar-Video
+c0a80002	HeyGen Voice (Sprechertext)
+b4d0ae3c	HeyGen Lipsync (Lippensynchronisation)
+40fc5774	Vidu Q1 Bild
+eb42f4ea	Vidu Q2 Bild
+ce564646	Vidu Audio 1.0
+3b3bdb12	 · {0} Bilder/s
+9952b1c1	Bild {0} von {1}
+39f3946b	{0} % · {1} · vergangen {2}
+683a4cfc	5 Sekunden Video
+8e09de3c	Credits
+855d5d8a	30-Sekunden-Titel
+f98432a8	Stunden Audio
+bf39b0d8	Bilder
+d75d3252	Bilder (1K/2K/4K/8K)
+c2bca0b1	Bilder (1K/2K; 4K kostet das Doppelte)
+b0238973	Bilder (1k)
+32403c87	Bilder (1k, Qualität low)
+10d588a5	Bilder (1k, ohne Eingabebild)
+477fc2ec	Bilder (2k)
+cc4e5b5e	Bilder 1.5K
+1932898d	Bilder 1024x1024, 4 Schritte
+93edfb6d	1080p-Bilder
+4492cfae	Bilder 1K
+3b6dd26e	Bilder 2.5K
+42a93520	Bilder 2K
+0821e453	Bilder 3.5K
+dbc1b271	Bilder 4K
+8a577e17	Bilder 768x768
+05399efe	Bilder 8K
+8bbe4b14	Bilder (über 1536x1536 bis 2048x2048)
+58ef7b4c	vergrößerte Bilder (2K/4K/8K)
+1bae604f	Bilder (bis 1536x1536)
+9fe7c3b5	Bilder bis 2K, hohe Qualität
+709e2f18	Bilder bis 2K, niedrige Qualität
+63fc5fb1	Bilder bis 2K, sehr niedrige Qualität
+e322ec7c	Bilder bis 2K, mittlere Qualität
+eaba4873	Ausgabebilder
+c253d904	Ausgabebilder 1.5K
+937bbde9	Ausgabebilder 1K
+d2b2753d	Ausgabebilder 2K
+5429cee6	Ausgabebilder in genauer Größe
+a04bdeff	Megapixel
+2bb37d7d	Megapixel
+874d4754	Megapixel (1 MP = 1024x1024)
+a3f8c72a	Megapixel (aufgerundet)
+54556afc	Megapixel (Ausgabe)
+8e7694dd	Millionen Token (Bild, Eingabe aus dem Cache)
+18f038f3	Millionen Token (Bild, Eingabe)
+eb45f040	Millionen Token (Bild, Ausgabe)
+99192388	Millionen Bild-Ausgabetoken
+38fd21dc	Millionen Token (Text, Eingabe aus dem Cache)
+def72002	Millionen Token (Text, Eingabe)
+c92ec8be	Millionen Token (Text, Ausgabe)
+039eda4a	Millionen Token (Text/Reasoning, Eingabe)
+368d8de2	Millionen Token (Text/Reasoning, Ausgabe)
+55269332	Minuten Ausgabespur
+be864ed7	Minuten Audio
+13f91adb	Minuten Ausgabeaudio
+591830cb	angefangene Minuten Musik
+138f885f	Sekunde
+324ea98f	Sekunden
+a9afff45	Sekunden Video
+9ff5c559	Sekunden Video (1080p)
+59704411	Sekunden Video (720p)
+f35c0442	Sekunden Video (720p, Eingabe + Ausgabe)
+75630d4a	Sekunden Video (720p, quality)
+f280c9d8	Sekunden Video (720p, Referenz + neuer Abschnitt)
+2239ce17	Sekunden Video (720p, ohne Referenzvideo)
+4954e59d	Sekunden Video (768p)
+7eac2940	Sekunden Video in 1080P
+cc416f7a	Sekunden Video in 1080P mit Audio
+b484d167	Sekunden Video in 1080P ohne Audio
+be39b0a9	Sekunden Video 1080p
+a8fa2374	Sekunden Video 1080p (mit Audio)
+183c3c44	Videosekunden 1080p (Quelle mit 24 fps)
+0e5823dc	Sekunden Video 1080p (ohne Audio)
+6c628724	Sekunden Video 1440p
+9093a78e	Sekunden Video 2160p (4K)
+0bc1b56f	Sekunden Video 2K
+d82b33a7	Sekunden Video 2K (1440p)
+4c68a6ec	Sekunden Video 360p
+f61028b0	Sekunden Video 360p (mit Audio)
+56eb3a7a	Sekunden Video 360p (ohne Audio)
+5a2c081a	Sekunden Video in 480P
+c518e575	Sekunden Video 480p
+951dcb3e	Sekunden Video 4K
+c720cf03	Videosekunden 4K (Quelle mit 24 fps)
+6ab5cd22	Sekunden Video 4k
+a1c38360	Sekunden Video in 540p
+3e18f6fd	Sekunden Video 540p (mit Audio)
+e2d2480b	Sekunden Video 540p (ohne Audio)
+aed1aa9e	Sekunden Video in 720P
+71536b6a	Sekunden Video in 720P mit Audio
+c3a343a6	Sekunden Video in 720P ohne Audio
+d2b4c5a6	Sekunden Video 720p
+ee4973d1	Sekunden Video 720p (mit Audio)
+30004f12	Sekunden Video 720p (ohne Audio)
+50e2c096	Sekunden Video 720p/1080p mit Ton
+41db4529	Sekunden Video 768p
+78a48fcd	Sekunden Video (erzeugt, mit nativem Audio)
+17915192	Sekunden Video (erzeugt, ohne Audio)
+9c706dca	Videosekunden, kurze Seite bis 1080 px
+bbd2d2c1	Videosekunden, kurze Seite bis 1440 px
+0144a8f6	Videosekunden, kurze Seite bis 2176 px
+1e97bfc9	Videosekunden, kurze Seite bis 720 px
+b12e97ac	Sekunden Audio
+c6313614	Sekunden Audio (ab)
+14855c3c	Aufgabe
+8bf1bd0c	Aufgaben
+b67c77b3	5-s-Videos in 1080p
+f756cdf2	Audios bis 10 s
+34a71aea	Audios bis 5 s

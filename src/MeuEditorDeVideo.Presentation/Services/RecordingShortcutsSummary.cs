@@ -1,4 +1,6 @@
 // Desenvolvido por Diego Mendes Rodrigues - https://www.linkedin.com/in/diegomendesrodrigues/
+using MeuEditorDeVideo.Presentation.Localization;
+
 namespace MeuEditorDeVideo.Presentation.Services;
 
 /// <summary>Uma linha do resumo das teclas da gravação de tela.</summary>
@@ -9,7 +11,7 @@ namespace MeuEditorDeVideo.Presentation.Services;
 public sealed record RecordingShortcutLine(string ActionId, string Name, string Keys, string Note)
 {
     /// <summary>Frase única, no formato lido por leitores de tela: "Parar a gravação: F10. Pressione…".</summary>
-    public string Sentence => string.IsNullOrEmpty(Note) ? $"{Name}: {Keys}." : $"{Name}: {Keys}. {Note}";
+    public string Sentence => string.IsNullOrEmpty(Note) ? $"{Translator.T(Name)}: {Translator.T(Keys)}." : $"{Translator.T(Name)}: {Translator.T(Keys)}. {Translator.T(Note)}";
 }
 
 /// <summary>

@@ -21,7 +21,6 @@ f8fb0838	 Hz
 15339509	 · parlaklık
 c1b2f978	 · ton
 82048c39	 · doygunluk
-8ceb5546	 · {0:0.#} kare/sn
 3a6b6af4	 · {0} FPS
 74b4d17d	 · {0}×
 7e27ac9a	 — bağımlılık
@@ -1187,7 +1186,6 @@ e56d0d19	Ekranı kaydet
 4ea5eb8d	Bas
 7b69978c	Grunge
 3ea09c4a	SVG vektör grafiği
-3f3a9f9e	Grafikler
 67a83907	SVG vektör grafikleri
 a8d89df1	SVG vektör grafikleri (*.svg)|*.svg
 c1ecfe00	H.264 (AVC)
@@ -2159,7 +2157,6 @@ f8515210	Önceki kare
 aeff7dfe	Önizleme karesi
 b869a1eb	San Francisco Karesi
 ad136596	Boyutları olmayan kare.
-638d754c	Kare {0:N0} / {1:N0}
 00cd80cc	Saniyedeki kare sayısı
 d18d4ec5	Bloğun hangi kısmı Y konumunda durur (Video sekmesi). Altta yeni satırlar yukarı doğru büyür.
 31213b1e	Dışa aktarmak için hangi kalite kullanılmalı?
@@ -3002,7 +2999,6 @@ b11740b5	video
 19608919	wheel.{0}
 ad9a1b65	x264 (yazılım)
 a815399d	x265 (yazılım)
-c6985a35	{0:0.#}% · {1}{2}{3} · geçen {4}{5}
 ca2e9647	{0:0.0} px/s
 3443f971	{0:0} GB
 4b990779	{0:0} px/s
@@ -3399,7 +3395,7 @@ b99cf319	{0} (bildirilen)
 d75c989a	{0} geçersiz yol içeriyor: '/' ile başlayan, sunucu, şema veya '..' içermeyen göreli bir yol kullanın.
 09d1ee0f	{0} geçersiz yetenek kodu '{1}' içeriyor.
 8994673a	{0} geçersiz HTTP yöntemi '{1}' içeriyor.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: '{1}' parametresinin alt sınırı üst sınırdan büyük.
 676c8468	{0}: '{1}' parametresi seçenek olmayan bir seçim.
@@ -3627,7 +3623,6 @@ c713c032	1 Mn token (görsel, çıktı)
 9c385a2c	1 Mn token (çıktı)
 e4233ccb	1 Mn token (çıktı, görsel)
 ddd4b990	1 Mn token (metin, girdi)
-0566fddb	5 saniye video
 fafeeb7c	HDR ile saniye başına ek (1080p)
 3f9b547e	HDR ile saniye başına ek (4K)
 396739f3	kredi
@@ -3652,7 +3647,6 @@ b33625f4	milyon token (metin, önbellekli girdi)
 5f2dbe4a	milyon token (metin, çıktı)
 31ae9381	milyon token (metin/muhakeme, girdi)
 8ea36bfb	milyon token (metin/muhakeme, çıktı)
-f9f6af73	saniye video
 13070fad	saniye video 1080p
 574415a2	saniye video 1080p (sesli)
 aa7c2fea	saniye video 1080p (sessiz)
@@ -3949,17 +3943,6 @@ df613a88	görüntü (1k, giriş görüntüsüz)
 546272e0	görüntü (2k)
 abc8f6db	büyütülmüş görüntü (2K/4K/8K)
 477bdf1d	başlanan müzik dakikası
-4a61ac84	1.000 karakter başına
-e3c42ef1	görüntü başına
-404bd9bb	görüntü başına (1K/2K; 4K iki katı)
-35808f0d	megapiksel başına
-27564b07	çıkış megapikseli başına
-77af94d6	milyon çıkış görüntü token'ı başına
-28f34eb2	ses dakikası başına
-0c50e073	720p video saniyesi başına
-3b4c6ab8	sesli 720p/1080p video saniyesi başına
-0c68a101	768p video saniyesi başına
-1762a21a	ses saniyesi başına
 284c246d	video saniyesi
 42d63002	video saniyesi (1080p)
 81e9dd87	video saniyesi (720p)
@@ -4234,7 +4217,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX dışa aktarımı SceneWork
 0f17cf7d	 (büyütülmüş {0}x{1}).mp4
 6af1555a	 (önerilen)
 727376eb	 Bu bilgisayarda seçili bölüm için tahmini süre: {0}.
-163f0a99	 {0}Anime veya çizgi film videoları için APISR'yi tercih edin. İşlem bu bilgisayarda yapılır ve uzun sürebilir; istediğiniz zaman iptal edebilirsiniz.
 d33ff793	 · yüklü değil
 b4e5934c	Yapay zeka ekran kartını kullanacak.
 b07d866d	Yapay zeka işlemciyi kullanacak (ekran kartı ayarlarda kapalı veya kullanılamıyor).
@@ -5473,3 +5455,141 @@ d739f711	Videonun son görüntüsü (isteğe bağlı). Referans görüntülerle 
 b0a3bf55	Bu modeli listelerden gizle
 78772827	Modeli listelerde gizle veya göster
 6db5237a	Gizli
+2d6c4914	Altyazılar {0}
+b7890d67	Grafikler {0}
+9235e079	Metin {0}
+2f5be061	MODNet (kişi ayırma)
+3248fb28	ZHKKKe/MODNet (ONNX dışa aktarımı Xenova/modnet)
+68920ace	Arka planı kaldırmak veya değiştirmek ve kişiyi takip etmek için kişileri arka plandan ayırır. Uygulamaya dahildir.
+5d58efdf	Bir görüntüyü ayrıntı ekleyerek büyütür ve iyileştirir (2x ile 16x arası).
+55ba00a2	Metinden görüntü üretir (4k’ya kadar).
+d3eeae0e	Düşük gecikmeli metinden konuşmaya, 32 dil, istek başına en çok 40.000 karakter.
+6af082c9	Gerçek zamanlı metinden konuşmaya (ortanca gecikme yaklaşık 100 ms), 90+ dil.
+59650ef1	Gerçek zamanlı, etkileyici metinden konuşmaya (yaklaşık 165 ms), 70+ dil.
+d52306d8	Etkileyici metinden konuşmaya, 70+ dil, istek başına en çok 5.000 karakter.
+716db72b	ElevenLabs’in en etkileyici metinden konuşmaya modeli, 90+ dil, istek başına en çok 100.000 karakter.
+45fb0006	Hızlı metinden konuşmaya (yaklaşık 135 ms), yalnızca İngilizce, istek başına en çok 30.000 karakter.
+7b8cc823	Metinden konuşmaya, 29 dil, istek başına en çok 10.000 karakter.
+2342e264	Toplu konuşmadan metne, 90+ dil.
+3ec890ba	Toplu konuşmadan metne, kayıtlı seste en doğru sonuç, 90+ dil, en çok 32 konuşmacıyı ayırır.
+4df87366	Metinden veya görüntüden sesli kısa video (4 ile 15 sn). Seedance 2.0’ın en ucuz sürümü.
+4720f4c8	Verilen metni söyleyen bir avatarın videosu (Avatar IV).
+3d695870	görüntü (1K/2K; 4K iki katı fiyata)
+1f0e2be9	milyon çıktı görüntü jetonu
+ee59aa9a	saniye 720p/1080p sesli video
+345a70ab	saniye ses
+1c0ec209	Kling Video 2.6 Pro (metinden videoya)
+17880a8f	FLUX 3 Max (video)
+2074dfb5	HeyGen Avatarlı Video
+c0a80002	HeyGen Voice (seslendirme)
+b4d0ae3c	HeyGen Lipsync (dudak senkronizasyonu)
+40fc5774	Vidu Q1 Görüntü
+eb42f4ea	Vidu Q2 Görüntü
+ce564646	Vidu Ses 1.0
+3b3bdb12	 · {0} kare/sn
+9952b1c1	Kare {0} / {1}
+39f3946b	{0}% · {1} · geçen {2}
+683a4cfc	5 saniye video
+8e09de3c	kredi
+855d5d8a	30 saniyelik parça
+f98432a8	saat ses
+bf39b0d8	görsel
+d75d3252	görüntü (1K/2K/4K/8K)
+c2bca0b1	görüntü (1K/2K; 4K iki katı fiyata)
+b0238973	görüntü (1k)
+32403c87	görüntü (1k, düşük kalite)
+10d588a5	görüntü (1k, giriş görüntüsüz)
+477fc2ec	görüntü (2k)
+cc4e5b5e	görsel 1.5K
+1932898d	görsel 1024x1024, 4 adım
+93edfb6d	1080p görüntü
+4492cfae	görsel 1K
+3b6dd26e	görüntü 2.5K
+42a93520	görsel 2K
+0821e453	görüntü 3.5K
+dbc1b271	görsel 4K
+8a577e17	görsel 768x768
+05399efe	görsel 8K
+8bbe4b14	görsel (üzeri 1536x1536 en çok 2048x2048)
+58ef7b4c	büyütülmüş görüntü (2K/4K/8K)
+1bae604f	görsel (en çok 1536x1536)
+9fe7c3b5	2K'ya kadar görüntü, yüksek kalite
+709e2f18	2K'ya kadar görüntü, düşük kalite
+63fc5fb1	2K'ya kadar görüntü, çok düşük kalite
+e322ec7c	2K'ya kadar görüntü, orta kalite
+eaba4873	çıktı görüntüsü
+c253d904	1.5K çıktı görüntüsü
+937bbde9	1K çıktı görüntüsü
+d2b2753d	2K çıktı görüntüsü
+5429cee6	tam boyutlu çıktı görüntüsü
+a04bdeff	megapiksel
+2bb37d7d	megapiksel
+874d4754	megapiksel (1 MP = 1024x1024)
+a3f8c72a	megapiksel (yukarı yuvarlanmış)
+54556afc	megapiksel (çıktı)
+8e7694dd	milyon token (görsel, önbellekli girdi)
+18f038f3	milyon token (görsel, girdi)
+eb45f040	milyon token (görsel, çıktı)
+99192388	milyon çıktı görüntü jetonu
+38fd21dc	milyon token (metin, önbellekli girdi)
+def72002	milyon token (metin, girdi)
+c92ec8be	milyon token (metin, çıktı)
+039eda4a	milyon token (metin/muhakeme, girdi)
+368d8de2	milyon token (metin/muhakeme, çıktı)
+55269332	dakika çıktı müziği
+be864ed7	ses dakikası
+13f91adb	dakika çıktı sesi
+591830cb	başlanan müzik dakikası
+138f885f	saniye
+324ea98f	saniye
+a9afff45	video saniyesi
+9ff5c559	video saniyesi (1080p)
+59704411	video saniyesi (720p)
+f35c0442	video saniyesi (720p, giriş + çıkış)
+75630d4a	video saniyesi (720p, quality)
+f280c9d8	video saniyesi (720p, referans + yeni bölüm)
+2239ce17	video saniyesi (720p, referans videosuz)
+4954e59d	video saniyesi (768p)
+7eac2940	1080P video saniyesi
+cc416f7a	Sesli 1080P video saniyesi
+b484d167	Sessiz 1080P video saniyesi
+be39b0a9	saniye video 1080p
+a8fa2374	saniye video 1080p (sesli)
+183c3c44	video saniyesi 1080p (24 fps kaynak)
+0e5823dc	saniye video 1080p (sessiz)
+6c628724	saniye video 1440p
+9093a78e	saniye video 2160p (4K)
+0bc1b56f	saniye video 2K
+d82b33a7	saniye video 2K (1440p)
+4c68a6ec	saniye video 360p
+f61028b0	saniye video 360p (sesli)
+56eb3a7a	saniye video 360p (sessiz)
+5a2c081a	480P video saniyesi
+c518e575	saniye video 480p
+951dcb3e	saniye video 4K
+c720cf03	video saniyesi 4K (24 fps kaynak)
+6ab5cd22	saniye video 4k
+a1c38360	540p video saniyesi
+3e18f6fd	saniye video 540p (sesli)
+e2d2480b	saniye video 540p (sessiz)
+aed1aa9e	720P video saniyesi
+71536b6a	Sesli 720P video saniyesi
+c3a343a6	Sessiz 720P video saniyesi
+d2b4c5a6	saniye video 720p
+ee4973d1	saniye video 720p (sesli)
+30004f12	saniye video 720p (sessiz)
+50e2c096	saniye 720p/1080p sesli video
+41db4529	saniye video 768p
+78a48fcd	saniye video (üretilmiş, yerel sesli)
+17915192	saniye video (üretilmiş, sessiz)
+9c706dca	video saniyesi, kısa kenar 1080 px'e kadar
+bbd2d2c1	video saniyesi, kısa kenar 1440 px'e kadar
+0144a8f6	video saniyesi, kısa kenar 2176 px'e kadar
+1e97bfc9	video saniyesi, kısa kenar 720 px'e kadar
+b12e97ac	saniye ses
+c6313614	ses saniyesi (başlangıç fiyatı)
+14855c3c	görev
+8bf1bd0c	görev
+b67c77b3	5 sn 1080p video
+f756cdf2	en fazla 10 sn ses
+34a71aea	en fazla 5 sn ses

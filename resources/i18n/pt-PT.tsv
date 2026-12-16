@@ -251,7 +251,6 @@
 623f2504	Selecione um clipe de áudio (ou um vídeo com áudio ligado) na linha temporal.
 62609ef1	Seguimento a seguir
 63257e4f	A calcular o hash SHA-256…
-638d754c	Fotograma {0:N0} de {1:N0}
 64238dd1	Rodar no monitor
 64678705	Animações predefinidas
 64cff131	Ação
@@ -365,7 +364,6 @@
 8b5f9c27	Encontra o rosto em cada fotograma (modelo local de pontos do rosto) e desfoca-o, pixeliza-o ou cobre-o com tarja.
 8ba4bfdb	Endereço de transferência não permitido: {0}
 8bcf12dd	Localize os ficheiros para que apareçam corretamente. Pode continuar sem eles; os trechos ficarão marcados como em falta.
-8ceb5546	 · {0:0.#} fotogramas/s
 8db954de	Restaurar todos os modelos predefinidos
 8e0afda7	Duração do fotograma congelado (segundos)
 8e55a42b	Para cortar as margens do vídeo, use Recorte no separador Vídeo. Para outro formato, escolha 9:16, 1:1 ou 4:5.
@@ -1498,7 +1496,6 @@ b99cf319	{0} (reportado)
 d75c989a	{0} tem caminho inválido: use um caminho relativo iniciado por '/', sem anfitrião, esquema nem '..'.
 09d1ee0f	{0} tem código de capacidade inválido '{1}'.
 8994673a	{0} tem método HTTP inválido '{1}'.
-35b81d78	{0} {1} × {2}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: o parâmetro '{1}' tem mínimo superior ao máximo.
 676c8468	{0}: o parâmetro '{1}' é uma escolha sem opções.
@@ -1725,7 +1722,6 @@ c713c032	1M de tokens (imagem, saída)
 9c385a2c	1M de tokens (saída)
 e4233ccb	1M de tokens (saída, imagem)
 ddd4b990	1M de tokens (texto, entrada)
-0566fddb	5 segundos de vídeo
 fafeeb7c	adicional por segundo com HDR (1080p)
 3f9b547e	adicional por segundo com HDR (4K)
 396739f3	crédito
@@ -1751,7 +1747,6 @@ b33625f4	milhão de tokens (texto, entrada em cache)
 5f2dbe4a	milhão de tokens (texto, saída)
 31ae9381	milhão de tokens (texto/raciocínio, entrada)
 8ea36bfb	milhão de tokens (texto/raciocínio, saída)
-f9f6af73	segundo de vídeo
 13070fad	segundo de vídeo 1080p
 574415a2	segundo de vídeo 1080p (com áudio)
 aa7c2fea	segundo de vídeo 1080p (sem áudio)
@@ -2048,17 +2043,6 @@ df613a88	imagem (1k, sem imagem de entrada)
 546272e0	imagem (2k)
 abc8f6db	imagem ampliada (2K/4K/8K)
 477bdf1d	minuto iniciado de música
-4a61ac84	por 1.000 caracteres
-e3c42ef1	por imagem
-404bd9bb	por imagem (1K/2K; 4K custa o dobro)
-35808f0d	por megapíxel
-27564b07	por megapíxel de saída
-77af94d6	por milhão de tokens de imagem de saída
-28f34eb2	por minuto de áudio
-0c50e073	por segundo de vídeo 720p
-3b4c6ab8	por segundo de vídeo 720p/1080p com áudio
-0c68a101	por segundo de vídeo 768p
-1762a21a	por segundo de áudio
 284c246d	segundo de vídeo
 42d63002	segundo de vídeo (1080p)
 81e9dd87	segundo de vídeo (720p)
@@ -2332,7 +2316,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (exportação ONNX SceneWorks/rea
 0f17cf7d	 (ampliado {0}x{1}).mp4
 6af1555a	 (recomendado)
 727376eb	 Tempo estimado neste computador para o trecho selecionado: {0}.
-163f0a99	 {0}Em vídeo de anime ou desenhos animados, prefira o APISR. O processamento é feito neste computador e pode demorar; pode cancelar a qualquer momento.
 d33ff793	 · não instalado
 b4e5934c	A IA vai usar a placa gráfica.
 b07d866d	A IA vai usar o processador (a placa gráfica está desligada nas definições ou indisponível).
@@ -3571,3 +3554,36 @@ d739f711	Última imagem do vídeo (opcional). Não pode ser combinada com imagen
 b0a3bf55	Ocultar este modelo das listas
 78772827	Ocultar ou mostrar o modelo nas listas
 6db5237a	Ocultos
+68920ace	Separa pessoas do fundo para remover ou trocar o fundo e seguir a pessoa. Incluído na aplicação.
+d3eeae0e	Texto para voz de baixa latência, 32 idiomas, até 40.000 caracteres por pedido.
+6af082c9	Texto para voz em tempo real (latência mediana de cerca de 100 ms), mais de 90 idiomas.
+59650ef1	Texto para voz expressivo em tempo real (cerca de 165 ms), mais de 70 idiomas.
+d52306d8	Texto para voz expressivo, mais de 70 idiomas, até 5.000 caracteres por pedido.
+716db72b	O texto para voz mais expressivo da ElevenLabs, mais de 90 idiomas, até 100.000 caracteres por pedido.
+45fb0006	Texto para voz rápido (cerca de 135 ms), apenas inglês, até 30.000 caracteres por pedido.
+7b8cc823	Texto para voz, 29 idiomas, até 10.000 caracteres por pedido.
+2342e264	Voz para texto em lote, mais de 90 idiomas.
+3ec890ba	Voz para texto em lote, o mais preciso para áudio gravado, mais de 90 idiomas, separação de até 32 oradores.
+4df87366	Vídeo curto (4 a 15 s) a partir de texto ou imagem, com áudio. A versão mais barata do Seedance 2.0.
+4720f4c8	Vídeo de um avatar a dizer o texto indicado (Avatar IV).
+3b3bdb12	 · {0} fotogramas/s
+9952b1c1	Fotograma {0} de {1}
+683a4cfc	5 segundos de vídeo
+8bbe4b14	imagens (acima de 1536x1536 até 2048x2048)
+1bae604f	imagens (até 1536x1536)
+54556afc	megapixels (saída)
+8e7694dd	milhões de tokens (imagem, entrada em cache)
+18f038f3	milhões de tokens (imagem, entrada)
+eb45f040	milhões de tokens (imagem, saída)
+38fd21dc	milhões de tokens (texto, entrada em cache)
+def72002	milhões de tokens (texto, entrada)
+c92ec8be	milhões de tokens (texto, saída)
+039eda4a	milhões de tokens (texto/raciocínio, entrada)
+368d8de2	milhões de tokens (texto/raciocínio, saída)
+55269332	minutos de banda sonora de saída
+183c3c44	segundos de vídeo 1080p (origem a 24 fps)
+c720cf03	segundos de vídeo 4K (origem a 24 fps)
+78a48fcd	segundos de vídeo (gerado, com áudio nativo)
+17915192	segundos de vídeo (gerado, sem áudio)
+f756cdf2	áudios até 10 s
+34a71aea	áudios até 5 s

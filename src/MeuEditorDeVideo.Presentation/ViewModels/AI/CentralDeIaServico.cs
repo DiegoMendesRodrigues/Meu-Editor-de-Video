@@ -43,7 +43,7 @@ public sealed record AcessoInfo(
         ? [.. e.Capabilities.Where(c => c.Availability is CloudAvailability.Available or CloudAvailability.UnderEvaluation).Select(c => c.CapabilityId)]
         : [];
 
-    public string PriceText => Price is null ? "Preço desconhecido" : $"{CentralDeIaTexto.Money(Price.UnitPrice, Price.Currency)} por {CentralDeIaTexto.Unit(Price.Unit)}";
+    public string PriceText => Price is null ? Translator.T("Preço desconhecido") : Translator.F("{0} por {1}", CentralDeIaTexto.Money(Price.UnitPrice, Price.Currency), CentralDeIaTexto.Unit(Price.Unit));
 
     public string AvailabilityText => CentralDeIaTexto.Availability(Access.Availability);
 }
@@ -436,11 +436,11 @@ public sealed class CentralDeIaServico
     public static CloudCostEstimate EstimateFor(CloudPriceMetric? price, decimal quantity)
     {
         if (price is null)
-            return new CloudCostEstimate(null, null, null, "USD", true, ["Preço desconhecido para este acesso."], DateTimeOffset.Now);
+            return new CloudCostEstimate(null, null, null, "USD", true, [Translator.T("Preço desconhecido para este acesso.")], DateTimeOffset.Now);
         var expected = price.UnitPrice * quantity;
         return new CloudCostEstimate(expected, expected, Math.Round(expected * 1.2m, 4), price.Currency, true,
-            [$"{CentralDeIaTexto.Quantity(quantity)} {CentralDeIaTexto.Unit(price.Unit)} × {CentralDeIaTexto.Money(price.UnitPrice, price.Currency)}.",
-                "Estimativa: a cobrança vem do provedor e pode variar até 20%."], DateTimeOffset.Now);
+            [$"{UnidadeDeCobranca.WithQuantity(quantity, price.Unit)} × {CentralDeIaTexto.Money(price.UnitPrice, price.Currency)}.",
+                Translator.T("Estimativa: a cobrança vem do provedor e pode variar até 20%.")], DateTimeOffset.Now);
     }
 
     /// <summary>
@@ -1136,8 +1136,8 @@ public sealed class CentralDeIaServico
         var list = new List<UsoRegistro>();
         foreach (var u in _usageStore.Read(from, to))
         {
-            var provider = Catalog.Providers.FirstOrDefault(p => p.Id == u.ProviderId)?.Name ?? u.ProviderId;
-            var model = Catalog.Models.FirstOrDefault(m => m.Id == u.ModelId)?.Name ?? u.ModelId;
+            var provider = CentralDeIaTexto.ProviderLabel(Catalog.Providers.FirstOrDefault(p => p.Id == u.ProviderId)?.Name ?? u.ProviderId);
+            var model = Translator.T(Catalog.Models.FirstOrDefault(m => m.Id == u.ModelId)?.Name ?? u.ModelId);
             var type = "";
             var file = "";
             if (jobs.TryGetValue(u.JobId, out var job))

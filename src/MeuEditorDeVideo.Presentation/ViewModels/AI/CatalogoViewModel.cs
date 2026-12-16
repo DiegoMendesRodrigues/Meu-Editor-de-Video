@@ -38,7 +38,7 @@ public sealed class ModeloLinhaViewModel : ObservableObject
 
     public CloudModel Model { get; }
 
-    public string Name => Model.Name;
+    public string Name => Translator.T(Model.Name);
 
     public string Manufacturer { get; }
 
@@ -71,8 +71,8 @@ public sealed class ModeloLinhaViewModel : ObservableObject
     /// <summary>Menor preço entre os acessos utilizáveis (cada um na sua unidade; aqui só o texto do mais barato por unidade).</summary>
     public string PriceText => Accesses.Any(a => a.Info.Price is not null)
         ? string.Join(" / ", Accesses.Where(a => a.Info.Price is not null).GroupBy(a => a.Info.Price!.Unit)
-            .Select(g => $"a partir de {CentralDeIaTexto.Money(g.Min(a => a.Info.Price!.UnitPrice), g.First().Info.Price!.Currency)}/{CentralDeIaTexto.Unit(g.Key)}"))
-        : "Preço desconhecido";
+            .Select(g => Translator.F("a partir de {0}/{1}", CentralDeIaTexto.Money(g.Min(a => a.Info.Price!.UnitPrice), g.First().Info.Price!.Currency), CentralDeIaTexto.Unit(g.Key))))
+        : Translator.T("Preço desconhecido");
 
     public decimal? SortPrice => Accesses.Where(a => a.Info.Price is not null).Select(a => (decimal?)a.Info.Price!.UnitPrice).Min();
 }

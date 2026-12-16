@@ -26439,7 +26439,7 @@
       "metrics": [
         {
           "metricId": "video-5s",
-          "unit": "5 segundos de video",
+          "unit": "5 segundos de vídeo",
           "unitPrice": 0.3,
           "currency": "USD",
           "conditions": "5 s = US$ 0,30; 8 s = US$ 0,48 (duracao/5 x 0,30). Mesmo preco no texto-para-video 720p e na imagem-para-video 720p. Falhas causadas pelo sistema sao reembolsadas automaticamente.",
@@ -26514,7 +26514,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.18,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26529,7 +26529,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.18,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26544,7 +26544,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.12,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26559,7 +26559,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.12,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26574,7 +26574,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.12,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26589,7 +26589,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.12,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26604,7 +26604,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.05,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26619,7 +26619,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.05,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26634,7 +26634,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.075,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26649,7 +26649,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.075,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26664,7 +26664,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.157,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -26679,7 +26679,7 @@
       "metrics": [
         {
           "metricId": "video-s",
-          "unit": "segundo de video",
+          "unit": "segundo de vídeo",
           "unitPrice": 0.157,
           "currency": "USD",
           "conditions": "Preço exibido no card do modelo na página de modelos da WaveSpeedAI em 05/12/2026; a página não diz a que conta ou desconto se aplica (há um valor \"from\" menor). Confirmar com a API POST /api/v3/model/price antes de habilitar.",
@@ -28290,7 +28290,7 @@
       "metrics": [
         {
           "metricId": "megapixel",
-          "unit": "por megapixel",
+          "unit": "megapixel",
           "unitPrice": 0.025,
           "currency": "USD",
           "conditions": "Valores do enum image_size não listados na página llms.txt; usados os presets padrão do fal (square_hd, square, portrait_4_3, portrait_16_9, landscape_4_3, landscape_16_9): não confirmado nesta página. Preço por megapixel.",
@@ -28305,7 +28305,7 @@
       "metrics": [
         {
           "metricId": "image-output-mtok",
-          "unit": "por milhão de tokens de imagem de saída",
+          "unit": "milhão de tokens de imagem de saída",
           "unitPrice": 35.294,
           "currency": "USD",
           "conditions": "Cobrança por tokens (US$ 1,764/M entrada; 8,823/M saída de texto; 35,294/M saída de imagem); sem preço fixo por imagem publicado. Existe o campo system_prompt/etc. como texto livre.",
@@ -28320,7 +28320,7 @@
       "metrics": [
         {
           "metricId": "image-output-mtok",
-          "unit": "por milhão de tokens de imagem de saída",
+          "unit": "milhão de tokens de imagem de saída",
           "unitPrice": 35.294,
           "currency": "USD",
           "conditions": "Mesma cobrança por tokens. Também aceita video_url e pdf_url (não incluídos: exigiriam entrada de vídeo/PDF no adaptador). image_urls obrigatório só se não houver video/pdf; máximo de itens não declarado na página (14 referências é o limite do Nano Banana Pro; não confirmado para o 3).",
@@ -28335,7 +28335,7 @@
       "metrics": [
         {
           "metricId": "image-1k",
-          "unit": "por imagem (1K/2K; 4K custa o dobro)",
+          "unit": "imagem (1K/2K; 4K custa o dobro)",
           "unitPrice": 0.15,
           "currency": "USD",
           "conditions": "Parâmetros history/context/return_history/include_thoughts/temperature/top_p/max_output_tokens omitidos (objetos/avançados). Página cita '$1.00 para 6 imagens' (inconsistente com $0.15): conferir. Também existe fal-ai/nano-banana-pro (texto→imagem) com o mesmo schema sem image_urls.",
@@ -28350,7 +28350,7 @@
       "metrics": [
         {
           "metricId": "image",
-          "unit": "por imagem",
+          "unit": "imagem",
           "unitPrice": 0.01,
           "currency": "USD",
           "conditions": "Fabricante 'recraft' não existe no catálogo (precisaria ser criado). Saída em campo 'image' (suportado pelo adaptador).",
@@ -28365,7 +28365,7 @@
       "metrics": [
         {
           "metricId": "megapixel",
-          "unit": "por megapixel de saída",
+          "unit": "megapixel de saída",
           "unitPrice": 0.001,
           "currency": "USD",
           "conditions": "Existe versão de vídeo (fal-ai/seedvr/upscale/video) que exigiria envio de vídeo (mudança de código).",
@@ -28380,7 +28380,7 @@
       "metrics": [
         {
           "metricId": "second-720p",
-          "unit": "por segundo de vídeo 720p/1080p com áudio",
+          "unit": "segundo de vídeo 720p/1080p com áudio",
           "unitPrice": 0.15,
           "currency": "USD",
           "conditions": "Preços por segundo: 720p/1080p US$ 0,10 sem áudio e 0,15 com áudio; 4K 0,30 sem e 0,35 com. Duração é choice '4s','6s','8s' (valor com 's').",
@@ -28395,7 +28395,7 @@
       "metrics": [
         {
           "metricId": "second-720p",
-          "unit": "por segundo de vídeo 720p/1080p com áudio",
+          "unit": "segundo de vídeo 720p/1080p com áudio",
           "unitPrice": 0.15,
           "currency": "USD",
           "conditions": "Mesmos preços do texto→vídeo. Existe também first-last-frame-to-video.",
@@ -28410,7 +28410,7 @@
       "metrics": [
         {
           "metricId": "second-720p",
-          "unit": "por segundo de vídeo 720p",
+          "unit": "segundo de vídeo 720p",
           "unitPrice": 0.14,
           "currency": "USD",
           "conditions": "Preço: 480p 0,08; 720p 0,14; 1080p 0,25 por segundo. Fabricante 'xai' não existe no catálogo. A página de preços geral cita 'Grok Imagine Video 1.5 a US$ 0,01/s', divergente: usar o preço da página do modelo.",
@@ -28425,7 +28425,7 @@
       "metrics": [
         {
           "metricId": "second-720p",
-          "unit": "por segundo de vídeo 720p",
+          "unit": "segundo de vídeo 720p",
           "unitPrice": 0.14,
           "currency": "USD",
           "conditions": "480p 0,08; 720p 0,14; 1080p 0,25 por segundo; cada imagem de referência extra +US$ 0,01. Parâmetro keyframes (lista de objetos, até 4) omitido.",
@@ -28440,7 +28440,7 @@
       "metrics": [
         {
           "metricId": "second-768p",
-          "unit": "por segundo de vídeo 768p",
+          "unit": "segundo de vídeo 768p",
           "unitPrice": 0.04,
           "currency": "USD",
           "conditions": "480P 0,025; 768P 0,04; 1080P 0,08 por segundo. target_audio_url (áudio de entrada) omitido: exigiria enviar áudio. prompt_expansion_mode é obrigatório na API, enviar sempre (default balanced). Valores de resolution em maiúsculas (480P).",
@@ -28455,7 +28455,7 @@
       "metrics": [
         {
           "metricId": "second-768p",
-          "unit": "por segundo de vídeo 768p",
+          "unit": "segundo de vídeo 768p",
           "unitPrice": 0.04,
           "currency": "USD",
           "conditions": "image_url/end_image_url opcionais na API (sem imagens vira texto→vídeo); no catálogo convém marcar image_url required.",
@@ -28470,7 +28470,7 @@
       "metrics": [
         {
           "metricId": "second-720p",
-          "unit": "por segundo de vídeo 720p",
+          "unit": "segundo de vídeo 720p",
           "unitPrice": 0.1,
           "currency": "USD",
           "conditions": "480p 0,05; 720p 0,10; 1080p 0,20 por segundo; desconto de 50% até 14/01/2027. Também há reference-to-video e prime (us/prime) i2v/t2v/extend. Páginas de exemplo trazem content_type image/png para vídeo (erro de doc).",
@@ -28485,7 +28485,7 @@
       "metrics": [
         {
           "metricId": "tts-per-1k-characters",
-          "unit": "por 1.000 caracteres",
+          "unit": "1.000 caracteres",
           "unitPrice": 0.1,
           "currency": "USD",
           "conditions": "output_format limitado a MP3 porque o adaptador só mapeia .mp3/.wav (pcm/opus/ulaw ficam sem tipo). Parâmetro timestamps omitido (saída extra). Também existem tts/multilingual-v2 e tts/turbo-v2.5.",
@@ -28500,7 +28500,7 @@
       "metrics": [
         {
           "metricId": "audio-second",
-          "unit": "por segundo de áudio",
+          "unit": "segundo de áudio",
           "unitPrice": 0.002,
           "currency": "USD",
           "conditions": "output_format limitado a MP3 (ver nota do TTS).",
@@ -28515,7 +28515,7 @@
       "metrics": [
         {
           "metricId": "audio-second",
-          "unit": "por segundo de áudio",
+          "unit": "segundo de áudio",
           "unitPrice": 0.0002,
           "currency": "USD",
           "conditions": "Sem campo de letra (o prompt gera tags e letra). Parâmetros avançados de orientação (granularity_scale, guidance_interval, etc.) omitidos. Saída WAV. Fabricante 'ace-step' precisa ser criado (autoria não confirmada na página).",
@@ -28530,7 +28530,7 @@
       "metrics": [
         {
           "metricId": "tts-per-1k-characters",
-          "unit": "por 1.000 caracteres",
+          "unit": "1.000 caracteres",
           "unitPrice": 0.015,
           "currency": "USD",
           "conditions": "output_format é objeto (campos não documentados): omitido. Barato e com pt-BR/pt-PT.",
@@ -28545,7 +28545,7 @@
       "metrics": [
         {
           "metricId": "audio-minute",
-          "unit": "por minuto de áudio",
+          "unit": "minuto de áudio",
           "unitPrice": 0.15,
           "currency": "USD",
           "conditions": "audio_urls (referências de voz, até 6 WAV/MP3) omitido: exigiria enviar áudio (mudança de código); image_url de referência também omitido. sample_rate omitido (padrão 44100).",

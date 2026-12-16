@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MeuEditorDeVideo.Presentation.Localization;
 using MeuEditorDeVideo.Presentation.Services;
 using MeuEditorDeVideo.Core.Abstractions;
 using MeuEditorDeVideo.Core.AI;
@@ -159,7 +160,7 @@ public sealed partial class ModelManagerViewModel : ObservableObject, IDisposabl
             Models.Add(new ModelItemViewModel(m, free));
         Selected = Models.FirstOrDefault(m => m.Id == id) ?? Models.FirstOrDefault();
         Capabilities = Enum.GetValues<ModelCapability>().Select(c => (c == ModelCapability.ImageEnhancement ? ImageEnhancerModels.Find(_registry) : _registry.Find(c)) is { } m
-                ? new CapabilityStatus(CapabilityName(c), $"Disponível · {m.Manifest.Name} {m.Manifest.Version}", true)
+                ? new CapabilityStatus(CapabilityName(c), Translator.F("Disponível · {0} {1}", Translator.T(m.Manifest.Name), m.Manifest.Version), true)
                 : new CapabilityStatus(CapabilityName(c), c == ModelCapability.SceneDetection
                     ? "Sem modelo: usa comparação de cores (menos precisa)"
                     : "Indisponível — instale em \"Baixar modelos…\"", false))

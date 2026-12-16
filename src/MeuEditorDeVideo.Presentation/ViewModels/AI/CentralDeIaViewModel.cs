@@ -314,7 +314,7 @@ public sealed partial class ProvedorCardViewModel : ObservableObject
     {
         _servico = servico;
         _provider = provider;
-        ModelsText = string.Join(", ", servico.Accesses.Where(a => a.Provider.Id == provider.Id).Select(a => a.Model.Name).Distinct());
+        ModelsText = string.Join(", ", servico.Accesses.Where(a => a.Provider.Id == provider.Id).Select(a => Translator.T(a.Model.Name)).Distinct());
         if (servico.RegionalOf(provider.Id) is { } regional) Regional = new GerenciadorDeRegioesViewModel(servico, provider.Id, regional);
         Refresh();
     }

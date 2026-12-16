@@ -20,14 +20,14 @@ OUT = os.path.join(ROOT, 'resources', 'i18n', 'origem.json')
 # Projetos com textos para o usuário (motores incluídos: mensagens de erro e nomes de efeitos).
 SKIP_DIRS = {'bin', 'obj'}
 # Instruções do modelo de linguagem do assistente virtual: já escritas em cada idioma, não são textos da interface.
-SKIP_FILES = {'HelpAssistantService.cs', 'CloudCostAndBudget.cs', 'ResultLibrary.cs', 'AssFormat.cs', 'VideoUpscaleService.cs', 'ScrollToTopOnBusy.cs', 'GeneratedAudioNames.cs', 'AiHelpKnowledge.cs', 'AiHelpLabels.cs', 'VideoInpaintService.cs'}  # AiHelpKnowledge e AiHelpLabels: textos fixos do assistente, já nos seis idiomas (a resposta sai no idioma da interface); VideoInpaintService: erros técnicos do FFmpeg; VideoUpscaleService: erros técnicos do FFmpeg; CloudCostAndBudget: ids e notas técnicas da estimativa; ResultLibrary: nomes de pasta e de arquivo, não texto da interface; AssFormat: o formato do arquivo ASS
+SKIP_FILES = {'HelpAssistantService.cs', 'CloudCostAndBudget.cs', 'ResultLibrary.cs', 'AssFormat.cs', 'VideoUpscaleService.cs', 'ScrollToTopOnBusy.cs', 'GeneratedAudioNames.cs', 'AiHelpKnowledge.cs', 'AiHelpLabels.cs', 'VideoInpaintService.cs', 'UnidadeDeCobranca.cs'}  # AiHelpKnowledge e AiHelpLabels: textos fixos do assistente, já nos seis idiomas (a resposta sai no idioma da interface); VideoInpaintService: erros técnicos do FFmpeg; VideoUpscaleService: erros técnicos do FFmpeg; CloudCostAndBudget: ids e notas técnicas da estimativa; ResultLibrary: nomes de pasta e de arquivo, não texto da interface; AssFormat: o formato do arquivo ASS
 # Diagnósticos internos dos adaptadores de nuvem (exceções e logs redigidos): nunca chegam à interface, que só mostra mensagens
 # fixas por código (SafeMessage) e as de Presentation/Application, essas sim traduzidas.
 SKIP_RELATIVE = (os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Providers'), os.path.join('MeuEditorDeVideo.CloudAIEngine', 'Http'))
 # Valores técnicos que parecem texto (códigos de tecla, colunas de grade, fontes, nomes de propriedades).
 # Palavras minúsculas que entram como valor de um modelo ("Adicionar máscara ({0})"): parecem identificadores.
 LOWER_WORDS = ('animada', 'clipe', 'completa', 'decodificar', 'dedicada', 'desconhecida', 'desconhecido', 'efeito', 'elipse',
-               'fala', 'horizontal', 'imagem', 'integrada/compartilhada', 'invertida', 'livre', 'pessoa', 'quadrado', 'rastreada', 'semitons', 'trecho',
+               'fala', 'horizontal', 'imagem', 'imagens', 'megapixel', 'megapixels', 'segundo', 'segundos', 'tarefa', 'tarefas', 'integrada/compartilhada', 'invertida', 'livre', 'pessoa', 'quadrado', 'rastreada', 'semitons', 'trecho',
                'trechos', 'trilha', 'vazio', 'vertical')
 IGNORED = {'\\\\.\\pipe\\{0}', 'carte graph', 'med-tela-{0}', 'placa de video', 'Autoria: Meu Editor de Vídeo, GPL-3.0-or-later', 'accessories/{0}.svg', 'effect-key:{0}:{1}:{2}:{3}', 'curva-velocidade:{0}', 'face:{0}:{1}', 'stickers/{0}.svg', '{0}-envio-{1}.jpg', '{0}-{1}-{2:yyyyMMdd-HHmmss}.mp4', 'Vc', 'Vc{0}', 'Auto,*', 'Command', 'Contents', 'Cascadia Mono, Consolas, Menlo, DejaVu Sans Mono, monospace'}
 XAML_ATTRS = ('Text', 'Content', 'Header', 'ToolTip', 'Title', 'AutomationProperties.Name', 'AutomationProperties.HelpText',
@@ -322,6 +322,17 @@ def xaml_strings(text: str):
     return [html.unescape(f).replace('&#x0a;', '\n') for f in found]
 
 
+def plural_da_unidade(unidade: str) -> str:
+    """Plural da unidade de cobrança, com as mesmas regras de UnidadeDeCobranca.Plural (C#): mude os dois juntos."""
+    for singular, plural in (('imagem ampliada', 'imagens ampliadas'), ('imagem', 'imagens'), ('milhão', 'milhões'),
+                             ('megapixel (arredondado', 'megapixels (arredondados'), ('megapixel', 'megapixels'),
+                             ('minuto iniciado', 'minutos iniciados'), ('minuto', 'minutos'), ('segundo', 'segundos'), ('hora', 'horas'),
+                             ('faixa', 'faixas'), ('crédito', 'créditos'), ('tarefa', 'tarefas'), ('vídeo', 'vídeos'), ('áudio', 'áudios')):
+        if re.match(re.escape(singular) + r'\b', unidade):
+            return plural + unidade[len(singular):]
+    return unidade
+
+
 def main():
     keys = set()
     for dirpath, dirnames, filenames in os.walk(SRC):
@@ -352,8 +363,19 @@ def main():
     catalog = json.load(open(os.path.join(ROOT, 'resources', 'ai-models', 'modelos.json'), encoding='utf-8-sig'))
     for m in (catalog if isinstance(catalog, list) else next(v for v in catalog.values() if isinstance(v, list))):
         keys.update([m['name'], m['source'], m['purpose'], *m['features']])
+    # Modelos que vêm com o programa: o manifesto de cada um (mesma janela).
+    incluidos = os.path.join(ROOT, 'resources', 'ai-models', 'incluidos')
+    for pasta in sorted(os.listdir(incluidos)):
+        manifesto = os.path.join(incluidos, pasta, 'manifest.json')
+        if os.path.isfile(manifesto):
+            m = json.load(open(manifesto, encoding='utf-8-sig'))
+            keys.update(m[k] for k in ('name', 'source', 'purpose') if m.get(k))
     # Central de IA: as unidades de cobrança do catálogo de nuvem (texto livre em português) são traduzidas na tela de preços.
     nuvem = json.load(open(os.path.join(ROOT, 'src', 'MeuEditorDeVideo.CloudAIEngine', 'Catalog', 'catalogo-base.json'), encoding='utf-8-sig'))
+    # Descrição dos modelos de nuvem (mostrada no catálogo).
+    keys.update(m['description'] for m in nuvem['models'] if m.get('description'))
+    # Nomes de modelos de nuvem com uma parte em português ("(texto para vídeo)", "Imagem"); os demais são marcas.
+    keys.update(m['name'] for m in nuvem['models'] if re.search(r'[À-ÿ]|\bImagem\b', m['name']))
     # Ajuda dos parâmetros e mensagens das regras de cada endpoint (texto em português no catálogo; mostrados traduzidos).
     for ep in nuvem['endpoints']:
         for par in ep['parameters']:
@@ -364,7 +386,7 @@ def main():
                 keys.add(regra['message'])
     for perfil in nuvem['pricingProfiles']:
         for metrica in perfil['metrics']:
-            keys.add(metrica['unit'])
+            keys.update([metrica['unit'], plural_da_unidade(metrica['unit'])])
     # O copyright vem do atributo do assembly.
     keys.update(re.findall(r'<Copyright>([^<]+)</Copyright>', open(os.path.join(ROOT, 'Directory.Build.props'), encoding='utf-8-sig').read()))
     # Textos curtos ou montados em código que a extração não reconhece sozinha.

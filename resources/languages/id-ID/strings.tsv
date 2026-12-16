@@ -21,7 +21,6 @@ f8fb0838	 Hz
 15339509	 · luminans
 c1b2f978	 · rona
 82048c39	 · saturasi
-8ceb5546	 · {0:0.#} bingkai/dtk
 3a6b6af4	 · {0} FPS
 74b4d17d	 · {0}×
 7e27ac9a	 — dependensi
@@ -1187,7 +1186,6 @@ e56d0d19	Rekam layar
 4ea5eb8d	Bass
 7b69978c	Grunge
 3ea09c4a	Grafik vektor SVG
-3f3a9f9e	Grafik
 67a83907	Grafik vektor SVG
 a8d89df1	Grafik vektor SVG (*.svg)|*.svg
 c1ecfe00	H.264 (AVC)
@@ -2159,7 +2157,6 @@ f8515210	Bingkai sebelumnya
 aeff7dfe	Bingkai pratinjau
 b869a1eb	Bingkai San Francisco
 ad136596	Bingkai tanpa dimensi.
-638d754c	Bingkai {0:N0} dari {1:N0}
 00cd80cc	Bingkai per detik
 d18d4ec5	Bagian blok mana yang berada di posisi Y (tab Video). Di bagian bawah, baris baru tumbuh ke atas.
 31213b1e	Kualitas apa yang harus saya gunakan untuk ekspor?
@@ -3002,7 +2999,6 @@ b11740b5	video
 19608919	wheel.{0}
 ad9a1b65	x264 (perangkat lunak)
 a815399d	x265 (perangkat lunak)
-c6985a35	{0:0.#}% · {1}{2}{3} · berlalu {4}{5}
 ca2e9647	{0:0.0} px/s
 3443f971	{0:0} GB
 4b990779	{0:0} px/s
@@ -3399,7 +3395,7 @@ b99cf319	{0} (dilaporkan)
 d75c989a	{0} memiliki jalur tidak valid: gunakan jalur relatif yang diawali '/', tanpa host, skema, atau '..'.
 09d1ee0f	{0} memiliki kode kapasitas tidak valid '{1}'.
 8994673a	{0} memiliki metode HTTP tidak valid '{1}'.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: parameter '{1}' memiliki minimum lebih besar dari maksimum.
 676c8468	{0}: parameter '{1}' adalah pilihan tanpa opsi.
@@ -3627,7 +3623,6 @@ c713c032	1 juta token (gambar, output)
 9c385a2c	1 juta token (output)
 e4233ccb	1 juta token (output, gambar)
 ddd4b990	1 juta token (teks, input)
-0566fddb	5 detik video
 fafeeb7c	tambahan per detik dengan HDR (1080p)
 3f9b547e	tambahan per detik dengan HDR (4K)
 396739f3	kredit
@@ -3652,7 +3647,6 @@ b33625f4	juta token (teks, input cache)
 5f2dbe4a	juta token (teks, output)
 31ae9381	juta token (teks/penalaran, input)
 8ea36bfb	juta token (teks/penalaran, output)
-f9f6af73	detik video
 13070fad	detik video 1080p
 574415a2	detik video 1080p (dengan audio)
 aa7c2fea	detik video 1080p (tanpa audio)
@@ -3949,17 +3943,6 @@ df613a88	gambar (1k, tanpa gambar masukan)
 546272e0	gambar (2k)
 abc8f6db	gambar yang diperbesar (2K/4K/8K)
 477bdf1d	menit musik yang dimulai
-4a61ac84	per 1.000 karakter
-e3c42ef1	per gambar
-404bd9bb	per gambar (1K/2K; 4K dua kali lipat)
-35808f0d	per megapiksel
-27564b07	per megapiksel keluaran
-77af94d6	per juta token gambar keluaran
-28f34eb2	per menit audio
-0c50e073	per detik video 720p
-3b4c6ab8	per detik video 720p/1080p dengan audio
-0c68a101	per detik video 768p
-1762a21a	per detik audio
 284c246d	detik video
 42d63002	detik video (1080p)
 81e9dd87	detik video (720p)
@@ -4234,7 +4217,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ekspor ONNX SceneWorks/real-esrg
 0f17cf7d	 (diperbesar {0}x{1}).mp4
 6af1555a	 (disarankan)
 727376eb	 Perkiraan waktu di komputer ini untuk bagian yang dipilih: {0}.
-163f0a99	 {0}Untuk video anime atau kartun, pilih APISR. Pemrosesan berjalan di komputer ini dan bisa memakan waktu; Anda dapat membatalkan kapan saja.
 d33ff793	 · belum terpasang
 b4e5934c	AI akan menggunakan kartu grafis.
 b07d866d	AI akan menggunakan prosesor (kartu grafis dimatikan di pengaturan atau tidak tersedia).
@@ -5473,3 +5455,141 @@ d739f711	Gambar terakhir video (opsional). Tidak dapat digabung dengan gambar re
 b0a3bf55	Sembunyikan model ini dari daftar
 78772827	Sembunyikan atau tampilkan model di daftar
 6db5237a	Tersembunyi
+2d6c4914	Subtitel {0}
+b7890d67	Grafis {0}
+9235e079	Teks {0}
+2f5be061	MODNet (potongan orang)
+3248fb28	ZHKKKe/MODNet (ekspor ONNX Xenova/modnet)
+68920ace	Memisahkan orang dari latar belakang untuk menghapus atau menggantinya serta melacak orang tersebut. Disertakan dalam aplikasi.
+5d58efdf	Memperbesar dan menyempurnakan gambar (2x hingga 16x) dengan menambahkan detail.
+55ba00a2	Membuat gambar dari teks (hingga 4k).
+d3eeae0e	Teks ke suara berlatensi rendah, 32 bahasa, hingga 40.000 karakter per permintaan.
+6af082c9	Teks ke suara waktu nyata (latensi median sekitar 100 ms), 90+ bahasa.
+59650ef1	Teks ke suara ekspresif waktu nyata (sekitar 165 ms), 70+ bahasa.
+d52306d8	Teks ke suara ekspresif, 70+ bahasa, hingga 5.000 karakter per permintaan.
+716db72b	Teks ke suara paling ekspresif dari ElevenLabs, 90+ bahasa, hingga 100.000 karakter per permintaan.
+45fb0006	Teks ke suara cepat (sekitar 135 ms), hanya bahasa Inggris, hingga 30.000 karakter per permintaan.
+7b8cc823	Teks ke suara, 29 bahasa, hingga 10.000 karakter per permintaan.
+2342e264	Suara ke teks secara batch, 90+ bahasa.
+3ec890ba	Suara ke teks secara batch, paling akurat untuk audio rekaman, 90+ bahasa, memisahkan hingga 32 pembicara.
+4df87366	Video pendek (4 hingga 15 dtk) dari teks atau gambar, dengan audio. Versi termurah dari Seedance 2.0.
+4720f4c8	Video avatar yang mengucapkan teks yang diberikan (Avatar IV).
+3d695870	gambar (1K/2K; 4K dua kali lipat)
+1f0e2be9	juta token gambar keluaran
+ee59aa9a	detik video 720p/1080p dengan audio
+345a70ab	detik audio
+1c0ec209	Kling Video 2.6 Pro (teks ke video)
+17880a8f	FLUX 3 Max (video)
+2074dfb5	HeyGen Video Avatar
+c0a80002	HeyGen Voice (narasi)
+b4d0ae3c	HeyGen Lipsync (sinkronisasi bibir)
+40fc5774	Vidu Q1 Gambar
+eb42f4ea	Vidu Q2 Gambar
+ce564646	Vidu Audio 1.0
+3b3bdb12	 · {0} bingkai/dtk
+9952b1c1	Bingkai {0} dari {1}
+39f3946b	{0}% · {1} · berlalu {2}
+683a4cfc	5 detik video
+8e09de3c	kredit
+855d5d8a	trek 30 detik
+f98432a8	jam audio
+bf39b0d8	gambar
+d75d3252	gambar (1K/2K/4K/8K)
+c2bca0b1	gambar (1K/2K; 4K dua kali lipat)
+b0238973	gambar (1k)
+32403c87	gambar (1k, kualitas low)
+10d588a5	gambar (1k, tanpa gambar masukan)
+477fc2ec	gambar (2k)
+cc4e5b5e	gambar 1.5K
+1932898d	gambar 1024x1024, 4 langkah
+93edfb6d	gambar 1080p
+4492cfae	gambar 1K
+3b6dd26e	gambar 2.5K
+42a93520	gambar 2K
+0821e453	gambar 3.5K
+dbc1b271	gambar 4K
+8a577e17	gambar 768x768
+05399efe	gambar 8K
+8bbe4b14	gambar (di atas 1536x1536 hingga 2048x2048)
+58ef7b4c	gambar yang diperbesar (2K/4K/8K)
+1bae604f	gambar (hingga 1536x1536)
+9fe7c3b5	gambar hingga 2K, kualitas tinggi
+709e2f18	gambar hingga 2K, kualitas rendah
+63fc5fb1	gambar hingga 2K, kualitas sangat rendah
+e322ec7c	gambar hingga 2K, kualitas sedang
+eaba4873	gambar keluaran
+c253d904	gambar keluaran 1.5K
+937bbde9	gambar keluaran 1K
+d2b2753d	gambar keluaran 2K
+5429cee6	gambar keluaran dengan ukuran persis
+a04bdeff	megapiksel
+2bb37d7d	megapiksel
+874d4754	megapiksel (1 MP = 1024x1024)
+a3f8c72a	megapiksel (dibulatkan ke atas)
+54556afc	megapiksel (output)
+8e7694dd	juta token (gambar, input cache)
+18f038f3	juta token (gambar, input)
+eb45f040	juta token (gambar, output)
+99192388	juta token gambar keluaran
+38fd21dc	juta token (teks, input cache)
+def72002	juta token (teks, input)
+c92ec8be	juta token (teks, output)
+039eda4a	juta token (teks/penalaran, input)
+368d8de2	juta token (teks/penalaran, output)
+55269332	menit trek keluaran
+be864ed7	menit audio
+13f91adb	menit audio keluaran
+591830cb	menit musik yang dimulai
+138f885f	detik
+324ea98f	detik
+a9afff45	detik video
+9ff5c559	detik video (1080p)
+59704411	detik video (720p)
+f35c0442	detik video (720p, masukan + keluaran)
+75630d4a	detik video (720p, quality)
+f280c9d8	detik video (720p, referensi + potongan baru)
+2239ce17	detik video (720p, tanpa video referensi)
+4954e59d	detik video (768p)
+7eac2940	detik video 1080P
+cc416f7a	detik video 1080P dengan audio
+b484d167	detik video 1080P tanpa audio
+be39b0a9	detik video 1080p
+a8fa2374	detik video 1080p (dengan audio)
+183c3c44	detik video 1080p (sumber 24 fps)
+0e5823dc	detik video 1080p (tanpa audio)
+6c628724	detik video 1440p
+9093a78e	detik video 2160p (4K)
+0bc1b56f	detik video 2K
+d82b33a7	detik video 2K (1440p)
+4c68a6ec	detik video 360p
+f61028b0	detik video 360p (dengan audio)
+56eb3a7a	detik video 360p (tanpa audio)
+5a2c081a	detik video 480P
+c518e575	detik video 480p
+951dcb3e	detik video 4K
+c720cf03	detik video 4K (sumber 24 fps)
+6ab5cd22	detik video 4k
+a1c38360	detik video 540p
+3e18f6fd	detik video 540p (dengan audio)
+e2d2480b	detik video 540p (tanpa audio)
+aed1aa9e	detik video 720P
+71536b6a	detik video 720P dengan audio
+c3a343a6	detik video 720P tanpa audio
+d2b4c5a6	detik video 720p
+ee4973d1	detik video 720p (dengan audio)
+30004f12	detik video 720p (tanpa audio)
+50e2c096	detik video 720p/1080p dengan audio
+41db4529	detik video 768p
+78a48fcd	detik video (dihasilkan, dengan audio asli)
+17915192	detik video (dihasilkan, tanpa audio)
+9c706dca	detik video, sisi terpendek hingga 1080 px
+bbd2d2c1	detik video, sisi terpendek hingga 1440 px
+0144a8f6	detik video, sisi terpendek hingga 2176 px
+1e97bfc9	detik video, sisi terpendek hingga 720 px
+b12e97ac	detik audio
+c6313614	detik audio (mulai dari)
+14855c3c	tugas
+8bf1bd0c	tugas
+b67c77b3	video 5 s 1080p
+f756cdf2	audio hingga 10 s
+34a71aea	audio hingga 5 s

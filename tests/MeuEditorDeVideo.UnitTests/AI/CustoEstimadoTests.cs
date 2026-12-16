@@ -151,4 +151,11 @@ public class CustoEstimadoTests
         Assert.Equal(expected, CentralDeIaServico.ChooseCapability(capabilities.Split(','), files));
         Assert.Equal(CloudCapabilities.TextGeneration, CentralDeIaServico.ChooseCapability([], []));
     }
+
+    [Fact]
+    public void Unidades_do_catalogo_nao_repetem_o_por()
+    {
+        // As telas escrevem "Por {unidade}" e "{preço} por {unidade}": uma unidade "por segundo" sairia "Por por segundo".
+        Assert.DoesNotContain(Catalog.PricingProfiles.SelectMany(p => p.Metrics), m => m.Unit.StartsWith("por ", StringComparison.OrdinalIgnoreCase));
+    }
 }

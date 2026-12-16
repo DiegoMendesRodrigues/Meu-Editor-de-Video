@@ -524,7 +524,6 @@
 3ee84c6e	Piste d'effets
 3f2796ef	Infrastructure de l'application
 3f37c218	Progression de l'importation
-3f3a9f9e	Graphiques
 3f8b3ca7	Ajouter une image clé de {0} à cet instant
 3fba8694	Interpolation de l'image clé
 3fee37c3	Vidéo horizontale Full HD pour YouTube. Conserve la fréquence d'images du projet.
@@ -790,7 +789,6 @@
 63257e4f	Calcul de l'empreinte SHA-256…
 633366cb	Le clip n'est pas un texte.
 635c4024	Utiliser le GPU
-638d754c	Image {0:N0} sur {1:N0}
 63b910bf	Le projet contient des données incohérentes :\n• {0}
 63dc024a	Supprimer le pack
 63e2bbaf	Continuer
@@ -1107,7 +1105,6 @@
 8bd535e8	Recadrer en {0}:{1}
 8bf6d35e	Changer de LUT
 8cdd8b73	Une erreur inattendue s'est produite. Les détails techniques ont été consignés dans le journal.
-8ceb5546	 · {0:0.#} images/s
 8cf2f985	Médiums
 8cf68614	Décaler tous les sous-titres
 8d25baae	Effacer les terminées
@@ -1558,7 +1555,6 @@ c628bd83	UpdateTrackCommand ne peut modifier que les propriétés de la piste.
 c62f017a	Transcription de la parole…
 c62ff1b1	Exécution locale des modèles d'IA (CPU/GPU)
 c651f92c	Scinder le clip
-c6985a35	{0:0.#} % · {1}{2}{3} · écoulé {4}{5}
 c6b8e501	Processeur inconnu
 c6d3c6e0	Ligne
 c6d42e7a	Impossible de terminer
@@ -3082,7 +3078,7 @@ b99cf319	{0} (déclaré)
 d75c989a	{0} a un chemin invalide : utilisez un chemin relatif commençant par '/', sans hôte, schéma ni '..'.
 09d1ee0f	{0} a un code de capacité invalide '{1}'.
 8994673a	{0} a une méthode HTTP invalide '{1}'.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0} : le paramètre '{1}' a un minimum supérieur au maximum.
 676c8468	{0} : le paramètre '{1}' est un choix sans options.
@@ -3308,7 +3304,6 @@ c713c032	1 M de jetons (image, sortie)
 9c385a2c	1 M de jetons (sortie)
 e4233ccb	1 M de jetons (sortie, image)
 ddd4b990	1 M de jetons (texte, entrée)
-0566fddb	5 secondes de vidéo
 fafeeb7c	supplément par seconde avec HDR (1080p)
 3f9b547e	supplément par seconde avec HDR (4K)
 396739f3	crédit
@@ -3333,7 +3328,6 @@ b33625f4	million de jetons (texte, entrée en cache)
 5f2dbe4a	million de jetons (texte, sortie)
 31ae9381	million de jetons (texte/raisonnement, entrée)
 8ea36bfb	million de jetons (texte/raisonnement, sortie)
-f9f6af73	seconde de vidéo
 13070fad	seconde de vidéo 1080p
 574415a2	seconde de vidéo 1080p (avec audio)
 aa7c2fea	seconde de vidéo 1080p (sans audio)
@@ -3630,17 +3624,6 @@ df613a88	image (1k, sans image d'entrée)
 546272e0	image (2k)
 abc8f6db	image agrandie (2K/4K/8K)
 477bdf1d	minute de musique commencée
-4a61ac84	pour 1 000 caractères
-e3c42ef1	par image
-404bd9bb	par image (1K/2K ; la 4K coûte le double)
-35808f0d	par mégapixel
-27564b07	par mégapixel en sortie
-77af94d6	par million de jetons d'image en sortie
-28f34eb2	par minute d'audio
-0c50e073	par seconde de vidéo 720p
-3b4c6ab8	par seconde de vidéo 720p/1080p avec audio
-0c68a101	par seconde de vidéo 768p
-1762a21a	par seconde d'audio
 284c246d	seconde de vidéo
 42d63002	seconde de vidéo (1080p)
 81e9dd87	seconde de vidéo (720p)
@@ -3914,7 +3897,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (export ONNX SceneWorks/real-esrg
 0f17cf7d	 (agrandi {0}x{1}).mp4
 6af1555a	 (recommandé)
 727376eb	 Durée estimée sur cet ordinateur pour la portion sélectionnée : {0}.
-163f0a99	 {0}Pour une vidéo d'anime ou de dessin animé, préférez APISR. Le traitement s'effectue sur cet ordinateur et peut être long ; vous pouvez annuler à tout moment.
 d33ff793	 · non installé
 b4e5934c	L'IA utilisera la carte graphique.
 b07d866d	L'IA utilisera le processeur (la carte graphique est désactivée dans les paramètres ou indisponible).
@@ -5153,3 +5135,141 @@ d739f711	Dernière image de la vidéo (facultatif). Ne peut pas être combinée 
 b0a3bf55	Masquer ce modèle des listes
 78772827	Masquer ou afficher le modèle dans les listes
 6db5237a	Masqués
+2d6c4914	Sous-titres {0}
+b7890d67	Graphismes {0}
+9235e079	Texte {0}
+2f5be061	MODNet (détourage de personnes)
+3248fb28	ZHKKKe/MODNet (export ONNX Xenova/modnet)
+68920ace	Sépare les personnes de l’arrière-plan pour le supprimer ou le remplacer et suivre la personne. Inclus dans l’application.
+5d58efdf	Agrandit et affine une image (2x à 16x) en ajoutant des détails.
+55ba00a2	Génère des images à partir de texte (jusqu’à 4k).
+d3eeae0e	Synthèse vocale à faible latence, 32 langues, jusqu’à 40 000 caractères par requête.
+6af082c9	Synthèse vocale en temps réel (latence médiane d’environ 100 ms), plus de 90 langues.
+59650ef1	Synthèse vocale expressive en temps réel (environ 165 ms), plus de 70 langues.
+d52306d8	Synthèse vocale expressive, plus de 70 langues, jusqu’à 5 000 caractères par requête.
+716db72b	La synthèse vocale la plus expressive d’ElevenLabs, plus de 90 langues, jusqu’à 100 000 caractères par requête.
+45fb0006	Synthèse vocale rapide (environ 135 ms), anglais uniquement, jusqu’à 30 000 caractères par requête.
+7b8cc823	Synthèse vocale, 29 langues, jusqu’à 10 000 caractères par requête.
+2342e264	Transcription vocale par lots, plus de 90 langues.
+3ec890ba	Transcription vocale par lots, la plus précise pour l’audio enregistré, plus de 90 langues, distingue jusqu’à 32 locuteurs.
+4df87366	Vidéo courte (4 à 15 s) à partir de texte ou d’une image, avec audio. La version la moins chère de Seedance 2.0.
+4720f4c8	Vidéo d’un avatar qui prononce le texte fourni (Avatar IV).
+3d695870	image (1K/2K ; le 4K coûte le double)
+1f0e2be9	million de jetons d’image en sortie
+ee59aa9a	seconde de vidéo 720p/1080p avec audio
+345a70ab	seconde d’audio
+1c0ec209	Kling Video 2.6 Pro (texte vers vidéo)
+17880a8f	FLUX 3 Max (vidéo)
+2074dfb5	HeyGen Vidéo avec avatar
+c0a80002	HeyGen Voice (narration)
+b4d0ae3c	HeyGen Lipsync (synchronisation labiale)
+40fc5774	Vidu Q1 Image
+eb42f4ea	Vidu Q2 Image
+ce564646	Vidu Audio 1.0
+3b3bdb12	 · {0} images/s
+9952b1c1	Image {0} sur {1}
+39f3946b	{0} % · {1} · écoulé {2}
+683a4cfc	5 secondes de vidéo
+8e09de3c	crédits
+855d5d8a	pistes de 30 secondes
+f98432a8	heures d’audio
+bf39b0d8	images
+d75d3252	images (1K/2K/4K/8K)
+c2bca0b1	images (1K/2K ; le 4K coûte le double)
+b0238973	images (1k)
+32403c87	images (1k, qualité low)
+10d588a5	images (1k, sans image d'entrée)
+477fc2ec	images (2k)
+cc4e5b5e	images 1.5K
+1932898d	images 1024x1024, 4 étapes
+93edfb6d	images 1080p
+4492cfae	images 1K
+3b6dd26e	images 2.5K
+42a93520	images 2K
+0821e453	images 3.5K
+dbc1b271	images 4K
+8a577e17	images 768x768
+05399efe	images 8K
+8bbe4b14	images (au-delà de 1536x1536 jusqu’à 2048x2048)
+58ef7b4c	images agrandies (2K/4K/8K)
+1bae604f	images (jusqu’à 1536x1536)
+9fe7c3b5	images jusqu'à 2K, qualité haute
+709e2f18	images jusqu'à 2K, qualité basse
+63fc5fb1	images jusqu'à 2K, qualité très basse
+e322ec7c	images jusqu'à 2K, qualité moyenne
+eaba4873	images de sortie
+c253d904	images de sortie 1.5K
+937bbde9	images de sortie 1K
+d2b2753d	images de sortie 2K
+5429cee6	images de sortie en taille exacte
+a04bdeff	mégapixel
+2bb37d7d	mégapixels
+874d4754	mégapixels (1 MP = 1024x1024)
+a3f8c72a	mégapixels (arrondis au supérieur)
+54556afc	mégapixels (sortie)
+8e7694dd	millions de jetons (image, entrée en cache)
+18f038f3	millions de jetons (image, entrée)
+eb45f040	millions de jetons (image, sortie)
+99192388	millions de jetons d’image en sortie
+38fd21dc	millions de jetons (texte, entrée en cache)
+def72002	millions de jetons (texte, entrée)
+c92ec8be	millions de jetons (texte, sortie)
+039eda4a	millions de jetons (texte/raisonnement, entrée)
+368d8de2	millions de jetons (texte/raisonnement, sortie)
+55269332	minutes de piste de sortie
+be864ed7	minutes d’audio
+13f91adb	minutes d'audio de sortie
+591830cb	minutes de musique commencées
+138f885f	seconde
+324ea98f	secondes
+a9afff45	secondes de vidéo
+9ff5c559	secondes de vidéo (1080p)
+59704411	secondes de vidéo (720p)
+f35c0442	secondes de vidéo (720p, entrée + sortie)
+75630d4a	secondes de vidéo (720p, quality)
+f280c9d8	secondes de vidéo (720p, référence + nouvelle séquence)
+2239ce17	secondes de vidéo (720p, sans vidéo de référence)
+4954e59d	secondes de vidéo (768p)
+7eac2940	secondes de vidéo 1080P
+cc416f7a	secondes de vidéo 1080P avec audio
+b484d167	secondes de vidéo 1080P sans audio
+be39b0a9	secondes de vidéo 1080p
+a8fa2374	secondes de vidéo 1080p (avec audio)
+183c3c44	secondes de vidéo 1080p (source à 24 i/s)
+0e5823dc	secondes de vidéo 1080p (sans audio)
+6c628724	secondes de vidéo 1440p
+9093a78e	secondes de vidéo 2160p (4K)
+0bc1b56f	secondes de vidéo 2K
+d82b33a7	secondes de vidéo 2K (1440p)
+4c68a6ec	secondes de vidéo 360p
+f61028b0	secondes de vidéo 360p (avec audio)
+56eb3a7a	secondes de vidéo 360p (sans audio)
+5a2c081a	secondes de vidéo 480P
+c518e575	secondes de vidéo 480p
+951dcb3e	secondes de vidéo 4K
+c720cf03	secondes de vidéo 4K (source à 24 i/s)
+6ab5cd22	secondes de vidéo 4k
+a1c38360	secondes de vidéo 540p
+3e18f6fd	secondes de vidéo 540p (avec audio)
+e2d2480b	secondes de vidéo 540p (sans audio)
+aed1aa9e	secondes de vidéo 720P
+71536b6a	secondes de vidéo 720P avec audio
+c3a343a6	secondes de vidéo 720P sans audio
+d2b4c5a6	secondes de vidéo 720p
+ee4973d1	secondes de vidéo 720p (avec audio)
+30004f12	secondes de vidéo 720p (sans audio)
+50e2c096	secondes de vidéo 720p/1080p avec audio
+41db4529	secondes de vidéo 768p
+78a48fcd	secondes de vidéo (généré, avec audio natif)
+17915192	secondes de vidéo (généré, sans audio)
+9c706dca	secondes de vidéo, petit côté jusqu'à 1080 px
+bbd2d2c1	secondes de vidéo, petit côté jusqu'à 1440 px
+0144a8f6	secondes de vidéo, petit côté jusqu'à 2176 px
+1e97bfc9	secondes de vidéo, petit côté jusqu'à 720 px
+b12e97ac	secondes d’audio
+c6313614	secondes d'audio (à partir de)
+14855c3c	tâche
+8bf1bd0c	tâches
+b67c77b3	vidéos de 5 s en 1080p
+f756cdf2	audios de 10 s maximum
+34a71aea	audios de 5 s maximum

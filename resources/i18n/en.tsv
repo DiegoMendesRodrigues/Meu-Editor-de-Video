@@ -525,7 +525,6 @@
 3ee84c6e	Effects track
 3f2796ef	App infrastructure
 3f37c218	Import progress
-3f3a9f9e	Graphics
 3f8b3ca7	Add {0} keyframe at this moment
 3fba8694	Keyframe interpolation
 3fee37c3	Full HD horizontal video for YouTube. Keeps the project frame rate.
@@ -792,7 +791,6 @@
 63257e4f	Computing SHA-256 hash…
 633366cb	The clip is not a text.
 635c4024	Use GPU
-638d754c	Frame {0:N0} of {1:N0}
 63b910bf	The project contains inconsistent data:\n• {0}
 63dc024a	Remove pack
 63e2bbaf	Continue
@@ -1105,7 +1103,6 @@
 8bd535e8	Reframe to {0}:{1}
 8bf6d35e	Change LUT
 8cdd8b73	An unexpected error occurred. Technical details were recorded in the log.
-8ceb5546	 · {0:0.#} frames/s
 8cf2f985	Mids
 8cf68614	Shift all subtitles
 8d25baae	Clear completed
@@ -1554,7 +1551,6 @@ c628bd83	UpdateTrackCommand can only change track properties.
 c62f017a	Transcribing speech…
 c62ff1b1	Local execution of AI models (CPU/GPU)
 c651f92c	Split clip
-c6985a35	{0:0.#}% · {1}{2}{3} · elapsed {4}{5}
 c6b8e501	Unknown processor
 c6d3c6e0	Line
 c6d42e7a	Could not complete
@@ -3081,7 +3077,7 @@ b99cf319	{0} (reported)
 d75c989a	{0} has an invalid path: use a relative path starting with '/', without host, scheme or '..'.
 09d1ee0f	{0} has an invalid capability code '{1}'.
 8994673a	{0} has an invalid HTTP method '{1}'.
-35b81d78	{0} {1} × {2}.
+d678c693	{0} × {1}.
 af744d2f	{0}.exemplo.invalid
 20a6c584	{0}: parameter '{1}' has a minimum greater than the maximum.
 676c8468	{0}: parameter '{1}' is a choice with no options.
@@ -3307,7 +3303,6 @@ c713c032	1M tokens (image, output)
 9c385a2c	1M tokens (output)
 e4233ccb	1M tokens (output, image)
 ddd4b990	1M tokens (text, input)
-0566fddb	5 seconds of video
 fafeeb7c	extra per second with HDR (1080p)
 3f9b547e	extra per second with HDR (4K)
 396739f3	credit
@@ -3332,7 +3327,6 @@ b33625f4	million tokens (text, cached input)
 5f2dbe4a	million tokens (text, output)
 31ae9381	million tokens (text/reasoning, input)
 8ea36bfb	million tokens (text/reasoning, output)
-f9f6af73	second of video
 13070fad	second of video 1080p
 574415a2	second of video 1080p (with audio)
 aa7c2fea	second of video 1080p (without audio)
@@ -3629,17 +3623,6 @@ df613a88	image (1k, no input image)
 546272e0	image (2k)
 abc8f6db	upscaled image (2K/4K/8K)
 477bdf1d	started minute of music
-4a61ac84	per 1,000 characters
-e3c42ef1	per image
-404bd9bb	per image (1K/2K; 4K costs double)
-35808f0d	per megapixel
-27564b07	per output megapixel
-77af94d6	per million output image tokens
-28f34eb2	per minute of audio
-0c50e073	per second of 720p video
-3b4c6ab8	per second of 720p/1080p video with audio
-0c68a101	per second of 768p video
-1762a21a	per second of audio
 284c246d	second of video
 42d63002	second of video (1080p)
 81e9dd87	second of video (720p)
@@ -3913,7 +3896,6 @@ cea965c1	xinntao/Real-ESRGAN RealESRGAN_x4plus (ONNX export: SceneWorks/real-esr
 0f17cf7d	 (upscaled {0}x{1}).mp4
 6af1555a	 (recommended)
 727376eb	 Estimated time on this computer for the selected section: {0}.
-163f0a99	 {0}For anime or cartoon video, prefer APISR. Processing runs on this computer and may take a while; you can cancel at any time.
 d33ff793	 · not installed
 b4e5934c	The AI will use the graphics card.
 b07d866d	The AI will use the processor (the graphics card is turned off in settings or unavailable).
@@ -5152,3 +5134,141 @@ d739f711	Last image of the video (optional). Cannot be combined with reference i
 b0a3bf55	Hide this model from the lists
 78772827	Hide or show the model in the lists
 6db5237a	Hidden
+2d6c4914	Subtitles {0}
+b7890d67	Graphics {0}
+9235e079	Text {0}
+2f5be061	MODNet (person cutout)
+3248fb28	ZHKKKe/MODNet (ONNX export Xenova/modnet)
+68920ace	Separates people from the background to remove or replace it and to track the person. Included in the app.
+5d58efdf	Enlarges and refines an image (2x to 16x), adding detail.
+55ba00a2	Generates images from text (up to 4k).
+d3eeae0e	Low-latency text to speech, 32 languages, up to 40,000 characters per request.
+6af082c9	Real-time text to speech (median latency of about 100 ms), 90+ languages.
+59650ef1	Expressive real-time text to speech (about 165 ms), 70+ languages.
+d52306d8	Expressive text to speech, 70+ languages, up to 5,000 characters per request.
+716db72b	ElevenLabs’ most expressive text to speech, 90+ languages, up to 100,000 characters per request.
+45fb0006	Fast text to speech (about 135 ms), English only, up to 30,000 characters per request.
+7b8cc823	Text to speech, 29 languages, up to 10,000 characters per request.
+2342e264	Batch speech to text, 90+ languages.
+3ec890ba	Batch speech to text, the most accurate for recorded audio, 90+ languages, separates up to 32 speakers.
+4df87366	Short video (4 to 15 s) from text or an image, with audio. The cheapest version of Seedance 2.0.
+4720f4c8	Video of an avatar speaking the given text (Avatar IV).
+3d695870	image (1K/2K; 4K costs double)
+1f0e2be9	million output image tokens
+ee59aa9a	second of 720p/1080p video with audio
+345a70ab	second of audio
+1c0ec209	Kling Video 2.6 Pro (text to video)
+17880a8f	FLUX 3 Max (video)
+2074dfb5	HeyGen Avatar Video
+c0a80002	HeyGen Voice (narration)
+b4d0ae3c	HeyGen Lipsync (lip sync)
+40fc5774	Vidu Q1 Image
+eb42f4ea	Vidu Q2 Image
+ce564646	Vidu Audio 1.0
+3b3bdb12	 · {0} frames/s
+9952b1c1	Frame {0} of {1}
+39f3946b	{0}% · {1} · elapsed {2}
+683a4cfc	5 seconds of video
+8e09de3c	credits
+855d5d8a	30-second tracks
+f98432a8	hours of audio
+bf39b0d8	images
+d75d3252	images (1K/2K/4K/8K)
+c2bca0b1	images (1K/2K; 4K costs double)
+b0238973	images (1k)
+32403c87	images (1k, low quality)
+10d588a5	images (1k, no input image)
+477fc2ec	images (2k)
+cc4e5b5e	images 1.5K
+1932898d	images 1024x1024, 4 steps
+93edfb6d	1080p images
+4492cfae	images 1K
+3b6dd26e	images 2.5K
+42a93520	images 2K
+0821e453	images 3.5K
+dbc1b271	images 4K
+8a577e17	images 768x768
+05399efe	images 8K
+8bbe4b14	images (above 1536x1536 up to 2048x2048)
+58ef7b4c	upscaled images (2K/4K/8K)
+1bae604f	images (up to 1536x1536)
+9fe7c3b5	images up to 2K, high quality
+709e2f18	images up to 2K, low quality
+63fc5fb1	images up to 2K, very low quality
+e322ec7c	images up to 2K, medium quality
+eaba4873	output images
+c253d904	1.5K output images
+937bbde9	1K output images
+d2b2753d	2K output images
+5429cee6	exact-size output images
+a04bdeff	megapixel
+2bb37d7d	megapixels
+874d4754	megapixels (1 MP = 1024x1024)
+a3f8c72a	megapixels (rounded up)
+54556afc	megapixels (output)
+8e7694dd	million tokens (image, cached input)
+18f038f3	million tokens (image, input)
+eb45f040	million tokens (image, output)
+99192388	million output image tokens
+38fd21dc	million tokens (text, cached input)
+def72002	million tokens (text, input)
+c92ec8be	million tokens (text, output)
+039eda4a	million tokens (text/reasoning, input)
+368d8de2	million tokens (text/reasoning, output)
+55269332	minutes of output track
+be864ed7	minutes of audio
+13f91adb	minutes of output audio
+591830cb	started minutes of music
+138f885f	second
+324ea98f	seconds
+a9afff45	seconds of video
+9ff5c559	seconds of video (1080p)
+59704411	seconds of video (720p)
+f35c0442	seconds of video (720p, input + output)
+75630d4a	seconds of video (720p, quality)
+f280c9d8	seconds of video (720p, reference + new segment)
+2239ce17	seconds of video (720p, no reference video)
+4954e59d	seconds of video (768p)
+7eac2940	seconds of 1080P video
+cc416f7a	seconds of 1080P video with audio
+b484d167	seconds of 1080P video without audio
+be39b0a9	seconds of video 1080p
+a8fa2374	seconds of video 1080p (with audio)
+183c3c44	seconds of video 1080p (24 fps source)
+0e5823dc	seconds of video 1080p (without audio)
+6c628724	seconds of video 1440p
+9093a78e	seconds of video 2160p (4K)
+0bc1b56f	seconds of video 2K
+d82b33a7	seconds of video 2K (1440p)
+4c68a6ec	seconds of video 360p
+f61028b0	seconds of video 360p (with audio)
+56eb3a7a	seconds of video 360p (without audio)
+5a2c081a	seconds of 480P video
+c518e575	seconds of video 480p
+951dcb3e	seconds of video 4K
+c720cf03	seconds of video 4K (24 fps source)
+6ab5cd22	seconds of video 4k
+a1c38360	seconds of 540p video
+3e18f6fd	seconds of video 540p (with audio)
+e2d2480b	seconds of video 540p (without audio)
+aed1aa9e	seconds of 720P video
+71536b6a	seconds of 720P video with audio
+c3a343a6	seconds of 720P video without audio
+d2b4c5a6	seconds of video 720p
+ee4973d1	seconds of video 720p (with audio)
+30004f12	seconds of video 720p (without audio)
+50e2c096	seconds of 720p/1080p video with audio
+41db4529	seconds of video 768p
+78a48fcd	seconds of video (generated, with native audio)
+17915192	seconds of video (generated, without audio)
+9c706dca	seconds of video, short side up to 1080 px
+bbd2d2c1	seconds of video, short side up to 1440 px
+0144a8f6	seconds of video, short side up to 2176 px
+1e97bfc9	seconds of video, short side up to 720 px
+b12e97ac	seconds of audio
+c6313614	seconds of audio (starting at)
+14855c3c	task
+8bf1bd0c	tasks
+b67c77b3	5 s 1080p videos
+f756cdf2	audio clips up to 10 s
+34a71aea	audio clips up to 5 s

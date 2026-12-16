@@ -286,11 +286,11 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
     private string HardwareText()
     {
         var h = _upscale.Hardware;
-        var gpu = h.GpuName.Length == 0 ? "sem placa de vídeo detectada"
-            : h.VideoMemoryGb > 0 ? $"{h.GpuName} ({h.VideoMemoryGb.ToString("0.#", Pt)} GB de memória de vídeo)"
-            : h.Dedicated ? h.GpuName : $"{h.GpuName} (integrada)";
-        var use = h.GpuInUse ? "A IA usará a placa de vídeo." : "A IA usará o processador (a placa de vídeo está desligada nas configurações ou indisponível).";
-        return $"Seu computador: {gpu}; {h.MemoryGb.ToString("0.#", Pt)} GB de memória. {use}";
+        var gpu = h.GpuName.Length == 0 ? Translator.T("sem placa de vídeo detectada")
+            : h.VideoMemoryGb > 0 ? Translator.F("{0} ({1} GB de memória de vídeo)", h.GpuName, h.VideoMemoryGb.ToString("0.#", Pt))
+            : h.Dedicated ? h.GpuName : Translator.F("{0} (integrada)", h.GpuName);
+        var use = Translator.T(h.GpuInUse ? "A IA usará a placa de vídeo." : "A IA usará o processador (a placa de vídeo está desligada nas configurações ou indisponível).");
+        return Translator.F("Seu computador: {0}; {1} GB de memória. {2}", gpu, h.MemoryGb.ToString("0.#", Pt), use);
     }
 
     /// <summary>Lê o trecho do clipe selecionado (arquivo, tamanho, taxa e intervalo de origem), ou nulo.</summary>
@@ -373,7 +373,7 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             SpeechStatus = StatusText(SpeechAvailable, Ready(ModelCapability.SpeechRecognition));
             VoiceStatus = StatusText(VoiceAvailable, Ready(ModelCapability.SpeechEnhancement));
             VadStatus = StatusText(VadAvailable, Ready(ModelCapability.VoiceActivity));
-            EnhancerStatus = StatusText(EnhancerAvailable, $"Pronto · {_enhancer.ModelName}");
+            EnhancerStatus = StatusText(EnhancerAvailable, Translator.F("Pronto · {0}", Translator.T(_enhancer.ModelName)));
             var voiceEntry = VoiceAvailable ? null : _installer.Catalog.Find(VoiceModelId);
             VoiceNeedsInstall = voiceEntry is not null;
             VoiceInstallText = voiceEntry is null ? "" : $"Instalar o modelo de melhoria de voz ({ModelItemViewModel.FormatBytes(voiceEntry.TotalBytes)})";
@@ -443,13 +443,13 @@ public sealed partial class AiInspectorViewModel : ObservableObject, IDisposable
             ?? UpscaleChoices.FirstOrDefault();
         var best = _upscaleOptions.FirstOrDefault(o => o.Recommended);
         UpscaleAdvice = HardwareText() + " "
-            + (best is null ? "" : $"Indicado: {Translator.T(best.Name)}. ")
-            + "Em vídeo de anime ou desenho, prefira o APISR. O processamento é feito neste computador e pode demorar; você pode cancelar a qualquer momento.";
+            + (best is null ? "" : Translator.F("Indicado: {0}. ", Translator.T(best.Name)))
+            + Translator.T("Em vídeo de anime ou desenho, prefira o APISR. O processamento é feito neste computador e pode demorar; você pode cancelar a qualquer momento.");
         UpdateUpscaleDetail();
     }
 
     private string Ready(ModelCapability capability) =>
-        _models.Find(capability) is { } m ? $"Pronto · {m.Manifest.Name} {m.Manifest.Version}" : Install;
+        _models.Find(capability) is { } m ? Translator.F("Pronto · {0} {1}", Translator.T(m.Manifest.Name), m.Manifest.Version) : Install;
 
     /// <summary>Clipe de vídeo/imagem selecionado.</summary>
     private (Track Track, Clip Clip)? VisualClip()

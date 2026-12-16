@@ -10,6 +10,7 @@ using MeuEditorDeVideo.Application.Export;
 using MeuEditorDeVideo.Core.Export;
 
 using MeuEditorDeVideo.Presentation.Services;
+using MeuEditorDeVideo.Presentation.Localization;
 
 namespace MeuEditorDeVideo.Presentation.ViewModels.Export;
 
@@ -71,15 +72,15 @@ public sealed partial class RenderJobViewModel(RenderJob job) : ObservableObject
         Percent = Math.Round(p.Fraction * 100, 1);
         var stage = p.Stage switch
         {
-            RenderStage.Preparing => "Preparando",
-            RenderStage.Encoding => string.Create(PtBr, $"Quadro {p.FramesDone:N0} de {p.TotalFrames:N0}"),
-            RenderStage.Muxing => "Gravando o arquivo",
-            _ => "Verificando o resultado",
+            RenderStage.Preparing => Translator.T("Preparando"),
+            RenderStage.Encoding => Translator.F("Quadro {0} de {1}", p.FramesDone.ToString("N0", PtBr), p.TotalFrames.ToString("N0", PtBr)),
+            RenderStage.Muxing => Translator.T("Gravando o arquivo"),
+            _ => Translator.T("Verificando o resultado"),
         };
-        var parts = p.Parts > 1 ? $" · arquivo {p.Part} de {p.Parts}" : "";
-        var speed = p.FramesPerSecond > 0 ? string.Create(PtBr, $" · {p.FramesPerSecond:0.#} quadros/s") : "";
-        var eta = p.Remaining is { } r ? $" · faltam {Duration(r)}" : "";
-        Detail = string.Create(PtBr, $"{Percent:0.#}% · {stage}{parts}{speed} · decorrido {Duration(p.Elapsed)}{eta}");
+        var parts = p.Parts > 1 ? Translator.F(" · arquivo {0} de {1}", p.Part, p.Parts) : "";
+        var speed = p.FramesPerSecond > 0 ? Translator.F(" · {0} quadros/s", p.FramesPerSecond.ToString("0.#", PtBr)) : "";
+        var eta = p.Remaining is { } r ? Translator.F(" · faltam {0}", Duration(r)) : "";
+        Detail = Translator.F("{0}% · {1} · decorrido {2}", Percent.ToString("0.#", PtBr), stage + parts + speed, Duration(p.Elapsed)) + eta;
     }
 
     private static string Duration(TimeSpan t) =>

@@ -476,10 +476,10 @@ public sealed class TimelineControl : TimelineSurface
             // Faixa do título.
             dc.DrawRectangle(Solid(110, 0, 0, 0), null, new Rect(rect.Left, rect.Top, rect.Width, 16));
             var label = asset?.Name ?? (clip.IsText ? Presentation.ViewModels.Inspector.ClipInspectorViewModel.TextTitle(clip.Text!)
-                : clip.Shape is { } shapeStyle ? "◆ " + ShapePresets.Name(shapeStyle)
-                : clip.IsAdjustment ? "☰ Camada de ajuste"
-                : clip.IsCompound ? "⧉ " + (vm.Project?.Sequences.Find(s => s.Id == clip.NestedSequenceId)?.Name ?? "Clipe composto")
-                : "Clipe");
+                : clip.Shape is { } shapeStyle ? "◆ " + Translator.T(ShapePresets.Name(shapeStyle))
+                : clip.IsAdjustment ? Translator.T("☰ Camada de ajuste")
+                : clip.IsCompound ? "⧉ " + (vm.Project?.Sequences.Find(s => s.Id == clip.NestedSequenceId)?.Name ?? Translator.T("Clipe composto"))
+                : Translator.T("Clipe"));
             if (!clip.Enabled) label = "⊘ " + label;
             if (clip.Masks.Count > 0) label = "◐ " + label;
             if (clip.Stabilization is { Enabled: true }) label = "⌖ " + label;
