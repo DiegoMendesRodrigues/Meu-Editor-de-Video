@@ -14,7 +14,7 @@ certificado de assinatura de código**. Quem instala pela Store não vê o aviso
 | `installer/Store/Package.appxmanifest` | Manifesto do pacote: identidade, Windows 11, associação de arquivos `.med`, capacidades e dependência do runtime do Visual C++. |
 | `installer/Store/store.json` | Identidade reservada no Partner Center (preencher no passo 3). |
 | `installer/Store/LISTAGEM_*.md` (`PT-BR`, `EN-US`, `ES-ES`, `PT-PT`, `FR-FR`, `DE-DE`) | Textos da página da loja nos seis idiomas do programa: descrição, novidades, recursos, palavras-chave, requisitos e legendas das capturas. |
-| `installer/Store/capturas/<idioma>/` (`pt-BR`, `en-US`, `es-ES`, `pt-PT`, `fr-FR`, `de-DE`) | Capturas de tela (1938 × 1038) para cada listagem, com o programa no idioma dela. |
+| `installer/Store/capturas/<idioma>/` (`pt-BR`, `en-US`, `es-ES`, `pt-PT`, `fr-FR`, `de-DE`) | Dez capturas de tela (1920 × 1080) para cada listagem, com o programa no idioma dela. |
 | `POLITICA_DE_PRIVACIDADE.md` | Política de privacidade (precisa estar publicada num endereço público). |
 
 ## 1. Conta de desenvolvedor
@@ -55,7 +55,7 @@ pwsh scripts/build-msix.ps1
 O script publica o aplicativo (self-contained, x64), gera os ícones em todas as escalas a partir de `Imagens/Ícone`,
 preenche o manifesto e cria `artifacts/store/MeuEditorDeVideo_<versão>_x64.msix`.
 
-- A versão vem de `Directory.Build.props` e vira `1.5.0.0`. A Store exige que a quarta parte seja `0`.
+- A versão vem de `Directory.Build.props` e vira `1.6.0.0`. A Store exige que a quarta parte seja `0`.
 - **A cada nova submissão, aumente `<Version>`** em `Directory.Build.props`: a Store recusa pacote com versão igual ou
   menor que a já publicada.
 - Sem a identidade preenchida, o script para com uma mensagem (exceto com `-TestSign`).
@@ -73,7 +73,7 @@ Depois, num PowerShell **como administrador**, rode os dois comandos que o scrip
 
 ```powershell
 Import-Certificate -FilePath 'artifacts\store\certificado-de-teste.cer' -CertStoreLocation Cert:\LocalMachine\TrustedPeople
-Add-AppxPackage -Path 'artifacts\store\MeuEditorDeVideo_1.5.0.0_x64.msix'
+Add-AppxPackage -Path 'artifacts\store\MeuEditorDeVideo_1.6.0.0_x64.msix'
 ```
 
 Confira:
@@ -166,7 +166,7 @@ O Meu Editor de Vídeo é um aplicativo de área de trabalho Win32 (Avalonia/.NE
 
 Não é necessário login nem conta. Na primeira execução aparece a janela de boas-vindas: preencha o nome, escolha idioma e tema e clique em "Salvar as preferências". Depois o aplicativo abre direto no editor, com um projeto sem título. Para testar: importe um vídeo (Importar Mídia), adicione-o à linha do tempo e clique em "Exportar". A interface pode ser trocada para inglês, espanhol, francês, alemão ou português de Portugal em Ferramentas › Configurações… › Geral (o programa reinicia no novo idioma).
 
-O aplicativo só usa a internet em quatro situações, todas iniciadas pelo usuário ou desligáveis. (1) Ferramentas › Modelos de IAs Locais › Instalar: baixa modelos de IA (arquivos de dados ONNX/GGML, não executáveis) de endereços HTTPS fixos em huggingface.co e github.com, conferindo o SHA-256 de cada arquivo. (2) Ajuda › Verificar atualizações (e uma verificação a cada 30 dias, que o usuário pode desligar) apenas consulta o número da versão mais recente. (3) Configurações › Geral › Instalar um novo idioma lê a lista de idiomas do site do aplicativo e baixa o pacote escolhido. (4) NOVO na versão 1.5.0: a Central de IAs Remotas e na Nuvem (Ferramentas › Central de IAs Remotas e na Nuvem) é um recurso OPCIONAL que vem DESLIGADO. Só depois que o usuário liga, cadastra a chave de API de um provedor de IA de terceiros (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, Kie.ai, Alibaba Cloud Model Studio, BytePlus ModelArk ou Vidu) e confirma uma janela de consentimento a cada envio, o aplicativo envia ao provedor escolhido, por HTTPS e direto ao endereço dele (sem servidor intermediário), apenas o texto e os arquivos mostrados na janela. A chave fica no cofre de credenciais do Windows (Credential Manager). Nenhum dado é enviado ao desenvolvedor e nada é enviado sem a autorização do usuário. Para testar a certificação não é preciso ligar a Central nem ter chave: todos os demais recursos funcionam sem ela.
+O aplicativo só usa a internet em quatro situações, todas iniciadas pelo usuário ou desligáveis. (1) Ferramentas › Modelos de IAs Locais › Instalar: baixa modelos de IA (arquivos de dados ONNX/GGML, não executáveis) de endereços HTTPS fixos em huggingface.co e github.com, conferindo o SHA-256 de cada arquivo. (2) Ajuda › Verificar atualizações (e uma verificação a cada 30 dias, que o usuário pode desligar) apenas consulta o número da versão mais recente. (3) Configurações › Geral › Instalar um novo idioma lê a lista de idiomas do site do aplicativo e baixa o pacote escolhido. (4) A Central de IAs Remotas e na Nuvem (Ferramentas › Central de IAs Remotas e na Nuvem) é um recurso OPCIONAL que vem DESLIGADO. Só depois que o usuário liga, cadastra a chave de API de um provedor de IA de terceiros (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, Kie.ai, Alibaba Cloud Model Studio, BytePlus ModelArk ou Vidu) e confirma uma janela de consentimento a cada envio, o aplicativo envia ao provedor escolhido, por HTTPS e direto ao endereço dele (sem servidor intermediário), apenas o texto e os arquivos mostrados na janela. A chave fica no cofre de credenciais do Windows (Credential Manager). Nenhum dado é enviado ao desenvolvedor e nada é enviado sem a autorização do usuário. Para testar a certificação não é preciso ligar a Central nem ter chave: todos os demais recursos funcionam sem ela.
 ```
 
 Clique em **Enviar para a Store**. A certificação costuma levar de algumas horas a três dias úteis.
@@ -182,8 +182,9 @@ O aplicativo já existe na Store; cada versão nova é uma **nova submissão** d
    (a versão 1.3.0 foi a anterior à 1.4.0).
 2. Atualize a seção "O que há de novo nesta versão" dos seis `installer/Store/LISTAGEM_*.md`, cada um no seu idioma
    (até 1.500 caracteres).
-3. Se a interface mudou bastante, refaça as capturas de cada pasta de `installer/Store/capturas/` (PNG de 1938 × 1038,
-   com o programa no idioma da pasta).
+3. Se a interface mudou bastante, refaça as capturas de cada pasta de `installer/Store/capturas/` (PNG de 1920 × 1080,
+   com o programa no idioma da pasta): o teste `CapturasDasPaginasDoSiteTests`, com `MED_GERAR_CAPTURAS_LOJA=<installer/Store/capturas>`,
+   gera as dez nos seis idiomas.
 4. Feche o Meu Editor de Vídeo, se estiver aberto (o build não consegue substituir os arquivos em uso), e gere o
    pacote:
 

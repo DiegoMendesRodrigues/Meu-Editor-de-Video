@@ -28,7 +28,7 @@ namespace MeuEditorDeVideo.DesktopTests;
 /// real, com vídeos reais importados, o motor de pré-visualização, os efeitos e os modelos de IA instalados; só a Central de IA usa dados de
 /// exemplo (sem rede e sem chaves). Só roda com <c>MED_GERAR_CAPTURAS_PAGINAS=&lt;pasta telas do site&gt;</c> e
 /// <c>MED_VIDEOS_DEMO=&lt;pasta com Praia.mp4, Floresta Amazônica.mp4, Leitura.mp4, Casa.mp4&gt;</c>, mais <c>MED_NARRACAO=&lt;.wav com fala&gt;</c>.
-/// <c>MED_GERAR_CAPTURAS_IDIOMAS</c> (lista) e
+/// Com <c>MED_GERAR_CAPTURAS_LOJA</c>, as dez capturas da Microsoft Store saem na mesma passada. <c>MED_GERAR_CAPTURAS_IDIOMAS</c> (lista) e
 /// <c>MED_CAPTURAS_ITENS</c> (lista de nomes de arquivo, sem extensão) limitam o que é gerado.
 /// </summary>
 public partial class CapturasDasPaginasDoSiteTests
@@ -193,12 +193,12 @@ public partial class CapturasDasPaginasDoSiteTests
             public Task<IReadOnlyList<MeuEditorDeVideo.Core.Languages.LanguagePackInfo>> FetchAsync(CancellationToken cancellationToken = default) =>
                 Task.FromResult<IReadOnlyList<MeuEditorDeVideo.Core.Languages.LanguagePackInfo>>(
                 [
-                    new("da-DK", "Dansk", "Danish", "1.1.90", "1.5.0", "da.zip", 151_713, new string('a', 64), 100),
-                    new("nl-NL", "Nederlands", "Dutch", "1.1.90", "1.5.0", "nl.zip", 156_437, new string('b', 64), 100),
-                    new("id-ID", "Bahasa Indonesia", "Indonesian", "1.1.90", "1.5.0", "id.zip", 144_876, new string('c', 64), 100),
-                    new("it-IT", "Italiano", "Italian", "1.1.90", "1.5.0", "it.zip", 153_987, new string('d', 64), 100),
-                    new("fil-PH", "Tagalog", "Tagalog", "1.1.90", "1.5.0", "fil.zip", 154_098, new string('e', 64), 100),
-                    new("tr-TR", "Türkçe", "Turkish", "1.1.90", "1.5.0", "tr.zip", 154_549, new string('f', 64), 100),
+                    new("da-DK", "Dansk", "Danish", "1.1.91", "1.5.0", "da.zip", 151_713, new string('a', 64), 100),
+                    new("nl-NL", "Nederlands", "Dutch", "1.1.91", "1.5.0", "nl.zip", 156_437, new string('b', 64), 100),
+                    new("id-ID", "Bahasa Indonesia", "Indonesian", "1.1.91", "1.5.0", "id.zip", 144_876, new string('c', 64), 100),
+                    new("it-IT", "Italiano", "Italian", "1.1.91", "1.5.0", "it.zip", 153_987, new string('d', 64), 100),
+                    new("fil-PH", "Tagalog", "Tagalog", "1.1.91", "1.5.0", "fil.zip", 154_098, new string('e', 64), 100),
+                    new("tr-TR", "Türkçe", "Turkish", "1.1.91", "1.5.0", "tr.zip", 154_549, new string('f', 64), 100),
                 ]);
         }
 
@@ -401,7 +401,7 @@ public partial class CapturasDasPaginasDoSiteTests
             {
                 using var frente = Fotografar(dialogo, nome + "-dialogo");
                 using var fundo = Fotografar(Janela, nome + "-fundo");
-                const int L = 1600, A = 900;
+                const int L = 1920, A = 1080;
                 using var tela = new SKBitmap(L, A);
                 using (var c = new SKCanvas(tela))
                 {
@@ -466,6 +466,27 @@ public partial class CapturasDasPaginasDoSiteTests
             }
         }
 
+        /// <summary>Capturas que também servem à página da Microsoft Store, na ordem em que aparecem lá.</summary>
+        private static readonly Dictionary<string, string> DaLoja = new()
+        {
+            ["inicio-editor"] = "1-edicao", ["cor-editor"] = "2-cor", ["efeitos-editor"] = "3-efeitos", ["exportacao-janela"] = "4-exportacao",
+            ["composicao-editor"] = "5-composicao", ["ia-local-assistente"] = "6-assistente", ["central-catalogo"] = "7-central-de-ia",
+            ["geracao-tarefas"] = "8-ia-remota-tarefas", ["geracao-biblioteca"] = "9-biblioteca-ia", ["audio-editor"] = "10-audio-e-legendas",
+        };
+
+        /// <summary>PNG de 1920 × 1080 em <c>MED_GERAR_CAPTURAS_LOJA=&lt;pasta installer/Store/capturas&gt;</c>, na pasta do idioma da listagem.</summary>
+        private void GravarParaALoja(SKBitmap foto, string nome)
+        {
+            if (Environment.GetEnvironmentVariable("MED_GERAR_CAPTURAS_LOJA") is not { Length: > 0 } loja || !DaLoja.TryGetValue(nome, out var arquivo)) return;
+            Assert.Equal(16 / 9.0, foto.Width / (double)foto.Height, 0.01);
+            var pasta = Path.Combine(loja, Idioma switch { "en" => "en-US", "es" => "es-ES", "fr" => "fr-FR", "de" => "de-DE", _ => Idioma });
+            Directory.CreateDirectory(pasta);
+            using var cheia = foto.Resize(new SKImageInfo(1920, 1080), new SKSamplingOptions(SKCubicResampler.Mitchell));
+            using var imagem = SKImage.FromBitmap(cheia);
+            using var dados = imagem.Encode(SKEncodedImageFormat.Png, 100);
+            File.WriteAllBytes(Path.Combine(pasta, arquivo + ".png"), dados.ToArray());
+        }
+
         private void Gravar(SKBitmap foto, string nome, int larguraMaxima)
         {
             var largura = Math.Min(foto.Width, larguraMaxima);
@@ -474,6 +495,7 @@ public partial class CapturasDasPaginasDoSiteTests
             using var imagem = SKImage.FromBitmap(menor);
             using var dados = imagem.Encode(SKEncodedImageFormat.Webp, 86);
             File.WriteAllBytes(Path.Combine(_saida, nome + ".webp"), dados.ToArray());
+            GravarParaALoja(foto, nome);
         }
 
         public void Dispose()

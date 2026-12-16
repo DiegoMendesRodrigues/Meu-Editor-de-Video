@@ -4,21 +4,9 @@ Questo manuale spiega come installare, usare e configurare Meu Editor de Vídeo.
 
 I testi in **grassetto** sono nomi di menu, pulsanti e opzioni. Il simbolo › separa i livelli di un menu: **File › Esporta…** significa aprire il menu File e scegliere Esporta.
 
-## Novità delle versioni 1.5.0 e 1.4.1
+## Novità delle versioni 1.6.0, 1.5.0 e 1.4.1
 
-**Versione 1.5.0 (7 dicembre 2026): IA remote e nel cloud.** La grande novità è il **Centro delle IA remote e nel cloud**, che collega l'editor a provider esterni di intelligenza artificiale (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen e Kie.ai) per generare immagini, video e voci e per scrivere testi, con la tua chiave API. È disattivato per impostazione predefinita, e nulla lascia il tuo computer senza la tua autorizzazione a ogni invio. Trovi i dettagli in **Centro delle IA remote e nel cloud**, nella sezione **Intelligenza artificiale**.
-
-![Catalogo dei modelli, con i filtri, l'elenco dei modelli e il modulo del modello scelto.](imagens/en/central-catalogo.jpg)
-
-- **Panoramica, Provider e Catalogo dei modelli:** registra la chiave di ogni provider, controlla il saldo e filtra i modelli per provider, tipo di contenuto e cosa fa il modello.
-- **Confronto dei prezzi e Simulatore di costi:** stima il costo prima di inviare qualsiasi cosa.
-- **Consenso a ogni invio, limiti di costo e Cronologia dei consumi:** vedi che cosa verrà inviato, controlli quanto spendi e segui il consumo per periodo e per provider.
-- **Attività e Visualizzatore di test:** segui la generazione, annulla quando il provider lo permette e guarda e ascolta il risultato prima di decidere che cosa farne.
-- **Libreria dei risultati:** ogni risultato completato viene scaricato una sola volta nella cartella Library, con miniatura, filtri e pulsanti per inserirlo nel progetto.
-- **IA remota nell'editor:** la scheda **IA remota** del pannello Proprietà invia richieste alle IA remote usando la clip selezionata e i tuoi file multimediali, e inserisce da sola il risultato nella libreria del progetto e nella linea temporale.
-- **Modelli di IA locali:** il menu **Strumenti › Modelli di IA locali** gestisce i modelli che girano sul tuo computer e che continuano a funzionare senza internet.
-
-**Prossima versione (in sviluppo): IA locale per colore, voce, ingrandimento e maschere.** Tutto gira sul tuo computer, senza inviare nulla a internet.
+**Versione 1.6.0 (16 dicembre 2026): IA locale per colore, voce, ingrandimento e maschere.** L'IA locale gira sul tuo computer e non invia nulla a internet; solo il Centro delle IA, facoltativo, usa provider esterni.
 
 - **Colore con l'IA:** **Correggi il colore automaticamente**, palette di colori con un clic e **Abbina colore** nella scheda **IA locale › Colore**; il miglioramento dell'immagine ora accetta anche i modelli Real-ESRGAN e APISR.
 - **Ingrandire il video (4×):** ingrandisce il tratto della clip con il modello scelto per il tuo computer (scheda video o processore), con il tempo stimato.
@@ -32,6 +20,21 @@ I testi in **grassetto** sono nomi di menu, pulsanti e opzioni. Il simbolo › s
 - **Rimuovere l'oggetto più veloce e più sicuro:** il modello MI-GAN (circa 27 MB) riempie lo sfondo sulla scheda video, in circa 0,04 s per fotogramma, e il programma avvisa quando il tracciamento della maschera finisce prima della fine della clip. L'**Assistente virtuale** si apre anche dentro il Centro delle IA.
 - L'**Assistente virtuale** ora risponde anche sulle IA: provider, modelli, prezzi e confronti del Centro delle IA e le IA locali.
 - Un tratto blu separa le sezioni delle schede delle Proprietà, e le attività lunghe mostrano un avviso di avanzamento in cima al pannello.
+- **Immagini e audio con BytePlus e Vidu:** oltre ai video, i due provider ora generano immagini e audio dal Centro delle IA.
+- **Centro delle IA più ordinato:** nascondi dagli elenchi i modelli che non usi, continua a seguire un'attività quando il provider rifiuta l'annullamento e vedi le unità di fatturazione scritte per esteso nel simulatore e nel comparatore.
+- **L'editor ricorda dov'eri:** il pannello Proprietà, il layout, lo zoom e i testi dei moduli di IA restano com'erano quando torni dal Centro delle IA.
+
+**Versione 1.5.0 (7 dicembre 2026): IA remote e nel cloud.** La grande novità è il **Centro delle IA remote e nel cloud**, che collega l'editor a provider esterni di intelligenza artificiale (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen e Kie.ai) per generare immagini, video e voci e per scrivere testi, con la tua chiave API. È disattivato per impostazione predefinita, e nulla lascia il tuo computer senza la tua autorizzazione a ogni invio. Trovi i dettagli in **Centro delle IA remote e nel cloud**, nella sezione **Intelligenza artificiale**.
+
+![Catalogo dei modelli, con i filtri, l'elenco dei modelli e il modulo del modello scelto.](imagens/en/central-catalogo.jpg)
+
+- **Panoramica, Provider e Catalogo dei modelli:** registra la chiave di ogni provider, controlla il saldo e filtra i modelli per provider, tipo di contenuto e cosa fa il modello.
+- **Confronto dei prezzi e Simulatore di costi:** stima il costo prima di inviare qualsiasi cosa.
+- **Consenso a ogni invio, limiti di costo e Cronologia dei consumi:** vedi che cosa verrà inviato, controlli quanto spendi e segui il consumo per periodo e per provider.
+- **Attività e Visualizzatore di test:** segui la generazione, annulla quando il provider lo permette e guarda e ascolta il risultato prima di decidere che cosa farne.
+- **Libreria dei risultati:** ogni risultato completato viene scaricato una sola volta nella cartella Library, con miniatura, filtri e pulsanti per inserirlo nel progetto.
+- **IA remota nell'editor:** la scheda **IA remota** del pannello Proprietà invia richieste alle IA remote usando la clip selezionata e i tuoi file multimediali, e inserisce da sola il risultato nella libreria del progetto e nella linea temporale.
+- **Modelli di IA locali:** il menu **Strumenti › Modelli di IA locali** gestisce i modelli che girano sul tuo computer e che continuano a funzionare senza internet.
 
 **Versione 1.4.1 (4 dicembre 2026).**
 

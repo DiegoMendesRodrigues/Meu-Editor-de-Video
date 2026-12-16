@@ -25,10 +25,10 @@ IMPORTEZ PRESQUE TOUT
 Vidéos MP4, MOV, MKV, WebM, AVI et bien d'autres ; audio MP3, WAV, AAC, FLAC, OGG et Opus ; images JPG, PNG, WebP, TIFF et SVG ; GIF animés et séquences d'images. Des proxys légers gardent le montage fluide, même en 4K.
 
 ENREGISTREZ L'ÉCRAN ET LA WEBCAM
-Enregistrez l'écran, la webcam et le microphone en même temps, choisissez le moniteur, placez la webcam dans un coin et arrêtez avec F10.
+Enregistrez l'écran, la webcam et le microphone en même temps, choisissez le moniteur, placez la webcam dans un coin et arrêtez avec F10. Ctrl+Alt rapproche l'image et suit la souris.
 
 EFFETS, COULEUR ET COMPOSITION
-Transitions, réglages de couleur, courbes, roues chromatiques, LUT, TSL et correspondance des couleurs entre clips ; flou, incrustation (chroma key), masques animés, suivi de mouvement, stabilisation, correction d'objectif et réduction du bruit. Ralenti avec interpolation, rampes de vitesse, lecture inversée, images clés et composition 2,5D avec perspective.
+Transitions, réglages de couleur, courbes, roues chromatiques, LUT, TSL et correspondance des couleurs entre clips ; flou, incrustation (chroma key), masques animés, suivi de mouvement, stabilisation, correction d'objectif et réduction du bruit. Ralenti avec interpolation, rampes de vitesse, lecture inversée, images clés et composition 2,5D avec perspective. Onze effets avec 59 préréglages : cinéma, éclairage, glitch, particules, tilt-shift et autres.
 
 TEXTES ET SOUS-TITRES
 Titres, génériques, bandeaux et textes animés avec contour et ombre. Importez des sous-titres SRT et VTT, modifiez-les dans l'éditeur de sous-titres et exportez-les en fichier ou incrustés dans la vidéo.
@@ -43,6 +43,8 @@ INTELLIGENCE ARTIFICIELLE LOCALE
 • Supprimer les silences et détecter les changements de scène.
 • Améliorer la netteté de l'image, retoucher et flouter les visages.
 • Recadrer automatiquement en 9:16, 1:1 ou 4:5 en suivant la personne.
+• Sélectionner un objet avec le Pinceau intelligent, le suivre dans la vidéo et le supprimer de la scène.
+• Agrandir les vidéos 4×, corriger automatiquement les couleurs et améliorer la voix.
 Les modèles optionnels sont téléchargés une seule fois, depuis les sites officiels de leurs auteurs, uniquement à votre demande. Ensuite, tout fonctionne hors ligne. Utilise la carte graphique (DirectML) lorsqu'elle est disponible.
 
 IA DISTANTES ET DANS LE CLOUD (FACULTATIF)
@@ -61,7 +63,7 @@ SÛR ET PRIVÉ
 Sans compte, sans publicité et sans télémétrie. Les fonctions locales marchent sans Internet. Enregistrement automatique et récupération du projet après une fermeture inattendue.
 
 AUSSI POUR LINUX
-Meu Editor de Vídeo est aussi disponible gratuitement pour Linux (Debian et Ubuntu), sur le site officiel.
+Meu Editor de Vídeo est aussi disponible gratuitement pour Linux (Debian, Ubuntu, Fedora et Arch), sur le site officiel.
 
 Logiciel libre, sous licence GNU GPL version 3 ou ultérieure.
 ```
@@ -75,12 +77,15 @@ Logiciel libre, sous licence GNU GPL version 3 ou ultérieure.
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Version 1.5.0
-• Centre des IA distantes et dans le cloud : connectez des fournisseurs d'IA externes (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, Alibaba, BytePlus, Vidu et Kie.ai) avec votre clé d'API, choisissez le modèle, comparez les prix et estimez le coût avant l'envoi.
-• Désactivé par défaut, avec consentement à chaque envoi, plafonds de dépenses et historique de consommation.
-• Tâches avec visionneuse de tests et Bibliothèque des résultats avec miniatures, filtres et insertion directe sur la timeline.
-• Onglet IA de l'éditeur avec IA distante : le résultat arrive tout seul dans la bibliothèque du projet et sur la timeline.
-• Six langues supplémentaires à installer depuis le logiciel : italien, indonésien, turc, tagalog, néerlandais et danois.
+Version 1.6.0
+• Onze nouveaux effets visuels avec 59 préréglages : cinéma, éclairage, glitch, particules, tilt-shift, duotone et autres.
+• Masques intelligents : le Pinceau intelligent sélectionne un objet en quelques clics et le masque le suit dans la vidéo. Supprimez l'objet, corrigez seulement sa couleur ou floutez l'arrière-plan.
+• IA locale pour la voix, la couleur et l'image : amélioration et embellissement de la voix, correction automatique des couleurs et agrandissement vidéo 4×.
+• Accessoires sur le visage : lunettes, chapeaux, couronne et autres, qui suivent le mouvement.
+• Zoom pendant l'enregistrement de l'écran : Ctrl+Alt rapproche l'image et suit la souris.
+• Trois nouveaux fournisseurs dans le Centre des IA (facultatif) : Alibaba, BytePlus et Vidu.
+• Centre des IA mieux rangé : masquez les modèles inutilisés et consultez des prix et des unités plus clairs.
+• L'Assistant virtuel répond aussi aux questions sur les IA.
 • Manuel d'utilisation et traductions mis à jour.
 ```
 
@@ -145,11 +150,12 @@ Os requisitos são do produto, não da listagem: já ficam preenchidos pela list
 Legendas das capturas (até 200 caracteres cada):
 
 1. `Montage sur plusieurs pistes vidéo, audio et texte, avec aperçu en temps réel.`
-2. `Correction colorimétrique, LUT et effets appliqués d'un double-clic.`
-3. `Transitions entre les clips de la timeline.`
+2. `Correction des couleurs avec comparaison avant et après, préréglages, courbes, roues chromatiques et LUT.`
+3. `Effets visuels avec miniatures et réglages : cinéma, éclairage, glitch, particules et plus.`
 4. `Exportation avec des modèles prêts pour YouTube, Instagram, TikTok, WhatsApp et plus.`
-5. `Modèles d'IA optionnels, installés seulement si vous le souhaitez et exécutés sur votre ordinateur.`
+5. `Composition avec vidéos superposées, masques et titres en calques.`
 6. `Assistant virtuel qui répond à partir du manuel, hors ligne.`
 7. `Centre des IA distantes et dans le cloud : fournisseurs, modèles et prix au même endroit, désactivé par défaut.`
 8. `Tâches des IA distantes, avec vidéo et image générées, états et coûts.`
 9. `Bibliothèque des résultats des IA, avec miniatures, filtres et insertion sur la timeline.`
+10. `Narration et sous-titres synchronisés, avec égaliseur, compresseur, réduction du bruit et autres effets.`

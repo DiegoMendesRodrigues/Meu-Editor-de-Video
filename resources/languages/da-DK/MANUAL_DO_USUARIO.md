@@ -4,21 +4,9 @@ Denne manual forklarer, hvordan du installerer, bruger og konfigurerer Meu Edito
 
 Tekst i **fed** er navne på menuer, knapper og valgmuligheder. Symbolet › adskiller niveauerne i en menu: **Fil › Eksportér…** betyder, at du åbner menuen Fil og vælger Eksportér.
 
-## Nyheder i version 1.5.0 og 1.4.1
+## Nyheder i version 1.6.0, 1.5.0 og 1.4.1
 
-**Version 1.5.0 (7. december 2026): fjern-AI og AI i skyen.** Den store nyhed er **Central for fjern- og cloud-AI**, som forbinder editoren med eksterne udbydere af kunstig intelligens (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen og Kie.ai), så du kan generere billeder, video og stemme og skrive tekster med din egen API-nøgle. Den er slået fra som standard, og intet forlader din computer uden din tilladelse ved hver afsendelse. Se detaljerne i **Central for fjern- og cloud-AI** i afsnittet **Kunstig intelligens**.
-
-![Modelkatalog, med filtrene, modellisten og formularen for den valgte model.](imagens/en/central-catalogo.jpg)
-
-- **Overblik, Udbydere og Modelkatalog:** registrér nøglen for hver udbyder, se saldoen, og filtrér modellerne efter udbyder, type indhold og det, modellen gør.
-- **Prissammenligner og Omkostningssimulator:** estimér omkostningen, før du sender noget.
-- **Samtykke ved hver afsendelse, omkostningsgrænser og Forbrugshistorik:** du ser, hvad der sendes, styrer, hvor meget du bruger, og følger forbruget pr. periode og pr. udbyder.
-- **Opgaver og Testseer:** følg genereringen, annullér, når udbyderen tillader det, og se og hør resultatet, før du beslutter, hvad du vil gøre med det.
-- **Resultatbibliotek:** hvert afsluttet resultat hentes kun én gang til mappen Library, med miniature, filtre og knapper til at indsætte det i projektet.
-- **Fjern-AI i editoren:** fanen **Ekstern AI** i panelet Egenskaber sender anmodninger til fjern-AI'erne med det valgte klip og dine medier og lægger selv resultatet i projektets bibliotek og på tidslinjen.
-- **Lokale AI-modeller:** menuen **Værktøjer › Lokale AI-modeller** administrerer de modeller, der kører på din computer, og som fortsat virker uden internet.
-
-**Næste version (under udvikling): lokal AI til farve, stemme, opskalering og masker.** Alt kører på din computer, uden at der sendes noget til internettet.
+**Version 1.6.0 (16. december 2026): lokal AI til farve, stemme, opskalering og masker.** Den lokale AI kører på din computer og sender intet til internettet; kun den valgfrie AI-central bruger eksterne udbydere.
 
 - **Farve med AI:** **Korrigér farven automatisk**, farvepaletter med ét klik og **Tilpas farve** på fanen **Lokal AI › Farve**; billedforbedringen accepterer nu også Real-ESRGAN- og APISR-modeller.
 - **Opskalér video (4×):** opskalerer klippets udsnit med den model, der er valgt til din computer (grafikkort eller processor), med et skønnet tidsforbrug.
@@ -32,6 +20,21 @@ Tekst i **fed** er navne på menuer, knapper og valgmuligheder. Symbolet › ads
 - **Hurtigere og sikrere Fjern objekt:** modellen MI-GAN (cirka 27 MB) udfylder baggrunden på grafikkortet, på cirka 0,04 s pr. billede, og programmet advarer, når maskens sporing slutter før klippets slutning. Den **Virtuelle assistent** åbner også inde i AI-centralen.
 - Den **Virtuelle assistent** svarer nu også om AI'erne: udbydere, modeller, priser og sammenligninger i AI-centralen samt de lokale AI'er.
 - En blå streg adskiller afsnittene i fanerne i Egenskaber, og langvarige opgaver viser en statusmeddelelse øverst i panelet.
+- **Billeder og lyd med BytePlus og Vidu:** ud over video kan de to udbydere nu også generere billeder og lyd via AI-centralen.
+- **Mere overskuelig AI-central:** skjul de modeller, du ikke bruger, fra listerne, følg fortsat en opgave, når udbyderen afviser annulleringen, og se afregningsenhederne skrevet helt ud i simulatoren og sammenligningen.
+- **Editoren husker, hvor du var:** panelet Egenskaber, layoutet, zoomen og teksterne i AI-formularerne er uændrede, når du vender tilbage fra AI-centralen.
+
+**Version 1.5.0 (7. december 2026): fjern-AI og AI i skyen.** Den store nyhed er **Central for fjern- og cloud-AI**, som forbinder editoren med eksterne udbydere af kunstig intelligens (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen og Kie.ai), så du kan generere billeder, video og stemme og skrive tekster med din egen API-nøgle. Den er slået fra som standard, og intet forlader din computer uden din tilladelse ved hver afsendelse. Se detaljerne i **Central for fjern- og cloud-AI** i afsnittet **Kunstig intelligens**.
+
+![Modelkatalog, med filtrene, modellisten og formularen for den valgte model.](imagens/en/central-catalogo.jpg)
+
+- **Overblik, Udbydere og Modelkatalog:** registrér nøglen for hver udbyder, se saldoen, og filtrér modellerne efter udbyder, type indhold og det, modellen gør.
+- **Prissammenligner og Omkostningssimulator:** estimér omkostningen, før du sender noget.
+- **Samtykke ved hver afsendelse, omkostningsgrænser og Forbrugshistorik:** du ser, hvad der sendes, styrer, hvor meget du bruger, og følger forbruget pr. periode og pr. udbyder.
+- **Opgaver og Testseer:** følg genereringen, annullér, når udbyderen tillader det, og se og hør resultatet, før du beslutter, hvad du vil gøre med det.
+- **Resultatbibliotek:** hvert afsluttet resultat hentes kun én gang til mappen Library, med miniature, filtre og knapper til at indsætte det i projektet.
+- **Fjern-AI i editoren:** fanen **Ekstern AI** i panelet Egenskaber sender anmodninger til fjern-AI'erne med det valgte klip og dine medier og lægger selv resultatet i projektets bibliotek og på tidslinjen.
+- **Lokale AI-modeller:** menuen **Værktøjer › Lokale AI-modeller** administrerer de modeller, der kører på din computer, og som fortsat virker uden internet.
 
 **Version 1.4.1 (4. december 2026).**
 

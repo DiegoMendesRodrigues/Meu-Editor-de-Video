@@ -25,10 +25,10 @@ IMPORTA PRÁCTICAMENTE TODO
 Vídeos MP4, MOV, MKV, WebM, AVI y muchos otros; audio MP3, WAV, AAC, FLAC, OGG y Opus; imágenes JPG, PNG, WebP, TIFF y SVG; GIF animados y secuencias de imágenes. Los proxies ligeros mantienen la edición fluida incluso con vídeo 4K.
 
 GRABA LA PANTALLA Y LA WEBCAM
-Graba la pantalla, la webcam y el micrófono a la vez, elige el monitor, coloca la webcam en una esquina y detén la grabación con F10.
+Graba la pantalla, la webcam y el micrófono a la vez, elige el monitor, coloca la webcam en una esquina y detén la grabación con F10. Un toque en Ctrl+Alt acerca la imagen y sigue al ratón.
 
 EFECTOS, COLOR Y COMPOSICIÓN
-Transiciones, ajustes de color, curvas, ruedas de color, LUT, HSL y igualación de color entre clips; desenfoque, croma, máscaras animadas, seguimiento de movimiento, estabilización, corrección de lente y reducción de ruido. Cámara lenta con interpolación, rampas de velocidad, reproducción inversa, fotogramas clave y composición 2,5D con perspectiva.
+Transiciones, ajustes de color, curvas, ruedas de color, LUT, HSL y igualación de color entre clips; desenfoque, croma, máscaras animadas, seguimiento de movimiento, estabilización, corrección de lente y reducción de ruido. Cámara lenta con interpolación, rampas de velocidad, reproducción inversa, fotogramas clave y composición 2,5D con perspectiva. Once efectos con 59 ajustes predefinidos: cine, iluminación, glitch, partículas, tilt-shift y otros.
 
 TEXTOS Y SUBTÍTULOS
 Títulos, créditos, rótulos y textos animados con contorno y sombra. Importa subtítulos SRT y VTT, edítalos en el editor de subtítulos y expórtalos como archivo o incrustados en el vídeo.
@@ -43,6 +43,8 @@ INTELIGENCIA ARTIFICIAL LOCAL
 • Eliminar los silencios y detectar cambios de escena.
 • Mejorar la nitidez de la imagen, retocar y difuminar rostros.
 • Reencuadrar automáticamente a 9:16, 1:1 o 4:5, siguiendo a la persona.
+• Seleccionar un objeto con el Pincel inteligente, seguirlo en el vídeo y eliminarlo de la escena.
+• Ampliar vídeos a 4×, corregir el color automáticamente y mejorar la voz.
 Los modelos opcionales se descargan una sola vez, de los sitios oficiales de sus autores, solo cuando tú lo pides. Después, todo funciona sin internet. Usa la tarjeta gráfica (DirectML) cuando está disponible.
 
 IAS REMOTAS Y EN LA NUBE (OPCIONAL)
@@ -61,7 +63,7 @@ SEGURO Y PRIVADO
 Sin cuenta, sin anuncios y sin telemetría. Las funciones locales funcionan sin internet. Guardado automático y recuperación del proyecto tras un cierre inesperado.
 
 TAMBIÉN PARA LINUX
-Meu Editor de Vídeo también está disponible gratis para Linux (Debian y Ubuntu), en el sitio web oficial.
+Meu Editor de Vídeo también está disponible gratis para Linux (Debian, Ubuntu, Fedora y Arch), en el sitio web oficial.
 
 Software libre, con licencia GNU GPL versión 3 o posterior.
 ```
@@ -75,12 +77,15 @@ Editor de vídeo completo, con inteligencia artificial que funciona en tu ordena
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Versión 1.5.0
-• Centro de IAs remotas y en la nube: conecta proveedores externos de IA (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, Alibaba, BytePlus, Vidu y Kie.ai) con tu clave de API, elige el modelo, compara precios y estima el coste antes de enviar.
-• Viene desactivado, con consentimiento en cada envío, límites de gasto e historial de consumo.
-• Tareas con visor de pruebas y Biblioteca de resultados con miniaturas, filtros e inserción directa en la línea de tiempo.
-• Pestaña IA del editor con IA remota: el resultado entra solo en la biblioteca del proyecto y en la línea de tiempo.
-• Seis idiomas extra que se instalan desde el propio programa: italiano, indonesio, turco, tagalo, neerlandés y danés.
+Versión 1.6.0
+• Once efectos visuales nuevos, con 59 ajustes predefinidos: cine, iluminación, glitch, partículas, tilt-shift, duotono y otros.
+• Máscaras inteligentes: el Pincel inteligente selecciona un objeto con unos clics y la máscara lo sigue en el vídeo. Elimina el objeto, corrige solo su color o desenfoca el fondo.
+• IA local para voz, color e imagen: mejora y embellecimiento de la voz, corrección automática del color y ampliación de vídeo a 4×.
+• Accesorios en el rostro: gafas, sombreros, corona y otros que siguen el movimiento.
+• Zoom en la grabación de pantalla: un toque en Ctrl+Alt acerca la imagen y sigue al ratón.
+• Tres proveedores nuevos en el Centro de IAs (opcional): Alibaba, BytePlus y Vidu.
+• Centro de IAs más ordenado: oculta los modelos que no usas y consulta precios y unidades más claros.
+• El Asistente virtual también responde sobre las IAs.
 • Manual del usuario y traducciones actualizados.
 ```
 
@@ -145,11 +150,12 @@ Os requisitos são do produto, não da listagem: já ficam preenchidos pela list
 Legendas das capturas (até 200 caracteres cada):
 
 1. `Edición en varias pistas de vídeo, audio y texto, con vista previa en tiempo real.`
-2. `Corrección de color, LUT y efectos aplicados con un doble clic.`
-3. `Transiciones entre los clips de la línea de tiempo.`
+2. `Corrección de color con comparación de antes y después, predefinidos, curvas, ruedas de color y LUT.`
+3. `Efectos visuales con miniaturas y ajustes: cine, iluminación, glitch, partículas y más.`
 4. `Exportación con plantillas listas para YouTube, Instagram, TikTok, WhatsApp y más.`
-5. `Modelos de IA opcionales, instalados solo cuando quieres y ejecutados en tu ordenador.`
+5. `Composición con vídeos superpuestos, máscaras y títulos en capas.`
 6. `Asistente virtual que responde a partir del manual, sin internet.`
 7. `Centro de IAs remotas y en la nube: proveedores, modelos y precios en un solo lugar, desactivado por defecto.`
 8. `Tareas de las IAs remotas, con vídeo e imagen generados, estados y costes.`
 9. `Biblioteca de resultados de las IAs, con miniaturas, filtros e inserción en la línea de tiempo.`
+10. `Narración y subtítulos sincronizados, con ecualizador, compresor, reducción de ruido y otros efectos.`

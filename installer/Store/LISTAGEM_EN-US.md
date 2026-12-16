@@ -24,10 +24,10 @@ IMPORT ALMOST ANYTHING
 MP4, MOV, MKV, WebM, AVI and many other video formats; MP3, WAV, AAC, FLAC, OGG and Opus audio; JPG, PNG, WebP, TIFF and SVG images; animated GIFs and image sequences. Lightweight proxies keep editing smooth even with 4K video.
 
 RECORD YOUR SCREEN AND WEBCAM
-Record the screen, webcam and microphone at the same time, choose the monitor, place the webcam in a corner and stop with F10.
+Record the screen, webcam and microphone at the same time, choose the monitor, place the webcam in a corner and stop with F10. Tap Ctrl+Alt to zoom in and follow the mouse.
 
 EFFECTS, COLOR AND COMPOSITING
-Transitions, color adjustments, curves, color wheels, LUTs, HSL and color matching between clips; blur, chroma key, animated masks, motion tracking, stabilization, lens correction and noise reduction. Slow motion with frame interpolation, speed ramps, reverse playback, keyframes and 2.5D compositing with perspective.
+Transitions, color adjustments, curves, color wheels, LUTs, HSL and color matching between clips; blur, chroma key, animated masks, motion tracking, stabilization, lens correction and noise reduction. Slow motion with frame interpolation, speed ramps, reverse playback, keyframes and 2.5D compositing with perspective. Eleven effects with 59 ready-made presets: cinema, lighting, glitch, particles, tilt-shift and more.
 
 TEXT AND CAPTIONS
 Titles, credits, lower thirds and animated text with outline and shadow. Import SRT and VTT captions, edit them in the caption editor and export them as files or burned into the video.
@@ -42,6 +42,8 @@ LOCAL ARTIFICIAL INTELLIGENCE
 • Remove silent parts and detect scene changes.
 • Sharpen images, retouch and blur faces.
 • Automatically reframe to 9:16, 1:1 or 4:5, following the person.
+• Select an object with the Smart brush, follow it through the video and remove it from the scene.
+• Upscale videos 4×, correct color automatically and enhance voices.
 Optional models are downloaded once, from their authors' official sites, only when you ask. After that, everything works offline. Uses your graphics card (DirectML) when available.
 
 REMOTE AND CLOUD AI (OPTIONAL)
@@ -60,7 +62,7 @@ SAFE AND PRIVATE
 No account, no ads and no telemetry. Local features work without internet. Autosave and project recovery after an unexpected shutdown.
 
 ALSO FOR LINUX
-Meu Editor de Vídeo is also available for free on Linux (Debian and Ubuntu), from the official website.
+Meu Editor de Vídeo is also available for free on Linux (Debian, Ubuntu, Fedora and Arch), from the official website.
 
 Free software, licensed under the GNU GPL version 3 or later.
 ```
@@ -74,12 +76,15 @@ A complete video editor, with artificial intelligence that runs on your computer
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Version 1.5.0
-• Remote and Cloud AI Center: connect external AI providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, Alibaba, BytePlus, Vidu and Kie.ai) with your API key, choose the model, compare prices and estimate the cost before sending.
-• Comes turned off, with consent for every submission, spending limits and a usage history.
-• Tasks with a test viewer and a results Library with thumbnails, filters and direct insertion on the timeline.
-• AI tab in the editor with remote AI: the result goes straight into the project library and onto the timeline.
-• Six extra languages installed inside the program: Italian, Indonesian, Turkish, Tagalog, Dutch and Danish.
+Version 1.6.0
+• Eleven new visual effects with 59 presets: cinema, lighting, glitch, particles, tilt-shift, duotone and more.
+• Smart masks: the Smart brush selects an object with a few clicks and the mask follows it through the video. Remove the object, correct only its color or blur the background.
+• Local AI for voice, color and image: Enhance voice, Beautify voice, automatic color correction and 4× video upscaling.
+• Face accessories: glasses, hats, a crown and more that follow the movement.
+• Zoom while recording the screen: tap Ctrl+Alt to zoom in and follow the mouse.
+• Three new providers in the AI Center (optional): Alibaba, BytePlus and Vidu.
+• A tidier AI Center: hide the models you do not use and see clearer prices and units.
+• The Virtual assistant also answers questions about the AIs.
 • User manual and translations updated.
 ```
 
@@ -143,12 +148,13 @@ Os requisitos são do produto, não da listagem: já ficam preenchidos pela list
 
 Legendas das capturas (até 200 caracteres cada):
 
-1. `Multi-track editing of video, audio and text, with real-time preview.`
-2. `Color correction, LUTs and effects applied with a double-click.`
-3. `Transitions between clips on the timeline.`
+1. `Editing on multiple video, audio and text tracks, with real-time preview.`
+2. `Color correction with before and after comparison, presets, curves, color wheels and LUTs.`
+3. `Visual effects with thumbnails and controls: cinema, lighting, glitch, particles and more.`
 4. `Export with ready-made templates for YouTube, Instagram, TikTok, WhatsApp and more.`
-5. `Optional AI models, installed only when you want and run on your computer.`
+5. `Compositing with overlaid videos, masks and titles in layers.`
 6. `Virtual assistant that answers from the manual, offline.`
 7. `Remote and Cloud AI Center: providers, models and prices in one place, off by default.`
-8. `Remote AI tasks, with generated video and images, statuses and costs.`
-9. `AI results Library, with thumbnails, filters and insertion on the timeline.`
+8. `Remote AI tasks, with generated video and images, status and costs.`
+9. `AI results library, with thumbnails, filters and insertion on the timeline.`
+10. `Synchronized narration and captions, with equalizer, compressor, noise reduction and other effects.`

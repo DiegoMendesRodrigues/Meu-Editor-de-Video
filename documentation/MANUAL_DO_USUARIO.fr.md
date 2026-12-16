@@ -4,21 +4,9 @@ Ce manuel explique comment installer, utiliser et configurer Meu Editor de Víde
 
 Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbole › sépare les niveaux d'un menu : **Fichier › Exporter…** signifie ouvrir le menu Fichier et choisir Exporter.
 
-## Nouveautés des versions 1.5.0 et 1.4.1
+## Nouveautés des versions 1.6.0, 1.5.0 et 1.4.1
 
-**Version 1.5.0 (7 décembre 2026) : IA distantes et dans le cloud.** La grande nouveauté est le **Centre des IA distantes et dans le cloud**, qui connecte l'éditeur à des fournisseurs externes d'intelligence artificielle (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen et Kie.ai) pour générer des images, des vidéos et des voix et rédiger des textes, avec votre propre clé d'API. Il est désactivé par défaut, et rien ne quitte votre ordinateur sans votre autorisation à chaque envoi. Voir les détails dans **Centre des IA distantes et dans le cloud**, à la section **Intelligence artificielle**.
-
-![Catalogue de modèles, avec les filtres, la liste des modèles et le formulaire du modèle choisi.](imagens/fr/central-catalogo.jpg)
-
-- **Vue d'ensemble, Fournisseurs et Catalogue de modèles :** enregistrez la clé de chaque fournisseur, consultez le solde et filtrez les modèles par fournisseur, type de contenu et ce que fait le modèle.
-- **Comparateur de prix et Simulateur de coûts :** estimez le coût avant d'envoyer quoi que ce soit.
-- **Consentement à chaque envoi, limites de coût et Historique de consommation :** vous voyez ce qui sera envoyé, vous contrôlez combien vous dépensez et vous suivez la consommation par période et par fournisseur.
-- **Tâches et Visualiseur de tests :** suivez la génération, annulez quand le fournisseur le permet, et regardez et écoutez le résultat avant de décider ce que vous en faites.
-- **Bibliothèque de résultats :** chaque résultat terminé est téléchargé une seule fois dans le dossier Library, avec une miniature, des filtres et des boutons pour l'insérer dans le projet.
-- **IA distante dans l'éditeur :** l'onglet **IA distante** du panneau Propriétés envoie des demandes aux IA distantes à partir du clip sélectionné et de vos médias, et place automatiquement le résultat dans la bibliothèque du projet et dans la timeline.
-- **Modèles d'IA locales :** le menu **Outils › Modèles d'IA locales** gère les modèles qui s'exécutent sur votre ordinateur et qui continuent de fonctionner sans internet.
-
-**Prochaine version (en développement) : IA locale pour la couleur, la voix, l'agrandissement et les masques.** Tout s'exécute sur votre ordinateur ; rien n'est envoyé sur internet.
+**Version 1.6.0 (16 décembre 2026) : IA locale pour la couleur, la voix, l'agrandissement et les masques.** L'IA locale s'exécute sur votre ordinateur et n'envoie rien sur internet ; seul le Centre des IA, facultatif, utilise des fournisseurs externes.
 
 - **Couleur avec l'IA :** **Corriger la couleur automatiquement**, palettes de couleurs en un clic et **Faire correspondre la couleur** dans l'onglet **IA locale › Couleur** ; l'amélioration d'image accepte aussi les modèles Real-ESRGAN et APISR.
 - **Agrandir la vidéo (4×) :** agrandit l'extrait du clip avec le modèle choisi pour votre ordinateur (carte graphique ou processeur), avec une durée estimée.
@@ -32,6 +20,21 @@ Les textes en **gras** sont des noms de menus, de boutons et d'options. Le symbo
 - **Supprimer l'objet, plus rapide et plus sûr :** le modèle MI-GAN (environ 27 Mo) remplit l'arrière-plan sur la carte graphique, en environ 0,04 s par image, et le programme prévient quand le suivi du masque se termine avant la fin du clip. L'**Assistant virtuel** s'ouvre aussi dans le Centre d'IA.
 - L'**Assistant virtuel** répond désormais aussi sur les IA : fournisseurs, modèles, prix et comparaisons du Centre d'IA, et IA locales.
 - Un trait bleu sépare les sections des onglets Propriétés, et les tâches longues affichent un avis d'avancement en haut du panneau.
+- **Images et audio avec BytePlus et Vidu :** en plus de la vidéo, ces deux fournisseurs génèrent désormais des images et de l'audio depuis le Centre des IA.
+- **Un Centre des IA mieux rangé :** masquez des listes les modèles que vous n'utilisez pas, continuez à suivre une tâche quand le fournisseur refuse l'annulation et voyez les unités de facturation écrites en toutes lettres dans le simulateur et le comparateur.
+- **L'éditeur se souvient d'où vous en étiez :** le panneau Propriétés, la disposition, le zoom et les textes des formulaires d'IA restent tels quels quand vous revenez du Centre des IA.
+
+**Version 1.5.0 (7 décembre 2026) : IA distantes et dans le cloud.** La grande nouveauté est le **Centre des IA distantes et dans le cloud**, qui connecte l'éditeur à des fournisseurs externes d'intelligence artificielle (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen et Kie.ai) pour générer des images, des vidéos et des voix et rédiger des textes, avec votre propre clé d'API. Il est désactivé par défaut, et rien ne quitte votre ordinateur sans votre autorisation à chaque envoi. Voir les détails dans **Centre des IA distantes et dans le cloud**, à la section **Intelligence artificielle**.
+
+![Catalogue de modèles, avec les filtres, la liste des modèles et le formulaire du modèle choisi.](imagens/fr/central-catalogo.jpg)
+
+- **Vue d'ensemble, Fournisseurs et Catalogue de modèles :** enregistrez la clé de chaque fournisseur, consultez le solde et filtrez les modèles par fournisseur, type de contenu et ce que fait le modèle.
+- **Comparateur de prix et Simulateur de coûts :** estimez le coût avant d'envoyer quoi que ce soit.
+- **Consentement à chaque envoi, limites de coût et Historique de consommation :** vous voyez ce qui sera envoyé, vous contrôlez combien vous dépensez et vous suivez la consommation par période et par fournisseur.
+- **Tâches et Visualiseur de tests :** suivez la génération, annulez quand le fournisseur le permet, et regardez et écoutez le résultat avant de décider ce que vous en faites.
+- **Bibliothèque de résultats :** chaque résultat terminé est téléchargé une seule fois dans le dossier Library, avec une miniature, des filtres et des boutons pour l'insérer dans le projet.
+- **IA distante dans l'éditeur :** l'onglet **IA distante** du panneau Propriétés envoie des demandes aux IA distantes à partir du clip sélectionné et de vos médias, et place automatiquement le résultat dans la bibliothèque du projet et dans la timeline.
+- **Modèles d'IA locales :** le menu **Outils › Modèles d'IA locales** gère les modèles qui s'exécutent sur votre ordinateur et qui continuent de fonctionner sans internet.
 
 **Version 1.4.1 (4 décembre 2026).**
 

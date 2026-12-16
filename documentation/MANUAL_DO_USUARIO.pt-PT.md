@@ -4,21 +4,9 @@ Este manual explica como instalar, usar e configurar o Meu Editor de Vídeo. Ele
 
 Os textos em **negrito** são nomes de menus, botões e opções. O símbolo › separa os níveis de um menu: **Ficheiro › Exportar…** significa abrir o menu Ficheiro e escolher Exportar.
 
-## Novidades das versões 1.5.0 e 1.4.1
+## Novidades das versões 1.6.0, 1.5.0 e 1.4.1
 
-**Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que liga o editor a fornecedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Vem desligada, e nada sai do seu computador sem a sua autorização em cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na secção **Inteligência artificial**.
-
-![Catálogo de modelos, com os filtros, a lista de modelos e o formulário do modelo escolhido.](imagens/pt-PT/central-catalogo.jpg)
-
-- **Visão geral, Fornecedores e Catálogo de modelos:** registe a chave de cada fornecedor, veja o saldo e filtre os modelos por fornecedor, tipo de conteúdo e aquilo que o modelo faz.
-- **Comparador de preços e Simulador de custos:** estime o custo antes de enviar seja o que for.
-- **Consentimento em cada envio, limites de custo e Histórico de consumo:** vê o que vai ser enviado, controla quanto gasta e acompanha o consumo por período e por fornecedor.
-- **Tarefas e Visualizador de testes:** acompanhe a geração, cancele quando o fornecedor o permitir e veja e ouça o resultado antes de decidir o que fazer com ele.
-- **Biblioteca de resultados:** cada resultado concluído é transferido uma única vez para a pasta Library, com miniatura, filtros e botões para inserir no projeto.
-- **IA remota no editor:** o separador **IA Remota** do painel Propriedades envia pedidos às IAs remotas usando o clipe selecionado e os seus multimédia, e coloca o resultado automaticamente na biblioteca do projeto e na linha temporal.
-- **Modelos de IAs Locais:** o menu **Ferramentas › Modelos de IAs Locais** gere os modelos que são executados no seu computador, que continuam a funcionar sem internet.
-
-**Próxima versão (em desenvolvimento): IA local para cor, voz, ampliação e máscaras.** Tudo corre no seu computador, sem enviar nada para a internet.
+**Versão 1.6.0 (16 de dezembro de 2026): IA local para cor, voz, ampliação e máscaras.** A IA local corre no seu computador, sem enviar nada para a internet; só a Central de IAs, opcional, usa fornecedores externos.
 
 - **Cor com IA:** **Corrigir a cor automaticamente**, paletas de cor com um clique e **Combinar cor** no separador **IA Local › Cor**; a melhoria de imagem aceita agora também modelos Real-ESRGAN e APISR.
 - **Ampliar vídeo (4×):** amplia o trecho do clipe com o modelo escolhido para o seu computador (placa gráfica ou processador), com tempo estimado.
@@ -32,6 +20,21 @@ Os textos em **negrito** são nomes de menus, botões e opções. O símbolo ›
 - **Remover objeto mais rápido e mais seguro:** o modelo MI-GAN (cerca de 27 MB) preenche o fundo na placa gráfica, em cerca de 0,04 s por imagem, e o programa avisa quando o seguimento da máscara termina antes do fim do clipe. O **Assistente virtual** também abre dentro da Central de IAs.
 - O **Assistente virtual** passa também a responder sobre as IAs: fornecedores, modelos, preços e comparações da Central de IA e as IAs locais.
 - Um traço azul separa as secções dos separadores de Propriedades, e as tarefas demoradas mostram um aviso de progresso no topo do painel.
+- **Imagem e áudio na BytePlus e na Vidu:** além de vídeo, os dois fornecedores geram agora imagens e áudio pela Central de IAs.
+- **Central de IAs mais organizada:** oculte das listas os modelos que não usa, continue a acompanhar uma tarefa quando o fornecedor recusa o cancelamento e veja no simulador e no comparador as unidades de faturação escritas por extenso.
+- **O editor lembra-se de onde estava:** o painel de Propriedades, o esquema, o zoom e os textos dos formulários de IA continuam como estavam quando volta da Central de IAs.
+
+**Versão 1.5.0 (7 de dezembro de 2026): IAs remotas e na nuvem.** A grande novidade é a **Central de IAs Remotas e na Nuvem**, que liga o editor a fornecedores externos de inteligência artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen e Kie.ai) para gerar imagem, vídeo e voz e escrever textos, com a sua própria chave de API. Vem desligada, e nada sai do seu computador sem a sua autorização em cada envio. Veja os detalhes em **Central de IAs Remotas e na Nuvem**, na secção **Inteligência artificial**.
+
+![Catálogo de modelos, com os filtros, a lista de modelos e o formulário do modelo escolhido.](imagens/pt-PT/central-catalogo.jpg)
+
+- **Visão geral, Fornecedores e Catálogo de modelos:** registe a chave de cada fornecedor, veja o saldo e filtre os modelos por fornecedor, tipo de conteúdo e aquilo que o modelo faz.
+- **Comparador de preços e Simulador de custos:** estime o custo antes de enviar seja o que for.
+- **Consentimento em cada envio, limites de custo e Histórico de consumo:** vê o que vai ser enviado, controla quanto gasta e acompanha o consumo por período e por fornecedor.
+- **Tarefas e Visualizador de testes:** acompanhe a geração, cancele quando o fornecedor o permitir e veja e ouça o resultado antes de decidir o que fazer com ele.
+- **Biblioteca de resultados:** cada resultado concluído é transferido uma única vez para a pasta Library, com miniatura, filtros e botões para inserir no projeto.
+- **IA remota no editor:** o separador **IA Remota** do painel Propriedades envia pedidos às IAs remotas usando o clipe selecionado e os seus multimédia, e coloca o resultado automaticamente na biblioteca do projeto e na linha temporal.
+- **Modelos de IAs Locais:** o menu **Ferramentas › Modelos de IAs Locais** gere os modelos que são executados no seu computador, que continuam a funcionar sem internet.
 
 **Versão 1.4.1 (4 de dezembro de 2026).**
 

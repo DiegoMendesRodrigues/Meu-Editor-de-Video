@@ -4,21 +4,9 @@ Deze handleiding legt uit hoe je Meu Editor de Vídeo installeert, gebruikt en i
 
 Teksten in **vet** zijn namen van menu's, knoppen en opties. Het symbool › scheidt de niveaus van een menu: **Bestand › Exporteren…** betekent: open het menu Bestand en kies Exporteren.
 
-## Nieuw in versies 1.5.0 en 1.4.1
+## Nieuw in versies 1.6.0, 1.5.0 en 1.4.1
 
-**Versie 1.5.0 (7 december 2026): externe AI en AI in de cloud.** De grote nieuwigheid is het **Centrum voor externe en cloud-AI's**, dat de editor verbindt met externe aanbieders van kunstmatige intelligentie (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen en Kie.ai) om afbeeldingen, video en stem te genereren en teksten te schrijven, met uw eigen API-sleutel. Het staat standaard uit, en er verlaat niets uw computer zonder uw toestemming bij elke verzending. Zie de details in **Centrum voor externe en cloud-AI's**, in het gedeelte **Kunstmatige intelligentie**.
-
-![Modelcatalogus, met de filters, de lijst met modellen en het formulier van het gekozen model.](imagens/en/central-catalogo.jpg)
-
-- **Overzicht, Aanbieders en Modelcatalogus:** registreer de sleutel van elke aanbieder, bekijk het saldo en filter de modellen op aanbieder, soort inhoud en wat het model doet.
-- **Prijsvergelijker en Kostensimulator:** schat de kosten voordat u iets verzendt.
-- **Toestemming bij elke verzending, kostenlimieten en Verbruiksgeschiedenis:** u ziet wat er wordt verzonden, bepaalt hoeveel u uitgeeft en volgt het verbruik per periode en per aanbieder.
-- **Taken en Testviewer:** volg de generatie, annuleer wanneer de aanbieder dat toestaat en bekijk en beluister het resultaat voordat u beslist wat u ermee doet.
-- **Bibliotheek met resultaten:** elk voltooid resultaat wordt slechts één keer gedownload naar de map Library, met miniatuur, filters en knoppen om het in het project in te voegen.
-- **Externe AI in de editor:** het tabblad **Externe AI** van het paneel Eigenschappen stuurt verzoeken naar de externe AI's met de geselecteerde clip en uw media, en plaatst het resultaat automatisch in de bibliotheek van het project en op de tijdlijn.
-- **Lokale AI-modellen:** het menu **Hulpmiddelen › Lokale AI-modellen** beheert de modellen die op uw computer draaien en die zonder internet blijven werken.
-
-**Volgende versie (in ontwikkeling): lokale AI voor kleur, stem, vergroting en maskers.** Alles draait op uw computer, zonder iets naar internet te sturen.
+**Versie 1.6.0 (16 december 2026): lokale AI voor kleur, stem, vergroting en maskers.** De lokale AI draait op uw computer en stuurt niets naar internet; alleen het optionele AI-centrum gebruikt externe aanbieders.
 
 - **Kleur met AI:** **Kleur automatisch corrigeren**, kleurenpaletten met één klik en **Kleur afstemmen** op het tabblad **Lokale AI › Kleur**; de beeldverbetering accepteert nu ook Real-ESRGAN- en APISR-modellen.
 - **Video vergroten (4×):** vergroot het stuk van de clip met het model dat voor uw computer is gekozen (videokaart of processor), met geschatte tijd.
@@ -32,6 +20,21 @@ Teksten in **vet** zijn namen van menu's, knoppen en opties. Het symbool › sch
 - **Object verwijderen sneller en veiliger:** het model MI-GAN (ongeveer 27 MB) vult de achtergrond op de videokaart, in ongeveer 0,04 s per frame, en het programma waarschuwt wanneer het volgen van het masker eindigt voor het einde van de clip. De **Virtuele assistent** opent ook binnen het Centrum voor AI's.
 - De **Virtuele assistent** antwoordt nu ook over de AI's: aanbieders, modellen, prijzen en vergelijkingen van het Centrum voor AI en de lokale AI's.
 - Een blauwe lijn scheidt de secties van de tabbladen van Eigenschappen, en de langdurige taken tonen een voortgangsmelding bovenaan het paneel.
+- **Afbeeldingen en audio met BytePlus en Vidu:** naast video maken beide aanbieders nu ook afbeeldingen en audio via het AI-centrum.
+- **Overzichtelijker AI-centrum:** verberg modellen die u niet gebruikt uit de lijsten, blijf een taak volgen wanneer de aanbieder het annuleren weigert en zie de factureringseenheden voluit geschreven in de simulator en de vergelijker.
+- **De editor onthoudt waar u was:** het paneel Eigenschappen, de indeling, de zoom en de teksten in de AI-formulieren blijven zoals ze waren wanneer u terugkeert uit het AI-centrum.
+
+**Versie 1.5.0 (7 december 2026): externe AI en AI in de cloud.** De grote nieuwigheid is het **Centrum voor externe en cloud-AI's**, dat de editor verbindt met externe aanbieders van kunstmatige intelligentie (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen en Kie.ai) om afbeeldingen, video en stem te genereren en teksten te schrijven, met uw eigen API-sleutel. Het staat standaard uit, en er verlaat niets uw computer zonder uw toestemming bij elke verzending. Zie de details in **Centrum voor externe en cloud-AI's**, in het gedeelte **Kunstmatige intelligentie**.
+
+![Modelcatalogus, met de filters, de lijst met modellen en het formulier van het gekozen model.](imagens/en/central-catalogo.jpg)
+
+- **Overzicht, Aanbieders en Modelcatalogus:** registreer de sleutel van elke aanbieder, bekijk het saldo en filter de modellen op aanbieder, soort inhoud en wat het model doet.
+- **Prijsvergelijker en Kostensimulator:** schat de kosten voordat u iets verzendt.
+- **Toestemming bij elke verzending, kostenlimieten en Verbruiksgeschiedenis:** u ziet wat er wordt verzonden, bepaalt hoeveel u uitgeeft en volgt het verbruik per periode en per aanbieder.
+- **Taken en Testviewer:** volg de generatie, annuleer wanneer de aanbieder dat toestaat en bekijk en beluister het resultaat voordat u beslist wat u ermee doet.
+- **Bibliotheek met resultaten:** elk voltooid resultaat wordt slechts één keer gedownload naar de map Library, met miniatuur, filters en knoppen om het in het project in te voegen.
+- **Externe AI in de editor:** het tabblad **Externe AI** van het paneel Eigenschappen stuurt verzoeken naar de externe AI's met de geselecteerde clip en uw media, en plaatst het resultaat automatisch in de bibliotheek van het project en op de tijdlijn.
+- **Lokale AI-modellen:** het menu **Hulpmiddelen › Lokale AI-modellen** beheert de modellen die op uw computer draaien en die zonder internet blijven werken.
 
 **Versie 1.4.1 (4 december 2026).**
 

@@ -4,21 +4,9 @@ Panduan ini menjelaskan cara memasang, menggunakan, dan mengonfigurasi Meu Edito
 
 Teks yang **dicetak tebal** adalah nama menu, tombol, dan opsi. Simbol › memisahkan tingkat menu: **Berkas › Ekspor…** berarti buka menu Berkas lalu pilih Ekspor.
 
-## Yang baru di versi 1.5.0 dan 1.4.1
+## Yang baru di versi 1.6.0, 1.5.0, dan 1.4.1
 
-**Versi 1.5.0 (7 Desember 2026): AI jarak jauh dan di cloud.** Fitur utamanya adalah **Pusat AI Jarak Jauh dan Cloud**, yang menghubungkan editor ke penyedia kecerdasan buatan eksternal (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, dan Kie.ai) untuk membuat gambar, video, dan suara serta menulis teks, dengan kunci API Anda sendiri. Fitur ini nonaktif secara default, dan tidak ada yang keluar dari komputer Anda tanpa izin Anda pada setiap pengiriman. Lihat detailnya di **Pusat AI Jarak Jauh dan Cloud**, di bagian **Kecerdasan buatan**.
-
-![Katalog model, dengan filter, daftar model, dan formulir model yang dipilih.](imagens/en/central-catalogo.jpg)
-
-- **Ringkasan, Penyedia, dan Katalog model:** daftarkan kunci setiap penyedia, lihat saldo, dan saring model berdasarkan penyedia, jenis konten, dan apa yang dilakukan model.
-- **Pembanding harga dan Simulator biaya:** perkirakan biayanya sebelum mengirim apa pun.
-- **Persetujuan pada setiap pengiriman, batas biaya, dan Riwayat konsumsi:** Anda melihat apa yang akan dikirim, mengendalikan pengeluaran, dan memantau konsumsi per periode dan per penyedia.
-- **Tugas dan Penampil uji:** pantau pembuatan, batalkan jika penyedia mengizinkan, dan lihat serta dengarkan hasilnya sebelum memutuskan apa yang akan dilakukan dengannya.
-- **Pustaka hasil:** setiap hasil yang selesai diunduh sekali saja ke folder Library, dengan gambar mini, filter, dan tombol untuk menyisipkan ke proyek.
-- **AI jarak jauh di editor:** tab **AI Jarak Jauh** di panel Properti mengirim permintaan ke AI jarak jauh menggunakan klip yang dipilih dan media Anda, lalu menempatkan hasilnya sendiri di pustaka proyek dan di garis waktu.
-- **Model AI Lokal:** menu **Alat › Model AI Lokal** mengelola model yang berjalan di komputer Anda, yang tetap berfungsi tanpa internet.
-
-**Versi berikutnya (dalam pengembangan): AI lokal untuk warna, suara, pembesaran, dan masker.** Semuanya berjalan di komputer Anda, tanpa mengirim apa pun ke internet.
+**Versi 1.6.0 (16 Desember 2026): AI lokal untuk warna, suara, pembesaran, dan masker.** AI lokal berjalan di komputer Anda dan tidak mengirim apa pun ke internet; hanya Pusat AI yang opsional yang memakai penyedia eksternal.
 
 - **Warna dengan AI:** **Koreksi warna otomatis**, palet warna sekali klik, dan **Cocokkan warna** di tab **AI Lokal › Warna**; peningkatan gambar kini juga menerima model Real-ESRGAN dan APISR.
 - **Perbesar video (4×):** memperbesar bagian klip dengan model yang dipilih untuk komputer Anda (kartu grafis atau prosesor), dengan perkiraan waktu.
@@ -32,6 +20,21 @@ Teks yang **dicetak tebal** adalah nama menu, tombol, dan opsi. Simbol › memis
 - **Hapus objek lebih cepat dan lebih aman:** model MI-GAN (sekitar 27 MB) mengisi latar belakang di kartu grafis, dalam sekitar 0,04 dtk per bingkai, dan program memberi tahu saat pelacakan masker berakhir sebelum klip selesai. **Asisten virtual** juga terbuka di dalam Pusat AI.
 - **Asisten virtual** kini juga menjawab tentang AI: penyedia, model, harga, dan perbandingan Pusat AI serta AI lokal.
 - Garis biru memisahkan bagian-bagian tab Properti, dan tugas yang lama menampilkan pemberitahuan kemajuan di bagian atas panel.
+- **Gambar dan audio dengan BytePlus dan Vidu:** selain video, kedua penyedia kini juga membuat gambar dan audio melalui Pusat AI.
+- **Pusat AI yang lebih rapi:** sembunyikan dari daftar model yang tidak Anda gunakan, tetap pantau tugas saat penyedia menolak pembatalan, dan lihat satuan tagihan yang ditulis lengkap di simulator dan pembanding.
+- **Editor mengingat posisi Anda:** panel Properti, tata letak, zoom, dan teks formulir AI tetap seperti semula saat Anda kembali dari Pusat AI.
+
+**Versi 1.5.0 (7 Desember 2026): AI jarak jauh dan di cloud.** Fitur utamanya adalah **Pusat AI Jarak Jauh dan Cloud**, yang menghubungkan editor ke penyedia kecerdasan buatan eksternal (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, dan Kie.ai) untuk membuat gambar, video, dan suara serta menulis teks, dengan kunci API Anda sendiri. Fitur ini nonaktif secara default, dan tidak ada yang keluar dari komputer Anda tanpa izin Anda pada setiap pengiriman. Lihat detailnya di **Pusat AI Jarak Jauh dan Cloud**, di bagian **Kecerdasan buatan**.
+
+![Katalog model, dengan filter, daftar model, dan formulir model yang dipilih.](imagens/en/central-catalogo.jpg)
+
+- **Ringkasan, Penyedia, dan Katalog model:** daftarkan kunci setiap penyedia, lihat saldo, dan saring model berdasarkan penyedia, jenis konten, dan apa yang dilakukan model.
+- **Pembanding harga dan Simulator biaya:** perkirakan biayanya sebelum mengirim apa pun.
+- **Persetujuan pada setiap pengiriman, batas biaya, dan Riwayat konsumsi:** Anda melihat apa yang akan dikirim, mengendalikan pengeluaran, dan memantau konsumsi per periode dan per penyedia.
+- **Tugas dan Penampil uji:** pantau pembuatan, batalkan jika penyedia mengizinkan, dan lihat serta dengarkan hasilnya sebelum memutuskan apa yang akan dilakukan dengannya.
+- **Pustaka hasil:** setiap hasil yang selesai diunduh sekali saja ke folder Library, dengan gambar mini, filter, dan tombol untuk menyisipkan ke proyek.
+- **AI jarak jauh di editor:** tab **AI Jarak Jauh** di panel Properti mengirim permintaan ke AI jarak jauh menggunakan klip yang dipilih dan media Anda, lalu menempatkan hasilnya sendiri di pustaka proyek dan di garis waktu.
+- **Model AI Lokal:** menu **Alat › Model AI Lokal** mengelola model yang berjalan di komputer Anda, yang tetap berfungsi tanpa internet.
 
 **Versi 1.4.1 (4 Desember 2026).**
 

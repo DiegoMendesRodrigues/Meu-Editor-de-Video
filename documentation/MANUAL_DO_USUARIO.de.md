@@ -4,21 +4,9 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 
 **Fett** gedruckte Texte sind Namen von Menüs, Schaltflächen und Optionen. Das Zeichen › trennt die Ebenen eines Menüs: **Datei › Exportieren…** bedeutet, das Menü Datei zu öffnen und Exportieren zu wählen.
 
-## Neuerungen der Versionen 1.5.0 und 1.4.1
+## Neuerungen der Versionen 1.6.0, 1.5.0 und 1.4.1
 
-**Version 1.5.0 (7. Dezember 2026): Remote- und Cloud-KI.** Die größte Neuerung ist die **Zentrale für Remote- und Cloud-KI**. Sie verbindet den Editor mit externen Anbietern künstlicher Intelligenz (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen und Kie.ai), um mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen zu erzeugen und Texte zu schreiben. Sie ist ausgeschaltet, und ohne Ihre Erlaubnis bei jedem Senden verlässt nichts Ihren Computer. Die Einzelheiten finden Sie unter **Zentrale für Remote- und Cloud-KI** im Abschnitt **Künstliche Intelligenz**.
-
-![Modellkatalog, mit den Filtern, der Modellliste und dem Formular des gewählten Modells.](imagens/de/central-catalogo.jpg)
-
-- **Übersicht, Anbieter und Modellkatalog:** Hinterlegen Sie den Schlüssel jedes Anbieters, sehen Sie das Guthaben und filtern Sie die Modelle nach Anbieter, Inhaltsart und danach, was das Modell macht.
-- **Preisvergleich und Kostensimulator:** Schätzen Sie die Kosten, bevor Sie irgendetwas senden.
-- **Zustimmung bei jedem Senden, Kostenlimits und Verbrauchsverlauf:** Sie sehen, was gesendet wird, kontrollieren Ihre Ausgaben und verfolgen den Verbrauch nach Zeitraum und Anbieter.
-- **Aufgaben und Test-Viewer:** Verfolgen Sie die Erzeugung, brechen Sie ab, wenn der Anbieter es erlaubt, und sehen und hören Sie das Ergebnis an, bevor Sie entscheiden, was Sie damit tun.
-- **Ergebnisbibliothek:** Jedes abgeschlossene Ergebnis wird nur einmal in den Ordner Library heruntergeladen, mit Miniaturbild, Filtern und Schaltflächen zum Einfügen ins Projekt.
-- **Remote-KI im Editor:** Die Registerkarte **Remote-KI** des Eigenschaften-Panels sendet Anfragen an die Remote-KIs, mit dem ausgewählten Clip und Ihren Medien, und legt das Ergebnis automatisch in der Projektbibliothek und auf der Zeitleiste ab.
-- **Lokale KI-Modelle:** Das Menü **Werkzeuge › Lokale KI-Modelle** verwaltet die Modelle, die auf Ihrem Computer laufen und weiterhin ohne Internet funktionieren.
-
-**Nächste Version (in Entwicklung): lokale KI für Farbe, Stimme, Vergrößerung und Masken.** Alles läuft auf Ihrem Computer; nichts wird ins Internet gesendet.
+**Version 1.6.0 (16. Dezember 2026): lokale KI für Farbe, Stimme, Vergrößerung und Masken.** Die lokale KI läuft auf Ihrem Computer und sendet nichts ins Internet; nur die optionale KI-Zentrale nutzt externe Anbieter.
 
 - **Farbe mit KI:** **Farbe automatisch korrigieren**, Farbpaletten mit einem Klick und **Farbe angleichen** im Reiter **Lokale KI › Farbe**; die Bildverbesserung akzeptiert jetzt auch Real-ESRGAN- und APISR-Modelle.
 - **Video hochskalieren (4×):** vergrößert den Clipabschnitt mit dem für Ihren Computer gewählten Modell (Grafikkarte oder Prozessor), mit geschätzter Zeit.
@@ -32,6 +20,21 @@ Dieses Handbuch erklärt, wie Sie Meu Editor de Vídeo installieren, verwenden u
 - **Schnelleres und sichereres Objekt entfernen:** Das MI-GAN-Modell (etwa 27 MB) füllt den Hintergrund auf der Grafikkarte, in etwa 0,04 s pro Bild, und das Programm warnt, wenn die Verfolgung der Maske vor dem Ende des Clips endet. Der **Virtuelle Assistent** öffnet sich auch in der KI-Zentrale.
 - Der **Virtuelle Assistent** antwortet jetzt auch zu den KI: Anbieter, Modelle, Preise und Vergleiche der KI-Zentrale sowie die lokale KI.
 - Eine blaue Linie trennt die Abschnitte der Reiter von Eigenschaften, und lange Aufgaben zeigen oben im Bereich einen Fortschrittshinweis.
+- **Bilder und Audio mit BytePlus und Vidu:** Neben Videos erzeugen beide Anbieter über die KI-Zentrale jetzt auch Bilder und Audio.
+- **Übersichtlichere KI-Zentrale:** Blenden Sie Modelle aus, die Sie nicht verwenden, verfolgen Sie eine Aufgabe weiter, wenn der Anbieter den Abbruch ablehnt, und sehen Sie die Abrechnungseinheiten im Simulator und im Vergleich ausgeschrieben.
+- **Der Editor merkt sich, wo Sie waren:** Eigenschaftenbereich, Layout, Zoom und die Texte der KI-Formulare bleiben unverändert, wenn Sie aus der KI-Zentrale zurückkehren.
+
+**Version 1.5.0 (7. Dezember 2026): Remote- und Cloud-KI.** Die größte Neuerung ist die **Zentrale für Remote- und Cloud-KI**. Sie verbindet den Editor mit externen Anbietern künstlicher Intelligenz (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen und Kie.ai), um mit Ihrem eigenen API-Schlüssel Bilder, Videos und Stimmen zu erzeugen und Texte zu schreiben. Sie ist ausgeschaltet, und ohne Ihre Erlaubnis bei jedem Senden verlässt nichts Ihren Computer. Die Einzelheiten finden Sie unter **Zentrale für Remote- und Cloud-KI** im Abschnitt **Künstliche Intelligenz**.
+
+![Modellkatalog, mit den Filtern, der Modellliste und dem Formular des gewählten Modells.](imagens/de/central-catalogo.jpg)
+
+- **Übersicht, Anbieter und Modellkatalog:** Hinterlegen Sie den Schlüssel jedes Anbieters, sehen Sie das Guthaben und filtern Sie die Modelle nach Anbieter, Inhaltsart und danach, was das Modell macht.
+- **Preisvergleich und Kostensimulator:** Schätzen Sie die Kosten, bevor Sie irgendetwas senden.
+- **Zustimmung bei jedem Senden, Kostenlimits und Verbrauchsverlauf:** Sie sehen, was gesendet wird, kontrollieren Ihre Ausgaben und verfolgen den Verbrauch nach Zeitraum und Anbieter.
+- **Aufgaben und Test-Viewer:** Verfolgen Sie die Erzeugung, brechen Sie ab, wenn der Anbieter es erlaubt, und sehen und hören Sie das Ergebnis an, bevor Sie entscheiden, was Sie damit tun.
+- **Ergebnisbibliothek:** Jedes abgeschlossene Ergebnis wird nur einmal in den Ordner Library heruntergeladen, mit Miniaturbild, Filtern und Schaltflächen zum Einfügen ins Projekt.
+- **Remote-KI im Editor:** Die Registerkarte **Remote-KI** des Eigenschaften-Panels sendet Anfragen an die Remote-KIs, mit dem ausgewählten Clip und Ihren Medien, und legt das Ergebnis automatisch in der Projektbibliothek und auf der Zeitleiste ab.
+- **Lokale KI-Modelle:** Das Menü **Werkzeuge › Lokale KI-Modelle** verwaltet die Modelle, die auf Ihrem Computer laufen und weiterhin ohne Internet funktionieren.
 
 **Version 1.4.1 (4. Dezember 2026).**
 

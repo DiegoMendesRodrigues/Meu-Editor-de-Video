@@ -4,21 +4,9 @@ Este manual explica cómo instalar, usar y configurar Meu Editor de Vídeo. Est�
 
 Los textos en **negrita** son nombres de menús, botones y opciones. El símbolo › separa los niveles de un menú: **Archivo › Exportar…** significa abrir el menú Archivo y elegir Exportar.
 
-## Novedades de las versiones 1.5.0 y 1.4.1
+## Novedades de las versiones 1.6.0, 1.5.0 y 1.4.1
 
-**Versión 1.5.0 (7 de diciembre de 2026): IAs remotas y en la nube.** La gran novedad es el **Centro de IAs remotas y en la nube**, que conecta el editor con proveedores externos de inteligencia artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen y Kie.ai) para generar imagen, vídeo y voz y escribir textos, con su propia clave de API. Viene desactivada, y nada sale de su equipo sin su autorización en cada envío. Vea los detalles en **Centro de IAs remotas y en la nube**, en la sección **Inteligencia artificial**.
-
-![Catálogo de modelos, con los filtros, la lista de modelos y el formulario del modelo elegido.](imagens/es/central-catalogo.jpg)
-
-- **Vista general, Proveedores y Catálogo de modelos:** registre la clave de cada proveedor, vea el saldo y filtre los modelos por proveedor, tipo de contenido y lo que hace el modelo.
-- **Comparador de precios y Simulador de costos:** estime el costo antes de enviar nada.
-- **Consentimiento en cada envío, límites de costo e Historial de consumo:** usted ve lo que se enviará, controla cuánto gasta y sigue el consumo por período y por proveedor.
-- **Tareas y Visor de pruebas:** siga la generación, cancele cuando el proveedor lo permita y vea y escuche el resultado antes de decidir qué hacer con él.
-- **Biblioteca de resultados:** cada resultado terminado se descarga una sola vez a la carpeta Library, con miniatura, filtros y botones para insertarlo en el proyecto.
-- **IA remota en el editor:** la pestaña **IA remota** del panel de Propiedades envía solicitudes a las IAs remotas usando el clip seleccionado y sus medios, y coloca el resultado automáticamente en la biblioteca del proyecto y en la línea de tiempo.
-- **Modelos de IAs locales:** el menú **Herramientas › Modelos de IAs locales** gestiona los modelos que se ejecutan en su equipo, que siguen funcionando sin internet.
-
-**Próxima versión (en desarrollo): IA local para color, voz, ampliación y máscaras.** Todo se ejecuta en su equipo; no se envía nada a internet.
+**Versión 1.6.0 (16 de diciembre de 2026): IA local para color, voz, ampliación y máscaras.** La IA local se ejecuta en su equipo y no envía nada a internet; solo el Centro de IAs, opcional, usa proveedores externos.
 
 - **Color con IA:** **Corregir el color automáticamente**, paletas de color con un clic y **Igualar color** en la pestaña **IA local › Color**; la mejora de imagen ahora acepta también modelos Real-ESRGAN y APISR.
 - **Ampliar vídeo (4×):** amplía el tramo del clip con el modelo elegido para su equipo (tarjeta gráfica o procesador), con tiempo estimado.
@@ -32,6 +20,21 @@ Los textos en **negrita** son nombres de menús, botones y opciones. El símbolo
 - **Eliminar objeto, más rápido y más seguro:** el modelo MI-GAN (unos 27 MB) rellena el fondo en la tarjeta gráfica, en unos 0,04 s por fotograma, y el programa avisa cuando el seguimiento de la máscara termina antes del final del clip. El **Asistente virtual** también se abre dentro del Centro de IA.
 - El **Asistente virtual** ahora también responde sobre las IAs: proveedores, modelos, precios y comparaciones de la Central de IA y las IAs locales.
 - Una línea azul separa las secciones de las pestañas de Propiedades, y las tareas largas muestran un aviso de progreso en la parte superior del panel.
+- **Imagen y audio con BytePlus y Vidu:** además de vídeo, los dos proveedores generan ahora imágenes y audio desde el Centro de IAs.
+- **Centro de IAs más ordenado:** oculte de las listas los modelos que no usa, siga una tarea cuando el proveedor rechaza la cancelación y vea en el simulador y en el comparador las unidades de cobro escritas por extenso.
+- **El editor recuerda dónde estaba:** el panel de Propiedades, el diseño, el zoom y los textos de los formularios de IA siguen como estaban cuando vuelve del Centro de IAs.
+
+**Versión 1.5.0 (7 de diciembre de 2026): IAs remotas y en la nube.** La gran novedad es el **Centro de IAs remotas y en la nube**, que conecta el editor con proveedores externos de inteligencia artificial (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen y Kie.ai) para generar imagen, vídeo y voz y escribir textos, con su propia clave de API. Viene desactivada, y nada sale de su equipo sin su autorización en cada envío. Vea los detalles en **Centro de IAs remotas y en la nube**, en la sección **Inteligencia artificial**.
+
+![Catálogo de modelos, con los filtros, la lista de modelos y el formulario del modelo elegido.](imagens/es/central-catalogo.jpg)
+
+- **Vista general, Proveedores y Catálogo de modelos:** registre la clave de cada proveedor, vea el saldo y filtre los modelos por proveedor, tipo de contenido y lo que hace el modelo.
+- **Comparador de precios y Simulador de costos:** estime el costo antes de enviar nada.
+- **Consentimiento en cada envío, límites de costo e Historial de consumo:** usted ve lo que se enviará, controla cuánto gasta y sigue el consumo por período y por proveedor.
+- **Tareas y Visor de pruebas:** siga la generación, cancele cuando el proveedor lo permita y vea y escuche el resultado antes de decidir qué hacer con él.
+- **Biblioteca de resultados:** cada resultado terminado se descarga una sola vez a la carpeta Library, con miniatura, filtros y botones para insertarlo en el proyecto.
+- **IA remota en el editor:** la pestaña **IA remota** del panel de Propiedades envía solicitudes a las IAs remotas usando el clip seleccionado y sus medios, y coloca el resultado automáticamente en la biblioteca del proyecto y en la línea de tiempo.
+- **Modelos de IAs locales:** el menú **Herramientas › Modelos de IAs locales** gestiona los modelos que se ejecutan en su equipo, que siguen funcionando sin internet.
 
 **Versión 1.4.1 (4 de diciembre de 2026).**
 

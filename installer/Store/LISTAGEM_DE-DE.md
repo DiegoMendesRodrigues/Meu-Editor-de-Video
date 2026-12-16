@@ -24,10 +24,10 @@ FAST ALLES IMPORTIEREN
 Videos in MP4, MOV, MKV, WebM, AVI und vielen weiteren Formaten; Audio in MP3, WAV, AAC, FLAC, OGG und Opus; Bilder in JPG, PNG, WebP, TIFF und SVG; animierte GIFs und Bildsequenzen. Leichte Proxys sorgen auch bei 4K-Videos für flüssiges Arbeiten.
 
 BILDSCHIRM UND WEBCAM AUFNEHMEN
-Nehmen Sie Bildschirm, Webcam und Mikrofon gleichzeitig auf, wählen Sie den Monitor, platzieren Sie die Webcam in einer Ecke und beenden Sie die Aufnahme mit F10.
+Nehmen Sie Bildschirm, Webcam und Mikrofon gleichzeitig auf, wählen Sie den Monitor, platzieren Sie die Webcam in einer Ecke und beenden Sie die Aufnahme mit F10. Strg+Alt vergrößert das Bild und folgt der Maus.
 
 EFFEKTE, FARBE UND KOMPOSITION
-Übergänge, Farbkorrektur, Kurven, Farbräder, LUTs, HSL und Farbabgleich zwischen Clips; Weichzeichner, Chroma Key, animierte Masken, Bewegungsverfolgung, Stabilisierung, Objektivkorrektur und Rauschunterdrückung. Zeitlupe mit Interpolation, Geschwindigkeitsrampen, Rückwärtswiedergabe, Keyframes und 2,5D-Komposition mit Perspektive.
+Übergänge, Farbkorrektur, Kurven, Farbräder, LUTs, HSL und Farbabgleich zwischen Clips; Weichzeichner, Chroma Key, animierte Masken, Bewegungsverfolgung, Stabilisierung, Objektivkorrektur und Rauschunterdrückung. Zeitlupe mit Interpolation, Geschwindigkeitsrampen, Rückwärtswiedergabe, Keyframes und 2,5D-Komposition mit Perspektive. Elf Effekte mit 59 fertigen Vorgaben: Kino, Beleuchtung, Glitch, Partikel, Tilt-Shift und mehr.
 
 TEXTE UND UNTERTITEL
 Titel, Abspann, Bauchbinden und animierte Texte mit Kontur und Schatten. Importieren Sie SRT- und VTT-Untertitel, bearbeiten Sie sie im Untertitel-Editor und exportieren Sie sie als Datei oder eingebrannt ins Video.
@@ -42,6 +42,8 @@ LOKALE KÜNSTLICHE INTELLIGENZ
 • Stille Passagen entfernen und Szenenwechsel erkennen.
 • Bildschärfe verbessern, Gesichter retuschieren und verpixeln.
 • Automatisch auf 9:16, 1:1 oder 4:5 umrahmen und dabei der Person folgen.
+• Ein Objekt mit dem Smart-Pinsel auswählen, im Video verfolgen und aus der Szene entfernen.
+• Videos 4× vergrößern, Farben automatisch korrigieren und Stimmen verbessern.
 Optionale Modelle werden nur auf Ihren Wunsch einmalig von den offiziellen Seiten ihrer Autoren heruntergeladen. Danach funktioniert alles offline. Nutzt die Grafikkarte (DirectML), wenn verfügbar.
 
 REMOTE- UND CLOUD-KI (OPTIONAL)
@@ -60,7 +62,7 @@ SICHER UND PRIVAT
 Kein Konto, keine Werbung und keine Telemetrie. Die lokalen Funktionen arbeiten ohne Internet. Automatisches Speichern und Projektwiederherstellung nach einem unerwarteten Absturz.
 
 AUCH FÜR LINUX
-Meu Editor de Vídeo ist auch kostenlos für Linux (Debian und Ubuntu) erhältlich, auf der offiziellen Website.
+Meu Editor de Vídeo ist auch kostenlos für Linux (Debian, Ubuntu, Fedora und Arch) erhältlich, auf der offiziellen Website.
 
 Freie Software, lizenziert unter der GNU GPL Version 3 oder höher.
 ```
@@ -74,12 +76,15 @@ Ein vollständiger Videoeditor mit künstlicher Intelligenz, die auf Ihrem Compu
 ## O que há de novo nesta versão (até 1.500 caracteres)
 
 ```text
-Version 1.5.0
-• Zentrale für Remote- und Cloud-KI: Verbinden Sie externe KI-Anbieter (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen, Alibaba, BytePlus, Vidu und Kie.ai) mit Ihrem API-Schlüssel, wählen Sie das Modell, vergleichen Sie Preise und schätzen Sie die Kosten vor dem Senden.
-• Ausgeschaltet ab Werk, mit Zustimmung bei jedem Senden, Ausgabenlimits und Verbrauchsverlauf.
-• Aufgaben mit Test-Viewer und Ergebnisbibliothek mit Miniaturansichten, Filtern und direktem Einfügen auf die Zeitleiste.
-• KI-Bereich des Editors mit Remote-KI: Das Ergebnis gelangt von selbst in die Projektbibliothek und auf die Zeitleiste.
-• Sechs zusätzliche Sprachen, die im Programm installiert werden: Italienisch, Indonesisch, Türkisch, Tagalog, Niederländisch und Dänisch.
+Version 1.6.0
+• Elf neue visuelle Effekte mit 59 Vorgaben: Kino, Beleuchtung, Glitch, Partikel, Tilt-Shift, Duoton und mehr.
+• Intelligente Masken: Der Smart-Pinsel wählt ein Objekt mit wenigen Klicks aus, und die Maske folgt ihm im Video. Entfernen Sie das Objekt, korrigieren Sie nur seine Farbe oder zeichnen Sie den Hintergrund weich.
+• Lokale KI für Stimme, Farbe und Bild: Stimme verbessern und verschönern, automatische Farbkorrektur und 4×-Videovergrößerung.
+• Gesichtsaccessoires: Brillen, Hüte, Krone und mehr, die der Bewegung folgen.
+• Zoom bei der Bildschirmaufnahme: Strg+Alt vergrößert das Bild und folgt der Maus.
+• Drei neue Anbieter in der KI-Zentrale (optional): Alibaba, BytePlus und Vidu.
+• Übersichtlichere KI-Zentrale: Blenden Sie ungenutzte Modelle aus und sehen Sie klarere Preise und Einheiten.
+• Der virtuelle Assistent beantwortet auch Fragen zu den KIs.
 • Benutzerhandbuch und Übersetzungen aktualisiert.
 ```
 
@@ -144,11 +149,12 @@ Os requisitos são do produto, não da listagem: já ficam preenchidos pela list
 Legendas das capturas (até 200 caracteres cada):
 
 1. `Schnitt auf mehreren Video-, Audio- und Textspuren mit Echtzeitvorschau.`
-2. `Farbkorrektur, LUTs und Effekte per Doppelklick anwenden.`
-3. `Übergänge zwischen den Clips auf der Zeitleiste.`
+2. `Farbkorrektur mit Vorher-nachher-Vergleich, Vorgaben, Kurven, Farbrädern und LUTs.`
+3. `Visuelle Effekte mit Miniaturen und Reglern: Kino, Beleuchtung, Glitch, Partikel und mehr.`
 4. `Export mit fertigen Vorlagen für YouTube, Instagram, TikTok, WhatsApp und mehr.`
-5. `Optionale KI-Modelle, nur bei Bedarf installiert und auf Ihrem Computer ausgeführt.`
+5. `Komposition mit überlagerten Videos, Masken und Titeln in Ebenen.`
 6. `Virtueller Assistent, der offline anhand des Handbuchs antwortet.`
 7. `Zentrale für Remote- und Cloud-KI: Anbieter, Modelle und Preise an einem Ort, standardmäßig ausgeschaltet.`
-8. `Aufgaben der Remote-KIs, mit erzeugtem Video und Bild, Status und Kosten.`
-9. `Ergebnisbibliothek der KIs, mit Miniaturansichten, Filtern und Einfügen auf die Zeitleiste.`
+8. `Aufgaben der Remote-KIs mit erzeugten Videos und Bildern, Status und Kosten.`
+9. `Ergebnisbibliothek der KIs mit Miniaturen, Filtern und Einfügen in die Zeitleiste.`
+10. `Synchroner Sprechertext und Untertitel mit Equalizer, Kompressor, Rauschunterdrückung und weiteren Effekten.`

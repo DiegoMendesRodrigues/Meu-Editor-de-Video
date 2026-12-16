@@ -4,21 +4,9 @@ Bu kılavuz Meu Editor de Vídeo'nun nasıl kurulacağını, kullanılacağını
 
 Kalın yazılan metinler menü, düğme ve seçenek adlarıdır. › simgesi bir menünün düzeylerini ayırır: **Dosya › Dışa aktar…** ifadesi, Dosya menüsünü açıp Dışa aktar'ı seçmek demektir.
 
-## 1.5.0 ve 1.4.1 sürümlerinin yenilikleri
+## 1.6.0, 1.5.0 ve 1.4.1 sürümlerinin yenilikleri
 
-**Sürüm 1.5.0 (7 Aralık 2026): uzak ve bulut YZ'ler.** En büyük yenilik, düzenleyiciyi harici yapay zekâ sağlayıcılarına (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen ve Kie.ai) bağlayan **Uzak ve Bulut Yapay Zeka Merkezi**'dir; kendi API anahtarınızla görüntü, video ve ses üretmenizi ve metin yazmanızı sağlar. Kapalı gelir ve her gönderim için sizin iznizi almadan bilgisayarınızdan hiçbir şey çıkmaz. Ayrıntılar için **Yapay zekâ** bölümündeki **Uzak ve Bulut Yapay Zeka Merkezi**'ne bakın.
-
-![Model kataloğu: filtreler, model listesi ve seçilen modelin formu.](imagens/en/central-catalogo.jpg)
-
-- **Genel bakış, Sağlayıcılar ve Model kataloğu:** her sağlayıcının anahtarını kaydedin, bakiyeyi görün ve modelleri sağlayıcıya, içerik türüne ve modelin ne yaptığına göre filtreleyin.
-- **Fiyat karşılaştırıcısı ve Maliyet simülatörü:** bir şey göndermeden önce maliyeti tahmin edin.
-- **Her gönderimde onay, maliyet sınırları ve Tüketim geçmişi:** neyin gönderileceğini görür, ne kadar harcayacağınızı denetler ve tüketimi döneme ve sağlayıcıya göre izlersiniz.
-- **Görevler ve Test görüntüleyicisi:** üretimi izleyin, sağlayıcı izin verdiğinde iptal edin ve sonuçla ne yapacağınıza karar vermeden önce onu görün ve dinleyin.
-- **Sonuç kütüphanesi:** tamamlanan her sonuç, küçük resim, filtreler ve projeye ekleme düğmeleriyle birlikte yalnızca bir kez Library klasörüne indirilir.
-- **Düzenleyicide uzak YZ:** Özellikler panelinin **Uzak YZ** sekmesi, seçili klibi ve medyalarınızı kullanarak uzak YZ'lere istek gönderir ve sonucu kendiliğinden projenin kitaplığına ve zaman çizelgesine yerleştirir.
-- **Yerel Yapay Zeka Modelleri:** **Araçlar › Yerel Yapay Zeka Modelleri** menüsü, bilgisayarınızda çalışan modelleri yönetir; bu modeller internet olmadan da çalışmaya devam eder.
-
-**Sonraki sürüm (geliştirme aşamasında): renk, ses, büyütme ve maskeler için yerel YZ.** Her şey bilgisayarınızda çalışır, internete hiçbir şey gönderilmez.
+**Sürüm 1.6.0 (16 Aralık 2026): renk, ses, büyütme ve maskeler için yerel YZ.** Yerel YZ bilgisayarınızda çalışır ve internete hiçbir şey göndermez; yalnızca isteğe bağlı YZ Merkezi harici sağlayıcıları kullanır.
 
 - **YZ ile renk:** **Yerel YZ › Renk** sekmesinde **Rengi otomatik düzelt**, tek tıkla renk paletleri ve **Rengi eşleştir**; görüntü iyileştirme artık Real-ESRGAN ve APISR modellerini de kabul eder.
 - **Videoyu büyüt (4×):** klibin bölümünü, bilgisayarınız için (ekran kartı veya işlemci) seçilen modelle büyütür ve tahmini süreyi gösterir.
@@ -32,6 +20,21 @@ Kalın yazılan metinler menü, düğme ve seçenek adlarıdır. › simgesi bir
 - **Daha hızlı ve daha güvenli nesne kaldırma:** MI-GAN modeli (yaklaşık 27 MB) arka planı ekran kartında, kare başına yaklaşık 0,04 sn'de doldurur ve program, maske izleme klibin bitiminden önce sona erdiğinde uyarır. **Sanal asistan** da YZ Merkezi'nin içinde açılır.
 - **Sanal asistan** artık YZ'ler hakkında da yanıt verir: YZ Merkezi'ndeki sağlayıcılar, modeller, fiyatlar ve karşılaştırmalar ile yerel YZ'ler.
 - Mavi bir çizgi Özellikler sekmelerinin bölümlerini ayırır ve uzun süren görevler panelin üstünde bir ilerleme uyarısı gösterir.
+- **BytePlus ve Vidu ile görüntü ve ses:** iki sağlayıcı artık YZ Merkezi üzerinden videonun yanı sıra görüntü ve ses de üretiyor.
+- **Daha düzenli YZ Merkezi:** kullanmadığınız modelleri listelerden gizleyin, sağlayıcı iptali reddettiğinde görevi izlemeye devam edin ve ücretlendirme birimlerini simülatörde ve karşılaştırmada açık yazılmış olarak görün.
+- **Düzenleyici nerede kaldığınızı hatırlar:** YZ Merkezi'nden döndüğünüzde Özellikler paneli, düzen, yakınlaştırma ve YZ formlarındaki metinler olduğu gibi kalır.
+
+**Sürüm 1.5.0 (7 Aralık 2026): uzak ve bulut YZ'ler.** En büyük yenilik, düzenleyiciyi harici yapay zekâ sağlayıcılarına (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen ve Kie.ai) bağlayan **Uzak ve Bulut Yapay Zeka Merkezi**'dir; kendi API anahtarınızla görüntü, video ve ses üretmenizi ve metin yazmanızı sağlar. Kapalı gelir ve her gönderim için sizin iznizi almadan bilgisayarınızdan hiçbir şey çıkmaz. Ayrıntılar için **Yapay zekâ** bölümündeki **Uzak ve Bulut Yapay Zeka Merkezi**'ne bakın.
+
+![Model kataloğu: filtreler, model listesi ve seçilen modelin formu.](imagens/en/central-catalogo.jpg)
+
+- **Genel bakış, Sağlayıcılar ve Model kataloğu:** her sağlayıcının anahtarını kaydedin, bakiyeyi görün ve modelleri sağlayıcıya, içerik türüne ve modelin ne yaptığına göre filtreleyin.
+- **Fiyat karşılaştırıcısı ve Maliyet simülatörü:** bir şey göndermeden önce maliyeti tahmin edin.
+- **Her gönderimde onay, maliyet sınırları ve Tüketim geçmişi:** neyin gönderileceğini görür, ne kadar harcayacağınızı denetler ve tüketimi döneme ve sağlayıcıya göre izlersiniz.
+- **Görevler ve Test görüntüleyicisi:** üretimi izleyin, sağlayıcı izin verdiğinde iptal edin ve sonuçla ne yapacağınıza karar vermeden önce onu görün ve dinleyin.
+- **Sonuç kütüphanesi:** tamamlanan her sonuç, küçük resim, filtreler ve projeye ekleme düğmeleriyle birlikte yalnızca bir kez Library klasörüne indirilir.
+- **Düzenleyicide uzak YZ:** Özellikler panelinin **Uzak YZ** sekmesi, seçili klibi ve medyalarınızı kullanarak uzak YZ'lere istek gönderir ve sonucu kendiliğinden projenin kitaplığına ve zaman çizelgesine yerleştirir.
+- **Yerel Yapay Zeka Modelleri:** **Araçlar › Yerel Yapay Zeka Modelleri** menüsü, bilgisayarınızda çalışan modelleri yönetir; bu modeller internet olmadan da çalışmaya devam eder.
 
 **Sürüm 1.4.1 (4 Aralık 2026).**
 

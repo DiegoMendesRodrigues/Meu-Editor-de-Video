@@ -4,21 +4,9 @@ Ipinapaliwanag ng manwal na ito kung paano i-install, gamitin, at i-configure an
 
 Ang mga tekstong nasa **bold** ay mga pangalan ng menu, button, at option. Ang simbolong › ay naghihiwalay sa mga antas ng menu: **File › I-export…** ay nangangahulugang buksan ang menu na File at piliin ang I-export.
 
-## Mga bagong feature sa bersyon 1.5.0 at 1.4.1
+## Mga bagong feature sa bersyon 1.6.0, 1.5.0 at 1.4.1
 
-**Bersyon 1.5.0 (7 Disyembre 2026): mga remote at cloud AI.** Ang pinakamalaking bagong feature ay ang **Sentro ng Remote at Cloud AI**, na nag-uugnay sa editor sa mga external na provider ng artificial intelligence (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen at Kie.ai) para gumawa ng larawan, video at boses at magsulat ng teksto, gamit ang sarili mong API key. Naka-off ito bilang default, at walang lumalabas sa iyong computer nang walang pahintulot mo sa bawat pagpapadala. Tingnan ang mga detalye sa **Sentro ng Remote at Cloud AI**, sa seksyong **Artificial intelligence**.
-
-![Katalogo ng mga modelo, may mga filter, listahan ng mga modelo at form ng napiling modelo.](imagens/en/central-catalogo.jpg)
-
-- **Pangkalahatang-ideya, Mga provider at Katalogo ng modelo:** i-register ang key ng bawat provider, tingnan ang balanse at i-filter ang mga modelo ayon sa provider, uri ng nilalaman at kung ano ang ginagawa ng modelo.
-- **Pampaghambing ng presyo at Simulator ng gastos:** tantiyahin ang gastos bago magpadala ng kahit ano.
-- **Pahintulot sa bawat pagpapadala, mga limitasyon sa gastos at Kasaysayan ng pagkonsumo:** makikita mo kung ano ang ipapadala, makokontrol mo kung magkano ang gagastusin at masusubaybayan mo ang pagkonsumo ayon sa panahon at sa provider.
-- **Mga gawain at Viewer ng pagsubok:** subaybayan ang paggawa, kanselahin kapag pinapayagan ng provider, at tingnan at pakinggan ang resulta bago magpasya kung ano ang gagawin dito.
-- **Aklatan ng mga resulta:** ang bawat natapos na resulta ay dina-download nang isang beses sa folder na Library, may thumbnail, mga filter at mga button para ipasok sa proyekto.
-- **Remote AI sa editor:** ang tab na **Remote na AI** ng panel na Properties (sa kanan) ay nagpapadala ng mga kahilingan sa mga remote AI gamit ang napiling clip at ang iyong mga media, at awtomatikong inilalagay ang resulta sa library ng proyekto at sa timeline.
-- **Mga Lokal na Modelo ng AI:** ang menu na **Mga tool › Mga Lokal na Modelo ng AI** ang namamahala sa mga modelong tumatakbo sa iyong computer, na patuloy na gumagana nang walang internet.
-
-**Susunod na bersyon (ginagawa pa): lokal na AI para sa kulay, boses, pagpapalaki at mga mask.** Lahat ay tumatakbo sa iyong computer, nang walang ipinapadalang anuman sa internet.
+**Bersyon 1.6.0 (16 Disyembre 2026): lokal na AI para sa kulay, boses, pagpapalaki at mga mask.** Tumatakbo ang lokal na AI sa iyong computer at walang ipinapadala sa internet; ang opsyonal na Sentro ng AI lang ang gumagamit ng mga panlabas na provider.
 
 - **AI para sa kulay:** **Awtomatikong itama ang kulay**, mga paleta ng kulay na isang click lang at **Itugma ang kulay** sa tab na **Lokal na AI › Kulay**; tumatanggap na rin ngayon ang pagpapahusay ng imahe ng mga modelong Real-ESRGAN at APISR.
 - **Palakihin ang video (4×):** pinalalaki ang bahagi ng clip gamit ang modelong napili para sa iyong computer (graphics card o processor), na may tinatayang oras.
@@ -32,6 +20,21 @@ Ang mga tekstong nasa **bold** ay mga pangalan ng menu, button, at option. Ang s
 - **Mas mabilis at mas ligtas na Alisin ang bagay:** pinupunan ng modelong MI-GAN (humigit-kumulang 27 MB) ang background sa graphics card, sa humigit-kumulang 0,04 s bawat frame, at nagbababala ang programa kapag natapos ang pagsunod ng mask bago matapos ang clip. Bumubukas na rin ang **Virtual assistant** sa loob ng Sentro ng AI.
 - Sumasagot na rin ngayon ang **Virtual assistant** tungkol sa mga AI: mga provider, modelo, presyo at paghahambing ng Sentro ng AI at ang mga lokal na AI.
 - Isang asul na guhit ang naghihiwalay sa mga seksyon ng mga tab ng Properties, at ang mga gawaing matagal ay nagpapakita ng abiso ng progreso sa itaas ng panel.
+- **Larawan at audio sa BytePlus at Vidu:** bukod sa video, nakakagawa na rin ng larawan at audio ang dalawang provider sa Sentro ng AI.
+- **Mas maayos na Sentro ng AI:** itago sa mga listahan ang mga modelong hindi mo ginagamit, patuloy na subaybayan ang gawain kapag tinanggihan ng provider ang pagkansela, at makita nang buo ang mga yunit ng singil sa simulator at sa paghahambing.
+- **Naaalala ng editor kung nasaan ka:** nananatili ang panel na Properties, ang layout, ang zoom at ang mga teksto ng mga form ng AI kapag bumalik ka mula sa Sentro ng AI.
+
+**Bersyon 1.5.0 (7 Disyembre 2026): mga remote at cloud AI.** Ang pinakamalaking bagong feature ay ang **Sentro ng Remote at Cloud AI**, na nag-uugnay sa editor sa mga external na provider ng artificial intelligence (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen at Kie.ai) para gumawa ng larawan, video at boses at magsulat ng teksto, gamit ang sarili mong API key. Naka-off ito bilang default, at walang lumalabas sa iyong computer nang walang pahintulot mo sa bawat pagpapadala. Tingnan ang mga detalye sa **Sentro ng Remote at Cloud AI**, sa seksyong **Artificial intelligence**.
+
+![Katalogo ng mga modelo, may mga filter, listahan ng mga modelo at form ng napiling modelo.](imagens/en/central-catalogo.jpg)
+
+- **Pangkalahatang-ideya, Mga provider at Katalogo ng modelo:** i-register ang key ng bawat provider, tingnan ang balanse at i-filter ang mga modelo ayon sa provider, uri ng nilalaman at kung ano ang ginagawa ng modelo.
+- **Pampaghambing ng presyo at Simulator ng gastos:** tantiyahin ang gastos bago magpadala ng kahit ano.
+- **Pahintulot sa bawat pagpapadala, mga limitasyon sa gastos at Kasaysayan ng pagkonsumo:** makikita mo kung ano ang ipapadala, makokontrol mo kung magkano ang gagastusin at masusubaybayan mo ang pagkonsumo ayon sa panahon at sa provider.
+- **Mga gawain at Viewer ng pagsubok:** subaybayan ang paggawa, kanselahin kapag pinapayagan ng provider, at tingnan at pakinggan ang resulta bago magpasya kung ano ang gagawin dito.
+- **Aklatan ng mga resulta:** ang bawat natapos na resulta ay dina-download nang isang beses sa folder na Library, may thumbnail, mga filter at mga button para ipasok sa proyekto.
+- **Remote AI sa editor:** ang tab na **Remote na AI** ng panel na Properties (sa kanan) ay nagpapadala ng mga kahilingan sa mga remote AI gamit ang napiling clip at ang iyong mga media, at awtomatikong inilalagay ang resulta sa library ng proyekto at sa timeline.
+- **Mga Lokal na Modelo ng AI:** ang menu na **Mga tool › Mga Lokal na Modelo ng AI** ang namamahala sa mga modelong tumatakbo sa iyong computer, na patuloy na gumagana nang walang internet.
 
 **Bersyon 1.4.1 (4 Disyembre 2026).**
 

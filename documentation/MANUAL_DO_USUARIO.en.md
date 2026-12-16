@@ -4,21 +4,9 @@ This manual explains how to install, use and configure Meu Editor de Vídeo. It 
 
 Text in **bold** is the name of a menu, button or option. The › symbol separates menu levels: **File › Export…** means open the File menu and choose Export.
 
-## What's new in versions 1.5.0 and 1.4.1
+## What's new in versions 1.6.0, 1.5.0 and 1.4.1
 
-**Version 1.5.0 (December 7, 2026): remote and cloud AI.** The big new feature is the **Remote and Cloud AI Center**, which connects the editor to external artificial intelligence providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen and Kie.ai) to generate images, video and voice and to write text, using your own API key. It comes turned off, and nothing leaves your computer without your authorization for each send. See the details in **Remote and Cloud AI Center**, in the **Artificial intelligence** section.
-
-![Model catalog, with the filters, the list of models and the form of the chosen model.](imagens/en/central-catalogo.jpg)
-
-- **Overview, Providers and Model catalog:** register the key of each provider, see the balance and filter models by provider, content type and what the model does.
-- **Price comparator and Cost simulator:** estimate the cost before sending anything.
-- **Consent for every send, cost limits and Usage history:** you see what will be sent, control how much you spend and follow usage by period and by provider.
-- **Tasks and Test viewer:** follow the generation, cancel when the provider allows it, and watch and listen to the result before deciding what to do with it.
-- **Results library:** each finished result is downloaded only once to the Library folder, with a thumbnail, filters and buttons to insert it into the project.
-- **Remote AI in the editor:** the **Remote AI** tab of the Properties panel sends requests to remote AIs using the selected clip and your media, and places the result in the project library and on the timeline automatically.
-- **Local AI Models:** the **Tools › Local AI Models** menu manages the models that run on your computer, which keep working without internet.
-
-**Next version (in development): local AI for color, voice, upscaling and masks.** Everything runs on your computer; nothing is sent to the internet.
+**Version 1.6.0 (December 16, 2026): local AI for color, voice, upscaling and masks.** Local AI runs on your computer and sends nothing to the internet; only the optional AI Center uses external providers.
 
 - **Color with AI:** **Correct color automatically**, one-click color palettes and **Match color** in the **Local AI › Color** tab; image enhancement now also accepts Real-ESRGAN and APISR models.
 - **Upscale video (4×):** enlarges the clip's range with the model chosen for your computer (graphics card or processor), with an estimated time.
@@ -32,6 +20,21 @@ Text in **bold** is the name of a menu, button or option. The › symbol separat
 - **Faster and safer Remove object:** the MI-GAN model (about 27 MB) fills the background on the graphics card, in about 0.04 s per frame, and the program warns you when the mask tracking ends before the end of the clip. The **Virtual assistant** also opens inside the AI Center.
 - The **Virtual assistant** now also answers about the AIs: AI Center providers, models, prices and comparisons, and the local AIs.
 - A blue line separates the sections of the Properties tabs, and long tasks show a progress notice at the top of the panel.
+- **Images and audio with BytePlus and Vidu:** besides video, both providers can now generate images and audio through the AI Center.
+- **A tidier AI Center:** hide the models you do not use from the lists, keep following a task when the provider refuses to cancel it, and see the billing units written out in the simulator and the comparator.
+- **The editor remembers where you were:** the Properties panel, the layout, the zoom and the text in the AI forms stay as they were when you come back from the AI Center.
+
+**Version 1.5.0 (December 7, 2026): remote and cloud AI.** The big new feature is the **Remote and Cloud AI Center**, which connects the editor to external artificial intelligence providers (OpenAI, Anthropic, fal.ai, Runware, ElevenLabs, WaveSpeedAI, Magnific, HeyGen and Kie.ai) to generate images, video and voice and to write text, using your own API key. It comes turned off, and nothing leaves your computer without your authorization for each send. See the details in **Remote and Cloud AI Center**, in the **Artificial intelligence** section.
+
+![Model catalog, with the filters, the list of models and the form of the chosen model.](imagens/en/central-catalogo.jpg)
+
+- **Overview, Providers and Model catalog:** register the key of each provider, see the balance and filter models by provider, content type and what the model does.
+- **Price comparator and Cost simulator:** estimate the cost before sending anything.
+- **Consent for every send, cost limits and Usage history:** you see what will be sent, control how much you spend and follow usage by period and by provider.
+- **Tasks and Test viewer:** follow the generation, cancel when the provider allows it, and watch and listen to the result before deciding what to do with it.
+- **Results library:** each finished result is downloaded only once to the Library folder, with a thumbnail, filters and buttons to insert it into the project.
+- **Remote AI in the editor:** the **Remote AI** tab of the Properties panel sends requests to remote AIs using the selected clip and your media, and places the result in the project library and on the timeline automatically.
+- **Local AI Models:** the **Tools › Local AI Models** menu manages the models that run on your computer, which keep working without internet.
 
 **Version 1.4.1 (December 4, 2026).**
 
