@@ -31,12 +31,12 @@ public class CapturasDoManualTests
 {
     private const int LarguraMaxima = 1400;
 
-    private sealed class NoNavigation : INavigationService
+    internal sealed class NoNavigation : INavigationService
     {
         public void NavigateTo<TViewModel>() where TViewModel : PageViewModel { }
     }
 
-    private sealed class MemorySecrets : ISecretStore
+    internal sealed class MemorySecrets : ISecretStore
     {
         public bool IsAvailable => true;
 
@@ -88,7 +88,7 @@ public class CapturasDoManualTests
         public ICloudAiProvider? Find(string providerId) => _adaptadores.GetValueOrDefault(providerId);
     }
 
-    private sealed class FonteDeExemplo(ICentralDeIaFonte real) : ICentralDeIaFonte
+    internal sealed class FonteDeExemplo(ICentralDeIaFonte real) : ICentralDeIaFonte
     {
         public CloudCatalog Catalog => real.Catalog;
 
@@ -350,7 +350,7 @@ public class CapturasDoManualTests
     }
 
     /// <summary>Tarefas e arquivos reais (vídeo e imagem de exemplo), uma tarefa em andamento, uma com falha e consumo de exemplo.</summary>
-    private static void Semear(ICentralDeIaFonte fonte, ResultLibrary library, InMemoryCloudUsageStore usage, InMemoryCloudJobStore jobs,
+    internal static void Semear(ICentralDeIaFonte fonte, ResultLibrary library, InMemoryCloudUsageStore usage, InMemoryCloudJobStore jobs,
         string trabalho, string video, string imagem, bool extras = false)
     {
         var agora = DateTimeOffset.Now;
@@ -415,7 +415,7 @@ public class CapturasDoManualTests
         jobs.Save(lista);
     }
 
-    private static void Mostrar(Window window, CentralDeIaViewModel page, SecaoCentralDeIaViewModel section, double altura)
+    internal static void Mostrar(Window window, CentralDeIaViewModel page, SecaoCentralDeIaViewModel section, double altura)
     {
         window.Height = altura;
         page.Show(section);
